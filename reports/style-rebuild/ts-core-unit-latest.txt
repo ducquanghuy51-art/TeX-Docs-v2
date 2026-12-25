@@ -1,4 +1,5 @@
-status: cancelled
+status: success
 sha: 122285092a94d69603fb9515d93d7697db2a8ca1
 job: ts-core-unit-latest
 
+full (core, unit): OK
