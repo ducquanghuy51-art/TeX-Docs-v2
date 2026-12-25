@@ -17,13 +17,13 @@
       "accent-bar",~"card-outline",~"header-band",
       "floating-badge",~"minimal-rule",~"split-banner"
     };
-    for~_,~a~in~ipairs(archs)~do
+    for~_,~a~in~ipairs(archs)~do~
       f.build_pdf_stream({
         archetype~=~a,~bg_op~=~"0.95~0.96~0.98~rg",
         border_op~=~"0.8~0.8~0.8~RG",~accent_op~=~"0.1~0.3~0.8~RG",
         title_bg_op~=~"0.9~0.9~0.95~rg",~radius_bp~=~2.5,
         border_bp~=~0.55,~accent_bp~=~2.5
-      },~0,~0,~200,~40,~"single")
+      },~0,~0,~200,~40,~"single")~
     end
   }
   \ts_frame_icon:n { check }
