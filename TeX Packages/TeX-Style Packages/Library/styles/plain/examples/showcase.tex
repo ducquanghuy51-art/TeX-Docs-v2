@@ -1,0 +1,63 @@
+\documentclass[style=plain, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Giải tích Nhập môn},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
+\begin{document}
+\BookCover[badge={v2.0}, tagline={Style tối giản chuẩn}]
+\BookTitlePage[note={Bản mẫu kiểm thử G1--G8}]
+
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookPart{Giới hạn và Đạo hàm}
+\BookChapter{Khái niệm Đạo hàm}
+\BookSection{Định nghĩa}
+
+\begin{BookObjectives}
+  \BookItem{Hiểu ý nghĩa hình học của đạo hàm tại một điểm.}
+  \BookItem{Tính được đạo hàm của các hàm đa thức và hàm sơ cấp cơ bản.}
+\end{BookObjectives}
+
+\begin{BookTheorem}[title={Quy tắc tổng}]
+  Nếu hai hàm số $u$ và $v$ khả vi tại $x_0$ thì $(u + v)'(x_0) = u'(x_0) + v'(x_0)$.
+\end{BookTheorem}
+
+\begin{BookProof}
+  Lấy giới hạn của tỉ số sai phân khi $\Delta x \to 0$ và tách tổng hai giới hạn hữu hạn.
+\end{BookProof}
+
+\begin{BookExample}[title={Tính đạo hàm}]
+  Cho $f(x) = x^3 - 2x + 5$. Ta có $f'(x) = 3x^2 - 2$.
+\end{BookExample}
+
+\begin{BookSolution}
+  Áp dụng quy tắc lũy thừa $(x^n)' = n x^{n-1}$ cho từng hạng tử của đa thức.
+\end{BookSolution}
+
+\BookSection{Bài tập luyện tập}
+\begin{BookExercise}
+  Tính đạo hàm của $g(x) = 2x^4 + 3x^2 - x + 1$.
+\end{BookExercise}
+
+\BookChoices{
+  $8x^3 + 6x - 1$,
+  $8x^3 + 6x + 1$,
+  $6x^3 + 6x - 1$,
+  $8x^2 + 6x - 1$
+}
+
+\begin{BookTable}[caption={Một số công thức cơ bản}]
+  $x^n \mapsto n x^{n-1}$
+\end{BookTable}
+
+\BookBeside[ratio=0.5, valign=top]{Hàm số: $f(x)=x^2$}{Đạo hàm: $f'(x)=2x$}
+
+\BookTerm[en={Derivative}, def={Tốc độ biến thiên tức thời}]{Đạo hàm}
+\BookGlossary
+\BookPrintIndex
+
+\BookBackCover[summary={Tài liệu mẫu của style plain trong tsbook v2.}]
+\end{document}
