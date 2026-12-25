@@ -1,8 +1,9 @@
 status: success
-sha: b0ff91f41a24205a8620643e9045b09cac5c89b4
+sha: d55c54afa5cfe100e7c93ee7d0a884de1d585422
 job: ts-bless
 
 === IMAGES plain ===
+ls: cannot access 'TeX Packages/TeX-Style Packages/Library/core/build/unpacked': No such file or directory
 FAIL: [T7] plain/conformance: default compile failed (rc=1)
 Inserting `luaotfload.aux.set_font_index' in `luaotfload.patch_font'.
 Inserting `luaotfload.aux.patch_cambria_domh' in `luaotfload.patch_font'.
