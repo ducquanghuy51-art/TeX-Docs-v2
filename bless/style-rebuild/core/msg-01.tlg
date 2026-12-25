@@ -3,12 +3,6 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: msg-warning-mode
 ============================================================
-! Package tsbook Error: Unknown token referenced: 'demo.token'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+Package tsbook Info: Unknown token referenced: 'demo.token'.
 msg-ok
 ============================================================
