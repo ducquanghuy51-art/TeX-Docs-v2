@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `style-v1-ref` (job `SeqCompute-rest-latest`, sha `e11464e`).
+Cập nhật từ nhánh `style-v1-ref` (job `TrigCompute-rest-latest`, sha `e11464e`).
 
 - [style-v1-ref/GeoCompute/fastgeo-user.pdf](style-v1-ref/GeoCompute/fastgeo-user.pdf)
 - [style-v1-ref/GeoCompute/fastgeo.pdf](style-v1-ref/GeoCompute/fastgeo.pdf)
@@ -14,5 +14,7 @@ Cập nhật từ nhánh `style-v1-ref` (job `SeqCompute-rest-latest`, sha `e114
 - [style-v1-ref/SeqCompute/fastseq.pdf](style-v1-ref/SeqCompute/fastseq.pdf)
 - [style-v1-ref/SetCompute/fastset-user.pdf](style-v1-ref/SetCompute/fastset-user.pdf)
 - [style-v1-ref/SetCompute/fastset.pdf](style-v1-ref/SetCompute/fastset.pdf)
+- [style-v1-ref/TrigCompute/fasttrig-user.pdf](style-v1-ref/TrigCompute/fasttrig-user.pdf)
+- [style-v1-ref/TrigCompute/fasttrig.pdf](style-v1-ref/TrigCompute/fasttrig.pdf)
 - [style-v1-ref/core/tccore-user.pdf](style-v1-ref/core/tccore-user.pdf)
 - [style-v1-ref/core/tccore.pdf](style-v1-ref/core/tccore.pdf)

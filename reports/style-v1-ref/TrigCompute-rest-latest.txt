@@ -1,0 +1,16 @@
+status: success
+sha: e11464e066d05da9481a9a8fd6ba868fc4da1f8e
+job: TrigCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  TrigCompute: l3build doc
+  TrigCompute: l3build ctan
+  TrigCompute: cài sạch
+  TrigCompute: oracle angle --self-test
+  TrigCompute: oracle equation --self-test
+  TrigCompute: oracle transform --self-test
+  TrigCompute: oracle triangle --self-test
+  TrigCompute: oracle wave --self-test
+  TrigCompute: oracle.py
+  TrigCompute: images.py
+ĐẠT
