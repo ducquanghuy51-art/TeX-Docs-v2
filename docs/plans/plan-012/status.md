@@ -27,7 +27,7 @@ Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`
 | R1-10 | R1-09 | H | xong | style-rebuild | 62ad97fd | `tscore-frame.dtx` (14/14 test `core/` xanh CI, 6 nguyên mẫu khung, 6 icon, 2 cấp lồng) |
 | R1-11 | R1-10 | M | xong | style-rebuild | 16dd9135 | `tscore-headings.dtx` (`l3coffins`, 2 Phần / 6 Chương / 5 Mục / 3 Tiểu mục, `ts-full` 16/16 xanh) |
 | R1-12 | R1-10 | H | xong | style-rebuild | 16dd9135 | `tscore-blocks.dtx` (9 thành phần lý thuyết & phương pháp, `ts-full` 16/16 xanh) |
-| R1-13 | R1-12 | M | chưa làm | | | `tscore-exercises.dtx` (ví dụ, trắc nghiệm 4/2/1 cột, đề thi, 5 chế độ `solutions`) |
+| R1-13 | R1-12 | M | xong | style-rebuild | e64c3fad | `tscore-exercises.dtx` (18/18 test `core/` xanh CI, `\BookChoices` 0 `Overfull`, `sum=10`) |
 | R1-14 | R1-11, R1-13 | H | chưa làm | | | `tscore-margin.dtx`, `tscore-floats.dtx` (`\BookBeside`, QR), `tscore-nav.dtx` |
 | R1-15 | R1-14 | H | chưa làm | | | `tscore-a11y.dtx` (PDF/UA-2) & `tscore-compute.dtx` (cầu nối `tccore`) |
 | R1-16 | R1-15 | H | chưa làm | | | Chốt `core/` & style `plain` đạt trọn G1–G8 (`book-100p.tex` + `perf`) |
