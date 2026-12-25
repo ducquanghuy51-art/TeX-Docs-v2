@@ -21,7 +21,7 @@ Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`
 | R1-04 | R0-07 | H | xong | style-rebuild | 27985aee | `core/src/lua/tspage.lua` (PDF Form XObject đầu trang, tab, lưới, crop) |
 | R1-05 | R0-07 | H | xong | style-rebuild | 27985aee | `core/src/lua/tsmargin.lua` (giải va chạm ghi chú lề 1 lượt) |
 | R1-06 | R0-07 | H | xong | style-rebuild | 27985aee | `core/src/lua/tsqrcode.lua` (QR vector PDF thuần Lua trên GF(2^8)) |
-| R1-07 | R1-01, R1-02, R1-03, R1-04, R1-05, R1-06 | H | chưa làm | | | Khung nạp `core/` + `styles/plain/style.toml` + test CI cho Lua & `msg` |
+| R1-07 | R1-01, R1-02, R1-03, R1-04, R1-05, R1-06 | H | xong | style-rebuild | ce7ea38e | Khung nạp `core/` + `styles/plain/style.toml` + 8/8 test `.lvt`/`.tlg` xanh CI (`ts-full` 32s) |
 | R1-08 | R1-07 | H | chưa làm | | | `tscore-lang.dtx` & `tscore-fonts.dtx` (9 preset phông TeX Live) |
 | R1-09 | R1-08 | H | chưa làm | | | `tscore-layout.dtx` & `tscore-page.dtx` (4 khổ giấy, 3 mặt trang, 5 chrome) |
 | R1-10 | R1-09 | H | chưa làm | | | `tscore-frame.dtx` + test ngắt 3 trang, lồng 2 cấp, 6 icon vector |
