@@ -806,7 +806,8 @@ def gen_conformance_tex(style_name: str, components: dict) -> str:
         elif form == "cmd0_opt":
             lines.append(f"\\{cname}{req_opt}")
         elif form == "cmd1":
-            lines.append(f"\\{cname}{req_opt}{{Sample {cname}}}")
+            arg = "2" if cname == "BookScore" else f"Sample {cname}"
+            lines.append(f"\\{cname}{req_opt}{{{arg}}}")
         elif form == "cmd2":
             lines.append(f"\\{cname}{req_opt}{{Left {cname}}}{{Right {cname}}}")
     lines.append("\\BookBackCover[summary={End of conformance test.}]")
