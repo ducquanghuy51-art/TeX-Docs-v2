@@ -1,0 +1,12 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: margin-solver-five-notes
+============================================================
+Lua-only attribute ts_frame_outer = ...
+Lua-only attribute ts_frame_inner = ...
+tsgrid dots
+placed=3 ov=2
+notes=1
+cues=1
+============================================================

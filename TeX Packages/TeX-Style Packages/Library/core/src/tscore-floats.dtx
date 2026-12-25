@@ -76,10 +76,10 @@
     \tl_if_empty:NT \l_@@_ratio_tl { \tl_set:Nn \l_@@_ratio_tl { 0.5 } }
     \tl_if_empty:NT \l_@@_valign_tl { \tl_set:Nn \l_@@_valign_tl { top } }
     \dim_set:Nn \l_@@_gap_dim { \ts_token_dim:n { box.pad-x } }
+    \dim_set:Nn \l_@@_right_dim { \linewidth - \l_@@_gap_dim }
     \dim_set:Nn \l_@@_left_dim
-      { \fp_eval:n { \l_@@_ratio_tl } \dim_eval:n { \linewidth - \l_@@_gap_dim } }
-    \dim_set:Nn \l_@@_right_dim
-      { \linewidth - \l_@@_gap_dim - \l_@@_left_dim }
+      { \fp_eval:n { \l_@@_ratio_tl } \l_@@_right_dim }
+    \dim_sub:Nn \l_@@_right_dim { \l_@@_left_dim }
     \vcoffin_set:Nnn \l_@@_left_coffin { \l_@@_left_dim } {#1}
     \vcoffin_set:Nnn \l_@@_right_coffin { \l_@@_right_dim } {#2}
     \str_if_eq:VnTF \l_@@_valign_tl { center }
