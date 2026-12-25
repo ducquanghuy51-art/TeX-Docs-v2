@@ -2,12 +2,15 @@ name: TeX-Style Library
 
 on:
   push:
-    paths: &paths
+    paths:
       - "TeX Packages/TeX-Style Packages/Library/**"
       - ".github/workflows/ts-library.yml"
       - ".github/scripts/ts-bless.sh"
   pull_request:
-    paths: *paths
+    paths:
+      - "TeX Packages/TeX-Style Packages/Library/**"
+      - ".github/workflows/ts-library.yml"
+      - ".github/scripts/ts-bless.sh"
   workflow_dispatch:
 
 permissions:
@@ -19,6 +22,28 @@ concurrency:
 
 env:
   LIBRARY: TeX Packages/TeX-Style Packages/Library
+  TS_TEX_PACKAGES: |
+    scheme-basic
+    collection-latexrecommended
+    collection-fontsrecommended
+    collection-luatex
+    l3build
+    fontspec
+    unicode-math
+    microtype
+    tex-gyre
+    tex-gyre-math
+    libertinus-fonts
+    sourceserif
+    sourcesans
+    fira
+    librefranklin
+    lm
+    lm-math
+    hyperref
+    bookmark
+    tagpdf
+    latex-lab
 
 jobs:
   fast:
@@ -73,13 +98,12 @@ jobs:
       - id: list
         env:
           MSG: ${{ github.event.head_commit.message }}
-          LIB: ${{ env.LIBRARY }}
         run: |
           matrix=$(python3 -c '
           import json, os, re
           from pathlib import Path
 
-          lib = Path(os.environ["LIB"])
+          lib = Path(os.environ["LIBRARY"])
           msg = os.environ.get("MSG", "")
           targets = []
           if (lib / "core" / "build.lua").is_file() and (lib / "core" / "src" / "tscore-lang.dtx").is_file():
@@ -139,28 +163,7 @@ jobs:
       - uses: TeX-Live/setup-texlive-action@v3
         with:
           version: ${{ matrix.texlive }}
-          packages: &ts_packages |
-            scheme-basic
-            collection-latexrecommended
-            collection-fontsrecommended
-            collection-luatex
-            l3build
-            fontspec
-            unicode-math
-            microtype
-            tex-gyre
-            tex-gyre-math
-            libertinus-fonts
-            sourceserif
-            sourcesans
-            fira
-            librefranklin
-            lm
-            lm-math
-            hyperref
-            bookmark
-            tagpdf
-            latex-lab
+          packages: ${{ env.TS_TEX_PACKAGES }}
       - name: Cài poppler-utils cho tsvisual.py
         run: sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Chạy tscheck.py full
@@ -186,7 +189,7 @@ jobs:
           python-version: "3.12"
       - uses: TeX-Live/setup-texlive-action@v3
         with:
-          packages: *ts_packages
+          packages: ${{ env.TS_TEX_PACKAGES }}
       - name: Cài poppler-utils cho bless images
         run: sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Sinh .tlg hoặc figures.md5
@@ -203,7 +206,7 @@ jobs:
 
   perf:
     needs: fast
-    if: "!contains(github.event.head_commit.message, '[only none]')"
+    if: ${{ !contains(github.event.head_commit.message, '[only none]') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -214,7 +217,7 @@ jobs:
           python-version: "3.12"
       - uses: TeX-Live/setup-texlive-action@v3
         with:
-          packages: *ts_packages
+          packages: ${{ env.TS_TEX_PACKAGES }}
       - name: Đo hiệu năng tsbench.py
         run: |
           set -o pipefail
