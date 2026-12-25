@@ -1,5 +1,5 @@
 status: success
-sha: c38af6f7e2855d3dff5cd0107eadc17a7d1e2382
+sha: 62ad97fdbd151738f3368c7915662db3223e7ac2
 job: ts-perf
 
 tsbench: OK
