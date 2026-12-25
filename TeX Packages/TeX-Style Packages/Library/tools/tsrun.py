@@ -67,7 +67,13 @@ def tex_env(
     """Build an isolated environment dict with flat TEXINPUTS for LuaLaTeX."""
     dirs: list[str] = []
     lib = Path(library)
-    for candidate in (lib / "build" / "unpacked", lib / "core" / "build" / "unpacked"):
+    for candidate in (
+        lib / "build" / "unpacked",
+        lib / "build" / "local",
+        lib / "core" / "build" / "unpacked",
+        lib / "core" / "build" / "local",
+        lib / "core" / "src" / "lua",
+    ):
         if candidate.is_dir():
             dirs.append(str(candidate))
 
