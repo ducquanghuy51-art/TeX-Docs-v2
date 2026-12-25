@@ -1,0 +1,7 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: lua-qrcode-version-and-finder
+============================================================
+v1=2 n1=25 v2=2 n2=25 finder=true
+============================================================
