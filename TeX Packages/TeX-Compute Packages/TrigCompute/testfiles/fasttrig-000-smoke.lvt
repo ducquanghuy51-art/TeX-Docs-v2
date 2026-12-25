@@ -1,7 +1,0 @@
-% fasttrig-000-smoke.lvt -- the package loads and l3build can typeset with it.
-\documentclass{minimal}
-\input{regression-test.tex}
-\usepackage{fasttrig}
-\START
-\TEST{fasttrig~loads}{\TYPE{fasttrig~loaded}}
-\END

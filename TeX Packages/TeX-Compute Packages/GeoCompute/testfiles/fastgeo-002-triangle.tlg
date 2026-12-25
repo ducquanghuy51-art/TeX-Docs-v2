@@ -1,9 +1,0 @@
-This is a generated file for the l3build validation system.
-Don't change this file in any respect.
-R = 3.125
-r = 1.5
-area = 12
-O = (0, 0.875)
-H = (0, 2.25)
-I = (0, 1.5)
-G = (0, 1.3333333333)

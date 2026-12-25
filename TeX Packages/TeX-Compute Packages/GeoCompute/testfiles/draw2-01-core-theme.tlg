@@ -1,5 +1,0 @@
-This is a generated file for the l3build validation system.
-Don't change this file in any respect.
-default point = circle,fill=black,draw=white,line width=0.5pt,inner sep=1.4pt
-t2 segment = draw=teal, line width=1.2pt
-t2 circle = blue

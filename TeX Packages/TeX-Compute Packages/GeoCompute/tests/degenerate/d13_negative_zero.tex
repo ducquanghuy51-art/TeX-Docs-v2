@@ -1,9 +1,0 @@
-% A zero result must be printed as 0, never as -0. DG-03 #28 (exact string comparison).
-\documentclass{article}
-\usepackage{fastgeo}
-\input{qa-common}
-\begin{document}
-\GeoPoint{id=s1,pos={1,0,0}}\GeoPoint{id=s2,pos={-1,0,0}}\GeoPoint{id=s3,pos={0,1,0}}\GeoPoint{id=s4,pos={0,0,1}}
-\GeoSphere{id=Sph,through={s1,s2,s3,s4}}
-\QA{sphere_cx}{\GeoVal{Sph.cx}} \QA{sphere_cy}{\GeoVal{Sph.cy}} \QA{sphere_cz}{\GeoVal{Sph.cz}}
-\end{document}

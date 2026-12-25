@@ -1,9 +1,0 @@
-This is a generated file for the l3build validation system.
-Don't change this file in any respect.
-ppc: r1 = 3.083333333333334, r2 = 2.125
-ppl: centre (2, 0.8333333333333332), r = 2.166666666666667
-monge: S12 = (-5, 0)
-newton (lines): direction (1, 0)
-common perpendicular: mid (0.8333333333333335, 0.8333333333333335, 0.3333333333333334), d = 0.8164965809277261
-apollonius: cx = -2 (default), 8 (pa-pb)
-done

@@ -1,8 +1,0 @@
-% A malformed coordinate list must give ONE clear message, not a chain of TeX errors. DG-03 section 2.4.
-\documentclass{article}
-\usepackage{fastgeo}
-\input{qa-common}
-\begin{document}
-\GeoPoint{id=E,pos={1,}}
-\QA{after_bad_point}{1}
-\end{document}

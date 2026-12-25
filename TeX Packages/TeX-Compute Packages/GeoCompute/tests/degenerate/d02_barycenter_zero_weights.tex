@@ -1,9 +1,0 @@
-% Weights with sum 0 give no barycentre: expected nan and no hard LaTeX error. DG-03 #25.
-\documentclass{article}
-\usepackage{fastgeo}
-\input{qa-common}
-\begin{document}
-\GeoPoint{id=ta,pos={0,0}}\GeoPoint{id=tb,pos={6,0}}\GeoPoint{id=tc,pos={0,6}}
-\GeoPoint{id=w3,type=barycenter,of={ta,tb,tc},weights={1,-1,0}}
-\QA{zw_x}{\GeoVal{w3.x}} \QA{zw_y}{\GeoVal{w3.y}}
-\end{document}

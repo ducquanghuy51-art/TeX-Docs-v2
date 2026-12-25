@@ -1,5 +1,0 @@
-% a front end that respects the boundary: public commands only; a comment may mention __fastgeo_anything
-\ProvidesPackage{good}[2026/11/12 fixture]
-\RequirePackage{fastgeo}
-\newcommand\GoodCircle[1]{\GeoIfDefined{#1}{\draw (\GeoNum{#1.cx},\GeoNum{#1.cy}) circle (\GeoNum{#1.r});}{}}
-\newcommand\GoodPercent{50\% of the figure}

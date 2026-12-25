@@ -1,9 +1,0 @@
-This is a generated file for the l3build validation system.
-Don't change this file in any respect.
-PASS: petersen-clamped
-PASS: k4-diag-pos033
-PASS: wfmt-frac-pos
-PASS: wfmt-frac-neg
-PASS: wfmt-raw-pos
-PASS: wfmt-raw-nofr
-ALL ASSERTIONS PASSED

@@ -1,9 +1,0 @@
-% Re-using an id: at least a warning is expected by default (message object-redefined exists). DG-03 section 2.4.
-\documentclass{article}
-\usepackage{fastgeo}
-\input{qa-common}
-\begin{document}
-\GeoPoint{id=A,pos={0,0}}
-\GeoPoint{id=A,pos={5,5}}
-\QA{A_after_redefine}{\GeoVal{A.x}}
-\end{document}

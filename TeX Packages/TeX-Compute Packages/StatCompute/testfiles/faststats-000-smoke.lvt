@@ -1,7 +1,0 @@
-% faststats-000-smoke.lvt -- smoke test for l3build (requires relative-path support or flat install)
-\documentclass{minimal}
-\input{regression-test.tex}
-\usepackage{faststats}
-\START
-\TEST{faststats~loads}{\TYPE{faststats~loaded}}
-\END

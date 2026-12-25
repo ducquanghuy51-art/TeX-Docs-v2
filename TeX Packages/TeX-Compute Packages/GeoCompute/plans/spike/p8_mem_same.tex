@@ -1,7 +1,0 @@
-\documentclass{article}\usepackage{spike_exam}
-\begin{document}
-\newcount\i
-\loop\ifnum\i<150 \advance\i by 1
-\begin{examfigure}\GeoPoint{id=A,pos={0,0}}\GeoPoint{id=B,pos={4,0}}\GeoPoint{id=C,pos={1,3}}\GeoCircumcenterFromPoints{id=O,of={A,B,C},radius=R}\GeoCircle{id=K,center=O,radius={\GeoVal{R.value}}}\ExamCircle{K}\end{examfigure}
-\repeat
-\end{document}

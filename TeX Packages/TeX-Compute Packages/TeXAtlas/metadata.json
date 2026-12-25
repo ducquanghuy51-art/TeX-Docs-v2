@@ -1,6 +1,0 @@
-{
-  "name": "TeXAtlas — Tra cứu Thư viện LaTeX",
-  "description": "Ứng dụng tra cứu thư viện lệnh LaTeX tối giản với định nghĩa lệnh, phụ thuộc, cú pháp, highlight code và render công thức toán học trực quan.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

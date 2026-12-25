@@ -1,12 +1,10 @@
 name: TeX package tests
 
-# Chạy trên cloud toàn bộ test của 9 gói *Compute và thư viện TeX-Style,
-# để máy phát triển chỉ cần chạy test liên quan tới phần đang sửa.
+# Chạy trên cloud toàn bộ test của thư viện TeX-Style (TeX-Compute Library dùng tc-library.yml).
 
 on:
   push:
     paths: &paths
-      - "TeX Packages/TeX-Compute Packages/*Compute/**"
       - "TeX Packages/TeX-Style Packages/Library/**"
       - "scripts/**"
       - ".github/workflows/tex-tests.yml"
@@ -23,53 +21,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  compute:
-    name: ${{ matrix.package }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        package:
-          - FuncCompute
-          - GeoCompute
-          - GraphCompute
-          - LinAlgCompute
-          - ProbCompute
-          - SeqCompute
-          - SetCompute
-          - StatCompute
-          - TrigCompute
-    steps:
-      - uses: actions/checkout@v4
-      - uses: TeX-Live/setup-texlive-action@v3
-        with:
-          packages: |
-            scheme-basic
-            collection-latexrecommended
-            collection-latexextra
-            collection-pictures
-            collection-fontsrecommended
-            collection-mathscience
-            collection-xetex
-            collection-luatex
-            l3build
-            vntex
-      - name: l3build check (pdftex, xetex, luatex)
-        working-directory: TeX Packages/TeX-Compute Packages/${{ matrix.package }}
-        run: l3build check -q
-      - name: In diff khi lỗi
-        if: failure()
-        working-directory: TeX Packages/TeX-Compute Packages/${{ matrix.package }}
-        run: find build -name "*.diff" -exec cat {} +
-      - name: Lưu log và diff khi lỗi
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.package }}-test-output
-          path: TeX Packages/TeX-Compute Packages/${{ matrix.package }}/build/test*/
-          if-no-files-found: ignore
-
   style:
     name: TeX-Style
     runs-on: ubuntu-latest
