@@ -1,21 +1,21 @@
 status: success
-sha: 16a1b53aa2d47acb87da1d3b577d1717c5747fa0
+sha: 664c35356b5e819c81c14faf320b35afae86a8bd
 job: ts-bless
 
-=== Blessing core (luatex): contract-atomic-01 contract-keys-01 contract-nesting-01 contract-refs-01 ===
-Creating and copying contract-atomic-01.tlg
+=== Blessing core (luatex): exercises-01 exam-score-01 ===
+Creating and copying exercises-01.tlg
 This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
  restricted system commands enabled.
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
-(./contract-atomic-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+(./exercises-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
 Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
 Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty) (./tscore-api.sty) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
 For additional information on amsmath, use the `?' option.
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype-luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.cfg))) (./tscore-layout.sty) (./tscore-page.sty) (./tscore-frame.sty) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty) (./tscore-floats.sty) (./tscore-nav.sty) (./tsstyle-plain.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def)
-No file contract-atomic-01.aux.
+No file exercises-01.aux.
 
 START-TEST-LOG
 
@@ -26,34 +26,40 @@ Don't change this file in any respect.
 
 
 ============================================================
-TEST 1: atomic-rollback-on-bad-key
+TEST 1: exercises-choices-and-deferred
 ============================================================
 
+Overfull \hbox (17.63869pt too wide) in paragraph at lines 34--34
+ [][][][]  
+cols=4
+sols=1
+ans=2
 ============================================================
 
 
 END-TEST-LOG
 
 )
- 764 words of node memory still in use:
-   9 hlist, 2 vlist, 2 rule, 1 disc, 2 local_par, 12 glue, 7 kern, 3 penalty, 1 margin_kern, 15 glyph, 17 attribute, 52 glue_spec, 12 attribute_list, 1 write nodes
-   avail lists: 1:36,2:9,3:7,4:4,5:9,6:9,7:1,8:2,10:3,12:2
+(see the transcript file for additional information)
+ 3342 words of node memory still in use:
+   27 hlist, 2 vlist, 2 rule, 9 disc, 15 local_par, 4 math, 118 glue, 24 kern, 19 penalty, 7 margin_kern, 162 glyph, 109 attribute, 52 glue_spec, 67 attribute_list, 1 write nodes
+   avail lists: 1:37,2:7,3:1,4:1,5:2,7:1,8:4,10:3,12:2
 
 warning  (pdf backend): no pages of output.
-Transcript written on contract-atomic-01.log.
-Creating and copying contract-keys-01.tlg
+Transcript written on exercises-01.log.
+Creating and copying exam-score-01.tlg
 This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
  restricted system commands enabled.
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
-(./contract-keys-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+(./exam-score-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
 Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
 Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty) (./tscore-api.sty) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
 For additional information on amsmath, use the `?' option.
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype-luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.cfg))) (./tscore-layout.sty) (./tscore-page.sty) (./tscore-frame.sty) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty) (./tscore-floats.sty) (./tscore-nav.sty) (./tsstyle-plain.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def)
-No file contract-keys-01.aux.
+No file exam-score-01.aux.
 
 START-TEST-LOG
 
@@ -64,95 +70,19 @@ Don't change this file in any respect.
 
 
 ============================================================
-TEST 1: unknown-key-rejected
+TEST 1: exam-score-auto-sum
 ============================================================
 
-============================================================
-
-
-END-TEST-LOG
-
-)
- 826 words of node memory still in use:
-   9 hlist, 2 vlist, 2 rule, 2 disc, 2 local_par, 13 glue, 8 kern, 3 penalty, 2 margin_kern, 20 glyph, 17 attribute, 52 glue_spec, 12 attribute_list, 1 write nodes
-   avail lists: 1:36,2:9,3:6,4:3,5:8,6:10,7:1,8:2,10:3,12:2
-
-warning  (pdf backend): no pages of output.
-Transcript written on contract-keys-01.log.
-Creating and copying contract-nesting-01.tlg
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
- restricted system commands enabled.
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./contract-nesting-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
-Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
-Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty) (./tscore-api.sty) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
-For additional information on amsmath, use the `?' option.
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype-luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.cfg))) (./tscore-layout.sty) (./tscore-page.sty) (./tscore-frame.sty) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty) (./tscore-floats.sty) (./tscore-nav.sty) (./tsstyle-plain.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def)
-No file contract-nesting-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: nested-tx-isolated
-============================================================
-
+sum=10
 ============================================================
 
 
 END-TEST-LOG
 
 )
- 726 words of node memory still in use:
-   9 hlist, 2 vlist, 2 rule, 1 disc, 2 local_par, 12 glue, 5 kern, 3 penalty, 1 margin_kern, 11 glyph, 17 attribute, 52 glue_spec, 12 attribute_list, 1 write nodes
-   avail lists: 1:36,2:9,3:7,4:4,5:11,6:9,7:1,8:2,10:3,12:2
+ 2390 words of node memory still in use:
+   13 hlist, 2 vlist, 2 rule, 11 disc, 7 local_par, 62 glue, 19 kern, 8 penalty, 3 margin_kern, 138 glyph, 69 attribute, 52 glue_spec, 38 attribute_list, 1 write nodes
+   avail lists: 1:38,2:7,3:2,4:2,5:5,6:4,7:1,8:2,10:3,12:2
 
 warning  (pdf backend): no pages of output.
-Transcript written on contract-nesting-01.log.
-Creating and copying contract-refs-01.tlg
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
- restricted system commands enabled.
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./contract-refs-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
-Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
-Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty) (./tscore-api.sty) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
-For additional information on amsmath, use the `?' option.
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype-luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.cfg))) (./tscore-layout.sty) (./tscore-page.sty) (./tscore-frame.sty) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty) (./tscore-floats.sty) (./tscore-nav.sty) (./tsstyle-plain.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def)
-No file contract-refs-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: theorem-label-ref
-============================================================
-
-ref=\ref {thm:main}
-============================================================
-
-
-END-TEST-LOG
-
-)
- 904 words of node memory still in use:
-   9 hlist, 2 vlist, 2 rule, 3 disc, 2 local_par, 14 glue, 6 kern, 3 penalty, 2 margin_kern, 30 glyph, 17 attribute, 52 glue_spec, 12 attribute_list, 1 write nodes
-   avail lists: 1:36,2:9,3:7,4:3,5:10,6:9,7:1,8:2,10:3,12:2
-
-warning  (pdf backend): no pages of output.
-Transcript written on contract-refs-01.log.
+Transcript written on exam-score-01.log.
