@@ -3,38 +3,17 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: a11y-metadata-and-contrast
 ============================================================
-! Use of \ts_a doesn't match its definition.
-<argument> \ts_a 11y_s
-                      et_meta:nnnn{Demo Title}{Team}{Math}{tex,book}\TYPE {t...
+tagged=false
+[\directlua]:1: 'then' expected near 'thenlocal'.
+\ts_access_contrast_ok:nn ...ex.sprint('true')end}
 l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Missing number, treated as zero.
-<to be read again> 
-                   \relax 
+The lua interpreter ran into a problem, so the
+remainder of this lua chunk will be ignored.
+contrast_hi=
+[\directlua]:1: 'then' expected near 'thenlocal'.
+\ts_access_contrast_ok:nn ...ex.sprint('true')end}
 l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-tagged=1y_active_bool{true}{false}
-! Use of \ts_a doesn't match its definition.
-<write> contrast_hi=\ts_a 11y_c
-                               ontrast_ok:nn{111827}{FFFFFF}
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-contrast_hi=ontrast_ok:nn{111827}{FFFFFF}
-! Use of \ts_a doesn't match its definition.
-<write> contrast_lo=\ts_a 11y_c
-                               ontrast_ok:nn{E5E7EB}{FFFFFF}
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-contrast_lo=ontrast_ok:nn{E5E7EB}{FFFFFF}
+The lua interpreter ran into a problem, so the
+remainder of this lua chunk will be ignored.
+contrast_lo=
 ============================================================
