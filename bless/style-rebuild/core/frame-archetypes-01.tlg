@@ -1,0 +1,42 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: frame-six-archetypes-and-icons
+============================================================
+[\directlua]:1: 'do' expected near 'dof'.
+<argument> ...= 2.5}, 0, 0, 200, 40, "single")end}
+                                                  \ts_frame_icon:n {check}\t...
+l. ...}
+The lua interpreter ran into a problem, so the
+remainder of this lua chunk will be ignored.
+[\directlua]:1: 'then' expected near 'thenlocal'.
+\ts_frame_icon:n ...nl("log", "tsicon #1") endend}
+l. ...}
+The lua interpreter ran into a problem, so the
+remainder of this lua chunk will be ignored.
+[\directlua]:1: 'then' expected near 'thenlocal'.
+\ts_frame_icon:n ...nl("log", "tsicon #1") endend}
+l. ...}
+The lua interpreter ran into a problem, so the
+remainder of this lua chunk will be ignored.
+[\directlua]:1: 'then' expected near 'thenlocal'.
+\ts_frame_icon:n ...nl("log", "tsicon #1") endend}
+l. ...}
+The lua interpreter ran into a problem, so the
+remainder of this lua chunk will be ignored.
+[\directlua]:1: 'then' expected near 'thenlocal'.
+\ts_frame_icon:n ...nl("log", "tsicon #1") endend}
+l. ...}
+The lua interpreter ran into a problem, so the
+remainder of this lua chunk will be ignored.
+[\directlua]:1: 'then' expected near 'thenlocal'.
+\ts_frame_icon:n ...nl("log", "tsicon #1") endend}
+l. ...}
+The lua interpreter ran into a problem, so the
+remainder of this lua chunk will be ignored.
+[\directlua]:1: 'then' expected near 'thenlocal'.
+\ts_frame_icon:n ...nl("log", "tsicon #1") endend}
+l. ...}
+The lua interpreter ran into a problem, so the
+remainder of this lua chunk will be ignored.
+============================================================

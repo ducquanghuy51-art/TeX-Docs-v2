@@ -1,0 +1,25 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: frame-nest-two-levels
+============================================================
+d0=0
+[\directlua]:1: 'then' expected near 'thenf'.
+\ts_frame_begin:nn ... 0.55, accent_bp = 2.5})end}
+                                                  \tl_if_blank:nF {#2}{\noin...
+l. ...}
+The lua interpreter ran into a problem, so the
+remainder of this lua chunk will be ignored.
+d1=1
+[\directlua]:1: 'then' expected near 'thenf'.
+\ts_frame_begin:nn ... 0.55, accent_bp = 2.5})end}
+                                                  \tl_if_blank:nF {#2}{\noin...
+l. ...}
+The lua interpreter ran into a problem, so the
+remainder of this lua chunk will be ignored.
+d2=2
+Lua-only attribute ts_frame_outer = ...
+Lua-only attribute ts_frame_inner = ...
+d1b=1
+d0b=0
+============================================================

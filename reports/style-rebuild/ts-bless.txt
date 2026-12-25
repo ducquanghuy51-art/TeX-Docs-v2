@@ -1,21 +1,21 @@
 status: success
-sha: bb3afc7d9e5cb0fa282ddcd8e09feec755dd9da0
+sha: 748b99fb94a2bbd810a6a87c100c88422be56c20
 job: ts-bless
 
-=== Blessing core (luatex): page-chrome-01 ===
-Creating and copying page-chrome-01.tlg
+=== Blessing core (luatex): frame-archetypes-01 frame-break-01 frame-nest-01 ===
+Creating and copying frame-archetypes-01.tlg
 This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
  restricted system commands enabled.
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
-(./page-chrome-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+(./frame-archetypes-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
 Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
 Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty) (./tscore-api.sty) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
 For additional information on amsmath, use the `?' option.
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype-luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.cfg))) (./tscore-layout.sty) (./tscore-page.sty) (./tscore-frame.sty) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty) (./tscore-floats.sty) (./tscore-nav.sty) (./tsstyle-plain.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def)
-No file page-chrome-01.aux.
+No file frame-archetypes-01.aux.
 
 START-TEST-LOG
 
@@ -26,12 +26,81 @@ Don't change this file in any respect.
 
 
 ============================================================
-TEST 1: page-chrome-and-empty
+TEST 1: frame-six-archetypes-and-icons
 ============================================================
-hdr=clean-rule
-ftr=outer-folio
-hdr2=edge-bar
-ftr2=centered-folio
+[\directlua]:1: 'do' expected near 'dof'.
+<argument> ...= 2.5}, 0, 0, 200, 40, "single")end}
+                                                  \ts_frame_icon:n {check}\t...
+l.35 }
+      
+[\directlua]:1: 'then' expected near 'thenlocal'.
+\ts_frame_icon:n ...nl("log", "tsicon #1") endend}
+                                                  
+l.35 }
+      
+[\directlua]:1: 'then' expected near 'thenlocal'.
+\ts_frame_icon:n ...nl("log", "tsicon #1") endend}
+                                                  
+l.35 }
+      
+[\directlua]:1: 'then' expected near 'thenlocal'.
+\ts_frame_icon:n ...nl("log", "tsicon #1") endend}
+                                                  
+l.35 }
+      
+[\directlua]:1: 'then' expected near 'thenlocal'.
+\ts_frame_icon:n ...nl("log", "tsicon #1") endend}
+                                                  
+l.35 }
+      
+[\directlua]:1: 'then' expected near 'thenlocal'.
+\ts_frame_icon:n ...nl("log", "tsicon #1") endend}
+                                                  
+l.35 }
+      
+[\directlua]:1: 'then' expected near 'thenlocal'.
+\ts_frame_icon:n ...nl("log", "tsicon #1") endend}
+                                                  
+l.35 }
+      
+============================================================
+
+
+END-TEST-LOG
+
+)
+(see the transcript file for additional information)
+ 484 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 6 attribute, 52 glue_spec, 6 attribute_list, 1 write nodes
+   avail lists: 1:36,2:26,3:9,4:5,5:12,6:11,7:4,8:2,9:2,10:3,11:1,12:2
+
+warning  (pdf backend): no pages of output.
+Transcript written on frame-archetypes-01.log.
+Creating and copying frame-break-01.tlg
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+ restricted system commands enabled.
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./frame-break-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty) (./tscore-api.sty) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype-luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.cfg))) (./tscore-layout.sty) (./tscore-page.sty) (./tscore-frame.sty) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty) (./tscore-floats.sty) (./tscore-nav.sty) (./tsstyle-plain.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def)
+No file frame-break-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: frame-break-three-slices
+============================================================
 
 ============================================================
 
@@ -44,5 +113,58 @@ END-TEST-LOG
    avail lists: 1:36,2:26,3:9,4:5,5:12,6:11,7:4,8:2,9:2,10:3,11:1,12:2
 
 warning  (pdf backend): no pages of output.
-! error:  (pdf backend): already written content discarded, no output file produced.
-!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on frame-break-01.log.
+Creating and copying frame-nest-01.tlg
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+ restricted system commands enabled.
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./frame-nest-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty) (./tscore-api.sty) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype-luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.cfg))) (./tscore-layout.sty) (./tscore-page.sty) (./tscore-frame.sty) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty) (./tscore-floats.sty) (./tscore-nav.sty) (./tsstyle-plain.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def)
+No file frame-nest-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: frame-nest-two-levels
+============================================================
+d0=0
+[\directlua]:1: 'then' expected near 'thenf'.
+\ts_frame_begin:nn ... 0.55, accent_bp = 2.5})end}
+                                                  \tl_if_blank:nF {#2}{\noin...
+l.22 }
+      
+d1=1
+[\directlua]:1: 'then' expected near 'thenf'.
+\ts_frame_begin:nn ... 0.55, accent_bp = 2.5})end}
+                                                  \tl_if_blank:nF {#2}{\noin...
+l.22 }
+      
+d2=2
+
+d1b=1
+d0b=0
+============================================================
+
+
+END-TEST-LOG
+
+)
+(see the transcript file for additional information)
+ 755 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 disc, 2 local_par, 13 glue, 6 kern, 4 penalty, 2 margin_kern, 14 glyph, 14 attribute, 52 glue_spec, 14 attribute_list, 1 write nodes
+   avail lists: 1:36,2:10,3:6,4:3,5:10,6:9,7:1,8:2,10:3,12:2
+
+warning  (pdf backend): no pages of output.
+Transcript written on frame-nest-01.log.
