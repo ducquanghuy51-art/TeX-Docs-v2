@@ -69,9 +69,8 @@
     }
   }
 \directlua{
-  local f = kpse.find_file('tscolor.lua', 'lua')
-    or kpse.find_file('tscolor.lua', 'tex');
-  if f then dofile(f) end
+  local f = kpse.find_file('tscolor.lua') or 'tscolor.lua';
+  dofile(f)
 }
 \ts_token_set_color:nn { surface.canvas } { #FFFFFF }
 \ts_token_set_color:nn { surface.subtle } { #F4F6F9 }

@@ -14,9 +14,8 @@
 \ProvidesExplPackage{tscore-margin}{@DATE@}{@VERSION@}{Margin notes and Cornell layout}
 
 \directlua{
-  local f = kpse.find_file("tsmargin.lua", "lua")
-    or kpse.find_file("tsmargin.lua", "tex");
-  if f then dofile(f) end
+  local f = kpse.find_file("tsmargin.lua") or "tsmargin.lua";
+  dofile(f)
 }
 %</code>
 %    \end{macrocode}

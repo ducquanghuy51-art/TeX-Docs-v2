@@ -92,10 +92,12 @@ if usescore then
 else
   local plaindir = maindir .. "/styles/plain"
   function checkinit_hook()
-    local err = cp("*.lua", unpackdir, testdir)
-    if err ~= 0 then return err end
+    if direxists(sourcefiledir .. "/lua") then
+      local err = cp("*.lua", sourcefiledir .. "/lua", testdir)
+      if err ~= 0 then return err end
+    end
     if direxists(plaindir .. "/build/unpacked") then
-      err = cp("*.sty", plaindir .. "/build/unpacked", testdir)
+      local err = cp("*.sty", plaindir .. "/build/unpacked", testdir)
       if err ~= 0 then return err end
     end
     return 0

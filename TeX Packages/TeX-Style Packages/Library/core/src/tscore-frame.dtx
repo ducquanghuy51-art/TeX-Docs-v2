@@ -14,12 +14,10 @@
 \ProvidesExplPackage{tscore-frame}{@DATE@}{@VERSION@}{PDF vector frame engine bridge}
 
 \directlua{
-  local f = kpse.find_file("tsstate.lua", "lua")
-    or kpse.find_file("tsstate.lua", "tex");
-  if f then dofile(f) end
-  local g = kpse.find_file("tsframe.lua", "lua")
-    or kpse.find_file("tsframe.lua", "tex");
-  if g then dofile(g) end
+  local f = kpse.find_file("tsstate.lua") or "tsstate.lua";
+  dofile(f)
+  local g = kpse.find_file("tsframe.lua") or "tsframe.lua";
+  dofile(g)
 }
 \cs_new_protected:Npn \ts_frame_role_config:nn #1#2 { }
 %</code>

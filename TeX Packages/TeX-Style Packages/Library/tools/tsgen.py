@@ -575,9 +575,8 @@ def gen_tscore_tokens_dtx(tokens: dict) -> str:
         "    }",
         "  }",
         "\\directlua{",
-        "  local f = kpse.find_file('tscolor.lua', 'lua')",
-        "    or kpse.find_file('tscolor.lua', 'tex');",
-        "  if f then dofile(f) end",
+        "  local f = kpse.find_file('tscolor.lua') or 'tscolor.lua';",
+        "  dofile(f)",
         "}",
     ]
     for tname, tspec in tokens.get("tokens", {}).items():
@@ -621,7 +620,7 @@ def gen_tscore_api_dtx(keys: dict, components: dict) -> str:
         for k in ckeys:
             kdef = key_defs.get(k, {})
             lines.append(
-                f"    {k} .code:n = {{ \\ts_key_set:nn {{ {k} }} {{##1}} }},"
+                f"    {k} .code:n = {{ \\ts_key_set:nn {{ {k} }} {{#1}} }},"
             )
             _ = kdef
         lines.append(
