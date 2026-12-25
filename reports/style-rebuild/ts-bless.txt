@@ -1,8 +1,68 @@
 status: success
-sha: 1311f332a851c6061432704dfea4cb46f041a923
+sha: b0ff91f41a24205a8620643e9045b09cac5c89b4
 job: ts-bless
 
 === IMAGES plain ===
 FAIL: [T7] plain/conformance: default compile failed (rc=1)
+Inserting `luaotfload.aux.set_font_index' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.patch_cambria_domh' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.fixup_fontdata' in `luaotfload.patch_font_unsafe'.
+Inserting `luaotfload.aux.set_capheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_xheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.rewrite_fontname' in `luaotfload.patch_font'.
+Inserting `tracingstacklevels' in `input_level_string'.
+
+! LaTeX Error: File `tsbook.cls' not found.
+
+Type X to quit or <RETURN> to proceed,
+or enter new name. (Default extension: cls)
+
+Enter file name: 
+! Emergency stop.
+<read *> 
+         
+l.3 \BookSetup
+              { title = {Conformance Test}, author = {TeX-Style v2}, year = {2026} }
+
+Here is how much of LuaTeX's memory you used:
+ 24 strings out of 475423
+ 100000,662416 words of node,token memory allocated
+ 301 words of node memory still in use:
+   1 hlist, 1 dir, 3 kern, 1 glyph, 1 attribute, 39 glue_spec, 1 attribute_list nodes
+   avail lists: 2:10,3:3,4:1
+ 23226 multiletter control sequences out of 65536+600000
+ 14 fonts using 591679 bytes
+ 19i,0n,29p,122b,17s stack positions out of 10000i,1000n,20000p,200000b,200000s
+!  ==> Fatal error occurred, no output PDF file produced!
 FAIL: [T7] plain/showcase: default compile failed (rc=1)
+Inserting `luaotfload.aux.set_font_index' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.patch_cambria_domh' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.fixup_fontdata' in `luaotfload.patch_font_unsafe'.
+Inserting `luaotfload.aux.set_capheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_xheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.rewrite_fontname' in `luaotfload.patch_font'.
+Inserting `tracingstacklevels' in `input_level_string'.
+
+! LaTeX Error: File `tsbook.cls' not found.
+
+Type X to quit or <RETURN> to proceed,
+or enter new name. (Default extension: cls)
+
+Enter file name: 
+! Emergency stop.
+<read *> 
+         
+l.2 \BookSetup
+              {
+
+Here is how much of LuaTeX's memory you used:
+ 24 strings out of 475423
+ 100000,662416 words of node,token memory allocated
+ 301 words of node memory still in use:
+   1 hlist, 1 dir, 3 kern, 1 glyph, 1 attribute, 39 glue_spec, 1 attribute_list nodes
+   avail lists: 2:10,3:3,4:1
+ 23226 multiletter control sequences out of 65536+600000
+ 14 fonts using 591679 bytes
+ 19i,0n,29p,63b,17s stack positions out of 10000i,1000n,20000p,200000b,200000s
+!  ==> Fatal error occurred, no output PDF file produced!
 IMAGES_FAILED=plain
