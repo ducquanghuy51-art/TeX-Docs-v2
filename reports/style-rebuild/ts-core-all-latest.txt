@@ -1,36 +1,5 @@
-status: failure
-sha: ea958d6b9ee6694f8562b9f9a4f724b36267ae75
+status: success
+sha: 648f16a38751e68ca95d8a8418a76c6dd36b2b75
 job: ts-core-all-latest
 
-FAIL: unit core (check -e luatex): exit 1
-Running checks on
-  a11y-ua2-01 (1/22)
-  blocks-01 (2/22)
-  compute-bridge-01 (3/22)
-  contract-atomic-01 (4/22)
-  contract-keys-01 (5/22)
-  contract-nesting-01 (6/22)
-  contract-refs-01 (7/22)
-  exam-score-01 (8/22)
-  exercises-01 (9/22)
-  floats-nav-01 (10/22)
-          --> failed
-
-  frame-archetypes-01 (11/22)
-  frame-break-01 (12/22)
-  frame-nest-01 (13/22)
-  headings-01 (14/22)
-  lang-fonts-01 (15/22)
-  layout-page-01 (16/22)
-  lua-color-01 (17/22)
-  lua-state-01 (18/22)
-  margin-01 (19/22)
-  msg-01 (20/22)
-  page-chrome-01 (21/22)
-  qr-01 (22/22)
-
-  Check failed with difference files
-  - ../build/test/floats-nav-01.luatex.diff
-
-
-
+full (core, all): OK
