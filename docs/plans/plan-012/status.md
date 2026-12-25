@@ -23,7 +23,7 @@ Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`
 | R1-06 | R0-07 | H | xong | style-rebuild | 27985aee | `core/src/lua/tsqrcode.lua` (QR vector PDF thuần Lua trên GF(2^8)) |
 | R1-07 | R1-01, R1-02, R1-03, R1-04, R1-05, R1-06 | H | xong | style-rebuild | ce7ea38e | Khung nạp `core/` + `styles/plain/style.toml` + 8/8 test `.lvt`/`.tlg` xanh CI (`ts-full` 32s) |
 | R1-08 | R1-07 | H | xong | style-rebuild | fbe79315 | `tscore-lang.dtx` & `tscore-fonts.dtx` (9/9 preset phông TeX Live xanh CI, `ts-full` 57s) |
-| R1-09 | R1-08 | H | chưa làm | | | `tscore-layout.dtx` & `tscore-page.dtx` (4 khổ giấy, 3 mặt trang, 5 chrome) |
+| R1-09 | R1-08 | H | xong | style-rebuild | c38af6f7 | `tscore-layout.dtx` & `tscore-page.dtx` (11/11 test `core/` xanh CI, `ts-full` 54s) |
 | R1-10 | R1-09 | H | chưa làm | | | `tscore-frame.dtx` + test ngắt 3 trang, lồng 2 cấp, 6 icon vector |
 | R1-11 | R1-10 | M | chưa làm | | | `tscore-headings.dtx` (2 khuôn Phần, 6 khuôn Chương, 5 khuôn Mục bằng `l3coffins`) |
 | R1-12 | R1-10 | H | chưa làm | | | `tscore-blocks.dtx` (9 thành phần lý thuyết & phương pháp) |
