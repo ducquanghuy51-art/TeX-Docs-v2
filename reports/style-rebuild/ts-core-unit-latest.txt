@@ -1,54 +1,5 @@
-status: failure
-sha: eef004cfe9c0b9bd242656d1e5ffa5a53d366a01
+status: success
+sha: ce7ea38e88ffc867f88cdcd965636800a6ab1128
 job: ts-core-unit-latest
 
-FAIL: unit core (check -e luatex): exit 1
-Running checks on
-  contract-atomic-01 (1/8)
-Error: failed to find any reference or expectation file for contract-atomic-01!
-
-
-FAIL: unit core (doc): exit 1
-Typesetting tscore-fonts
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
- restricted \write18 enabled.
-entering extended mode
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./tscore-fonts.dtx
-
-LaTeX Warning: You have requested file `',
-               but the file provides `tscore-fonts'.
-
-
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath
-/amsmath.sty
-For additional information on amsmath, use the `?' option.
-
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath
-/amstext.sty
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath
-/amsgen.sty))
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath
-/amsbsy.sty)
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath
-/amsopn.sty))
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspe
-c/fontspec.sty
-
-! Fatal Package fontspec Error: The fontspec package requires either XeTeX or
-(fontspec)                      LuaTeX.
-(fontspec)                      
-(fontspec)                      You must change your typesetting engine to,
-(fontspec)                      e.g., "xelatex" or "lualatex" instead of
-(fontspec)                      "latex" or "pdflatex".
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.100 \msg_fatal:nn {fontspec} {cannot-use-pdftex}
-                                                  
-
- ! Compilation failed
-
-
+full (core, unit): OK
