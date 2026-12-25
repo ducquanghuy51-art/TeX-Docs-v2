@@ -11,11 +11,12 @@
 \TEST{lua-color-wcag-and-cmyk}{
   \directlua{
     local c = tsbook.color
-    local cr = c.contrast_ratio("\#111827", "\#FFFFFF")
-    local pr = c.project("\#111827", "print", "color", "ink.primary")
-    local dk = c.project("\#1D4ED8", "screen", "dark", "accent.primary")
-    tex.print(string.format("cr=%.2f print=%s dark_ok=%s",
-      cr, pr.fill_op, tostring(dk.fill_op ~= "")))
+    local H = string.char(35)
+    local cr = c.contrast_ratio(H .. "111827", H .. "FFFFFF")
+    local pr = c.project(H .. "111827", "print", "color", "ink.primary")
+    local dk = c.project(H .. "1D4ED8", "screen", "dark", "accent.primary")
+    texio.write_nl("log", "cr=" .. string.format(string.char(37) .. ".2f", cr)
+      .. " print=" .. pr.fill_op .. " dark_ok=" .. tostring(dk.fill_op ~= ""))
   }
 }
 \END

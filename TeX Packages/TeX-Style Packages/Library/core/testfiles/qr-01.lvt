@@ -14,8 +14,8 @@
     local m1, n1, v1 = q.encode("https://tex-docs")
     local m2, n2, v2 = q.encode(string.rep("A", 20))
     local ok = (m1[1][1] == 1 and m1[1][7] == 1 and m1[4][4] == 1)
-    tex.print(string.format("v1=%d n1=%d v2=%d n2=%d finder=%s",
-      v1, n1, v2, n2, tostring(ok)))
+    texio.write_nl("log", "v1=" .. v1 .. " n1=" .. n1
+      .. " v2=" .. v2 .. " n2=" .. n2 .. " finder=" .. tostring(ok))
   }
 }
 \END

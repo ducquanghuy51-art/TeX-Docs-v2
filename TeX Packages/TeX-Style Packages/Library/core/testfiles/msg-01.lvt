@@ -8,10 +8,10 @@
 \BookSetup{ on-error = warning }
 \begin{document}
 \START
+\ExplSyntaxOn
 \TEST{msg-warning-mode}{
-  \ExplSyntaxOn
   \ts_msg_error:nnn { unknown-token } { demo.token } { }
-  \ExplSyntaxOff
   \TYPE{msg-ok}
 }
+\ExplSyntaxOff
 \END
