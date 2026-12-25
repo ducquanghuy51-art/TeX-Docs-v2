@@ -4,4 +4,6 @@ Don't change this file in any respect.
 TEST 1: atomic-rollback-on-bad-key
 ============================================================
 Package tsbook Info: Unknown key '\l_keys_key_str ' on component 'BookConcept'.
+Lua-only attribute ts_frame_outer = ...
+Lua-only attribute ts_frame_inner = ...
 ============================================================
