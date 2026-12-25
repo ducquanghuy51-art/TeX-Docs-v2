@@ -51,11 +51,11 @@
   {
     \directlua{
       local~c~=~tsbook~and~tsbook.color;
-      if~c~then
-        local~cr~=~c.contrast_ratio('#1',~'#2');
-        if~cr~>=~4.5~then~tex.sprint('true')~else~tex.sprint('false')~end
-      else
-        tex.sprint('true')
+      if~c~then~
+        local~cr~=~c.contrast_ratio('#1',~'#2');~
+        if~cr~>=~4.5~then~tex.sprint('true')~else~tex.sprint('false')~end~
+      else~
+        tex.sprint('true')~
       end
     }
   }
