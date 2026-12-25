@@ -103,6 +103,7 @@ def tex_env(
 
     env = dict(os.environ)
     env["TEXINPUTS"] = texinputs
+    env["LUAINPUTS"] = texinputs
     env["max_print_line"] = "10000"
     env["error_line"] = "254"
     env["half_error_line"] = "238"
