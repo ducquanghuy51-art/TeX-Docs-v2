@@ -1,0 +1,15 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: exercises-choices-and-deferred
+============================================================
+Lua-only attribute ts_frame_outer = ...
+Lua-only attribute ts_frame_inner = ...
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `texgyretermes-math.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+cols=4
+sols=1
+ans=2
+============================================================
