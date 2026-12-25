@@ -1,0 +1,34 @@
+% Test for tscore-margin and tsmargin.lua; messages raised here: none
+\input{regression-test.tex}
+\documentclass[style=plain, lang=en]{tsbook}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\BookSetup{ on-error = warning }
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST{margin-solver-five-notes}{
+  \BookMarginNote[title={M1}]{First}
+  \BookCue[badge={Q1}]{Prompt}
+  \BookFlashcard[title={Card}]{Front}{Back}
+  \BookWriteSpace[lines=3, grid=dots]
+  \directlua{
+    local~m~=~tsbook.margin~or~dofile(kpse.find_file("tsmargin.lua")~or~"tsmargin.lua");~
+    local~items~=~{
+      { y0~=~100,~height~=~25 },~
+      { y0~=~100,~height~=~25 },~
+      { y0~=~100,~height~=~25 },~
+      { y0~=~100,~height~=~25 },~
+      { y0~=~100,~height~=~25 }
+    };~
+    local~placed,~ov~=~m.solve_1d(items,~100,~5);~
+    local~function~cnt(t)~local~n=0~for~_~in~pairs(t)~do~n=n+1~end~return~n~end~
+    texio.write_nl("log",~"placed="..cnt(placed).."~ov="..cnt(ov))
+  }
+  \TYPE{notes=\ts_margin_note_count:}
+  \TYPE{cues=\ts_margin_cue_count:}
+}
+\ExplSyntaxOff
+\END

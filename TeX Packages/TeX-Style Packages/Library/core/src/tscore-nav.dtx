@@ -3,7 +3,7 @@
 % \fi
 %
 % \begin{documentation}
-% \section{tscore-nav: Frontmatter, contents, glossary and setup}
+% \section{tscore-nav: Frontmatter and setup}
 % \end{documentation}
 %
 % \begin{implementation}
@@ -14,6 +14,24 @@
 \ProvidesExplPackage{tscore-nav}{@DATE@}{@VERSION@}{Frontmatter and setup}
 
 \tl_new:N \l_@@_tmp_tl
+\tl_new:N \g_@@_title_tl
+\tl_new:N \g_@@_author_tl
+\tl_new:N \g_@@_sub_tl
+\tl_new:N \g_@@_pub_tl
+\tl_new:N \g_@@_year_tl
+\tl_new:N \l_@@_en_tl
+\tl_new:N \l_@@_def_tl
+\tl_new:N \l_@@_items_tl
+\seq_new:N \g_@@_terms_seq
+\int_new:N \g_@@_term_int
+
+\cs_new_protected:Npn \@@_read_opt:nN #1#2
+  {
+    \ts_key_if_given:nTF {#1}
+      { \ts_key_get:nN {#1} #2 }
+      { \tl_clear:N #2 }
+  }
+
 \cs_new_protected:Npn \ts_nav_setup:
   {
     \ts_key_if_given:nT { on-error }
@@ -21,7 +39,110 @@
         \ts_key_get:nN { on-error } \l_@@_tmp_tl
         \exp_args:NV \ts_msg_set_mode:n \l_@@_tmp_tl
       }
+    \ts_key_if_given:nT { title }
+      {
+        \ts_key_get:nN { title } \l_@@_tmp_tl
+        \tl_gset_eq:NN \g_@@_title_tl \l_@@_tmp_tl
+      }
+    \ts_key_if_given:nT { author }
+      {
+        \ts_key_get:nN { author } \l_@@_tmp_tl
+        \tl_gset_eq:NN \g_@@_author_tl \l_@@_tmp_tl
+      }
+    \ts_key_if_given:nT { subtitle }
+      {
+        \ts_key_get:nN { subtitle } \l_@@_tmp_tl
+        \tl_gset_eq:NN \g_@@_sub_tl \l_@@_tmp_tl
+      }
+    \ts_key_if_given:nT { publisher }
+      {
+        \ts_key_get:nN { publisher } \l_@@_tmp_tl
+        \tl_gset_eq:NN \g_@@_pub_tl \l_@@_tmp_tl
+      }
+    \ts_key_if_given:nT { year }
+      {
+        \ts_key_get:nN { year } \l_@@_tmp_tl
+        \tl_gset_eq:NN \g_@@_year_tl \l_@@_tmp_tl
+      }
   }
+
+\cs_new_protected:Npn \ts_nav_cover:
+  {
+    \@@_read_opt:nN { tagline } \l_@@_tmp_tl
+    \par\noindent\textbf{\LARGE \g_@@_title_tl}\par
+    \tl_if_empty:NF \l_@@_tmp_tl { \noindent\l_@@_tmp_tl\par }
+  }
+
+\cs_new_protected:Npn \ts_nav_titlepage:
+  {
+    \par\noindent\textbf{\Large \g_@@_title_tl}\par
+    \tl_if_empty:NF \g_@@_sub_tl { \noindent\g_@@_sub_tl\par }
+    \tl_if_empty:NF \g_@@_author_tl { \noindent\g_@@_author_tl\par }
+  }
+
+\cs_new_protected:Npn \ts_nav_frontmatter_begin:
+  { \pagenumbering{roman} }
+\cs_new_protected:Npn \ts_nav_frontmatter_end:
+  { \pagenumbering{arabic} }
+
+\cs_new_protected:Npn \ts_nav_backcover:
+  {
+    \@@_read_opt:nN { summary } \l_@@_tmp_tl
+    \tl_if_empty:NF \l_@@_tmp_tl { \par\noindent\l_@@_tmp_tl\par }
+  }
+
+\cs_new_protected:Npn \ts_nav_checklist:
+  {
+    \@@_read_opt:nN { items } \l_@@_items_tl
+    \@@_read_opt:nN { title } \l_@@_tmp_tl
+    \ts_frame_begin:nn { summary }
+      {
+        \tl_if_empty:NTF \l_@@_tmp_tl
+          { \ts_lang_label:n { checklist } }
+          { \l_@@_tmp_tl }
+      }
+    \clist_map_inline:Vn \l_@@_items_tl { \par\noindent [~]~##1 }
+    \ts_frame_end:
+  }
+
+\cs_new_protected:Npn \ts_nav_contents:
+  {
+    \par\noindent\textbf{ \ts_lang_label:n { contents } }\par
+  }
+
+\cs_new_protected:Npn \ts_nav_term:n #1
+  {
+    \int_gincr:N \g_@@_term_int
+    \@@_read_opt:nN { en } \l_@@_en_tl
+    \@@_read_opt:nN { def } \l_@@_def_tl
+    \seq_gput_right:Ne \g_@@_terms_seq { #1 }
+    \directlua{
+      local~s~=~tsbook~and~tsbook.state;~
+      if~s~then~
+        s.record_term({
+          term~=~"#1",~en~=~"\tl_use:N \l_@@_en_tl",~
+          def~=~"\tl_use:N \l_@@_def_tl",~pages~=~{ tex.count[0] }
+        })~
+      end
+    }
+    \textbf{#1}
+  }
+
+\cs_new_protected:Npn \ts_nav_glossary:
+  {
+    \par\noindent\textbf{ \ts_lang_label:n { glossary } }\par
+    \seq_map_inline:Nn \g_@@_terms_seq { \noindent ##1\par }
+  }
+
+\cs_new_protected:Npn \ts_nav_index:
+  {
+    \par\noindent\textbf{ \ts_lang_label:n { index } }\par
+    \seq_map_inline:Nn \g_@@_terms_seq { \noindent ##1\par }
+  }
+
+\cs_new:Npn \ts_nav_term_count: { \int_use:N \g_@@_term_int }
+\cs_new:Npn \ts_nav_title: { \tl_use:N \g_@@_title_tl }
+
 %</code>
 %    \end{macrocode}
 % \end{implementation}
