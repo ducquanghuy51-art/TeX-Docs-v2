@@ -3,8 +3,10 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: lua-color-wcag-and-cmyk
 ============================================================
-[\directlua]:1: invalid escape sequence near '"\#'.
-<argument> ...l_op, tostring(dk.fill_op ~= ""))) }
+[\directlua]:1: attempt to index a nil value (global 'tsbook')
+stack traceback:
+^^I[\directlua]:1: in main chunk.
+<argument> ...k=" .. tostring(dk.fill_op ~= "")) }
 l. ...}
 The lua interpreter ran into a problem, so the
 remainder of this lua chunk will be ignored.

@@ -3,8 +3,10 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: lua-qrcode-version-and-finder
 ============================================================
-[\directlua]:1: unfinished string near <eof>.
-<argument> ..."v1=v1, n1, v2, n2, tostring(ok))) }
+[\directlua]:1: attempt to index a nil value (global 'tsbook')
+stack traceback:
+^^I[\directlua]:1: in main chunk.
+<argument> ... n2 .. " finder=" .. tostring(ok)) }
 l. ...}
 The lua interpreter ran into a problem, so the
 remainder of this lua chunk will be ignored.

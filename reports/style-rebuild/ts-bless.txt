@@ -1,7 +1,12 @@
 status: success
-sha: ee64d7d623d49bda68231b0aeb277d3162a27e3e
+sha: d74f8eba460c5828bf33c1ddfbf337f1bb088b11
 job: ts-bless
 
+ ...                                              
+                                                  
+l.8 \BookSetup{ o
+                 n-error = warning }
+No file qr-01.aux.
 
 START-TEST-LOG
 
@@ -14,8 +19,10 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: lua-qrcode-version-and-finder
 ============================================================
-[\directlua]:1: unfinished string near <eof>.
-<argument> ..."v1=v1, n1, v2, n2, tostring(ok))) }
+[\directlua]:1: attempt to index a nil value (global 'tsbook')
+stack traceback:
+	[\directlua]:1: in main chunk.
+<argument> ... n2 .. " finder=" .. tostring(ok)) }
                                                    
 l.20 }
       
@@ -373,22 +380,15 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: msg-warning-mode
 ============================================================
-! Undefined control sequence.
-<argument>  \ExplSyntaxOn \ts 
-                              _msg_error:nnn { unknown-token } { demo.token ...
-l.16 }
-      
-! Missing $ inserted.
-<inserted text> 
-                $
-l.16 }
+
+! Package tsbook Error: Unknown token referenced: 'demo.token'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.15 }
       
 msg-ok
-! Missing $ inserted.
-<inserted text> 
-                $
-l.16 }
-      
 ============================================================
 
 
@@ -396,9 +396,9 @@ END-TEST-LOG
 
 )
 (see the transcript file for additional information)
- 1164 words of node memory still in use:
-   14 hlist, 2 vlist, 2 rule, 2 disc, 1 local_par, 2 math, 13 glue, 20 kern, 2 penalty, 54 glyph, 14 attribute, 52 glue_spec, 14 attribute_list, 1 write nodes
-   avail lists: 1:36,2:10,3:38,4:5,5:2,6:11,7:1,8:38,10:3,12:2
+ 721 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 2 disc, 1 local_par, 7 glue, 7 kern, 1 penalty, 19 glyph, 9 attribute, 52 glue_spec, 9 attribute_list, 1 write nodes
+   avail lists: 1:36,2:20,3:8,4:5,5:10,6:11,7:1,8:2,9:1,10:3,12:2
 
 warning  (pdf backend): no pages of output.
 Transcript written on msg-01.log.
