@@ -1,5 +1,5 @@
 status: success
-sha: f4117aa5a85714194178e1b29999737d8f952fec
+sha: f002f9071f4cabb337c5ee833694ecd1a983e632
 job: ts-bless
 
 === IMAGES plain ===
@@ -7,7 +7,6 @@ TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
 TeX Packages/TeX-Style Packages/Library/build/local/tsstyle-plain.sty
 TeX Packages/TeX-Style Packages/Library/build/unpacked/tsstyle-plain.sty
 FAIL: [T7] plain/conformance: default compile failed (rc=1)
-Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `texgyretermes-regular.otf' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
@@ -21,19 +20,20 @@ Lua-only attribute ts_frame_outer = 4
 Lua-only attribute ts_frame_inner = 5 [2
 
 ]
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Unknown fp word SampleBookScore.
-l.71 \BookScore{Sample BookScore}
-                                 
+tsgrid ruled
+! Undefined control sequence.
+\ts_nav_checklist: ...pt:nN {items}\l__ts_nav_items_tl \__ts_nav_read_opt:nN {title}\l__ts_nav_tmp_tl \ts_frame_begin:nn {summary}{\tl_if_empty:NTF \l__ts_nav_tmp_tl {\ts_lang_label:n {checklist}}{\l__ts_nav_tmp_tl }}\clist_map_inline:Vn 
+                                                                                                                                                                                                                                              \l__ts_nav_it...
+l.91 \BookTerm
+              {Sample BookTerm}
 
 Here is how much of LuaTeX's memory you used:
- 18482 strings out of 475423
+ 18486 strings out of 475423
  125240,1144653 words of node,token memory allocated
- 5575 words of node memory still in use:
-   33 hlist, 3 vlist, 2 rule, 39 disc, 17 local_par, 1 dir, 131 glue, 46 kern, 21 penalty, 7 margin_kern, 402 glyph, 89 attribute, 55 glue_spec, 63 attribute_list nodes
-   avail lists: 1:3,2:233,3:90,4:34,5:141,6:57,7:1418,9:131,10:1,11:98
- 41329 multiletter control sequences out of 65536+600000
+ 10482 words of node memory still in use:
+   69 hlist, 9 vlist, 2 rule, 70 disc, 38 local_par, 1 dir, 278 glue, 82 kern, 45 penalty, 11 margin_kern, 755 glyph, 166 attribute, 59 glue_spec, 123 attribute_list nodes
+   avail lists: 1:3,2:96,3:66,4:30,5:101,6:36,7:918,9:89,10:3,11:67
+ 41333 multiletter control sequences out of 65536+600000
  55 fonts using 13411135 bytes
  103i,5n,125p,999b,428s stack positions out of 10000i,1000n,20000p,200000b,200000s
 !  ==> Fatal error occurred, no output PDF file produced!
