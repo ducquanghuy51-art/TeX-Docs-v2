@@ -4,16 +4,6 @@ Don't change this file in any respect.
 TEST 1: a11y-metadata-and-contrast
 ============================================================
 tagged=false
-[\directlua]:1: 'then' expected near 'thenlocal'.
-\ts_access_contrast_ok:nn ...ex.sprint('true')end}
-l. ...}
-The lua interpreter ran into a problem, so the
-remainder of this lua chunk will be ignored.
-contrast_hi=
-[\directlua]:1: 'then' expected near 'thenlocal'.
-\ts_access_contrast_ok:nn ...ex.sprint('true')end}
-l. ...}
-The lua interpreter ran into a problem, so the
-remainder of this lua chunk will be ignored.
-contrast_lo=
+contrast_hi=true
+contrast_lo=false
 ============================================================

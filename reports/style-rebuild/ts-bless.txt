@@ -1,5 +1,5 @@
 status: success
-sha: 0e0d36afe37d94c259b857c9d4d290b086278d5e
+sha: 86fb12b24412e63e15ec41c1d22a9fa82b317f4f
 job: ts-bless
 
 === Blessing core (luatex): a11y-ua2-01 ===
@@ -29,25 +29,14 @@ Don't change this file in any respect.
 TEST 1: a11y-metadata-and-contrast
 ============================================================
 tagged=false
-[\directlua]:1: 'then' expected near 'thenlocal'.
-\ts_access_contrast_ok:nn ...ex.sprint('true')end}
-                                                  
-l.17 }
-      
-contrast_hi=
-[\directlua]:1: 'then' expected near 'thenlocal'.
-\ts_access_contrast_ok:nn ...ex.sprint('true')end}
-                                                  
-l.17 }
-      
-contrast_lo=
+contrast_hi=true
+contrast_lo=false
 ============================================================
 
 
 END-TEST-LOG
 
 )
-(see the transcript file for additional information)
  502 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 7 attribute, 53 glue_spec, 7 attribute_list, 1 write, 1 pdf_dest nodes
    avail lists: 1:36,2:24,3:9,4:5,5:11,6:11,7:4,8:2,9:2,10:3,11:1,12:2
