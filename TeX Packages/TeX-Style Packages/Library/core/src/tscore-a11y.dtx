@@ -13,6 +13,86 @@
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
 \ProvidesExplPackage{tscore-a11y}{@DATE@}{@VERSION@}{PDF/UA-2 tagging and metadata}
 
+\bool_new:N \g_@@_active_bool
+\bool_new:N \g_@@_meta_bool
+\tl_new:N \g_@@_title_tl
+\tl_new:N \g_@@_author_tl
+\tl_new:N \g_@@_subject_tl
+\tl_new:N \g_@@_keywords_tl
+
+\cs_new_protected:Npn \ts_a11y_detect_tagging:
+  {
+    \cs_if_exist:NT \tag_if_active:T
+      { \tag_if_active:T { \bool_gset_true:N \g_@@_active_bool } }
+  }
+
+\cs_new_protected:Npn \ts_a11y_tag_begin:n #1
+  {
+    \bool_if:NT \g_@@_active_bool
+      { \cs_if_exist:NT \tag_struct_begin:n { \tag_struct_begin:n {#1} } }
+  }
+
+\cs_new_protected:Npn \ts_a11y_tag_end:
+  {
+    \bool_if:NT \g_@@_active_bool
+      { \cs_if_exist:NT \tag_struct_end: { \tag_struct_end: } }
+  }
+
+\cs_new_protected:Npn \ts_a11y_set_meta:nnnn #1#2#3#4
+  {
+    \tl_gset:Nn \g_@@_title_tl {#1}
+    \tl_gset:Nn \g_@@_author_tl {#2}
+    \tl_gset:Nn \g_@@_subject_tl {#3}
+    \tl_gset:Nn \g_@@_keywords_tl {#4}
+    \bool_gset_true:N \g_@@_meta_bool
+  }
+
+\cs_new:Npn \ts_a11y_contrast_ok:nn #1#2
+  {
+    \directlua{
+      local~c~=~tsbook~and~tsbook.color;
+      if~c~then
+        local~cr~=~c.contrast_ratio('#1',~'#2');
+        if~cr~>=~4.5~then~tex.sprint('true')~else~tex.sprint('false')~end
+      else
+        tex.sprint('true')
+      end
+    }
+  }
+
+\cs_new_protected:Npn \ts_a11y_apply_pdfinfo:
+  {
+    \ts_a11y_detect_tagging:
+    \bool_if:NF \g_@@_active_bool
+      {
+        \IfPackageLoadedF { hyperref }
+          {
+            \RequirePackage[unicode=true, hidelinks, pdfusetitle]{hyperref}
+          }
+        \IfPackageLoadedF { bookmark }
+          { \RequirePackage{bookmark} }
+      }
+    \bool_if:NT \g_@@_meta_bool
+      {
+        \IfPackageLoadedT { hyperref }
+          {
+            \hypersetup{
+              pdftitle   = { \tl_use:N \g_@@_title_tl },
+              pdfauthor  = { \tl_use:N \g_@@_author_tl },
+              pdfsubject = { \tl_use:N \g_@@_subject_tl },
+              pdfkeywords= { \tl_use:N \g_@@_keywords_tl },
+              pdflang    = { \str_use:N \g_ts_lang_str }
+            }
+          }
+      }
+  }
+
+\cs_new:Npn \ts_a11y_is_tagged:
+  { \bool_if:NTF \g_@@_active_bool { true } { false } }
+
+\hook_gput_code:nnn { begindocument/before } { tsbook/a11y }
+  { \ts_a11y_apply_pdfinfo: }
+
 %</code>
 %    \end{macrocode}
 % \end{implementation}
