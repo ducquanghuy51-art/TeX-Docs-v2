@@ -1,0 +1,36 @@
+% Test for tscore-exercises; messages raised here: none
+\input{regression-test.tex}
+\documentclass[style=plain, lang=en, solutions=chapter-end]{tsbook}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\BookSetup{ on-error = warning }
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST{exercises-choices-and-deferred}{
+  \begin{BookExample}[title={Quadratic}]
+    Solve~$x^2=4$.
+  \end{BookExample}
+  \begin{BookSolution}[for=ex1]
+    $x=\pm2$.
+  \end{BookSolution}
+  \begin{BookHint}[for=ex1]
+    Take~square~roots.
+  \end{BookHint}
+  \begin{BookExercise}[kind=practice]
+    \BookQuestion[score=2, answer={2}]{What~is~$1+1$?}
+    \BookChoices{1,2,3,4}
+    \TYPE{cols=\ts_exercises_choice_cols:}
+    \BookTrueFalse{A~is~true,B~is~false}
+    \BookShortAnswer[unit=m]{42}
+  \end{BookExercise}
+  \BookPrintHints
+  \BookPrintSolutions
+  \BookPrintAnswers
+  \TYPE{sols=\ts_exercises_sol_count:}
+  \TYPE{ans=\ts_exercises_ans_count:}
+}
+\ExplSyntaxOff
+\END

@@ -1,0 +1,24 @@
+% Test for tscore-exercises exam scoring; messages raised here: none
+\input{regression-test.tex}
+\documentclass[style=plain, lang=en]{tsbook}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\BookSetup{ on-error = warning }
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST{exam-score-auto-sum}{
+  \begin{BookExam}[title={Midterm}, total=10]
+    \BookExamPart{Multiple~Choice}
+    \BookQuestion[score=2.5]{Q1}
+    \BookQuestion[score=2.5]{Q2}
+    \BookExamPart{Essay}
+    \BookQuestion[score=5]{Q3}
+    \BookAnswerSheet[mcq=2, tf=1]
+  \end{BookExam}
+  \TYPE{sum=\ts_exercises_exam_sum:}
+}
+\ExplSyntaxOff
+\END

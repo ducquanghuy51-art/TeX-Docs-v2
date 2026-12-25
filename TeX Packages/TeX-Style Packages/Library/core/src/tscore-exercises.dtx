@@ -3,7 +3,7 @@
 % \fi
 %
 % \begin{documentation}
-% \section{tscore-exercises: Exercises, exams and deferred solutions}
+% \section{tscore-exercises: Exercises and solutions}
 % \end{documentation}
 %
 % \begin{implementation}
@@ -12,6 +12,452 @@
 %<@@=ts_exercises>
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
 \ProvidesExplPackage{tscore-exercises}{@DATE@}{@VERSION@}{Exercises and solutions}
+
+\int_new:N \g_@@_example_int
+\int_new:N \g_@@_problem_int
+\int_new:N \g_@@_question_int
+\int_new:N \g_@@_subq_int
+\int_new:N \g_@@_step_int
+\int_new:N \g_@@_exam_int
+\int_new:N \g_@@_exampart_int
+\int_new:N \l_@@_choice_int
+\int_new:N \l_@@_cols_int
+
+\fp_new:N \g_@@_exam_total_fp
+\fp_new:N \g_@@_exam_sum_fp
+\bool_new:N \g_@@_in_exam_bool
+\bool_new:N \l_@@_hide_bool
+\bool_new:N \l_@@_sol_open_bool
+\bool_new:N \l_@@_hint_open_bool
+\bool_new:N \l_@@_mark_open_bool
+
+\tl_new:N \l_@@_title_tl
+\tl_new:N \l_@@_score_tl
+\tl_new:N \l_@@_total_tl
+\tl_new:N \l_@@_scope_tl
+\tl_new:N \l_@@_kind_tl
+\tl_new:N \l_@@_grid_tl
+\tl_new:N \l_@@_lines_tl
+\tl_new:N \l_@@_unit_tl
+\tl_new:N \l_@@_for_tl
+\tl_new:N \l_@@_correct_tl
+\tl_new:N \l_@@_mcq_tl
+\tl_new:N \l_@@_tf_tl
+\tl_new:N \l_@@_exam_id_tl
+\tl_new:N \l_@@_ans_tl
+\tl_new:N \l_@@_tag_tl
+\tl_new:N \l_@@_note_tl
+\tl_new:N \l_@@_num_tl
+
+\box_new:N \l_@@_discard_box
+\box_new:N \l_@@_measure_box
+\dim_new:N \l_@@_maxw_dim
+\seq_new:N \g_@@_sol_seq
+\seq_new:N \g_@@_hint_seq
+\seq_new:N \g_@@_ans_seq
+
+\cs_new_protected:Npn \@@_read_opt:nN #1#2
+  {
+    \ts_key_if_given:nTF {#1}
+      { \ts_key_get:nN {#1} #2 }
+      { \tl_clear:N #2 }
+  }
+
+\cs_new_protected:Npn \@@_add_score:n #1
+  {
+    \tl_if_blank:nF {#1}
+      {
+        \fp_gadd:Nn \g_@@_exam_sum_fp { #1 }
+        \directlua{
+          local~s~=~tsbook~and~tsbook.state;~
+          if~s~then~
+            s.record_exam_score("exam-"..\int_use:N \g_@@_exam_int,~tonumber("#1"))~
+          end
+        }
+      }
+  }
+
+\cs_new_protected:Npn \@@_push_deferred:nn #1#2
+  {
+    \directlua{
+      local~s~=~tsbook~and~tsbook.state;~
+      if~s~then~
+        s.push_deferred("#1",~\ts_headings_chapter_num:,~{},~"#2")~
+      end
+    }
+  }
+
+\cs_new_protected:Npn \ts_exercises_example_begin:
+  {
+    \int_gincr:N \g_@@_example_int
+    \int_gzero:N \g_@@_step_int
+    \@@_read_opt:nN { title } \l_@@_title_tl
+    \tl_set:Ne \l_@@_num_tl
+      { \ts_headings_chapter_num: . \int_use:N \g_@@_example_int }
+    \ts_frame_begin:nn { example }
+      {
+        \ts_lang_label:n { example }~\l_@@_num_tl
+        \tl_if_empty:NF \l_@@_title_tl { :~\l_@@_title_tl }
+      }
+  }
+\cs_new_protected:Npn \ts_exercises_example_end:
+  { \ts_frame_end: }
+
+\cs_new_protected:Npn \ts_exercises_solution_begin:
+  {
+    \@@_read_opt:nN { title } \l_@@_title_tl
+    \@@_read_opt:nN { for } \l_@@_for_tl
+    \str_case:VnF \g_ts_solutions_str
+      {
+        { hide }
+          {
+            \bool_set_false:N \l_@@_sol_open_bool
+            \vbox_set:Nw \l_@@_discard_box
+          }
+        { chapter-end }
+          {
+            \bool_set_false:N \l_@@_sol_open_bool
+            \seq_gput_right:Ne \g_@@_sol_seq
+              { \ts_lang_label:n { solution }~\l_@@_for_tl }
+            \@@_push_deferred:nn { solutions } { deferred-solution }
+            \vbox_set:Nw \l_@@_discard_box
+          }
+        { book-end }
+          {
+            \bool_set_false:N \l_@@_sol_open_bool
+            \seq_gput_right:Ne \g_@@_sol_seq
+              { \ts_lang_label:n { solution }~\l_@@_for_tl }
+            \@@_push_deferred:nn { solutions } { deferred-solution }
+            \vbox_set:Nw \l_@@_discard_box
+          }
+      }
+      {
+        \bool_set_true:N \l_@@_sol_open_bool
+        \ts_frame_begin:nn { solution }
+          {
+            \ts_lang_label:n { solution }
+            \tl_if_empty:NF \l_@@_title_tl { :~\l_@@_title_tl }
+          }
+      }
+  }
+\cs_new_protected:Npn \ts_exercises_solution_end:
+  {
+    \bool_if:NTF \l_@@_sol_open_bool
+      { \ts_frame_end: }
+      { \vbox_set_end: }
+  }
+
+\cs_new_protected:Npn \ts_exercises_step:nn #1#2
+  {
+    \int_gincr:N \g_@@_step_int
+    \@@_read_opt:nN { tag } \l_@@_tag_tl
+    \@@_read_opt:nN { note } \l_@@_note_tl
+    \par\noindent
+    \textbf{ \ts_lang_label:n { step }~\int_use:N \g_@@_step_int :~#1 }
+    \tl_if_empty:NF \l_@@_tag_tl { ~[\l_@@_tag_tl] }
+    \quad #2
+    \tl_if_empty:NF \l_@@_note_tl { ~(\textit{\l_@@_note_tl}) }
+    \par
+  }
+
+\cs_new_protected:Npn \ts_exercises_hint_begin:
+  {
+    \@@_read_opt:nN { for } \l_@@_for_tl
+    \str_case:VnF \g_ts_solutions_str
+      {
+        { hide }
+          {
+            \bool_set_false:N \l_@@_hint_open_bool
+            \vbox_set:Nw \l_@@_discard_box
+          }
+        { chapter-end }
+          {
+            \bool_set_false:N \l_@@_hint_open_bool
+            \seq_gput_right:Ne \g_@@_hint_seq
+              { \ts_lang_label:n { hint }~\l_@@_for_tl }
+            \@@_push_deferred:nn { hints } { deferred-hint }
+            \vbox_set:Nw \l_@@_discard_box
+          }
+        { book-end }
+          {
+            \bool_set_false:N \l_@@_hint_open_bool
+            \seq_gput_right:Ne \g_@@_hint_seq
+              { \ts_lang_label:n { hint }~\l_@@_for_tl }
+            \@@_push_deferred:nn { hints } { deferred-hint }
+            \vbox_set:Nw \l_@@_discard_box
+          }
+      }
+      {
+        \bool_set_true:N \l_@@_hint_open_bool
+        \ts_frame_begin:nn { hint } { \ts_lang_label:n { hint } }
+      }
+  }
+\cs_new_protected:Npn \ts_exercises_hint_end:
+  {
+    \bool_if:NTF \l_@@_hint_open_bool
+      { \ts_frame_end: }
+      { \vbox_set_end: }
+  }
+
+\cs_new_protected:Npn \ts_exercises_exercise_begin:
+  {
+    \int_gzero:N \g_@@_question_int
+    \@@_read_opt:nN { title } \l_@@_title_tl
+    \@@_read_opt:nN { kind } \l_@@_kind_tl
+    \tl_if_empty:NT \l_@@_kind_tl { \tl_set:Nn \l_@@_kind_tl { practice } }
+    \ts_frame_begin:nn { exercise }
+      {
+        \ts_lang_label:n { \tl_use:N \l_@@_kind_tl }
+        \tl_if_empty:NF \l_@@_title_tl { :~\l_@@_title_tl }
+      }
+  }
+\cs_new_protected:Npn \ts_exercises_exercise_end:
+  { \ts_frame_end: }
+
+\cs_new_protected:Npn \ts_exercises_problem_begin:
+  {
+    \int_gincr:N \g_@@_problem_int
+    \@@_read_opt:nN { title } \l_@@_title_tl
+    \@@_read_opt:nN { score } \l_@@_score_tl
+    \@@_read_opt:nN { answer } \l_@@_ans_tl
+    \exp_args:NV \@@_add_score:n \l_@@_score_tl
+    \tl_if_empty:NF \l_@@_ans_tl
+      {
+        \seq_gput_right:Ne \g_@@_ans_seq
+          { \int_use:N \g_@@_problem_int .~\l_@@_ans_tl }
+        \@@_push_deferred:nn { answers } { answer }
+      }
+    \ts_frame_begin:nn { problem }
+      {
+        \ts_lang_label:n { problem }~\int_use:N \g_@@_problem_int
+        \tl_if_empty:NF \l_@@_title_tl { :~\l_@@_title_tl }
+        \tl_if_empty:NF \l_@@_score_tl { ~[\l_@@_score_tl] }
+      }
+  }
+\cs_new_protected:Npn \ts_exercises_problem_end:
+  { \ts_frame_end: }
+
+\cs_new_protected:Npn \ts_exercises_question:n #1
+  {
+    \int_gincr:N \g_@@_question_int
+    \int_gzero:N \g_@@_subq_int
+    \@@_read_opt:nN { score } \l_@@_score_tl
+    \@@_read_opt:nN { answer } \l_@@_ans_tl
+    \exp_args:NV \@@_add_score:n \l_@@_score_tl
+    \tl_if_empty:NF \l_@@_ans_tl
+      {
+        \seq_gput_right:Ne \g_@@_ans_seq
+          { \int_use:N \g_@@_question_int .~\l_@@_ans_tl }
+        \@@_push_deferred:nn { answers } { answer }
+      }
+    \par\noindent
+    \textbf{ \ts_lang_label:n { question }~\int_use:N \g_@@_question_int . }~#1
+    \tl_if_empty:NF \l_@@_score_tl { \hfill\textbf{[\l_@@_score_tl]} }
+    \par
+  }
+
+\cs_new_protected:Npn \ts_exercises_subquestion:n #1
+  {
+    \int_gincr:N \g_@@_subq_int
+    \@@_read_opt:nN { score } \l_@@_score_tl
+    \exp_args:NV \@@_add_score:n \l_@@_score_tl
+    \par\noindent
+    \textbf{ \int_to_alph:n { \g_@@_subq_int }) }~#1
+    \tl_if_empty:NF \l_@@_score_tl { \hfill\textbf{[\l_@@_score_tl]} }
+    \par
+  }
+
+\cs_new_protected:Npn \ts_exercises_choices:n #1
+  {
+    \dim_zero:N \l_@@_maxw_dim
+    \clist_map_inline:nn {#1}
+      {
+        \hbox_set:Nn \l_@@_measure_box { (A)~##1 }
+        \dim_compare:nNnT { \box_wd:N \l_@@_measure_box } > { \l_@@_maxw_dim }
+          { \dim_set:Nn \l_@@_maxw_dim { \box_wd:N \l_@@_measure_box } }
+      }
+    \dim_compare:nNnTF { \l_@@_maxw_dim } > { 0.46 \linewidth }
+      { \int_set:Nn \l_@@_cols_int { 1 } }
+      {
+        \dim_compare:nNnTF { \l_@@_maxw_dim } > { 0.22 \linewidth }
+          { \int_set:Nn \l_@@_cols_int { 2 } }
+          { \int_set:Nn \l_@@_cols_int { 4 } }
+      }
+    \@@_read_opt:nN { correct } \l_@@_correct_tl
+    \int_zero:N \l_@@_choice_int
+    \par\noindent
+    \clist_map_inline:nn {#1}
+      {
+        \int_incr:N \l_@@_choice_int
+        \makebox[ \dim_eval:n { \linewidth / \l_@@_cols_int } ][l]
+          {
+            \ts_frame_choice_marker:nn
+              { \int_to_Alph:n { \l_@@_choice_int } }
+              { \c_false_bool }~##1
+          }
+        \int_compare:nNnT
+          { \int_mod:nn { \l_@@_choice_int } { \l_@@_cols_int } } = { 0 }
+          { \par\noindent }
+      }
+    \par
+  }
+
+\cs_new_protected:Npn \ts_exercises_truefalse:n #1
+  {
+    \int_zero:N \l_@@_choice_int
+    \clist_map_inline:nn {#1}
+      {
+        \int_incr:N \l_@@_choice_int
+        \par\noindent
+        \textbf{ \int_to_alph:n { \l_@@_choice_int }) }~##1\par
+      }
+  }
+
+\cs_new_protected:Npn \ts_exercises_shortanswer:n #1
+  {
+    \@@_read_opt:nN { unit } \l_@@_unit_tl
+    \str_if_eq:VnTF \g_ts_solutions_str { teacher }
+      { \par\noindent\textbf{[#1]}~\l_@@_unit_tl\par }
+      {
+        \seq_gput_right:Nn \g_@@_ans_seq {#1}
+        \@@_push_deferred:nn { answers } {#1}
+        \par\noindent\textbf{[~~~~]}~\l_@@_unit_tl\par
+      }
+  }
+
+\cs_new_protected:Npn \ts_exercises_essay_begin:
+  {
+    \@@_read_opt:nN { score } \l_@@_score_tl
+    \@@_read_opt:nN { lines } \l_@@_lines_tl
+    \exp_args:NV \@@_add_score:n \l_@@_score_tl
+    \ts_frame_begin:nn { exercise } { }
+  }
+\cs_new_protected:Npn \ts_exercises_essay_end:
+  { \ts_frame_end: }
+
+\cs_new_protected:Npn \ts_exercises_exam_begin:
+  {
+    \int_gincr:N \g_@@_exam_int
+    \int_gzero:N \g_@@_exampart_int
+    \int_gzero:N \g_@@_question_int
+    \fp_gzero:N \g_@@_exam_sum_fp
+    \fp_gzero:N \g_@@_exam_total_fp
+    \bool_gset_true:N \g_@@_in_exam_bool
+    \@@_read_opt:nN { title } \l_@@_title_tl
+    \@@_read_opt:nN { total } \l_@@_total_tl
+    \tl_if_empty:NF \l_@@_total_tl
+      { \fp_gset:Nn \g_@@_exam_total_fp { \l_@@_total_tl } }
+    \ts_frame_begin:nn { exam }
+      {
+        \ts_lang_label:n { exam }
+        \tl_if_empty:NF \l_@@_title_tl { :~\l_@@_title_tl }
+      }
+  }
+\cs_new_protected:Npn \ts_exercises_exam_end:
+  {
+    \fp_compare:nNnT { \g_@@_exam_total_fp } > { 0 }
+      {
+        \fp_compare:nNnT
+          { abs(\g_@@_exam_sum_fp - \g_@@_exam_total_fp) } > { 1e-6 }
+          {
+            \ts_msg_warn:nnn { score-mismatch }
+              { \fp_use:N \g_@@_exam_sum_fp }
+              { \fp_use:N \g_@@_exam_total_fp }
+          }
+      }
+    \bool_gset_false:N \g_@@_in_exam_bool
+    \ts_frame_end:
+  }
+
+\cs_new_protected:Npn \ts_exercises_exampart:n #1
+  {
+    \int_gincr:N \g_@@_exampart_int
+    \par\noindent
+    \textbf{ \ts_lang_label:n { exampart }~\int_use:N \g_@@_exampart_int :~#1 }
+    \par
+  }
+
+\cs_new_protected:Npn \ts_exercises_markscheme_begin:
+  {
+    \str_if_eq:VnTF \g_ts_solutions_str { hide }
+      {
+        \bool_set_false:N \l_@@_mark_open_bool
+        \vbox_set:Nw \l_@@_discard_box
+      }
+      {
+        \bool_set_true:N \l_@@_mark_open_bool
+        \ts_frame_begin:nn { markscheme }
+          { \ts_lang_label:n { markscheme } }
+      }
+  }
+\cs_new_protected:Npn \ts_exercises_markscheme_end:
+  {
+    \bool_if:NTF \l_@@_mark_open_bool
+      { \ts_frame_end: }
+      { \vbox_set_end: }
+  }
+
+\cs_new_protected:Npn \ts_exercises_score:n #1
+  {
+    \@@_add_score:n {#1}
+    \hfill\textbf{[#1]}
+  }
+
+\cs_new_protected:Npn \ts_exercises_answer:n #1
+  {
+    \seq_gput_right:Nn \g_@@_ans_seq {#1}
+    \@@_push_deferred:nn { answers } {#1}
+  }
+
+\cs_new_protected:Npn \ts_exercises_print_hints:
+  {
+    \seq_if_empty:NF \g_@@_hint_seq
+      {
+        \par\noindent\textbf{ \ts_lang_label:n { hint } }\par
+        \seq_map_inline:Nn \g_@@_hint_seq { \noindent ##1\par }
+      }
+  }
+
+\cs_new_protected:Npn \ts_exercises_print_solutions:
+  {
+    \seq_if_empty:NF \g_@@_sol_seq
+      {
+        \par\noindent\textbf{ \ts_lang_label:n { solution } }\par
+        \seq_map_inline:Nn \g_@@_sol_seq { \noindent ##1\par }
+      }
+  }
+
+\cs_new_protected:Npn \ts_exercises_print_answers:
+  {
+    \seq_if_empty:NF \g_@@_ans_seq
+      {
+        \par\noindent\textbf{ \ts_lang_label:n { answersheet } }\par
+        \seq_map_inline:Nn \g_@@_ans_seq { \noindent ##1\par }
+      }
+  }
+
+\cs_new_protected:Npn \ts_exercises_answersheet:
+  {
+    \@@_read_opt:nN { mcq } \l_@@_mcq_tl
+    \@@_read_opt:nN { tf } \l_@@_tf_tl
+    \par\noindent
+    \textbf{ \ts_lang_label:n { answersheet } }
+    \tl_if_empty:NF \l_@@_mcq_tl { ~(MCQ:~\l_@@_mcq_tl) }
+    \tl_if_empty:NF \l_@@_tf_tl { ~(TF:~\l_@@_tf_tl) }
+    \par
+  }
+
+\cs_new:Npn \ts_exercises_exam_sum:
+  { \fp_use:N \g_@@_exam_sum_fp }
+
+\cs_new:Npn \ts_exercises_choice_cols:
+  { \int_use:N \l_@@_cols_int }
+
+\cs_new:Npn \ts_exercises_sol_count:
+  { \int_eval:n { \seq_count:N \g_@@_sol_seq } }
+
+\cs_new:Npn \ts_exercises_ans_count:
+  { \int_eval:n { \seq_count:N \g_@@_ans_seq } }
 
 %</code>
 %    \end{macrocode}
