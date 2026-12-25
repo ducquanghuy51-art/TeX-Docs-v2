@@ -15,12 +15,12 @@ Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`
 | R0-05 | R0-04 | M | xong | style-rebuild | 0de2a73e | `tools/tscheck.py` + `test_tscheck.py` (`fast` 0 lỗi, 4/4 OK) |
 | R0-06 | R0-03 | H | xong | style-rebuild | 0de2a73e | `tools/tsvisual.py`, `tools/tsbench.py` + `test_tsvisual_bench.py` (3/3 OK) |
 | R0-07 | R0-05, R0-06 | H | xong | style-rebuild | 0de2a73e | `.github/workflows/ts-library.yml` & `.github/scripts/ts-bless.sh` (`fast` 3s, `tools` 6s, `plan` 5s xanh) |
-| R1-01 | R0-07 | H | chưa làm | | | `core/src/lua/tscolor.lua` (sRGB ↔ OKLab ↔ CMYK & WCAG 2.2) |
-| R1-02 | R0-07 | H | chưa làm | | | `core/src/lua/tsstate.lua` (kho hội tụ 2 lượt `<job>.tsstate.lua`) |
-| R1-03 | R0-07 | M | chưa làm | | | `core/src/lua/tsframe.lua` (6 nguyên mẫu khung vector PDF & ngắt trang) |
-| R1-04 | R0-07 | H | chưa làm | | | `core/src/lua/tspage.lua` (PDF Form XObject đầu trang, tab, lưới, crop) |
-| R1-05 | R0-07 | H | chưa làm | | | `core/src/lua/tsmargin.lua` (giải va chạm ghi chú lề 1 lượt) |
-| R1-06 | R0-07 | H | chưa làm | | | `core/src/lua/tsqrcode.lua` (QR vector PDF thuần Lua trên GF(2^8)) |
+| R1-01 | R0-07 | H | xong | style-rebuild | 27985aee | `core/src/lua/tscolor.lua` (sRGB ↔ OKLab ↔ CMYK & WCAG 2.2) |
+| R1-02 | R0-07 | H | xong | style-rebuild | 27985aee | `core/src/lua/tsstate.lua` (kho hội tụ 2 lượt `<job>.tsstate.lua`) |
+| R1-03 | R0-07 | M | xong | style-rebuild | 27985aee | `core/src/lua/tsframe.lua` (6 nguyên mẫu khung vector PDF & ngắt trang) |
+| R1-04 | R0-07 | H | xong | style-rebuild | 27985aee | `core/src/lua/tspage.lua` (PDF Form XObject đầu trang, tab, lưới, crop) |
+| R1-05 | R0-07 | H | xong | style-rebuild | 27985aee | `core/src/lua/tsmargin.lua` (giải va chạm ghi chú lề 1 lượt) |
+| R1-06 | R0-07 | H | xong | style-rebuild | 27985aee | `core/src/lua/tsqrcode.lua` (QR vector PDF thuần Lua trên GF(2^8)) |
 | R1-07 | R1-01, R1-02, R1-03, R1-04, R1-05, R1-06 | H | chưa làm | | | Khung nạp `core/` + `styles/plain/style.toml` + test CI cho Lua & `msg` |
 | R1-08 | R1-07 | H | chưa làm | | | `tscore-lang.dtx` & `tscore-fonts.dtx` (9 preset phông TeX Live) |
 | R1-09 | R1-08 | H | chưa làm | | | `tscore-layout.dtx` & `tscore-page.dtx` (4 khổ giấy, 3 mặt trang, 5 chrome) |
