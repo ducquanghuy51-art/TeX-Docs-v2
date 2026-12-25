@@ -1,4 +1,7 @@
-status: cancelled
+status: success
 sha: e11464e066d05da9481a9a8fd6ba868fc4da1f8e
 job: SeqCompute-luatex-latest
 
+tầng nhanh: 0 lỗi, 1 gói
+  SeqCompute: l3build check
+ĐẠT
