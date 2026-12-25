@@ -78,14 +78,14 @@
           \parbox { \dim_eval:n { \linewidth - 2 \fboxsep } }
             {
               \rule { \c_zero_dim }
-                { \dim_eval:n { 6 * \ts_token_dim:n { space.block } } }
+                { \dim_eval:n { \ts_token_dim:n { space.block } * 6 } }
               \par
               \ts_token_color_apply:n { ink.on-accent }
               \textbf { \LARGE \g_@@_title_tl }
               \tl_if_empty:NF \l_@@_tmp_tl { \par \l_@@_tmp_tl }
               \par
               \rule { \c_zero_dim }
-                { \dim_eval:n { 3 * \ts_token_dim:n { space.block } } }
+                { \dim_eval:n { \ts_token_dim:n { space.block } * 3 } }
             }
         }
     \group_end:
