@@ -1,0 +1,5 @@
+status: success
+sha: b163bd44d4fe8be1fd9ac177a25d5d5cac750c5e
+job: ts-core-all-latest
+
+full (core, all): OK
