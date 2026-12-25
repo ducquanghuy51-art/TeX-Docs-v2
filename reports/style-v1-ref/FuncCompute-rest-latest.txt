@@ -1,0 +1,15 @@
+status: success
+sha: e11464e066d05da9481a9a8fd6ba868fc4da1f8e
+job: FuncCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  FuncCompute: l3build doc
+  FuncCompute: l3build ctan
+  FuncCompute: cài sạch
+  FuncCompute: oracle calculus --self-test
+  FuncCompute: oracle curve --self-test
+  FuncCompute: oracle function --self-test
+  FuncCompute: oracle ode --self-test
+  FuncCompute: oracle.py
+  FuncCompute: images.py
+ĐẠT
