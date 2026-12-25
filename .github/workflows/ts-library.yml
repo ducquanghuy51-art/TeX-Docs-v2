@@ -1,0 +1,230 @@
+name: TeX-Style Library
+
+on:
+  push:
+    paths: &paths
+      - "TeX Packages/TeX-Style Packages/Library/**"
+      - ".github/workflows/ts-library.yml"
+      - ".github/scripts/ts-bless.sh"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ts-library-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LIBRARY: TeX Packages/TeX-Style Packages/Library
+
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Chạy tscheck.py fast
+        run: |
+          set -o pipefail
+          python3 "$LIBRARY/tools/tscheck.py" fast 2>&1 | tee "$RUNNER_TEMP/fast.txt"
+      - name: Báo cáo khi lỗi
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/report.sh ts-fast "$RUNNER_TEMP/fast.txt" "${{ job.status }}"
+
+  tools:
+    needs: fast
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Chạy unittest công cụ tools/tests
+        run: |
+          set -o pipefail
+          python3 -m unittest discover -s "$LIBRARY/tools/tests" -v 2>&1 | tee "$RUNNER_TEMP/ts-tools.txt"
+      - name: Báo cáo
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/report.sh ts-tools "$RUNNER_TEMP/ts-tools.txt" "${{ job.status }}"
+
+  plan:
+    needs: fast
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: list
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+          LIB: ${{ env.LIBRARY }}
+        run: |
+          matrix=$(python3 -c '
+          import json, os, re
+          from pathlib import Path
+
+          lib = Path(os.environ["LIB"])
+          msg = os.environ.get("MSG", "")
+          targets = []
+          if (lib / "core" / "build.lua").is_file() and (lib / "core" / "src" / "tscore-lang.dtx").is_file():
+              targets.append("core")
+          styles_dir = lib / "styles"
+          if styles_dir.is_dir():
+              for d in sorted(styles_dir.iterdir()):
+                  if d.is_dir() and (d / "style.toml").is_file():
+                      targets.append(d.name)
+
+          m = re.search(r"\[only\s+([A-Za-z0-9_,-]+)\]", msg)
+          if m:
+              raw = {x.strip() for x in m.group(1).split(",") if x.strip()}
+              if raw == {"none"}:
+                  targets = []
+              else:
+                  targets = [t for t in targets if t in raw]
+
+          if "[unit-only]" in msg:
+              parts = ["unit"]
+              tl_versions = ["latest"]
+          elif "[rest-only]" in msg:
+              parts = ["matrix", "ua2", "compute", "visual", "install"]
+              tl_versions = ["latest"]
+          elif m:
+              parts = ["all"]
+              tl_versions = ["latest"]
+          else:
+              parts = ["all"]
+              tl_versions = ["latest", "2025"]
+
+          inc = [
+              {"target": t, "part": p, "texlive": tl}
+              for t in targets
+              for p in parts
+              for tl in tl_versions
+          ]
+          print(json.dumps({"include": inc}))
+          ')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  full:
+    needs: plan
+    if: needs.plan.outputs.matrix != '{"include": []}'
+    runs-on: ubuntu-latest
+    name: ts-full (${{ matrix.target }}, ${{ matrix.part }}, ${{ matrix.texlive }})
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          version: ${{ matrix.texlive }}
+          packages: &ts_packages |
+            scheme-basic
+            collection-latexrecommended
+            collection-fontsrecommended
+            collection-luatex
+            l3build
+            fontspec
+            unicode-math
+            microtype
+            tex-gyre
+            tex-gyre-math
+            libertinus-fonts
+            sourceserif
+            sourcesans
+            fira
+            librefranklin
+            lm
+            lm-math
+            hyperref
+            bookmark
+            tagpdf
+            latex-lab
+      - name: Cài poppler-utils cho tsvisual.py
+        run: sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Chạy tscheck.py full
+        run: |
+          set -o pipefail
+          python3 "$LIBRARY/tools/tscheck.py" full --target "${{ matrix.target }}" --part "${{ matrix.part }}" 2>&1 | tee "$RUNNER_TEMP/out.txt"
+      - name: Báo cáo
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/report.sh "ts-${{ matrix.target }}-${{ matrix.part }}-${{ matrix.texlive }}" "$RUNNER_TEMP/out.txt" "${{ job.status }}"
+
+  bless:
+    needs: fast
+    if: contains(github.event.head_commit.message, '[bless ')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          packages: *ts_packages
+      - name: Cài poppler-utils cho bless images
+        run: sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Sinh .tlg hoặc figures.md5
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          set -o pipefail
+          bash .github/scripts/ts-bless.sh 2>&1 | tee "$RUNNER_TEMP/ts-bless.txt"
+      - name: Báo cáo
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/report.sh ts-bless "$RUNNER_TEMP/ts-bless.txt" "${{ job.status }}"
+
+  perf:
+    needs: fast
+    if: "!contains(github.event.head_commit.message, '[only none]')"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          packages: *ts_packages
+      - name: Đo hiệu năng tsbench.py
+        run: |
+          set -o pipefail
+          if [ -f "$LIBRARY/core/src/tscore-lang.dtx" ]; then
+            python3 "$LIBRARY/tools/tsbench.py" check --skip-failing 2>&1 | tee "$RUNNER_TEMP/ts-perf.txt"
+          else
+            echo "core/ chưa đủ mô-đun tscore-*, bỏ qua đo perf." | tee "$RUNNER_TEMP/ts-perf.txt"
+          fi
+      - name: Báo cáo
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/report.sh ts-perf "$RUNNER_TEMP/ts-perf.txt" "${{ job.status }}"
