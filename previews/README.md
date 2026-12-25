@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `style-v1-ref` (job `ProbCompute-rest-latest`, sha `e11464e`).
+Cập nhật từ nhánh `style-v1-ref` (job `StatCompute-rest-latest`, sha `e11464e`).
 
 - [style-v1-ref/FuncCompute/fastfunc-user.pdf](style-v1-ref/FuncCompute/fastfunc-user.pdf)
 - [style-v1-ref/FuncCompute/fastfunc.pdf](style-v1-ref/FuncCompute/fastfunc.pdf)
@@ -18,6 +18,8 @@ Cập nhật từ nhánh `style-v1-ref` (job `ProbCompute-rest-latest`, sha `e11
 - [style-v1-ref/SeqCompute/fastseq.pdf](style-v1-ref/SeqCompute/fastseq.pdf)
 - [style-v1-ref/SetCompute/fastset-user.pdf](style-v1-ref/SetCompute/fastset-user.pdf)
 - [style-v1-ref/SetCompute/fastset.pdf](style-v1-ref/SetCompute/fastset.pdf)
+- [style-v1-ref/StatCompute/faststat-user.pdf](style-v1-ref/StatCompute/faststat-user.pdf)
+- [style-v1-ref/StatCompute/faststat.pdf](style-v1-ref/StatCompute/faststat.pdf)
 - [style-v1-ref/TrigCompute/fasttrig-user.pdf](style-v1-ref/TrigCompute/fasttrig-user.pdf)
 - [style-v1-ref/TrigCompute/fasttrig.pdf](style-v1-ref/TrigCompute/fasttrig.pdf)
 - [style-v1-ref/core/tccore-user.pdf](style-v1-ref/core/tccore-user.pdf)
