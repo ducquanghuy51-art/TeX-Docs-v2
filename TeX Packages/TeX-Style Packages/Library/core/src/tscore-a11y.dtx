@@ -9,7 +9,7 @@
 % \begin{implementation}
 %    \begin{macrocode}
 %<*code>
-%<@@=ts_a11y>
+%<@@=ts_access>
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
 \ProvidesExplPackage{tscore-a11y}{@DATE@}{@VERSION@}{PDF/UA-2 tagging and metadata}
 
@@ -20,25 +20,25 @@
 \tl_new:N \g_@@_subject_tl
 \tl_new:N \g_@@_keywords_tl
 
-\cs_new_protected:Npn \ts_a11y_detect_tagging:
+\cs_new_protected:Npn \ts_access_detect_tagging:
   {
     \cs_if_exist:NT \tag_if_active:T
       { \tag_if_active:T { \bool_gset_true:N \g_@@_active_bool } }
   }
 
-\cs_new_protected:Npn \ts_a11y_tag_begin:n #1
+\cs_new_protected:Npn \ts_access_tag_begin:n #1
   {
     \bool_if:NT \g_@@_active_bool
       { \cs_if_exist:NT \tag_struct_begin:n { \tag_struct_begin:n {#1} } }
   }
 
-\cs_new_protected:Npn \ts_a11y_tag_end:
+\cs_new_protected:Npn \ts_access_tag_end:
   {
     \bool_if:NT \g_@@_active_bool
       { \cs_if_exist:NT \tag_struct_end: { \tag_struct_end: } }
   }
 
-\cs_new_protected:Npn \ts_a11y_set_meta:nnnn #1#2#3#4
+\cs_new_protected:Npn \ts_access_set_meta:nnnn #1#2#3#4
   {
     \tl_gset:Nn \g_@@_title_tl {#1}
     \tl_gset:Nn \g_@@_author_tl {#2}
@@ -47,7 +47,7 @@
     \bool_gset_true:N \g_@@_meta_bool
   }
 
-\cs_new:Npn \ts_a11y_contrast_ok:nn #1#2
+\cs_new:Npn \ts_access_contrast_ok:nn #1#2
   {
     \directlua{
       local~c~=~tsbook~and~tsbook.color;
@@ -60,9 +60,9 @@
     }
   }
 
-\cs_new_protected:Npn \ts_a11y_apply_pdfinfo:
+\cs_new_protected:Npn \ts_access_apply_pdfinfo:
   {
-    \ts_a11y_detect_tagging:
+    \ts_access_detect_tagging:
     \bool_if:NF \g_@@_active_bool
       {
         \IfPackageLoadedF { hyperref }
@@ -87,11 +87,11 @@
       }
   }
 
-\cs_new:Npn \ts_a11y_is_tagged:
+\cs_new:Npn \ts_access_is_tagged:
   { \bool_if:NTF \g_@@_active_bool { true } { false } }
 
-\hook_gput_code:nnn { begindocument/before } { tsbook/a11y }
-  { \ts_a11y_apply_pdfinfo: }
+\hook_gput_code:nnn { begindocument/before } { tsbook/access }
+  { \ts_access_apply_pdfinfo: }
 
 %</code>
 %    \end{macrocode}
