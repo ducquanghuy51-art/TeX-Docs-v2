@@ -1,49 +1,9 @@
 status: success
-sha: f483dc14bf68986b12075c63aeafd6f9e9df0150
+sha: 1b71b7b25bbb970917e63a7219de9be7ee4afd37
 job: ts-bless
 
-=== Blessing core (luatex): margin-01 floats-nav-01 ===
-Creating and copying margin-01.tlg
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
- restricted system commands enabled.
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./margin-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
-Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
-Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty) (./tscore-api.sty) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
-For additional information on amsmath, use the `?' option.
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype-luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.cfg))) (./tscore-layout.sty) (./tscore-page.sty) (./tscore-frame.sty) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty) (./tscore-floats.sty) (./tscore-nav.sty) (./tsstyle-plain.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def)
-No file margin-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: margin-solver-five-notes
-============================================================
-
-notes=1
-cues=1
-============================================================
-
-
-END-TEST-LOG
-
-)
- 1163 words of node memory still in use:
-   12 hlist, 2 vlist, 2 rule, 5 local_par, 33 glue, 13 kern, 6 penalty, 1 margin_kern, 32 glyph, 34 attribute, 52 glue_spec, 25 attribute_list, 1 write nodes
-   avail lists: 1:36,2:7,3:5,4:4,5:5,6:6,7:1,8:2,10:3,11:1,12:2
-
-warning  (pdf backend): no pages of output.
-! error:  (pdf backend): already written content discarded, no output file produced.
-!  ==> Fatal error occurred, no output PDF file produced!Creating and copying floats-nav-01.tlg
+=== Blessing core (luatex): floats-nav-01 ===
+Creating and copying floats-nav-01.tlg
 This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
  restricted system commands enabled.
 LaTeX2e <2026-11-01>
@@ -68,14 +28,6 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: floats-and-nav
 ============================================================
-! Illegal unit of measure (pt inserted).
-<to be read again> 
-                   .
-l.27 }
-      
-
-Overfull \hbox (17.44066pt too wide) in paragraph at lines 27--27
- []\TU/texgyretermes-regular.otf(0)/m/n/10.95 Left 
 figs=1
 tbls=1
 terms=1
@@ -85,9 +37,8 @@ terms=1
 END-TEST-LOG
 
 )
-(see the transcript file for additional information)
- 2979 words of node memory still in use:
-   32 hlist, 4 vlist, 2 rule, 5 disc, 17 local_par, 104 glue, 25 kern, 19 penalty, 8 margin_kern, 139 glyph, 59 attribute, 52 glue_spec, 59 attribute_list, 1 write nodes
+ 2846 words of node memory still in use:
+   30 hlist, 4 vlist, 2 rule, 5 disc, 16 local_par, 98 glue, 25 kern, 18 penalty, 8 margin_kern, 131 glyph, 57 attribute, 52 glue_spec, 57 attribute_list, 1 write nodes
    avail lists: 1:36,2:7,3:6,4:2,5:12,6:5,7:40,8:2,9:17,10:3,12:2
 
 warning  (pdf backend): no pages of output.
