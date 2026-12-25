@@ -1,14 +1,14 @@
 status: success
-sha: 872e2611b93d0a61e7f5b91deb6a8d82fab01f00
+sha: 93f92cdf16e09363b7172c4048e33377b44f3549
 job: ts-bless
 
-=== Blessing core (luatex): lua-color-01 lua-state-01 qr-01 msg-01 ===
-Creating and copying lua-color-01.tlg
+=== Blessing core (luatex): contract-atomic-01 contract-keys-01 contract-nesting-01 contract-refs-01 ===
+Creating and copying contract-atomic-01.tlg
 This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
  restricted system commands enabled.
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
-(./lua-color-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+(./contract-atomic-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
 Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
 Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
@@ -23,7 +23,7 @@ For immediate help type H <return>.
                                                   
 l.8 \BookSetup{ on-error = warning }
                                     
-No file lua-color-01.aux.
+No file contract-atomic-01.aux.
 
 START-TEST-LOG
 
@@ -34,9 +34,8 @@ Don't change this file in any respect.
 
 
 ============================================================
-TEST 1: lua-color-wcag-and-cmyk
+TEST 1: atomic-rollback-on-bad-key
 ============================================================
-
 ============================================================
 
 
@@ -44,18 +43,18 @@ END-TEST-LOG
 
 )
 (see the transcript file for additional information)
- 484 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 6 attribute, 52 glue_spec, 6 attribute_list, 1 write nodes
-   avail lists: 1:36,2:26,3:9,4:5,5:12,6:11,7:4,8:2,9:2,10:3,11:1,12:2
+ 595 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 local_par, 6 glue, 5 kern, 1 penalty, 6 glyph, 10 attribute, 52 glue_spec, 10 attribute_list, 1 write nodes
+   avail lists: 1:37,2:18,3:8,4:5,5:11,6:10,7:1,8:2,10:3,11:1,12:2
 
 warning  (pdf backend): no pages of output.
-Transcript written on lua-color-01.log.
-Creating and copying lua-state-01.tlg
+Transcript written on contract-atomic-01.log.
+Creating and copying contract-keys-01.tlg
 This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
  restricted system commands enabled.
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
-(./lua-state-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+(./contract-keys-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
 Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
 Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
@@ -70,7 +69,7 @@ For immediate help type H <return>.
                                                   
 l.8 \BookSetup{ on-error = warning }
                                     
-No file lua-state-01.aux.
+No file contract-keys-01.aux.
 
 START-TEST-LOG
 
@@ -81,9 +80,8 @@ Don't change this file in any respect.
 
 
 ============================================================
-TEST 1: lua-state-deferred-and-exam
+TEST 1: unknown-key-rejected
 ============================================================
-
 ============================================================
 
 
@@ -91,18 +89,18 @@ END-TEST-LOG
 
 )
 (see the transcript file for additional information)
- 484 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 6 attribute, 52 glue_spec, 6 attribute_list, 1 write nodes
-   avail lists: 1:36,2:26,3:9,4:5,5:12,6:11,7:4,8:2,9:2,10:3,11:1,12:2
+ 600 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 local_par, 6 glue, 6 kern, 1 penalty, 6 glyph, 10 attribute, 52 glue_spec, 10 attribute_list, 1 write nodes
+   avail lists: 1:37,2:18,3:8,4:5,5:10,6:10,7:1,8:2,10:3,11:1,12:2
 
 warning  (pdf backend): no pages of output.
-Transcript written on lua-state-01.log.
-Creating and copying qr-01.tlg
+Transcript written on contract-keys-01.log.
+Creating and copying contract-nesting-01.tlg
 This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
  restricted system commands enabled.
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
-(./qr-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+(./contract-nesting-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
 Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
 Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
@@ -117,7 +115,7 @@ For immediate help type H <return>.
                                                   
 l.8 \BookSetup{ on-error = warning }
                                     
-No file qr-01.aux.
+No file contract-nesting-01.aux.
 
 START-TEST-LOG
 
@@ -128,9 +126,8 @@ Don't change this file in any respect.
 
 
 ============================================================
-TEST 1: lua-qrcode-version-and-finder
+TEST 1: nested-tx-isolated
 ============================================================
-
 ============================================================
 
 
@@ -143,13 +140,13 @@ END-TEST-LOG
    avail lists: 1:36,2:26,3:9,4:5,5:12,6:11,7:4,8:2,9:2,10:3,11:1,12:2
 
 warning  (pdf backend): no pages of output.
-Transcript written on qr-01.log.
-Creating and copying msg-01.tlg
+Transcript written on contract-nesting-01.log.
+Creating and copying contract-refs-01.tlg
 This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
  restricted system commands enabled.
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
-(./msg-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+(./contract-refs-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
 Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
 Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
@@ -164,7 +161,7 @@ For immediate help type H <return>.
                                                   
 l.8 \BookSetup{ on-error = warning }
                                     
-No file msg-01.aux.
+No file contract-refs-01.aux.
 
 START-TEST-LOG
 
@@ -175,9 +172,9 @@ Don't change this file in any respect.
 
 
 ============================================================
-TEST 1: msg-warning-mode
+TEST 1: theorem-label-ref
 ============================================================
-msg-ok
+ref=\ref {thm:main}
 ============================================================
 
 
@@ -185,9 +182,9 @@ END-TEST-LOG
 
 )
 (see the transcript file for additional information)
- 484 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 6 attribute, 52 glue_spec, 6 attribute_list, 1 write nodes
-   avail lists: 1:36,2:26,3:9,4:5,5:12,6:11,7:4,8:2,9:2,10:3,11:1,12:2
+ 640 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 disc, 1 local_par, 7 glue, 4 kern, 1 penalty, 10 glyph, 11 attribute, 52 glue_spec, 11 attribute_list, 1 write nodes
+   avail lists: 1:37,2:16,3:8,4:5,5:13,6:10,7:1,8:2,10:3,12:2
 
 warning  (pdf backend): no pages of output.
-Transcript written on msg-01.log.
+Transcript written on contract-refs-01.log.
