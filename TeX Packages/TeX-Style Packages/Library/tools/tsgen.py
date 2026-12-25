@@ -505,7 +505,7 @@ def gen_tscore_msg_dtx() -> str:
     lines.extend([
         "",
         "\\cs_new_protected:Npn \\ts_msg_set_mode:n #1",
-        "  { \\str_set:Nn \\l_ts_onerror_str {#1} }",
+        "  { \\str_gset:Nn \\l_ts_onerror_str {#1} }",
         "\\cs_new_protected:Npn \\ts_msg_error:nnn #1#2#3",
         "  {",
         "    \\str_if_eq:VnTF \\l_ts_onerror_str { warning }",

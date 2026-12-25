@@ -41,6 +41,10 @@ for target in "${target_list[@]}"; do
     exit 1
   fi
   (
+    if [ "$target" = "core" ] && [ -d "$lib/styles/plain" ]; then
+      (cd "$lib/core" && l3build unpack)
+      (cd "$lib/styles/plain" && l3build unpack)
+    fi
     cd "$tdir"
     if [ "$names" = "all" ]; then
       tlist="$(ls testfiles/*.lvt | xargs -n1 basename | sed 's/\.lvt$//' | tr '\n' ' ')"
