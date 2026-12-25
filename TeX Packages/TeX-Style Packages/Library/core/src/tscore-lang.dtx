@@ -1,0 +1,20 @@
+% \iffalse meta-comment
+% Part of tsbook (TeX-Style Library). Typeset through tsbook.dtx.
+% \fi
+%
+% \begin{documentation}
+% \section{tscore-lang: Bilingual label dictionary}
+% \end{documentation}
+%
+% \begin{implementation}
+%    \begin{macrocode}
+%<*code>
+%<@@=ts_lang>
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesExplPackage{tscore-lang}{@DATE@}{@VERSION@}{Bilingual label dictionary}
+
+\cs_new:Npn \ts_lang_label:n #1 {#1}
+\cs_new_protected:Npn \ts_lang_set:nnn #1#2#3 { }
+%</code>
+%    \end{macrocode}
+% \end{implementation}

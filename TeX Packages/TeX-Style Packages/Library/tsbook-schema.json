@@ -80,7 +80,22 @@
       "meaning": "Chế độ bản nháp hiện lưới baseline mờ"
     }
   },
-  "styles": [],
+  "styles": [
+    {
+      "name": "plain",
+      "title_vi": "Chuẩn Tối Giản",
+      "title_en": "Plain Reference",
+      "category": "general",
+      "layout": "classic-wide",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#1D4ED8",
+        "secondary": "#0F6B63",
+        "highlight": "#FEF6DC"
+      }
+    }
+  ],
   "components": [
     {
       "name": "BookSetup",

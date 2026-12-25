@@ -1,0 +1,21 @@
+% Test for tsqrcode.lua; messages raised here: none
+\input{regression-test.tex}
+\documentclass[style=plain, lang=en]{tsbook}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\BookSetup{ on-error = warning }
+\begin{document}
+\START
+\TEST{lua-qrcode-version-and-finder}{
+  \directlua{
+    local q = tsbook.qrcode
+    local m1, n1, v1 = q.encode("https://tex-docs")
+    local m2, n2, v2 = q.encode(string.rep("A", 20))
+    local ok = (m1[1][1] == 1 and m1[1][7] == 1 and m1[4][4] == 1)
+    tex.print(string.format("v1=%d n1=%d v2=%d n2=%d finder=%s",
+      v1, n1, v2, n2, tostring(ok)))
+  }
+}
+\END

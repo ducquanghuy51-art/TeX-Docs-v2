@@ -1,0 +1,27 @@
+% \iffalse meta-comment
+% Part of tsbook (TeX-Style Library). Typeset through tsbook.dtx.
+% \fi
+%
+% \begin{documentation}
+% \section{tscore-nav: Frontmatter, contents, glossary and setup}
+% \end{documentation}
+%
+% \begin{implementation}
+%    \begin{macrocode}
+%<*code>
+%<@@=ts_nav>
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesExplPackage{tscore-nav}{@DATE@}{@VERSION@}{Frontmatter and setup}
+
+\tl_new:N \l_@@_tmp_tl
+\cs_new_protected:Npn \ts_nav_setup:
+  {
+    \ts_key_if_given:nT { on-error }
+      {
+        \ts_key_get:nN { on-error } \l_@@_tmp_tl
+        \ts_msg_set_mode:n { \l_@@_tmp_tl }
+      }
+  }
+%</code>
+%    \end{macrocode}
+% \end{implementation}

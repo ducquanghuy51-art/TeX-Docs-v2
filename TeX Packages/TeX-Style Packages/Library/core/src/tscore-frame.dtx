@@ -1,0 +1,25 @@
+% \iffalse meta-comment
+% Part of tsbook (TeX-Style Library). Typeset through tsbook.dtx.
+% \fi
+%
+% \begin{documentation}
+% \section{tscore-frame: PDF vector frame engine bridge}
+% \end{documentation}
+%
+% \begin{implementation}
+%    \begin{macrocode}
+%<*code>
+%<@@=ts_frame>
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesExplPackage{tscore-frame}{@DATE@}{@VERSION@}{PDF vector frame engine bridge}
+
+\directlua{
+  local f = kpse.find_file("tsstate.lua", "tex");
+  if f then dofile(f) end
+  local g = kpse.find_file("tsframe.lua", "tex");
+  if g then dofile(g) end
+}
+\cs_new_protected:Npn \ts_frame_role_config:nn #1#2 { }
+%</code>
+%    \end{macrocode}
+% \end{implementation}

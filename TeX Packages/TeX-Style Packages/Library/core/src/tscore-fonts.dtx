@@ -1,0 +1,32 @@
+% \iffalse meta-comment
+% Part of tsbook (TeX-Style Library). Typeset through tsbook.dtx.
+% \fi
+%
+% \begin{documentation}
+% \section{tscore-fonts: OpenType font preset loader}
+% \end{documentation}
+%
+% \begin{implementation}
+%    \begin{macrocode}
+%<*code>
+%<@@=ts_fonts>
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesExplPackage{tscore-fonts}{@DATE@}{@VERSION@}{OpenType font preset loader}
+
+\RequirePackage{amsmath}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\cs_new_protected:Npn \ts_fonts_apply_preset:n #1
+  {
+    \setmainfont{texgyretermes-regular.otf}[
+      Renderer=Node, Ligatures=TeX,
+      BoldFont=texgyretermes-bold.otf,
+      ItalicFont=texgyretermes-italic.otf,
+      BoldItalicFont=texgyretermes-bolditalic.otf
+    ]
+  }
+\cs_new_protected:Npn \ts_fonts_enable_handwriting: { }
+\cs_new_protected:Npn \ts_font_handwriting: { }
+%</code>
+%    \end{macrocode}
+% \end{implementation}

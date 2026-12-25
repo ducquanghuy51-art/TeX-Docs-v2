@@ -1,0 +1,22 @@
+% \iffalse meta-comment
+% Part of tsbook (TeX-Style Library). Typeset through tsbook.dtx.
+% \fi
+%
+% \begin{documentation}
+% \section{tscore-page: Running chrome and PDF Form XObjects}
+% \end{documentation}
+%
+% \begin{implementation}
+%    \begin{macrocode}
+%<*code>
+%<@@=ts_page>
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesExplPackage{tscore-page}{@DATE@}{@VERSION@}{Running chrome and XObjects}
+
+\directlua{
+  local f = kpse.find_file("tspage.lua", "tex");
+  if f then dofile(f) end
+}
+%</code>
+%    \end{macrocode}
+% \end{implementation}

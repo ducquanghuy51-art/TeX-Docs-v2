@@ -1,0 +1,22 @@
+% \iffalse meta-comment
+% Part of tsbook (TeX-Style Library). Typeset through tsbook.dtx.
+% \fi
+%
+% \begin{documentation}
+% \section{tscore-floats: Figures, tables, beside and QR links}
+% \end{documentation}
+%
+% \begin{implementation}
+%    \begin{macrocode}
+%<*code>
+%<@@=ts_floats>
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesExplPackage{tscore-floats}{@DATE@}{@VERSION@}{Figures, tables and QR links}
+
+\directlua{
+  local f = kpse.find_file("tsqrcode.lua", "tex");
+  if f then dofile(f) end
+}
+%</code>
+%    \end{macrocode}
+% \end{implementation}

@@ -1,0 +1,22 @@
+% \iffalse meta-comment
+% Part of tsbook (TeX-Style Library). Typeset through tsbook.dtx.
+% \fi
+%
+% \begin{documentation}
+% \section{tscore-margin: Margin notes and Cornell layout}
+% \end{documentation}
+%
+% \begin{implementation}
+%    \begin{macrocode}
+%<*code>
+%<@@=ts_margin>
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesExplPackage{tscore-margin}{@DATE@}{@VERSION@}{Margin notes and Cornell layout}
+
+\directlua{
+  local f = kpse.find_file("tsmargin.lua", "tex");
+  if f then dofile(f) end
+}
+%</code>
+%    \end{macrocode}
+% \end{implementation}
