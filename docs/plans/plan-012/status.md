@@ -25,8 +25,8 @@ Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`
 | R1-08 | R1-07 | H | xong | style-rebuild | fbe79315 | `tscore-lang.dtx` & `tscore-fonts.dtx` (9/9 preset phông TeX Live xanh CI, `ts-full` 57s) |
 | R1-09 | R1-08 | H | xong | style-rebuild | c38af6f7 | `tscore-layout.dtx` & `tscore-page.dtx` (11/11 test `core/` xanh CI, `ts-full` 54s) |
 | R1-10 | R1-09 | H | xong | style-rebuild | 62ad97fd | `tscore-frame.dtx` (14/14 test `core/` xanh CI, 6 nguyên mẫu khung, 6 icon, 2 cấp lồng) |
-| R1-11 | R1-10 | M | chưa làm | | | `tscore-headings.dtx` (2 khuôn Phần, 6 khuôn Chương, 5 khuôn Mục bằng `l3coffins`) |
-| R1-12 | R1-10 | H | chưa làm | | | `tscore-blocks.dtx` (9 thành phần lý thuyết & phương pháp) |
+| R1-11 | R1-10 | M | xong | style-rebuild | 16dd9135 | `tscore-headings.dtx` (`l3coffins`, 2 Phần / 6 Chương / 5 Mục / 3 Tiểu mục, `ts-full` 16/16 xanh) |
+| R1-12 | R1-10 | H | xong | style-rebuild | 16dd9135 | `tscore-blocks.dtx` (9 thành phần lý thuyết & phương pháp, `ts-full` 16/16 xanh) |
 | R1-13 | R1-12 | M | chưa làm | | | `tscore-exercises.dtx` (ví dụ, trắc nghiệm 4/2/1 cột, đề thi, 5 chế độ `solutions`) |
 | R1-14 | R1-11, R1-13 | H | chưa làm | | | `tscore-margin.dtx`, `tscore-floats.dtx` (`\BookBeside`, QR), `tscore-nav.dtx` |
 | R1-15 | R1-14 | H | chưa làm | | | `tscore-a11y.dtx` (PDF/UA-2) & `tscore-compute.dtx` (cầu nối `tccore`) |
