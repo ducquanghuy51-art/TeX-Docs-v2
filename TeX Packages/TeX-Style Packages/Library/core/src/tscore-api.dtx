@@ -110,7 +110,7 @@
 \NewDocumentCommand{\BookPart}{ O{} m }
   { \ts_tx_begin:n { BookPart }
     \keys_set:nn { tsbook / cmd / BookPart } {#1}
-    \cs_if_exist_use:cF { ts_headings_part:n } { }
+    \cs_if_exist:cT { ts_headings_part:n } { \use:c { ts_headings_part:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookChapter }
   {
@@ -126,7 +126,7 @@
 \NewDocumentCommand{\BookChapter}{ O{} m }
   { \ts_tx_begin:n { BookChapter }
     \keys_set:nn { tsbook / cmd / BookChapter } {#1}
-    \cs_if_exist_use:cF { ts_headings_chapter:n } { }
+    \cs_if_exist:cT { ts_headings_chapter:n } { \use:c { ts_headings_chapter:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookSection }
   {
@@ -140,7 +140,7 @@
 \NewDocumentCommand{\BookSection}{ O{} m }
   { \ts_tx_begin:n { BookSection }
     \keys_set:nn { tsbook / cmd / BookSection } {#1}
-    \cs_if_exist_use:cF { ts_headings_section:n } { }
+    \cs_if_exist:cT { ts_headings_section:n } { \use:c { ts_headings_section:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookSubsection }
   {
@@ -153,7 +153,7 @@
 \NewDocumentCommand{\BookSubsection}{ O{} m }
   { \ts_tx_begin:n { BookSubsection }
     \keys_set:nn { tsbook / cmd / BookSubsection } {#1}
-    \cs_if_exist_use:cF { ts_headings_subsection:n } { }
+    \cs_if_exist:cT { ts_headings_subsection:n } { \use:c { ts_headings_subsection:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookObjectives }
   {
@@ -174,7 +174,7 @@
 \NewDocumentCommand{\BookItem}{ O{} m }
   { \ts_tx_begin:n { BookItem }
     \keys_set:nn { tsbook / cmd / BookItem } {#1}
-    \cs_if_exist_use:cF { ts_blocks_item:n } { }
+    \cs_if_exist:cT { ts_blocks_item:n } { \use:c { ts_blocks_item:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookConcept }
   {
@@ -238,7 +238,7 @@
 \NewDocumentCommand{\BookNote}{ O{} m }
   { \ts_tx_begin:n { BookNote }
     \keys_set:nn { tsbook / cmd / BookNote } {#1}
-    \cs_if_exist_use:cF { ts_blocks_note:n } { }
+    \cs_if_exist:cT { ts_blocks_note:n } { \use:c { ts_blocks_note:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookFeature }
   {
@@ -317,7 +317,7 @@
 \NewDocumentCommand{\BookStep}{ O{} m m }
   { \ts_tx_begin:n { BookStep }
     \keys_set:nn { tsbook / cmd / BookStep } {#1}
-    \cs_if_exist_use:cF { ts_exercises_step:nn } { }
+    \cs_if_exist:cT { ts_exercises_step:nn } { \use:c { ts_exercises_step:nn } {#2} {#3} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookHint }
   {
@@ -373,7 +373,7 @@
 \NewDocumentCommand{\BookQuestion}{ O{} m }
   { \ts_tx_begin:n { BookQuestion }
     \keys_set:nn { tsbook / cmd / BookQuestion } {#1}
-    \cs_if_exist_use:cF { ts_exercises_question:n } { }
+    \cs_if_exist:cT { ts_exercises_question:n } { \use:c { ts_exercises_question:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookSubquestion }
   {
@@ -384,7 +384,7 @@
 \NewDocumentCommand{\BookSubquestion}{ O{} m }
   { \ts_tx_begin:n { BookSubquestion }
     \keys_set:nn { tsbook / cmd / BookSubquestion } {#1}
-    \cs_if_exist_use:cF { ts_exercises_subquestion:n } { }
+    \cs_if_exist:cT { ts_exercises_subquestion:n } { \use:c { ts_exercises_subquestion:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookChoices }
   {
@@ -395,7 +395,7 @@
 \NewDocumentCommand{\BookChoices}{ O{} m }
   { \ts_tx_begin:n { BookChoices }
     \keys_set:nn { tsbook / cmd / BookChoices } {#1}
-    \cs_if_exist_use:cF { ts_exercises_choices:n } { }
+    \cs_if_exist:cT { ts_exercises_choices:n } { \use:c { ts_exercises_choices:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookTrueFalse }
   {
@@ -405,7 +405,7 @@
 \NewDocumentCommand{\BookTrueFalse}{ O{} m }
   { \ts_tx_begin:n { BookTrueFalse }
     \keys_set:nn { tsbook / cmd / BookTrueFalse } {#1}
-    \cs_if_exist_use:cF { ts_exercises_truefalse:n } { }
+    \cs_if_exist:cT { ts_exercises_truefalse:n } { \use:c { ts_exercises_truefalse:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookShortAnswer }
   {
@@ -416,7 +416,7 @@
 \NewDocumentCommand{\BookShortAnswer}{ O{} m }
   { \ts_tx_begin:n { BookShortAnswer }
     \keys_set:nn { tsbook / cmd / BookShortAnswer } {#1}
-    \cs_if_exist_use:cF { ts_exercises_shortanswer:n } { }
+    \cs_if_exist:cT { ts_exercises_shortanswer:n } { \use:c { ts_exercises_shortanswer:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookEssay }
   {
@@ -457,7 +457,7 @@
 \NewDocumentCommand{\BookExamPart}{ O{} m }
   { \ts_tx_begin:n { BookExamPart }
     \keys_set:nn { tsbook / cmd / BookExamPart } {#1}
-    \cs_if_exist_use:cF { ts_exercises_exampart:n } { }
+    \cs_if_exist:cT { ts_exercises_exampart:n } { \use:c { ts_exercises_exampart:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookMarkScheme }
   {
@@ -479,7 +479,7 @@
 \NewDocumentCommand{\BookScore}{ O{} m }
   { \ts_tx_begin:n { BookScore }
     \keys_set:nn { tsbook / cmd / BookScore } {#1}
-    \cs_if_exist_use:cF { ts_exercises_score:n } { }
+    \cs_if_exist:cT { ts_exercises_score:n } { \use:c { ts_exercises_score:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookAnswer }
   {
@@ -489,7 +489,7 @@
 \NewDocumentCommand{\BookAnswer}{ O{} m }
   { \ts_tx_begin:n { BookAnswer }
     \keys_set:nn { tsbook / cmd / BookAnswer } {#1}
-    \cs_if_exist_use:cF { ts_exercises_answer:n } { }
+    \cs_if_exist:cT { ts_exercises_answer:n } { \use:c { ts_exercises_answer:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookPrintHints }
   {
@@ -554,7 +554,7 @@
 \NewDocumentCommand{\BookFigure}{ O{} m }
   { \ts_tx_begin:n { BookFigure }
     \keys_set:nn { tsbook / cmd / BookFigure } {#1}
-    \cs_if_exist_use:cF { ts_floats_figure:n } { }
+    \cs_if_exist:cT { ts_floats_figure:n } { \use:c { ts_floats_figure:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookTable }
   {
@@ -582,7 +582,7 @@
 \NewDocumentCommand{\BookBeside}{ O{} m m }
   { \ts_tx_begin:n { BookBeside }
     \keys_set:nn { tsbook / cmd / BookBeside } {#1}
-    \cs_if_exist_use:cF { ts_floats_beside:nn } { }
+    \cs_if_exist:cT { ts_floats_beside:nn } { \use:c { ts_floats_beside:nn } {#2} {#3} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookMarginNote }
   {
@@ -593,7 +593,7 @@
 \NewDocumentCommand{\BookMarginNote}{ O{} m }
   { \ts_tx_begin:n { BookMarginNote }
     \keys_set:nn { tsbook / cmd / BookMarginNote } {#1}
-    \cs_if_exist_use:cF { ts_margin_note:n } { }
+    \cs_if_exist:cT { ts_margin_note:n } { \use:c { ts_margin_note:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookMarginFigure }
   {
@@ -605,7 +605,7 @@
 \NewDocumentCommand{\BookMarginFigure}{ O{} m }
   { \ts_tx_begin:n { BookMarginFigure }
     \keys_set:nn { tsbook / cmd / BookMarginFigure } {#1}
-    \cs_if_exist_use:cF { ts_margin_figure:n } { }
+    \cs_if_exist:cT { ts_margin_figure:n } { \use:c { ts_margin_figure:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookCueLayout }
   {
@@ -627,7 +627,7 @@
 \NewDocumentCommand{\BookCue}{ O{} m }
   { \ts_tx_begin:n { BookCue }
     \keys_set:nn { tsbook / cmd / BookCue } {#1}
-    \cs_if_exist_use:cF { ts_margin_cue:n } { }
+    \cs_if_exist:cT { ts_margin_cue:n } { \use:c { ts_margin_cue:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookFlashcard }
   {
@@ -638,7 +638,7 @@
 \NewDocumentCommand{\BookFlashcard}{ O{} m m }
   { \ts_tx_begin:n { BookFlashcard }
     \keys_set:nn { tsbook / cmd / BookFlashcard } {#1}
-    \cs_if_exist_use:cF { ts_margin_flashcard:nn } { }
+    \cs_if_exist:cT { ts_margin_flashcard:nn } { \use:c { ts_margin_flashcard:nn } {#2} {#3} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookWriteSpace }
   {
@@ -684,7 +684,7 @@
 \NewDocumentCommand{\BookTerm}{ O{} m }
   { \ts_tx_begin:n { BookTerm }
     \keys_set:nn { tsbook / cmd / BookTerm } {#1}
-    \cs_if_exist_use:cF { ts_nav_term:n } { }
+    \cs_if_exist:cT { ts_nav_term:n } { \use:c { ts_nav_term:n } {#2} }
     \ts_tx_end: }
 \keys_define:nn { tsbook / cmd / BookGlossary }
   {
@@ -717,7 +717,7 @@
 \NewDocumentCommand{\BookLink}{ O{} m m }
   { \ts_tx_begin:n { BookLink }
     \keys_set:nn { tsbook / cmd / BookLink } {#1}
-    \cs_if_exist_use:cF { ts_floats_link:nn } { }
+    \cs_if_exist:cT { ts_floats_link:nn } { \use:c { ts_floats_link:nn } {#2} {#3} }
     \ts_tx_end: }
 
 %</code>

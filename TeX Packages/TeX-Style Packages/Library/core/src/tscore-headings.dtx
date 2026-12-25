@@ -3,7 +3,7 @@
 % \fi
 %
 % \begin{documentation}
-% \section{tscore-headings: Part, chapter, section headings}
+% \section{tscore-headings: Part, chapter and section}
 % \end{documentation}
 %
 % \begin{implementation}
@@ -12,6 +12,170 @@
 %<@@=ts_headings>
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
 \ProvidesExplPackage{tscore-headings}{@DATE@}{@VERSION@}{Part, chapter and section}
+
+\str_new:N \g_@@_part_arch_str
+\str_new:N \g_@@_chap_arch_str
+\str_new:N \g_@@_sec_arch_str
+\str_new:N \g_@@_sub_arch_str
+
+\str_gset:Nn \g_@@_part_arch_str { full-page }
+\str_gset:Nn \g_@@_chap_arch_str { academic-centered }
+\str_gset:Nn \g_@@_sec_arch_str { clean-inline }
+\str_gset:Nn \g_@@_sub_arch_str { clean-inline }
+
+\int_new:N \g_@@_part_int
+\int_new:N \g_@@_chap_int
+\int_new:N \g_@@_sec_int
+\int_new:N \g_@@_sub_int
+
+\coffin_new:N \l_@@_head_coffin
+\coffin_new:N \l_@@_badge_coffin
+\tl_new:N \l_@@_title_tl
+\tl_new:N \l_@@_label_tl
+\tl_new:N \l_@@_num_tl
+
+\cs_new_protected:Npn \ts_headings_set:nn #1#2
+  {
+    \str_case:nn {#1}
+      {
+        { part }       { \str_gset:Nn \g_@@_part_arch_str {#2} }
+        { chapter }    { \str_gset:Nn \g_@@_chap_arch_str {#2} }
+        { section }    { \str_gset:Nn \g_@@_sec_arch_str {#2} }
+        { subsection } { \str_gset:Nn \g_@@_sub_arch_str {#2} }
+      }
+  }
+
+\cs_new:Npn \ts_headings_arch:n #1
+  {
+    \str_case:nnF {#1}
+      {
+        { part }       { \str_use:N \g_@@_part_arch_str }
+        { chapter }    { \str_use:N \g_@@_chap_arch_str }
+        { section }    { \str_use:N \g_@@_sec_arch_str }
+        { subsection } { \str_use:N \g_@@_sub_arch_str }
+      }
+      { clean-inline }
+  }
+
+\cs_new_protected:Npn \@@_record_toc:nnn #1#2#3
+  {
+    \directlua{
+      local~s~=~tsbook~and~tsbook.state;~
+      if~s~then~
+        s.record_toc({
+          level~=~"#1",~num~=~"#2",~title~=~"#3",
+          page~=~tex.count[0],~dest~=~"#1.#2"
+        })~
+      end
+    }
+  }
+
+\cs_new_protected:Npn \@@_render_coffin:n #1
+  {
+    \vcoffin_set:Nnn \l_@@_head_coffin { \linewidth } {#1}
+    \noindent\coffin_typeset:Nnnnn \l_@@_head_coffin
+      { l } { T } { \c_zero_dim } { \c_zero_dim }
+    \par\nopagebreak[4]
+  }
+
+\cs_new_protected:Npn \ts_headings_part:n #1
+  {
+    \int_gincr:N \g_@@_part_int
+    \tl_set:Ne \l_@@_num_tl { \int_use:N \g_@@_part_int }
+    \str_if_eq:VnT \g_@@_part_arch_str { full-page }
+      { \clearpage }
+    \@@_render_coffin:n
+      {
+        \noindent\textbf{ \ts_lang_label:n { part }~\l_@@_num_tl :~#1 }
+      }
+    \@@_record_toc:nnn { part } { \l_@@_num_tl } { #1 }
+  }
+
+\cs_new_protected:Npn \ts_headings_chapter:n #1
+  {
+    \int_gincr:N \g_@@_chap_int
+    \int_gzero:N \g_@@_sec_int
+    \int_gzero:N \g_@@_sub_int
+    \tl_set:Ne \l_@@_num_tl { \int_use:N \g_@@_chap_int }
+    \ts_token_step_chapter:n { \g_@@_chap_int }
+    \par\addvspace{ \ts_token_dim:n { space.block } }
+    \str_case:VnF \g_@@_chap_arch_str
+      {
+        { banner }
+          {
+            \@@_render_coffin:n
+              {
+                \textbf{ \ts_lang_label:n { chapter }~\l_@@_num_tl } \\
+                \Large\textbf{#1}
+              }
+          }
+        { number-tab }
+          {
+            \@@_render_coffin:n
+              { \textbf{[\l_@@_num_tl]}~\Large\textbf{#1} }
+          }
+        { giant-numeral }
+          {
+            \@@_render_coffin:n
+              { \textbf{\l_@@_num_tl}~\Large\textbf{#1} }
+          }
+        { split-hero }
+          {
+            \@@_render_coffin:n
+              { \textbf{ \ts_lang_label:n { chapter }~\l_@@_num_tl }~\Large\textbf{#1} }
+          }
+        { pill-frame }
+          {
+            \@@_render_coffin:n
+              {
+                \textbf{( \ts_lang_label:n { chapter }~\l_@@_num_tl )}~
+                \Large\textbf{#1}
+              }
+          }
+      }
+      {
+        \@@_render_coffin:n
+          {
+            \centering
+            \textbf{ \ts_lang_label:n { chapter }~\l_@@_num_tl } \\
+            \Large\textbf{#1}
+          }
+      }
+    \@@_record_toc:nnn { chapter } { \l_@@_num_tl } { #1 }
+    \ts_key_if_given:nT { label }
+      {
+        \ts_key_get:nN { label } \l_@@_label_tl
+        \exp_args:NV \label \l_@@_label_tl
+      }
+  }
+
+\cs_new_protected:Npn \ts_headings_section:n #1
+  {
+    \int_gincr:N \g_@@_sec_int
+    \int_gzero:N \g_@@_sub_int
+    \tl_set:Ne \l_@@_num_tl
+      { \int_use:N \g_@@_chap_int . \int_use:N \g_@@_sec_int }
+    \par\addvspace{ \ts_token_dim:n { space.block } }
+    \@@_render_coffin:n { \large\textbf{ \l_@@_num_tl ~#1 } }
+    \@@_record_toc:nnn { section } { \l_@@_num_tl } { #1 }
+  }
+
+\cs_new_protected:Npn \ts_headings_subsection:n #1
+  {
+    \int_gincr:N \g_@@_sub_int
+    \tl_set:Ne \l_@@_num_tl
+      {
+        \int_use:N \g_@@_chap_int .
+        \int_use:N \g_@@_sec_int .
+        \int_use:N \g_@@_sub_int
+      }
+    \par\addvspace{ \ts_token_dim:n { space.block } }
+    \@@_render_coffin:n { \textbf{ \l_@@_num_tl ~#1 } }
+    \@@_record_toc:nnn { subsection } { \l_@@_num_tl } { #1 }
+  }
+
+\cs_new:Npn \ts_headings_chapter_num:
+  { \int_use:N \g_@@_chap_int }
 
 %</code>
 %    \end{macrocode}

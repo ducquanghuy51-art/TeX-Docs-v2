@@ -648,13 +648,19 @@ def gen_tscore_api_dtx(keys: dict, components: dict) -> str:
             lines.append(f"\\NewDocumentCommand{{\\{cname}}}{{ O{{}} m }}")
             lines.append(f"  {{ \\ts_tx_begin:n {{ {cname} }}")
             lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{#1}}")
-            lines.append(f"    \\cs_if_exist_use:cF {{ ts_{handler}:n }} {{ }}")
+            lines.append(
+                f"    \\cs_if_exist:cT {{ ts_{handler}:n }}"
+                f" {{ \\use:c {{ ts_{handler}:n }} {{#2}} }}"
+            )
             lines.append("    \\ts_tx_end: }")
         elif form == "cmd2":
             lines.append(f"\\NewDocumentCommand{{\\{cname}}}{{ O{{}} m m }}")
             lines.append(f"  {{ \\ts_tx_begin:n {{ {cname} }}")
             lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{#1}}")
-            lines.append(f"    \\cs_if_exist_use:cF {{ ts_{handler}:nn }} {{ }}")
+            lines.append(
+                f"    \\cs_if_exist:cT {{ ts_{handler}:nn }}"
+                f" {{ \\use:c {{ ts_{handler}:nn }} {{#2}} {{#3}} }}"
+            )
             lines.append("    \\ts_tx_end: }")
     return _dtx_wrap("api", "tscore-api", "Closed component API and transactions", "\n".join(lines))
 
