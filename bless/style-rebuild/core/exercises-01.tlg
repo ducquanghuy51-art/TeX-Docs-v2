@@ -9,47 +9,6 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `texgyretermes-math.otf' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-Overfull \hbox (17.63869pt too wide) in paragraph at lines ...
- [][][][]  
-\hbox(7.40219+1.93816)x381.26694, direction TLT
-.\glue(\leftskip) 9.0
-.\kern-0.36134 (left margin)
-.\localpar
-..\localinterlinepenalty=0
-..\localbrokenpenalty=0
-..\localleftbox=null
-..\localrightbox=null
-.\hbox(7.40219+1.93816)x95.31674, glue set 71.90564fil, direction TLT
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 (
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 A
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 )
-..\glue(\spaceskip) 2.7375 plus 1.36737 minus 0.9134
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 1
-..\glue 0.0 plus 1.0fil minus 1.0fil
-.\hbox(7.40219+1.93816)x95.31674, glue set 72.50789fil, direction TLT
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 (
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 B
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 )
-..\glue(\spaceskip) 2.7375 plus 1.36737 minus 0.9134
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 2
-..\glue 0.0 plus 1.0fil minus 1.0fil
-.\hbox(7.40219+1.93816)x95.31674, glue set 72.50789fil, direction TLT
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 (
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 C
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 )
-..\glue(\spaceskip) 2.7375 plus 1.36737 minus 0.9134
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 3
-..\glue 0.0 plus 1.0fil minus 1.0fil
-.\hbox(7.40219+1.93816)x95.31674, glue set 71.90564fil, direction TLT
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 (
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 D
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 )
-..\glue(\spaceskip) 2.7375 plus 1.36737 minus 0.9134
-..\TU/texgyretermes-regular.otf(0)/m/n/10.95 4
-..\glue 0.0 plus 1.0fil minus 1.0fil
-.\penalty 10000
-.\glue(\parfillskip) 0.0 plus 1.0fil
-.\glue(\rightskip) 9.0
 cols=4
 sols=1
 ans=2
