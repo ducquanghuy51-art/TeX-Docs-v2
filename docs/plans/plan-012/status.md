@@ -9,12 +9,12 @@ Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`
 | Thẻ | Phụ thuộc | Mức | Trạng thái | Nhánh | Sha xong | Ghi chú |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- |
 | R0-01 | — | H | xong | style-rebuild | e11464e0 | Tag `style-v1-ref` & tạo nhánh `style-rebuild` trên `TeX-Docs-v2` |
-| R0-02 | R0-01 | H | đang làm | style-rebuild | | Đã dọn `Library/` cũ và đặt đủ 4 tệp `.toml`, `build-common.lua`, `LICENSE`, `VERSION` (chờ CI `R0-07`) |
-| R0-03 | R0-02 | H | đang làm | style-rebuild | | Đã viết `tools/tsrun.py` + `test_tsrun.py` (5/5 OK, chờ CI `R0-07`) |
-| R0-04 | R0-03 | M | đang làm | style-rebuild | | Đã viết `tools/tsgen.py` + `test_tsgen.py` (6/6 OK, sinh 13 tệp `core/` & `tsbook-schema.json`, chờ CI `R0-07`) |
-| R0-05 | R0-04 | M | đang làm | style-rebuild | | Đã viết `tools/tscheck.py` + `test_tscheck.py` (`fast` 0 lỗi 0.057s, 4/4 OK, chờ CI `R0-07`) |
-| R0-06 | R0-03 | H | chưa làm | | | `tools/tsvisual.py` & `tools/tsbench.py` |
-| R0-07 | R0-05, R0-06 | H | chưa làm | | | `.github/workflows/ts-library.yml` (`[only]`, `[bless]`, `ci-report`) |
+| R0-02 | R0-01 | H | xong | style-rebuild | 0de2a73e | Đã dọn `Library/` cũ và đặt đủ 4 tệp `.toml`, `build-common.lua`, `LICENSE`, `VERSION` |
+| R0-03 | R0-02 | H | xong | style-rebuild | 0de2a73e | `tools/tsrun.py` + `test_tsrun.py` (5/5 OK) |
+| R0-04 | R0-03 | M | xong | style-rebuild | 0de2a73e | `tools/tsgen.py` + `test_tsgen.py` (6/6 OK, sinh 13 tệp `core/` & `tsbook-schema.json`) |
+| R0-05 | R0-04 | M | xong | style-rebuild | 0de2a73e | `tools/tscheck.py` + `test_tscheck.py` (`fast` 0 lỗi, 4/4 OK) |
+| R0-06 | R0-03 | H | xong | style-rebuild | 0de2a73e | `tools/tsvisual.py`, `tools/tsbench.py` + `test_tsvisual_bench.py` (3/3 OK) |
+| R0-07 | R0-05, R0-06 | H | xong | style-rebuild | 0de2a73e | `.github/workflows/ts-library.yml` & `.github/scripts/ts-bless.sh` (`fast` 3s, `tools` 6s, `plan` 5s xanh) |
 | R1-01 | R0-07 | H | chưa làm | | | `core/src/lua/tscolor.lua` (sRGB ↔ OKLab ↔ CMYK & WCAG 2.2) |
 | R1-02 | R0-07 | H | chưa làm | | | `core/src/lua/tsstate.lua` (kho hội tụ 2 lượt `<job>.tsstate.lua`) |
 | R1-03 | R0-07 | M | chưa làm | | | `core/src/lua/tsframe.lua` (6 nguyên mẫu khung vector PDF & ngắt trang) |
