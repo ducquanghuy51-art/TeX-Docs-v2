@@ -2,6 +2,8 @@
 checkengines = { "luatex" }
 stdengine    = "luatex"
 unpackexe    = "luatex"
+typesetexe   = "lualatex"
+typesetfiles = {}
 
 sourcefiledir = "src"
 testfiledir   = "testfiles"

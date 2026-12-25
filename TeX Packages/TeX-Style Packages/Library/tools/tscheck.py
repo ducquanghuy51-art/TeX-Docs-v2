@@ -433,8 +433,16 @@ def _run_l3build(target_dir: Path, cmd: list[str]) -> list[str]:
 
 
 def run_full_unit(target: str) -> list[str]:
+    errs: list[str] = []
+    if target == "core":
+        plain_dir = tsrun.STYLES_DIR / "plain"
+        if plain_dir.is_dir():
+            errs.extend(_run_l3build(tsrun.CORE_DIR, ["unpack"]))
+            errs.extend(_run_l3build(plain_dir, ["unpack"]))
+            if errs:
+                return errs
     tdir = tsrun.CORE_DIR if target == "core" else tsrun.STYLES_DIR / target
-    errs = _run_l3build(tdir, ["check", "-e", "luatex"])
+    errs.extend(_run_l3build(tdir, ["check", "-e", "luatex"]))
     errs.extend(_run_l3build(tdir, ["doc"]))
     return errs
 
