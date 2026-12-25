@@ -1,39 +1,5 @@
-status: failure
-sha: 954efd26b2efe2f5b5268637ef96a160abbaeb96
+status: success
+sha: 16dd913510aae8416adaf73913c3a1ce2648f1b8
 job: ts-core-unit-latest
 
-FAIL: unit core (check -e luatex): exit 1
-Running checks on
-  blocks-01 (1/16)
-  contract-atomic-01 (2/16)
-          --> failed
-
-  contract-keys-01 (3/16)
-          --> failed
-
-  contract-nesting-01 (4/16)
-          --> failed
-
-  contract-refs-01 (5/16)
-          --> failed
-
-  frame-archetypes-01 (6/16)
-  frame-break-01 (7/16)
-  frame-nest-01 (8/16)
-  headings-01 (9/16)
-  lang-fonts-01 (10/16)
-  layout-page-01 (11/16)
-  lua-color-01 (12/16)
-  lua-state-01 (13/16)
-  msg-01 (14/16)
-  page-chrome-01 (15/16)
-  qr-01 (16/16)
-
-  Check failed with difference files
-  - ../build/test/contract-atomic-01.luatex.diff
-  - ../build/test/contract-keys-01.luatex.diff
-  - ../build/test/contract-nesting-01.luatex.diff
-  - ../build/test/contract-refs-01.luatex.diff
-
-
-
+full (core, unit): OK
