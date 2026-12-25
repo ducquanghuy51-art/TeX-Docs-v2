@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `style-v1-ref` (job `FuncCompute-rest-latest`, sha `e11464e`).
+Cập nhật từ nhánh `style-v1-ref` (job `ProbCompute-rest-latest`, sha `e11464e`).
 
 - [style-v1-ref/FuncCompute/fastfunc-user.pdf](style-v1-ref/FuncCompute/fastfunc-user.pdf)
 - [style-v1-ref/FuncCompute/fastfunc.pdf](style-v1-ref/FuncCompute/fastfunc.pdf)
@@ -10,6 +10,8 @@ Cập nhật từ nhánh `style-v1-ref` (job `FuncCompute-rest-latest`, sha `e11
 - [style-v1-ref/GraphCompute/fastgraph.pdf](style-v1-ref/GraphCompute/fastgraph.pdf)
 - [style-v1-ref/LinAlgCompute/fastlinalg-user.pdf](style-v1-ref/LinAlgCompute/fastlinalg-user.pdf)
 - [style-v1-ref/LinAlgCompute/fastlinalg.pdf](style-v1-ref/LinAlgCompute/fastlinalg.pdf)
+- [style-v1-ref/ProbCompute/fastprob-user.pdf](style-v1-ref/ProbCompute/fastprob-user.pdf)
+- [style-v1-ref/ProbCompute/fastprob.pdf](style-v1-ref/ProbCompute/fastprob.pdf)
 - [style-v1-ref/SampleCompute/fastsample-user.pdf](style-v1-ref/SampleCompute/fastsample-user.pdf)
 - [style-v1-ref/SampleCompute/fastsample.pdf](style-v1-ref/SampleCompute/fastsample.pdf)
 - [style-v1-ref/SeqCompute/fastseq-user.pdf](style-v1-ref/SeqCompute/fastseq-user.pdf)
