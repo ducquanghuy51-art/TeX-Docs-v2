@@ -1,4 +1,404 @@
-status: cancelled
+status: success
 sha: ee64d7d623d49bda68231b0aeb277d3162a27e3e
 job: ts-bless
 
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: lua-qrcode-version-and-finder
+============================================================
+[\directlua]:1: unfinished string near <eof>.
+<argument> ..."v1=v1, n1, v2, n2, tostring(ok))) }
+                                                   
+l.20 }
+      
+============================================================
+
+
+END-TEST-LOG
+
+)
+(see the transcript file for additional information)
+ 750 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 2 disc, 1 local_par, 10 glue, 7 kern, 1 penalty, 19 glyph, 11 attribute, 52 glue_spec, 11 attribute_list, 1 write nodes
+   avail lists: 1:36,2:16,3:8,4:5,5:10,6:11,7:1,8:2,9:1,10:3,12:2
+
+warning  (pdf backend): no pages of output.
+Transcript written on qr-01.log.
+Creating and copying msg-01.tlg
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+ restricted system commands enabled.
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./msg-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty[\directlua]:1: <eof> expected near 'end'.
+l.69 }
+      
+) (./tscore-api.sty
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.50     \ts_tx_end: }
+                      
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.62     \ts_tx_end: }
+                      
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.73     \ts_tx_end: }
+                      
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.95     \ts_tx_end: }
+                      
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.109     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.125     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.139     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.152     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.173     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.237     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.316     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.372     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.383     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.394     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.404     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.415     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.456     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.478     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.488     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.500     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.513     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.525     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.537     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.553     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.581     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.592     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.604     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.626     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.637     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.648     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.660     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.671     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.683     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.694     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.705     \ts_tx_end: }
+                       
+
+! LaTeX cmd Error: First argument of '\NewDocumentCommand' must be a command.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.716     \ts_tx_end: }
+                       
+) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex)))) (./tscore-layout.sty) (./tscore-page.sty[\directlua]:1: <eof> expected near 'end'.
+l.15 }
+      
+) (./tscore-frame.sty[\directlua]:1: <eof> expected near 'end'.
+l.17 }
+      
+) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty[\directlua]:1: <eof> expected near 'end'.
+l.15 }
+      
+) (./tscore-floats.sty[\directlua]:1: <eof> expected near 'end'.
+l.15 }
+      
+) (./tscore-nav.sty) (./tsstyle-plain.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def)
+! Undefined control sequence.
+l.8 \BookSetup
+              { on-error = warning }
+
+! LaTeX Error: Missing \begin{document}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.8 \BookSetup{ o
+                 n-error = warning }
+No file msg-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: msg-warning-mode
+============================================================
+! Undefined control sequence.
+<argument>  \ExplSyntaxOn \ts 
+                              _msg_error:nnn { unknown-token } { demo.token ...
+l.16 }
+      
+! Missing $ inserted.
+<inserted text> 
+                $
+l.16 }
+      
+msg-ok
+! Missing $ inserted.
+<inserted text> 
+                $
+l.16 }
+      
+============================================================
+
+
+END-TEST-LOG
+
+)
+(see the transcript file for additional information)
+ 1164 words of node memory still in use:
+   14 hlist, 2 vlist, 2 rule, 2 disc, 1 local_par, 2 math, 13 glue, 20 kern, 2 penalty, 54 glyph, 14 attribute, 52 glue_spec, 14 attribute_list, 1 write nodes
+   avail lists: 1:36,2:10,3:38,4:5,5:2,6:11,7:1,8:38,10:3,12:2
+
+warning  (pdf backend): no pages of output.
+Transcript written on msg-01.log.

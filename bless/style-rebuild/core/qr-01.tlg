@@ -1,0 +1,11 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: lua-qrcode-version-and-finder
+============================================================
+[\directlua]:1: unfinished string near <eof>.
+<argument> ..."v1=v1, n1, v2, n2, tostring(ok))) }
+l. ...}
+The lua interpreter ran into a problem, so the
+remainder of this lua chunk will be ignored.
+============================================================
