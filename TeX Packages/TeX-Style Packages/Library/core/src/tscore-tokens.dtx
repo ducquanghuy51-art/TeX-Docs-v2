@@ -45,12 +45,12 @@
 \cs_new:Npn \ts_token_fill_op:n #1
   {
     \directlua{
-      local c = tsbook and tsbook.color;
-      if c then
-        local p = c.project(
+      local~c~=~tsbook~and~tsbook.color;
+      if~c~then
+        local~p~=~c.project(
           '\prop_item:Nn \g_ts_tok_color_prop {#1}',
           '\str_use:N \g_ts_mode_str',
-          '\str_use:N \g_ts_color_str', '#1');
+          '\str_use:N \g_ts_color_str',~'#1');
         tex.sprint(p.fill_op);
       end
     }
@@ -58,20 +58,17 @@
 \cs_new:Npn \ts_token_stroke_op:n #1
   {
     \directlua{
-      local c = tsbook and tsbook.color;
-      if c then
-        local p = c.project(
+      local~c~=~tsbook~and~tsbook.color;
+      if~c~then
+        local~p~=~c.project(
           '\prop_item:Nn \g_ts_tok_color_prop {#1}',
           '\str_use:N \g_ts_mode_str',
-          '\str_use:N \g_ts_color_str', '#1');
+          '\str_use:N \g_ts_color_str',~'#1');
         tex.sprint(p.stroke_op);
       end
     }
   }
-\directlua{
-  local f = kpse.find_file('tscolor.lua') or 'tscolor.lua';
-  dofile(f)
-}
+\directlua{dofile(kpse.find_file('tscolor.lua')~or~'tscolor.lua')}
 \ts_token_set_color:nn { surface.canvas } { #FFFFFF }
 \ts_token_set_color:nn { surface.subtle } { #F4F6F9 }
 \ts_token_set_color:nn { surface.elevated } { #EDF1F7 }

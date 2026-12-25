@@ -13,10 +13,7 @@
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
 \ProvidesExplPackage{tscore-margin}{@DATE@}{@VERSION@}{Margin notes and Cornell layout}
 
-\directlua{
-  local f = kpse.find_file("tsmargin.lua") or "tsmargin.lua";
-  dofile(f)
-}
+\directlua{dofile(kpse.find_file("tsmargin.lua")~or~"tsmargin.lua")}
 %</code>
 %    \end{macrocode}
 % \end{implementation}

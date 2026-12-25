@@ -48,7 +48,7 @@
     on-error .code:n = { \ts_key_set:nn { on-error } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookSetup } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookSetup}{ m }
+\NewDocumentCommand{\BookSetup}{ m }
   { \ts_tx_begin:n { BookSetup }
     \keys_set:nn { tsbook / cmd / BookSetup } {#1}
     \cs_if_exist_use:c { ts_nav_setup: }
@@ -60,7 +60,7 @@
     tagline .code:n = { \ts_key_set:nn { tagline } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookCover } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookCover}{ O{} }
+\NewDocumentCommand{\BookCover}{ O{} }
   { \ts_tx_begin:n { BookCover }
     \keys_set:nn { tsbook / cmd / BookCover } {#1}
     \cs_if_exist_use:c { ts_nav_cover: }
@@ -71,7 +71,7 @@
     note .code:n = { \ts_key_set:nn { note } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookTitlePage } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookTitlePage}{ O{} }
+\NewDocumentCommand{\BookTitlePage}{ O{} }
   { \ts_tx_begin:n { BookTitlePage }
     \keys_set:nn { tsbook / cmd / BookTitlePage } {#1}
     \cs_if_exist_use:c { ts_nav_titlepage: }
@@ -93,7 +93,7 @@
     url .code:n = { \ts_key_set:nn { url } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookBackCover } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookBackCover}{ O{} }
+\NewDocumentCommand{\BookBackCover}{ O{} }
   { \ts_tx_begin:n { BookBackCover }
     \keys_set:nn { tsbook / cmd / BookBackCover } {#1}
     \cs_if_exist_use:c { ts_nav_backcover: }
@@ -107,7 +107,7 @@
     label .code:n = { \ts_key_set:nn { label } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookPart } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookPart}{ O{} m }
+\NewDocumentCommand{\BookPart}{ O{} m }
   { \ts_tx_begin:n { BookPart }
     \keys_set:nn { tsbook / cmd / BookPart } {#1}
     \cs_if_exist_use:cF { ts_headings_part:n } { }
@@ -123,7 +123,7 @@
     label .code:n = { \ts_key_set:nn { label } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookChapter } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookChapter}{ O{} m }
+\NewDocumentCommand{\BookChapter}{ O{} m }
   { \ts_tx_begin:n { BookChapter }
     \keys_set:nn { tsbook / cmd / BookChapter } {#1}
     \cs_if_exist_use:cF { ts_headings_chapter:n } { }
@@ -137,7 +137,7 @@
     label .code:n = { \ts_key_set:nn { label } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookSection } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookSection}{ O{} m }
+\NewDocumentCommand{\BookSection}{ O{} m }
   { \ts_tx_begin:n { BookSection }
     \keys_set:nn { tsbook / cmd / BookSection } {#1}
     \cs_if_exist_use:cF { ts_headings_section:n } { }
@@ -150,7 +150,7 @@
     label .code:n = { \ts_key_set:nn { label } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookSubsection } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookSubsection}{ O{} m }
+\NewDocumentCommand{\BookSubsection}{ O{} m }
   { \ts_tx_begin:n { BookSubsection }
     \keys_set:nn { tsbook / cmd / BookSubsection } {#1}
     \cs_if_exist_use:cF { ts_headings_subsection:n } { }
@@ -171,7 +171,7 @@
   {
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookItem } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookItem}{ O{} m }
+\NewDocumentCommand{\BookItem}{ O{} m }
   { \ts_tx_begin:n { BookItem }
     \keys_set:nn { tsbook / cmd / BookItem } {#1}
     \cs_if_exist_use:cF { ts_blocks_item:n } { }
@@ -235,7 +235,7 @@
     kind .code:n = { \ts_key_set:nn { kind } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookNote } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookNote}{ O{} m }
+\NewDocumentCommand{\BookNote}{ O{} m }
   { \ts_tx_begin:n { BookNote }
     \keys_set:nn { tsbook / cmd / BookNote } {#1}
     \cs_if_exist_use:cF { ts_blocks_note:n } { }
@@ -314,7 +314,7 @@
     tag .code:n = { \ts_key_set:nn { tag } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookStep } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookStep}{ O{} m m }
+\NewDocumentCommand{\BookStep}{ O{} m m }
   { \ts_tx_begin:n { BookStep }
     \keys_set:nn { tsbook / cmd / BookStep } {#1}
     \cs_if_exist_use:cF { ts_exercises_step:nn } { }
@@ -370,7 +370,7 @@
     label .code:n = { \ts_key_set:nn { label } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookQuestion } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookQuestion}{ O{} m }
+\NewDocumentCommand{\BookQuestion}{ O{} m }
   { \ts_tx_begin:n { BookQuestion }
     \keys_set:nn { tsbook / cmd / BookQuestion } {#1}
     \cs_if_exist_use:cF { ts_exercises_question:n } { }
@@ -381,7 +381,7 @@
     answer .code:n = { \ts_key_set:nn { answer } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookSubquestion } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookSubquestion}{ O{} m }
+\NewDocumentCommand{\BookSubquestion}{ O{} m }
   { \ts_tx_begin:n { BookSubquestion }
     \keys_set:nn { tsbook / cmd / BookSubquestion } {#1}
     \cs_if_exist_use:cF { ts_exercises_subquestion:n } { }
@@ -392,7 +392,7 @@
     correct .code:n = { \ts_key_set:nn { correct } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookChoices } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookChoices}{ O{} m }
+\NewDocumentCommand{\BookChoices}{ O{} m }
   { \ts_tx_begin:n { BookChoices }
     \keys_set:nn { tsbook / cmd / BookChoices } {#1}
     \cs_if_exist_use:cF { ts_exercises_choices:n } { }
@@ -402,7 +402,7 @@
     correct .code:n = { \ts_key_set:nn { correct } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookTrueFalse } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookTrueFalse}{ O{} m }
+\NewDocumentCommand{\BookTrueFalse}{ O{} m }
   { \ts_tx_begin:n { BookTrueFalse }
     \keys_set:nn { tsbook / cmd / BookTrueFalse } {#1}
     \cs_if_exist_use:cF { ts_exercises_truefalse:n } { }
@@ -413,7 +413,7 @@
     unit .code:n = { \ts_key_set:nn { unit } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookShortAnswer } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookShortAnswer}{ O{} m }
+\NewDocumentCommand{\BookShortAnswer}{ O{} m }
   { \ts_tx_begin:n { BookShortAnswer }
     \keys_set:nn { tsbook / cmd / BookShortAnswer } {#1}
     \cs_if_exist_use:cF { ts_exercises_shortanswer:n } { }
@@ -454,7 +454,7 @@
     instruction .code:n = { \ts_key_set:nn { instruction } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookExamPart } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookExamPart}{ O{} m }
+\NewDocumentCommand{\BookExamPart}{ O{} m }
   { \ts_tx_begin:n { BookExamPart }
     \keys_set:nn { tsbook / cmd / BookExamPart } {#1}
     \cs_if_exist_use:cF { ts_exercises_exampart:n } { }
@@ -476,7 +476,7 @@
     note .code:n = { \ts_key_set:nn { note } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookScore } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookScore}{ O{} m }
+\NewDocumentCommand{\BookScore}{ O{} m }
   { \ts_tx_begin:n { BookScore }
     \keys_set:nn { tsbook / cmd / BookScore } {#1}
     \cs_if_exist_use:cF { ts_exercises_score:n } { }
@@ -486,7 +486,7 @@
     for .code:n = { \ts_key_set:nn { for } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookAnswer } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookAnswer}{ O{} m }
+\NewDocumentCommand{\BookAnswer}{ O{} m }
   { \ts_tx_begin:n { BookAnswer }
     \keys_set:nn { tsbook / cmd / BookAnswer } {#1}
     \cs_if_exist_use:cF { ts_exercises_answer:n } { }
@@ -498,7 +498,7 @@
     title .code:n = { \ts_key_set:nn { title } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookPrintHints } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookPrintHints}{ O{} }
+\NewDocumentCommand{\BookPrintHints}{ O{} }
   { \ts_tx_begin:n { BookPrintHints }
     \keys_set:nn { tsbook / cmd / BookPrintHints } {#1}
     \cs_if_exist_use:c { ts_exercises_print_hints: }
@@ -511,7 +511,7 @@
     title .code:n = { \ts_key_set:nn { title } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookPrintSolutions } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookPrintSolutions}{ O{} }
+\NewDocumentCommand{\BookPrintSolutions}{ O{} }
   { \ts_tx_begin:n { BookPrintSolutions }
     \keys_set:nn { tsbook / cmd / BookPrintSolutions } {#1}
     \cs_if_exist_use:c { ts_exercises_print_solutions: }
@@ -523,7 +523,7 @@
     title .code:n = { \ts_key_set:nn { title } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookPrintAnswers } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookPrintAnswers}{ O{} }
+\NewDocumentCommand{\BookPrintAnswers}{ O{} }
   { \ts_tx_begin:n { BookPrintAnswers }
     \keys_set:nn { tsbook / cmd / BookPrintAnswers } {#1}
     \cs_if_exist_use:c { ts_exercises_print_answers: }
@@ -535,7 +535,7 @@
     title .code:n = { \ts_key_set:nn { title } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookAnswerSheet } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookAnswerSheet}{ O{} }
+\NewDocumentCommand{\BookAnswerSheet}{ O{} }
   { \ts_tx_begin:n { BookAnswerSheet }
     \keys_set:nn { tsbook / cmd / BookAnswerSheet } {#1}
     \cs_if_exist_use:c { ts_exercises_answersheet: }
@@ -551,7 +551,7 @@
     label .code:n = { \ts_key_set:nn { label } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookFigure } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookFigure}{ O{} m }
+\NewDocumentCommand{\BookFigure}{ O{} m }
   { \ts_tx_begin:n { BookFigure }
     \keys_set:nn { tsbook / cmd / BookFigure } {#1}
     \cs_if_exist_use:cF { ts_floats_figure:n } { }
@@ -579,7 +579,7 @@
     gap .code:n = { \ts_key_set:nn { gap } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookBeside } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookBeside}{ O{} m m }
+\NewDocumentCommand{\BookBeside}{ O{} m m }
   { \ts_tx_begin:n { BookBeside }
     \keys_set:nn { tsbook / cmd / BookBeside } {#1}
     \cs_if_exist_use:cF { ts_floats_beside:nn } { }
@@ -590,7 +590,7 @@
     title .code:n = { \ts_key_set:nn { title } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookMarginNote } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookMarginNote}{ O{} m }
+\NewDocumentCommand{\BookMarginNote}{ O{} m }
   { \ts_tx_begin:n { BookMarginNote }
     \keys_set:nn { tsbook / cmd / BookMarginNote } {#1}
     \cs_if_exist_use:cF { ts_margin_note:n } { }
@@ -602,7 +602,7 @@
     offset .code:n = { \ts_key_set:nn { offset } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookMarginFigure } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookMarginFigure}{ O{} m }
+\NewDocumentCommand{\BookMarginFigure}{ O{} m }
   { \ts_tx_begin:n { BookMarginFigure }
     \keys_set:nn { tsbook / cmd / BookMarginFigure } {#1}
     \cs_if_exist_use:cF { ts_margin_figure:n } { }
@@ -624,7 +624,7 @@
     badge .code:n = { \ts_key_set:nn { badge } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookCue } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookCue}{ O{} m }
+\NewDocumentCommand{\BookCue}{ O{} m }
   { \ts_tx_begin:n { BookCue }
     \keys_set:nn { tsbook / cmd / BookCue } {#1}
     \cs_if_exist_use:cF { ts_margin_cue:n } { }
@@ -635,7 +635,7 @@
     tag .code:n = { \ts_key_set:nn { tag } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookFlashcard } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookFlashcard}{ O{} m m }
+\NewDocumentCommand{\BookFlashcard}{ O{} m m }
   { \ts_tx_begin:n { BookFlashcard }
     \keys_set:nn { tsbook / cmd / BookFlashcard } {#1}
     \cs_if_exist_use:cF { ts_margin_flashcard:nn } { }
@@ -646,7 +646,7 @@
     grid .code:n = { \ts_key_set:nn { grid } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookWriteSpace } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookWriteSpace}{ O{} }
+\NewDocumentCommand{\BookWriteSpace}{ O{} }
   { \ts_tx_begin:n { BookWriteSpace }
     \keys_set:nn { tsbook / cmd / BookWriteSpace } {#1}
     \cs_if_exist_use:c { ts_margin_writespace: }
@@ -658,7 +658,7 @@
     columns .code:n = { \ts_key_set:nn { columns } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookChecklist } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookChecklist}{ O{} }
+\NewDocumentCommand{\BookChecklist}{ O{} }
   { \ts_tx_begin:n { BookChecklist }
     \keys_set:nn { tsbook / cmd / BookChecklist } {#1}
     \cs_if_exist_use:c { ts_nav_checklist: }
@@ -669,7 +669,7 @@
     depth .code:n = { \ts_key_set:nn { depth } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookContents } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookContents}{ O{} }
+\NewDocumentCommand{\BookContents}{ O{} }
   { \ts_tx_begin:n { BookContents }
     \keys_set:nn { tsbook / cmd / BookContents } {#1}
     \cs_if_exist_use:c { ts_nav_contents: }
@@ -681,7 +681,7 @@
     index .code:n = { \ts_key_set:nn { index } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookTerm } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookTerm}{ O{} m }
+\NewDocumentCommand{\BookTerm}{ O{} m }
   { \ts_tx_begin:n { BookTerm }
     \keys_set:nn { tsbook / cmd / BookTerm } {#1}
     \cs_if_exist_use:cF { ts_nav_term:n } { }
@@ -692,7 +692,7 @@
     columns .code:n = { \ts_key_set:nn { columns } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookGlossary } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookGlossary}{ O{} }
+\NewDocumentCommand{\BookGlossary}{ O{} }
   { \ts_tx_begin:n { BookGlossary }
     \keys_set:nn { tsbook / cmd / BookGlossary } {#1}
     \cs_if_exist_use:c { ts_nav_glossary: }
@@ -703,7 +703,7 @@
     columns .code:n = { \ts_key_set:nn { columns } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookPrintIndex } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookPrintIndex}{ O{} }
+\NewDocumentCommand{\BookPrintIndex}{ O{} }
   { \ts_tx_begin:n { BookPrintIndex }
     \keys_set:nn { tsbook / cmd / BookPrintIndex } {#1}
     \cs_if_exist_use:c { ts_nav_index: }
@@ -714,7 +714,7 @@
     label .code:n = { \ts_key_set:nn { label } {#1} },
     unknown .code:n = { \ts_msg_error:nnn { unknown-key } { BookLink } { \l_keys_key_str } },
   }
-\NewDocumentCommand{BookLink}{ O{} m m }
+\NewDocumentCommand{\BookLink}{ O{} m m }
   { \ts_tx_begin:n { BookLink }
     \keys_set:nn { tsbook / cmd / BookLink } {#1}
     \cs_if_exist_use:cF { ts_floats_link:nn } { }

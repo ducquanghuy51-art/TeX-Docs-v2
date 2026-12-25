@@ -13,12 +13,8 @@
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
 \ProvidesExplPackage{tscore-frame}{@DATE@}{@VERSION@}{PDF vector frame engine bridge}
 
-\directlua{
-  local f = kpse.find_file("tsstate.lua") or "tsstate.lua";
-  dofile(f)
-  local g = kpse.find_file("tsframe.lua") or "tsframe.lua";
-  dofile(g)
-}
+\directlua{dofile(kpse.find_file("tsstate.lua")~or~"tsstate.lua")}
+\directlua{dofile(kpse.find_file("tsframe.lua")~or~"tsframe.lua")}
 \cs_new_protected:Npn \ts_frame_role_config:nn #1#2 { }
 %</code>
 %    \end{macrocode}

@@ -13,10 +13,7 @@
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
 \ProvidesExplPackage{tscore-floats}{@DATE@}{@VERSION@}{Figures, tables and QR links}
 
-\directlua{
-  local f = kpse.find_file("tsqrcode.lua") or "tsqrcode.lua";
-  dofile(f)
-}
+\directlua{dofile(kpse.find_file("tsqrcode.lua")~or~"tsqrcode.lua")}
 %</code>
 %    \end{macrocode}
 % \end{implementation}

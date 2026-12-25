@@ -13,10 +13,7 @@
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
 \ProvidesExplPackage{tscore-page}{@DATE@}{@VERSION@}{Running chrome and XObjects}
 
-\directlua{
-  local f = kpse.find_file("tspage.lua") or "tspage.lua";
-  dofile(f)
-}
+\directlua{dofile(kpse.find_file("tspage.lua")~or~"tspage.lua")}
 %</code>
 %    \end{macrocode}
 % \end{implementation}

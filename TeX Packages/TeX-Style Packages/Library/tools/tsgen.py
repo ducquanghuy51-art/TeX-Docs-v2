@@ -551,12 +551,12 @@ def gen_tscore_tokens_dtx(tokens: dict) -> str:
         "\\cs_new:Npn \\ts_token_fill_op:n #1",
         "  {",
         "    \\directlua{",
-        "      local c = tsbook and tsbook.color;",
-        "      if c then",
-        "        local p = c.project(",
+        "      local~c~=~tsbook~and~tsbook.color;",
+        "      if~c~then",
+        "        local~p~=~c.project(",
         "          '\\prop_item:Nn \\g_ts_tok_color_prop {#1}',",
         "          '\\str_use:N \\g_ts_mode_str',",
-        "          '\\str_use:N \\g_ts_color_str', '#1');",
+        "          '\\str_use:N \\g_ts_color_str',~'#1');",
         "        tex.sprint(p.fill_op);",
         "      end",
         "    }",
@@ -564,20 +564,17 @@ def gen_tscore_tokens_dtx(tokens: dict) -> str:
         "\\cs_new:Npn \\ts_token_stroke_op:n #1",
         "  {",
         "    \\directlua{",
-        "      local c = tsbook and tsbook.color;",
-        "      if c then",
-        "        local p = c.project(",
+        "      local~c~=~tsbook~and~tsbook.color;",
+        "      if~c~then",
+        "        local~p~=~c.project(",
         "          '\\prop_item:Nn \\g_ts_tok_color_prop {#1}',",
         "          '\\str_use:N \\g_ts_mode_str',",
-        "          '\\str_use:N \\g_ts_color_str', '#1');",
+        "          '\\str_use:N \\g_ts_color_str',~'#1');",
         "        tex.sprint(p.stroke_op);",
         "      end",
         "    }",
         "  }",
-        "\\directlua{",
-        "  local f = kpse.find_file('tscolor.lua') or 'tscolor.lua';",
-        "  dofile(f)",
-        "}",
+        "\\directlua{dofile(kpse.find_file('tscolor.lua')~or~'tscolor.lua')}",
     ]
     for tname, tspec in tokens.get("tokens", {}).items():
         default = str(tspec.get("default", ""))
@@ -636,25 +633,25 @@ def gen_tscore_api_dtx(keys: dict, components: dict) -> str:
             lines.append(f"  {{ \\cs_if_exist_use:c {{ ts_{handler}_end: }}")
             lines.append("    \\ts_tx_end: }")
         elif form == "cmd0_brace":
-            lines.append(f"\\NewDocumentCommand{{{cname}}}{{ m }}")
+            lines.append(f"\\NewDocumentCommand{{\\{cname}}}{{ m }}")
             lines.append(f"  {{ \\ts_tx_begin:n {{ {cname} }}")
             lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{#1}}")
             lines.append(f"    \\cs_if_exist_use:c {{ ts_{handler}: }}")
             lines.append("    \\ts_tx_end: }")
         elif form == "cmd0_opt":
-            lines.append(f"\\NewDocumentCommand{{{cname}}}{{ O{{}} }}")
+            lines.append(f"\\NewDocumentCommand{{\\{cname}}}{{ O{{}} }}")
             lines.append(f"  {{ \\ts_tx_begin:n {{ {cname} }}")
             lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{#1}}")
             lines.append(f"    \\cs_if_exist_use:c {{ ts_{handler}: }}")
             lines.append("    \\ts_tx_end: }")
         elif form == "cmd1":
-            lines.append(f"\\NewDocumentCommand{{{cname}}}{{ O{{}} m }}")
+            lines.append(f"\\NewDocumentCommand{{\\{cname}}}{{ O{{}} m }}")
             lines.append(f"  {{ \\ts_tx_begin:n {{ {cname} }}")
             lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{#1}}")
             lines.append(f"    \\cs_if_exist_use:cF {{ ts_{handler}:n }} {{ }}")
             lines.append("    \\ts_tx_end: }")
         elif form == "cmd2":
-            lines.append(f"\\NewDocumentCommand{{{cname}}}{{ O{{}} m m }}")
+            lines.append(f"\\NewDocumentCommand{{\\{cname}}}{{ O{{}} m m }}")
             lines.append(f"  {{ \\ts_tx_begin:n {{ {cname} }}")
             lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{#1}}")
             lines.append(f"    \\cs_if_exist_use:cF {{ ts_{handler}:nn }} {{ }}")
