@@ -94,6 +94,10 @@
       if~f~then~
         f.begin_frame({
           archetype~=~"\tl_use:N \l_@@_cur_arch_tl",
+          bg_op~=~"\ts_token_tint_fill_op:nn { accent.primary } { 0.08 }",
+          title_bg_op~=~"\ts_token_tint_fill_op:nn { accent.primary } { 0.18 }",
+          border_op~=~"\ts_token_tint_stroke_op:nn { accent.primary } { 0.40 }",
+          accent_op~=~"\ts_token_stroke_op:n { accent.primary }",
           radius_bp~=~2.5,~border_bp~=~0.55,~accent_bp~=~2.5
         })~
       end

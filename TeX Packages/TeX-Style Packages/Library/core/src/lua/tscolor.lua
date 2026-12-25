@@ -167,6 +167,7 @@ function M.project(hex_str, mode, color_mode, role_hint)
       fill_op = fmt4(gv) .. " g",
       stroke_op = fmt4(gv) .. " G",
       xcolor_spec = "{gray}{" .. fmt4(gv) .. "}",
+      xcolor_args = "[gray]{" .. fmt4(gv) .. "}",
     }
   end
   if color_mode == "dark" then
@@ -179,7 +180,15 @@ function M.project(hex_str, mode, color_mode, role_hint)
     fill_op = rgb .. " rg",
     stroke_op = rgb .. " RG",
     xcolor_spec = string.format("{rgb}{%s,%s,%s}", fmt4(r), fmt4(g), fmt4(b)),
+    xcolor_args = string.format("[rgb]{%s,%s,%s}", fmt4(r), fmt4(g), fmt4(b)),
   }
+end
+
+function M.tint(hex_str, canvas_hex, ratio, mode, color_mode, role_hint)
+  local k = tonumber(ratio) or 0.1
+  if k < 0 then k = 0 elseif k > 1 then k = 1 end
+  return M.project(blend_hex(hex_str, canvas_hex, k), mode, color_mode,
+    role_hint)
 end
 
 tsbook.color = M

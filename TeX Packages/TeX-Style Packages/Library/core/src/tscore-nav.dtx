@@ -69,8 +69,27 @@
 \cs_new_protected:Npn \ts_nav_cover:
   {
     \@@_read_opt:nN { tagline } \l_@@_tmp_tl
-    \par\noindent\textbf{\LARGE \g_@@_title_tl}\par
-    \tl_if_empty:NF \l_@@_tmp_tl { \noindent\l_@@_tmp_tl\par }
+    \par\noindent
+    \group_begin:
+      \dim_set:Nn \fboxsep { \ts_token_dim:n { box.pad-x } }
+      \tl_set:Ne \l_tmpb_tl { \ts_token_xcolor:n { accent.primary } }
+      \exp_after:wN \colorbox \l_tmpb_tl
+        {
+          \parbox { \dim_eval:n { \linewidth - 2 \fboxsep } }
+            {
+              \rule { \c_zero_dim }
+                { \dim_eval:n { 6 * \ts_token_dim:n { space.block } } }
+              \par
+              \ts_token_color_apply:n { ink.on-accent }
+              \textbf { \LARGE \g_@@_title_tl }
+              \tl_if_empty:NF \l_@@_tmp_tl { \par \l_@@_tmp_tl }
+              \par
+              \rule { \c_zero_dim }
+                { \dim_eval:n { 3 * \ts_token_dim:n { space.block } } }
+            }
+        }
+    \group_end:
+    \par
   }
 
 \cs_new_protected:Npn \ts_nav_titlepage:

@@ -72,7 +72,8 @@
 
 \cs_new_protected:Npn \@@_render_coffin:n #1
   {
-    \vcoffin_set:Nnn \l_@@_head_coffin { \linewidth } {#1}
+    \vcoffin_set:Nnn \l_@@_head_coffin { \linewidth }
+      { \ts_token_color_apply:n { accent.primary } #1 }
     \noindent\coffin_typeset:Nnnnn \l_@@_head_coffin
       { l } { T } { \c_zero_dim } { \c_zero_dim }
     \par\nopagebreak[4]
