@@ -1,5 +1,5 @@
 status: success
-sha: ee64d7d623d49bda68231b0aeb277d3162a27e3e
+sha: d74f8eba460c5828bf33c1ddfbf337f1bb088b11
 job: ts-tools
 
 test_fast_passes_on_current_library (test_tscheck.TestTscheck.test_fast_passes_on_current_library) ... ok
@@ -22,6 +22,6 @@ test_md5_sets_roundtrip_multiple_digests (test_tsvisual_bench.TestTsvisualBench.
 test_ppm_blank_and_diff (test_tsvisual_bench.TestTsvisualBench.test_ppm_blank_and_diff) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.060s
+Ran 18 tests in 0.049s
 
 OK
