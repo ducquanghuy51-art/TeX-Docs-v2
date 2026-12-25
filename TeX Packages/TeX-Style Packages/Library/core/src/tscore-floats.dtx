@@ -14,7 +14,8 @@
 \ProvidesExplPackage{tscore-floats}{@DATE@}{@VERSION@}{Figures, tables and QR links}
 
 \directlua{
-  local f = kpse.find_file("tsqrcode.lua", "tex");
+  local f = kpse.find_file("tsqrcode.lua", "lua")
+    or kpse.find_file("tsqrcode.lua", "tex");
   if f then dofile(f) end
 }
 %</code>

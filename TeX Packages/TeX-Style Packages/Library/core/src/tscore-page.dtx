@@ -14,7 +14,8 @@
 \ProvidesExplPackage{tscore-page}{@DATE@}{@VERSION@}{Running chrome and XObjects}
 
 \directlua{
-  local f = kpse.find_file("tspage.lua", "tex");
+  local f = kpse.find_file("tspage.lua", "lua")
+    or kpse.find_file("tspage.lua", "tex");
   if f then dofile(f) end
 }
 %</code>

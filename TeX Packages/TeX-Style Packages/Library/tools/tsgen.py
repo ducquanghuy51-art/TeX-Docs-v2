@@ -575,7 +575,8 @@ def gen_tscore_tokens_dtx(tokens: dict) -> str:
         "    }",
         "  }",
         "\\directlua{",
-        "  local f = kpse.find_file('tscolor.lua', 'tex');",
+        "  local f = kpse.find_file('tscolor.lua', 'lua')",
+        "    or kpse.find_file('tscolor.lua', 'tex');",
         "  if f then dofile(f) end",
         "}",
     ]
@@ -631,32 +632,32 @@ def gen_tscore_api_dtx(keys: dict, components: dict) -> str:
         if form == "env":
             lines.append(f"\\NewDocumentEnvironment{{{cname}}}{{ O{{}} }}")
             lines.append(f"  {{ \\ts_tx_begin:n {{ {cname} }}")
-            lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{##1}}")
+            lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{#1}}")
             lines.append(f"    \\cs_if_exist_use:c {{ ts_{handler}_begin: }} }}")
             lines.append(f"  {{ \\cs_if_exist_use:c {{ ts_{handler}_end: }}")
             lines.append("    \\ts_tx_end: }")
         elif form == "cmd0_brace":
             lines.append(f"\\NewDocumentCommand{{{cname}}}{{ m }}")
             lines.append(f"  {{ \\ts_tx_begin:n {{ {cname} }}")
-            lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{##1}}")
+            lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{#1}}")
             lines.append(f"    \\cs_if_exist_use:c {{ ts_{handler}: }}")
             lines.append("    \\ts_tx_end: }")
         elif form == "cmd0_opt":
             lines.append(f"\\NewDocumentCommand{{{cname}}}{{ O{{}} }}")
             lines.append(f"  {{ \\ts_tx_begin:n {{ {cname} }}")
-            lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{##1}}")
+            lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{#1}}")
             lines.append(f"    \\cs_if_exist_use:c {{ ts_{handler}: }}")
             lines.append("    \\ts_tx_end: }")
         elif form == "cmd1":
             lines.append(f"\\NewDocumentCommand{{{cname}}}{{ O{{}} m }}")
             lines.append(f"  {{ \\ts_tx_begin:n {{ {cname} }}")
-            lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{##1}}")
+            lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{#1}}")
             lines.append(f"    \\cs_if_exist_use:cF {{ ts_{handler}:n }} {{ }}")
             lines.append("    \\ts_tx_end: }")
         elif form == "cmd2":
             lines.append(f"\\NewDocumentCommand{{{cname}}}{{ O{{}} m m }}")
             lines.append(f"  {{ \\ts_tx_begin:n {{ {cname} }}")
-            lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{##1}}")
+            lines.append(f"    \\keys_set:nn {{ tsbook / cmd / {cname} }} {{#1}}")
             lines.append(f"    \\cs_if_exist_use:cF {{ ts_{handler}:nn }} {{ }}")
             lines.append("    \\ts_tx_end: }")
     return _dtx_wrap("api", "tscore-api", "Closed component API and transactions", "\n".join(lines))
