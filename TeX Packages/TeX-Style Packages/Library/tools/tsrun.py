@@ -67,9 +67,9 @@ def tex_env(
     """Build an isolated environment dict with flat TEXINPUTS for LuaLaTeX."""
     dirs: list[str] = []
     lib = Path(library)
-    core_unpacked = lib / "core" / "build" / "unpacked"
-    if core_unpacked.is_dir():
-        dirs.append(str(core_unpacked))
+    for candidate in (lib / "build" / "unpacked", lib / "core" / "build" / "unpacked"):
+        if candidate.is_dir():
+            dirs.append(str(candidate))
 
     if styles is None:
         style_paths = discover_styles(lib)

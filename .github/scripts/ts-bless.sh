@@ -28,7 +28,7 @@ for target in "${target_list[@]}"; do
     if [ "$target" != "core" ]; then
       (cd "$tdir" && l3build unpack)
     fi
-    ls -la "$lib/core/build/unpacked" || true
+    find "$lib" -maxdepth 4 \( -name "tsbook.cls" -o -name "tsstyle-plain.sty" \) || true
     if python3 "$lib/tools/tsvisual.py" --style "$target" --update --out-dir "$out"; then
       [ -f "$tdir/testfiles/figures.md5" ] && cp "$tdir/testfiles/figures.md5" "$out/"
     else
