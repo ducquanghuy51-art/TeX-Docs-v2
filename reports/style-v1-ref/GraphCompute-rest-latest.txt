@@ -1,0 +1,15 @@
+status: success
+sha: e11464e066d05da9481a9a8fd6ba868fc4da1f8e
+job: GraphCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  GraphCompute: l3build doc
+  GraphCompute: l3build ctan
+  GraphCompute: cài sạch
+  GraphCompute: oracle graph --self-test
+  GraphCompute: oracle lattice --self-test
+  GraphCompute: oracle path --self-test
+  GraphCompute: oracle tree --self-test
+  GraphCompute: oracle.py
+  GraphCompute: images.py
+ĐẠT
