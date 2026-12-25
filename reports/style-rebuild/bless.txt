@@ -1,5 +1,5 @@
 status: failure
-sha: d55c54afa5cfe100e7c93ee7d0a884de1d585422
+sha: 442ae5ca6aec3185787e5341ae69330fbad5fd2e
 job: bless
 
 không có gói plain
