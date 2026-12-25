@@ -1,52 +1,5 @@
 status: failure
-sha: ee64d7d623d49bda68231b0aeb277d3162a27e3e
+sha: d55c54afa5cfe100e7c93ee7d0a884de1d585422
 job: bless
 
-=== Blessing core (luatex): lua-color-01 lua-state-01 qr-01 msg-01 ===
-Test "lua-color-01" not found
-Test "lua-state-01" not found
-Test "qr-01" not found
-Creating and copying msg-01.luatex.tlg
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
- restricted system commands enabled.
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./msg-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)
-No file msg-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: standard-messages-en
-============================================================
-============================================================
-
-============================================================
-TEST 2: standard-messages-vi
-============================================================
-============================================================
-
-============================================================
-TEST 3: silent-mode
-============================================================
-SILENT-OK
-============================================================
-
-
-END-TEST-LOG
-
-)
- 406 words of node memory still in use:
-   3 hlist, 1 vlist, 1 rule, 2 glue, 3 kern, 1 glyph, 4 attribute, 48 glue_spec, 4 attribute_list, 1 write nodes
-   avail lists: 1:35,2:23,3:9,4:5,5:7,6:11,7:4,8:2,9:4,10:3,11:1,12:2
-
-warning  (pdf backend): no pages of output.
-Transcript written on msg-01.log.
+không có gói plain
