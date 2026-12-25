@@ -2,19 +2,21 @@
 
 Tài liệu này quy định nguyên tắc phối hợp ở cấp workspace gốc `TeX Docs/`. Khi làm việc sâu bên trong từng dự án con, bắt buộc tuân thủ thêm `AGENTS.md` của dự án đó:
 - Trình soạn thảo: [`TeX Editor/AGENTS.md`](TeX%20Editor/AGENTS.md)
-- Nhóm gói tính toán: [`TeX Packages/TeX-Compute Packages/AGENTS.md`](TeX%20Packages/TeX-Compute%20Packages/AGENTS.md)
+- Thư viện tính toán (đã hoàn thành v2): [`TeX Packages/TeX-Compute Library/AGENTS.md`](TeX%20Packages/TeX-Compute%20Library/AGENTS.md)
+- Thư viện trình bày: [`TeX Packages/TeX-Style Packages/Library/AGENTS.md`](TeX%20Packages/TeX-Style%20Packages/Library/AGENTS.md)
 
-> **Đang xây lại `TeX-Compute Library` (mọi agent, mọi công cụ).**
-> - Mọi việc về thư viện tính toán, và mọi yêu cầu kiểu "làm tiếp plan-010", "xây lại các gói compute": đọc mục 0 của [`docs/plans/plan-010_rebuild.md`](docs/plans/plan-010_rebuild.md), rồi làm theo mục 0.0.
-> - Tiến độ nằm ở [`docs/plans/plan-010/status.md`](docs/plans/plan-010/status.md).
-> - Không chạy test ở máy này: mọi test chạy trên GitHub Actions (plan-010, luật 5).
-> - Trả lời người dùng bằng tiếng Việt.
+> **Đang xây lại `TeX-Style Library` (`tsbook` v2 — mọi agent, mọi công cụ, kể cả model nhỏ).**
+> - Mọi yêu cầu kiểu *"làm tiếp plan-012"*, *"xây lại các gói style"*: đọc mục 0 của [`docs/plans/plan-012_tex-style-rebuild.md`](docs/plans/plan-012_tex-style-rebuild.md), rồi thực hiện đúng mục 0.0.
+> - Đặc tả kiến trúc bất biến: [`docs/design/design-002_tex-style-library.md`](docs/design/design-002_tex-style-library.md).
+> - Tiến độ từng thẻ: [`docs/plans/plan-012/status.md`](docs/plans/plan-012/status.md).
+> - Không chạy biên dịch TeX/test nặng ở máy cục bộ: mọi test chạy trên GitHub Actions (plan-012, luật 5).
+> - Trả lời người dùng bằng tiếng Việt ngắn gọn, trực diện.
 
 ---
 
-## 1. Cấu trúc Git Monorepo `TeX Docs`
+## 1. Cấu trúc Git Monorepo `TeX-Docs-v2`
 
-1. **Một Git repo duy nhất tại thư mục gốc `TeX Docs/`**: Quản lý thống nhất toàn bộ `TeX Editor/`, `TeX Packages/` (`TeX-Compute Packages`, `TeX-Style Packages`), `scripts/`, và `docs/`.
+1. **Một Git repo duy nhất tại thư mục gốc**: Quản lý thống nhất toàn bộ `TeX Editor/`, `TeX Packages/` (`TeX-Compute Library`, `TeX-Style Packages`), `scripts/`, và `docs/`.
 2. **Không tạo thư mục sao lưu thủ công** (`_backup_*`) ở cấp gốc; dùng Git hoặc nhánh làm việc.
 3. **Tệp lớn tham khảo (`Raw/`, `raw/`, `_backups/`)** được loại khỏi Git qua `.gitignore` để đảm bảo tương thích giới hạn dung lượng tệp của GitHub.
 
@@ -23,8 +25,8 @@ Tài liệu này quy định nguyên tắc phối hợp ở cấp workspace gố
 ## 2. Quy tắc Single Source of Truth cho Gói LaTeX
 
 1. **Nguồn gốc chỉnh sửa**:
-   - Gói tính toán (`*Compute`): chỉnh sửa trong `TeX Packages/TeX-Compute Packages/<Pkg>Compute/src/` (và build bằng `l3build`).
-   - Gói trình bày (`TeX-Style Packages`): chỉnh sửa trong `TeX Packages/TeX-Style Packages/Library/` (`core/src/`, `styles/<tên>/src/`). Thư viện cũ `Book/` đã gỡ, xem lại ở tag `style-legacy`.
+   - Gói tính toán (`TeX-Compute Library`): chỉnh sửa trong `TeX Packages/TeX-Compute Library/<Pkg>/` (`package.toml`, `src/*.dtx`, `drivers/*.dtx`, sinh bằng `tools/tcgen.py` và build bằng `l3build`).
+   - Gói trình bày (`TeX-Style Library`): chỉnh sửa trong `TeX Packages/TeX-Style Packages/Library/` (`core/src/`, `styles/<tên>/style.toml`, sinh bằng `tools/tsgen.py` và build bằng `l3build`).
 2. **Phát hành sang `TeX Editor`**:
    - Dùng `node scripts/sync-packages.mjs` (hoặc `.\scripts\sync-packages.ps1`) để đồng bộ gói sang `~/.fasttex/packages/` (thư mục được `fasttex-daemon` ưu tiên trong `TEXINPUTS`).
    - Tránh sửa tay trực tiếp bản sao trong `TeX Editor/builtin_packages/` nếu gói đó thuộc `TeX Packages/`; cập nhật bằng `node scripts/sync-packages.mjs --sync-builtin` (test trong `scripts/style-tools.test.mjs` bắt bản lệch).

@@ -1,0 +1,52 @@
+# Plan 012 · Tiến độ Xây lại `TeX-Style Library` (`tsbook` v2)
+
+Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`](../plan-012_tex-style-rebuild.md) và [`design-002_tex-style-library.md`](../../design/design-002_tex-style-library.md).
+
+- **Trạng thái hợp lệ:** `chưa làm`, `đang làm`, `kẹt`, `xong`.
+- **Cột Mức:** `H` = mọi model nhỏ (`Haiku`, `Hydrogen`, `Flash`) thực hiện trực tiếp; `M` = mô-đun cốt lõi có thuật toán nhiều nhánh (đã có đặc tả từng hàm trong Phụ lục B & C nên model nhỏ vẫn thực hiện được theo từng bước).
+- **Quy tắc chốt thẻ:** Chỉ ghi `xong` kèm mã `Sha xong` (8 ký tự) khi GitHub Actions đã `success` cho đúng commit đó.
+
+| Thẻ | Phụ thuộc | Mức | Trạng thái | Nhánh | Sha xong | Ghi chú |
+| :--- | :--- | :---: | :--- | :--- | :--- | :--- |
+| R0-01 | — | H | chưa làm | | | Tag `style-v1-ref` & tạo nhánh `style-rebuild` trên `TeX-Docs-v2` |
+| R0-02 | R0-01 | H | chưa làm | | | Dọn `Library/` cũ; đặt `fonts.toml`, `tokens.toml`, `keys.toml`, `components.toml`, `build-common.lua` |
+| R0-03 | R0-02 | H | chưa làm | | | `tools/tsrun.py` + unittest |
+| R0-04 | R0-03 | M | chưa làm | | | `tools/tsgen.py` + khuôn sinh mã + kiểm WCAG tĩnh 4 chế độ |
+| R0-05 | R0-04 | M | chưa làm | | | `tools/tscheck.py` (`fast` < 1.5s & `full` 100 mã luật) |
+| R0-06 | R0-03 | H | chưa làm | | | `tools/tsvisual.py` & `tools/tsbench.py` |
+| R0-07 | R0-05, R0-06 | H | chưa làm | | | `.github/workflows/ts-library.yml` (`[only]`, `[bless]`, `ci-report`) |
+| R1-01 | R0-07 | H | chưa làm | | | `core/src/lua/tscolor.lua` (sRGB ↔ OKLab ↔ CMYK & WCAG 2.2) |
+| R1-02 | R0-07 | H | chưa làm | | | `core/src/lua/tsstate.lua` (kho hội tụ 2 lượt `<job>.tsstate.lua`) |
+| R1-03 | R0-07 | M | chưa làm | | | `core/src/lua/tsframe.lua` (6 nguyên mẫu khung vector PDF & ngắt trang) |
+| R1-04 | R0-07 | H | chưa làm | | | `core/src/lua/tspage.lua` (PDF Form XObject đầu trang, tab, lưới, crop) |
+| R1-05 | R0-07 | H | chưa làm | | | `core/src/lua/tsmargin.lua` (giải va chạm ghi chú lề 1 lượt) |
+| R1-06 | R0-07 | H | chưa làm | | | `core/src/lua/tsqrcode.lua` (QR vector PDF thuần Lua trên GF(2^8)) |
+| R1-07 | R1-01, R1-02, R1-03, R1-04, R1-05, R1-06 | H | chưa làm | | | Khung nạp `core/` + `styles/plain/style.toml` + test CI cho Lua & `msg` |
+| R1-08 | R1-07 | H | chưa làm | | | `tscore-lang.dtx` & `tscore-fonts.dtx` (9 preset phông TeX Live) |
+| R1-09 | R1-08 | H | chưa làm | | | `tscore-layout.dtx` & `tscore-page.dtx` (4 khổ giấy, 3 mặt trang, 5 chrome) |
+| R1-10 | R1-09 | H | chưa làm | | | `tscore-frame.dtx` + test ngắt 3 trang, lồng 2 cấp, 6 icon vector |
+| R1-11 | R1-10 | M | chưa làm | | | `tscore-headings.dtx` (2 khuôn Phần, 6 khuôn Chương, 5 khuôn Mục bằng `l3coffins`) |
+| R1-12 | R1-10 | H | chưa làm | | | `tscore-blocks.dtx` (9 thành phần lý thuyết & phương pháp) |
+| R1-13 | R1-12 | M | chưa làm | | | `tscore-exercises.dtx` (ví dụ, trắc nghiệm 4/2/1 cột, đề thi, 5 chế độ `solutions`) |
+| R1-14 | R1-11, R1-13 | H | chưa làm | | | `tscore-margin.dtx`, `tscore-floats.dtx` (`\BookBeside`, QR), `tscore-nav.dtx` |
+| R1-15 | R1-14 | H | chưa làm | | | `tscore-a11y.dtx` (PDF/UA-2) & `tscore-compute.dtx` (cầu nối `tccore`) |
+| R1-16 | R1-15 | H | chưa làm | | | Chốt `core/` & style `plain` đạt trọn G1–G8 (`book-100p.tex` + `perf`) |
+| R2-01 | R1-16 | H | chưa làm | | | Style thí điểm `S-calculus-modern` (`asymmetric-margin` + `edge-bar` + `number-tab`) |
+| R2-02 | R1-16 | H | chưa làm | | | Style thí điểm `S-olympiad-contest` (`classic-wide` + gom gợi ý & lời giải 2 chiều) |
+| R2-03 | R1-16 | H | chưa làm | | | Style thí điểm `S-cornell` (`cornell-split` + lưới chấm XObject + PDF/UA-2) |
+| R2-04 | R2-01, R2-02, R2-03 | H | chưa làm | | | Đối chiếu 3 cực thí điểm & khóa cứng khuôn `tsgen.py` 2.0 |
+| S-calculus-classic | R2-04 | H | chưa làm | | | Phụ lục D1 (`pagella`, `split-hero`, hình lề `fastfunc`) |
+| S-further-pure | R2-04 | H | chưa làm | | | Phụ lục D3 (`termes`, `chapter-tabs`, `giant-numeral`, `floating-badge`) |
+| S-pure-mathematics | R2-04 | H | chưa làm | | | Phụ lục D4 (`source-libertinus`, `top-band`, `\BookChecklist`) |
+| S-math-coursebook | R2-04 | H | chưa làm | | | Phụ lục D5 (`chapter_cycle` 3 màu đồng bộ biểu đồ `faststat`) |
+| S-math-lower-secondary | R2-04 | H | chưa làm | | | Phụ lục D6 (`schola-franklin` + `handwriting` tiếng Việt + `frame-border`) |
+| S-math-topics | R2-04 | H | chưa làm | | | Phụ lục D7 (`pagella-fira`, `chapter_cycle` 5 màu, lề & chỉ mục mật độ cao) |
+| S-highschool-vn | R2-04 | H | chưa làm | | | Phụ lục D8 (`part=top-banner` PDF/UA-2, đề chuẩn 3 phần, `\BookAnswerSheet`) |
+| S-solution-manual | R2-04 | H | chưa làm | | | Phụ lục D9 (`sans-modern`, `numbered-rail` `\BookStep`, `\BookScore`, QR) |
+| S-olympiad-topic | R2-04 | H | chưa làm | | | Phụ lục D11 (`pagella`, `banner`, chuyên khảo Định lý Pick `fastgraph`) |
+| S-physics-university | R2-04 | H | chưa làm | | | Phụ lục D12 (`source-libertinus`, khung chiến lược, sóng & PTVP) |
+| S-physics-diploma | R2-04 | H | chưa làm | | | Phụ lục D13 (`chapter_cycle` 5 màu, chuyên đề thí nghiệm, hồi quy OLS) |
+| R4-01 | S-calculus-classic, S-further-pure, S-pure-mathematics, S-math-coursebook, S-math-lower-secondary, S-math-topics, S-highschool-vn, S-solution-manual, S-olympiad-topic, S-physics-university, S-physics-diploma | H | chưa làm | | | Đo & khóa mốc `bench/baseline.json` (`tsbook.fmt` ≤ 0,06s, live ≤ 50ms) |
+| R4-02 | R4-01 | H | chưa làm | | | Kết nối `scripts/`, `TeX Editor` & `tsbook-schema.json`, đồng bộ `builtin_packages` |
+| R4-03 | R4-02 | H | chưa làm | | | Tổng duyệt Full Matrix không tag (`16` gói × `2` TeX Live × toàn bộ cổng G1–G8) |
+| R4-04 | R4-03 | H | chưa làm | | | **Hỏi người dùng** trước khi gộp `style-rebuild` vào `main` của `TeX-Docs-v2` |
