@@ -493,8 +493,8 @@ def gen_tsbook_dtx(keys: dict) -> str:
 
 def gen_tscore_msg_dtx() -> str:
     lines = [
-        "\\str_new:N \\l_ts_onerror_str",
-        "\\str_set:Nn \\l_ts_onerror_str { error }",
+        "\\str_new:N \\g_ts_onerror_str",
+        "\\str_gset:Nn \\g_ts_onerror_str { error }",
         "",
     ]
     for code, (vi_msg, en_msg) in MESSAGES.items():
@@ -505,10 +505,10 @@ def gen_tscore_msg_dtx() -> str:
     lines.extend([
         "",
         "\\cs_new_protected:Npn \\ts_msg_set_mode:n #1",
-        "  { \\str_gset:Nn \\l_ts_onerror_str {#1} }",
+        "  { \\str_gset:Nn \\g_ts_onerror_str {#1} }",
         "\\cs_new_protected:Npn \\ts_msg_error:nnn #1#2#3",
         "  {",
-        "    \\str_if_eq:VnTF \\l_ts_onerror_str { warning }",
+        "    \\str_if_eq:VnTF \\g_ts_onerror_str { warning }",
         "      { \\msg_warning:nnnn { tsbook } {#1} {#2} {#3} }",
         "      { \\msg_error:nnnn { tsbook } {#1} {#2} {#3} }",
         "  }",

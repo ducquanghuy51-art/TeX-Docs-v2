@@ -1,0 +1,11 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: layout-a4-and-modes
+============================================================
+mode=classic-wide
+widow=10000
+club=10000
+mode2=asymmetric-margin
+mode3=cornell-split
+============================================================
