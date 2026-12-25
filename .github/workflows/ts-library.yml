@@ -147,7 +147,8 @@ jobs:
 
   full:
     needs: plan
-    if: needs.plan.outputs.matrix != '{"include": []}'
+    if: >-
+      needs.plan.outputs.matrix != '{"include": []}'
     runs-on: ubuntu-latest
     name: ts-full (${{ matrix.target }}, ${{ matrix.part }}, ${{ matrix.texlive }})
     permissions:
