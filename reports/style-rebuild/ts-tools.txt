@@ -22,6 +22,6 @@ test_md5_sets_roundtrip_multiple_digests (test_tsvisual_bench.TestTsvisualBench.
 test_ppm_blank_and_diff (test_tsvisual_bench.TestTsvisualBench.test_ppm_blank_and_diff) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.038s
+Ran 18 tests in 0.060s
 
 OK
