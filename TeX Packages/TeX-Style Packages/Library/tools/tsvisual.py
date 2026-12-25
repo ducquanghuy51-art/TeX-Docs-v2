@@ -225,13 +225,19 @@ def check_style(
                 tpath / "def", tex_src, env=env, passes=2
             )
             if rc_d != 0 or not pdf_d.is_file():
-                errors.append(f"[T7] {style_name}/{label}: default compile failed (rc={rc_d})")
+                tail = "\n".join(log_d.splitlines()[-30:])
+                errors.append(
+                    f"[T7] {style_name}/{label}: default compile failed (rc={rc_d})\n{tail}"
+                )
                 continue
-            rc_p, _, pdf_p = tsrun.compile_lualatex(
+            rc_p, log_p, pdf_p = tsrun.compile_lualatex(
                 tpath / "prb", _inject_probe(tex_src), env=env, passes=2
             )
             if rc_p != 0 or not pdf_p.is_file():
-                errors.append(f"[T7] {style_name}/{label}: probe compile failed (rc={rc_p})")
+                tail = "\n".join(log_p.splitlines()[-30:])
+                errors.append(
+                    f"[T7] {style_name}/{label}: probe compile failed (rc={rc_p})\n{tail}"
+                )
                 continue
 
             def_ppms, def_pngs = _render_pdf(pdf_d, tpath / "img_def", label)
