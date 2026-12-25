@@ -289,7 +289,9 @@
     \clist_map_inline:nn {#1}
       {
         \int_incr:N \l_@@_choice_int
-        \makebox[ \dim_eval:n { \linewidth / \l_@@_cols_int } ][l]
+        \makebox[
+          \dim_eval:n { (\linewidth - \leftskip - \rightskip) / \l_@@_cols_int }
+        ][l]
           {
             \ts_frame_choice_marker:nn
               { \int_to_Alph:n { \l_@@_choice_int } }
