@@ -1,0 +1,17 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: page-chrome-and-empty
+============================================================
+hdr=clean-rule
+ftr=outer-folio
+hdr2=edge-bar
+ftr2=centered-folio
+[\directlua]:1: attempt to index a nil value (local 'p')
+stack traceback:
+^^I[\directlua]:1: in main chunk.
+<argument> ... "bg_ok="..tostring(not (s == "")))}
+l. ...}
+The lua interpreter ran into a problem, so the
+remainder of this lua chunk will be ignored.
+============================================================
