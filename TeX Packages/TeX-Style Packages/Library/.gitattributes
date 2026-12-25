@@ -1,8 +1,0 @@
-# The style gates require LF in code files, also on Windows checkouts (LNG-10).
-*.cls text eol=lf
-*.sty text eol=lf
-*.def text eol=lf
-*.lua text eol=lf
-*.tex text eol=lf
-*.lvt text eol=lf
-*.tlg text eol=lf
