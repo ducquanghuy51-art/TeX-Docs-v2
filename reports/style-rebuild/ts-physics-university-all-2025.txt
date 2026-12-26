@@ -1,10 +1,5 @@
-status: failure
-sha: b17cfd141b512628998cd989b96fadf00426cdeb
+status: success
+sha: 57d245dbff68a6ba7b2fba73c56cf0f8d169d9be
 job: ts-physics-university-all-2025
 
-FAIL: visual physics-university: FAIL: [T7] conformance-page-01.png: md5 33bcdb2cb5c19222ba9691a0cbed2d2c not in ['bc257d0ec5687b83460abd580ea80798']
-FAIL: [T7] conformance-page-02.png: md5 b6ce35b758c4e1bca30a32ec1532569e not in ['fe2bc28f388c3a25d68baa8bb9fa7ffa']
-FAIL: [T7] conformance-page-03.png: md5 e8b4afbdc0ff6d886ce796e5c12f0d10 not in ['ae2baf9b89dd142ab461cc3df6c73048']
-FAIL: [T7] conformance-page-04.png: md5 1e47bc8b85f0f7dc36341b1eaf393878 not in ['58ec92be09d6086cfb0fd4f4316b2fe0']
-FAIL: [T7] showcase-page-01.png: md5 7c53639a6cb63c9eec60fe32f4bc7c63 not in ['fe32ba3f9beaf3bd651d4062faae572f']
-
+full (physics-university, all): OK
