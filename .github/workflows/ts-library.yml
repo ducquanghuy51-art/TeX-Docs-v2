@@ -161,10 +161,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Chọn tên gói tương thích TeX Live
+        id: pkgs
+        run: |
+          {
+            echo "list<<EOF"
+            if [ "${{ matrix.texlive }}" = "2025" ]; then
+              printf '%s\n' "$TS_TEX_PACKAGES" | sed 's/^sourceserif$/sourceserifpro/; s/^sourcesans$/sourcesanspro/'
+            else
+              printf '%s\n' "$TS_TEX_PACKAGES"
+            fi
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
       - uses: TeX-Live/setup-texlive-action@v3
         with:
           version: ${{ matrix.texlive }}
-          packages: ${{ env.TS_TEX_PACKAGES }}
+          packages: ${{ steps.pkgs.outputs.list }}
       - name: Cài poppler-utils cho tsvisual.py
         run: sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Chạy tscheck.py full
