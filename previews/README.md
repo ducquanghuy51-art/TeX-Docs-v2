@@ -1,7 +1,9 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `1_merge` (job `core-rest-latest`, sha `610a293`).
+Cập nhật từ nhánh `1_merge` (job `FuncCompute-rest-latest`, sha `610a293`).
 
+- [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
+- [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
 - [1_merge/GeoCompute/fastgeo-user.pdf](1_merge/GeoCompute/fastgeo-user.pdf)
 - [1_merge/GeoCompute/fastgeo.pdf](1_merge/GeoCompute/fastgeo.pdf)
 - [1_merge/core/tccore-user.pdf](1_merge/core/tccore-user.pdf)
