@@ -1,0 +1,13 @@
+status: success
+sha: 008c862901c206350a09ae53ef34f614d8ad0e6c
+job: core-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build doc
+  core: l3build ctan
+  core: cài sạch
+  core: oracle bigint --self-test
+  core: oracle rat --self-test
+  core: oracle value --self-test
+  core: oracle.py
+ĐẠT
