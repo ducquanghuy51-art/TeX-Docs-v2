@@ -15,7 +15,8 @@
 
 ## Ví dụ nhanh
 ```latex
-\GraphSolveGraph{id=g1, nodes={A,B,C}, edges={A-B,B-C,C-A}}
+\GraphSolveGraph{id=g1, vertices={A, B, C}, edges={A-B:2, B-C:3}}
+Số đỉnh: $\GraphPrint{from=g1.num-v}$, số cạnh: $\GraphPrint{from=g1.num-e}$.
 \GraphDrawGraph{id=g1}
 ```
 

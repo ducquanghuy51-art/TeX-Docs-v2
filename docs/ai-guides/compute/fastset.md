@@ -16,8 +16,8 @@ Tập hợp hữu hạn, tập con của R, biểu đồ Venn, logic mệnh đ�
 
 ## Ví dụ nhanh
 ```latex
-\SetSolveInterval{id=i1, expr={[-2, 3)}}
-\SetDrawInterval{id=i1}
+\SetSolveVenn{id=v1, sets={A:10, B:8, A&B:3}, universe=20}
+\SetDrawVenn{id=v1}
 ```
 
 ## Lưu ý

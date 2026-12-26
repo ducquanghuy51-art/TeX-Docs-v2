@@ -15,9 +15,9 @@ Thống kê mô tả, dữ liệu ghép nhóm, bảng chéo, hồi quy và biế
 
 ## Ví dụ nhanh
 ```latex
-\StatSolveSample{id=st1, data={2,4,4,6,8}}
-Trung bình: $\StatPrint{from=st1.mean}$, độ lệch chuẩn: $\StatPrint{from=st1.std}$.
-\StatDrawSample{id=st1}
+\StatSolveDataset{id=st1, data={1, 2, 3, 4, 5}}
+Trung bình: $\StatPrint{from=st1.mean}$, phương sai: $\StatPrint{from=st1.variance}$.
+\StatDrawDataset{id=st1}
 ```
 
 ## Lưu ý

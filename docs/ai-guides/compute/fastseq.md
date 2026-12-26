@@ -15,9 +15,9 @@ Cấp số, dãy số tổng quát, tổng riêng và toán tài chính. Đọc 
 
 ## Ví dụ nhanh
 ```latex
-\SeqSolveSequence{id=q1, formula=2*n+1, count=6}
-Tổng: $\SeqPrint{from=q1.sum}$.
-\SeqDrawSequence{id=q1}
+\SeqSolveProgression{id=q1, kind=ap, first-term=1, diff=2, n=5}
+$u_5=\SeqPrint{from=q1.term-n}$, $S_5=\SeqPrint{from=q1.sum-n}$.
+\SeqDrawProgression{id=q1}
 ```
 
 ## Lưu ý

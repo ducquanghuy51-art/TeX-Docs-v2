@@ -63,7 +63,7 @@
       local~s~=~tsbook~and~tsbook.state;~
       if~s~then~
         s.record_toc({
-          level~=~"#1",~num~=~"#2",~title~=~"#3",
+          level~=~"#1",~num~=~"#2",~title~=~"\luaescapestring{\unexpanded{#3}}",
           page~=~tex.count[0],~dest~=~"#1.#2"
         })~
       end

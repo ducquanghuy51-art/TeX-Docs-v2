@@ -21,8 +21,8 @@ Tổ hợp, xác suất và phân phối rời rạc. Đọc quy luật chung t�
 
 ## Ví dụ nhanh
 ```latex
-\ProbSolveUrn{id=u1, balls={red=3, blue=2}, draw-count=2}
-Xác suất: $\ProbPrint{from=u1.probability}$.
+\ProbSolveUrn{id=u1, items={red:3, blue:5}, draw=2, event={red=2}}
+Xác suất: $\ProbPrint{from=u1.prob}$.
 \ProbDrawUrn{id=u1}
 ```
 

@@ -16,9 +16,9 @@
 
 ## Ví dụ nhanh
 ```latex
-\LinAlgSolveSystem{id=s1, eq={x+y=3, x-y=1}}
-Nghiệm: $\LinAlgPrint{from=s1.solution}$.
-\LinAlgDrawSystem{id=s1}
+\LPSolveSystem{id=s1, eq={2x+y=5, x-y=1}, vars={x, y}}
+Nghiệm: $\LPPrint{from=s1.solution}$.
+\LPDrawSystem{id=s1}
 ```
 
 ## Lưu ý
