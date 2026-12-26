@@ -1,7 +1,31 @@
-status: success
-sha: 903d8c74db27556e1b7faff96b3f4452cba0f0b2
+status: failure
+sha: 1cce622b5682afa22e651b7827d4069468d5fbbd
 job: LinAlgCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: l3build check
-ĐẠT
+[check] LinAlgCompute: `l3build check -e xetex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  contract-atomic-01 (1/14)
+  contract-groups-01 (2/14)
+  contract-keys-01 (3/14)
+  contract-load-01 (4/14)
+  contract-load-02 (5/14)
+  contract-order-01 (6/14)
+  matrix-01 (7/14)
+  objective-01 (8/14)
+  objective-draw-01 (9/14)
+  reaction-01 (10/14)
+  region-01 (11/14)
+  region-draw-01 (12/14)
+  system-01 (13/14)
+  system-draw-01 (14/14)
+          --> failed
+
+
+  Check failed with difference files
+  - ./build/test/system-draw-01.xetex.diff
+
+
+HỎNG: 1 lỗi
