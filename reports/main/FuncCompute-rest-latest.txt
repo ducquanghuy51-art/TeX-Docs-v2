@@ -1,5 +1,5 @@
-status: success
-sha: 903d8c74db27556e1b7faff96b3f4452cba0f0b2
+status: failure
+sha: 1cce622b5682afa22e651b7827d4069468d5fbbd
 job: FuncCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -12,4 +12,62 @@ tầng nhanh: 0 lỗi, 1 gói
   FuncCompute: oracle ode --self-test
   FuncCompute: oracle.py
   FuncCompute: images.py
-ĐẠT
+[ctan] FuncCompute: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Installing dependency: ../core
+Running checks on
+  calculus-01 (1/14)
+  calculus-draw-01 (2/14)
+  contract-atomic-01 (3/14)
+          --> failed
+
+  contract-groups-01 (4/14)
+  contract-keys-01 (5/14)
+  contract-load-01 (6/14)
+  contract-load-02 (7/14)
+  contract-order-01 (8/14)
+  curve-01 (9/14)
+  curve-draw-01 (10/14)
+  function-01 (11/14)
+          --> failed
+
+  function-draw-01 (12/14)
+  ode-01 (13/14)
+  ode-draw-01 (14/14)
+
+  Check failed with difference files
+  - ./build/test/contract-atomic-01.luatex.diff
+  - ./build/test/contract-atomic-01.pdftex.diff
+  - ./build/test/contract-atomic-01.xetex.diff
+  - ./build/test/function-01.luatex.diff
+  - ./build/test/function-01.pdftex.diff
+  - ./build/test/function-01.xetex.diff
+
+
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+[G1] FuncCompute/Function (pdflatex) c0.value: mong đợi '3', nhận '15'
+[G1] FuncCompute/Function (pdflatex) c0.roots: mong đợi '', nhận '0, 2'
+[G1] FuncCompute/Function (pdflatex) c0.extrema: mong đợi '', nhận '(1,-1)'
+[G1] FuncCompute/Function (pdflatex) c1.value: mong đợi '4', nhận '25'
+[G1] FuncCompute/Function (pdflatex) c1.roots: mong đợi '', nhận '0'
+[G1] FuncCompute/Function (pdflatex) c1.extrema: mong đợi '', nhận '(0,0)'
+[G1] FuncCompute/Function (pdflatex) c2.value: mong đợi '8', nhận '125'
+[G1] FuncCompute/Function (pdflatex) c2.roots: mong đợi '', nhận '0'
+[G1] FuncCompute/Function (pdflatex) c3.value: mong đợi '-11', nhận '-13'
+[G1] FuncCompute/Function (pdflatex) c3.roots: mong đợi '', nhận '-1.5'
+[G1] FuncCompute/Function (pdflatex) c4.value: mong đợi '-31', nhận '-49'
+[G1] FuncCompute/Function (pdflatex) c4.roots: mong đợi '', nhận '-0.7071, 0.7071'
+[G1] FuncCompute/Function (pdflatex) c4.extrema: mong đợi '', nhận '(0,1)'
+[G1] FuncCompute/Function (pdflatex) c5.value: mong đợi '-24', nhận '-40'
+[G1] FuncCompute/Function (pdflatex) c5.roots: mong đợi '', nhận '0, 1'
+[G1] FuncCompute/Function (pdflatex) c5.extrema: mong đợi '', nhận '(0.5,0.5)'
+[G1] FuncCompute/Function (pdflatex) c6.value: mong đợi '3', nhận '83'
+[G1] FuncCompute/Function (pdflatex) c6.roots: mong đợi '', nhận '-1.2153, 0.5486'
+[G1] FuncCompute/Function (pdflatex) c6.extrema: mong đợi '', nhận '(-0.5,-2.25)'
+[G1] FuncCompute/Function (pdflatex) c7.value: mong đợi '13', nhận '83'
+[G1] FuncCompute/function: còn 429 sai khác nữa
+HỎNG: 22 lỗi
