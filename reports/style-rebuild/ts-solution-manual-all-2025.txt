@@ -1,10 +1,5 @@
-status: failure
-sha: b17cfd141b512628998cd989b96fadf00426cdeb
+status: success
+sha: 57d245dbff68a6ba7b2fba73c56cf0f8d169d9be
 job: ts-solution-manual-all-2025
 
-FAIL: visual solution-manual: FAIL: [T7] conformance-page-01.png: md5 2e8f8191e24427a72bbaf7414a7aadc7 not in ['679d2fec7041dd1a9faeb9b42e4dcdf6']
-FAIL: [T7] conformance-page-02.png: md5 d38173a9a9e56637a81d562548e4c871 not in ['ce648936b623b5b9a812339f46877e71']
-FAIL: [T7] conformance-page-03.png: md5 2a1e6508c97b164452bb9f52cf61b718 not in ['7a1eb254ff129950ef046aed0622adc9']
-FAIL: [T7] conformance-page-04.png: md5 6f65127a452db63bb692360c7eb7524c not in ['36210cb081c7309d6514e605bd910dc3']
-FAIL: [T7] showcase-page-01.png: md5 030e29d9cd7a3bc91dd14782b009b33a not in ['8511eeb258015328d1ff98c6ce5915c2', 'de8c263b38b2ac0f84dd4d7cce074f65']
-
+full (solution-manual, all): OK
