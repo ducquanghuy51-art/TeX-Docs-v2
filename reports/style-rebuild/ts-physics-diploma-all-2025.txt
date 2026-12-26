@@ -1,10 +1,5 @@
-status: failure
-sha: b17cfd141b512628998cd989b96fadf00426cdeb
+status: success
+sha: 57d245dbff68a6ba7b2fba73c56cf0f8d169d9be
 job: ts-physics-diploma-all-2025
 
-FAIL: visual physics-diploma: FAIL: [T7] conformance-page-01.png: md5 79c0540554176d853debecf56975c9e6 not in ['9a115150dd35772084a2edd0fae82bc3']
-FAIL: [T7] conformance-page-02.png: md5 b4ac4a371a156659940cf8d9262bb7f3 not in ['edaa36c0e380e19397cba6a8bd7b341a']
-FAIL: [T7] conformance-page-03.png: md5 ddd5b9140b337428b7edf4ec69bcae76 not in ['e020e762c12fe0dae8e3da74ff4b5cbb']
-FAIL: [T7] conformance-page-04.png: md5 b1f7f431b9f71481d2c1426f0f4af677 not in ['1dd9de7bd9d5ea7a216e7eac48d5b765']
-FAIL: [T7] showcase-page-01.png: md5 c27c3d04ab322faa1b3877420ba9d9e6 not in ['a569d937a874f3a7895b4e4fc93350e7']
-
+full (physics-diploma, all): OK
