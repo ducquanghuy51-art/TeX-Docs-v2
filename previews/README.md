@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `fix_tc-legacy-skip` (job `core-rest-latest`, sha `c04b5dd`).
+Cập nhật từ nhánh `fix_tc-legacy-skip` (job `FuncCompute-rest-latest`, sha `c04b5dd`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
@@ -24,6 +24,8 @@ Cập nhật từ nhánh `fix_tc-legacy-skip` (job `core-rest-latest`, sha `c04b
 - [1_merge/TrigCompute/fasttrig.pdf](1_merge/TrigCompute/fasttrig.pdf)
 - [1_merge/core/tccore-user.pdf](1_merge/core/tccore-user.pdf)
 - [1_merge/core/tccore.pdf](1_merge/core/tccore.pdf)
+- [fix_tc-legacy-skip/FuncCompute/fastfunc-user.pdf](fix_tc-legacy-skip/FuncCompute/fastfunc-user.pdf)
+- [fix_tc-legacy-skip/FuncCompute/fastfunc.pdf](fix_tc-legacy-skip/FuncCompute/fastfunc.pdf)
 - [fix_tc-legacy-skip/GeoCompute/fastgeo-user.pdf](fix_tc-legacy-skip/GeoCompute/fastgeo-user.pdf)
 - [fix_tc-legacy-skip/GeoCompute/fastgeo.pdf](fix_tc-legacy-skip/GeoCompute/fastgeo.pdf)
 - [fix_tc-legacy-skip/StatCompute/faststat-user.pdf](fix_tc-legacy-skip/StatCompute/faststat-user.pdf)
