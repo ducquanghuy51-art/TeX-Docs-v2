@@ -5,6 +5,7 @@
 ## 1. Engine & Preamble chuẩn
 - **Bắt buộc `lualatex`** khi dùng `tsbook` (nạp sẵn `fontspec`, `xcolor`, `hyperref`, `bookmark`, `microtype`).
 - Kết hợp Compute: truyền `compute={func,geo}` (hoặc `compute=all`) vào `\documentclass[...]`; **không** cần tự nạp `tccore`.
+- Biên dịch CLI ngoài `TeX Editor`: thêm `~/.fasttex/packages` vào `TEXINPUTS` & `LUAINPUTS` (cài bằng `node scripts/sync-packages.mjs --build`).
 
 ```latex
 \documentclass[style=calculus-modern, lang=vi, paper=a4, mode=screen, color=color, compute={func}]{tsbook}

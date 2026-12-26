@@ -18,11 +18,10 @@ Hãy kéo repository https://github.com/ducquanghuy51-art/TeX-Docs-v2.git về t
 ## 2. Prompt đồng bộ các gói vào `~/.fasttex/packages/`
 
 ```text
-Tại thư mục gốc repo TeX-Docs-v2 (<ĐƯỜNG_DẪN_REPO>), hãy đồng bộ toàn bộ gói TeX-Compute Library và TeX-Style Library vào `~/.fasttex/packages/`:
-1. Kiểm tra `node --version` (yêu cầu Node.js).
-2. Chạy `node scripts/sync-packages.mjs --dry-run` để xem trước danh sách tệp.
-3. Nếu không có lỗi/trùng lặp, chạy `node scripts/sync-packages.mjs` để đồng bộ thật (hoặc `.\scripts\sync-packages.ps1` trên Windows PowerShell).
-4. Báo lại tổng số gói và tệp đã đồng bộ vào `~/.fasttex/packages/`.
+Tại thư mục gốc repo TeX-Docs-v2 (<ĐƯỜNG_DẪN_REPO>), hãy build và đồng bộ toàn bộ gói TeX-Compute Library và TeX-Style Library vào `~/.fasttex/packages/`:
+1. Kiểm tra `node --version` và `l3build --version` (yêu cầu Node.js + TeX Live).
+2. Chạy `node scripts/sync-packages.mjs --build` để unpack cả TeX-Compute lẫn TeX-Style (`tsbook.cls`, `tsstyle-*.sty`, `fast*.sty`, `*.lua`) rồi đồng bộ vào `~/.fasttex/packages/`.
+3. Kiểm tra và báo lại rằng `~/.fasttex/packages/` đã có đủ: `tsbook.cls`, `tsstyle-cornell.sty` (và các `tsstyle-*.sty` khác), `fastfunc.sty`, `tccore.sty`, `tsframe.lua`.
 Lưu ý: không sửa trực tiếp các tệp trong `TeX Editor/builtin_packages/`.
 ```
 
@@ -34,14 +33,18 @@ Lưu ý: không sửa trực tiếp các tệp trong `TeX Editor/builtin_package
 Hãy soạn tài liệu LaTeX mới tại <ĐƯỜNG_DẪN_TỆP.tex> theo yêu cầu:
 - Loại tài liệu: <chọn từ bảng Loại tài liệu bên dưới>
 - Style mong muốn: <chọn từ bảng 15 Style bên dưới, hoặc để "tự chọn">
+- Gói tính toán (`compute=`): <ví dụ func, geo, hoặc "tự chọn nếu có tính toán/vẽ hình">
 - Tùy chọn thêm: lang=vi, paper=<a4|b5>, mode=<screen|print>, color=<color|gray|dark>, solutions=<inline|chapter-end|book-end|hide|teacher>
 - Chủ đề & nội dung: <chọn từ bảng Chủ đề gợi ý hoặc ghi ngắn gọn chủ đề, số câu/bài, phần cần tính toán/vẽ hình>
 
 QUY TẮC BẮT BUỘC (tiết kiệm token):
 1. Chỉ đọc `docs/ai-guides/INDEX.md` trước, sau đó chỉ mở đúng 1–2 tệp cần dùng trong `docs/ai-guides/` (`tex-style-core.md`, `tex-compute-core.md`, `compute/<pkg>.md`, `style-catalog.md`, hoặc khung mẫu `recipes/*.tex`).
 2. TUYỆT ĐỐI KHÔNG đọc mã nguồn `.dtx`, `.toml`, `testfiles/` hay tài liệu khác ngoài `docs/ai-guides/`.
-3. Dùng lớp `tsbook`, bắt buộc biên dịch 2 lượt bằng `lualatex` (`lualatex <tệp>.tex` × 2).
-4. Sau khi viết xong, kiểm tra và báo lại: đường dẫn tệp `.tex`, danh sách gói đã dùng và kết quả biên dịch (nếu có `lualatex` trên máy).
+3. Dùng lớp `tsbook`, bắt buộc biên dịch 2 lượt bằng `lualatex` kèm `TEXINPUTS` và `LUAINPUTS` trỏ vào `~/.fasttex/packages`:
+   - PowerShell: `$p="$env:USERPROFILE\.fasttex\packages"; $env:TEXINPUTS=".;$p;"; $env:LUAINPUTS=".;$p;"; lualatex main.tex; lualatex main.tex`
+   - Bash/macOS/Linux: `TEXINPUTS=".:$HOME/.fasttex/packages:" LUAINPUTS=".:$HOME/.fasttex/packages:" lualatex main.tex` (chạy 2 lượt)
+4. Nếu báo thiếu `tsstyle-*.sty` hoặc `tsbook.cls`, hãy chạy `node scripts/sync-packages.mjs --build` tại thư mục gốc repo rồi biên dịch lại.
+5. Sau khi viết xong, báo lại: đường dẫn tệp `.tex`, danh sách gói đã dùng và kết quả biên dịch PDF.
 ```
 
 ---

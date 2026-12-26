@@ -127,10 +127,14 @@ function collectComputePackages(buildFirst, runGate) {
 }
 
 // The TeX-Style group comes from Library/ only: core/src and styles/*/src, installed flat.
-function collectStylePackages(includeTest, library) {
+function collectStylePackages(buildFirst, includeTest, library) {
   const entries = [];
 
   for (const project of listProjects(library).projects) {
+    if (buildFirst && fs.existsSync(path.join(project.dir, 'build.lua'))) {
+      console.log(`[build] Running l3build unpack in ${project.kind === 'core' ? 'core' : `styles/${project.name}`}...`);
+      execSync('l3build unpack', { cwd: project.dir, stdio: 'inherit' });
+    }
     const files = installFiles(project);
     if (files.length > 0) {
       entries.push({
@@ -192,7 +196,7 @@ function previouslyInstalled(dest) {
 function main() {
   const args = parseArgs(process.argv.slice(2));
   const computeEntries = collectComputePackages(args.build, args.gate);
-  const styleEntries = collectStylePackages(args.includeTest, args.library);
+  const styleEntries = collectStylePackages(args.build, args.includeTest, args.library);
   const allEntries = [...computeEntries, ...styleEntries];
 
   const duplicates = findDuplicates(allEntries);
