@@ -1,0 +1,7 @@
+status: success
+sha: c04b5ddd55a40b5b3b6dd11609794d3249fe5b8d
+job: core-luatex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build check
+ĐẠT
