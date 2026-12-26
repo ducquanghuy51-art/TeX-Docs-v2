@@ -108,6 +108,34 @@
         "secondary": "#A31D1D",
         "highlight": "#FEF6DC"
       }
+    },
+    {
+      "name": "cornell",
+      "title_vi": "Sổ tay Học tập Cornell",
+      "title_en": "Cornell Study Notebook",
+      "category": "notebook",
+      "layout": "cornell-split",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#3B31B8",
+        "secondary": "#04694B",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "olympiad-contest",
+      "title_vi": "Tuyển tập Đề thi Olympiad",
+      "title_en": "Olympiad Contest Papers",
+      "category": "olympiad",
+      "layout": "classic-wide",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#14274E",
+        "secondary": "#785720",
+        "highlight": "#F5EFE0"
+      }
     }
   ],
   "components": [

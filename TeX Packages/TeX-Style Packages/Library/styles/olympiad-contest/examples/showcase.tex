@@ -1,0 +1,74 @@
+\documentclass[style=olympiad-contest, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Tuyển tập Đề thi Chọn Đội tuyển Olympiad},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
+\begin{document}
+\BookCover[badge={VMO}, tagline={Đề thi Tổ hợp -- Đồ thị -- Số học -- Bất đẳng thức}]
+\BookTitlePage[note={Bản mẫu thí điểm R2-02 (Phụ lục D10)}]
+
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Đề thi Chọn Đội tuyển Lần 1}
+\BookSection{Đề bài chính thức}
+
+\begin{BookExam}[title={Thời gian làm bài: 180 phút}]
+  Thí sinh không được sử dụng tài liệu và máy tính cầm tay.
+\end{BookExam}
+
+\begin{BookProblem}[title={Tổ hợp}]
+  Cho $2n+1$ điểm nguyên trên mặt phẳng. Chứng minh rằng nếu tô mỗi điểm bằng một trong hai màu thì luôn tồn tại ba điểm cùng màu tạo thành tam giác không suy biến hoặc ba điểm thẳng hàng cách đều.
+\end{BookProblem}
+
+\begin{BookHint}
+  Áp dụng nguyên lý Dirichlet cho các điểm theo tính chẵn lẻ của tọa độ $(x, y)$.
+\end{BookHint}
+
+\begin{BookProblem}[title={Đồ thị}]
+  Cho đơn đồ thị $G$ có $n$ đỉnh và mọi đỉnh đều có bậc không nhỏ hơn $\lfloor n/2 \rfloor$. Chứng minh rằng nếu $G$ liên thông thì $G$ chứa đường đi độ dài ít nhất $n - 1$ (hoặc chu trình Hamilton khi $n \ge 3$).
+\end{BookProblem}
+
+\begin{BookHint}
+  Xét đường đi dài nhất $v_1 v_2 \dots v_k$ trong $G$ và đếm số cạnh nối $v_1, v_k$ với các đỉnh trên đường đi.
+\end{BookHint}
+
+\begin{BookProblem}[title={Số học}]
+  Tìm tất cả các số nguyên dương $n$ sao cho $n^2 + 1$ chia hết cho $n + 1$.
+\end{BookProblem}
+
+\begin{BookProblem}[title={Bất đẳng thức}]
+  Với mọi số thực dương $a, b, c$ thỏa mãn $abc = 1$, chứng minh rằng:
+  \[
+    \frac{1}{a^3(b+c)} + \frac{1}{b^3(c+a)} + \frac{1}{c^3(a+b)} \ge \frac{3}{2}.
+  \]
+\end{BookProblem}
+
+\begin{BookTheorem}[title={Bất đẳng thức Cauchy--Schwarz dạng Engel}]
+  Với mọi $x_i \in \mathbb{R}$ và $y_i > 0$, ta có
+  $\sum \frac{x_i^2}{y_i} \ge \frac{(\sum x_i)^2}{\sum y_i}$.
+\end{BookTheorem}
+
+\BookSection{Gợi ý}
+\BookPrintHints
+
+\BookSection{Lời giải chi tiết}
+\begin{BookSolution}[title={Bài 3 (Số học)}]
+  Ta có $n^2 + 1 = (n+1)(n-1) + 2$, nên $(n+1) \mid (n^2+1) \iff (n+1) \mid 2$.
+  Vì $n \ge 1$ nên $n + 1 = 2$, suy ra $n = 1$.
+\end{BookSolution}
+
+\begin{BookSolution}[title={Bài 4 (Bất đẳng thức)}]
+  Đặt $x = 1/a$, $y = 1/b$, $z = 1/c$ với $xyz = 1$. Áp dụng Engel:
+  \[
+    \sum_{\text{cyc}} \frac{x^2}{y+z}
+    \ge \frac{(x+y+z)^2}{2(x+y+z)} = \frac{x+y+z}{2} \ge \frac{3}{2}.
+  \]
+\end{BookSolution}
+
+\BookPrintSolutions
+
+\BookBackCover[summary={Tuyển tập mẫu style olympiad-contest (tsbook v2).}]
+\end{document}

@@ -1,0 +1,52 @@
+\documentclass[style=cornell, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Sổ tay Lôgic mệnh đề và Lượng giác},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
+\begin{document}
+\BookCover[badge={Cornell}, tagline={Ghi chép chủ động -- Ôn tập bằng thẻ ghi nhớ}]
+\BookTitlePage[note={Bản mẫu thí điểm R2-03 (Phụ lục D14)}]
+
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Lôgic mệnh đề và Biến đổi lượng giác}
+\BookSection{Quy luật De Morgan và phủ định}
+
+\begin{BookCueLayout}
+  \BookCue{Phủ định của phép hội là gì?}
+  Theo quy luật De Morgan:
+  \[
+    \neg(P \land Q) \equiv (\neg P) \lor (\neg Q),
+    \qquad
+    \neg(P \lor Q) \equiv (\neg P) \land (\neg Q).
+  \]
+\end{BookCueLayout}
+
+\begin{BookFormula}[title={Công thức cộng lượng giác}]
+  $\sin(a+b) = \sin a \cos b + \cos a \sin b$ và
+  $\cos(a+b) = \cos a \cos b - \sin a \sin b$.
+\end{BookFormula}
+
+\begin{BookWarning}
+  Không nhầm dấu của $\cos(a+b)$: vế phải là hiệu $\cos a \cos b - \sin a \sin b$.
+\end{BookWarning}
+
+\begin{BookFeature}[title={Bảng công thức tóm lược}]
+  $\sin 2a = 2\sin a \cos a$, $\cos 2a = \cos^2 a - \sin^2 a = 2\cos^2 a - 1$.
+\end{BookFeature}
+
+\BookSection{Thẻ ghi nhớ và không gian tự ghi}
+\BookFlashcard{Đạo hàm của $\sin x$}{$\cos x$}
+\BookFlashcard{Đạo hàm của $\cos x$}{$-\sin x$}
+
+\BookWriteSpace[lines=4, style=dots]
+
+\begin{BookSummary}
+  Nhớ cặp quy luật De Morgan khi rút gọn biểu thức lôgic. Luyện viết lại công thức nhân đôi từ công thức cộng trước khi làm bài kiểm tra.
+\end{BookSummary}
+
+\BookBackCover[summary={Sổ tay mẫu style cornell (tsbook v2).}]
+\end{document}
