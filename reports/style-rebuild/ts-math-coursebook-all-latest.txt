@@ -1,5 +1,5 @@
-status: failure
-sha: 0f27b0f8a71d07b10de8959b2e0d9fc862e4313c
+status: success
+sha: 90cc38c34bdaa69ce62ea38f589bc38900f97148
 job: ts-math-coursebook-all-latest
 
-FAIL: install math-coursebook: rc=0 issues={'errors': [], 'warnings': [], 'overfull': ['Overfull \\hbox (19.84242pt too wide) in paragraph at lines 24--26'], 'underfull': []}
+full (math-coursebook, all): OK
