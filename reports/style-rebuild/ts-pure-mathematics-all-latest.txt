@@ -1,0 +1,5 @@
+status: success
+sha: 6e61575d30a344ae2160967c51797d65be765243
+job: ts-pure-mathematics-all-latest
+
+full (pure-mathematics, all): OK
