@@ -1,5 +1,5 @@
 status: success
-sha: 4415b5618e5c63f53708de083f95bf5167810a94
+sha: d320c8aaaa161e2e5518550ba705838d8f597745
 job: ts-bless
 
 === IMAGES math-coursebook ===
