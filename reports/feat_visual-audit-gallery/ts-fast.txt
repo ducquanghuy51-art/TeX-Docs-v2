@@ -1,0 +1,6 @@
+status: failure
+sha: 848e58af94f9b9fd60cc5aa9a8b626bf205f4b89
+job: ts-fast
+
+FAIL: S2: stale or missing generated file core/src/tscore-tokens.dtx
+1 lỗi (0.110s) — KHÔNG ĐẠT
