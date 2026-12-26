@@ -1,7 +1,34 @@
-status: success
-sha: 903d8c74db27556e1b7faff96b3f4452cba0f0b2
+status: failure
+sha: 1cce622b5682afa22e651b7827d4069468d5fbbd
 job: FuncCompute-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   FuncCompute: l3build check
-ĐẠT
+[check] FuncCompute: `l3build check -e luatex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  calculus-01 (1/14)
+  calculus-draw-01 (2/14)
+  contract-atomic-01 (3/14)
+          --> failed
+
+  contract-groups-01 (4/14)
+  contract-keys-01 (5/14)
+  contract-load-01 (6/14)
+  contract-load-02 (7/14)
+  contract-order-01 (8/14)
+  curve-01 (9/14)
+  curve-draw-01 (10/14)
+  function-01 (11/14)
+          --> failed
+
+  function-draw-01 (12/14)
+  ode-01 (13/14)
+  ode-draw-01 (14/14)
+
+  Check failed with difference files
+  - ./build/test/contract-atomic-01.luatex.diff
+  - ./build/test/function-01.luatex.diff
+
+
+HỎNG: 1 lỗi
