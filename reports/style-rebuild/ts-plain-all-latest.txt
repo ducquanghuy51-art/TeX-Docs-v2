@@ -1,48 +1,25 @@
 status: failure
-sha: 24881816ddbb5c886233bc0bc476013a764b43ca
+sha: cc0425de461705ddea83bd59a90e931f2c9a2ff3
 job: ts-plain-all-latest
 
-FAIL: matrix plain screen+color: rc=1 issues={'errors': ['! Illegal parameter number in definition of \\__ts_compute_hex_bare:n.', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix plain print+color: rc=1 issues={'errors': ['! Illegal parameter number in definition of \\__ts_compute_hex_bare:n.', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix plain screen+gray: rc=1 issues={'errors': ['! Illegal parameter number in definition of \\__ts_compute_hex_bare:n.', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix plain screen+dark: rc=1 issues={'errors': ['! Illegal parameter number in definition of \\__ts_compute_hex_bare:n.', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: ua2 plain: rc=1 issues={'errors': ['! Illegal parameter number in definition of \\__ts_compute_hex_bare:n.', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-tex.def
-File: tagpdf-luatex.def 2026-12-14 v1.0k tagpdf driver for luatex
-Lua module: tagpdf 2026-12-14 v1.0k tagpdf lua code
-Inserting `tagpdf.rewrite-softhyphen' in `pre_shaping_filter'.
-Inserting `tagpdf.rewrite-softhyphen' in `post_shaping_filter'.
-Inserting `tagpdf' in `linksplit'.) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/tagpdf/tagpdf-mc-code-lua.sty
-Package: tagpdf-mc-code-lua 2026-12-14 v1.0k tagpdf - mc code only for the luamode 
+FAIL: ua2 plain: rc=0 issues={'errors': [], 'warnings': ['Package pdf Warning: PDF standard validation failure.'], 'overfull': [], 'underfull': []}
+tex-lab.def
 Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
 Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-mathml.def
-Package tagpdf Info: reading namespace definitions
-(tagpdf)             tagpdf-ns-latex-lab-book.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-lab.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
-FAIL: compute plain color: rc=1 issues={'errors': ['! Illegal parameter number in definition of \\__ts_compute_hex_bare:n.', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: compute plain gray: rc=1 issues={'errors': ['! Illegal parameter number in definition of \\__ts_compute_hex_bare:n.', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: visual plain: DF/UA-2 tagging and metadata
-) ("/home/runner/work/TeX-Docs-v2/TeX-Docs-v2/TeX Packages/TeX-Style Packages/Library/build/local/tscore-compute.sty"
-Package: tscore-compute 2026-12-25 v2.0.0 TeX-Compute tccore bridge
-
-! Illegal parameter number in definition of \__ts_compute_hex_bare:n.
-<to be read again> 
-                   +
-l.48       tex.sprint((string.gsub("#1",~"^#+
-                                             ",~"")))
-
-Here is how much of LuaTeX's memory you used:
- 11555 strings out of 475423
- 100000,1144653 words of node,token memory allocated
- 465 words of node memory still in use:
-   5 hlist, 1 vlist, 2 rule, 1 dir, 4 kern, 1 glyph, 6 attribute, 52 glue_spec, 6 attribute_list, 2 if_stack, 1 write, 1 pdf_colorstack nodes
-   avail lists: 2:11,3:2,5:6,7:2
- 34517 multiletter control sequences out of 65536+600000
- 48 fonts using 12187719 bytes
- 103i,1n,125p,306b,268s stack positions out of 10000i,1000n,20000p,200000b,200000s
-!  ==> Fatal error occurred, no output PDF file produced!
-
-FAIL: install plain: rc=1 issues={'errors': ['! Illegal parameter number in definition of \\__ts_compute_hex_bare:n.', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
+Inserting `tagpdf/space' in `pre_shipout_filter'.
+Inserting `tagpdf/mc' in `pre_shipout_filter'.
+Package tagpdf Info: luamml has been enabled and will create a MathML file.
+Package pdf Warning: PDF standard validation failure.
+(pdf)                The UA-standard requires a title in the XMP-metadata. Use
+(pdf)                \title or \hypersetup {pdftitle=.--}
+Package tagpdf Info: Finalizing the tagging structure:
+(tagpdf)             Writing out ~175 structure objects
+(tagpdf)             with ~93 'MC' leaf nodes.
+(tagpdf)             Be patient if there are lots of objects!
+Package tagpdf Info: writing ParentTree
+Package tagpdf Info: writing IDTree
+Package tagpdf Info: writing RoleMap
+Package tagpdf Info: writing ClassMap
+Package tagpdf Info: writing NameSpaces
+Package tagpdf Info: writing StructElems
+Package tagpdf Info: writing Root
