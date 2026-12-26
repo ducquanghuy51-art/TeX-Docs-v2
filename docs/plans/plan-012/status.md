@@ -31,7 +31,7 @@ Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`
 | R1-14 | R1-11, R1-13 | H | xong | style-rebuild | 87e034fb | `tscore-margin.dtx`, `tscore-floats.dtx`, `tscore-nav.dtx` (20/20 test `core/` xanh CI, `ts-full` 1m1s) |
 | R1-15 | R1-14 | H | xong | style-rebuild | 12228509 | `tscore-a11y.dtx` (`\ts_access_*` PDF/UA-2) & `tscore-compute.dtx` (cầu nối `tccore`, 22/22 test `core/` xanh CI) |
 | R1-16 | R1-15 | H | xong | style-rebuild | 2f852f50 | Chốt `core/` (22/22) & `plain` (`unit`, `matrix` 4 mode, `ua2`, `compute` màu/xám, `visual` `figures.md5`, `install`, `perf` xanh CI run `51871465424`) |
-| R2-01 | R1-16 | H | chưa làm | | | Style thí điểm `S-calculus-modern` (`asymmetric-margin` + `edge-bar` + `number-tab`) |
+| R2-01 | R1-16 | H | xong | style-rebuild | c13fe338 | Style thí điểm `calculus-modern` (D2: `asymmetric-margin`, `edge-bar`, `number-tab`/`pill-number`, `custom.strategy-bg`, sửa WCAG dark `custom.*`, CI run `51873041308` xanh) |
 | R2-02 | R1-16 | H | chưa làm | | | Style thí điểm `S-olympiad-contest` (`classic-wide` + gom gợi ý & lời giải 2 chiều) |
 | R2-03 | R1-16 | H | chưa làm | | | Style thí điểm `S-cornell` (`cornell-split` + lưới chấm XObject + PDF/UA-2) |
 | R2-04 | R2-01, R2-02, R2-03 | H | chưa làm | | | Đối chiếu 3 cực thí điểm & khóa cứng khuôn `tsgen.py` 2.0 |
