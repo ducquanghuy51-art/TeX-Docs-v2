@@ -1,7 +1,256 @@
 status: success
-sha: c8f6f0d9616bc2741b5d4aa17dd1ddf77f4d96f6
+sha: ca9c5394a6f04775de0693d66ae55ce015ffc59c
 job: ts-bless
 
-=== IMAGES solution-manual ===
-TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
-tsvisual (solution-manual): OK
+=== Blessing olympiad-topic (luatex): contract-load-01 contract-modes-01  ===
+Installing dependency: ../../core
+Creating and copying contract-load-01.tlg
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+ restricted system commands enabled.
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./contract-load-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-def/luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))) (./tscore-api.sty) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype-luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.cfg))) (./tscore-layout.sty) (./tscore-page.sty) (./tscore-frame.sty) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty) (./tscore-floats.sty) (./tscore-nav.sty) (./tsstyle-olympiad-topic.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/hyperref.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/iftex/iftex.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hycolor/hycolor.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/nameref/nameref.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/refcount/refcount.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/stringenc/stringenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/pd1enc.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/intcalc/intcalc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/puenc.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/url/url.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/bitset/bitset.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/hluatex.def (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/bookmark/bookmark.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/bookmark/bkm-luatex.def))
+No file contract-load-01.aux.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: load-olympiad-topic
+============================================================
+style=olympiad-topic
+============================================================
+
+
+END-TEST-LOG
+
+)
+ 510 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 8 attribute, 53 glue_spec, 8 attribute_list, 1 write, 1 pdf_dest, 1 pdf_colorstack nodes
+   avail lists: 2:24,3:2,4:1,5:6,6:1,7:1,9:2
+
+warning  (pdf backend): no pages of output.
+Transcript written on contract-load-01.log.
+Creating and copying contract-modes-01.tlg
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+ restricted system commands enabled.
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./contract-modes-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-def/luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))) (./tscore-api.sty) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype-luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.cfg))) (./tscore-layout.sty) (./tscore-page.sty) (./tscore-frame.sty) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty) (./tscore-floats.sty) (./tscore-nav.sty) (./tsstyle-olympiad-topic.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/hyperref.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/iftex/iftex.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hycolor/hycolor.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/nameref/nameref.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/refcount/refcount.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/stringenc/stringenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/pd1enc.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/intcalc/intcalc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/puenc.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/url/url.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/bitset/bitset.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/hluatex.def (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/bookmark/bookmark.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/bookmark/bkm-luatex.def))
+No file contract-modes-01.aux.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: modes-olympiad-topic
+============================================================
+hide-ok
+============================================================
+
+
+END-TEST-LOG
+
+)
+ 510 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 8 attribute, 53 glue_spec, 8 attribute_list, 1 write, 1 pdf_dest, 1 pdf_colorstack nodes
+   avail lists: 2:24,3:2,4:1,5:6,6:1,7:1,9:2
+
+warning  (pdf backend): no pages of output.
+Transcript written on contract-modes-01.log.
+=== Blessing physics-university (luatex): contract-load-01 contract-modes-01  ===
+Installing dependency: ../../core
+Creating and copying contract-load-01.tlg
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+ restricted system commands enabled.
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./contract-load-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-def/luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))) (./tscore-api.sty) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype-luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.cfg))) (./tscore-layout.sty) (./tscore-page.sty) (./tscore-frame.sty) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty) (./tscore-floats.sty) (./tscore-nav.sty) (./tsstyle-physics-university.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/hyperref.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/iftex/iftex.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hycolor/hycolor.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/nameref/nameref.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/refcount/refcount.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/stringenc/stringenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/pd1enc.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/intcalc/intcalc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/puenc.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/url/url.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/bitset/bitset.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/hluatex.def (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/bookmark/bookmark.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/bookmark/bkm-luatex.def))
+No file contract-load-01.aux.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: load-physics-university
+============================================================
+style=physics-university
+============================================================
+
+
+END-TEST-LOG
+
+)
+ 510 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 8 attribute, 53 glue_spec, 8 attribute_list, 1 write, 1 pdf_dest, 1 pdf_colorstack nodes
+   avail lists: 2:22,3:2,4:1,5:6,6:1,7:1,9:2
+
+warning  (pdf backend): no pages of output.
+Transcript written on contract-load-01.log.
+Creating and copying contract-modes-01.tlg
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+ restricted system commands enabled.
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./contract-modes-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-def/luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))) (./tscore-api.sty) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype-luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.cfg))) (./tscore-layout.sty) (./tscore-page.sty) (./tscore-frame.sty) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty) (./tscore-floats.sty) (./tscore-nav.sty) (./tsstyle-physics-university.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/hyperref.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/iftex/iftex.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hycolor/hycolor.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/nameref/nameref.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/refcount/refcount.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/stringenc/stringenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/pd1enc.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/intcalc/intcalc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/puenc.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/url/url.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/bitset/bitset.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/hluatex.def (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/bookmark/bookmark.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/bookmark/bkm-luatex.def))
+No file contract-modes-01.aux.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: modes-physics-university
+============================================================
+hide-ok
+============================================================
+
+
+END-TEST-LOG
+
+)
+ 510 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 8 attribute, 53 glue_spec, 8 attribute_list, 1 write, 1 pdf_dest, 1 pdf_colorstack nodes
+   avail lists: 2:22,3:2,4:1,5:6,6:1,7:1,9:2
+
+warning  (pdf backend): no pages of output.
+Transcript written on contract-modes-01.log.
+=== Blessing physics-diploma (luatex): contract-load-01 contract-modes-01  ===
+Installing dependency: ../../core
+Creating and copying contract-load-01.tlg
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+ restricted system commands enabled.
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./contract-load-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-def/luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))) (./tscore-api.sty) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype-luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.cfg))) (./tscore-layout.sty) (./tscore-page.sty) (./tscore-frame.sty) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty) (./tscore-floats.sty) (./tscore-nav.sty) (./tsstyle-physics-diploma.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/hyperref.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/iftex/iftex.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hycolor/hycolor.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/nameref/nameref.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/refcount/refcount.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/stringenc/stringenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/pd1enc.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/intcalc/intcalc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/puenc.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/url/url.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/bitset/bitset.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/hluatex.def (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/bookmark/bookmark.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/bookmark/bkm-luatex.def))
+No file contract-load-01.aux.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: load-physics-diploma
+============================================================
+style=physics-diploma
+============================================================
+
+
+END-TEST-LOG
+
+)
+ 510 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 8 attribute, 53 glue_spec, 8 attribute_list, 1 write, 1 pdf_dest, 1 pdf_colorstack nodes
+   avail lists: 2:22,3:2,4:1,5:6,6:1,7:1,9:2
+
+warning  (pdf backend): no pages of output.
+Transcript written on contract-load-01.log.
+Creating and copying contract-modes-01.tlg
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+ restricted system commands enabled.
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./contract-modes-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (./tsbook.cls
+Document Class: tsbook 2026-12-25 v2.0.0 tsbook v2 document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/bk11.clo)) (./tscore-msg.sty) (./tscore-tokens.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-def/luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))) (./tscore-api.sty) (./tscore-lang.sty) (./tscore-fonts.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amstext.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fontenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/expl3.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/fix-cm.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ts1enc.def)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype-luatex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/microtype/microtype.cfg))) (./tscore-layout.sty) (./tscore-page.sty) (./tscore-frame.sty) (./tscore-headings.sty) (./tscore-blocks.sty) (./tscore-exercises.sty) (./tscore-margin.sty) (./tscore-floats.sty) (./tscore-nav.sty) (./tsstyle-physics-diploma.sty) (./tscore-a11y.sty) (./tscore-compute.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/hyperref.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/iftex/iftex.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hycolor/hycolor.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/nameref/nameref.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/refcount/refcount.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/stringenc/stringenc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/pd1enc.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/intcalc/intcalc.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/puenc.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/url/url.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/bitset/bitset.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/hyperref/hluatex.def (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/bookmark/bookmark.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/bookmark/bkm-luatex.def))
+No file contract-modes-01.aux.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: modes-physics-diploma
+============================================================
+hide-ok
+============================================================
+
+
+END-TEST-LOG
+
+)
+ 510 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 8 attribute, 53 glue_spec, 8 attribute_list, 1 write, 1 pdf_dest, 1 pdf_colorstack nodes
+   avail lists: 2:22,3:2,4:1,5:6,6:1,7:1,9:2
+
+warning  (pdf backend): no pages of output.
+Transcript written on contract-modes-01.log.
