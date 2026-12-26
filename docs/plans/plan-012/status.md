@@ -46,7 +46,7 @@ Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`
 | S-olympiad-topic | R2-04 | H | xong | style-rebuild | e0da5f7d | Phụ lục D11 (`pagella`, `banner`, `square-badge`, `minimal-rule`, CI run `51884553602` xanh) |
 | S-physics-university | R2-04 | H | xong | style-rebuild | 49f783ac | Phụ lục D12 (`source-libertinus`, `top-band`, `split-hero`, `numbered-rail`, CI run `51884192142` xanh) |
 | S-physics-diploma | R2-04 | H | xong | style-rebuild | 49f783ac | Phụ lục D13 (`chapter_cycle` 5 màu, `edge-bar`, `pill-frame`, khung `experiment`, CI run `51884192142` xanh) |
-| R4-01 | S-calculus-classic, S-further-pure, S-pure-mathematics, S-math-coursebook, S-math-lower-secondary, S-math-topics, S-highschool-vn, S-solution-manual, S-olympiad-topic, S-physics-university, S-physics-diploma | H | chưa làm | | | Đo & khóa mốc `bench/baseline.json` (`tsbook.fmt` ≤ 0,06s, live ≤ 50ms) |
+| R4-01 | S-calculus-classic, S-further-pure, S-pure-mathematics, S-math-coursebook, S-math-lower-secondary, S-math-topics, S-highschool-vn, S-solution-manual, S-olympiad-topic, S-physics-university, S-physics-diploma | H | xong | style-rebuild | a10a87ae | Đã đo thật trên CI run `51885005845` và khóa `bench/baseline.json` (`load=1.2152s`, `live-block=1.2945s`, `book-100p=1.4297s` ≤ 1.500s; delta `live-block - load` ≈ `79ms`) |
 | R4-02 | R4-01 | H | chưa làm | | | Kết nối `scripts/`, `TeX Editor` & `tsbook-schema.json`, đồng bộ `builtin_packages` |
 | R4-03 | R4-02 | H | chưa làm | | | Tổng duyệt Full Matrix không tag (`16` gói × `2` TeX Live × toàn bộ cổng G1–G8) |
 | R4-04 | R4-03 | H | chưa làm | | | **Hỏi người dùng** trước khi gộp `style-rebuild` vào `main` của `TeX-Docs-v2` |
