@@ -1,5 +1,5 @@
-status: success
-sha: 903d8c74db27556e1b7faff96b3f4452cba0f0b2
+status: failure
+sha: 1cce622b5682afa22e651b7827d4069468d5fbbd
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -14,4 +14,38 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle.py
   LinAlgCompute: images.py
   LinAlgCompute: legacy.py
-ĐẠT
+[ctan] LinAlgCompute: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Installing dependency: ../core
+Running checks on
+  contract-atomic-01 (1/14)
+  contract-groups-01 (2/14)
+  contract-keys-01 (3/14)
+  contract-load-01 (4/14)
+  contract-load-02 (5/14)
+  contract-order-01 (6/14)
+  matrix-01 (7/14)
+  objective-01 (8/14)
+  objective-draw-01 (9/14)
+  reaction-01 (10/14)
+  region-01 (11/14)
+  region-draw-01 (12/14)
+  system-01 (13/14)
+  system-draw-01 (14/14)
+          --> failed
+
+
+  Check failed with difference files
+  - ./build/test/system-draw-01.luatex.diff
+  - ./build/test/system-draw-01.pdftex.diff
+  - ./build/test/system-draw-01.xetex.diff
+
+
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+[install] LinAlgCompute: [T7] page-01.png: MD5 ff3ee683cb1028984573ac491e8b84be khác chuẩn ['23fd017475ecb1f39f6f9c7832b69138']
+[T7] page-01.png: MD5 ff3ee683cb1028984573ac491e8b84be khác chuẩn ['23fd017475ecb1f39f6f9c7832b69138']
+HỎNG: 3 lỗi
