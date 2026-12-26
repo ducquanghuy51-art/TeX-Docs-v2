@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `main` (job `FuncCompute-rest-latest`, sha `903d8c7`).
+Cập nhật từ nhánh `main` (job `LinAlgCompute-rest-latest`, sha `903d8c7`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
