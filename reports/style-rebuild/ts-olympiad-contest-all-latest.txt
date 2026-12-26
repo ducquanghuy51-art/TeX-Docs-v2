@@ -1,5 +1,4 @@
-status: success
-sha: 59034736e0c20193e41cb88a757696d8f4d54d7e
+status: cancelled
+sha: a3ba25918b1472faa0c340eb399717e98979ff5e
 job: ts-olympiad-contest-all-latest
 
-full (olympiad-contest, all): OK
