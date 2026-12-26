@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `style-rebuild` (job `ProbCompute-rest-latest`, sha `4d1aaf3`).
+Cập nhật từ nhánh `style-rebuild` (job `LinAlgCompute-rest-latest`, sha `4d1aaf3`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
@@ -28,6 +28,8 @@ Cập nhật từ nhánh `style-rebuild` (job `ProbCompute-rest-latest`, sha `4d
 - [style-rebuild/FuncCompute/fastfunc.pdf](style-rebuild/FuncCompute/fastfunc.pdf)
 - [style-rebuild/GraphCompute/fastgraph-user.pdf](style-rebuild/GraphCompute/fastgraph-user.pdf)
 - [style-rebuild/GraphCompute/fastgraph.pdf](style-rebuild/GraphCompute/fastgraph.pdf)
+- [style-rebuild/LinAlgCompute/fastlinalg-user.pdf](style-rebuild/LinAlgCompute/fastlinalg-user.pdf)
+- [style-rebuild/LinAlgCompute/fastlinalg.pdf](style-rebuild/LinAlgCompute/fastlinalg.pdf)
 - [style-rebuild/ProbCompute/fastprob-user.pdf](style-rebuild/ProbCompute/fastprob-user.pdf)
 - [style-rebuild/ProbCompute/fastprob.pdf](style-rebuild/ProbCompute/fastprob.pdf)
 - [style-rebuild/SampleCompute/fastsample-user.pdf](style-rebuild/SampleCompute/fastsample-user.pdf)
