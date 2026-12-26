@@ -1,0 +1,4 @@
+status: cancelled
+sha: f8a6951cda0462f3d1b333532c08568e578486f5
+job: ts-highschool-vn-all-latest
+
