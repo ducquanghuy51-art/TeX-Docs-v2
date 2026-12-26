@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `main` (job `ProbCompute-rest-latest`, sha `008c862`).
+Cập nhật từ nhánh `main` (job `SeqCompute-rest-latest`, sha `008c862`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
@@ -34,6 +34,8 @@ Cập nhật từ nhánh `main` (job `ProbCompute-rest-latest`, sha `008c862`).
 - [main/ProbCompute/fastprob.pdf](main/ProbCompute/fastprob.pdf)
 - [main/SampleCompute/fastsample-user.pdf](main/SampleCompute/fastsample-user.pdf)
 - [main/SampleCompute/fastsample.pdf](main/SampleCompute/fastsample.pdf)
+- [main/SeqCompute/fastseq-user.pdf](main/SeqCompute/fastseq-user.pdf)
+- [main/SeqCompute/fastseq.pdf](main/SeqCompute/fastseq.pdf)
 - [main/SetCompute/fastset-user.pdf](main/SetCompute/fastset-user.pdf)
 - [main/SetCompute/fastset.pdf](main/SetCompute/fastset.pdf)
 - [main/StatCompute/faststat-user.pdf](main/StatCompute/faststat-user.pdf)

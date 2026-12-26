@@ -1,0 +1,15 @@
+status: success
+sha: 008c862901c206350a09ae53ef34f614d8ad0e6c
+job: SeqCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  SeqCompute: l3build doc
+  SeqCompute: l3build ctan
+  SeqCompute: cài sạch
+  SeqCompute: oracle finance --self-test
+  SeqCompute: oracle formula --self-test
+  SeqCompute: oracle progression --self-test
+  SeqCompute: oracle sum --self-test
+  SeqCompute: oracle.py
+  SeqCompute: images.py
+ĐẠT
