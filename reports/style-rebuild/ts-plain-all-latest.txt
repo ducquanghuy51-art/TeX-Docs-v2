@@ -1,8 +1,27 @@
 status: failure
-sha: d7c1e9cb99551f1c6785957db9adb43bcde2e9aa
+sha: e4ef8a8bb4bd2382f2f481b7ceaf0928a22c61cb
 job: ts-plain-all-latest
 
-FAIL: matrix plain print+color: rc=1 issues={'errors': ['! Paragraph ended before \\color@box was complete.', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
 FAIL: ua2 plain: rc=0 issues={'errors': [], 'warnings': ['Package pdf Warning: PDF standard validation failure.'], 'overfull': [], 'underfull': []}
-FAIL: compute plain color: rc=1 issues={'errors': ["! Package tsbook Error: Missing compute package 'tccore'. Run sync-packages.", '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: compute plain gray: rc=1 issues={'errors': ["! Package tsbook Error: Missing compute package 'tccore'. Run sync-packages.", '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
+tex-lab.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
+Inserting `tagpdf/space' in `pre_shipout_filter'.
+Inserting `tagpdf/mc' in `pre_shipout_filter'.
+Package tagpdf Info: luamml has been enabled and will create a MathML file.
+Package pdf Warning: PDF standard validation failure.
+(pdf)                The UA-standard requires a title in the XMP-metadata. Use
+(pdf)                \title or \hypersetup {pdftitle=.--}
+Package tagpdf Info: Finalizing the tagging structure:
+(tagpdf)             Writing out ~175 structure objects
+(tagpdf)             with ~93 'MC' leaf nodes.
+(tagpdf)             Be patient if there are lots of objects!
+Package tagpdf Info: writing ParentTree
+Package tagpdf Info: writing IDTree
+Package tagpdf Info: writing RoleMap
+Package tagpdf Info: writing ClassMap
+Package tagpdf Info: writing NameSpaces
+Package tagpdf Info: writing StructElems
+Package tagpdf Info: writing Root
+FAIL: compute plain color: rc=1 issues={'errors': ["! Package tccore Error: Không có khóa 'tsbook-active'.", '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
+FAIL: compute plain gray: rc=1 issues={'errors': ["! Package tccore Error: Không có khóa 'tsbook-active'.", '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
