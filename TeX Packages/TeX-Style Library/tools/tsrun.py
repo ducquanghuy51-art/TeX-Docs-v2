@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Iterable
 
 LIBRARY: Path = Path(__file__).resolve().parents[1]
-REPO_ROOT: Path = LIBRARY.parents[2]
+REPO_ROOT: Path = LIBRARY.parents[1]
 COMPUTE_LIB: Path = REPO_ROOT / "TeX Packages" / "TeX-Compute Library"
 CORE_DIR: Path = LIBRARY / "core"
 STYLES_DIR: Path = LIBRARY / "styles"

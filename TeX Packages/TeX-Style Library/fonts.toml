@@ -1,4 +1,4 @@
-# TeX Packages/TeX-Style Packages/Library/fonts.toml
+# TeX Packages/TeX-Style Library/fonts.toml
 handwriting_file = "texgyrechorus-mediumitalic.otf"
 
 [presets.termes]

@@ -14,7 +14,7 @@ import tsrun  # noqa: E402
 class TestTsrun(unittest.TestCase):
     def test_library_paths_exist(self) -> None:
         self.assertTrue(tsrun.LIBRARY.is_dir())
-        self.assertEqual(tsrun.LIBRARY.name, "Library")
+        self.assertEqual(tsrun.LIBRARY.name, "TeX-Style Library")
         self.assertTrue((tsrun.LIBRARY / "VERSION").is_file())
         self.assertTrue(tsrun.COMPUTE_LIB.is_dir())
 

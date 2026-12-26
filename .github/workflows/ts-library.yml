@@ -3,12 +3,12 @@ name: TeX-Style Library
 on:
   push:
     paths:
-      - "TeX Packages/TeX-Style Packages/Library/**"
+      - "TeX Packages/TeX-Style Library/**"
       - ".github/workflows/ts-library.yml"
       - ".github/scripts/ts-bless.sh"
   pull_request:
     paths:
-      - "TeX Packages/TeX-Style Packages/Library/**"
+      - "TeX Packages/TeX-Style Library/**"
       - ".github/workflows/ts-library.yml"
       - ".github/scripts/ts-bless.sh"
   workflow_dispatch:
@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  LIBRARY: TeX Packages/TeX-Style Packages/Library
+  LIBRARY: TeX Packages/TeX-Style Library
   TS_TEX_PACKAGES: |
     scheme-basic
     collection-latexrecommended

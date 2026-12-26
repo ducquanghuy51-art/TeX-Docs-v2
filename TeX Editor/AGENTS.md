@@ -28,7 +28,7 @@ Tài liệu này quy định nơi đặt file, quy ước đặt tên và quy tr
 | Dữ liệu tĩnh & themes | `ui/src/data/` | `camelCase.ts` | Chứa catalog, snippets, engines, themes (`DOCUMENT_CATEGORIES`). |
 | Services & IPC | `ui/src/services/` | `camelCase.ts` hoặc `ipc/<module>.ts` | Chia theo domain/trách nhiệm, giữ barrel `ipc.ts` gọn nhẹ. |
 | Cấu hình UI | `ui/src/config/` | `camelCase.ts` | Feature flags và hằng số cấu hình giao diện. |
-| Gói LaTeX tích hợp | `builtin_packages/` | Theme: `fasttheme-<category>-<name>.sty`<br>Gói: chữ thường không gạch dưới (`fastcolors.sty`, `audino.sty`)<br>`tsbook*`, `tsstyle-*`: bản sao từ `TeX-Style Packages/Library`, không sửa ở đây | **Single Source of Truth** — không copy bản sao sang `src-tauri/` hay `crates/`. Không dùng tiền tố `test_` cho gói production. |
+| Gói LaTeX tích hợp | `builtin_packages/` | Theme: `fasttheme-<category>-<name>.sty`<br>Gói: chữ thường không gạch dưới (`fastcolors.sty`, `audino.sty`)<br>`tsbook*`, `tsstyle-*`: bản sao từ `TeX-Style Library`, không sửa ở đây | **Single Source of Truth** — không copy bản sao sang `src-tauri/` hay `crates/`. Không dùng tiền tố `test_` cho gói production. |
 | Dự án mẫu | `demos/<style-id>/` | `<style-id>` dùng `kebab-case` khớp `id` trong `ui/src/data/themes.ts` | Mỗi thư mục mẫu gồm `demo.json` + `main.tex` và thư mục con nếu cần. |
 | Test fixtures | `tests/sample/` | `kebab-case.tex` | Chỉ lưu file nguồn `.tex`; không commit/lưu `.aux`, `.log`, `.pdf`, `.toc`, `.fasttex/`. |
 

@@ -8,7 +8,7 @@ param(
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 if (-not $Library) {
-    $Library = Join-Path (Split-Path -Parent $scriptDir) "TeX Packages\TeX-Style Packages\Library"
+    $Library = Join-Path (Split-Path -Parent $scriptDir) "TeX Packages\TeX-Style Library"
 }
 $Library = (Resolve-Path -LiteralPath $Library).Path
 if (-not $Out) { $Out = Join-Path $Library "build\ci" }

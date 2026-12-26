@@ -156,7 +156,7 @@ test('style-ci builds from the clean install; visual baseline detects a change',
 // The editor ships copies of the runtime lua engines and tsbook-schema.json; they must not drift.
 test('editor builtin_packages mirrors the library', () => {
   const builtin = path.join(ROOT, 'TeX Editor', 'builtin_packages');
-  const lib = path.join(ROOT, 'TeX Packages', 'TeX-Style Packages', 'Library');
+  const lib = path.join(ROOT, 'TeX Packages', 'TeX-Style Library');
   const luaDir = path.join(lib, 'core', 'src', 'lua');
   const sources = [
     ...fs.readdirSync(luaDir).filter((n) => n.endsWith('.lua')).map((n) => path.join(luaDir, n)),
