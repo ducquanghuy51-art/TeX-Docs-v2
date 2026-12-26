@@ -484,27 +484,42 @@ def run_full_ua2(target: str) -> list[str]:
         rc, log, _ = tsrun.compile_lualatex(tmp, src, env=env, passes=2)
         issues = tsrun.parse_log_issues(log)
         if rc != 0 or any(issues.values()):
-            return [f"ua2 {target}: rc={rc} issues={issues}"]
+            ctx = "\n".join(
+                ln for ln in log.splitlines()
+                if any(k in ln for k in ("standard", "validation", "pdf Warning", "tagpdf", "Missing", "pdftitle"))
+            )[-1000:]
+            return [f"ua2 {target}: rc={rc} issues={issues}\n{ctx}"]
     return []
 
 
 def run_full_compute(target: str) -> list[str]:
     if target == "core":
         return []
-    env = tsrun.tex_env(styles=[target], include_compute=True)
-    errs: list[str] = []
-    for cmode in ("color", "gray"):
-        tex = (
-            f"\\documentclass[style={target}, lang=vi, color={cmode}, "
-            "compute={linalg,func,geo,stat}]{tsbook}\n"
-            "\\begin{document}\nCompute bridge check.\n\\end{document}\n"
+    sync_script = tsrun.REPO_ROOT / "scripts" / "sync-packages.mjs"
+    with tempfile.TemporaryDirectory() as pkgs_tmp:
+        dest = Path(pkgs_tmp) / "pkgs"
+        done = subprocess.run(
+            ["node", str(sync_script), "--build", "--dest", str(dest)],
+            cwd=tsrun.REPO_ROOT,
+            capture_output=True,
+            text=True,
         )
-        with tempfile.TemporaryDirectory() as tmp:
-            rc, log, _ = tsrun.compile_lualatex(tmp, tex, env=env, passes=1)
-            issues = tsrun.parse_log_issues(log)
-            if rc != 0 or any(issues.values()):
-                errs.append(f"compute {target} {cmode}: rc={rc} issues={issues}")
-    return errs
+        if done.returncode != 0:
+            return [f"compute {target}: sync-packages failed: {done.stderr[-1000:]}"]
+        env = tsrun.tex_env([dest], styles=[target], include_compute=True)
+        errs: list[str] = []
+        for cmode in ("color", "gray"):
+            tex = (
+                f"\\documentclass[style={target}, lang=vi, color={cmode}, "
+                "compute={linalg,func,geo,stat}]{tsbook}\n"
+                "\\begin{document}\nCompute bridge check.\n\\end{document}\n"
+            )
+            with tempfile.TemporaryDirectory() as tmp:
+                rc, log, _ = tsrun.compile_lualatex(tmp, tex, env=env, passes=1)
+                issues = tsrun.parse_log_issues(log)
+                if rc != 0 or any(issues.values()):
+                    errs.append(f"compute {target} {cmode}: rc={rc} issues={issues}")
+        return errs
 
 
 def run_full_visual(target: str) -> list[str]:

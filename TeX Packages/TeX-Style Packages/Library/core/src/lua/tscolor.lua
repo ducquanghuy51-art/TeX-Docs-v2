@@ -102,6 +102,7 @@ local function project_print(r, g, b, role)
       fill_op = "0 0 0 1 k",
       stroke_op = "0 0 0 1 K",
       xcolor_spec = "{cmyk}{0,0,0,1}",
+      xcolor_args = "[cmyk]{0,0,0,1}",
     }
   end
   local max_c = math.max(r, g, b)
@@ -110,6 +111,7 @@ local function project_print(r, g, b, role)
       fill_op = "0 0 0 1 k",
       stroke_op = "0 0 0 1 K",
       xcolor_spec = "{cmyk}{0,0,0,1}",
+      xcolor_args = "[cmyk]{0,0,0,1}",
     }
   end
   local k = 0.85 * (1.0 - max_c)
@@ -125,6 +127,8 @@ local function project_print(r, g, b, role)
     fill_op = fmt4(c) .. " " .. fmt4(m) .. " " .. fmt4(y) .. " " .. fmt4(k) .. " k",
     stroke_op = fmt4(c) .. " " .. fmt4(m) .. " " .. fmt4(y) .. " " .. fmt4(k) .. " K",
     xcolor_spec = string.format("{cmyk}{%s,%s,%s,%s}",
+      fmt4(c), fmt4(m), fmt4(y), fmt4(k)),
+    xcolor_args = string.format("[cmyk]{%s,%s,%s,%s}",
       fmt4(c), fmt4(m), fmt4(y), fmt4(k)),
   }
 end
