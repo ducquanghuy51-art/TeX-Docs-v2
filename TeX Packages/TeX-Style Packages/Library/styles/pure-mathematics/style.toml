@@ -1,0 +1,51 @@
+# styles/pure-mathematics/style.toml — Toán Thuần túy (Phụ lục D4)
+name        = "pure-mathematics"
+title_vi    = "Toán Thuần túy"
+title_en    = "Pure Mathematics"
+category    = "highschool"
+layout      = "asymmetric-margin"
+font_preset = "source-libertinus"
+handwriting = false
+
+[tokens]
+"accent.primary"   = "#0E637C"
+"accent.secondary" = "#005F73"
+"accent.tertiary"  = "#964300"
+"page.inner"       = "18mm"
+"page.outer"       = "48mm"
+"page.top"         = "26mm"
+"margin.width"     = "34mm"
+
+[chrome]
+header_archetype = "top-band"
+footer_archetype = "rule-and-folio"
+background       = "none"
+
+[headings.chapter]
+archetype = "split-hero"
+
+[headings.section]
+archetype = "square-badge"
+
+[headings.subsection]
+archetype = "clean-inline"
+
+[frames.concept]
+archetype = "header-band"
+
+[frames.theorem]
+archetype = "header-band"
+
+[frames.example]
+archetype = "floating-badge"
+
+[frames.summary]
+archetype = "card-outline"
+
+[labels.concept]
+vi = "Điểm mấu chốt"
+en = "Key point"
+
+[labels.checklist]
+vi = "Bảng kiểm kiến thức"
+en = "Checklist"

@@ -96,6 +96,20 @@
       }
     },
     {
+      "name": "calculus-classic",
+      "title_vi": "Giải tích Kinh điển",
+      "title_en": "Classic Calculus",
+      "category": "university-stem",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#9B1B30",
+        "secondary": "#005F87",
+        "highlight": "#FAF6EC"
+      }
+    },
+    {
       "name": "calculus-modern",
       "title_vi": "Giải tích Hiện đại",
       "title_en": "Modern Calculus",
@@ -124,6 +138,34 @@
       }
     },
     {
+      "name": "further-pure",
+      "title_vi": "Toán Chuyên sâu",
+      "title_en": "Further Pure Mathematics",
+      "category": "highschool",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#006375",
+        "secondary": "#005899",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "math-coursebook",
+      "title_vi": "Sách Giáo khoa Toán",
+      "title_en": "Mathematics Coursebook",
+      "category": "highschool",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#006661",
+        "secondary": "#24529E",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
       "name": "olympiad-contest",
       "title_vi": "Tuyển tập Đề thi Olympiad",
       "title_en": "Olympiad Contest Papers",
@@ -135,6 +177,20 @@
         "primary": "#14274E",
         "secondary": "#785720",
         "highlight": "#F5EFE0"
+      }
+    },
+    {
+      "name": "pure-mathematics",
+      "title_vi": "Toán Thuần túy",
+      "title_en": "Pure Mathematics",
+      "category": "highschool",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#0E637C",
+        "secondary": "#005F73",
+        "highlight": "#FEF6DC"
       }
     }
   ],

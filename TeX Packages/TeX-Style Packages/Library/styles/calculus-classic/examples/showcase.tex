@@ -1,0 +1,49 @@
+\documentclass[style=calculus-classic, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Định lý Giá trị Trung bình và Tiếp tuyến},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
+\begin{document}
+\BookCover[badge={v2.0}, tagline={Giải tích Kinh điển -- Phép tính Vi phân}]
+\BookTitlePage[note={Bản mẫu Phụ lục D1}]
+
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Định lý Giá trị Trung bình}
+\BookSection{Tiếp tuyến và xấp xỉ tuyến tính}
+
+\begin{BookObjectives}
+  \BookItem{Phát biểu và vận dụng định lý Lagrange trên đoạn $[a, b]$.}
+  \BookItem{Lập công thức xấp xỉ tuyến tính quanh điểm khả vi $x_0$.}
+\end{BookObjectives}
+
+\BookMarginNote{Hệ số góc tiếp tuyến bằng đạo hàm tại tiếp điểm.}
+
+\begin{BookTheorem}[title={Định lý Lagrange}]
+  Nếu $f$ liên tục trên $[a,b]$ và khả vi trên $(a,b)$ thì tồn tại $c \in (a,b)$ sao cho
+  $f'(c) = \frac{f(b) - f(a)}{b - a}$.
+\end{BookTheorem}
+
+\begin{BookConcept}[title={Xấp xỉ tuyến tính}]
+  Với $x$ gần $x_0$, ta xấp xỉ $f(x) \approx L(x) = f(x_0) + f'(x_0)(x - x_0)$.
+\end{BookConcept}
+
+\begin{BookExample}[title={Xấp xỉ $\sqrt{4{,}1}$}]
+  Xét $f(x) = \sqrt{x}$ tại $x_0 = 4$. Ta có $f(4) = 2$ và $f'(4) = 1/4$.
+\end{BookExample}
+
+\begin{BookSolution}
+  $L(4{,}1) = 2 + \frac{1}{4}(0{,}1) = 2{,}025$, rất sát giá trị thực $2{,}0248$.
+\end{BookSolution}
+
+\BookNote[kind=warning]{Không áp dụng định lý Lagrange nếu $f$ không khả vi tại một điểm bên trong $(a, b)$.}
+
+\begin{BookSummary}
+  Định lý Giá trị Trung bình liên kết tốc độ biến thiên trung bình với tốc độ biến thiên tức thời.
+\end{BookSummary}
+
+\BookBackCover[summary={Tài liệu mẫu style calculus-classic (tsbook v2).}]
+\end{document}
