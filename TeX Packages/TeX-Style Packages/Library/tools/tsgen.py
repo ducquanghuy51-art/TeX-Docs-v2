@@ -481,6 +481,7 @@ def gen_tsbook_dtx(keys: dict) -> str:
         "    \\RequirePackage{tscore-a11y}",
         "    \\RequirePackage{tscore-compute}",
         "  }",
+        "\\tl_gclear:c { @classoptionslist }",
         "\\cs_if_exist:NF \\TSBuildingFormat",
         "  {",
         "    \\RequirePackage{tsstyle-\\str_use:N \\g_ts_style_str}",
