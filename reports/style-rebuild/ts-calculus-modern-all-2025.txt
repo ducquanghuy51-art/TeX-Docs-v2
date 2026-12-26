@@ -1,11 +1,7 @@
 status: failure
-sha: a68440c5c2e67c9533e669ca3ddfb2e132977d68
+sha: 59034736e0c20193e41cb88a757696d8f4d54d7e
 job: ts-calculus-modern-all-2025
 
-FAIL: matrix calculus-modern screen+color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `calculus-modern' on input line 610."], 'overfull': [], 'underfull': []}
-FAIL: matrix calculus-modern print+color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `calculus-modern' on input line 610."], 'overfull': [], 'underfull': []}
-FAIL: matrix calculus-modern screen+gray: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `calculus-modern' on input line 610."], 'overfull': [], 'underfull': []}
-FAIL: matrix calculus-modern screen+dark: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `calculus-modern' on input line 610."], 'overfull': [], 'underfull': []}
 FAIL: ua2 calculus-modern: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `calculus-modern' on input line 610."], 'overfull': [], 'underfull': []}
 pdf Info: reading namespace definitions tagpdf-ns-latex-book.def
 Package tagpdf Info: reading namespace definitions tagpdf-ns-latex.def
@@ -26,9 +22,6 @@ Package tagpdf Info: writing ClassMap
 Package tagpdf Info: writing NameSpaces
 Package tagpdf Info: writing StructElems
 Package tagpdf Info: writing Root
-FAIL: compute calculus-modern color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `calculus-modern' on input line 610."], 'overfull': [], 'underfull': []}
-FAIL: compute calculus-modern gray: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `calculus-modern' on input line 610."], 'overfull': [], 'underfull': []}
 FAIL: visual calculus-modern: FAIL: [T7] showcase-page-01.png: md5 50442af7829130347e8c4c7876d32b9d not in ['62109762cebc4dfde47ec2d6de108751', 'e27326cb86283bcd17a221aae2303e90']
 FAIL: [T7] showcase-page-02.png: md5 f53c614e810f274e0116bd42267edc6c not in ['20ea8c199cab01d70e9dc0d68eb4724d', 'aeacbac9002b383c6559c555737c5f51']
 
-FAIL: install calculus-modern: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `calculus-modern' on input line 610."], 'overfull': [], 'underfull': []}
