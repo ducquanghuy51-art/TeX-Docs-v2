@@ -1,0 +1,12 @@
+status: success
+sha: 5552896fb26fb73f54ed5a4cca93e465265bc10a
+job: SampleCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  SampleCompute: l3build doc
+  SampleCompute: l3build ctan
+  SampleCompute: cài sạch
+  SampleCompute: oracle pair --self-test
+  SampleCompute: oracle.py
+  SampleCompute: images.py
+ĐẠT
