@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `style-rebuild` (job `SampleCompute-rest-latest`, sha `4d1aaf3`).
+Cập nhật từ nhánh `1_merge` (job `ProbCompute-rest-latest`, sha `610a293`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
@@ -10,6 +10,8 @@ Cập nhật từ nhánh `style-rebuild` (job `SampleCompute-rest-latest`, sha `
 - [1_merge/GraphCompute/fastgraph.pdf](1_merge/GraphCompute/fastgraph.pdf)
 - [1_merge/LinAlgCompute/fastlinalg-user.pdf](1_merge/LinAlgCompute/fastlinalg-user.pdf)
 - [1_merge/LinAlgCompute/fastlinalg.pdf](1_merge/LinAlgCompute/fastlinalg.pdf)
+- [1_merge/ProbCompute/fastprob-user.pdf](1_merge/ProbCompute/fastprob-user.pdf)
+- [1_merge/ProbCompute/fastprob.pdf](1_merge/ProbCompute/fastprob.pdf)
 - [1_merge/SampleCompute/fastsample-user.pdf](1_merge/SampleCompute/fastsample-user.pdf)
 - [1_merge/SampleCompute/fastsample.pdf](1_merge/SampleCompute/fastsample.pdf)
 - [1_merge/SeqCompute/fastseq-user.pdf](1_merge/SeqCompute/fastseq-user.pdf)
