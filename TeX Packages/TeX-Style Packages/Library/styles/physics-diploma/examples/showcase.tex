@@ -1,0 +1,40 @@
+\documentclass[style=physics-diploma, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Xử lý Sai số và Hồi quy Tuyến tính},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
+\begin{document}
+\BookCover[badge={IB}, tagline={Vật lý Tú tài -- Thực hành đo đạc \& Sai số}]
+\BookTitlePage[note={Bản mẫu Phụ lục D13 (chapter\_cycle 5 màu)}]
+
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Sai số Thực nghiệm và Hồi quy OLS}
+\BookSection{Quy tắc lan truyền sai số}
+
+\begin{BookObjectives}
+  \BookItem{Phân biệt sai số ngẫu nhiên và sai số hệ thống trong phép đo.}
+  \BookItem{Tính sai số tuyệt đối và tương đối của đại lượng gián tiếp.}
+\end{BookObjectives}
+
+\begin{BookConcept}[title={Lan truyền sai số cho phép nhân}]
+  Nếu $y = a \cdot b / c$ với các sai số độc lập $\Delta a, \Delta b, \Delta c$, ta có:
+  \[
+    \frac{\Delta y}{y} \approx \frac{\Delta a}{a} + \frac{\Delta b}{b} + \frac{\Delta c}{c}.
+  \]
+\end{BookConcept}
+
+\begin{BookFeature}[title={Thực hành đo đạc}]
+  Đo chu kỳ con lắc đơn bằng $10$ dao động liên tiếp rồi chia cho $10$ để giảm ảnh hưởng sai số phản xạ khi bấm đồng hồ.
+\end{BookFeature}
+
+\begin{BookExample}[title={Tính vận tốc trung bình}]
+  Đo $s = 2{,}00 \pm 0{,}02\,\mathrm{m}$ và $t = 1{,}00 \pm 0{,}05\,\mathrm{s}$.
+  Khi đó $\frac{\Delta v}{v} \approx 1\% + 5\% = 6\%$, nên $v = 2{,}00 \pm 0{,}12\,\mathrm{m/s}$.
+\end{BookExample}
+
+\BookBackCover[summary={Tài liệu mẫu style physics-diploma (tsbook v2).}]
+\end{document}

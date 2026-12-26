@@ -222,6 +222,48 @@
       }
     },
     {
+      "name": "olympiad-topic",
+      "title_vi": "Chuyên khảo Toán Olympiad",
+      "title_en": "Olympiad Monograph",
+      "category": "olympiad",
+      "layout": "classic-wide",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#0A3D6B",
+        "secondary": "#006359",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "physics-diploma",
+      "title_vi": "Vật lý Tú tài Quốc tế",
+      "title_en": "Diploma Physics",
+      "category": "highschool",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#33690F",
+        "secondary": "#222282",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "physics-university",
+      "title_vi": "Vật lý Đại cương Đại học",
+      "title_en": "University Physics",
+      "category": "university-stem",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#0F3D5E",
+        "secondary": "#155373",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
       "name": "pure-mathematics",
       "title_vi": "Toán Thuần túy",
       "title_en": "Pure Mathematics",

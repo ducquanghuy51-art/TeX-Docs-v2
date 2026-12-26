@@ -1,0 +1,42 @@
+\documentclass[style=olympiad-topic, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Tổ hợp Hình học và Định lý Pick},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
+\begin{document}
+\BookCover[badge={Monograph}, tagline={Chuyên khảo Tổ hợp Hình học phẳng}]
+\BookTitlePage[note={Bản mẫu Phụ lục D11}]
+
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Đa giác trên Mạng lưới Nguyên}
+\BookSection{Định lý Pick và phép phân hoạch tam giác}
+
+\begin{BookTheorem}[title={Định lý Pick}]
+  Với đa giác đơn có các đỉnh nguyên, gọi $I$ là số điểm nguyên nằm bên trong và $B$ là số điểm nguyên trên biên. Khi đó diện tích đa giác là:
+  \[
+    S = I + \frac{B}{2} - 1.
+  \]
+\end{BookTheorem}
+
+\begin{BookStrategy}[title={Phân tích ý tưởng}]
+  Chứng minh tính cộng tính của đại lượng $f(P) = I(P) + \frac{B(P)}{2} - 1$ khi chia đa giác thành hai phần bởi một đường chéo nguyên, sau đó kiểm tra cho tam giác nguyên cơ sở có diện tích $1/2$.
+\end{BookStrategy}
+
+\begin{BookProof}
+  Mọi đa giác nguyên đều có thể tam giác hóa thành các tam giác nguyên không chứa điểm nguyên nào khác ngoài $3$ đỉnh. Mỗi tam giác cơ sở có $I = 0$, $B = 3$, suy ra $f = 0 + 3/2 - 1 = 1/2$, đúng bằng diện tích của nó.
+\end{BookProof}
+
+\begin{BookProblem}[title={Ứng dụng}]
+  Chứng minh rằng không tồn tại tam giác đều có cả ba đỉnh nằm trên lưới điểm nguyên $\mathbb{Z}^2$.
+\end{BookProblem}
+
+\begin{BookSolution}
+  Diện tích tam giác nguyên luôn là số hữu tỉ (theo định lý Pick), trong khi diện tích tam giác đều cạnh $\sqrt{a}$ luôn là $\frac{a\sqrt{3}}{4}$, một số vô tỉ khi $a > 0$. Mâu thuẫn.
+\end{BookSolution}
+
+\BookBackCover[summary={Chuyên khảo mẫu style olympiad-topic (tsbook v2).}]
+\end{document}
