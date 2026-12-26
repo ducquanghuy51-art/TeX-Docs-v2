@@ -1,20 +1,8 @@
 status: success
-sha: 5bd46648b14816ec0bc161e5cb06d9c8dc5bdfd9
+sha: 6e61575d30a344ae2160967c51797d65be765243
 job: ts-bless
 
-=== IMAGES calculus-classic ===
-TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
-tsvisual (calculus-classic): OK
-=== IMAGES further-pure ===
-TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
-tsvisual (further-pure): OK
-=== IMAGES pure-mathematics ===
-TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
-tsvisual (pure-mathematics): OK
 === IMAGES math-coursebook ===
 TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
-FAIL: [T7] conformance-page-02.png: insensitive to probe theme (0.20% changed < 1.00%)
-FAIL: [T7] conformance-page-03.png: insensitive to probe theme (0.00% changed < 1.00%)
-FAIL: [T7] conformance-page-04.png: insensitive to probe theme (0.00% changed < 1.00%)
 FAIL: [T7] showcase-page-02.png: insensitive to probe theme (0.00% changed < 1.00%)
 IMAGES_FAILED=math-coursebook
