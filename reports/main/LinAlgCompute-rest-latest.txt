@@ -1,5 +1,5 @@
-status: failure
-sha: 008c862901c206350a09ae53ef34f614d8ad0e6c
+status: success
+sha: 46d1df9695f517e7026a6b07be9fad3d67eb3fa3
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -14,44 +14,4 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle.py
   LinAlgCompute: images.py
   LinAlgCompute: legacy.py
-[legacy] LinAlgCompute: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs-v2/TeX-Docs-v2/TeX Packages/TeX-Compute Library/tools/legacy.py LinAlgCompute` trả mã 1
-Traceback (most recent call last):
-  File "/home/runner/work/TeX-Docs-v2/TeX-Docs-v2/TeX Packages/TeX-Compute Library/tools/legacy.py", line 197, in <module>
-    main()
-  File "/home/runner/work/TeX-Docs-v2/TeX-Docs-v2/TeX Packages/TeX-Compute Library/tools/legacy.py", line 183, in main
-    errors, explained, timings = check_package(root, categories=cats, time_mode=args.time)
-                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs-v2/TeX-Docs-v2/TeX Packages/TeX-Compute Library/tools/legacy.py", line 154, in check_package
-    old_log = compile_tex(Path(tmp), old_src, old_env, engine="pdflatex")
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs-v2/TeX-Docs-v2/TeX Packages/TeX-Compute Library/tools/texrun.py", line 52, in compile_tex
-    run([*command, "job.tex"], work, env, timeout=timeout)
-  File "/home/runner/work/TeX-Docs-v2/TeX-Docs-v2/TeX Packages/TeX-Compute Library/tools/texrun.py", line 43, in run
-    raise RuntimeError(f"`{' '.join(map(str, command))}` trả mã {done.returncode}\n{output[-3000:]}")
-RuntimeError: `pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
- restricted \write18 enabled.
-entering extended mode
-(./job.tex
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo))
-
-! LaTeX Error: File `fastlinalg.sty' not found.
-
-Type X to quit or <RETURN> to proceed,
-or enter new name. (Default extension: sty)
-
-Enter file name: 
-! Emergency stop.
-<read *> 
-         
-l.3 \begin
-          {document}^^M
-!  ==> Fatal error occurred, no output PDF file produced!
-Transcript written on job.log.
-
-
-HỎNG: 1 lỗi
+ĐẠT
