@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `style-rebuild` (job `FuncCompute-rest-latest`, sha `4d1aaf3`).
+Cập nhật từ nhánh `style-rebuild` (job `core-rest-latest`, sha `4d1aaf3`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
@@ -32,6 +32,8 @@ Cập nhật từ nhánh `style-rebuild` (job `FuncCompute-rest-latest`, sha `4d
 - [style-rebuild/SeqCompute/fastseq.pdf](style-rebuild/SeqCompute/fastseq.pdf)
 - [style-rebuild/TrigCompute/fasttrig-user.pdf](style-rebuild/TrigCompute/fasttrig-user.pdf)
 - [style-rebuild/TrigCompute/fasttrig.pdf](style-rebuild/TrigCompute/fasttrig.pdf)
+- [style-rebuild/core/tccore-user.pdf](style-rebuild/core/tccore-user.pdf)
+- [style-rebuild/core/tccore.pdf](style-rebuild/core/tccore.pdf)
 - [style-v1-ref/FuncCompute/fastfunc-user.pdf](style-v1-ref/FuncCompute/fastfunc-user.pdf)
 - [style-v1-ref/FuncCompute/fastfunc.pdf](style-v1-ref/FuncCompute/fastfunc.pdf)
 - [style-v1-ref/GeoCompute/fastgeo-user.pdf](style-v1-ref/GeoCompute/fastgeo-user.pdf)
