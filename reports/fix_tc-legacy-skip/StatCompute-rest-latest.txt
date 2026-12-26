@@ -1,0 +1,15 @@
+status: success
+sha: c04b5ddd55a40b5b3b6dd11609794d3249fe5b8d
+job: StatCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  StatCompute: l3build doc
+  StatCompute: l3build ctan
+  StatCompute: cài sạch
+  StatCompute: oracle contingency --self-test
+  StatCompute: oracle dataset --self-test
+  StatCompute: oracle grouped --self-test
+  StatCompute: oracle rv --self-test
+  StatCompute: oracle.py
+  StatCompute: images.py
+ĐẠT
