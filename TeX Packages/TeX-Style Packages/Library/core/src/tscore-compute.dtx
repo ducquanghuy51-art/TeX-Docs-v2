@@ -49,7 +49,7 @@
 \cs_new:Npn \@@_hex_bare:n #1
   {
     \directlua{
-      tex.sprint((string.gsub("#1",~"^#+",~"")))
+      tex.sprint((string.gsub("#1",~"^"..string.char(35).."+",~"")))
     }
   }
 
