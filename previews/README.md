@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `fix_tc-legacy-skip` (job `ProbCompute-rest-latest`, sha `c04b5dd`).
+Cập nhật từ nhánh `main` (job `StatCompute-rest-latest`, sha `46d1df9`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
