@@ -34,7 +34,7 @@ Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`
 | R2-01 | R1-16 | H | xong | style-rebuild | c13fe338 | Style thí điểm `calculus-modern` (D2: `asymmetric-margin`, `edge-bar`, `number-tab`/`pill-number`, `custom.strategy-bg`, sửa WCAG dark `custom.*`, CI run `51873041308` xanh) |
 | R2-02 | R1-16 | H | xong | style-rebuild | bb067d2f | Style thí điểm `olympiad-contest` (D10: `classic-wide`, `latin-modern`, tách gợi ý & lời giải, CI run `51875272871` xanh) |
 | R2-03 | R1-16 | H | xong | style-rebuild | d680b1e5 | Style thí điểm `cornell` (D14: `cornell-split`, `chapter-tabs`, `dots`, `BookCueLayout`/`Flashcard`/`WriteSpace`, CI run `51875865083` xanh) |
-| R2-04 | R2-01, R2-02, R2-03 | H | chưa làm | | | Đối chiếu 3 cực thí điểm & khóa cứng khuôn `tsgen.py` 2.0 |
+| R2-04 | R2-01, R2-02, R2-03 | H | xong | style-rebuild | 39ff0ed7 | Đối chiếu 3 cực thí điểm, sửa khoảng cách/nhãn tiếng Việt/đệm khung, khóa khuôn `tsgen.py` 2.0 (CI run `51877232648` xanh toàn bộ `core` + 4 style) |
 | S-calculus-classic | R2-04 | H | chưa làm | | | Phụ lục D1 (`pagella`, `split-hero`, hình lề `fastfunc`) |
 | S-further-pure | R2-04 | H | chưa làm | | | Phụ lục D3 (`termes`, `chapter-tabs`, `giant-numeral`, `floating-badge`) |
 | S-pure-mathematics | R2-04 | H | chưa làm | | | Phụ lục D4 (`source-libertinus`, `top-band`, `\BookChecklist`) |
