@@ -1,10 +1,7 @@
 status: success
-sha: c86c3427d4eac5a926530fdc8dd8c4904a694c38
+sha: c8f6f0d9616bc2741b5d4aa17dd1ddf77f4d96f6
 job: ts-bless
 
-=== IMAGES highschool-vn ===
-TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
-tsvisual (highschool-vn): OK
 === IMAGES solution-manual ===
 TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
 tsvisual (solution-manual): OK
