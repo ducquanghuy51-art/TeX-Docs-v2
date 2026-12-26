@@ -7,15 +7,17 @@
 \begin{document}
 \AuditHeader{09 · TrigCompute (\texttt{fasttrig}, prefix \texttt{Trig})}{Kiểm tra đủ 5 đối tượng (\texttt{Angle}, \texttt{Equation}, \texttt{Transform}, \texttt{Wave}, \texttt{Triangle}), 8 lệnh chung và 3 lệnh vẽ.}
 
-\TrigDefineAngle{id=ag1, angle={-5*pi/6}, unit=rad}
+\TrigDefineAngle{id=ag1, angle={-5pi/6}, unit=rad}
 \TrigSolveAngle{id=ag1}
 \TrigSolveAngle{id=ag2, angle=420, unit=deg}
-\TrigSolveAngle{id=ag3, angle={3*pi/4}, unit=rad}
+\TrigSolveAngle{id=ag3, angle={3pi/4}, unit=rad}
+\TrigSolveAngle{id=ag_star, angle={-5*pi/6}, unit=rad}
 
-\TrigDefineEquation{id=eq1, eq={2*sin(x) - 1 = 0}}
+\TrigDefineEquation{id=eq1, eq={sin(x) = -1/2}}
 \TrigSolveEquation{id=eq1}
-\TrigSolveEquation{id=eq2, eq={cos(2*x) = 0}}
+\TrigSolveEquation{id=eq2, eq={tan(x) = -1}}
 \TrigSolveEquation{id=eq3, eq={sin(x) = 2}}
+\TrigSolveEquation{id=eq_lin, eq={2*sin(x) - 1 = 0}}
 
 \TrigDefineTransform{id=tf1, expr={2*sin(x)*cos(x)}, op=simplify}
 \TrigSolveTransform{id=tf1}
@@ -38,12 +40,15 @@
 
 \AuditTableStart
 \AuditCheck{fasttrig}{Angle}{-5pi/6}{quadrant}{\TrigPrint{from=ag1.quadrant}}{\TrigVal{ag1.quadrant}}{3}
-\AuditCheck{fasttrig}{Angle}{-5pi/6}{sin}{\TrigPrint{from=ag1.sin}}{\TrigVal{ag1.sin}}{CONTAINS:-0.5}
+\AuditCheck{fasttrig}{Angle}{-5pi/6}{sin}{\TrigPrint{from=ag1.sin}}{\TrigVal{ag1.sin}}{-1/2}
 \AuditCheck{fasttrig}{Angle}{420deg}{quadrant}{\TrigPrint{from=ag2.quadrant}}{\TrigVal{ag2.quadrant}}{1}
 \AuditCheck{fasttrig}{Angle}{3pi/4}{quadrant}{\TrigPrint{from=ag3.quadrant}}{\TrigVal{ag3.quadrant}}{2}
-\AuditCheck{fasttrig}{Equation}{2sinx-1=0}{status}{\TrigPrint{from=eq1.status}}{\TrigVal{eq1.status}}{NONEMPTY:status}
-\AuditCheck{fasttrig}{Equation}{2sinx-1=0}{roots}{\TrigPrint{from=eq1.roots}}{\TrigVal{eq1.roots}}{NONEMPTY:roots}
-\AuditCheck{fasttrig}{Equation}{sinx=2}{status}{\TrigPrint{from=eq3.status}}{\TrigVal{eq3.status}}{NONEMPTY:none}
+\AuditCheck{fasttrig}{Angle}{-5*pi/6}{quadrant}{\TrigPrint{from=ag_star.quadrant}}{\TrigVal{ag_star.quadrant}}{3}
+\AuditCheck{fasttrig}{Equation}{sinx=-1/2}{status}{\TrigPrint{from=eq1.status}}{\TrigVal{eq1.status}}{NONEMPTY:status}
+\AuditCheck{fasttrig}{Equation}{sinx=-1/2}{roots}{\TrigPrint{from=eq1.roots}}{\TrigVal{eq1.roots}}{NONEMPTY:roots}
+\AuditCheck{fasttrig}{Equation}{tanx=-1}{roots}{\TrigPrint{from=eq2.roots}}{\TrigVal{eq2.roots}}{NONEMPTY:roots}
+\AuditCheck{fasttrig}{Equation}{sinx=2}{status}{\TrigPrint{from=eq3.status}}{\TrigVal{eq3.status}}{none}
+\AuditCheck{fasttrig}{Equation}{2sinx-1=0}{status}{\TrigPrint{from=eq_lin.status}}{\TrigVal{eq_lin.status}}{NONEMPTY:status}
 \AuditCheck{fasttrig}{Transform}{2sinxcosx}{result}{\TrigPrint{from=tf1.result}}{\TrigVal{tf1.result}}{sin(2*x)}
 \AuditCheck{fasttrig}{Transform}{1+tan^2}{result}{\TrigPrint{from=tf2.result}}{\TrigVal{tf2.result}}{sec(x)^2}
 \AuditCheck{fasttrig}{Transform}{invalid}{is-valid}{\TrigPrint{from=tf3.is-valid}}{\TrigVal{tf3.is-valid}}{false}

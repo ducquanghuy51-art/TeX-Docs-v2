@@ -19,7 +19,8 @@
 
 \GraphDefineTree{id=t1, graph={A-B:4, B-C:2, C-D:5, D-E:1, A-C:7, B-D:3, C-E:6}}
 \GraphSolveTree{id=t1}
-\GraphSolveTree{id=t2, prufer={1, 2, 1, 3}}
+\GraphSolveTree{id=t2, graph={A-B:3, B-C:1, C-D:4, D-A:2, A-C:5, B-D:6}}
+\GraphSolveTree{id=t_prufer, prufer={1, 2, 1, 3}}
 \GraphSolveTree{id=t3, graph={A-B:1, B-C:2, C-A:3, C-D:4, D-E:2, E-C:5}}
 
 \GraphDefineLattice{id=l1, points={(0,0), (4,0), (4,3), (1,4), (0,2), (2,1)}}
@@ -42,6 +43,7 @@
 \AuditCheck{fastgraph}{Path}{short-3hop}{distance}{\GraphPrint{from=p3.distance}}{\GraphVal{p3.distance}}{3}
 \AuditCheck{fastgraph}{Tree}{MST-5v}{weight}{\GraphPrint{from=t1.weight}}{\GraphVal{t1.weight}}{10}
 \AuditCheck{fastgraph}{Tree}{MST-5v}{colors}{\GraphPrint{from=t1.colors}}{\GraphVal{t1.colors}}{NONEMPTY:colors}
+\AuditCheck{fastgraph}{Tree}{prufer}{edges}{\GraphPrint{from=t_prufer.edges}}{\GraphVal{t_prufer.edges}}{NONEMPTY:prufer}
 \AuditCheck{fastgraph}{Lattice}{6-pts}{area}{\GraphPrint{from=l1.area}}{\GraphVal{l1.area}}{NONEMPTY:area}
 \AuditCheck{fastgraph}{Lattice}{6-pts}{interior}{\GraphPrint{from=l1.interior}}{\GraphVal{l1.interior}}{NONEMPTY:interior}
 \AuditCheck{fastgraph}{Lattice}{6-pts}{boundary}{\GraphPrint{from=l1.boundary}}{\GraphVal{l1.boundary}}{NONEMPTY:boundary}
@@ -63,14 +65,14 @@
   {Chu trình có hướng 5 đỉnh}{\GraphDrawGraph{id=g3}}
 
 \AuditDrawTriplet{GraphDrawPath}
-  {Bẫy trọng số A->C->D->B->E}{\GraphDrawPath{id=p1}}
-  {S->T 2 nhánh}{\GraphDrawPath{id=p2}}
-  {3 cạnh < 1 cạnh trực tiếp}{\GraphDrawPath{id=p3}}
+  {Bẫy trọng số A$\to$C$\to$D$\to$B$\to$E}{\GraphDrawPath{id=p1}}
+  {S$\to$T 2 nhánh}{\GraphDrawPath{id=p2}}
+  {3 cạnh $<$ 1 cạnh trực tiếp}{\GraphDrawPath{id=p3}}
 
 \clearpage
 \AuditDrawTriplet{GraphDrawTree}
   {MST 5 đỉnh có trọng số}{\GraphDrawTree{id=t1}}
-  {Mã Prüfer (1,2,1,3)}{\GraphDrawTree{id=t2}}
+  {$K_4$ đầy đủ có trọng số}{\GraphDrawTree{id=t2}}
   {Đồ thị 2 tam giác}{\GraphDrawTree{id=t3}}
 
 \AuditDrawTriplet{GraphDrawLattice}

@@ -14,8 +14,8 @@
 
 \CalcDefineCalculus{id=ca1, func={x^3 - 2*x}, op=deriv, eval-at=1/2}
 \CalcSolveCalculus{id=ca1}
-\CalcSolveCalculus{id=ca2, func={x^3 - 2*x}, op=integral, lower-bound=-2, upper-bound=3}
-\CalcSolveCalculus{id=ca3, func={x^2 + 1}, op=tangent, eval-at=1}
+\CalcSolveCalculus{id=ca2, func={x^3 - 2*x}, op=area, lower-bound=-2, upper-bound=3}
+\CalcSolveCalculus{id=ca3, func={x^2 + 1}, op=limit, eval-at=1}
 \CalcSolveCalculus{id=ca4, func={sin(x)}, op=taylor, eval-at=0, order=4}
 
 \CalcDefineCurve{id=cv1, eq={(x-1)^2/9 + (y+2)^2/4 = 1}}
@@ -42,8 +42,9 @@
 \AuditCheck{fastfunc}{Function}{rational}{asymptotes}{\CalcPrint{from=fn3.asymptotes}}{\CalcVal{fn3.asymptotes}}{NONEMPTY:asymptotes}
 \AuditCheck{fastfunc}{Function}{rational}{inverse}{\CalcPrint{from=fn3.inverse}}{\CalcVal{fn3.inverse}}{NONEMPTY:inverse}
 \AuditCheck{fastfunc}{Calculus}{deriv-at-1/2}{result}{\CalcPrint{from=ca1.result}}{\CalcVal{ca1.result}}{CONTAINS:-1.25}
-\AuditCheck{fastfunc}{Calculus}{integral}{result}{\CalcPrint{from=ca2.result}}{\CalcVal{ca2.result}}{NONEMPTY:integral}
-\AuditCheck{fastfunc}{Calculus}{tangent}{line}{\CalcPrint{from=ca3.line}}{\CalcVal{ca3.line}}{NONEMPTY:tangent-line}
+\AuditCheck{fastfunc}{Calculus}{area}{result}{\CalcPrint{from=ca2.result}}{\CalcVal{ca2.result}}{CONTAINS:11.25}
+\AuditCheck{fastfunc}{Calculus}{limit}{result}{\CalcPrint{from=ca3.result}}{\CalcVal{ca3.result}}{2}
+\AuditCheck{fastfunc}{Calculus}{limit}{line}{\CalcPrint{from=ca3.line}}{\CalcVal{ca3.line}}{NONEMPTY:tangent-line}
 \AuditCheck{fastfunc}{Calculus}{taylor}{expr}{\CalcPrint{from=ca4.expr}}{\CalcVal{ca4.expr}}{NONEMPTY:taylor}
 \AuditCheck{fastfunc}{Curve}{ellipse}{conic-type}{\CalcPrint{from=cv1.conic-type}}{\CalcVal{cv1.conic-type}}{ellipse}
 \AuditCheck{fastfunc}{Curve}{hyperbola}{conic-type}{\CalcPrint{from=cv2.conic-type}}{\CalcVal{cv2.conic-type}}{hyperbola}
@@ -64,19 +65,19 @@
 
 \clearpage
 \AuditDrawTriplet{CalcDrawFunction}
-  {Bậc 3: x^3-3x^2-x+3}{\CalcDrawFunction{id=fn1}}
-  {Parabol úp ngược -2(x+1)^2+5}{\CalcDrawFunction{id=fn2}}
-  {Hữu tỉ (2x-1)/(x+1)}{\CalcDrawFunction{id=fn3}}
+  {Bậc 3: $x^3-3x^2-x+3$}{\CalcDrawFunction{id=fn1}}
+  {Parabol úp ngược $-2(x+1)^2+5$}{\CalcDrawFunction{id=fn2}}
+  {Hữu tỉ $(2x-1)/(x+1)$}{\CalcDrawFunction{id=fn3}}
 
 \AuditDrawTriplet{CalcDrawCalculus}
-  {Đạo hàm x^3-2x tại 1/2}{\CalcDrawCalculus{id=ca1}}
-  {Tích phân [-2,3]}{\CalcDrawCalculus{id=ca2}}
-  {Tiếp tuyến x^2+1 tại 1}{\CalcDrawCalculus{id=ca3}}
+  {Đạo hàm $x^3-2x$ tại 1/2}{\CalcDrawCalculus{id=ca1}}
+  {Tích phân \texttt{op=area} $[-2,3]$}{\CalcDrawCalculus{id=ca2}}
+  {Giới hạn \texttt{op=limit} $x^2+1$ tại 1}{\CalcDrawCalculus{id=ca3}}
 
 \clearpage
 \AuditDrawTriplet{CalcDrawCurve}
   {Elip dịch tâm}{\CalcDrawCurve{id=cv1}}
-  {Hypebol x^2/4-y^2/9=1}{\CalcDrawCurve{id=cv2}}
+  {Hypebol $x^2/4-y^2/9=1$}{\CalcDrawCurve{id=cv2}}
   {Lissajous tham số}{\CalcDrawCurve{id=cv3}}
 
 \AuditDrawTriplet{CalcDrawODE}

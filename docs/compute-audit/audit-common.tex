@@ -10,6 +10,11 @@
 
 \input{audit-themes.tex}
 
+\ExplSyntaxOn
+\cs_new_protected:cpn { audit@traceon } { \tc_draw_trace:n { on } }
+\cs_new_protected:cpn { audit@traceoff } { \tc_draw_trace:n { off } }
+\ExplSyntaxOff
+
 \makeatletter
 \newsavebox{\audit@figbox}
 
@@ -40,7 +45,7 @@
     \edef\audit@raw{#6}%
     \typeout{AUDIT-CHECK | #1 | #2 | #3 | #4 | GOT=\detokenize\expandafter{\audit@raw} | EXPECT=\detokenize{#7}}%
   \endgroup
-  \texttt{#2.#4} {\footnotesize(#3)} & #5 & {\footnotesize\texttt{\detokenize{#7}}} \\
+  \texttt{#2.#4} {\footnotesize(\texttt{\detokenize{#3}})} & #5 & {\footnotesize\texttt{\detokenize{#7}}} \\
 }
 
 \newcommand{\AuditExpectErrBegin}[1]{%
@@ -54,11 +59,11 @@
 \newcommand{\AuditDrawBox}[5]{%
   \begingroup
     \TCTheme{name=#3}%
-    \ExplSyntaxOn\tc_draw_trace:n{on}\ExplSyntaxOff
+    \audit@traceon
     \typeout{AUDIT-DRAW-BEGIN | #1 | #2 | #3}%
     \sbox{\audit@figbox}{#5}%
     \typeout{AUDIT-DRAW-END | #1 | #2 | #3}%
-    \ExplSyntaxOn\tc_draw_trace:n{off}\ExplSyntaxOff
+    \audit@traceoff
     \noindent\fcolorbox{black!30}{white}{%
       \begin{minipage}[t][7.0cm][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
         \centering

@@ -44,7 +44,7 @@
 
 \AuditTableStart
 \AuditCheck{fastlinalg}{System}{3x3-gauss}{status}{\LPPrint{from=sysd.status}}{\LPVal{sysd.status}}{unique}
-\AuditCheck{fastlinalg}{System}{3x3-gauss}{det}{\LPPrint{from=sysd.det}}{\LPVal{sysd.det}}{{108}{1}}
+\AuditCheck{fastlinalg}{System}{3x3-gauss}{det}{\LPPrint{from=sysd.det}}{\LPVal{sysd.det}}{108}
 \AuditCheck{fastlinalg}{System}{3x3-gauss}{solution}{\LPPrint{from=sysd.solution}}{\LPVal{sysd.solution}}{{{1}{2}}{{-1}{3}}{{2}{1}}}
 \AuditCheck{fastlinalg}{System}{3x3-cramer}{solution}{\LPPrint{from=syscr.solution}}{\LPVal{syscr.solution}}{{{1}{2}}{{-1}{3}}{{2}{1}}}
 \AuditCheck{fastlinalg}{System}{3x3-inv}{solution}{\LPPrint{from=sysin.solution}}{\LPVal{sysin.solution}}{{{1}{2}}{{-1}{3}}{{2}{1}}}
@@ -52,22 +52,22 @@
 \AuditCheck{fastlinalg}{System}{param-m}{generic-status}{\LPPrint{from=sysp.generic-status}}{\LPVal{sysp.generic-status}}{NONEMPTY:status}
 \AuditCheck{fastlinalg}{System}{none}{status}{\LPPrint{from=sysno.status}}{\LPVal{sysno.status}}{none}
 \AuditCheck{fastlinalg}{System}{infinite}{general-solution}{\LPPrint{from=sysinf.general-solution}}{\LPVal{sysinf.general-solution}}{NONEMPTY:general}
-\AuditCheck{fastlinalg}{Matrix}{3x3}{det}{\LPPrint{from=ma.det} ($\madet$)}{\LPVal{ma.det}}{{8}{1}}
-\AuditCheck{fastlinalg}{Matrix}{3x3}{trace}{\LPPrint{from=ma.trace}}{\LPVal{ma.trace}}{{7}{1}}
+\AuditCheck{fastlinalg}{Matrix}{3x3}{det}{\LPPrint{from=ma.det} ($\madet$)}{\LPVal{ma.det}}{8}
+\AuditCheck{fastlinalg}{Matrix}{3x3}{trace}{\LPPrint{from=ma.trace}}{\LPVal{ma.trace}}{7}
 \AuditCheck{fastlinalg}{Matrix}{3x3}{rank}{\LPPrint{from=ma.rank}}{\LPVal{ma.rank}}{3}
-\AuditCheck{fastlinalg}{Matrix}{singular}{det}{\LPPrint{from=ms.det}}{\LPVal{ms.det}}{{0}{1}}
+\AuditCheck{fastlinalg}{Matrix}{singular}{det}{\LPPrint{from=ms.det}}{\LPVal{ms.det}}{0}
 \AuditCheck{fastlinalg}{Matrix}{singular}{rank}{\LPPrint{from=ms.rank}}{\LPVal{ms.rank}}{2}
 \AuditCheck{fastlinalg}{Matrix}{mul}{entries}{\LPPrint{from=mmul.entries}}{\LPVal{mmul.entries}}{NONEMPTY:mul}
-\AuditCheck{fastlinalg}{Matrix}{pow3}{det}{\LPPrint{from=mpow.det}}{\LPVal{mpow.det}}{{512}{1}}
-\AuditCheck{fastlinalg}{Matrix}{smul}{trace}{\LPPrint{from=msmul.trace}}{\LPVal{msmul.trace}}{{-21}{2}}
-\AuditCheck{fastlinalg}{Matrix}{inv}{det}{\LPPrint{from=minv.det}}{\LPVal{minv.det}}{{1}{8}}
+\AuditCheck{fastlinalg}{Matrix}{pow3}{det}{\LPPrint{from=mpow.det}}{\LPVal{mpow.det}}{512}
+\AuditCheck{fastlinalg}{Matrix}{smul}{trace}{\LPPrint{from=msmul.trace}}{\LPVal{msmul.trace}}{-21/2}
+\AuditCheck{fastlinalg}{Matrix}{inv}{det}{\LPPrint{from=minv.det}}{\LPVal{minv.det}}{1/8}
 \AuditCheck{fastlinalg}{Region}{pentagon}{status}{\LPPrint{from=rpent.status}}{\LPVal{rpent.status}}{bounded}
 \AuditCheck{fastlinalg}{Region}{pentagon}{vertex-count}{\LPPrint{from=rpent.vertex-count}}{\LPVal{rpent.vertex-count}}{5}
-\AuditCheck{fastlinalg}{Region}{pentagon}{area}{\LPPrint{from=rpent.area}}{\LPVal{rpent.area}}{{14}{1}}
+\AuditCheck{fastlinalg}{Region}{pentagon}{area}{\LPPrint{from=rpent.area}}{\LPVal{rpent.area}}{14}
 \AuditCheck{fastlinalg}{Region}{empty}{status}{\LPPrint{from=remp.status}}{\LPVal{remp.status}}{empty}
 \AuditCheck{fastlinalg}{Region}{unbounded}{status}{\LPPrint{from=runb.status}}{\LPVal{runb.status}}{unbounded}
-\AuditCheck{fastlinalg}{Objective}{3x+5y}{max-value}{\LPPrint{from=obj1.max-value}}{\LPVal{obj1.max-value}}{{26}{1}}
-\AuditCheck{fastlinalg}{Objective}{3x+5y}{min-value}{\LPPrint{from=obj1.min-value}}{\LPVal{obj1.min-value}}{{0}{1}}
+\AuditCheck{fastlinalg}{Objective}{3x+5y}{max-value}{\LPPrint{from=obj1.max-value}}{\LPVal{obj1.max-value}}{26}
+\AuditCheck{fastlinalg}{Objective}{3x+5y}{min-value}{\LPPrint{from=obj1.min-value}}{\LPVal{obj1.min-value}}{0}
 \AuditCheck{fastlinalg}{Objective}{tie}{max-unique}{\LPPrint{from=objtie.max-unique}}{\LPVal{objtie.max-unique}}{false}
 \AuditCheck{fastlinalg}{Reaction}{KMnO4}{coefficients}{\LPPrint{from=rx1.coefficients}}{\LPVal{rx1.coefficients}}{CONTAINS:16}
 \AuditCheck{fastlinalg}{Reaction}{Fe2SO43}{status}{\LPPrint{from=rx2.status}}{\LPVal{rx2.status}}{balanced}

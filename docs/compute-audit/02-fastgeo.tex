@@ -15,7 +15,8 @@
 \GeoDefineLine{id=ln1, points={(-2, -1), (4, 3)}}
 \GeoSolveLine{id=ln1}
 \GeoSolveLine{id=ln2, points={(0, 5), (2, -3)}}
-\GeoSolveLine{id=ln3, eq={3x - 2y + 6 = 0}}
+\GeoSolveLine{id=ln3, points={(-2, 0), (0, 3)}}
+\GeoSolveLine{id=ln3_eq, eq={3x - 2y + 6 = 0}}
 
 \GeoDefineCircle{id=ci1, center={(-1, 2)}, radius=3}
 \GeoSolveCircle{id=ci1}
@@ -54,6 +55,7 @@
 \AuditTableStart
 \AuditCheck{fastgeo}{Point}{(-3,4)}{distance}{\GeoPrint{from=pt1.distance}}{\GeoVal{pt1.distance}}{5}
 \AuditCheck{fastgeo}{Line}{(-2,-1)-(4,3)}{slope}{\GeoPrint{from=ln1.slope}}{\GeoVal{ln1.slope}}{CONTAINS:0.666}
+\AuditCheck{fastgeo}{Line}{eq-input}{slope}{\GeoPrint{from=ln3_eq.slope}}{\GeoVal{ln3_eq.slope}}{1.5}
 \AuditCheck{fastgeo}{Circle}{r=3}{area}{\GeoPrint{from=ci1.area}}{\GeoVal{ci1.area}}{CONTAINS:28.27}
 \AuditCheck{fastgeo}{Triangle}{obtuse}{area}{\GeoPrint{from=tr1.area} ($\garea$)}{\GeoVal{tr1.area}}{4.5}
 \AuditCheck{fastgeo}{Triangle}{obtuse}{angles}{\GeoPrint{from=tr1.angles}}{\GeoVal{tr1.angles}}{NONEMPTY:angles}
@@ -77,14 +79,14 @@
 
 \clearpage
 \AuditDrawTriplet{GeoDrawPoint}{(-3, 4)}{\GeoDrawPoint{id=pt1}}{(2.5, -1.5)}{\GeoDrawPoint{id=pt2}}{(-1, -4)}{\GeoDrawPoint{id=pt3}}
-\AuditDrawTriplet{GeoDrawLine}{(-2,-1) tới (4,3)}{\GeoDrawLine{id=ln1}}{(0,5) tới (2,-3)}{\GeoDrawLine{id=ln2}}{3x-2y+6=0}{\GeoDrawLine{id=ln3}}
+\AuditDrawTriplet{GeoDrawLine}{(-2,-1) tới (4,3)}{\GeoDrawLine{id=ln1}}{(0,5) tới (2,-3)}{\GeoDrawLine{id=ln2}}{(-2,0) tới (0,3)}{\GeoDrawLine{id=ln3}}
 \AuditDrawTriplet{GeoDrawCircle}{(-1,2), r=3}{\GeoDrawCircle{id=ci1}}{(2,-1), r=1.5}{\GeoDrawCircle{id=ci2}}{(0,0), r=4}{\GeoDrawCircle{id=ci3}}
 \clearpage
 \AuditDrawTriplet{GeoDrawTriangle}{Tam giác tù (-2,0),(4,0),(0,1.5)}{\GeoDrawTriangle{id=tr1}}{Tam giác nhọn (-1,-1),(3,0),(1,4)}{\GeoDrawTriangle{id=tr2}}{Tam giác cân âm}{\GeoDrawTriangle{id=tr3}}
 \AuditDrawTriplet{GeoDrawPolygon}{Ngũ giác lồi}{\GeoDrawPolygon{id=pg1}}{Tứ giác lõm}{\GeoDrawPolygon{id=pg2}}{Lục giác}{\GeoDrawPolygon{id=pg3}}
 \AuditDrawTriplet{GeoDrawConic}{Elip (5,3) tâm (1,-1)}{\GeoDrawConic{id=cn1}}{Elip dẹt (4,1.5)}{\GeoDrawConic{id=cn2}}{Tròn (3,3)}{\GeoDrawConic{id=cn3}}
 \clearpage
-\AuditDrawTriplet{GeoDrawTransform}{(2,-1) -> +(3,4)}{\GeoDrawTransform{id=tf1}}{(-1,3) -> +(2,-2)}{\GeoDrawTransform{id=tf2}}{(1,1) -> +(-3,1)}{\GeoDrawTransform{id=tf3}}
+\AuditDrawTriplet{GeoDrawTransform}{(2,-1) $\to$ +(3,4)}{\GeoDrawTransform{id=tf1}}{(-1,3) $\to$ +(2,-2)}{\GeoDrawTransform{id=tf2}}{(1,1) $\to$ +(-3,1)}{\GeoDrawTransform{id=tf3}}
 \AuditDrawTriplet{GeoDrawSolid}{Cầu r=2.5}{\GeoDrawSolid{id=sl1}}{Cầu r=4}{\GeoDrawSolid{id=sl2}}{Cầu r=1.2}{\GeoDrawSolid{id=sl3}}
 
 \end{document}

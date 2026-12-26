@@ -35,7 +35,7 @@
 \AuditCheck{fastseq}{Progression}{AP-dec}{term-n}{\SeqPrint{from=pr1.term-n}}{\SeqVal{pr1.term-n}}{-9}
 \AuditCheck{fastseq}{Progression}{AP-dec}{sum-n}{\SeqPrint{from=pr1.sum-n} ($\prsum$)}{\SeqVal{pr1.sum-n}}{12}
 \AuditCheck{fastseq}{Progression}{AP-dec}{is-ap}{\SeqPrint{from=pr1.is-ap}}{\SeqVal{pr1.is-ap}}{true}
-\AuditCheck{fastseq}{Progression}{GP-alt}{term-n}{\SeqPrint{from=pr2.term-n}}{\SeqVal{pr2.term-n}}{CONTAINS:-0.5}
+\AuditCheck{fastseq}{Progression}{GP-alt}{term-n}{\SeqPrint{from=pr2.term-n}}{\SeqVal{pr2.term-n}}{-1/2}
 \AuditCheck{fastseq}{Progression}{GP-alt}{is-gp}{\SeqPrint{from=pr2.is-gp}}{\SeqVal{pr2.is-gp}}{true}
 \AuditCheck{fastseq}{Formula}{1/n}{converges}{\SeqPrint{from=fm1.converges}}{\SeqVal{fm1.converges}}{NONEMPTY:converges}
 \AuditCheck{fastseq}{Formula}{quad}{terms}{\SeqPrint{from=fm2.terms}}{\SeqVal{fm2.terms}}{NONEMPTY:terms}
@@ -64,14 +64,14 @@
 
 \AuditDrawTriplet{SeqDrawFormula}
   {1/n hội tụ}{\SeqDrawFormula{id=fm1}}
-  {2n^2-n tăng nhanh}{\SeqDrawFormula{id=fm2}}
-  {(-1)^n/n dao động}{\SeqDrawFormula{id=fm3}}
+  {$2n^2-n$ tăng nhanh}{\SeqDrawFormula{id=fm2}}
+  {$(-1)^n/n$ dao động}{\SeqDrawFormula{id=fm3}}
 
 \clearpage
 \AuditDrawTriplet{SeqDrawSum}
-  {Tổng 2n^2-n (1..10)}{\SeqDrawSum{id=sm1}}
+  {Tổng $2n^2-n$ (1..10)}{\SeqDrawSum{id=sm1}}
   {Tìm chỉ số target=100}{\SeqDrawSum{id=sm2}}
-  {Tổng điều hòa H_6}{\SeqDrawSum{id=sm3}}
+  {Tổng điều hòa $H_6$}{\SeqDrawSum{id=sm3}}
 
 \AuditDrawTriplet{SeqDrawFinance}
   {Lãi kép 8\%, 5 kỳ}{\SeqDrawFinance{id=fi1}}

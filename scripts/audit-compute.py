@@ -274,7 +274,13 @@ def parse_log_content(stem: str, text: str) -> dict:
         if in_expect_err:
             if "Package tccore Warning:" in line or "Package tccore Error:" in line or line.startswith("! "):
                 expected_err_hits.append(f"[{in_expect_err}] {line.strip()}")
-            if "unknown-id" in line or "Không tìm thấy id" in line or "Unknown id" in line or "No object" in line:
+            if (
+                "unknown-id" in line
+                or "Không tìm thấy id" in line
+                or "Không có đối tượng" in line
+                or "Unknown id" in line
+                or "No object" in line
+            ):
                 unknown_id_in_expected += 1
             continue
 
@@ -339,11 +345,15 @@ def analyze_build(build_dir: Path, out_md: Path, out_json: Path) -> int:
     total_empty = sum(1 for c in all_checks if c["status"] == "EMPTY")
     total_mis = sum(1 for c in all_checks if c["status"] == "MISMATCH")
 
+    api_draw_set = set(api["draw_commands"])
+    api_draws = {k: v for k, v in all_draws.items() if k in api_draw_set}
+    demo_draws = {k: v for k, v in all_draws.items() if k not in api_draw_set}
+
     draw_counts = defaultdict(int)
-    for info in all_draws.values():
+    for info in api_draws.values():
         draw_counts[info["status"]] += 1
 
-    any_axes = sum(1 for info in all_draws.values() if any(info.get("has_axes", [])))
+    any_axes = sum(1 for info in api_draws.values() if any(info.get("has_axes", [])))
 
     summary = {
         "api_expected_total": api["total"],
@@ -353,11 +363,12 @@ def analyze_build(build_dir: Path, out_md: Path, out_json: Path) -> int:
         "checks_pass": total_pass,
         "checks_empty": total_empty,
         "checks_mismatch": total_mis,
-        "draws_analyzed": len(all_draws),
+        "draws_analyzed": len(api_draws),
         "draws_by_status": dict(draw_counts),
         "draws_with_axes": any_axes,
         "files": results,
-        "draws": all_draws,
+        "draws": api_draws,
+        "demo_draws": demo_draws,
     }
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -368,45 +379,59 @@ def analyze_build(build_dir: Path, out_md: Path, out_json: Path) -> int:
         f"- **Tổng số lệnh người dùng trong API:** {api['total']} (lệnh vẽ: {len(api['draw_commands'])})",
         f"- **Tổng số tệp biên dịch:** {len(results)}",
         f"- **AUDIT-CHECK:** {len(all_checks)} kiểm tra — **{total_pass} PASS**, **{total_empty} EMPTY**, **{total_mis} MISMATCH**",
-        f"- **Anti-Stub Draw Audit ({len(all_draws)}/{len(api['draw_commands'])} lệnh vẽ):** "
+        f"- **Anti-Stub Draw Audit ({len(api_draws)}/{len(api['draw_commands'])} lệnh vẽ chính thức):** "
         f"**{draw_counts['DATA_DRIVEN']} DATA_DRIVEN**, "
         f"**{draw_counts['PARTIAL_STUB']} PARTIAL_STUB**, "
         f"**{draw_counts['HARDCODED_STUB']} HARDCODED_STUB**, "
         f"**{draw_counts['NO_DRAW_OUTPUT']} NO_DRAW_OUTPUT**",
-        f"- **Số lệnh vẽ xuất hiện `axes` trong trace:** {any_axes}/{len(all_draws)}",
+        f"- **Số lệnh vẽ xuất hiện `axes` trong trace:** {any_axes}/{len(api_draws)}",
+        f"- **Số ô demo theme/override (`00-core-and-themes`):** {len(demo_draws)}",
         "",
         "## 1. Tổng hợp theo từng tệp kiểm định",
         "",
-        "| Tệp | Exit | Trang | PNG | CHECK (P/E/M) | DRAW (DD/PS/HS/NO) | Lỗi TeX | Lỗi/Cảnh báo tccore | Show (cmd/obj) |",
-        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| Tệp | Exit | Trang | PNG | CHECK (P/E/M) | DRAW (DD/PS/HS/NO) | Lỗi TeX | Lỗi/Cảnh báo tccore | Show (cmd/obj) | Clear-hit (unk) |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for r in results:
         cp = sum(1 for c in r["checks"] if c["status"] == "PASS")
         ce = sum(1 for c in r["checks"] if c["status"] == "EMPTY")
         cm = sum(1 for c in r["checks"] if c["status"] == "MISMATCH")
-        dd = sum(1 for d in r["draws"].values() if d["status"] == "DATA_DRIVEN")
-        ps = sum(1 for d in r["draws"].values() if d["status"] == "PARTIAL_STUB")
-        hs = sum(1 for d in r["draws"].values() if d["status"] == "HARDCODED_STUB")
-        no = sum(1 for d in r["draws"].values() if d["status"] == "NO_DRAW_OUTPUT")
+        r_api_draws = {k: v for k, v in r["draws"].items() if k in api_draw_set}
+        dd = sum(1 for d in r_api_draws.values() if d["status"] == "DATA_DRIVEN")
+        ps = sum(1 for d in r_api_draws.values() if d["status"] == "PARTIAL_STUB")
+        hs = sum(1 for d in r_api_draws.values() if d["status"] == "HARDCODED_STUB")
+        no = sum(1 for d in r_api_draws.values() if d["status"] == "NO_DRAW_OUTPUT")
         lines.append(
             f"| `{r['stem']}` | {r['exit_code']} | {r['pages']} | {r['png_count']} "
             f"| {cp}/{ce}/{cm} | {dd}/{ps}/{hs}/{no} "
             f"| {len(r['latex_errors'])} | {len(r['tccore_errors'])}/{len(r['tccore_warnings'])} "
-            f"| {r['show_commands']}/{r['show_objects']} |"
+            f"| {r['show_commands']}/{r['show_objects']} | {r['unknown_id_in_expected']} |"
         )
 
-    lines += ["", "## 2. Bảng Anti-Stub cho toàn bộ lệnh vẽ", ""]
+    lines += ["", f"## 2. Bảng Anti-Stub cho {len(api_draws)}/{len(api['draw_commands'])} lệnh vẽ chính thức", ""]
     lines += [
         "| Lệnh vẽ | Trạng thái | Geom khác nhau | Begin khác nhau | Số primitive (A/B/C) | Có `axes` (A/B/C) |",
         "| :--- | :---: | :---: | :---: | :---: | :---: |",
     ]
-    for cmd, info in sorted(all_draws.items()):
+    for cmd, info in sorted(api_draws.items()):
         gc = "/".join(str(x) for x in info.get("geom_counts", []))
         ax = "/".join("Y" if x else "N" for x in info.get("has_axes", []))
         lines.append(
             f"| `\\{cmd}` | **{info['status']}** | {info['distinct_geom']}/{info['scenarios']} "
             f"| {info['distinct_begin']}/{info['scenarios']} | {gc} | {ax} |"
         )
+
+    if demo_draws:
+        lines += ["", "## 2b. Demo Theme & Override (`00-core-and-themes`, không tính vào 43 lệnh vẽ)", ""]
+        lines += [
+            "| Ô demo | Số primitive | Có `axes` | Primitive mẫu |",
+            "| :--- | :---: | :---: | :--- |",
+        ]
+        for cmd, info in sorted(demo_draws.items()):
+            gc = "/".join(str(x) for x in info.get("geom_counts", []))
+            ax = "/".join("Y" if x else "N" for x in info.get("has_axes", []))
+            sample = "; ".join(info.get("sample_geom", [[]])[0][:3]).replace("|", "\\|")
+            lines.append(f"| `{cmd}` | {gc} | {ax} | `{sample}` |")
 
     bad_checks = [c for c in all_checks if c["status"] != "PASS"]
     lines += ["", f"## 3. Chi tiết `EMPTY` & `MISMATCH` ({len(bad_checks)} mục)", ""]

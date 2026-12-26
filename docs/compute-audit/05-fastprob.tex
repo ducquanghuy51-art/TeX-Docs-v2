@@ -31,7 +31,7 @@
 \ProbDefineIncExc{id=ie1, sets={A:45, B:38, C:30, A&B:14, A&C:10, B&C:8, A&B&C:4}, universe=100}
 \ProbSolveIncExc{id=ie1}
 
-\ProbDefineEvents{id=ev1, names={A, B, C}, event-probs={A:1/2, B:2/5, C:1/4}, independent=true}
+\ProbDefineEvents{id=ev1, count=3, names={A, B, C}, event-probs={A:1/2, B:2/5, C:1/4}, independent=true}
 \ProbSolveEvents{id=ev1, query={(A or B) and not C}, given={not C}}
 \ProbSolveEvents{id=ev2, event-probs={A:2/5, B:1/4}, mutually-exclusive=true, query={A or B}}
 
@@ -47,7 +47,10 @@
 \ProbSolveDistribution{id=dp1, kind=poisson, lambda=3.2, max-k=10, at=3}
 
 \ProbDefineRV{id=rv1, dist={-3/0.2, -1/0.15, 2/0.4, 6/auto}, var=X}
-\ProbSolveRV{id=rv1, linear={3, -2}, markov-a=4, chebyshev-k=2}
+\ProbSolveRV{id=rv1, linear={3, -2}, chebyshev-k=2}
+\AuditExpectErrBegin{rv-markov-neg}
+\ProbSolveRV{id=rv_neg, dist={-3/0.2, 6/0.8}, markov-a=4}
+\AuditExpectErrEnd{rv-markov-neg}
 
 \ProbGet{from=ct_c.value, into=\ccomb}
 \ProbShow{id=tr1}
@@ -64,23 +67,23 @@
 \AuditCheck{fastprob}{Newton}{(2x-3)^5}{found-coeff}{\ProbPrint{from=nw1.found-coeff}}{\ProbVal{nw1.found-coeff}}{NONEMPTY:coeff}
 \AuditCheck{fastprob}{Newton}{(2x-3)^5}{max-coeff}{\ProbPrint{from=nw1.max-coeff}}{\ProbVal{nw1.max-coeff}}{NONEMPTY:max}
 \AuditCheck{fastprob}{Newton}{neg-pow}{found}{\ProbPrint{from=nw2.found}}{\ProbVal{nw2.found}}{NONEMPTY:found}
-\AuditCheck{fastprob}{Classical}{15/42}{prob}{\ProbPrint{from=cl1.prob}}{\ProbVal{cl1.prob}}{{5}{14}}
-\AuditCheck{fastprob}{Classical}{15/42}{comp}{\ProbPrint{from=cl1.complement-prob}}{\ProbVal{cl1.complement-prob}}{{9}{14}}
-\AuditCheck{fastprob}{Urn}{3color-no-rep}{prob}{\ProbPrint{from=u1.prob}}{\ProbVal{u1.prob}}{{5}{14}}
+\AuditCheck{fastprob}{Classical}{15/42}{prob}{\ProbPrint{from=cl1.prob}}{\ProbVal{cl1.prob}}{5/14}
+\AuditCheck{fastprob}{Classical}{15/42}{comp}{\ProbPrint{from=cl1.complement-prob}}{\ProbVal{cl1.complement-prob}}{9/14}
+\AuditCheck{fastprob}{Urn}{3color-no-rep}{prob}{\ProbPrint{from=u1.prob}}{\ProbVal{u1.prob}}{5/14}
 \AuditCheck{fastprob}{Urn}{3color-rep}{prob}{\ProbPrint{from=u2.prob}}{\ProbVal{u2.prob}}{NONEMPTY:prob}
 \AuditCheck{fastprob}{Urn}{3color-ord}{prob}{\ProbPrint{from=u3.prob}}{\ProbVal{u3.prob}}{NONEMPTY:prob}
 \AuditCheck{fastprob}{IncExc}{3-sets}{union}{\ProbPrint{from=ie1.union}}{\ProbVal{ie1.union}}{85}
 \AuditCheck{fastprob}{IncExc}{3-sets}{neither}{\ProbPrint{from=ie1.neither}}{\ProbVal{ie1.neither}}{15}
 \AuditCheck{fastprob}{Events}{3-indep}{p-given}{\ProbPrint{from=ev1.p-given}}{\ProbVal{ev1.p-given}}{NONEMPTY:given}
-\AuditCheck{fastprob}{Events}{2-excl}{p-union}{\ProbPrint{from=ev2.p-union}}{\ProbVal{ev2.p-union}}{{13}{20}}
-\AuditCheck{fastprob}{Tree}{bayes-C|D}{denominator}{\ProbPrint{from=tr1.denominator}}{\ProbVal{tr1.denominator}}{{9}{200}}
-\AuditCheck{fastprob}{Tree}{bayes-C|D}{posterior}{\ProbPrint{from=tr1.posterior}}{\ProbVal{tr1.posterior}}{{4}{9}}
+\AuditCheck{fastprob}{Events}{2-excl}{p-union}{\ProbPrint{from=ev2.p-union}}{\ProbVal{ev2.p-union}}{13/20}
+\AuditCheck{fastprob}{Tree}{bayes-C|D}{denominator}{\ProbPrint{from=tr1.denominator}}{\ProbVal{tr1.denominator}}{9/200}
+\AuditCheck{fastprob}{Tree}{bayes-C|D}{posterior}{\ProbPrint{from=tr1.posterior}}{\ProbVal{tr1.posterior}}{4/9}
 \AuditCheck{fastprob}{Table}{3x3}{total}{\ProbPrint{from=tb1.total}}{\ProbVal{tb1.total}}{130}
-\AuditCheck{fastprob}{Distribution}{binom}{mean}{\ProbPrint{from=db1.mean}}{\ProbVal{db1.mean}}{{3}{1}}
-\AuditCheck{fastprob}{Distribution}{binom}{variance}{\ProbPrint{from=db1.variance}}{\ProbVal{db1.variance}}{{21}{10}}
+\AuditCheck{fastprob}{Distribution}{binom}{mean}{\ProbPrint{from=db1.mean}}{\ProbVal{db1.mean}}{3}
+\AuditCheck{fastprob}{Distribution}{binom}{variance}{\ProbPrint{from=db1.variance}}{\ProbVal{db1.variance}}{21/10}
 \AuditCheck{fastprob}{Distribution}{hypergeom}{pmf-at}{\ProbPrint{from=dh1.pmf-at}}{\ProbVal{dh1.pmf-at}}{NONEMPTY:pmf}
 \AuditCheck{fastprob}{Distribution}{poisson}{pmf-at}{\ProbPrint{from=dp1.pmf-at}}{\ProbVal{dp1.pmf-at}}{NONEMPTY:pmf}
-\AuditCheck{fastprob}{RV}{asym}{mean}{\ProbPrint{from=rv1.mean}}{\ProbVal{rv1.mean}}{{31}{20}}
+\AuditCheck{fastprob}{RV}{asym}{mean}{\ProbPrint{from=rv1.mean}}{\ProbVal{rv1.mean}}{31/20}
 \AuditCheck{fastprob}{RV}{asym}{variance}{\ProbPrint{from=rv1.variance}}{\ProbVal{rv1.variance}}{NONEMPTY:var}
 \AuditTableEnd
 
@@ -95,14 +98,14 @@
 
 \clearpage
 \AuditDrawTriplet{ProbDrawNewton}
-  {(2x-3)^5}{\ProbDrawNewton{id=nw1}}
-  {(x^2-1/x)^6}{\ProbDrawNewton{id=nw2}}
-  {(3x+2y)^4}{\ProbDrawNewton{id=nw3}}
+  {$(2x-3)^5$}{\ProbDrawNewton{id=nw1}}
+  {$(x^2-1/x)^6$}{\ProbDrawNewton{id=nw2}}
+  {$(3x+2y)^4$}{\ProbDrawNewton{id=nw3}}
 
 \ProbSolveClassical{id=cl2, favorable={3}, omega={10}}
 \ProbSolveClassical{id=cl3, favorable={11}, omega={12}}
 \AuditDrawTriplet{ProbDrawClassical}
-  {7/12}{\ProbDrawClassical{id=cl1}}
+  {15/42 = 5/14}{\ProbDrawClassical{id=cl1}}
   {3/10}{\ProbDrawClassical{id=cl2}}
   {11/12}{\ProbDrawClassical{id=cl3}}
 

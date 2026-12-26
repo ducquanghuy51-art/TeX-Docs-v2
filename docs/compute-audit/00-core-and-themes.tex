@@ -16,6 +16,7 @@
   },
 }
 \TCDefinePreset{name=round3, decimals=3, locale=en}
+\newcommand{\AuditPointRen}[1]{\fill[orange] (0,0) circle (2.5pt);}
 
 \begin{document}
 \AuditHeader{00 · Core, Lệnh Toàn cục \& 3 Theme Thống nhất}{Kiểm tra đủ 7 lệnh \texttt{TC*}, \texttt{Setup}/\texttt{Scope}/\texttt{Print}/\texttt{Get}/\texttt{Val}/\texttt{Clear}/\texttt{Show}/\texttt{Export}, 3 theme \texttt{audit-*} + 5 theme sẵn có + \texttt{mode=bw}.}
@@ -31,17 +32,17 @@
 
 \AuditTableStart
 \AuditCheck{core}{TC}{preset}{TCToken}{\TCToken{color.primary}}{\TCToken{color.primary}}{NONEMPTY:token}
-\AuditCheck{core}{LP}{default}{det}{\LPPrint{from=csys.det}}{\LPVal{csys.det}}{{-14}{1}}
-\AuditCheck{core}{LP}{get}{det}{$\lpdet$}{\lpdet}{{-14}{1}}
-\AuditCheck{core}{Prob}{fraction}{prob}{\ProbPrint{from=ccls.prob}}{\ProbVal{ccls.prob}}{{7}{12}}
-\AuditCheck{core}{Prob}{decimals=3}{prob}{\ProbPrint{from=ccls.prob, decimals=3}}{\ProbVal{ccls.prob}}{{7}{12}}
-\AuditCheck{core}{Prob}{scope-en}{%
+\AuditCheck{core}{LP}{default}{det}{\LPPrint{from=csys.det}}{\LPVal{csys.det}}{-14}
+\AuditCheck{core}{LP}{get}{det}{$\lpdet$}{\lpdet}{-14}
+\AuditCheck{core}{Prob}{fraction}{prob}{\ProbPrint{from=ccls.prob}}{\ProbVal{ccls.prob}}{7/12}
+\AuditCheck{core}{Prob}{decimals=3}{prob}{\ProbPrint{from=ccls.prob, decimals=3}}{\ProbVal{ccls.prob}}{7/12}
+\AuditCheck{core}{Prob}{scope-en}{prob}{%
   \begin{ProbScope}[decimals=2, locale=en]%
     \ProbPrint{from=ccls.prob}%
   \end{ProbScope}%
-}{\ProbVal{ccls.prob}}{{7}{12}}
-\AuditCheck{core}{Prob}{preset-round3}{\ProbPrint{from=ccls.prob, preset=round3}}{\ProbVal{ccls.prob}}{{7}{12}}
-\AuditCheck{core}{Prob}{get}{prob}{$\cprob$}{\cprob}{{7}{12}}
+}{\ProbVal{ccls.prob}}{7/12}
+\AuditCheck{core}{Prob}{preset-round3}{prob}{\ProbPrint{from=ccls.prob, preset=round3}}{\ProbVal{ccls.prob}}{7/12}
+\AuditCheck{core}{Prob}{get}{prob}{$\cprob$}{\cprob}{7/12}
 \AuditTableEnd
 
 \noindent\textbf{Thử \texttt{form} (qua \texttt{LPSetup}/\texttt{ProbSetup}):}
@@ -83,17 +84,10 @@
   \AuditDrawBox{ThemeChild}{Child}{audit-child}{Kế thừa parent=audit-academic}{\LPDrawSystem{id=thsys}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.322\textwidth}
-  \begingroup\TCTheme{name=audit-academic, mode=bw, for=fastlinalg}%
-  \AuditDrawBox{ThemeBW}{BW}{audit-academic}{Chế độ in đen trắng mode=bw}{\LPDrawSystem{id=thsys, theme=default}}%
-  \endgroup
+  \AuditDrawBox{ThemeBW}{BW}{audit-academic}{Chế độ in đen trắng mode=bw}{\TCTheme{name=audit-academic, mode=bw, for=fastlinalg}\LPDrawSystem{id=thsys}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.322\textwidth}
-  \begingroup
-  \TCTheme{name=audit-academic}%
-  \TCStyle{role=line, style={draw=purple, dashed, line width=1.4pt}}%
-  \TCSetRenderer{role=point, code={\fill[orange] (\x,\y) rectangle ++(3pt,3pt);}}%
-  \AuditDrawBox{ThemeOverride}{Ov}{audit-academic}{Ghi đè TCStyle + TCSetRenderer}{\LPDrawSystem{id=thsys}}%
-  \endgroup
+  \AuditDrawBox{ThemeOverride}{Ov}{audit-academic}{Ghi đè TCStyle + TCSetRenderer}{\TCStyle{role=line, style={draw=purple, dashed, line width=1.4pt}}\TCSetRenderer{role=point, code=\AuditPointRen}\LPDrawSystem{id=thsys}}
 \end{minipage}
 
 \section*{3. 5 Theme sẵn có trong \texttt{tccore}}

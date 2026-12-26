@@ -82,6 +82,47 @@ class AuditComputeTest(unittest.TestCase):
         self.assertEqual(len(parsed["expected_err_hits"]), 1)
         self.assertEqual(parsed["draws"]["GeoDrawTriangle"]["status"], "HARDCODED_STUB")
 
+    def test_vietnamese_unknown_id_and_demo_draw_split(self) -> None:
+        import json
+        import tempfile
+
+        log = "\n".join([
+            "AUDIT-EXPECT-ERR-BEGIN | clear-id-check",
+            "Package tccore Warning: Không có đối tượng 'csys'. Hãy tạo nó trước khi đọc.",
+            "AUDIT-EXPECT-ERR-END | clear-id-check",
+            "AUDIT-DRAW-BEGIN | ThemeAcademic | A | audit-academic",
+            "draw begin window -1,4,-1,5",
+            "draw line line (0,0);(1,1)",
+            "AUDIT-DRAW-END | ThemeAcademic | A | audit-academic",
+            "AUDIT-DRAW-BEGIN | LPDrawSystem | A | audit-academic",
+            "draw begin window -1,4,-1,5",
+            "draw line line (0,0);(1,1)",
+            "AUDIT-DRAW-END | LPDrawSystem | A | audit-academic",
+            "AUDIT-DRAW-BEGIN | LPDrawSystem | B | audit-blueprint",
+            "draw begin window -2,3,-2,3",
+            "draw line line (0,1);(2,0)",
+            "AUDIT-DRAW-END | LPDrawSystem | B | audit-blueprint",
+        ])
+        parsed = MOD.parse_log_content("00-core-and-themes", log)
+        self.assertEqual(parsed["unknown_id_in_expected"], 1)
+        self.assertEqual(len(parsed["expected_err_hits"]), 1)
+        self.assertEqual(parsed["draws"]["ThemeAcademic"]["status"], "HARDCODED_STUB")
+
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            (tdir / "00-core-and-themes.log").write_text(log, encoding="utf-8")
+            (tdir / "00-core-and-themes.exit").write_text("0\n", encoding="utf-8")
+            out_md = tdir / "REPORT.md"
+            out_json = tdir / "results.json"
+            rc = MOD.analyze_build(tdir, out_md, out_json)
+            self.assertEqual(rc, 0)
+            data = json.loads(out_json.read_text(encoding="utf-8"))
+            self.assertEqual(data["draws_analyzed"], 1)
+            self.assertIn("LPDrawSystem", data["draws"])
+            self.assertNotIn("ThemeAcademic", data["draws"])
+            self.assertIn("ThemeAcademic", data["demo_draws"])
+            self.assertIn("## 2b. Demo Theme & Override", out_md.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
