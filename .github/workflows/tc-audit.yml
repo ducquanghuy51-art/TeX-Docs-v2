@@ -88,6 +88,7 @@ jobs:
           echo "Unpack OK: đủ core + 10 gói + driver."
       - name: Biên dịch 11 tài liệu kiểm định & render PNG 130 DPI
         run: |
+          set +e
           set -uo pipefail
           DEST="$RUNNER_TEMP/tc-unpacked"
           OUT="$RUNNER_TEMP/audit-out"
@@ -102,14 +103,15 @@ jobs:
             mkdir -p "$work"
             cp "$src" "$work/$stem.tex"
             echo "=== Compiling $stem ==="
-            (cd "$work" && pdflatex -interaction=nonstopmode "$stem.tex" > "$work/stdout.txt" 2>&1)
-            rc=$?
+            rc=0
+            (cd "$work" && pdflatex -interaction=nonstopmode "$stem.tex" > "$work/stdout.txt" 2>&1) || rc=$?
             echo "$rc" > "$OUT/$stem.exit"
+            [ -f "$work/stdout.txt" ] && cp "$work/stdout.txt" "$OUT/$stem.stdout.txt"
             [ -f "$work/$stem.log" ] && cp "$work/$stem.log" "$OUT/$stem.log"
             [ -f "$work/$stem.pdf" ] && cp "$work/$stem.pdf" "$OUT/$stem.pdf"
             if [ -f "$OUT/$stem.pdf" ]; then
               mkdir -p "$OUT/$stem"
-              pdftoppm -png -r 130 "$OUT/$stem.pdf" "$OUT/$stem/page"
+              pdftoppm -png -r 130 "$OUT/$stem.pdf" "$OUT/$stem/page" || echo "  WARN: pdftoppm failed for $stem"
             fi
             echo "  exit=$rc pdf=$(test -f "$OUT/$stem.pdf" && echo YES || echo NO)"
           done
