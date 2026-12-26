@@ -35,9 +35,9 @@ Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`
 | R2-02 | R1-16 | H | xong | style-rebuild | bb067d2f | Style thí điểm `olympiad-contest` (D10: `classic-wide`, `latin-modern`, tách gợi ý & lời giải, CI run `51875272871` xanh) |
 | R2-03 | R1-16 | H | xong | style-rebuild | d680b1e5 | Style thí điểm `cornell` (D14: `cornell-split`, `chapter-tabs`, `dots`, `BookCueLayout`/`Flashcard`/`WriteSpace`, CI run `51875865083` xanh) |
 | R2-04 | R2-01, R2-02, R2-03 | H | xong | style-rebuild | 39ff0ed7 | Đối chiếu 3 cực thí điểm, sửa khoảng cách/nhãn tiếng Việt/đệm khung, khóa khuôn `tsgen.py` 2.0 (CI run `51877232648` xanh toàn bộ `core` + 4 style) |
-| S-calculus-classic | R2-04 | H | chưa làm | | | Phụ lục D1 (`pagella`, `split-hero`, hình lề `fastfunc`) |
-| S-further-pure | R2-04 | H | chưa làm | | | Phụ lục D3 (`termes`, `chapter-tabs`, `giant-numeral`, `floating-badge`) |
-| S-pure-mathematics | R2-04 | H | chưa làm | | | Phụ lục D4 (`source-libertinus`, `top-band`, `\BookChecklist`) |
+| S-calculus-classic | R2-04 | H | xong | style-rebuild | 6e61575d | Phụ lục D1 (`pagella`, `split-hero`, `underlined`, CI run `51878977230` xanh) |
+| S-further-pure | R2-04 | H | xong | style-rebuild | 6e61575d | Phụ lục D3 (`termes`, `chapter-tabs`, `giant-numeral`, `floating-badge`, CI run `51878977230` xanh) |
+| S-pure-mathematics | R2-04 | H | xong | style-rebuild | 6e61575d | Phụ lục D4 (`source-libertinus`, `top-band`, `\BookChecklist`, CI run `51878977230` xanh) |
 | S-math-coursebook | R2-04 | H | chưa làm | | | Phụ lục D5 (`chapter_cycle` 3 màu đồng bộ biểu đồ `faststat`) |
 | S-math-lower-secondary | R2-04 | H | chưa làm | | | Phụ lục D6 (`schola-franklin` + `handwriting` tiếng Việt + `frame-border`) |
 | S-math-topics | R2-04 | H | chưa làm | | | Phụ lục D7 (`pagella-fira`, `chapter_cycle` 5 màu, lề & chỉ mục mật độ cao) |
