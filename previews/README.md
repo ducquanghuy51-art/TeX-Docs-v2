@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `main` (job `StatCompute-rest-latest`, sha `008c862`).
+Cập nhật từ nhánh `main` (job `SampleCompute-rest-latest`, sha `008c862`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
@@ -28,6 +28,8 @@ Cập nhật từ nhánh `main` (job `StatCompute-rest-latest`, sha `008c862`).
 - [main/FuncCompute/fastfunc.pdf](main/FuncCompute/fastfunc.pdf)
 - [main/GraphCompute/fastgraph-user.pdf](main/GraphCompute/fastgraph-user.pdf)
 - [main/GraphCompute/fastgraph.pdf](main/GraphCompute/fastgraph.pdf)
+- [main/SampleCompute/fastsample-user.pdf](main/SampleCompute/fastsample-user.pdf)
+- [main/SampleCompute/fastsample.pdf](main/SampleCompute/fastsample.pdf)
 - [main/SetCompute/fastset-user.pdf](main/SetCompute/fastset-user.pdf)
 - [main/SetCompute/fastset.pdf](main/SetCompute/fastset.pdf)
 - [main/StatCompute/faststat-user.pdf](main/StatCompute/faststat-user.pdf)
