@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `main` (job `SetCompute-rest-latest`, sha `008c862`).
+Cập nhật từ nhánh `main` (job `GraphCompute-rest-latest`, sha `008c862`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
@@ -26,6 +26,8 @@ Cập nhật từ nhánh `main` (job `SetCompute-rest-latest`, sha `008c862`).
 - [1_merge/core/tccore.pdf](1_merge/core/tccore.pdf)
 - [main/FuncCompute/fastfunc-user.pdf](main/FuncCompute/fastfunc-user.pdf)
 - [main/FuncCompute/fastfunc.pdf](main/FuncCompute/fastfunc.pdf)
+- [main/GraphCompute/fastgraph-user.pdf](main/GraphCompute/fastgraph-user.pdf)
+- [main/GraphCompute/fastgraph.pdf](main/GraphCompute/fastgraph.pdf)
 - [main/SetCompute/fastset-user.pdf](main/SetCompute/fastset-user.pdf)
 - [main/SetCompute/fastset.pdf](main/SetCompute/fastset.pdf)
 - [main/TrigCompute/fasttrig-user.pdf](main/TrigCompute/fasttrig-user.pdf)
