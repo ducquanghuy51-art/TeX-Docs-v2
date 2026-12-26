@@ -1,11 +1,7 @@
 status: failure
-sha: a68440c5c2e67c9533e669ca3ddfb2e132977d68
+sha: 59034736e0c20193e41cb88a757696d8f4d54d7e
 job: ts-highschool-vn-all-2025
 
-FAIL: matrix highschool-vn screen+color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `highschool-vn' on input line 610."], 'overfull': [], 'underfull': []}
-FAIL: matrix highschool-vn print+color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `highschool-vn' on input line 610."], 'overfull': [], 'underfull': []}
-FAIL: matrix highschool-vn screen+gray: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `highschool-vn' on input line 610."], 'overfull': [], 'underfull': []}
-FAIL: matrix highschool-vn screen+dark: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `highschool-vn' on input line 610."], 'overfull': [], 'underfull': []}
 FAIL: ua2 highschool-vn: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `highschool-vn' on input line 610."], 'overfull': [], 'underfull': []}
 pdf Info: reading namespace definitions tagpdf-ns-latex-book.def
 Package tagpdf Info: reading namespace definitions tagpdf-ns-latex.def
@@ -26,8 +22,5 @@ Package tagpdf Info: writing ClassMap
 Package tagpdf Info: writing NameSpaces
 Package tagpdf Info: writing StructElems
 Package tagpdf Info: writing Root
-FAIL: compute highschool-vn color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `highschool-vn' on input line 610."], 'overfull': [], 'underfull': []}
-FAIL: compute highschool-vn gray: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `highschool-vn' on input line 610."], 'overfull': [], 'underfull': []}
 FAIL: visual highschool-vn: FAIL: [T7] showcase-page-01.png: md5 43c28542d5383c66e06b532607e81086 not in ['60e45abcb475c536c323160be06a623e']
 
-FAIL: install highschool-vn: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `highschool-vn' on input line 610."], 'overfull': [], 'underfull': []}
