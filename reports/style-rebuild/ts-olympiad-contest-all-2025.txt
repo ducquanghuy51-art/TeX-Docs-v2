@@ -1,6 +1,5 @@
-status: failure
-sha: 0332ae097c038767e47caabc25da34eaf07ee85a
+status: success
+sha: d0f6a1f673db62f01f0058f64c5e15cb547bb0a8
 job: ts-olympiad-contest-all-2025
 
-FAIL: visual olympiad-contest: FAIL: [T7] showcase-page-02.png: md5 ce2d0ef1cc66359f174f52028c3577b0 not in ['bede08f724b9cccc9573741ba9ef9446', 'da30f21aa823b66e6bef04586c9b729c']
-
+full (olympiad-contest, all): OK
