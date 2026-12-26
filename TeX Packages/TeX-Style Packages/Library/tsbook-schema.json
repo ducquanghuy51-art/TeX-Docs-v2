@@ -94,6 +94,20 @@
         "secondary": "#0F6B63",
         "highlight": "#FEF6DC"
       }
+    },
+    {
+      "name": "calculus-modern",
+      "title_vi": "Giải tích Hiện đại",
+      "title_en": "Modern Calculus",
+      "category": "university-stem",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#0B5E96",
+        "secondary": "#A31D1D",
+        "highlight": "#FEF6DC"
+      }
     }
   ],
   "components": [

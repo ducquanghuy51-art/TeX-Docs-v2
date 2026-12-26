@@ -209,7 +209,7 @@ def project_color_hex(
             return "#1A202C"
         if role_hint == "surface.elevated":
             return "#222A3A"
-        if role_hint == "surface.highlight":
+        if role_hint == "surface.highlight" or role_hint.startswith("custom."):
             return _blend_hex(hex_str, "#1A202C", 0.18)
         if role_hint == "ink.primary":
             return "#F1F5F9"

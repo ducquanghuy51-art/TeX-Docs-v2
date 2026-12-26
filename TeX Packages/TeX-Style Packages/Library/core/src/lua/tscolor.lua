@@ -144,7 +144,8 @@ local DARK_MAP = {
 
 local function project_dark_rgb(hex_str, role)
   if DARK_MAP[role] then return M.parse_hex(DARK_MAP[role]) end
-  if role == "surface.highlight" then
+  if role == "surface.highlight"
+      or (type(role) == "string" and role:sub(1, 7) == "custom.") then
     return M.parse_hex(blend_hex(hex_str, "#1A202C", 0.18))
   end
   local r, g, b = M.parse_hex(hex_str)
