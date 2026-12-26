@@ -1,6 +1,5 @@
-status: failure
-sha: 0332ae097c038767e47caabc25da34eaf07ee85a
+status: success
+sha: d0f6a1f673db62f01f0058f64c5e15cb547bb0a8
 job: ts-cornell-all-2025
 
-FAIL: visual cornell: FAIL: [T7] showcase-page-01.png: md5 aed3dd0c3cf2361f4ed260e8a1f1bfee not in ['c46ecfa99e02dbfabd8ae3d47c44d5ad', 'c53c8764f794b993e1cc20933d81cc22']
-
+full (cornell, all): OK
