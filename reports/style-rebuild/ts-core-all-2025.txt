@@ -1,5 +1,5 @@
 status: failure
-sha: d0f6a1f673db62f01f0058f64c5e15cb547bb0a8
+sha: b17cfd141b512628998cd989b96fadf00426cdeb
 job: ts-core-all-2025
 
 FAIL: unit core (check -e luatex): exit 1
@@ -28,16 +28,12 @@ Running checks on
           --> failed
 
   floats-nav-01 (10/22)
-          --> failed
-
   frame-archetypes-01 (11/22)
   frame-break-01 (12/22)
   frame-nest-01 (13/22)
           --> failed
 
   headings-01 (14/22)
-          --> failed
-
   lang-fonts-01 (15/22)
           --> failed
 
@@ -59,9 +55,7 @@ Running checks on
   - ../build/test/contract-refs-01.luatex.diff
   - ../build/test/exam-score-01.luatex.diff
   - ../build/test/exercises-01.luatex.diff
-  - ../build/test/floats-nav-01.luatex.diff
   - ../build/test/frame-nest-01.luatex.diff
-  - ../build/test/headings-01.luatex.diff
   - ../build/test/lang-fonts-01.luatex.diff
   - ../build/test/margin-01.luatex.diff
 
