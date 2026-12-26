@@ -1,5 +1,5 @@
 status: failure
-sha: a68440c5c2e67c9533e669ca3ddfb2e132977d68
+sha: 59034736e0c20193e41cb88a757696d8f4d54d7e
 job: ts-physics-university-all-2025
 
 FAIL: unit physics-university (check -e luatex): exit 1
