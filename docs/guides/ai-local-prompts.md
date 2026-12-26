@@ -20,8 +20,8 @@ Hãy kéo repository https://github.com/ducquanghuy51-art/TeX-Docs-v2.git về t
 ```text
 Tại thư mục gốc repo TeX-Docs-v2 (<ĐƯỜNG_DẪN_REPO>), hãy build và đồng bộ toàn bộ gói TeX-Compute Library và TeX-Style Library vào `~/.fasttex/packages/`:
 1. Kiểm tra `node --version` và `l3build --version` (yêu cầu Node.js + TeX Live).
-2. Chạy `node scripts/sync-packages.mjs --build` để unpack cả TeX-Compute lẫn TeX-Style (`tsbook.cls`, `tsstyle-*.sty`, `fast*.sty`, `*.lua`) rồi đồng bộ vào `~/.fasttex/packages/`.
-3. Kiểm tra và báo lại rằng `~/.fasttex/packages/` đã có đủ: `tsbook.cls`, `tsstyle-cornell.sty` (và các `tsstyle-*.sty` khác), `fastfunc.sty`, `tccore.sty`, `tsframe.lua`.
+2. Chạy `node scripts/sync-packages.mjs --build` (script sẽ tự kiểm tra hậu đồng bộ và báo lỗi ngay nếu thiếu tệp cốt lõi).
+3. Báo lại số gói/tệp đã đồng bộ và xác nhận đủ `tsbook.cls`, `tsstyle-cornell.sty`, `tccore.sty`, `fastfunc.sty` trong `~/.fasttex/packages/`.
 Lưu ý: không sửa trực tiếp các tệp trong `TeX Editor/builtin_packages/`.
 ```
 
@@ -37,14 +37,19 @@ Hãy soạn tài liệu LaTeX mới tại <ĐƯỜNG_DẪN_TỆP.tex> theo yêu 
 - Tùy chọn thêm: lang=vi, paper=<a4|b5>, mode=<screen|print>, color=<color|gray|dark>, solutions=<inline|chapter-end|book-end|hide|teacher>
 - Chủ đề & nội dung: <chọn từ bảng Chủ đề gợi ý hoặc ghi ngắn gọn chủ đề, số câu/bài, phần cần tính toán/vẽ hình>
 
-QUY TẮC BẮT BUỘC (tiết kiệm token):
-1. Chỉ đọc `docs/ai-guides/INDEX.md` trước, sau đó chỉ mở đúng 1–2 tệp cần dùng trong `docs/ai-guides/` (`tex-style-core.md`, `tex-compute-core.md`, `compute/<pkg>.md`, `style-catalog.md`, hoặc khung mẫu `recipes/*.tex`).
+QUY TẮC BẮT BUỘC (tiết kiệm token & đảm bảo chính xác):
+1. Đọc `docs/ai-guides/INDEX.md` trước, sau đó mở đúng các tệp cần dùng:
+   - `tex-style-core.md` (khi dùng `tsbook`)
+   - `tex-compute-core.md` + đúng thẻ `compute/<pkg>.md` (nếu có tính toán/vẽ hình)
+   - `recipes/<mẫu>.tex` hoặc `style-catalog.md` (nếu cần đổi style)
 2. TUYỆT ĐỐI KHÔNG đọc mã nguồn `.dtx`, `.toml`, `testfiles/` hay tài liệu khác ngoài `docs/ai-guides/`.
-3. Dùng lớp `tsbook`, bắt buộc biên dịch 2 lượt bằng `lualatex` kèm `TEXINPUTS` và `LUAINPUTS` trỏ vào `~/.fasttex/packages`:
-   - PowerShell: `$p="$env:USERPROFILE\.fasttex\packages"; $env:TEXINPUTS=".;$p;"; $env:LUAINPUTS=".;$p;"; lualatex main.tex; lualatex main.tex`
-   - Bash/macOS/Linux: `TEXINPUTS=".:$HOME/.fasttex/packages:" LUAINPUTS=".:$HOME/.fasttex/packages:" lualatex main.tex` (chạy 2 lượt)
-4. Nếu báo thiếu `tsstyle-*.sty` hoặc `tsbook.cls`, hãy chạy `node scripts/sync-packages.mjs --build` tại thư mục gốc repo rồi biên dịch lại.
-5. Sau khi viết xong, báo lại: đường dẫn tệp `.tex`, danh sách gói đã dùng và kết quả biên dịch PDF.
+3. Nếu tài liệu có đồ thị/hình học/sơ đồ: BẮT BUỘC dùng gói `TeX-Compute` (`compute={func|geo|...}`); CẤM tự vẽ bằng `\begin{picture}` hoặc `\qbezier` tay.
+4. Dùng lớp `tsbook` và biên dịch 2 lượt bằng wrapper 1 lệnh từ thư mục gốc repo:
+   `node scripts/ts-compile.mjs <ĐƯỜNG_DẪN_TỆP.tex>`
+   (Nếu báo thiếu `tsbook.cls` hoặc `tsstyle-*.sty`, chạy `node scripts/sync-packages.mjs --build` trước.)
+5. Báo cáo cuối tách rõ 2 mục:
+   - (a) Biên dịch: exit code, số trang PDF, danh sách gói/style đã nạp.
+   - (b) Kiểm tra toán học & đồ thị: xác nhận đồ thị/kết quả được sinh từ gói `fast*` nào (hoặc kiểm tra trực quan PDF nếu có viewer/pdftoppm).
 ```
 
 ---

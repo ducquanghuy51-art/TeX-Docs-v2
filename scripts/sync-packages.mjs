@@ -126,8 +126,8 @@ function collectComputePackages(buildFirst, runGate) {
   return entries;
 }
 
-// The TeX-Style group comes from Library/ only: core/src and styles/*/src, installed flat.
-function collectStylePackages(buildFirst, includeTest, library) {
+// The TeX-Style group comes from Library/ only: core + styles/*, installed flat.
+function collectStylePackages(buildFirst, includeTest, library, stageDir = null) {
   const entries = [];
 
   for (const project of listProjects(library).projects) {
@@ -135,7 +135,15 @@ function collectStylePackages(buildFirst, includeTest, library) {
       console.log(`[build] Running l3build unpack in ${project.kind === 'core' ? 'core' : `styles/${project.name}`}...`);
       execSync('l3build unpack', { cwd: project.dir, stdio: 'inherit' });
     }
-    const files = installFiles(project);
+    let files = installFiles(project, library);
+    if (buildFirst && stageDir) {
+      fs.mkdirSync(stageDir, { recursive: true });
+      files = files.map((f) => {
+        const dst = path.join(stageDir, path.basename(f));
+        fs.copyFileSync(f, dst);
+        return dst;
+      });
+    }
     if (files.length > 0) {
       entries.push({
         name: project.kind === 'core' ? 'tsbook' : `tsstyle-${project.name}`,
@@ -195,80 +203,94 @@ function previouslyInstalled(dest) {
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
-  const computeEntries = collectComputePackages(args.build, args.gate);
-  const styleEntries = collectStylePackages(args.build, args.includeTest, args.library);
-  const allEntries = [...computeEntries, ...styleEntries];
+  const stageDir = args.build ? fs.mkdtempSync(path.join(os.tmpdir(), 'ts-sync-')) : null;
+  try {
+    const computeEntries = collectComputePackages(args.build, args.gate);
+    const styleEntries = collectStylePackages(args.build, args.includeTest, args.library, stageDir);
+    const allEntries = [...computeEntries, ...styleEntries];
 
-  const duplicates = findDuplicates(allEntries);
-  if (duplicates.length > 0) {
-    for (const [name, files] of duplicates) console.error(`[error] Duplicate file name "${name}": ${files.join(', ')}`);
-    process.exit(1);
-  }
+    const duplicates = findDuplicates(allEntries);
+    if (duplicates.length > 0) {
+      for (const [name, files] of duplicates) console.error(`[error] Duplicate file name "${name}": ${files.join(', ')}`);
+      process.exit(1);
+    }
 
-  let totalFiles = 0;
+    let totalFiles = 0;
 
-  if (!args.dryRun) {
-    fs.mkdirSync(args.dest, { recursive: true });
-  }
+    if (!args.dryRun) {
+      fs.mkdirSync(args.dest, { recursive: true });
+    }
 
-  const installed = new Set(allEntries.flatMap((e) => e.files.map((f) => path.basename(f).toLowerCase())));
-  for (const name of previouslyInstalled(args.dest)) {
-    const stale = path.join(args.dest, name);
-    if (installed.has(name.toLowerCase()) || !fs.existsSync(stale)) continue;
-    console.log(`${args.dryRun ? '[dry-run]' : '[remove]'} ${stale} (no longer part of any package)`);
-    if (!args.dryRun) fs.rmSync(stale);
-  }
+    const installed = new Set(allEntries.flatMap((e) => e.files.map((f) => path.basename(f).toLowerCase())));
+    for (const name of previouslyInstalled(args.dest)) {
+      const stale = path.join(args.dest, name);
+      if (installed.has(name.toLowerCase()) || !fs.existsSync(stale)) continue;
+      console.log(`${args.dryRun ? '[dry-run]' : '[remove]'} ${stale} (no longer part of any package)`);
+      if (!args.dryRun) fs.rmSync(stale);
+    }
 
-  const manifestPackages = [];
+    const manifestPackages = [];
 
-  for (const entry of allEntries) {
-    const copiedNames = [];
-    for (const srcFile of entry.files) {
-      const fileName = path.basename(srcFile);
-      copiedNames.push(fileName);
-      totalFiles++;
+    for (const entry of allEntries) {
+      const copiedNames = [];
+      for (const srcFile of entry.files) {
+        const fileName = path.basename(srcFile);
+        copiedNames.push(fileName);
+        totalFiles++;
 
-      const destFile = path.join(args.dest, fileName);
-      if (args.verbose || args.dryRun) {
-        console.log(`${args.dryRun ? '[dry-run]' : '[copy]'} ${entry.sourceDir}/${fileName} -> ${destFile}`);
-      }
-      if (!args.dryRun) {
-        fs.copyFileSync(srcFile, destFile);
-      }
-
-      const builtinMirror = path.join(ROOT_DIR, 'TeX Editor', 'builtin_packages', fileName);
-      if (args.syncBuiltin && fs.existsSync(builtinMirror)) {
-        console.log(`${args.dryRun ? '[dry-run]' : '[sync-builtin]'} ${entry.sourceDir}/${fileName} -> TeX Editor/builtin_packages/${fileName}`);
-        if (!args.dryRun) {
-          fs.copyFileSync(srcFile, builtinMirror);
+        const destFile = path.join(args.dest, fileName);
+        if (args.verbose || args.dryRun) {
+          console.log(`${args.dryRun ? '[dry-run]' : '[copy]'} ${entry.sourceDir}/${fileName} -> ${destFile}`);
         }
+        if (!args.dryRun) {
+          fs.copyFileSync(srcFile, destFile);
+        }
+
+        const builtinMirror = path.join(ROOT_DIR, 'TeX Editor', 'builtin_packages', fileName);
+        if (args.syncBuiltin && fs.existsSync(builtinMirror)) {
+          console.log(`${args.dryRun ? '[dry-run]' : '[sync-builtin]'} ${entry.sourceDir}/${fileName} -> TeX Editor/builtin_packages/${fileName}`);
+          if (!args.dryRun) {
+            fs.copyFileSync(srcFile, builtinMirror);
+          }
+        }
+      }
+
+      manifestPackages.push({
+        name: entry.name,
+        group: entry.group,
+        sourceDir: entry.sourceDir,
+        files: copiedNames,
+      });
+    }
+
+    const manifest = {
+      generatedAt: new Date().toISOString(),
+      workspaceRoot: ROOT_DIR,
+      destDir: args.dest,
+      packageCount: manifestPackages.length,
+      fileCount: totalFiles,
+      packages: manifestPackages,
+    };
+
+    if (!args.dryRun) {
+      fs.writeFileSync(path.join(args.dest, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+    }
+
+    if (args.build && !args.dryRun) {
+      const required = ['tsbook.cls', 'tsstyle-plain.sty', 'tsstyle-cornell.sty', 'tccore.sty', 'fastfunc.sty'];
+      const missing = required.filter((f) => !fs.existsSync(path.join(args.dest, f)));
+      if (missing.length > 0) {
+        console.error(`[error] Post-sync check failed! Missing core files in ${args.dest}: ${missing.join(', ')}`);
+        process.exit(1);
       }
     }
 
-    manifestPackages.push({
-      name: entry.name,
-      group: entry.group,
-      sourceDir: entry.sourceDir,
-      files: copiedNames,
-    });
+    console.log(
+      `\n${args.dryRun ? '[dry-run] Would sync' : '[done] Synced'} ${totalFiles} files from ${manifestPackages.length} packages into ${args.dest}`
+    );
+  } finally {
+    if (stageDir) fs.rmSync(stageDir, { recursive: true, force: true });
   }
-
-  const manifest = {
-    generatedAt: new Date().toISOString(),
-    workspaceRoot: ROOT_DIR,
-    destDir: args.dest,
-    packageCount: manifestPackages.length,
-    fileCount: totalFiles,
-    packages: manifestPackages,
-  };
-
-  if (!args.dryRun) {
-    fs.writeFileSync(path.join(args.dest, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-  }
-
-  console.log(
-    `\n${args.dryRun ? '[dry-run] Would sync' : '[done] Synced'} ${totalFiles} files from ${manifestPackages.length} packages into ${args.dest}`
-  );
 }
 
 main();

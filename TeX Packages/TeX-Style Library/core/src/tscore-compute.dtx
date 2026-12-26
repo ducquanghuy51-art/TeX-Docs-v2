@@ -29,7 +29,7 @@
       {
         \IfFileExists { fast#1.sty }
           {
-            \RequirePackage{fast#1}
+            \RequirePackage[draw]{fast#1}
             \clist_gput_right:Nn \g_@@_active_clist {#1}
           }
           { \ts_msg_error:nnn { missing-compute-package } { fast#1 } { } }

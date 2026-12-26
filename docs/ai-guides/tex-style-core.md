@@ -111,7 +111,7 @@
 \begin{BookTheorem}[title={Đỉnh parabol}, kind=theorem]
   Đồ thị $y=ax^2+bx+c$ ($a\neq 0$) có đỉnh $I\bigl(-\frac{b}{2a};-\frac{\Delta}{4a}\bigr)$.
 \end{BookTheorem}
-\begin{BookExercise}[points=2]
+\begin{BookExercise}[title={Bài 1 (2 điểm)}]
   Tìm đỉnh của parabol $y=x^2-2x+3$.
   \begin{BookSolution} Đỉnh là $I(1;2)$. \end{BookSolution}
 \end{BookExercise}

@@ -1,8 +1,0 @@
-%% tsbook-toc.sty -- L4: table of contents.
-\NeedsTeXFormat{LaTeX2e}[2023-11-01]
-\ProvidesExplPackage{tsbook-toc}{2026-12-19}{1.0.0}{Contents}
-\tsbook_implement:nn { contents }
-  {
-    \int_compare:nNnT \l_tsbook_lines_int > 0 { \setcounter { tocdepth } { \l_tsbook_lines_int } }
-    \tableofcontents
-  }

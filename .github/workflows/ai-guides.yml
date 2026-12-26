@@ -6,6 +6,9 @@ on:
       - "docs/ai-guides/**"
       - "scripts/gen-ai-guides.py"
       - "scripts/test_gen_ai_guides.py"
+      - "scripts/sync-packages.mjs"
+      - "scripts/style-lib.mjs"
+      - "scripts/ts-compile.mjs"
       - "TeX Packages/TeX-Compute Library/keys.toml"
       - "TeX Packages/TeX-Compute Library/*/package.toml"
       - "TeX Packages/TeX-Style Library/*.toml"
@@ -16,6 +19,9 @@ on:
       - "docs/ai-guides/**"
       - "scripts/gen-ai-guides.py"
       - "scripts/test_gen_ai_guides.py"
+      - "scripts/sync-packages.mjs"
+      - "scripts/style-lib.mjs"
+      - "scripts/ts-compile.mjs"
       - "TeX Packages/TeX-Compute Library/keys.toml"
       - "TeX Packages/TeX-Compute Library/*/package.toml"
       - "TeX Packages/TeX-Style Library/*.toml"
@@ -34,7 +40,68 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Kiểm tra Zero-Drift, ngân sách token và liên kết
+      - name: Kiểm tra Zero-Drift, ngân sách token, liên kết và cú pháp recipe
         run: python3 scripts/gen-ai-guides.py --check
       - name: Unit test gen-ai-guides.py
         run: python3 -m unittest scripts/test_gen_ai_guides.py -v
+
+  compile-recipes:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          version: latest
+          packages: |
+            scheme-basic
+            collection-latexrecommended
+            collection-fontsrecommended
+            collection-luatex
+            collection-mathscience
+            l3build
+            l3kernel
+            l3packages
+            xcolor
+            geometry
+            pgf
+            hyperref
+            bookmark
+            fontspec
+            microtype
+            enumitem
+            etoolbox
+            needspace
+            colortbl
+            booktabs
+            tabularx
+            multirow
+            graphics
+            amsmath
+            mathtools
+            amssymb
+            unicode-math
+            libertinus-fonts
+            libertinus-otf
+            tex-gyre
+            tex-gyre-math
+            fira
+            firamath
+            sourceserif
+            sourcesans
+            librefranklin
+            lm
+            lm-math
+      - name: Build & đồng bộ toàn bộ gói vào ~/.fasttex/packages
+        run: node scripts/sync-packages.mjs --build
+      - name: Biên dịch thử toàn bộ docs/ai-guides/recipes/*.tex (2 lượt LuaLaTeX)
+        run: |
+          set -euo pipefail
+          for f in docs/ai-guides/recipes/*.tex; do
+            echo "=== Compiling $f ==="
+            node scripts/ts-compile.mjs "$f"
+          done

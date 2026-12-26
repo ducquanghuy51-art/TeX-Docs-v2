@@ -260,12 +260,31 @@ def check_links(path: Path, errors: list[str]) -> None:
             errors.append(f"Link hỏng trong {path.relative_to(ROOT)}: {rel}")
 
 
+def check_recipes(path: Path, comps: dict, errors: list[str]) -> None:
+    if path.suffix != ".tex":
+        return
+    text = path.read_text(encoding="utf-8")
+    rel = path.relative_to(ROOT)
+    for m in re.finditer(r"\\(begin\{)?(Book[A-Za-z]+)\}?", text):
+        is_env = bool(m.group(1))
+        name = m.group(2)
+        if name not in comps:
+            errors.append(f"Lệnh không có trong components.toml tại {rel}: {m.group(0)}")
+            continue
+        form = comps[name].get("form", "")
+        if form == "env" and not is_env:
+            errors.append(f"Sai cú pháp tại {rel}: `{name}` là môi trường (`\\begin{{{name}}}`), không phải lệnh.")
+        elif form != "env" and is_env:
+            errors.append(f"Sai cú pháp tại {rel}: `{name}` là lệnh (`{form}`), không phải môi trường.")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Sinh và kiểm tra bộ hướng dẫn AI docs/ai-guides/.")
     parser.add_argument("--check", action="store_true", help="Chỉ kiểm tra Zero-Drift, ngân sách token và link.")
     args = parser.parse_args()
 
     errors: list[str] = []
+    comps = load_toml(STYLE_LIB / "components.toml").get("components", {})
 
     targets: list[tuple[Path, str]] = [
         (GUIDES_DIR / "tex-style-core.md", build_style_core_auto()),
@@ -278,7 +297,7 @@ def main() -> int:
     for path, block in targets:
         apply_auto_block(path, block, check=args.check, stale=errors)
 
-    # Kiểm tra ngân sách token và liên kết
+    # Kiểm tra ngân sách token, liên kết và cú pháp recipes
     if GUIDES_DIR.is_dir():
         for path in sorted(GUIDES_DIR.rglob("*")):
             if not path.is_file():
@@ -300,13 +319,15 @@ def main() -> int:
                 errors.append(f"Vượt ngân sách token: docs/ai-guides/{rel} ({toks} > {budget})")
             print(f"  {rel:34s} {toks:4d} tok" + (f" / {budget:4d}  [{status}]" if budget else ""))
             check_links(path, errors)
+            if rel.startswith("recipes/"):
+                check_recipes(path, comps, errors)
 
     if errors:
         print("\nLỖI:", file=sys.stderr)
         for e in errors:
             print(f"  - {e}", file=sys.stderr)
         return 1
-    print("\nĐẠT: Không lệch TOML, trong ngân sách token, liên kết hợp lệ.")
+    print("\nĐẠT: Không lệch TOML, trong ngân sách token, liên kết & recipe hợp lệ.")
     return 0
 
 
