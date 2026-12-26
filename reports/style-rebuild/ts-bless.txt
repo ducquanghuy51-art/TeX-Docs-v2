@@ -1,7 +1,21 @@
 status: success
-sha: c4a0b1910b39165d00c7cedf8412b249d7eef289
+sha: 94500d97a90cf61b14c8b2237e0f33a106d9c07c
 job: ts-bless
 
+=== IMAGES plain ===
+TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
+TeX Packages/TeX-Style Packages/Library/build/local/tsstyle-plain.sty
+TeX Packages/TeX-Style Packages/Library/build/unpacked/tsstyle-plain.sty
+tsvisual (plain): OK
+=== IMAGES calculus-modern ===
+TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
+TeX Packages/TeX-Style Packages/Library/build/local/tsstyle-plain.sty
+tsvisual (calculus-modern): OK
+=== IMAGES olympiad-contest ===
+TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
+TeX Packages/TeX-Style Packages/Library/build/local/tsstyle-plain.sty
+tsvisual (olympiad-contest): OK
 === IMAGES cornell ===
 TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
+TeX Packages/TeX-Style Packages/Library/build/local/tsstyle-plain.sty
 tsvisual (cornell): OK
