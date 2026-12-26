@@ -1,42 +1,10 @@
 status: failure
-sha: d0f6a1f673db62f01f0058f64c5e15cb547bb0a8
+sha: b17cfd141b512628998cd989b96fadf00426cdeb
 job: ts-physics-university-all-2025
 
-FAIL: matrix physics-university screen+color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix physics-university print+color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix physics-university screen+gray: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix physics-university screen+dark: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: ua2 physics-university: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
- tagpdf driver for luatex
-Lua module: tagpdf 2026-01-29 v0.99y tagpdf lua code
-Inserting `tagpdf.rewrite-softhyphen' in `pre_shaping_filter'.
-Inserting `tagpdf.rewrite-softhyphen' in `post_shaping_filter'.
-Inserting `tagpdf' in `linksplit'.) (/home/runner/work/_temp/setup-texlive-action/2025/texmf-dist/tex/latex/tagpdf/tagpdf-mc-code-lua.sty
-Package: tagpdf-mc-code-lua 2026-01-29 v0.99y tagpdf - mc code only for the luamode 
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-mathml.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-book.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-lab.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
-FAIL: compute physics-university color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: compute physics-university gray: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: visual physics-university:  immediate help type H <return>\use_none:n                                                
-                                                                                                                                                                                                                                              
-l.12 \ts_fonts_apply_preset:n { source-libertinus }
-                                                   
+FAIL: visual physics-university: FAIL: [T7] conformance-page-01.png: md5 33bcdb2cb5c19222ba9691a0cbed2d2c not in ['bc257d0ec5687b83460abd580ea80798']
+FAIL: [T7] conformance-page-02.png: md5 b6ce35b758c4e1bca30a32ec1532569e not in ['fe2bc28f388c3a25d68baa8bb9fa7ffa']
+FAIL: [T7] conformance-page-03.png: md5 e8b4afbdc0ff6d886ce796e5c12f0d10 not in ['ae2baf9b89dd142ab461cc3df6c73048']
+FAIL: [T7] conformance-page-04.png: md5 1e47bc8b85f0f7dc36341b1eaf393878 not in ['58ec92be09d6086cfb0fd4f4316b2fe0']
+FAIL: [T7] showcase-page-01.png: md5 7c53639a6cb63c9eec60fe32f4bc7c63 not in ['fe32ba3f9beaf3bd651d4062faae572f']
 
-Here is how much of LuaTeX's memory you used:
- 11079 strings out of 476076
- 100000,953878 words of node,token memory allocated
- 420 words of node memory still in use:
-   3 hlist, 1 rule, 1 dir, 3 kern, 1 glyph, 5 attribute, 52 glue_spec, 5 attribute_list, 2 if_stack, 1 write, 1 pdf_colorstack nodes
-   avail lists: 2:13,3:2,5:7,7:2,9:2
- 33407 multiletter control sequences out of 65536+600000
- 20 fonts using 1769711 bytes
- 104i,0n,124p,322b,261s stack positions out of 10000i,1000n,20000p,200000b,200000s
-!  ==> Fatal error occurred, no output PDF file produced!
-
-FAIL: install physics-university: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
