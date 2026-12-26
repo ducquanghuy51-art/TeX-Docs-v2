@@ -127,6 +127,8 @@ def check_package(pkg_root, categories=None, time_mode=False):
     manifest = load_package(pkg_root)
     name = manifest["name"]
     old_dir = OLD_ROOT / profile.OLD_DIR
+    if not old_dir.is_dir():
+        return [], [f"[T8] bỏ qua {pkg_root.name}: không có gói cũ tại {old_dir}"], {}
     old_env = tex_env(
         max_print_line="10000",
         TEXINPUTS=os.pathsep.join([".", f"{(old_dir / 'src').as_posix()}//", f"{(old_dir / 'drivers').as_posix()}//", ""]),
