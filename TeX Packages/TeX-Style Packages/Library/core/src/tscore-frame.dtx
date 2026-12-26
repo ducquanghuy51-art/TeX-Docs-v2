@@ -15,6 +15,7 @@
 
 \directlua{dofile(kpse.find_file("tsstate.lua")~or~"tsstate.lua")}
 \directlua{dofile(kpse.find_file("tsframe.lua")~or~"tsframe.lua")}
+\directlua{if~tsbook~and~tsbook.frame~then~tsbook.frame.register_callback()~end}
 
 \int_new:N \g_@@_depth_int
 \prop_new:N \g_@@_arch_prop
@@ -104,7 +105,12 @@
     }
     \tl_if_blank:nF {#2}
       {
-        \noindent\textbf{#2}\par\nopagebreak[4]
+        \noindent
+        \group_begin:
+          \ts_token_color_apply:n { accent.primary }
+          \textbf{#2}
+        \group_end:
+        \par\nopagebreak[4]
       }
   }
 

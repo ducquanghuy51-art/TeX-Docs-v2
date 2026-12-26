@@ -192,11 +192,14 @@ function M.choice_circle_stream(filled, fg_op, bg_op)
   return string.format("q %s 0.7 w %s S Q", fg_op or "", c)
 end
 
+local callback_registered = false
+
 function M.on_pre_output(head)
   ensure_attrs()
   if not head or not ATTR_OUTER or not node then return head end
   local cur = head
   local seen_ids = {}
+  local glue_id = node.id and node.id("glue") or 12
   while cur do
     local id = node.has_attribute(cur, ATTR_OUTER)
     if id and registry[id] and not seen_ids[id] then
@@ -204,9 +207,28 @@ function M.on_pre_output(head)
       local rec = registry[id]
       local state = rec.seen_first and "last" or "single"
       rec.seen_first = true
-      local w_bp = (cur.width or 0) * SP_TO_BP
-      local h_bp = ((cur.height or 0) + (cur.depth or 0)) * SP_TO_BP
+      local w_sp = cur.width or 0
+      local h_sp = 0
+      if cur.id == glue_id then
+        h_sp = cur.width or 0
+      else
+        h_sp = (cur.height or 0) + (cur.depth or 0)
+      end
+      local p = cur.next
+      while p and node.has_attribute(p, ATTR_OUTER) == id do
+        if p.id == glue_id then
+          h_sp = h_sp + (p.width or 0)
+        else
+          h_sp = h_sp + (p.height or 0) + (p.depth or 0)
+          if (p.width or 0) > w_sp then w_sp = p.width end
+        end
+        p = p.next
+      end
+      local w_bp = w_sp * SP_TO_BP
+      local h_bp = h_sp * SP_TO_BP
+      if w_bp <= 0 then w_bp = (tex and tex.hsize or 0) * SP_TO_BP end
       if w_bp <= 0 then w_bp = 100 end
+      if h_bp < 12 then h_bp = 12 end
       local stream = M.build_pdf_stream(rec, 0, -h_bp, w_bp, 0, state)
       local lit = node.new("whatsit", "pdf_literal")
       lit.data = stream
@@ -219,8 +241,10 @@ function M.on_pre_output(head)
 end
 
 function M.register_callback()
+  if callback_registered then return end
   if luatexbase and luatexbase.add_to_callback then
     luatexbase.add_to_callback("pre_output_filter", M.on_pre_output, "tsbook.frame")
+    callback_registered = true
   end
 end
 
