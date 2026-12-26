@@ -1,0 +1,11 @@
+status: failure
+sha: 848e58af94f9b9fd60cc5aa9a8b626bf205f4b89
+job: fast
+
+tầng nhanh: 5 lỗi, 11 gói
+[S6] core/src/tccore-command.dtx: 620 dòng mã > 600
+[S7] FuncCompute/src/fastfunc-function.dtx:133: dòng dài 88 > 80
+[S7] FuncCompute/src/fastfunc-function.dtx:134: dòng dài 88 > 80
+[S7] FuncCompute/src/fastfunc-function.dtx:138: dòng dài 88 > 80
+[S7] FuncCompute/src/fastfunc-function.dtx:139: dòng dài 88 > 80
+HỎNG: 5 lỗi
