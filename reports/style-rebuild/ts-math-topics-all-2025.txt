@@ -1,11 +1,7 @@
 status: failure
-sha: a68440c5c2e67c9533e669ca3ddfb2e132977d68
+sha: 59034736e0c20193e41cb88a757696d8f4d54d7e
 job: ts-math-topics-all-2025
 
-FAIL: matrix math-topics screen+color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
-FAIL: matrix math-topics print+color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
-FAIL: matrix math-topics screen+gray: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
-FAIL: matrix math-topics screen+dark: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
 FAIL: ua2 math-topics: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
 pdf Info: reading namespace definitions tagpdf-ns-latex-book.def
 Package tagpdf Info: reading namespace definitions tagpdf-ns-latex.def
@@ -26,8 +22,5 @@ Package tagpdf Info: writing ClassMap
 Package tagpdf Info: writing NameSpaces
 Package tagpdf Info: writing StructElems
 Package tagpdf Info: writing Root
-FAIL: compute math-topics color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
-FAIL: compute math-topics gray: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
 FAIL: visual math-topics: FAIL: [T7] showcase-page-01.png: md5 9fe1dc9c83682d8d2692512f6894cbfa not in ['f521ea4dcca90459981460462e6c5a28']
 
-FAIL: install math-topics: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
