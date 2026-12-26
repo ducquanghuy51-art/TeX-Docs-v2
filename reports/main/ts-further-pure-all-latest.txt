@@ -1,0 +1,5 @@
+status: success
+sha: 008c862901c206350a09ae53ef34f614d8ad0e6c
+job: ts-further-pure-all-latest
+
+full (further-pure, all): OK
