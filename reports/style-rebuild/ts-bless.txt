@@ -1,10 +1,7 @@
 status: success
-sha: 872f589cb66e77a676016a6c31ec92d6c710e2ad
+sha: bb067d2f96f9ea82218121ec6ea2d1f4b54abd2c
 job: ts-bless
 
-=== IMAGES olympiad-contest ===
-TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
-tsvisual (olympiad-contest): OK
 === IMAGES cornell ===
 TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
 FAIL: [T7] cornell/showcase: default compile failed (rc=1)
@@ -16,25 +13,25 @@ Package microtype Info: Loading generic protrusion settings for font family
 Lua-only attribute ts_frame_outer = 4
 Lua-only attribute ts_frame_inner = 5
 
-! LaTeX Error: Environment BookWarning undefined.
+! Package tsbook Error: Unknown key '\l_keys_key_str ' on component
+(tsbook)                'BookWriteSpace'.
 
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ->\errmessage  LaTeX Error: Environment BookWarning undefined.
+Type <return> to continue.
+ ->\tex_errmessage:D  Package tsbook Error: Unknown key '\l_keys_key_str ' on component
+(tsbook)                'BookWriteSpace'.
 
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help\@err@                                                                   
-                                                                                                                                                                                                                                       
-l.33 \begin{BookWarning}
-                        
+Type <return> to continue\use_none:n                                                
+                                                                                                                                                                                                                       
+l.43 \BookWriteSpace[lines=4, style=dots]
+                                         
 
 Here is how much of LuaTeX's memory you used:
- 19396 strings out of 475423
+ 19398 strings out of 475423
  125240,1144653 words of node,token memory allocated
- 6316 words of node memory still in use:
-   57 hlist, 6 vlist, 5 rule, 6 disc, 20 local_par, 1 dir, 4 math, 214 glue, 58 kern, 32 penalty, 6 margin_kern, 387 glyph, 124 attribute, 54 glue_spec, 94 attribute_list, 1 write, 1 pdf_dest, 21 pdf_colorstack nodes
-   avail lists: 1:1,2:1,3:27,4:1,5:5,8:34,10:7
- 42220 multiletter control sequences out of 65536+600000
+ 9847 words of node memory still in use:
+   95 hlist, 7 vlist, 5 rule, 5 disc, 32 local_par, 1 dir, 20 math, 352 glue, 96 kern, 56 penalty, 9 margin_kern, 577 glyph, 250 attribute, 55 glue_spec, 164 attribute_list, 1 write, 1 pdf_dest, 31 pdf_colorstack nodes
+   avail lists: 1:1,2:3,3:14,4:1,5:4,8:34,10:7,11:2
+ 42222 multiletter control sequences out of 65536+600000
  56 fonts using 19716847 bytes
  103i,4n,125p,999b,274s stack positions out of 10000i,1000n,20000p,200000b,200000s
 !  ==> Fatal error occurred, no output PDF file produced!
