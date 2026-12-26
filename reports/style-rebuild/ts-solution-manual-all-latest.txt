@@ -1,4 +1,5 @@
-status: cancelled
+status: failure
 sha: f8a6951cda0462f3d1b333532c08568e578486f5
 job: ts-solution-manual-all-latest
 
+FAIL: install solution-manual: rc=0 issues={'errors': [], 'warnings': ['Missing character: There is no ố (U+1ED1) in font [FiraMono-Regular.otf]:mode=node;script=latn;language=dflt;!', 'Missing character: There is no ố (U+1ED1) in font [FiraMono-Regular.otf]:mode=node;script=latn;language=dflt;!', 'Missing character: There is no ố (U+1ED1) in font [FiraMono-Regular.otf]:mode=node;script=latn;language=dflt;!'], 'overfull': [], 'underfull': []}
