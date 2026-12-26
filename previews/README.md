@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `chore_move-ts-library` (job `StatCompute-rest-latest`, sha `5552896`).
+Cập nhật từ nhánh `main` (job `GeoCompute-rest-latest`, sha `903d8c7`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
