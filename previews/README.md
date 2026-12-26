@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `style-rebuild` (job `TrigCompute-rest-latest`, sha `4d1aaf3`).
+Cập nhật từ nhánh `style-rebuild` (job `SampleCompute-rest-latest`, sha `4d1aaf3`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
@@ -22,6 +22,8 @@ Cập nhật từ nhánh `style-rebuild` (job `TrigCompute-rest-latest`, sha `4d
 - [1_merge/TrigCompute/fasttrig.pdf](1_merge/TrigCompute/fasttrig.pdf)
 - [1_merge/core/tccore-user.pdf](1_merge/core/tccore-user.pdf)
 - [1_merge/core/tccore.pdf](1_merge/core/tccore.pdf)
+- [style-rebuild/SampleCompute/fastsample-user.pdf](style-rebuild/SampleCompute/fastsample-user.pdf)
+- [style-rebuild/SampleCompute/fastsample.pdf](style-rebuild/SampleCompute/fastsample.pdf)
 - [style-rebuild/TrigCompute/fasttrig-user.pdf](style-rebuild/TrigCompute/fasttrig-user.pdf)
 - [style-rebuild/TrigCompute/fasttrig.pdf](style-rebuild/TrigCompute/fasttrig.pdf)
 - [style-v1-ref/FuncCompute/fastfunc-user.pdf](style-v1-ref/FuncCompute/fastfunc-user.pdf)
