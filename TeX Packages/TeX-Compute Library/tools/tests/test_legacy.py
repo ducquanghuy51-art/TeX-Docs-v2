@@ -46,6 +46,21 @@ class LegacyTest(unittest.TestCase):
             mod = legacy.load_profile(pkg)
             self.assertEqual(mod.OLD_DIR, "SampleCompute")
 
+    def test_check_package_skips_when_old_dir_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pkg = Path(tmp) / "SampleCompute"
+            (pkg / "oracle").mkdir(parents=True)
+            (pkg / "package.toml").write_text('name = "fastsample"\n', encoding="utf-8")
+            (pkg / "oracle" / "legacy.py").write_text(
+                'OLD_DIR = "MissingLegacyPkg"\nOLD_PREAMBLE = ""\nSEED = 1\nKNOWN = {}\nCATEGORIES = {}\n',
+                encoding="utf-8",
+            )
+            errors, explained, timings = legacy.check_package(pkg)
+            self.assertEqual(errors, [])
+            self.assertEqual(timings, {})
+            self.assertEqual(len(explained), 1)
+            self.assertIn("bỏ qua SampleCompute", explained[0])
+
 
 if __name__ == "__main__":
     unittest.main()
