@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `fix_tc-legacy-skip` (job `GeoCompute-rest-latest`, sha `c04b5dd`).
+Cập nhật từ nhánh `main` (job `ProbCompute-rest-latest`, sha `008c862`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
@@ -30,6 +30,8 @@ Cập nhật từ nhánh `fix_tc-legacy-skip` (job `GeoCompute-rest-latest`, sha
 - [main/FuncCompute/fastfunc.pdf](main/FuncCompute/fastfunc.pdf)
 - [main/GraphCompute/fastgraph-user.pdf](main/GraphCompute/fastgraph-user.pdf)
 - [main/GraphCompute/fastgraph.pdf](main/GraphCompute/fastgraph.pdf)
+- [main/ProbCompute/fastprob-user.pdf](main/ProbCompute/fastprob-user.pdf)
+- [main/ProbCompute/fastprob.pdf](main/ProbCompute/fastprob.pdf)
 - [main/SampleCompute/fastsample-user.pdf](main/SampleCompute/fastsample-user.pdf)
 - [main/SampleCompute/fastsample.pdf](main/SampleCompute/fastsample.pdf)
 - [main/SetCompute/fastset-user.pdf](main/SetCompute/fastset-user.pdf)
