@@ -1,0 +1,62 @@
+status: failure
+sha: 4d1aaf3929d151910921404b80abdbcb384a780d
+job: ProbCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  ProbCompute: l3build doc
+  ProbCompute: l3build ctan
+  ProbCompute: cài sạch
+  ProbCompute: oracle classical --self-test
+  ProbCompute: oracle count --self-test
+  ProbCompute: oracle distribution --self-test
+  ProbCompute: oracle events --self-test
+  ProbCompute: oracle incexc --self-test
+  ProbCompute: oracle newton --self-test
+  ProbCompute: oracle rv --self-test
+  ProbCompute: oracle table --self-test
+  ProbCompute: oracle tree --self-test
+  ProbCompute: oracle urn --self-test
+  ProbCompute: oracle.py
+  ProbCompute: images.py
+  ProbCompute: legacy.py
+[legacy] ProbCompute: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs-v2/TeX-Docs-v2/TeX Packages/TeX-Compute Library/tools/legacy.py ProbCompute` trả mã 1
+Traceback (most recent call last):
+  File "/home/runner/work/TeX-Docs-v2/TeX-Docs-v2/TeX Packages/TeX-Compute Library/tools/legacy.py", line 197, in <module>
+    main()
+  File "/home/runner/work/TeX-Docs-v2/TeX-Docs-v2/TeX Packages/TeX-Compute Library/tools/legacy.py", line 183, in main
+    errors, explained, timings = check_package(root, categories=cats, time_mode=args.time)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs-v2/TeX-Docs-v2/TeX Packages/TeX-Compute Library/tools/legacy.py", line 154, in check_package
+    old_log = compile_tex(Path(tmp), old_src, old_env, engine="pdflatex")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs-v2/TeX-Docs-v2/TeX Packages/TeX-Compute Library/tools/texrun.py", line 52, in compile_tex
+    run([*command, "job.tex"], work, env, timeout=timeout)
+  File "/home/runner/work/TeX-Docs-v2/TeX-Docs-v2/TeX Packages/TeX-Compute Library/tools/texrun.py", line 43, in run
+    raise RuntimeError(f"`{' '.join(map(str, command))}` trả mã {done.returncode}\n{output[-3000:]}")
+RuntimeError: `pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./job.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo))
+
+! LaTeX Error: File `fastprob.sty' not found.
+
+Type X to quit or <RETURN> to proceed,
+or enter new name. (Default extension: sty)
+
+Enter file name: 
+! Emergency stop.
+<read *> 
+         
+l.3 \begin
+          {document}^^M
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on job.log.
+
+
+HỎNG: 1 lỗi
