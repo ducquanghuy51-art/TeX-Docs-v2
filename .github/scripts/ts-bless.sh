@@ -8,7 +8,7 @@ set -eu
 line="$(printf '%s' "$MESSAGE" | grep -o '\[bless [A-Za-z0-9 _,.-]*\]' | head -1 | tr -d '[]')"
 [ -n "$line" ] || exit 0
 read -r _ mode targets names <<<"$line"
-lib="TeX Packages/TeX-Style Packages/Library"
+lib="TeX Packages/TeX-Style Library"
 mkdir -p "${RUNNER_TEMP}/bless"
 
 IFS=',' read -ra target_list <<<"$targets"

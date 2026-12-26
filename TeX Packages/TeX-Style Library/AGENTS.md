@@ -1,8 +1,8 @@
 # Quy tắc `TeX-Style Library` (`tsbook` v2)
 
-- Đặc tả kiến trúc bất biến: [`docs/design/design-002_tex-style-library.md`](../../../docs/design/design-002_tex-style-library.md).
-- Kế hoạch thi công: [`docs/plans/plan-012_tex-style-rebuild.md`](../../../docs/plans/plan-012_tex-style-rebuild.md).
-- Tiến độ duy nhất: [`docs/plans/plan-012/status.md`](../../../docs/plans/plan-012/status.md).
+- Đặc tả kiến trúc bất biến: [`docs/design/design-002_tex-style-library.md`](../../docs/design/design-002_tex-style-library.md).
+- Kế hoạch thi công: [`docs/plans/plan-012_tex-style-rebuild.md`](../../docs/plans/plan-012_tex-style-rebuild.md).
+- Tiến độ duy nhất: [`docs/plans/plan-012/status.md`](../../docs/plans/plan-012/status.md).
 
 ## Luật làm việc
 1. Chỉ dùng `LuaLaTeX` và `expl3` thuần khiết (cấm `\ExplSyntaxOff`, `\def`, `\let`, `\newcommand`).

@@ -1,4 +1,4 @@
-# TeX Packages/TeX-Style Packages/Library/tokens.toml
+# TeX Packages/TeX-Style Library/tokens.toml
 [tokens."surface.canvas"]
 type = "color"
 default = "#FFFFFF"

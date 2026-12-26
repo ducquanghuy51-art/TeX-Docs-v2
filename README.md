@@ -1,6 +1,6 @@
 # TeX Docs Workspace
 
-Không gian làm việc hợp nhất quản lý chung **TeX Editor (FastTeX)** và hệ sinh thái **TeX Packages** (`TeX-Compute Packages` & `TeX-Style Packages`), giúp phát triển song song, đồng bộ gói nhanh và kiểm thử liên thông thuận tiện.
+Không gian làm việc hợp nhất quản lý chung **TeX Editor (FastTeX)** và hệ sinh thái **TeX Packages** (`TeX-Compute Library` & `TeX-Style Library`), giúp phát triển song song, đồng bộ gói nhanh và kiểm thử liên thông thuận tiện.
 
 ---
 
@@ -8,9 +8,9 @@ Không gian làm việc hợp nhất quản lý chung **TeX Editor (FastTeX)** v
 
 | Thành phần | Đường dẫn | Vai trò |
 | :--- | :--- | :--- |
-| **TeX Editor (FastTeX)** | [`TeX Editor/`](TeX%20Editor/README.md) | Trình soạn thảo LaTeX (Tauri + Rust `fasttex-daemon` + React UI). Repo Git riêng (`main`). |
-| **TeX-Compute Packages** | [`TeX Packages/TeX-Compute Packages/`](TeX%20Packages/TeX-Compute%20Packages/AGENTS.md) | 9 gói tính toán toán học LaTeX3 (`FuncCompute`, `GeoCompute`, `GraphCompute`, `LinAlgCompute`, `ProbCompute`, `SeqCompute`, `SetCompute`, `StatCompute`, `TrigCompute`) + `TeXAtlas`. Repo Git + submodules. |
-| **TeX-Style Packages** | [`TeX Packages/TeX-Style Packages/`](TeX%20Packages/TeX-Style%20Packages/Book/AI_PROJECT_STRUCTURE_GUIDE.md) | Hệ gói trình bày sách/tài liệu (`Book/`) và gói thử nghiệm (`Test/Test_Audino/`). |
+| **TeX Editor (FastTeX)** | [`TeX Editor/`](TeX%20Editor/README.md) | Trình soạn thảo LaTeX (Tauri + Rust `fasttex-daemon` + React UI). |
+| **TeX-Compute Library** | [`TeX Packages/TeX-Compute Library/`](TeX%20Packages/TeX-Compute%20Library/AGENTS.md) | Thư viện tính toán toán học LaTeX3 (`tccore` + các gói `FuncCompute`, `GeoCompute`, `GraphCompute`, `LinAlgCompute`, `ProbCompute`, `SeqCompute`, `SetCompute`, `StatCompute`, `TrigCompute`, `SampleCompute`). |
+| **TeX-Style Library** | [`TeX Packages/TeX-Style Library/`](TeX%20Packages/TeX-Style%20Library/AGENTS.md) | Thư viện trình bày sách/tài liệu `tsbook` v2 (`core/` + 15 style). |
 | **Workspace Scripts** | [`scripts/`](scripts/) | Script đồng bộ gói sang `~/.fasttex/packages` và điều phối dev/test chung. |
 | **Tài liệu Kiến trúc** | [`docs/plans/`](docs/plans/plan-001_workspace-architecture.md) | Kế hoạch kiến trúc & lộ trình tích hợp giữa Editor và Packages. |
 
@@ -19,7 +19,7 @@ Không gian làm việc hợp nhất quản lý chung **TeX Editor (FastTeX)** v
 ## Bắt đầu nhanh
 
 ### 1. Mở Workspace trong VS Code / Antigravity
-Mở tệp [`tex-docs.code-workspace`](.vscode/tex-docs.code-workspace) để làm việc với cả 4 thư mục (`TeX Docs (Root)`, `TeX Editor`, `TeX-Compute Packages`, `TeX-Style Packages`) cùng cấu hình tasks tích hợp sẵn.
+Mở tệp [`tex-docs.code-workspace`](.vscode/tex-docs.code-workspace) để làm việc với cả 4 thư mục (`TeX Docs (Root)`, `TeX Editor`, `TeX-Compute Library`, `TeX-Style Library`) cùng cấu hình tasks tích hợp sẵn.
 
 ### 2. Đồng bộ gói từ `TeX Packages` sang `TeX Editor`
 `TeX Editor` tự động ưu tiên tìm gói trong `~/.fasttex/packages` (thông qua `TEXINPUTS`). Chạy lệnh sau tại thư mục gốc `TeX Docs`:

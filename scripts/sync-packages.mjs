@@ -57,7 +57,7 @@ function parseArgs(argv) {
   --release       Shorthand for --gate --build --sync-builtin
   --include-test  Include TeX-Style Packages/Test/* packages
   --sync-builtin  Update matching files in TeX Editor/builtin_packages/ from TeX Packages
-  --library <dir> TeX-Style library to install (default: TeX-Style Packages/Library)
+  --library <dir> TeX-Style library to install (default: TeX-Style Library)
   --dest <dir>    Target directory (default: ~/.fasttex/packages)
   --verbose, -v   Print every copied file`);
       process.exit(0);

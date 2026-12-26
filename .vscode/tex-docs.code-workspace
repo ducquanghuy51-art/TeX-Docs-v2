@@ -13,8 +13,8 @@
       "path": "../TeX Packages/TeX-Compute Packages"
     },
     {
-      "name": "TeX-Style Packages",
-      "path": "../TeX Packages/TeX-Style Packages"
+      "name": "TeX-Style Library",
+      "path": "../TeX Packages/TeX-Style Library"
     }
   ],
   "settings": {
