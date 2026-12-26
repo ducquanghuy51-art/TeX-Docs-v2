@@ -38,7 +38,7 @@ Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`
 | S-calculus-classic | R2-04 | H | xong | style-rebuild | 6e61575d | Phụ lục D1 (`pagella`, `split-hero`, `underlined`, CI run `51878977230` xanh) |
 | S-further-pure | R2-04 | H | xong | style-rebuild | 6e61575d | Phụ lục D3 (`termes`, `chapter-tabs`, `giant-numeral`, `floating-badge`, CI run `51878977230` xanh) |
 | S-pure-mathematics | R2-04 | H | xong | style-rebuild | 6e61575d | Phụ lục D4 (`source-libertinus`, `top-band`, `\BookChecklist`, CI run `51878977230` xanh) |
-| S-math-coursebook | R2-04 | H | chưa làm | | | Phụ lục D5 (`chapter_cycle` 3 màu đồng bộ biểu đồ `faststat`) |
+| S-math-coursebook | R2-04 | H | xong | style-rebuild | 90cc38c3 | Phụ lục D5 (`chapter_cycle` 3 màu, `pill-frame`, `split-banner`, `numbered-rail`, sửa `PROBE_SETUP`, CI run `51879968690` xanh) |
 | S-math-lower-secondary | R2-04 | H | chưa làm | | | Phụ lục D6 (`schola-franklin` + `handwriting` tiếng Việt + `frame-border`) |
 | S-math-topics | R2-04 | H | chưa làm | | | Phụ lục D7 (`pagella-fira`, `chapter_cycle` 5 màu, lề & chỉ mục mật độ cao) |
 | S-highschool-vn | R2-04 | H | chưa làm | | | Phụ lục D8 (`part=top-banner` PDF/UA-2, đề chuẩn 3 phần, `\BookAnswerSheet`) |
