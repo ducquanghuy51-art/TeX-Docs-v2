@@ -1,0 +1,19 @@
+% Recipe 6: Kết hợp tsbook + TeX-Compute (fastfunc) vẽ đồ thị parabol chuẩn toán học
+% Biên dịch: node scripts/ts-compile.mjs func-plot.tex
+\documentclass[style=cornell, lang=vi, paper=a4, mode=screen, compute={func}]{tsbook}
+\BookSetup{title={Khảo sát hàm số bậc hai}, author={Tài liệu mẫu}}
+\begin{document}
+\BookChapter{Đồ thị parabol $y=(x-1)^2-4$}
+\begin{BookCueLayout}
+  \BookCue{Phân tích}
+  Với $f(x)=(x-1)^2-4=x^2-2x-3$, ta có $a=1>0$ (mở lên), đỉnh $I(1;-4)$, trục đối xứng $x=1$.
+\end{BookCueLayout}
+\CalcSolveFunction{id=f1, expr={(x-1)^2-4}, range-spec={[-2,4]}}
+Nghiệm thực: $\CalcPrint{from=f1.roots}$ · Cực trị: $\CalcPrint{from=f1.extrema}$.
+\begin{center}
+  \CalcDrawFunction{id=f1}
+\end{center}
+\begin{BookSummary}
+  Luôn dùng \texttt{compute=\{func\}} và \texttt{\textbackslash CalcDrawFunction} thay vì tự vẽ Bézier tay.
+\end{BookSummary}
+\end{document}

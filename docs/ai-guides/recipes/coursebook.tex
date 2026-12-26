@@ -1,4 +1,4 @@
-% Recipe 1: Sách giáo khoa / Giáo trình phổ thông (biên dịch: lualatex)
+% Recipe 2: Sách giáo khoa / Giáo trình phổ thông (biên dịch: node scripts/ts-compile.mjs coursebook.tex)
 \documentclass[style=math-coursebook, lang=vi, paper=b5, mode=screen, solutions=inline]{tsbook}
 \BookSetup{title={Đại số 10}, author={Nhóm Toán}}
 \begin{document}
@@ -16,5 +16,7 @@
   \begin{BookSolution} Ta có $x_I=1$, $y_I=2$, suy ra $I(1;2)$. \end{BookSolution}
 \end{BookExample}
 \BookNote[kind=tip]{Nếu $a>0$, parabol đạt giá trị nhỏ nhất tại đỉnh.}
-\BookSummary{Ghi nhớ công thức đỉnh $I(-b/2a; -\Delta/4a)$ và hướng bề lõm theo dấu $a$.}
+\begin{BookSummary}
+  Ghi nhớ công thức đỉnh $I(-b/2a; -\Delta/4a)$ và hướng bề lõm theo dấu $a$.
+\end{BookSummary}
 \end{document}

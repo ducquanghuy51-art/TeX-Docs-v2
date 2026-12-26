@@ -40,21 +40,32 @@ export function listProjects(library = DEFAULT_LIBRARY) {
   return { projects, planned };
 }
 
-/** Files a project installs: runtime files of src/ (plus build/unpacked, build/local) and src/assets/. */
-export function installFiles(project) {
+function belongsToProject(base, project) {
+  const lower = base.toLowerCase();
+  if (project.kind === 'core') {
+    return lower === 'tsbook.cls' || /^tscore-.*\.sty$/.test(lower) || lower.endsWith('.lua');
+  }
+  return lower === `tsstyle-${project.name.toLowerCase()}.sty`;
+}
+
+/** Files a project installs: runtime files from project or shared library build/unpacked, build/local, and src/. */
+export function installFiles(project, library = DEFAULT_LIBRARY) {
   const src = path.join(project.dir, 'src');
   const assets = path.join(src, 'assets') + path.sep;
   const seen = new Set();
   const out = [];
   const roots = [
-    path.join(project.dir, 'build', 'unpacked'),
-    path.join(project.dir, 'build', 'local'),
-    src,
+    { dir: path.join(project.dir, 'build', 'unpacked'), shared: false },
+    { dir: path.join(project.dir, 'build', 'local'), shared: false },
+    { dir: path.join(library, 'build', 'unpacked'), shared: true },
+    { dir: path.join(library, 'build', 'local'), shared: true },
+    { dir: src, shared: false },
   ];
-  for (const root of roots) {
-    for (const f of walk(root)) {
+  for (const { dir, shared } of roots) {
+    for (const f of walk(dir)) {
       const base = path.basename(f);
-      if (!(isRuntimeFile(base) || f.startsWith(assets))) continue;
+      const isAsset = f.startsWith(assets);
+      if (!(isAsset || (isRuntimeFile(base) && (!shared || belongsToProject(base, project))))) continue;
       if (seen.has(base.toLowerCase())) continue;
       seen.add(base.toLowerCase());
       out.push(f);

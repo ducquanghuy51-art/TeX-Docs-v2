@@ -8,24 +8,13 @@
     45
   ],
   "packages": [
-    "tsbook-a11y.sty",
-    "tsbook-api.sty",
-    "tsbook-boxes.sty",
-    "tsbook-compute.sty",
-    "tsbook-exercises.sty",
-    "tsbook-floats.sty",
-    "tsbook-fonts.sty",
-    "tsbook-frontmatter.sty",
-    "tsbook-headings.sty",
-    "tsbook-index.sty",
-    "tsbook-lang.sty",
-    "tsbook-layout.sty",
-    "tsbook-margin.lua",
-    "tsbook-margin.sty",
-    "tsbook-math.sty",
-    "tsbook-toc.sty",
-    "tsbook-tokens.sty",
     "tsbook.cls",
-    "tsstyle-olympiad-contest.sty"
+    "tsstyle-olympiad-contest.sty",
+    "tscolor.lua",
+    "tsframe.lua",
+    "tsmargin.lua",
+    "tspage.lua",
+    "tsqrcode.lua",
+    "tsstate.lua"
   ]
 }
