@@ -1,42 +1,11 @@
 status: failure
-sha: d0f6a1f673db62f01f0058f64c5e15cb547bb0a8
+sha: b17cfd141b512628998cd989b96fadf00426cdeb
 job: ts-math-coursebook-all-2025
 
-FAIL: matrix math-coursebook screen+color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix math-coursebook print+color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix math-coursebook screen+gray: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix math-coursebook screen+dark: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: ua2 math-coursebook: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
- tagpdf driver for luatex
-Lua module: tagpdf 2026-01-29 v0.99y tagpdf lua code
-Inserting `tagpdf.rewrite-softhyphen' in `pre_shaping_filter'.
-Inserting `tagpdf.rewrite-softhyphen' in `post_shaping_filter'.
-Inserting `tagpdf' in `linksplit'.) (/home/runner/work/_temp/setup-texlive-action/2025/texmf-dist/tex/latex/tagpdf/tagpdf-mc-code-lua.sty
-Package: tagpdf-mc-code-lua 2026-01-29 v0.99y tagpdf - mc code only for the luamode 
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-mathml.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-book.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-lab.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
-FAIL: compute math-coursebook color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: compute math-coursebook gray: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: visual math-coursebook:  immediate help type H <return>\use_none:n                                                
-                                                                                                                                                                                                                                              
-l.12 \ts_fonts_apply_preset:n { source-libertinus }
-                                                   
+FAIL: visual math-coursebook: FAIL: [T7] conformance-page-01.png: md5 5b51263f880971a453caf8d92ae8faca not in ['0427eab3a77c17dc2dee656d2520ef86']
+FAIL: [T7] conformance-page-02.png: md5 d8bff968af952f1cc8a153c4c840ce5e not in ['5f511482e12d34d745fd9ef6a5e52b28']
+FAIL: [T7] conformance-page-03.png: md5 fc687120ea18afc8caf24caafef19f25 not in ['eb719c119bcc4e7674e53fe6ef1cb631']
+FAIL: [T7] conformance-page-04.png: md5 8992a9a2a5ab8ecdf9d5a8ea8100389a not in ['bb73802a19cd46cf89752e780fc99669']
+FAIL: [T7] showcase-page-01.png: md5 6aa6b0a334b78d52ba8cd479f3f2dc9a not in ['35719eb37d651bfa5e1367e0b3655d69', 'a87031e88f8570b72015644d53be52c2']
+FAIL: [T7] showcase-page-02.png: md5 9dd1a5026acce55e76563f52ed64204c not in ['4dc00244bfbf82ac3f6196af353cce71', '8d77a6f5760a1ce7d87869999cc61858']
 
-Here is how much of LuaTeX's memory you used:
- 11079 strings out of 476076
- 100000,953878 words of node,token memory allocated
- 420 words of node memory still in use:
-   3 hlist, 1 rule, 1 dir, 3 kern, 1 glyph, 5 attribute, 52 glue_spec, 5 attribute_list, 2 if_stack, 1 write, 1 pdf_colorstack nodes
-   avail lists: 2:13,3:2,5:7,7:2,9:2
- 33407 multiletter control sequences out of 65536+600000
- 20 fonts using 1769711 bytes
- 104i,0n,124p,322b,261s stack positions out of 10000i,1000n,20000p,200000b,200000s
-!  ==> Fatal error occurred, no output PDF file produced!
-
-FAIL: install math-coursebook: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
