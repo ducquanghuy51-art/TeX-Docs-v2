@@ -1,4 +1,33 @@
-status: cancelled
-sha: e618e724f9c2b1e1ce2c952915573e512c58d441
+status: failure
+sha: a68440c5c2e67c9533e669ca3ddfb2e132977d68
 job: ts-olympiad-contest-all-2025
 
+FAIL: matrix olympiad-contest screen+color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `olympiad-contest' on input line 610."], 'overfull': [], 'underfull': []}
+FAIL: matrix olympiad-contest print+color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `olympiad-contest' on input line 610."], 'overfull': [], 'underfull': []}
+FAIL: matrix olympiad-contest screen+gray: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `olympiad-contest' on input line 610."], 'overfull': [], 'underfull': []}
+FAIL: matrix olympiad-contest screen+dark: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `olympiad-contest' on input line 610."], 'overfull': [], 'underfull': []}
+FAIL: ua2 olympiad-contest: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `olympiad-contest' on input line 610."], 'overfull': [], 'underfull': []}
+pdf Info: reading namespace definitions tagpdf-ns-latex-book.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-latex.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-lab.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
+Inserting `tagpdf' in `pre_shipout_filter'.
+Inserting `tagpdf' in `pre_shipout_filter'.
+Package tagpdf Info: luamml has been enabled and will create an MathML file.
+Package tagpdf Info: Finalizing the tagging structure:
+(tagpdf)             Writing out ~174 structure objects
+(tagpdf)             with ~93 'MC' leaf nodes.
+(tagpdf)             Be patient if there are lots of objects!
+Package tagpdf Info: writing ParentTree
+Package tagpdf Info: writing IDTree
+Package tagpdf Info: writing RoleMap
+Package tagpdf Info: writing ClassMap
+Package tagpdf Info: writing NameSpaces
+Package tagpdf Info: writing StructElems
+Package tagpdf Info: writing Root
+FAIL: compute olympiad-contest color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `olympiad-contest' on input line 610."], 'overfull': [], 'underfull': []}
+FAIL: compute olympiad-contest gray: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `olympiad-contest' on input line 610."], 'overfull': [], 'underfull': []}
+FAIL: visual olympiad-contest: FAIL: [T7] showcase-page-02.png: md5 ce2d0ef1cc66359f174f52028c3577b0 not in ['bede08f724b9cccc9573741ba9ef9446', 'da30f21aa823b66e6bef04586c9b729c']
+
+FAIL: install olympiad-contest: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `olympiad-contest' on input line 610."], 'overfull': [], 'underfull': []}
