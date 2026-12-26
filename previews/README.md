@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `style-rebuild` (job `GraphCompute-rest-latest`, sha `4d1aaf3`).
+Cập nhật từ nhánh `style-rebuild` (job `StatCompute-rest-latest`, sha `4d1aaf3`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
@@ -32,6 +32,8 @@ Cập nhật từ nhánh `style-rebuild` (job `GraphCompute-rest-latest`, sha `4
 - [style-rebuild/SampleCompute/fastsample.pdf](style-rebuild/SampleCompute/fastsample.pdf)
 - [style-rebuild/SeqCompute/fastseq-user.pdf](style-rebuild/SeqCompute/fastseq-user.pdf)
 - [style-rebuild/SeqCompute/fastseq.pdf](style-rebuild/SeqCompute/fastseq.pdf)
+- [style-rebuild/StatCompute/faststat-user.pdf](style-rebuild/StatCompute/faststat-user.pdf)
+- [style-rebuild/StatCompute/faststat.pdf](style-rebuild/StatCompute/faststat.pdf)
 - [style-rebuild/TrigCompute/fasttrig-user.pdf](style-rebuild/TrigCompute/fasttrig-user.pdf)
 - [style-rebuild/TrigCompute/fasttrig.pdf](style-rebuild/TrigCompute/fasttrig.pdf)
 - [style-rebuild/core/tccore-user.pdf](style-rebuild/core/tccore-user.pdf)
