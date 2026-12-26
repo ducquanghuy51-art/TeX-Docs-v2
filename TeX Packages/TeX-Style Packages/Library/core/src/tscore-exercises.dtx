@@ -207,7 +207,7 @@
     \tl_if_empty:NT \l_@@_kind_tl { \tl_set:Nn \l_@@_kind_tl { practice } }
     \ts_frame_begin:nn { exercise }
       {
-        \ts_lang_label:n { \tl_use:N \l_@@_kind_tl }
+        \exp_args:NV \ts_lang_label:n \l_@@_kind_tl
         \tl_if_empty:NF \l_@@_title_tl { :~\l_@@_title_tl }
       }
   }

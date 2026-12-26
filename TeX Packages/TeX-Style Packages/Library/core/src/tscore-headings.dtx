@@ -157,7 +157,7 @@
     \tl_set:Ne \l_@@_num_tl
       { \int_use:N \g_@@_chap_int . \int_use:N \g_@@_sec_int }
     \par\addvspace{ \ts_token_dim:n { space.block } }
-    \@@_render_coffin:n { \large\textbf{ \l_@@_num_tl ~#1 } }
+    \@@_render_coffin:n { \large\textbf{ \l_@@_num_tl\hspace{0.45em}#1 } }
     \@@_record_toc:nnn { section } { \l_@@_num_tl } { #1 }
   }
 
@@ -171,7 +171,7 @@
         \int_use:N \g_@@_sub_int
       }
     \par\addvspace{ \ts_token_dim:n { space.block } }
-    \@@_render_coffin:n { \textbf{ \l_@@_num_tl ~#1 } }
+    \@@_render_coffin:n { \textbf{ \l_@@_num_tl\hspace{0.45em}#1 } }
     \@@_record_toc:nnn { subsection } { \l_@@_num_tl } { #1 }
   }
 

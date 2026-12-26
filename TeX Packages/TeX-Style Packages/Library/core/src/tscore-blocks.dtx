@@ -44,14 +44,14 @@
 \cs_new_protected:Npn \ts_blocks_objectives_end: { \ts_frame_end: }
 
 \cs_new_protected:Npn \ts_blocks_item:n #1
-  { \par\noindent\textbullet~#1\par }
+  { \par\noindent\textbullet\hspace{0.35em}#1\par }
 
 \cs_new_protected:Npn \ts_blocks_concept_begin:
   {
     \@@_read_title_kind:n { concept }
     \ts_frame_begin:nn { concept }
       {
-        \ts_lang_label:n { \tl_use:N \l_@@_kind_tl }
+        \exp_args:NV \ts_lang_label:n \l_@@_kind_tl
         \tl_if_empty:NF \l_@@_title_tl { :~\l_@@_title_tl }
       }
   }
@@ -65,7 +65,7 @@
       { \ts_headings_chapter_num: . \int_use:N \g_@@_thm_int }
     \ts_frame_begin:nn { theorem }
       {
-        \ts_lang_label:n { \tl_use:N \l_@@_kind_tl }~\l_@@_num_tl
+        \exp_args:NV \ts_lang_label:n \l_@@_kind_tl\hspace{0.28em}\l_@@_num_tl
         \tl_if_empty:NF \l_@@_title_tl { ~(\l_@@_title_tl) }
       }
   }
@@ -102,7 +102,7 @@
     \@@_read_title_kind:n { note }
     \ts_frame_begin:nn { note }
       {
-        \ts_lang_label:n { \tl_use:N \l_@@_kind_tl }
+        \exp_args:NV \ts_lang_label:n \l_@@_kind_tl
         \tl_if_empty:NF \l_@@_title_tl { :~\l_@@_title_tl }
       }
     #1
@@ -134,7 +134,7 @@
     \@@_read_title_kind:n { strategy }
     \ts_frame_begin:nn { strategy }
       {
-        \ts_lang_label:n { \tl_use:N \l_@@_kind_tl }
+        \exp_args:NV \ts_lang_label:n \l_@@_kind_tl
         \tl_if_empty:NF \l_@@_title_tl { :~\l_@@_title_tl }
       }
   }

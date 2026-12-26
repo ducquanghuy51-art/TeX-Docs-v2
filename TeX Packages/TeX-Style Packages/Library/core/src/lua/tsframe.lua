@@ -229,7 +229,7 @@ function M.on_pre_output(head)
       if w_bp <= 0 then w_bp = (tex and tex.hsize or 0) * SP_TO_BP end
       if w_bp <= 0 then w_bp = 100 end
       if h_bp < 12 then h_bp = 12 end
-      local stream = M.build_pdf_stream(rec, 0, -h_bp, w_bp, 0, state)
+      local stream = M.build_pdf_stream(rec, 0, -h_bp - 2.0, w_bp, 3.0, state)
       local lit = node.new("whatsit", "pdf_literal")
       lit.data = stream
       lit.mode = 0
