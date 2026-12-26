@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `chore_move-ts-library` (job `core-rest-latest`, sha `5552896`).
+Cập nhật từ nhánh `chore_move-ts-library` (job `FuncCompute-rest-latest`, sha `5552896`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
@@ -24,6 +24,8 @@ Cập nhật từ nhánh `chore_move-ts-library` (job `core-rest-latest`, sha `5
 - [1_merge/TrigCompute/fasttrig.pdf](1_merge/TrigCompute/fasttrig.pdf)
 - [1_merge/core/tccore-user.pdf](1_merge/core/tccore-user.pdf)
 - [1_merge/core/tccore.pdf](1_merge/core/tccore.pdf)
+- [chore_move-ts-library/FuncCompute/fastfunc-user.pdf](chore_move-ts-library/FuncCompute/fastfunc-user.pdf)
+- [chore_move-ts-library/FuncCompute/fastfunc.pdf](chore_move-ts-library/FuncCompute/fastfunc.pdf)
 - [chore_move-ts-library/core/tccore-user.pdf](chore_move-ts-library/core/tccore-user.pdf)
 - [chore_move-ts-library/core/tccore.pdf](chore_move-ts-library/core/tccore.pdf)
 - [fix_tc-legacy-skip/FuncCompute/fastfunc-user.pdf](fix_tc-legacy-skip/FuncCompute/fastfunc-user.pdf)
