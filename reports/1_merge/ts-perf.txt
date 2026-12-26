@@ -1,0 +1,10 @@
+status: success
+sha: 610a293c3e7778d02d849582216378c458fc22ee
+job: ts-perf
+
+FAIL: perf live-block: 1.284s > limit 0.050s
+FAIL: perf load: 1.203s > limit 0.250s
+tsbench: measured {"book-100p": 1.4424, "live-block": 1.2841, "load": 1.2026}
+  book-100p: 1.4424s (limit 1.500s)
+  live-block: 1.2841s (limit 0.050s)
+  load: 1.2026s (limit 0.250s)
