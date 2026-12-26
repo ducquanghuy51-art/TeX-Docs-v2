@@ -1,0 +1,40 @@
+name: AI Guides Check
+
+on:
+  push:
+    paths:
+      - "docs/ai-guides/**"
+      - "scripts/gen-ai-guides.py"
+      - "scripts/test_gen_ai_guides.py"
+      - "TeX Packages/TeX-Compute Library/keys.toml"
+      - "TeX Packages/TeX-Compute Library/*/package.toml"
+      - "TeX Packages/TeX-Style Library/*.toml"
+      - "TeX Packages/TeX-Style Library/styles/*/style.toml"
+      - ".github/workflows/ai-guides.yml"
+  pull_request:
+    paths:
+      - "docs/ai-guides/**"
+      - "scripts/gen-ai-guides.py"
+      - "scripts/test_gen_ai_guides.py"
+      - "TeX Packages/TeX-Compute Library/keys.toml"
+      - "TeX Packages/TeX-Compute Library/*/package.toml"
+      - "TeX Packages/TeX-Style Library/*.toml"
+      - "TeX Packages/TeX-Style Library/styles/*/style.toml"
+      - ".github/workflows/ai-guides.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kiểm tra Zero-Drift, ngân sách token và liên kết
+        run: python3 scripts/gen-ai-guides.py --check
+      - name: Unit test gen-ai-guides.py
+        run: python3 -m unittest scripts/test_gen_ai_guides.py -v

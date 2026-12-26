@@ -1,0 +1,20 @@
+% Recipe 1: Sách giáo khoa / Giáo trình phổ thông (biên dịch: lualatex)
+\documentclass[style=math-coursebook, lang=vi, paper=b5, mode=screen, solutions=inline]{tsbook}
+\BookSetup{title={Đại số 10}, author={Nhóm Toán}}
+\begin{document}
+\BookChapter{Hàm số bậc hai}
+\begin{BookObjectives}
+  \BookItem Xác định đỉnh và trục đối xứng của parabol.
+  \BookItem Vận dụng để tìm giá trị lớn nhất, nhỏ nhất.
+\end{BookObjectives}
+\BookSection{Định nghĩa và tính chất}
+\begin{BookTheorem}[title={Tọa độ đỉnh}, kind=theorem]
+  Với $a\neq 0$, parabol $y=ax^2+bx+c$ có đỉnh $I\bigl(-\frac{b}{2a}; -\frac{\Delta}{4a}\bigr)$.
+\end{BookTheorem}
+\begin{BookExample}[title={Tìm đỉnh}]
+  Tìm đỉnh của $y=x^2-2x+3$.
+  \begin{BookSolution} Ta có $x_I=1$, $y_I=2$, suy ra $I(1;2)$. \end{BookSolution}
+\end{BookExample}
+\BookNote[kind=tip]{Nếu $a>0$, parabol đạt giá trị nhỏ nhất tại đỉnh.}
+\BookSummary{Ghi nhớ công thức đỉnh $I(-b/2a; -\Delta/4a)$ và hướng bề lõm theo dấu $a$.}
+\end{document}

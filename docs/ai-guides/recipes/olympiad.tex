@@ -1,0 +1,14 @@
+% Recipe 3: Đề & chuyên đề Olympic (biên dịch: lualatex)
+\documentclass[style=olympiad-contest, lang=vi, paper=a4, mode=screen, solutions=chapter-end]{tsbook}
+\BookSetup{title={Kỳ thi Toán Olympic}, author={Ban Chuyên môn}}
+\begin{document}
+\BookChapter{Vòng 1}
+\begin{BookExercise}[points=7]
+  Cho $a,b,c>0$. Chứng minh rằng $\frac{a}{b}+\frac{b}{c}+\frac{c}{a}\ge 3$.
+  \begin{BookHint} Áp dụng bất đẳng thức AM--GM cho ba số dương. \end{BookHint}
+  \begin{BookSolution}
+    Theo AM--GM: $\frac{a}{b}+\frac{b}{c}+\frac{c}{a}\ge 3\sqrt[3]{\frac{abc}{bca}}=3$.
+    Dấu bằng xảy ra khi $a=b=c$.
+  \end{BookSolution}
+\end{BookExercise}
+\end{document}
