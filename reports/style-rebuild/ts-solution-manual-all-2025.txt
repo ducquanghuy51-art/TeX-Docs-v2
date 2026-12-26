@@ -1,4 +1,60 @@
-status: cancelled
-sha: a68440c5c2e67c9533e669ca3ddfb2e132977d68
+status: failure
+sha: 59034736e0c20193e41cb88a757696d8f4d54d7e
 job: ts-solution-manual-all-2025
 
+FAIL: unit solution-manual (check -e luatex): exit 1
+Installing dependency: ../../core
+Running checks on
+  contract-load-01 (1/2)
+          --> failed
+
+  contract-modes-01 (2/2)
+          --> failed
+
+
+  Check failed with difference files
+  - ../../build/test/contract-load-01.luatex.diff
+  - ../../build/test/contract-modes-01.luatex.diff
+
+
+
+FAIL: matrix solution-manual screen+color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
+FAIL: matrix solution-manual print+color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
+FAIL: matrix solution-manual screen+gray: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
+FAIL: matrix solution-manual screen+dark: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
+FAIL: ua2 solution-manual: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
+ tagpdf driver for luatex
+Lua module: tagpdf 2026-01-29 v0.99y tagpdf lua code
+Inserting `tagpdf.rewrite-softhyphen' in `pre_shaping_filter'.
+Inserting `tagpdf.rewrite-softhyphen' in `post_shaping_filter'.
+Inserting `tagpdf' in `linksplit'.) (/home/runner/work/_temp/setup-texlive-action/2025/texmf-dist/tex/latex/tagpdf/tagpdf-mc-code-lua.sty
+Package: tagpdf-mc-code-lua 2026-01-29 v0.99y tagpdf - mc code only for the luamode 
+Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-mathml.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-book.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-latex.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-lab.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
+FAIL: compute solution-manual color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
+FAIL: compute solution-manual gray: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
+FAIL: visual solution-manual: tfload).
+
+For immediate help type H <return>\use_none:n                                                
+                                                                                                                                                                                                                                              
+l.12 \ts_fonts_apply_preset:n { sans-modern }
+                                             
+
+Here is how much of LuaTeX's memory you used:
+ 11059 strings out of 476076
+ 100000,953878 words of node,token memory allocated
+ 420 words of node memory still in use:
+   3 hlist, 1 rule, 1 dir, 3 kern, 1 glyph, 5 attribute, 52 glue_spec, 5 attribute_list, 2 if_stack, 1 write, 1 pdf_colorstack nodes
+   avail lists: 2:12,3:2,5:1,7:2,9:2
+ 33387 multiletter control sequences out of 65536+600000
+ 16 fonts using 855439 bytes
+ 104i,0n,104p,306b,160s stack positions out of 10000i,1000n,20000p,200000b,200000s
+!  ==> Fatal error occurred, no output PDF file produced!
+
+FAIL: install solution-manual: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
