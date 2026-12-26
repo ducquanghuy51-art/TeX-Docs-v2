@@ -82,7 +82,8 @@
     \directlua{
       local~s~=~tsbook~and~tsbook.state;~
       if~s~then~
-        s.push_deferred("#1",~\ts_headings_chapter_num:,~{},~"#2")~
+        s.push_deferred("#1",~\ts_headings_chapter_num:,~{},~
+          "\luaescapestring{\unexpanded{#2}}")~
       end
     }
   }
