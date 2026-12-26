@@ -93,6 +93,17 @@
     \use:c { pagestyle } { plain }
   }
 
+\cs_new_protected:Npn \ts_page_apply_canvas:
+  {
+    \str_if_eq:VnT \g_ts_color_str { dark }
+      {
+        \tl_set:Ne \l_tmpa_tl { \ts_token_xcolor:n { surface.canvas } }
+        \exp_after:wN \pagecolor \l_tmpa_tl
+        \ts_token_color_apply:n { ink.primary }
+      }
+  }
+\AtBeginDocument { \ts_page_apply_canvas: }
+
 %</code>
 %    \end{macrocode}
 % \end{implementation}

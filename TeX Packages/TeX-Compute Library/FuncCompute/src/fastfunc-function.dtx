@@ -102,14 +102,14 @@
     \int_step_inline:nnn { 0 } { 20 }
       {
         \fp_set:Nn \l_@@_fn_xm_fp
-          { \l_@@_fn_lo_fp + #1 * \l_@@_fn_step_fp }
+          { \l_@@_fn_lo_fp + ##1 * \l_@@_fn_step_fp }
         \@@_fn_eval:Nn \l_@@_fn_fcur_fp { \l_@@_fn_xm_fp }
         \fp_compare:nNnT { abs(\l_@@_fn_fcur_fp) } < { 1e-6 }
           {
             \seq_put_right:Ne \l_@@_fn_roots_seq
               { \fp_eval:n { round(\l_@@_fn_xm_fp, 4) } }
           }
-        \int_compare:nNnT { #1 } > { 0 }
+        \int_compare:nNnT { ##1 } > { 0 }
           {
             \fp_compare:nNnT { \l_@@_fn_fprev_fp * \l_@@_fn_fcur_fp } < { 0 }
               {
@@ -121,30 +121,22 @@
                 \@@_fn_bisect:
               }
           }
-        \int_compare:nNnT { #1 } > { 0 }
+        \int_compare:nNnT { ##1 } > { 0 }
           {
-            \int_compare:nNnT { #1 } < { 20 }
+            \int_compare:nNnT { ##1 } < { 20 }
               {
                 \@@_fn_eval:Nn \l_@@_fn_fnext_fp
                   { \l_@@_fn_xm_fp + \l_@@_fn_step_fp }
                 \bool_lazy_or:nnT
-                  {
-                    \bool_lazy_and_p:nn
-                      { \fp_compare_p:nNn { \l_@@_fn_fcur_fp } < { \l_@@_fn_fprev_fp } }
-                      { \fp_compare_p:nNn { \l_@@_fn_fcur_fp } < { \l_@@_fn_fnext_fp } }
-                  }
-                  {
-                    \bool_lazy_and_p:nn
-                      { \fp_compare_p:nNn { \l_@@_fn_fcur_fp } > { \l_@@_fn_fprev_fp } }
-                      { \fp_compare_p:nNn { \l_@@_fn_fcur_fp } > { \l_@@_fn_fnext_fp } }
-                  }
-                  {
-                    \seq_put_right:Ne \l_@@_fn_extr_seq
-                      {
-                        ( \fp_eval:n { round(\l_@@_fn_xm_fp, 4) } ,
-                        ~ \fp_eval:n { round(\l_@@_fn_fcur_fp, 4) } )
-                      }
-                  }
+                  { \bool_lazy_and_p:nn
+                    { \fp_compare_p:nNn \l_@@_fn_fcur_fp < \l_@@_fn_fprev_fp }
+                    { \fp_compare_p:nNn \l_@@_fn_fcur_fp < \l_@@_fn_fnext_fp } }
+                  { \bool_lazy_and_p:nn
+                    { \fp_compare_p:nNn \l_@@_fn_fcur_fp > \l_@@_fn_fprev_fp }
+                    { \fp_compare_p:nNn \l_@@_fn_fcur_fp > \l_@@_fn_fnext_fp } }
+                  { \seq_put_right:Ne \l_@@_fn_extr_seq
+                      { ( \fp_eval:n { round(\l_@@_fn_xm_fp, 4) } ,
+                        ~ \fp_eval:n { round(\l_@@_fn_fcur_fp, 4) } ) } }
               }
           }
         \fp_set_eq:NN \l_@@_fn_fprev_fp \l_@@_fn_fcur_fp
