@@ -1,0 +1,7 @@
+status: success
+sha: 008c862901c206350a09ae53ef34f614d8ad0e6c
+job: SampleCompute-pdftex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  SampleCompute: l3build check
+ĐẠT
