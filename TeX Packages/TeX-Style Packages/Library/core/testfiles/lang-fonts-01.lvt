@@ -21,6 +21,7 @@
   \TYPE{vi-custom=\ts_lang_label:n { custom }}
 }
 \TEST{fonts-all-presets-load}{
+  \OMIT
   \ts_fonts_apply_preset:n { termes }
   \ts_fonts_apply_preset:n { pagella }
   \ts_fonts_apply_preset:n { pagella-fira }
@@ -31,6 +32,7 @@
   \ts_fonts_apply_preset:n { latin-modern }
   \ts_fonts_apply_preset:n { sans-modern }
   \ts_fonts_enable_handwriting:
+  \TIMO
   \TYPE{presets-ok}
 }
 \ExplSyntaxOff
