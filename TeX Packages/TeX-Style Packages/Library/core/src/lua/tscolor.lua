@@ -23,7 +23,7 @@ local function cbrt(x)
 end
 
 function M.parse_hex(hex_str)
-  local s = tostring(hex_str or ""):gsub("^#", "")
+  local s = tostring(hex_str or ""):gsub("^#+", "")
   if #s ~= 6 then return 0.0, 0.0, 0.0 end
   local r = tonumber(s:sub(1, 2), 16) or 0
   local g = tonumber(s:sub(3, 4), 16) or 0
