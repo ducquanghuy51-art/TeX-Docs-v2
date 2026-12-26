@@ -1,0 +1,22 @@
+status: success
+sha: 5552896fb26fb73f54ed5a4cca93e465265bc10a
+job: ProbCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  ProbCompute: l3build doc
+  ProbCompute: l3build ctan
+  ProbCompute: cài sạch
+  ProbCompute: oracle classical --self-test
+  ProbCompute: oracle count --self-test
+  ProbCompute: oracle distribution --self-test
+  ProbCompute: oracle events --self-test
+  ProbCompute: oracle incexc --self-test
+  ProbCompute: oracle newton --self-test
+  ProbCompute: oracle rv --self-test
+  ProbCompute: oracle table --self-test
+  ProbCompute: oracle tree --self-test
+  ProbCompute: oracle urn --self-test
+  ProbCompute: oracle.py
+  ProbCompute: images.py
+  ProbCompute: legacy.py
+ĐẠT
