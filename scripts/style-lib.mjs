@@ -40,11 +40,27 @@ export function listProjects(library = DEFAULT_LIBRARY) {
   return { projects, planned };
 }
 
-/** Files a project installs: runtime files of src/ plus everything below src/assets/. */
+/** Files a project installs: runtime files of src/ (plus build/unpacked, build/local) and src/assets/. */
 export function installFiles(project) {
   const src = path.join(project.dir, 'src');
   const assets = path.join(src, 'assets') + path.sep;
-  return walk(src).filter((f) => isRuntimeFile(path.basename(f)) || f.startsWith(assets));
+  const seen = new Set();
+  const out = [];
+  const roots = [
+    path.join(project.dir, 'build', 'unpacked'),
+    path.join(project.dir, 'build', 'local'),
+    src,
+  ];
+  for (const root of roots) {
+    for (const f of walk(root)) {
+      const base = path.basename(f);
+      if (!(isRuntimeFile(base) || f.startsWith(assets))) continue;
+      if (seen.has(base.toLowerCase())) continue;
+      seen.add(base.toLowerCase());
+      out.push(f);
+    }
+  }
+  return out;
 }
 
 export function parseOptions(argv, spec) {
