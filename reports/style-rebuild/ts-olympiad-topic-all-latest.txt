@@ -1,5 +1,5 @@
 status: success
-sha: e0da5f7d7ad17de0d018151016e978f6bbdf8727
+sha: e618e724f9c2b1e1ce2c952915573e512c58d441
 job: ts-olympiad-topic-all-latest
 
 full (olympiad-topic, all): OK
