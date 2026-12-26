@@ -1,7 +1,9 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `style-v1-ref` (job `StatCompute-rest-latest`, sha `e11464e`).
+Cập nhật từ nhánh `1_merge` (job `GeoCompute-rest-latest`, sha `610a293`).
 
+- [1_merge/GeoCompute/fastgeo-user.pdf](1_merge/GeoCompute/fastgeo-user.pdf)
+- [1_merge/GeoCompute/fastgeo.pdf](1_merge/GeoCompute/fastgeo.pdf)
 - [style-v1-ref/FuncCompute/fastfunc-user.pdf](style-v1-ref/FuncCompute/fastfunc-user.pdf)
 - [style-v1-ref/FuncCompute/fastfunc.pdf](style-v1-ref/FuncCompute/fastfunc.pdf)
 - [style-v1-ref/GeoCompute/fastgeo-user.pdf](style-v1-ref/GeoCompute/fastgeo-user.pdf)
