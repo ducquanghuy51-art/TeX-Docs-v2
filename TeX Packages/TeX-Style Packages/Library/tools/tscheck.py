@@ -428,7 +428,16 @@ def _run_l3build(target_dir: Path, cmd: list[str]) -> list[str]:
     done = subprocess.run(["l3build", *cmd], cwd=target_dir, capture_output=True, text=True)
     if done.returncode != 0:
         tail = (done.stdout + "\n" + done.stderr)[-2000:]
-        return [f"unit {target_dir.name} ({' '.join(cmd)}): exit {done.returncode}\n{tail}"]
+        diff_snippet = ""
+        if cmd and cmd[0] == "check":
+            diffs = sorted((target_dir / ".." / "build" / "test").glob("*.diff"))
+            if diffs:
+                lines = []
+                for dp in diffs[:3]:
+                    lines.append(f"--- {dp.name} ---")
+                    lines.extend(dp.read_text(encoding="utf-8", errors="replace").splitlines()[:15])
+                diff_snippet = "\n" + "\n".join(lines)
+        return [f"unit {target_dir.name} ({' '.join(cmd)}): exit {done.returncode}\n{tail}{diff_snippet}"]
     return []
 
 
