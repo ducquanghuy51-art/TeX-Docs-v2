@@ -1,5 +1,5 @@
 status: success
-sha: 90cc38c34bdaa69ce62ea38f589bc38900f97148
+sha: e618e724f9c2b1e1ce2c952915573e512c58d441
 job: ts-math-coursebook-all-latest
 
 full (math-coursebook, all): OK
