@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `fix_tc-legacy-skip` (job `SeqCompute-rest-latest`, sha `c04b5dd`).
+Cập nhật từ nhánh `fix_tc-legacy-skip` (job `GraphCompute-rest-latest`, sha `c04b5dd`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
@@ -28,6 +28,8 @@ Cập nhật từ nhánh `fix_tc-legacy-skip` (job `SeqCompute-rest-latest`, sha
 - [fix_tc-legacy-skip/FuncCompute/fastfunc.pdf](fix_tc-legacy-skip/FuncCompute/fastfunc.pdf)
 - [fix_tc-legacy-skip/GeoCompute/fastgeo-user.pdf](fix_tc-legacy-skip/GeoCompute/fastgeo-user.pdf)
 - [fix_tc-legacy-skip/GeoCompute/fastgeo.pdf](fix_tc-legacy-skip/GeoCompute/fastgeo.pdf)
+- [fix_tc-legacy-skip/GraphCompute/fastgraph-user.pdf](fix_tc-legacy-skip/GraphCompute/fastgraph-user.pdf)
+- [fix_tc-legacy-skip/GraphCompute/fastgraph.pdf](fix_tc-legacy-skip/GraphCompute/fastgraph.pdf)
 - [fix_tc-legacy-skip/SampleCompute/fastsample-user.pdf](fix_tc-legacy-skip/SampleCompute/fastsample-user.pdf)
 - [fix_tc-legacy-skip/SampleCompute/fastsample.pdf](fix_tc-legacy-skip/SampleCompute/fastsample.pdf)
 - [fix_tc-legacy-skip/SeqCompute/fastseq-user.pdf](fix_tc-legacy-skip/SeqCompute/fastseq-user.pdf)
