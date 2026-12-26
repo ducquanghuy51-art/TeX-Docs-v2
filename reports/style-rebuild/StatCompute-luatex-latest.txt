@@ -1,0 +1,7 @@
+status: success
+sha: 4d1aaf3929d151910921404b80abdbcb384a780d
+job: StatCompute-luatex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  StatCompute: l3build check
+ĐẠT
