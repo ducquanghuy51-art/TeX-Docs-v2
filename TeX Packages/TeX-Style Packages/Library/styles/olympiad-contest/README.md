@@ -1,12 +1,13 @@
-# Style `olympiad-contest`
+# `tsstyle-olympiad-contest` — Tuyển tập Đề thi Olympiad (`Olympiad Contest Papers`)
 
-Tuyển tập đề thi: xanh đậm và vàng đồng, thẻ bài toán, lời giải dồn cuối có liên kết hai chiều.
+Style đề thi và tuyển tập Olympiad theo bố cục `classic-wide`, phông `latin-modern`, tách riêng đề bài, phần gợi ý (`\BookPrintHints`) và lời giải chi tiết (`\BookPrintSolutions`).
+
+## Sử dụng
 
 ```latex
-\documentclass[style=olympiad-contest]{tsbook}
+\documentclass[style=olympiad-contest, lang=vi, paper=b5]{tsbook}
 ```
 
-- Cài đặt: `node scripts/sync-packages.mjs`.
-- Ví dụ: [examples/showcase.tex](examples/showcase.tex).
-- Đặc tả gốc: [design/master-spec.md](design/master-spec.md).
-- Giấy phép: chưa chọn (plan-002, cổng A4).
+## Đặc trưng
+- Bảng màu cổ điển trang trọng đạt WCAG 2.2: `#14274E`, `#785720`, `#8A3B12`, nền nhấn `#F5EFE0`.
+- Khung `exam`/`theorem` dùng `card-outline`; `problem`/`solution` dùng `minimal-rule`; `hint` dùng `accent-bar` kèm biểu tượng `bulb`.

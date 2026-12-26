@@ -1,8 +1,4 @@
-# Changelog: tsstyle-calculus-modern
+# Changelog — `tsstyle-calculus-modern`
 
-## [Unreleased]
-
-## [1.0.0] - 2026-12-19
-
-### Added
-- Viết lại trên lõi tsbook (plan-002, P4-01).
+## 2.0.0 — 2026-12-25
+- Bản phát hành đầu tiên (thí điểm R2-01, Phụ lục D2): bố cục `asymmetric-margin`, `edge-bar`, `number-tab`/`pill-number`, khung `strategy` `header-band` với token tùy biến `custom.strategy-bg`.

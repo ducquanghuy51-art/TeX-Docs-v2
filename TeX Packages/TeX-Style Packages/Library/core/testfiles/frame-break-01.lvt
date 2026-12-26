@@ -1,0 +1,28 @@
+% Test for tscore-frame page-break slices; messages raised here: none
+\input{regression-test.tex}
+\documentclass[style=plain, lang=en]{tsbook}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\BookSetup{ on-error = warning }
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST{frame-break-three-slices}{
+  \directlua{
+    local~f~=~tsbook.frame~or~dofile(kpse.find_file("tsframe.lua")~or~"tsframe.lua");
+    f.set_trace(true);
+    local~cfg~=~{
+      archetype~=~"card-outline",~bg_op~=~"0.95~0.96~0.98~rg",
+      border_op~=~"0.8~0.8~0.8~RG",~accent_op~=~"0.1~0.3~0.8~RG",
+      title_bg_op~=~"0.9~0.9~0.95~rg",~radius_bp~=~2.5,
+      border_bp~=~0.55,~accent_bp~=~2.5
+    };
+    f.build_pdf_stream(cfg,~0,~0,~200,~80,~"first");
+    f.build_pdf_stream(cfg,~0,~0,~200,~80,~"middle");
+    f.build_pdf_stream(cfg,~0,~0,~200,~80,~"last");
+  }
+}
+\ExplSyntaxOff
+\END

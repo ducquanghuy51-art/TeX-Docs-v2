@@ -1,8 +1,4 @@
-# Changelog: tsstyle-calculus-classic
+# Changelog — `tsstyle-calculus-classic`
 
-## [Unreleased]
-
-## [1.0.0] - 2026-12-19
-
-### Added
-- Viết lại trên lõi tsbook (plan-002, P4-02).
+## 2.0.0 — 2026-12-26
+- Bản phát hành đầu tiên (Phụ lục D1): `asymmetric-margin`, `pagella`, `split-hero`, `underlined`.

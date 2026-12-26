@@ -1,0 +1,852 @@
+{
+  "version": "2.0.0",
+  "class_options": {
+    "style": {
+      "type": "text",
+      "default": "plain",
+      "meaning": "Tên gói giao diện sách"
+    },
+    "lang": {
+      "type": "choice",
+      "choices": [
+        "vi",
+        "en"
+      ],
+      "default": "vi",
+      "meaning": "Ngôn ngữ nhãn sư phạm và siêu dữ liệu"
+    },
+    "paper": {
+      "type": "choice",
+      "choices": [
+        "a4",
+        "b5",
+        "17x24",
+        "letter"
+      ],
+      "default": "b5",
+      "meaning": "Khổ giấy vật lý"
+    },
+    "mode": {
+      "type": "choice",
+      "choices": [
+        "screen",
+        "print"
+      ],
+      "default": "screen",
+      "meaning": "Chế độ xuất màn hình hoặc in ấn (bleed và dấu xén giấy)"
+    },
+    "color": {
+      "type": "choice",
+      "choices": [
+        "color",
+        "gray",
+        "dark"
+      ],
+      "default": "color",
+      "meaning": "Chế độ không gian màu"
+    },
+    "solutions": {
+      "type": "choice",
+      "choices": [
+        "inline",
+        "chapter-end",
+        "book-end",
+        "hide",
+        "teacher"
+      ],
+      "default": "inline",
+      "meaning": "Điều khiển hiển thị lời giải, gợi ý và biểu điểm"
+    },
+    "compute": {
+      "type": "clist",
+      "choices": [
+        "linalg",
+        "prob",
+        "set",
+        "seq",
+        "trig",
+        "stat",
+        "graph",
+        "func",
+        "geo",
+        "all"
+      ],
+      "default": "",
+      "meaning": "Danh sách gói TeX-Compute cần nạp lười"
+    },
+    "draft": {
+      "type": "bool",
+      "default": "false",
+      "meaning": "Chế độ bản nháp hiện lưới baseline mờ"
+    }
+  },
+  "styles": [
+    {
+      "name": "plain",
+      "title_vi": "Chuẩn Tối Giản",
+      "title_en": "Plain Reference",
+      "category": "general",
+      "layout": "classic-wide",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#1D4ED8",
+        "secondary": "#0F6B63",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "calculus-classic",
+      "title_vi": "Giải tích Kinh điển",
+      "title_en": "Classic Calculus",
+      "category": "university-stem",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#9B1B30",
+        "secondary": "#005F87",
+        "highlight": "#FAF6EC"
+      }
+    },
+    {
+      "name": "calculus-modern",
+      "title_vi": "Giải tích Hiện đại",
+      "title_en": "Modern Calculus",
+      "category": "university-stem",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#0B5E96",
+        "secondary": "#A31D1D",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "cornell",
+      "title_vi": "Sổ tay Học tập Cornell",
+      "title_en": "Cornell Study Notebook",
+      "category": "notebook",
+      "layout": "cornell-split",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#3B31B8",
+        "secondary": "#04694B",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "further-pure",
+      "title_vi": "Toán Chuyên sâu",
+      "title_en": "Further Pure Mathematics",
+      "category": "highschool",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#006375",
+        "secondary": "#005899",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "highschool-vn",
+      "title_vi": "Luyện thi & Đề chuẩn THPT",
+      "title_en": "Vietnamese High School Exam",
+      "category": "highschool",
+      "layout": "classic-wide",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#163040",
+        "secondary": "#144B73",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "math-coursebook",
+      "title_vi": "Sách Giáo khoa Toán",
+      "title_en": "Mathematics Coursebook",
+      "category": "highschool",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#006661",
+        "secondary": "#24529E",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "math-lower-secondary",
+      "title_vi": "Toán Trung học Cơ sở",
+      "title_en": "Lower Secondary Mathematics",
+      "category": "highschool",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#015584",
+        "secondary": "#1F4799",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "math-topics",
+      "title_vi": "Chuyên đề Toán Hệ thống",
+      "title_en": "Mathematics by Topics",
+      "category": "highschool",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#475E00",
+        "secondary": "#245A94",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "olympiad-contest",
+      "title_vi": "Tuyển tập Đề thi Olympiad",
+      "title_en": "Olympiad Contest Papers",
+      "category": "olympiad",
+      "layout": "classic-wide",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#14274E",
+        "secondary": "#785720",
+        "highlight": "#F5EFE0"
+      }
+    },
+    {
+      "name": "olympiad-topic",
+      "title_vi": "Chuyên khảo Toán Olympiad",
+      "title_en": "Olympiad Monograph",
+      "category": "olympiad",
+      "layout": "classic-wide",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#0A3D6B",
+        "secondary": "#006359",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "physics-diploma",
+      "title_vi": "Vật lý Tú tài Quốc tế",
+      "title_en": "Diploma Physics",
+      "category": "highschool",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#33690F",
+        "secondary": "#222282",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "physics-university",
+      "title_vi": "Vật lý Đại cương Đại học",
+      "title_en": "University Physics",
+      "category": "university-stem",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#0F3D5E",
+        "secondary": "#155373",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "pure-mathematics",
+      "title_vi": "Toán Thuần túy",
+      "title_en": "Pure Mathematics",
+      "category": "highschool",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#0E637C",
+        "secondary": "#005F73",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "solution-manual",
+      "title_vi": "Cẩm nang Lời giải & Thang chấm",
+      "title_en": "Solution Manual & Mark Scheme",
+      "category": "highschool",
+      "layout": "classic-wide",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#14325F",
+        "secondary": "#006945",
+        "highlight": "#FEF6DC"
+      }
+    }
+  ],
+  "components": [
+    {
+      "name": "BookSetup",
+      "form": "cmd0_brace",
+      "keys": [
+        "title",
+        "subtitle",
+        "author",
+        "edition",
+        "publisher",
+        "year",
+        "isbn",
+        "logo",
+        "series",
+        "theme",
+        "on-error"
+      ],
+      "tag": "Artifact"
+    },
+    {
+      "name": "BookCover",
+      "form": "cmd0_opt",
+      "keys": [
+        "image",
+        "badge",
+        "tagline"
+      ],
+      "tag": "Part"
+    },
+    {
+      "name": "BookTitlePage",
+      "form": "cmd0_opt",
+      "keys": [
+        "dedication",
+        "note"
+      ],
+      "tag": "Part"
+    },
+    {
+      "name": "BookFrontMatter",
+      "form": "env",
+      "keys": [],
+      "tag": "Part"
+    },
+    {
+      "name": "BookBackCover",
+      "form": "cmd0_opt",
+      "keys": [
+        "summary",
+        "barcode",
+        "url"
+      ],
+      "tag": "Part"
+    },
+    {
+      "name": "BookPart",
+      "form": "cmd1",
+      "keys": [
+        "number",
+        "short",
+        "lead",
+        "image",
+        "label"
+      ],
+      "tag": "Part"
+    },
+    {
+      "name": "BookChapter",
+      "form": "cmd1",
+      "keys": [
+        "number",
+        "short",
+        "lead",
+        "image",
+        "quote",
+        "author",
+        "label"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookSection",
+      "form": "cmd1",
+      "keys": [
+        "number",
+        "short",
+        "badge",
+        "time",
+        "label"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookSubsection",
+      "form": "cmd1",
+      "keys": [
+        "number",
+        "short",
+        "badge",
+        "label"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookObjectives",
+      "form": "env",
+      "keys": [
+        "title",
+        "columns"
+      ],
+      "tag": "Aside"
+    },
+    {
+      "name": "BookItem",
+      "form": "cmd1",
+      "keys": [],
+      "tag": "LI"
+    },
+    {
+      "name": "BookConcept",
+      "form": "env",
+      "keys": [
+        "title",
+        "kind",
+        "label"
+      ],
+      "tag": "Aside"
+    },
+    {
+      "name": "BookTheorem",
+      "form": "env",
+      "keys": [
+        "title",
+        "kind",
+        "numbered",
+        "label"
+      ],
+      "tag": "Aside"
+    },
+    {
+      "name": "BookProof",
+      "form": "env",
+      "keys": [
+        "title",
+        "of",
+        "qed"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookFormula",
+      "form": "env",
+      "keys": [
+        "title",
+        "important",
+        "label"
+      ],
+      "tag": "Formula"
+    },
+    {
+      "name": "BookNote",
+      "form": "cmd1",
+      "keys": [
+        "title",
+        "kind"
+      ],
+      "tag": "Note"
+    },
+    {
+      "name": "BookFeature",
+      "form": "env",
+      "keys": [
+        "type!",
+        "title",
+        "source",
+        "image",
+        "label"
+      ],
+      "tag": "Aside"
+    },
+    {
+      "name": "BookSummary",
+      "form": "env",
+      "keys": [
+        "title",
+        "columns"
+      ],
+      "tag": "Aside"
+    },
+    {
+      "name": "BookExample",
+      "form": "env",
+      "keys": [
+        "title",
+        "level",
+        "source",
+        "topic",
+        "label"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookStrategy",
+      "form": "env",
+      "keys": [
+        "title",
+        "kind"
+      ],
+      "tag": "Aside"
+    },
+    {
+      "name": "BookSolution",
+      "form": "env",
+      "keys": [
+        "title",
+        "for",
+        "method",
+        "columns"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookStep",
+      "form": "cmd2",
+      "keys": [
+        "note",
+        "tag"
+      ],
+      "tag": "LI"
+    },
+    {
+      "name": "BookHint",
+      "form": "env",
+      "keys": [
+        "for"
+      ],
+      "tag": "Note"
+    },
+    {
+      "name": "BookExercise",
+      "form": "env",
+      "keys": [
+        "title",
+        "kind",
+        "columns"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookProblem",
+      "form": "env",
+      "keys": [
+        "title",
+        "level",
+        "score",
+        "source",
+        "topic",
+        "answer",
+        "id",
+        "label"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookQuestion",
+      "form": "cmd1",
+      "keys": [
+        "level",
+        "score",
+        "answer",
+        "id",
+        "label"
+      ],
+      "tag": "LI"
+    },
+    {
+      "name": "BookSubquestion",
+      "form": "cmd1",
+      "keys": [
+        "score",
+        "answer"
+      ],
+      "tag": "LI"
+    },
+    {
+      "name": "BookChoices",
+      "form": "cmd1",
+      "keys": [
+        "columns",
+        "correct"
+      ],
+      "tag": "L"
+    },
+    {
+      "name": "BookTrueFalse",
+      "form": "cmd1",
+      "keys": [
+        "correct"
+      ],
+      "tag": "L"
+    },
+    {
+      "name": "BookShortAnswer",
+      "form": "cmd1",
+      "keys": [
+        "digits",
+        "unit"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookEssay",
+      "form": "env",
+      "keys": [
+        "lines",
+        "grid",
+        "score"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookExam",
+      "form": "env",
+      "keys": [
+        "title",
+        "code",
+        "duration",
+        "subject",
+        "grade",
+        "institution",
+        "total"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookExamPart",
+      "form": "cmd1",
+      "keys": [
+        "score",
+        "instruction"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookMarkScheme",
+      "form": "env",
+      "keys": [
+        "for",
+        "total"
+      ],
+      "tag": "Aside"
+    },
+    {
+      "name": "BookScore",
+      "form": "cmd1",
+      "keys": [
+        "note"
+      ],
+      "tag": "Span"
+    },
+    {
+      "name": "BookAnswer",
+      "form": "cmd1",
+      "keys": [
+        "for"
+      ],
+      "tag": "Span"
+    },
+    {
+      "name": "BookPrintHints",
+      "form": "cmd0_opt",
+      "keys": [
+        "scope",
+        "columns",
+        "title"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookPrintSolutions",
+      "form": "cmd0_opt",
+      "keys": [
+        "scope",
+        "kind",
+        "columns",
+        "title"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookPrintAnswers",
+      "form": "cmd0_opt",
+      "keys": [
+        "scope",
+        "columns",
+        "title"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookAnswerSheet",
+      "form": "cmd0_opt",
+      "keys": [
+        "mcq",
+        "tf",
+        "title"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookFigure",
+      "form": "cmd1",
+      "keys": [
+        "caption",
+        "short",
+        "width",
+        "alt!",
+        "source",
+        "float",
+        "label"
+      ],
+      "tag": "Figure"
+    },
+    {
+      "name": "BookTable",
+      "form": "env",
+      "keys": [
+        "caption",
+        "short",
+        "alt",
+        "source",
+        "float",
+        "label"
+      ],
+      "tag": "Table"
+    },
+    {
+      "name": "BookBeside",
+      "form": "cmd2",
+      "keys": [
+        "ratio",
+        "valign",
+        "gap"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookMarginNote",
+      "form": "cmd1",
+      "keys": [
+        "offset",
+        "title"
+      ],
+      "tag": "Note"
+    },
+    {
+      "name": "BookMarginFigure",
+      "form": "cmd1",
+      "keys": [
+        "caption",
+        "alt!",
+        "offset"
+      ],
+      "tag": "Figure"
+    },
+    {
+      "name": "BookCueLayout",
+      "form": "env",
+      "keys": [
+        "title",
+        "width"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookCue",
+      "form": "cmd1",
+      "keys": [
+        "badge"
+      ],
+      "tag": "Note"
+    },
+    {
+      "name": "BookFlashcard",
+      "form": "cmd2",
+      "keys": [
+        "title",
+        "tag"
+      ],
+      "tag": "Aside"
+    },
+    {
+      "name": "BookWriteSpace",
+      "form": "cmd0_opt",
+      "keys": [
+        "lines",
+        "grid"
+      ],
+      "tag": "Artifact"
+    },
+    {
+      "name": "BookChecklist",
+      "form": "cmd0_opt",
+      "keys": [
+        "title",
+        "items",
+        "columns"
+      ],
+      "tag": "L"
+    },
+    {
+      "name": "BookContents",
+      "form": "cmd0_opt",
+      "keys": [
+        "title",
+        "depth"
+      ],
+      "tag": "TOC"
+    },
+    {
+      "name": "BookTerm",
+      "form": "cmd1",
+      "keys": [
+        "en",
+        "def",
+        "index"
+      ],
+      "tag": "Span"
+    },
+    {
+      "name": "BookGlossary",
+      "form": "cmd0_opt",
+      "keys": [
+        "title",
+        "columns"
+      ],
+      "tag": "Sect"
+    },
+    {
+      "name": "BookPrintIndex",
+      "form": "cmd0_opt",
+      "keys": [
+        "title",
+        "columns"
+      ],
+      "tag": "Index"
+    },
+    {
+      "name": "BookLink",
+      "form": "cmd2",
+      "keys": [
+        "qr",
+        "label"
+      ],
+      "tag": "Link"
+    }
+  ]
+}

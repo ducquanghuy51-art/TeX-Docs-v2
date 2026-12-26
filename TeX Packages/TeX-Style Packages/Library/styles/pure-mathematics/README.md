@@ -1,12 +1,7 @@
-# Style `pure-mathematics`
+# `tsstyle-pure-mathematics` — Toán Thuần túy (`Pure Mathematics`)
 
-Toán thuần túy: dải đầu trang xanh, trang mở chương tối, hộp có thẻ đầu đề.
+Style sách Toán thuần túy theo bố cục `asymmetric-margin`, phông `source-libertinus`, đầu trang `top-band`, tiêu đề chương `split-hero`.
 
 ```latex
-\documentclass[style=pure-mathematics]{tsbook}
+\documentclass[style=pure-mathematics, lang=vi, paper=b5]{tsbook}
 ```
-
-- Cài đặt: `node scripts/sync-packages.mjs`.
-- Ví dụ: [examples/showcase.tex](examples/showcase.tex).
-- Đặc tả gốc: [design/master-spec.md](design/master-spec.md).
-- Giấy phép: chưa chọn (plan-002, cổng A4).

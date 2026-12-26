@@ -1,0 +1,18 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: lang-en-vi-labels
+============================================================
+en-thm=Theorem
+en-ex=Example
+en-sol=Solution
+en-fig=Figure
+vi-thm=Định l^^fd
+vi-ex=V^^ed dụ
+vi-custom=Nhan moi
+============================================================
+============================================================
+TEST 2: fonts-all-presets-load
+============================================================
+presets-ok
+============================================================

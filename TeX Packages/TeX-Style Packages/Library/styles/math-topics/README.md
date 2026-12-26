@@ -1,12 +1,7 @@
-# Style `math-topics`
+# `tsstyle-math-topics` — Chuyên đề Toán Hệ thống (`Mathematics by Topics`)
 
-Sách chủ đề: cột lề rộng, mỗi chủ đề một màu, ghi chú lề, nhãn bài tập đặt ngoài lề.
+Style chuyên đề Toán hệ thống dùng `chapter_cycle` 5 màu, phông `pagella-fira`, bố cục lề rộng `asymmetric-margin` phục vụ ghi chú và thuật ngữ mật độ cao.
 
 ```latex
-\documentclass[style=math-topics]{tsbook}
+\documentclass[style=math-topics, lang=vi, paper=b5]{tsbook}
 ```
-
-- Cài đặt: `node scripts/sync-packages.mjs`.
-- Ví dụ: [examples/showcase.tex](examples/showcase.tex).
-- Đặc tả gốc: [design/master-spec.md](design/master-spec.md).
-- Giấy phép: chưa chọn (plan-002, cổng A4).

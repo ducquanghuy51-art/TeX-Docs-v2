@@ -1,0 +1,30 @@
+% Test for tscore-page; messages raised here: none
+\input{regression-test.tex}
+\documentclass[style=plain, lang=en]{tsbook}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\BookSetup{ on-error = warning }
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST{page-chrome-and-empty}{
+  \TYPE{hdr=\ts_page_header_arch:}
+  \TYPE{ftr=\ts_page_footer_arch:}
+  \ts_page_set_chrome:nn { edge-bar } { centered-folio }
+  \TYPE{hdr2=\ts_page_header_arch:}
+  \TYPE{ftr2=\ts_page_footer_arch:}
+  \ts_page_set_empty:n { \c_true_bool }
+  \ts_page_set_empty:n { \c_false_bool }
+  \directlua{
+    local~tp~=~tsbook.page~or~dofile(kpse.find_file("tspage.lua")~or~"tspage.lua");
+    local~s~=~tp.shipout_background(1,~1,~false,~{
+      pw_bp~=~498,~ph_bp~=~708,~color_mode~=~"color",
+      mode~=~"screen",~header_archetype~=~"edge-bar"
+    });
+    texio.write_nl("log",~"bg_ok="..tostring(not~(s~==~"")))
+  }
+}
+\ExplSyntaxOff
+\END

@@ -1,8 +1,4 @@
-# Changelog: tsstyle-solution-manual
+# Changelog — `tsstyle-solution-manual`
 
-## [Unreleased]
-
-## [1.0.0] - 2026-12-19
-
-### Added
-- Viết lại trên lõi tsbook (plan-002, P4-09).
+## 2.0.0 — 2026-12-26
+- Bản phát hành đầu tiên (Phụ lục D9): `sans-modern`, `banner`, `numbered-rail`, `\BookScore`, QR.

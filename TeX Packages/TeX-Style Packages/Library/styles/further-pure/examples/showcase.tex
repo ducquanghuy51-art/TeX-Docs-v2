@@ -1,38 +1,40 @@
-% Showcase of further-pure.
-\documentclass[style=further-pure, solutions=end]{tsbook}
-\BookSetup{title={Toán chuyên sâu}, author={TeX Docs}, year=2026}
+\documentclass[style=further-pure, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Ma trận Biến hình và Chuỗi Tổng},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
 \begin{document}
-\BookContents[depth=1]
+\BookCover[badge={v2.0}, tagline={Toán Chuyên sâu -- Đại số Tuyến tính \& Chuỗi}]
+\BookTitlePage[note={Bản mẫu Phụ lục D3}]
 
-\BookChapter{Số phức}
-\begin{BookObjectives}
-\BookItem{Cộng, trừ, nhân, chia số phức.}
-\BookItem{Giải phương trình bậc hai có nghiệm phức.}
-\end{BookObjectives}
-\BookSection{Đơn vị ảo}
-\begin{BookConcept}
-$i^2 = -1$, và số phức có dạng $a + bi$ với $a, b$ thực.
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Ma trận Biến hình Phẳng}
+\BookSection{Ma trận quay và định thức}
+
+\begin{BookConcept}[title={Phép quay quanh gốc tọa độ}]
+  Phép quay góc $\theta$ quanh gốc $O$ có ma trận
+  $R_\theta = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$
+  với $\det(R_\theta) = 1$.
 \end{BookConcept}
-\begin{BookExample}
-Giải $z^2 + 4z + 13 = 0$.
-\begin{BookSolution}
-$\Delta = 16 - 52 = -36 = (6i)^2$, nên $z = -2 \pm 3i$.
-\end{BookSolution}
-\end{BookExample}
-\BookNote[kind=warning]{Quy tắc $\sqrt{ab} = \sqrt{a}\sqrt{b}$ không dùng cho hai số âm.}
-\begin{BookStrategy}
-Phương trình hệ số thực có nghiệm phức thì có cả nghiệm liên hợp.
+
+\begin{BookStrategy}[title={Tính lũy thừa ma trận}]
+  Để tính $A^n$, hãy ưu tiên chéo hóa $A = P D P^{-1}$ rồi dùng $A^n = P D^n P^{-1}$.
 \end{BookStrategy}
-\begin{BookExercise}
-\BookQuestion[answer={$5$}]{Tính $(2+i)(2-i)$.}
-\BookQuestion[answer={$\pm 3i$}]{Giải $z^2 + 9 = 0$.}
-\end{BookExercise}
-\begin{BookSummary}
-Mô-đun $|a+bi| = \sqrt{a^2+b^2}$.
-\end{BookSummary}
-\BookChapter{Mặt phẳng phức}
-\BookSection{Sơ đồ Argand}
-Số $z = a + bi$ được biểu diễn bởi điểm $(a; b)$.
-\BookPrintSolutions
-\BookPrintAnswers
+
+\begin{BookExample}[title={Tổng sai phân hữu tỉ}]
+  Tính tổng $S_n = \sum_{k=1}^{n} \frac{1}{k(k+1)}$.
+\end{BookExample}
+
+\begin{BookSolution}
+  Phân tích $\frac{1}{k(k+1)} = \frac{1}{k} - \frac{1}{k+1}$.
+  Khi cộng dồn, các hạng tử trung gian triệt tiêu nhau nên $S_n = 1 - \frac{1}{n+1}$.
+\end{BookSolution}
+
+\BookNote[kind=warning]{Phép nhân ma trận không giao hoán: nói chung $AB \ne BA$.}
+
+\BookBackCover[summary={Tài liệu mẫu style further-pure (tsbook v2).}]
 \end{document}

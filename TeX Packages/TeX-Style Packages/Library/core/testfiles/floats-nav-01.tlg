@@ -1,0 +1,18 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: floats-and-nav
+============================================================
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `texgyretermes-math.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+tsqr_ok
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `texgyrecursor-regular.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+figs=1
+tbls=1
+terms=1
+============================================================

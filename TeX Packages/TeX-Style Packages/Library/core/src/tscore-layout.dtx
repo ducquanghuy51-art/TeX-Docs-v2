@@ -1,0 +1,116 @@
+% \iffalse meta-comment
+% Part of tsbook (TeX-Style Library). Typeset through tsbook.dtx.
+% \fi
+%
+% \begin{documentation}
+% \section{tscore-layout: Page geometry and baseline grid}
+% \end{documentation}
+%
+% \begin{implementation}
+%    \begin{macrocode}
+%<*code>
+%<@@=ts_layout>
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesExplPackage{tscore-layout}{@DATE@}{@VERSION@}{Page geometry and baseline grid}
+
+\str_new:N \g_@@_mode_str
+\str_gset:Nn \g_@@_mode_str { classic-wide }
+
+\dim_new:N \l_@@_pw_dim
+\dim_new:N \l_@@_ph_dim
+\dim_new:N \l_@@_inner_dim
+\dim_new:N \l_@@_outer_dim
+\dim_new:N \l_@@_top_dim
+\dim_new:N \l_@@_bottom_dim
+\dim_new:N \l_@@_bleed_dim
+\dim_new:N \l_@@_msep_dim
+\dim_new:N \l_@@_mwidth_dim
+\dim_new:N \l_@@_base_dim
+
+\cs_new_protected:Npn \ts_layout_set_mode:n #1
+  {
+    \str_gset:Nn \g_@@_mode_str {#1}
+  }
+
+\cs_new:Npn \ts_layout_mode:
+  {
+    \str_use:N \g_@@_mode_str
+  }
+
+\cs_new_protected:Npn \@@_set_paper:
+  {
+    \str_case:VnF \g_ts_paper_str
+      {
+        { a4 }
+          {
+            \dim_set:Nn \l_@@_pw_dim { 210~mm }
+            \dim_set:Nn \l_@@_ph_dim { 297~mm }
+          }
+        { b5 }
+          {
+            \dim_set:Nn \l_@@_pw_dim { 176~mm }
+            \dim_set:Nn \l_@@_ph_dim { 250~mm }
+          }
+        { 17x24 }
+          {
+            \dim_set:Nn \l_@@_pw_dim { 170~mm }
+            \dim_set:Nn \l_@@_ph_dim { 240~mm }
+          }
+        { letter }
+          {
+            \dim_set:Nn \l_@@_pw_dim { 215.9~mm }
+            \dim_set:Nn \l_@@_ph_dim { 279.4~mm }
+          }
+      }
+      {
+        \dim_set:Nn \l_@@_pw_dim { 176~mm }
+        \dim_set:Nn \l_@@_ph_dim { 250~mm }
+      }
+  }
+
+\cs_new_protected:Npn \@@_read_tokens:
+  {
+    \dim_set:Nn \l_@@_inner_dim { \ts_token_dim:n { page.inner } }
+    \dim_set:Nn \l_@@_outer_dim { \ts_token_dim:n { page.outer } }
+    \dim_set:Nn \l_@@_top_dim { \ts_token_dim:n { page.top } }
+    \dim_set:Nn \l_@@_bottom_dim { \ts_token_dim:n { page.bottom } }
+    \dim_set:Nn \l_@@_bleed_dim { \ts_token_dim:n { page.bleed } }
+    \dim_set:Nn \l_@@_msep_dim { \ts_token_dim:n { margin.sep } }
+    \dim_set:Nn \l_@@_mwidth_dim { \ts_token_dim:n { margin.width } }
+    \dim_set:Nn \l_@@_base_dim { \ts_token_dim:n { space.baseline } }
+  }
+
+\cs_new_protected:Npn \ts_layout_apply:
+  {
+    \@@_set_paper:
+    \@@_read_tokens:
+    \str_if_eq:VnT \g_ts_mode_str { print }
+      {
+        \dim_add:Nn \l_@@_pw_dim { 2 \l_@@_bleed_dim }
+        \dim_add:Nn \l_@@_ph_dim { 2 \l_@@_bleed_dim }
+        \dim_add:Nn \l_@@_inner_dim { \l_@@_bleed_dim }
+        \dim_add:Nn \l_@@_outer_dim { \l_@@_bleed_dim }
+        \dim_add:Nn \l_@@_top_dim { \l_@@_bleed_dim }
+        \dim_add:Nn \l_@@_bottom_dim { \l_@@_bleed_dim }
+      }
+    \dim_set_eq:NN \paperwidth \l_@@_pw_dim
+    \dim_set_eq:NN \paperheight \l_@@_ph_dim
+    \dim_set:Nn \textwidth { \l_@@_pw_dim - \l_@@_inner_dim - \l_@@_outer_dim }
+    \dim_set:Nn \textheight { \l_@@_ph_dim - \l_@@_top_dim - \l_@@_bottom_dim }
+    \dim_set:Nn \oddsidemargin { \l_@@_inner_dim - 1~in }
+    \dim_set:Nn \evensidemargin { \l_@@_outer_dim - 1~in }
+    \dim_set:Nn \topmargin { \l_@@_top_dim - 1~in - \headheight - \headsep }
+    \dim_set_eq:NN \marginparwidth \l_@@_mwidth_dim
+    \dim_set_eq:NN \marginparsep \l_@@_msep_dim
+    \dim_set_eq:NN \baselineskip \l_@@_base_dim
+    \int_set:Nn \widowpenalty { 10000 }
+    \int_set:Nn \clubpenalty { 10000 }
+    \int_set:Nn \displaywidowpenalty { 10000 }
+    \int_set:Nn \predisplaypenalty { 10000 }
+  }
+
+\ts_layout_apply:
+
+%</code>
+%    \end{macrocode}
+% \end{implementation}

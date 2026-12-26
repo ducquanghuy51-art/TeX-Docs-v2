@@ -1,0 +1,67 @@
+# styles/calculus-modern/style.toml — Giải tích Hiện đại (Phụ lục D2, thí điểm R2-01)
+name        = "calculus-modern"
+title_vi    = "Giải tích Hiện đại"
+title_en    = "Modern Calculus"
+category    = "university-stem"
+layout      = "asymmetric-margin"
+font_preset = "libertinus-heros"
+handwriting = false
+
+[tokens]
+"accent.primary"   = "#0B5E96"
+"accent.secondary" = "#A31D1D"
+"accent.tertiary"  = "#1E6B34"
+"page.inner"       = "18mm"
+"page.outer"       = "52mm"
+"margin.width"     = "36mm"
+
+[tokens.custom]
+strategy-bg = { bg = "#EAF5E4", fg = "ink.primary" }
+
+[chrome]
+header_archetype = "edge-bar"
+accent_color     = "accent.secondary"
+bar_width        = "3mm"
+footer_archetype = "outer-folio"
+background       = "none"
+
+[headings.chapter]
+archetype = "number-tab"
+badge_bg  = "accent.secondary"
+
+[headings.section]
+archetype = "pill-number"
+badge_bg  = "accent.secondary"
+
+[headings.subsection]
+archetype = "clean-inline"
+
+[frames.theorem]
+archetype = "card-outline"
+
+[frames.concept]
+archetype = "card-outline"
+
+[frames.example]
+archetype = "minimal-rule"
+
+[frames.strategy]
+archetype = "header-band"
+bg        = "custom.strategy-bg"
+icon      = "check"
+
+[frames.summary]
+archetype = "card-outline"
+
+[pedagogy]
+step_style    = "two-column"
+choice_marker = "circled"
+write_grid    = "ruled"
+
+[labels.objectives]
+vi = "Trọng tâm khái niệm"
+en = "Focus on concepts"
+
+[labels.check]
+vi = "Kiểm tra nhanh"
+en = "Quick check"

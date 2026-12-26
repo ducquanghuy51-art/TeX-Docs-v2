@@ -1,8 +1,4 @@
-# Changelog: tsstyle-further-pure
+# Changelog — `tsstyle-further-pure`
 
-## [Unreleased]
-
-## [1.0.0] - 2026-12-19
-
-### Added
-- Viết lại trên lõi tsbook (plan-002, P4-08).
+## 2.0.0 — 2026-12-26
+- Bản phát hành đầu tiên (Phụ lục D3): `asymmetric-margin`, `termes`, `chapter-tabs`, `giant-numeral`, `floating-badge`.

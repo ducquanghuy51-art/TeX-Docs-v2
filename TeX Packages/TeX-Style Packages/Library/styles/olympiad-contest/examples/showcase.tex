@@ -1,69 +1,74 @@
-% Showcase of olympiad-contest: two papers, then hints and solutions.
-\documentclass[style=olympiad-contest, solutions=end]{tsbook}
-\BookSetup{title={Tuyển tập đề thi Olympic}, subtitle={Đề thi, gợi ý và lời giải},
-  author={TeX Docs}, year=2026}
+\documentclass[style=olympiad-contest, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Tuyển tập Đề thi Chọn Đội tuyển Olympiad},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
 \begin{document}
-\BookCover{Tuyển tập đề thi Olympic}
-\BookTitlePage{Tuyển tập đề thi Olympic}
-\BookContents[depth=1]
+\BookCover[badge={VMO}, tagline={Đề thi Tổ hợp -- Đồ thị -- Số học -- Bất đẳng thức}]
+\BookTitlePage[note={Bản mẫu thí điểm R2-02 (Phụ lục D10)}]
 
-\BookPart{Đề thi}
-\BookChapter{Vòng tuyển chọn}
-\begin{BookExam}[title={Đề số 1: Đại số và số học}, duration={180 phút}, code=101,
-  source={Đề minh họa}]
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Đề thi Chọn Đội tuyển Lần 1}
+\BookSection{Đề bài chính thức}
+
+\begin{BookExam}[title={Thời gian làm bài: 180 phút}]
+  Thí sinh không được sử dụng tài liệu và máy tính cầm tay.
 \end{BookExam}
 
-\begin{BookProblem}[score=7, topic={Bất đẳng thức}, level=2, source={Nesbitt}]
-Cho $a, b, c$ là các số thực dương. Chứng minh rằng
-\[ \frac{a}{b+c} + \frac{b}{c+a} + \frac{c}{a+b} \ge \frac{3}{2}. \]
+\begin{BookProblem}[title={Tổ hợp}]
+  Cho $2n+1$ điểm nguyên trên mặt phẳng. Chứng minh rằng nếu tô mỗi điểm bằng một trong hai màu thì luôn tồn tại ba điểm cùng màu tạo thành tam giác không suy biến hoặc ba điểm thẳng hàng cách đều.
 \end{BookProblem}
+
 \begin{BookHint}
-Viết $\dfrac{a}{b+c} = \dfrac{a^2}{a(b+c)}$ rồi dùng bất đẳng thức Cauchy--Schwarz.
+  Áp dụng nguyên lý Dirichlet cho các điểm theo tính chẵn lẻ của tọa độ $(x, y)$.
 \end{BookHint}
-\begin{BookSolution}
-Theo Cauchy--Schwarz dạng phân thức,
-\[ \sum \frac{a^2}{a(b+c)} \ge \frac{(a+b+c)^2}{2(ab+bc+ca)} \ge \frac{3}{2}, \]
-vì $(a+b+c)^2 \ge 3(ab+bc+ca)$. Đẳng thức xảy ra khi $a=b=c$.
-\end{BookSolution}
 
-\begin{BookProblem}[score=7, topic={Số học}, level=3]
-Tìm tất cả các số nguyên dương $n$ sao cho $2^n + 1$ chia hết cho $3$.
+\begin{BookProblem}[title={Đồ thị}]
+  Cho đơn đồ thị $G$ có $n$ đỉnh và mọi đỉnh đều có bậc không nhỏ hơn $\lfloor n/2 \rfloor$. Chứng minh rằng nếu $G$ liên thông thì $G$ chứa đường đi độ dài ít nhất $n - 1$ (hoặc chu trình Hamilton khi $n \ge 3$).
 \end{BookProblem}
-\begin{BookHint}Xét $2 \equiv -1 \pmod 3$.\end{BookHint}
-\begin{BookSolution}
-Ta có $2^n + 1 \equiv (-1)^n + 1 \pmod 3$, nên $3 \mid 2^n + 1$ khi và chỉ khi $n$ lẻ.
-\end{BookSolution}
 
-\begin{BookExam}[title={Đề số 2: Hình học và tổ hợp}, duration={180 phút}, code=102,
-  source={Đề minh họa}]
-\end{BookExam}
+\begin{BookHint}
+  Xét đường đi dài nhất $v_1 v_2 \dots v_k$ trong $G$ và đếm số cạnh nối $v_1, v_k$ với các đỉnh trên đường đi.
+\end{BookHint}
 
-\begin{BookProblem}[score=7, topic={Hình học}, level=2]
-Cho tam giác $ABC$ nội tiếp đường tròn tâm $O$, trực tâm $H$. Chứng minh rằng
-$\overrightarrow{OH} = \overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC}$.
+\begin{BookProblem}[title={Số học}]
+  Tìm tất cả các số nguyên dương $n$ sao cho $n^2 + 1$ chia hết cho $n + 1$.
 \end{BookProblem}
-\begin{BookSolution}
-Kẻ đường kính $AD$. Vì $BD \parallel CH$ và $CD \parallel BH$ nên $BHCD$ là hình bình hành,
-do đó $\overrightarrow{OB} + \overrightarrow{OC} = \overrightarrow{AH}$.
-Cộng thêm $\overrightarrow{OA}$ hai vế ta được điều phải chứng minh.
-\end{BookSolution}
 
-\begin{BookProblem}[score=7, topic={Tổ hợp}, level=3]
-Trong một giải đấu vòng tròn một lượt có $n \ge 2$ đội. Chứng minh rằng luôn có hai đội có
-cùng số trận thắng, hoặc số trận thắng của các đội đôi một khác nhau và là $0, 1, \dots, n-1$.
+\begin{BookProblem}[title={Bất đẳng thức}]
+  Với mọi số thực dương $a, b, c$ thỏa mãn $abc = 1$, chứng minh rằng:
+  \[
+    \frac{1}{a^3(b+c)} + \frac{1}{b^3(c+a)} + \frac{1}{c^3(a+b)} \ge \frac{3}{2}.
+  \]
 \end{BookProblem}
-\begin{BookHint}Dùng nguyên lí Dirichlet cho tập giá trị có thể của số trận thắng.\end{BookHint}
-\begin{BookSolution}
-Số trận thắng của mỗi đội thuộc $\{0, 1, \dots, n-1\}$, tập này có $n$ phần tử.
-Nếu không có hai đội trùng nhau thì $n$ đội nhận đủ $n$ giá trị.
-\begin{BookProof}[title={Kiểm tra tổng}]
-Tổng $0 + 1 + \dots + (n-1) = \binom{n}{2}$ đúng bằng số trận đấu.
-\end{BookProof}
+
+\begin{BookTheorem}[title={Bất đẳng thức Cauchy--Schwarz dạng Engel}]
+  Với mọi $x_i \in \mathbb{R}$ và $y_i > 0$, ta có
+  $\sum \frac{x_i^2}{y_i} \ge \frac{(\sum x_i)^2}{\sum y_i}$.
+\end{BookTheorem}
+
+\BookSection{Gợi ý}
+\BookPrintHints
+
+\BookSection{Lời giải chi tiết}
+\begin{BookSolution}[title={Bài 3 (Số học)}]
+  Ta có $n^2 + 1 = (n+1)(n-1) + 2$, nên $(n+1) \mid (n^2+1) \iff (n+1) \mid 2$.
+  Vì $n \ge 1$ nên $n + 1 = 2$, suy ra $n = 1$.
 \end{BookSolution}
 
-\BookPart{Hướng dẫn và lời giải}
+\begin{BookSolution}[title={Bài 4 (Bất đẳng thức)}]
+  Đặt $x = 1/a$, $y = 1/b$, $z = 1/c$ với $xyz = 1$. Áp dụng Engel:
+  \[
+    \sum_{\text{cyc}} \frac{x^2}{y+z}
+    \ge \frac{(x+y+z)^2}{2(x+y+z)} = \frac{x+y+z}{2} \ge \frac{3}{2}.
+  \]
+\end{BookSolution}
+
 \BookPrintSolutions
 
-\BookChapter{Tra cứu}
-\BookPrintIndex
+\BookBackCover[summary={Tuyển tập mẫu style olympiad-contest (tsbook v2).}]
 \end{document}

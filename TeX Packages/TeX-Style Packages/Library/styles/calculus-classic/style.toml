@@ -1,0 +1,56 @@
+# styles/calculus-classic/style.toml — Giải tích Kinh điển (Phụ lục D1)
+name        = "calculus-classic"
+title_vi    = "Giải tích Kinh điển"
+title_en    = "Classic Calculus"
+category    = "university-stem"
+layout      = "asymmetric-margin"
+font_preset = "pagella"
+handwriting = false
+
+[tokens]
+"accent.primary"    = "#9B1B30"
+"accent.secondary"  = "#005F87"
+"accent.tertiary"   = "#7D5600"
+"surface.highlight" = "#FAF6EC"
+"page.inner"        = "18mm"
+"page.outer"        = "54mm"
+"margin.sep"        = "6mm"
+"margin.width"      = "38mm"
+
+[chrome]
+header_archetype = "clean-rule"
+footer_archetype = "outer-folio"
+background       = "none"
+
+[headings.chapter]
+archetype = "split-hero"
+
+[headings.section]
+archetype = "underlined"
+
+[headings.subsection]
+archetype = "clean-inline"
+
+[frames.theorem]
+archetype = "card-outline"
+
+[frames.concept]
+archetype = "accent-bar"
+
+[frames.example]
+archetype = "accent-bar"
+
+[frames.warning]
+archetype = "card-outline"
+icon      = "warn"
+
+[frames.summary]
+archetype = "header-band"
+
+[labels.warning]
+vi = "Lỗi thường gặp"
+en = "Pitfall"
+
+[labels.summary]
+vi = "Tổng kết chương"
+en = "Chapter review"

@@ -1,37 +1,39 @@
-% Showcase of pure-mathematics.
-\documentclass[style=pure-mathematics, solutions=end]{tsbook}
-\BookSetup{title={Toán giải tích và đại số}, author={TeX Docs}, year=2026}
+\documentclass[style=pure-mathematics, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Đường tròn Đơn vị và Lượng giác},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
 \begin{document}
-\BookContents[depth=1]
+\BookCover[badge={v2.0}, tagline={Toán Thuần túy -- Lượng giác \& Hình học}]
+\BookTitlePage[note={Bản mẫu Phụ lục D4}]
 
-\BookChapter[intro={Hoàn thành bình phương để đọc đỉnh và nghiệm của parabol.}]{Tam thức bậc hai}
-\begin{BookObjectives}
-\BookItem{Viết tam thức về dạng $a(x-h)^2+k$.}
-\BookItem{Dùng biệt thức để biện luận số nghiệm.}
-\end{BookObjectives}
-\BookSection{Hoàn thành bình phương}
-\begin{BookConcept}
-$x^2 + bx = \left(x + \frac{b}{2}\right)^2 - \frac{b^2}{4}$.
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Đường tròn Đơn vị và Phương trình Lượng giác}
+\BookSection{Hệ thức cơ bản trên đường tròn đơn vị}
+
+\begin{BookConcept}[title={Định nghĩa lượng giác}]
+  Mỗi điểm $M(\cos\theta, \sin\theta)$ trên đường tròn đơn vị thỏa mãn
+  $\cos^2\theta + \sin^2\theta = 1$.
 \end{BookConcept}
-\begin{BookExample}
-Viết $f(x) = x^2 - 6x + 11$ dưới dạng $(x-h)^2+k$.
-\BookMarginNote[title=Gợi nhớ]{Lấy nửa hệ số của $x$.}
-\begin{BookSolution}
-$f(x) = (x-3)^2 + 2$, nên giá trị nhỏ nhất là $2$.
-\end{BookSolution}
+
+\begin{BookTheorem}[title={Nghiệm cơ bản của $\sin x = m$}]
+  Với $|m| \le 1$, đặt $\alpha = \arcsin m$. Khi đó
+  $x = \alpha + 2k\pi$ hoặc $x = \pi - \alpha + 2k\pi$ ($k \in \mathbb{Z}$).
+\end{BookTheorem}
+
+\begin{BookExample}[title={Giải $\sin x = \frac{1}{2}$}]
+  Ta có $\alpha = \pi/6$. Nghiệm là $x = \frac{\pi}{6} + 2k\pi$ hoặc $x = \frac{5\pi}{6} + 2k\pi$.
 \end{BookExample}
-\begin{BookExercise}
-\BookQuestion[score=2, answer={$(x+2)^2-7$}]{Viết $x^2 + 4x - 3$ về dạng đỉnh.}
-\BookQuestion[score=3]{Chứng minh $x^2 - 2x + 5 > 0$ với mọi $x$.}
-\end{BookExercise}
-\begin{BookExam}[title={Câu hỏi tổng hợp}]
-\BookExamPart[score=4]{Tự luận}
-Tìm $m$ để phương trình $x^2 - 2x + m = 0$ có hai nghiệm phân biệt.
-\end{BookExam}
-\begin{BookChecklist}
-\BookItem{Đổi được sang dạng đỉnh.}
-\BookItem{Đọc được biệt thức.}
-\end{BookChecklist}
-\BookPrintSolutions
-\BookPrintAnswers
+
+\BookChecklist[title={Bảng kiểm kiến thức}, items={Thuộc giá trị lượng giác đặc biệt, Xác định đúng hai họ nghiệm}]
+
+\begin{BookSummary}
+  Đường tròn đơn vị giúp kiểm tra nhanh dấu và tính đối xứng của nghiệm lượng giác.
+\end{BookSummary}
+
+\BookBackCover[summary={Tài liệu mẫu style pure-mathematics (tsbook v2).}]
 \end{document}

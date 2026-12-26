@@ -1,12 +1,7 @@
-# Style `math-lower-secondary`
+# `tsstyle-math-lower-secondary` — Toán Trung học Cơ sở
 
-Toán cơ sở: khung chương rực rỡ, hộp bo tròn, ghi chú lề kiểu chữ viết tay.
+Style sách Toán THCS dùng bố cục `asymmetric-margin`, phông `schola-franklin`, chế độ chữ viết tay `handwriting = true`, nền `frame-border`, lưới chấm `dots`.
 
 ```latex
-\documentclass[style=math-lower-secondary]{tsbook}
+\documentclass[style=math-lower-secondary, lang=vi, paper=b5]{tsbook}
 ```
-
-- Cài đặt: `node scripts/sync-packages.mjs`.
-- Ví dụ: [examples/showcase.tex](examples/showcase.tex).
-- Đặc tả gốc: [design/master-spec.md](design/master-spec.md).
-- Giấy phép: chưa chọn (plan-002, cổng A4).

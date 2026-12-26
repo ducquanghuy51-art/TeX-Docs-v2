@@ -1,0 +1,56 @@
+# TeX Packages/TeX-Style Packages/Library/fonts.toml
+handwriting_file = "texgyrechorus-mediumitalic.otf"
+
+[presets.termes]
+serif = ["texgyretermes-regular.otf", "texgyretermes-bold.otf", "texgyretermes-italic.otf", "texgyretermes-bolditalic.otf"]
+sans  = ["texgyreheros-regular.otf",  "texgyreheros-bold.otf",  "texgyreheros-italic.otf",  "texgyreheros-bolditalic.otf"]
+mono  = ["texgyrecursor-regular.otf", "texgyrecursor-bold.otf"]
+math  = "texgyretermes-math.otf"
+
+[presets.pagella]
+serif = ["texgyrepagella-regular.otf", "texgyrepagella-bold.otf", "texgyrepagella-italic.otf", "texgyrepagella-bolditalic.otf"]
+sans  = ["texgyreheros-regular.otf",   "texgyreheros-bold.otf",   "texgyreheros-italic.otf",   "texgyreheros-bolditalic.otf"]
+mono  = ["texgyrecursor-regular.otf",  "texgyrecursor-bold.otf"]
+math  = "texgyrepagella-math.otf"
+
+[presets.pagella-fira]
+serif = ["texgyrepagella-regular.otf", "texgyrepagella-bold.otf", "texgyrepagella-italic.otf", "texgyrepagella-bolditalic.otf"]
+sans  = ["FiraSans-Regular.otf",       "FiraSans-Bold.otf",       "FiraSans-Italic.otf",       "FiraSans-BoldItalic.otf"]
+mono  = ["FiraMono-Regular.otf",       "FiraMono-Bold.otf"]
+math  = "texgyrepagella-math.otf"
+
+[presets.libertinus-heros]
+serif = ["LibertinusSerif-Regular.otf", "LibertinusSerif-Bold.otf", "LibertinusSerif-Italic.otf", "LibertinusSerif-BoldItalic.otf"]
+sans  = ["texgyreheroscn-regular.otf",  "texgyreheroscn-bold.otf",  "texgyreheroscn-italic.otf",  "texgyreheroscn-bolditalic.otf"]
+mono  = ["LibertinusMono-Regular.otf",  "LibertinusMono-Regular.otf"]
+math  = "LibertinusMath-Regular.otf"
+
+[presets.libertinus-fira]
+serif = ["LibertinusSerif-Regular.otf", "LibertinusSerif-Bold.otf", "LibertinusSerif-Italic.otf", "LibertinusSerif-BoldItalic.otf"]
+sans  = ["FiraSans-Regular.otf",        "FiraSans-Bold.otf",        "FiraSans-Italic.otf",        "FiraSans-BoldItalic.otf"]
+mono  = ["FiraMono-Regular.otf",        "FiraMono-Bold.otf"]
+math  = "LibertinusMath-Regular.otf"
+
+[presets.source-libertinus]
+serif = ["SourceSerif4-Regular.otf", "SourceSerif4-Bold.otf", "SourceSerif4-RegularIt.otf", "SourceSerif4-BoldIt.otf"]
+sans  = ["SourceSans3-Regular.otf",  "SourceSans3-Bold.otf",  "SourceSans3-RegularIt.otf",  "SourceSans3-BoldIt.otf"]
+mono  = ["FiraMono-Regular.otf",     "FiraMono-Bold.otf"]
+math  = "LibertinusMath-Regular.otf"
+
+[presets.schola-franklin]
+serif = ["texgyreschola-regular.otf", "texgyreschola-bold.otf", "texgyreschola-italic.otf", "texgyreschola-bolditalic.otf"]
+sans  = ["LibreFranklin-Regular.otf", "LibreFranklin-Bold.otf", "LibreFranklin-Italic.otf", "LibreFranklin-BoldItalic.otf"]
+mono  = ["texgyrecursor-regular.otf", "texgyrecursor-bold.otf"]
+math  = "texgyreschola-math.otf"
+
+[presets.latin-modern]
+serif = ["lmroman10-regular.otf", "lmroman10-bold.otf", "lmroman10-italic.otf",  "lmroman10-bolditalic.otf"]
+sans  = ["lmsans10-regular.otf",  "lmsans10-bold.otf",  "lmsans10-oblique.otf",  "lmsans10-boldoblique.otf"]
+mono  = ["lmmono10-regular.otf",  "lmmono10-regular.otf"]
+math  = "latinmodern-math.otf"
+
+[presets.sans-modern]
+serif = ["SourceSans3-Regular.otf", "SourceSans3-Bold.otf", "SourceSans3-RegularIt.otf", "SourceSans3-BoldIt.otf"]
+sans  = ["SourceSans3-Regular.otf", "SourceSans3-Bold.otf", "SourceSans3-RegularIt.otf", "SourceSans3-BoldIt.otf"]
+mono  = ["FiraMono-Regular.otf",    "FiraMono-Bold.otf"]
+math  = "LibertinusMath-Regular.otf"

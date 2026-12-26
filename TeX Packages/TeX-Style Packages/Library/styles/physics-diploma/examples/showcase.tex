@@ -1,44 +1,40 @@
-% Showcase of physics-diploma.
-\documentclass[style=physics-diploma, solutions=end]{tsbook}
-\BookSetup{title={Vật lí chương trình tú tài}, author={TeX Docs}, year=2026}
+\documentclass[style=physics-diploma, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Xử lý Sai số và Hồi quy Tuyến tính},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
 \begin{document}
-\BookContents[depth=1]
+\BookCover[badge={IB}, tagline={Vật lý Tú tài -- Thực hành đo đạc \& Sai số}]
+\BookTitlePage[note={Bản mẫu Phụ lục D13 (chapter\_cycle 5 màu)}]
 
-\BookChapter{Đo lường và sai số}
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Sai số Thực nghiệm và Hồi quy OLS}
+\BookSection{Quy tắc lan truyền sai số}
+
 \begin{BookObjectives}
-\BookItem{Vật lí là khoa học thực nghiệm dựa trên phép đo.}
-\BookItem{Mọi phép đo đều có độ không chắc chắn.}
+  \BookItem{Phân biệt sai số ngẫu nhiên và sai số hệ thống trong phép đo.}
+  \BookItem{Tính sai số tuyệt đối và tương đối của đại lượng gián tiếp.}
 \end{BookObjectives}
-\BookSection{Đại lượng và đơn vị}
-\begin{BookConcept}[kind=keypoint]
-Sai số tương đối là tỉ số giữa sai số tuyệt đối và giá trị đo.
+
+\begin{BookConcept}[title={Lan truyền sai số cho phép nhân}]
+  Nếu $y = a \cdot b / c$ với các sai số độc lập $\Delta a, \Delta b, \Delta c$, ta có:
+  \[
+    \frac{\Delta y}{y} \approx \frac{\Delta a}{a} + \frac{\Delta b}{b} + \frac{\Delta c}{c}.
+  \]
 \end{BookConcept}
-\begin{BookFeature}[type=history, title={Bản chất của khoa học}]
-Hệ SI được định nghĩa lại năm 2019 theo các hằng số của tự nhiên.
+
+\begin{BookFeature}[title={Thực hành đo đạc}]
+  Đo chu kỳ con lắc đơn bằng $10$ dao động liên tiếp rồi chia cho $10$ để giảm ảnh hưởng sai số phản xạ khi bấm đồng hồ.
 \end{BookFeature}
-\begin{BookExample}
-Đo chiều dài được $L = 20{,}0 \pm 0{,}1$ cm. Tính sai số tương đối.
-\begin{BookSolution}
-$\dfrac{0{,}1}{20{,}0} = 0{,}5\%$.
-\end{BookSolution}
+
+\begin{BookExample}[title={Tính vận tốc trung bình}]
+  Đo $s = 2{,}00 \pm 0{,}02\,\mathrm{m}$ và $t = 1{,}00 \pm 0{,}05\,\mathrm{s}$.
+  Khi đó $\frac{\Delta v}{v} \approx 1\% + 5\% = 6\%$, nên $v = 2{,}00 \pm 0{,}12\,\mathrm{m/s}$.
 \end{BookExample}
-\begin{BookExercise}
-\BookQuestion[score=2, answer={$1\%$}]{Tính sai số tương đối của $50{,}0 \pm 0{,}5$ g.}
-\BookQuestion[score=1]{Nêu một nguồn sai số hệ thống khi dùng thước.}
-\end{BookExercise}
-\BookChapter{Cơ học và chuyển động}
-\BookSection{Chuyển động thẳng đều}
-\begin{BookStrategy}[kind=explain, title={Lí thuyết nhận thức}]
-Mô hình chuyển động đều bỏ qua ma sát; khi nào sự đơn giản hóa này chấp nhận được?
-\end{BookStrategy}
-\begin{BookExample}
-Xe đi $150$ m trong $10$ s. Tính tốc độ.
-\begin{BookSolution}$v = 150/10 = 15$ m/s.\end{BookSolution}
-\end{BookExample}
-\begin{BookExam}[title={Câu hỏi thi}, duration={20 phút}]
-\BookExamPart[score=3]{Trắc nghiệm}
-\BookChoices[answer=B]{{$5$ m/s}, {$15$ m/s}, {$25$ m/s}, {$35$ m/s}}
-\end{BookExam}
-\BookPrintSolutions
-\BookPrintAnswers
+
+\BookBackCover[summary={Tài liệu mẫu style physics-diploma (tsbook v2).}]
 \end{document}

@@ -1,28 +1,40 @@
-% Showcase of solution-manual.
-\documentclass[style=solution-manual, solutions=inline, paper=a4]{tsbook}
-\BookSetup{title={Lời giải đề tham khảo}, author={TeX Docs}, year=2026}
+\documentclass[style=solution-manual, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Cẩm nang Lời giải \& Thang chấm},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
 \begin{document}
+\BookCover[badge={v2.0}, tagline={Phân tích bước giải -- Biểu điểm tự cộng}]
+\BookTitlePage[note={Bản mẫu Phụ lục D9}]
 
-\BookChapter{Lời giải đề tham khảo môn Toán}
-\BookLink[title={Video hướng dẫn}, qr]{https://example.org/de-01}
-\BookSection{Trắc nghiệm nhiều lựa chọn}
-\begin{BookExample}
-Tìm $m$ để hàm số $y = x^3 - 3mx + 1$ có hai điểm cực trị.
-\BookChoices[answer={C}]{{$m<0$},{$m=0$},{$m>0$},{$m \ge 0$}}
-\begin{BookStrategy}
-Hàm bậc ba có hai cực trị khi đạo hàm có hai nghiệm phân biệt.
-\end{BookStrategy}
-\begin{BookSolution}
-\BookStep[title={Tính đạo hàm}]{$y' = 3x^2 - 3m$.}
-\BookStep[title={Lập điều kiện}]{$y'$ có hai nghiệm phân biệt khi $m > 0$.}
-\end{BookSolution}
-\begin{BookSummary}[title={Đáp án C}]
-$m > 0$
-\end{BookSummary}
-\BookNote[kind=warning]{Điều kiện $\Delta \ge 0$ chấp nhận cả nghiệm kép, hàm số khi đó không có cực trị.}
-\begin{BookMarkScheme}
-Đạo hàm: $0{,}25$ điểm. Điều kiện và kết luận: $0{,}5$ điểm.
-\end{BookMarkScheme}
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Hệ Phương trình Tuyến tính}
+\BookSection{Giải bằng phép khử Gauss}
+
+\begin{BookExample}[title={Giải hệ hai ẩn}]
+  Giải hệ $x + 2y = 5$ và $3x - y = 1$.
 \end{BookExample}
-\BookPrintAnswers
+
+\begin{BookStrategy}[title={Định hướng tư duy}]
+  Khử ẩn $x$ bằng cách trừ $3$ lần phương trình đầu khỏi phương trình thứ hai.
+\end{BookStrategy}
+
+\begin{BookSolution}
+  \BookStep{Khử ẩn $x$}{Ta được $-7y = -14$, suy ra $y = 2$.}
+  \BookStep{Thế ngược}{Thay $y = 2$ vào phương trình đầu: $x = 5 - 4 = 1$.}
+\end{BookSolution}
+
+\begin{BookMarkScheme}
+  Khử đúng ẩn $x$: \BookScore{1} điểm. Tìm đúng nghiệm $(x, y) = (1, 2)$: \BookScore{1} điểm.
+\end{BookMarkScheme}
+
+\BookNote[kind=warning]{Luôn thử lại nghiệm vào cả hai phương trình ban đầu để tránh sai dấu.}
+
+\BookLink[qr=true]{Tai nguyen so}{https://github.com/ducquanghuy51-art/TeX-Docs-v2}
+
+\BookBackCover[summary={Cẩm nang mẫu style solution-manual (tsbook v2).}]
 \end{document}

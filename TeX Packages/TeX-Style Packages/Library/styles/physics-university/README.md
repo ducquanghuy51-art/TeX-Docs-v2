@@ -1,12 +1,7 @@
-# Style `physics-university`
+# `tsstyle-physics-university` — Vật lý Đại cương Đại học (`University Physics`)
 
-Vật lí đại cương: dải xám mở chương, xanh đậm và đỏ son, hộp chiến lược giải.
+Style giáo trình Vật lý đại học theo bố cục `asymmetric-margin`, phông `source-libertinus`, đầu trang `top-band`, khung chiến lược `header-band`.
 
 ```latex
-\documentclass[style=physics-university]{tsbook}
+\documentclass[style=physics-university, lang=vi, paper=b5]{tsbook}
 ```
-
-- Cài đặt: `node scripts/sync-packages.mjs`.
-- Ví dụ: [examples/showcase.tex](examples/showcase.tex).
-- Đặc tả gốc: [design/master-spec.md](design/master-spec.md).
-- Giấy phép: chưa chọn (plan-002, cổng A4).

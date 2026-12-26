@@ -1,0 +1,133 @@
+% \iffalse meta-comment
+% Part of tsbook (TeX-Style Library). Typeset through tsbook.dtx.
+% \fi
+%
+% \begin{documentation}
+% \section{tscore-frame: PDF vector frame engine bridge}
+% \end{documentation}
+%
+% \begin{implementation}
+%    \begin{macrocode}
+%<*code>
+%<@@=ts_frame>
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesExplPackage{tscore-frame}{@DATE@}{@VERSION@}{PDF vector frame engine bridge}
+
+\directlua{dofile(kpse.find_file("tsstate.lua")~or~"tsstate.lua")}
+\directlua{dofile(kpse.find_file("tsframe.lua")~or~"tsframe.lua")}
+\directlua{if~tsbook~and~tsbook.frame~then~tsbook.frame.register_callback()~end}
+
+\int_new:N \g_@@_depth_int
+\prop_new:N \g_@@_arch_prop
+\prop_new:N \g_@@_bg_prop
+\prop_new:N \g_@@_border_prop
+\prop_new:N \g_@@_accent_prop
+\prop_new:N \g_@@_titlebg_prop
+\prop_new:N \g_@@_icon_prop
+\str_new:N \l_@@_cur_role_str
+\tl_new:N \l_@@_cur_arch_tl
+\tl_new:N \l_@@_cur_icon_tl
+
+\keys_define:nn { tsbook / frame-role }
+  {
+    archetype   .code:n = { \prop_gput:NVn \g_@@_arch_prop \l_@@_cur_role_str {#1} },
+    bg          .code:n = { \prop_gput:NVn \g_@@_bg_prop \l_@@_cur_role_str {#1} },
+    border      .code:n = { \prop_gput:NVn \g_@@_border_prop \l_@@_cur_role_str {#1} },
+    accent      .code:n = { \prop_gput:NVn \g_@@_accent_prop \l_@@_cur_role_str {#1} },
+    title_color .code:n = { },
+    title_bg    .code:n = { \prop_gput:NVn \g_@@_titlebg_prop \l_@@_cur_role_str {#1} },
+    icon        .code:n = { \prop_gput:NVn \g_@@_icon_prop \l_@@_cur_role_str {#1} },
+  }
+
+\cs_new_protected:Npn \ts_frame_role_config:nn #1#2
+  {
+    \str_set:Nn \l_@@_cur_role_str {#1}
+    \keys_set:nn { tsbook / frame-role } {#2}
+  }
+
+\cs_new:Npn \ts_frame_role_arch:n #1
+  {
+    \prop_if_in:NnTF \g_@@_arch_prop {#1}
+      { \prop_item:Nn \g_@@_arch_prop {#1} }
+      { accent-bar }
+  }
+
+\cs_new:Npn \ts_frame_role_icon:n #1
+  {
+    \prop_if_in:NnTF \g_@@_icon_prop {#1}
+      { \prop_item:Nn \g_@@_icon_prop {#1} }
+      { none }
+  }
+
+\cs_new:Npn \ts_frame_depth:
+  { \int_use:N \g_@@_depth_int }
+
+\cs_new_protected:Npn \ts_frame_icon:n #1
+  {
+    \directlua{
+      local~f~=~tsbook~and~tsbook.frame;~
+      if~f~then~
+        local~s~=~f.icon_stream("#1",~10.0,~"0~0~0~RG");~
+        if~s~then~texio.write_nl("log",~"tsicon~#1")~end~
+      end
+    }
+  }
+
+\cs_new_protected:Npn \ts_frame_choice_marker:nn #1#2
+  {
+    \bool_if:nTF {#2}
+      { \textbf{[#1]} }
+      { (#1) }
+  }
+
+\cs_new_protected:Npn \ts_frame_begin:nn #1#2
+  {
+    \par
+    \addvspace{ \ts_token_dim:n { space.block } }
+    \group_begin:
+    \int_gincr:N \g_@@_depth_int
+    \tl_set:Ne \l_@@_cur_arch_tl { \ts_frame_role_arch:n {#1} }
+    \tl_set:Ne \l_@@_cur_icon_tl { \ts_frame_role_icon:n {#1} }
+    \dim_add:Nn \leftskip { \ts_token_dim:n { box.pad-x } }
+    \dim_add:Nn \rightskip { \ts_token_dim:n { box.pad-x } }
+    \directlua{
+      local~f~=~tsbook~and~tsbook.frame;~
+      if~f~then~
+        f.begin_frame({
+          archetype~=~"\tl_use:N \l_@@_cur_arch_tl",
+          bg_op~=~"\ts_token_tint_fill_op:nn { accent.primary } { 0.08 }",
+          title_bg_op~=~"\ts_token_tint_fill_op:nn { accent.primary } { 0.18 }",
+          border_op~=~"\ts_token_tint_stroke_op:nn { accent.primary } { 0.40 }",
+          accent_op~=~"\ts_token_stroke_op:n { accent.primary }",
+          tagged~=~\cs_if_exist:cTF { ts_access_is_tagged: }
+            { \ts_access_is_tagged: } { false },
+          radius_bp~=~2.5,~border_bp~=~0.55,~accent_bp~=~2.5
+        })~
+      end
+    }
+    \tl_if_blank:nF {#2}
+      {
+        \noindent
+        \group_begin:
+          \ts_token_color_apply:n { accent.primary }
+          \textbf{#2}
+        \group_end:
+        \par\nopagebreak[4]
+      }
+  }
+
+\cs_new_protected:Npn \ts_frame_end:
+  {
+    \par
+    \directlua{
+      local~f~=~tsbook~and~tsbook.frame;
+      if~f~then~f.end_frame(\int_use:N \g_@@_depth_int)~end
+    }
+    \int_gdecr:N \g_@@_depth_int
+    \group_end:
+    \addvspace{ \ts_token_dim:n { space.block } }
+  }
+
+%</code>
+%    \end{macrocode}
+% \end{implementation}

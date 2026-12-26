@@ -1,11 +1,4 @@
-# Changelog: tsstyle-math-topics
+# Changelog — `tsstyle-math-topics`
 
-## [Unreleased]
-
-### Fixed
-- Bookmark của trang chủ đề không còn cảnh báo hyperref.
-
-## [1.0.0] - 2026-12-19
-
-### Added
-- Viết lại trên lõi tsbook (plan-002, P3-01).
+## 2.0.0 — 2026-12-26
+- Bản phát hành đầu tiên (Phụ lục D7): `pagella-fira`, `chapter_cycle` 5 màu, `left-bar`, `floating-badge`.

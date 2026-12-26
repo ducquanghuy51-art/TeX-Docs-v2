@@ -1,44 +1,42 @@
-% Showcase of math-lower-secondary.
-\documentclass[style=math-lower-secondary, solutions=end]{tsbook}
-\BookSetup{title={Toán 6}, author={TeX Docs}, year=2026}
+\documentclass[style=math-lower-secondary, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Tập hợp và Đa giác Phẳng},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
 \begin{document}
-\BookContents[depth=1]
+\BookCover[badge={THCS}, tagline={Tập hợp hữu hạn -- Chu vi \& Diện tích}]
+\BookTitlePage[note={Bản mẫu Phụ lục D6}]
 
-\BookChapter[intro={Sắp đồ vật thành hàng, thành cột để đếm nhanh hơn.}]{Đếm theo quy luật}
-\begin{BookObjectives}
-\BookItem{Đếm số đối tượng được xếp thành hàng.}
-\BookItem{Mô tả quy luật bằng lời.}
-\end{BookObjectives}
-\begin{BookConcept}
-Số ô trên sàn, số ghế trong hội trường đều tính được bằng một phép nhân.
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Tập hợp Hữu hạn và Hình học Phẳng}
+\BookSection{Các phép toán trên tập hợp}
+
+\begin{BookConcept}[title={Giao và hợp của hai tập hợp}]
+  Với hai tập hợp hữu hạn $A$ và $B$, ta có:
+  \[
+    |A \cup B| = |A| + |B| - |A \cap B|.
+  \]
 \end{BookConcept}
-\begin{BookStrategy}
-Một khay trứng có $3$ hàng, mỗi hàng $4$ quả. Có tất cả bao nhiêu quả?
-\end{BookStrategy}
-\BookSection{Mảng và các hàng}
-\BookMarginNote{Em thử đổi hàng thành cột xem sao!}
-\begin{BookExample}
-Tính $4 \times 6$ bằng một mảng ô vuông.
-\begin{BookSolution}
-Mảng gồm $4$ hàng, mỗi hàng $6$ ô, nên có $24$ ô.
-\end{BookSolution}
+
+\begin{BookExample}[title={Đếm học sinh câu lạc bộ}]
+  Lớp có $18$ bạn thích Toán, $14$ bạn thích Nhạc và $6$ bạn thích cả hai. Hỏi có bao nhiêu bạn thích ít nhất một môn?
 \end{BookExample}
-\BookNote[kind=tip]{Đổi chỗ hai thừa số, tích không đổi.}
-\begin{BookExercise}
-\BookQuestion[answer={$35$}]{Tính $5 \times 7$.}
-\BookQuestion[answer={$6$ cách}]{Có bao nhiêu cách xếp $12$ ô thành hình chữ nhật?}
-\end{BookExercise}
-\begin{BookFeature}[type=investigation, title={Số nào chỉ có một mảng?}]
-Thử xếp $7$ viên gạch thành hình chữ nhật.
-\end{BookFeature}
-\BookTerm{Mảng}{cách xếp đối tượng thành các hàng bằng nhau} giúp ta đếm bằng phép nhân.
+
+\begin{BookSolution}
+  Số bạn thích ít nhất một môn là $18 + 14 - 6 = 26$ (bạn).
+\end{BookSolution}
+
+\BookNote[kind=tip]{Hãy vẽ hai vòng tròn giao nhau để không bao giờ đếm lặp phần chung.}
+
+\BookWriteSpace[lines=3, grid=dots]
+
 \begin{BookSummary}
-Số đối tượng trong mảng bằng số hàng nhân số cột.
+  Nhớ trừ đi phần giao $|A \cap B|$ khi tính số phần tử của hợp hai tập hợp.
 \end{BookSummary}
-\BookChapter{Hình học trên lưới tọa độ}
-\BookSection{Tọa độ của một điểm}
-Điểm $A(2; 3)$ nằm cách gốc $2$ đơn vị sang phải và $3$ đơn vị lên trên.
-\BookPrintSolutions
-\BookPrintAnswers
-\BookPrintIndex
+
+\BookBackCover[summary={Tài liệu mẫu style math-lower-secondary (tsbook v2).}]
 \end{document}

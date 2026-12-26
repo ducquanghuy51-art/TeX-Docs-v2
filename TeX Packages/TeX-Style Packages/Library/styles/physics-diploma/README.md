@@ -1,12 +1,7 @@
-# Style `physics-diploma`
+# `tsstyle-physics-diploma` — Vật lý Tú tài Quốc tế (`Diploma Physics`)
 
-Vật lí dự bị đại học: mỗi chương một màu, hộp có nhãn đầu.
+Style sách Vật lý IB/Tú tài dùng `chapter_cycle` 5 màu, phông `source-libertinus`, thanh mép `edge-bar`, khung thực hành thí nghiệm `experiment`.
 
 ```latex
-\documentclass[style=physics-diploma]{tsbook}
+\documentclass[style=physics-diploma, lang=vi, paper=b5]{tsbook}
 ```
-
-- Cài đặt: `node scripts/sync-packages.mjs`.
-- Ví dụ: [examples/showcase.tex](examples/showcase.tex).
-- Đặc tả gốc: [design/master-spec.md](design/master-spec.md).
-- Giấy phép: chưa chọn (plan-002, cổng A4).

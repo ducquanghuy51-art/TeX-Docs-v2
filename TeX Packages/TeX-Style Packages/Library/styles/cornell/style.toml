@@ -1,0 +1,65 @@
+# styles/cornell/style.toml — Sổ tay Học tập Cornell (Phụ lục D14, thí điểm R2-03)
+name        = "cornell"
+title_vi    = "Sổ tay Học tập Cornell"
+title_en    = "Cornell Study Notebook"
+category    = "notebook"
+layout      = "cornell-split"
+font_preset = "libertinus-fira"
+handwriting = false
+
+[tokens]
+"accent.primary"   = "#3B31B8"
+"accent.secondary" = "#04694B"
+"accent.tertiary"  = "#963E08"
+"page.inner"       = "18mm"
+"page.outer"       = "22mm"
+"cue.width"        = "42mm"
+
+[chrome]
+header_archetype = "chapter-tabs"
+background       = "margin-divider"
+footer_archetype = "outer-folio"
+
+[headings.chapter]
+archetype = "giant-numeral"
+
+[headings.section]
+archetype = "underlined"
+
+[headings.subsection]
+archetype = "accent-dot"
+
+[frames.theorem]
+archetype = "card-outline"
+
+[frames.formula]
+archetype = "card-outline"
+
+[frames.warning]
+archetype = "card-outline"
+icon      = "warn"
+
+[frames.feature]
+archetype = "header-band"
+
+[frames.summary]
+archetype = "card-outline"
+
+[pedagogy]
+step_style    = "tagged-inline"
+choice_marker = "circled"
+write_grid    = "dots"
+
+[labels.summary]
+vi = "Tóm tắt cuối bài"
+en = "Lesson summary"
+
+[labels.exam]
+vi = "Kiểm tra nhanh"
+en = "Quick check"
+
+[features.cheatsheet]
+vi     = "Bảng công thức tóm lược"
+en     = "Cheat sheet"
+accent = "accent.primary"
+icon   = "star"

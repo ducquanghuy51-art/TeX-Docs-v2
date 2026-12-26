@@ -1,12 +1,7 @@
-# Style `highschool-vn`
+# `tsstyle-highschool-vn` — Luyện thi & Đề chuẩn THPT
 
-Sách ôn thi phổ thông: phần mở đầu lớn, đề thi ba phần, phương án khoanh tròn, phiếu trả lời.
+Style đề thi chuẩn 3 phần (Trắc nghiệm 4 lựa chọn, Đúng/Sai, Trả lời ngắn) kèm `\BookAnswerSheet` và bảng đáp án tự động.
 
 ```latex
-\documentclass[style=highschool-vn]{tsbook}
+\documentclass[style=highschool-vn, lang=vi, paper=b5]{tsbook}
 ```
-
-- Cài đặt: `node scripts/sync-packages.mjs`.
-- Ví dụ: [examples/showcase.tex](examples/showcase.tex).
-- Đặc tả gốc: [design/master-spec.md](design/master-spec.md).
-- Giấy phép: chưa chọn (plan-002, cổng A4).

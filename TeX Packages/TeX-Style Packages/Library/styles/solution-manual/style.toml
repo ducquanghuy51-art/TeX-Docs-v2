@@ -1,0 +1,69 @@
+# styles/solution-manual/style.toml — Cẩm nang Lời giải & Thang chấm (Phụ lục D9)
+name        = "solution-manual"
+title_vi    = "Cẩm nang Lời giải & Thang chấm"
+title_en    = "Solution Manual & Mark Scheme"
+category    = "highschool"
+layout      = "classic-wide"
+font_preset = "sans-modern"
+handwriting = false
+
+[tokens]
+"accent.primary"   = "#14325F"
+"accent.secondary" = "#006945"
+"accent.tertiary"  = "#B01E2B"
+"page.inner"       = "18mm"
+"page.outer"       = "20mm"
+"page.top"         = "20mm"
+
+[chrome]
+header_archetype = "clean-rule"
+footer_archetype = "rule-and-folio"
+background       = "none"
+
+[headings.chapter]
+archetype = "banner"
+
+[headings.section]
+archetype = "left-bar"
+
+[headings.subsection]
+archetype = "clean-inline"
+
+[frames.example]
+archetype = "minimal-rule"
+
+[frames.strategy]
+archetype = "accent-bar"
+icon      = "bulb"
+
+[frames.solution]
+archetype = "split-banner"
+
+[frames.markscheme]
+archetype = "header-band"
+icon      = "check"
+
+[frames.warning]
+archetype = "accent-bar"
+icon      = "warn"
+
+[pedagogy]
+step_style    = "numbered-rail"
+choice_marker = "circled"
+write_grid    = "ruled"
+
+[labels.example]
+vi = "Câu"
+en = "Question"
+
+[labels.strategy]
+vi = "Định hướng tư duy"
+en = "Approach"
+
+[labels.warning]
+vi = "Bẫy mất điểm"
+en = "Common trap"
+
+[labels.markscheme]
+vi = "Hướng dẫn chấm"
+en = "Mark scheme"

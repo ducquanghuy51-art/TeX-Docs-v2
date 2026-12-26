@@ -1,71 +1,50 @@
-% Showcase of cornell: two lessons of a study notebook.
-\documentclass[style=cornell, solutions=end]{tsbook}
-\BookSetup{title={Sổ tay công thức Toán 12}, subtitle={Ghi chép theo phương pháp Cornell},
-  author={TeX Docs}, year=2026}
+\documentclass[style=cornell, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Sổ tay Lôgic mệnh đề và Lượng giác},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
 \begin{document}
-\BookCover{Sổ tay công thức Toán 12}
-\BookContents[depth=1]
+\BookCover[badge={Cornell}, tagline={Ghi chép chủ động -- Ôn tập bằng thẻ ghi nhớ}]
+\BookTitlePage[note={Bản mẫu thí điểm R2-03 (Phụ lục D14)}]
 
-\BookChapter[intro={Đạo hàm, cực trị và đồ thị của hàm số.}]{Khảo sát hàm số}
-\BookSection{Đạo hàm và cực trị}
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Lôgic mệnh đề và Biến đổi lượng giác}
+\BookSection{Quy luật De Morgan và phủ định}
+
 \begin{BookCueLayout}
-\BookCue{Đạo hàm đo điều gì?}
-\BookTerm{Đạo hàm}{giới hạn của tỉ số giữa số gia hàm số và số gia đối số} của $f$ tại $x_0$
-là tốc độ thay đổi tức thời của $f$ tại điểm đó.
-\begin{BookFormula}
-f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}
-\end{BookFormula}
-\BookCue{Khi nào có cực trị?}
-\begin{BookTheorem}[title={Điều kiện đủ}]
-Nếu $f'(x_0) = 0$ và $f'$ đổi dấu khi $x$ đi qua $x_0$ thì $f$ đạt cực trị tại $x_0$.
-\end{BookTheorem}
-\BookNote[kind=warning]{$f'(x_0) = 0$ chưa đủ: hàm $y = x^3$ không có cực trị tại $0$.}
-\BookCue{Tự tính lại}
-Tìm cực trị của $y = x^3 - 3x$.
-\BookWriteSpace[lines=8]
+  \BookCue{Phủ định của phép hội là gì?}
+  Theo quy luật De Morgan:
+  \[
+    \neg(P \land Q) \equiv (\neg P) \lor (\neg Q),
+    \qquad
+    \neg(P \lor Q) \equiv (\neg P) \land (\neg Q).
+  \]
 \end{BookCueLayout}
-\begin{BookSummary}
-Lập bảng biến thiên: giải $f'(x) = 0$, xét dấu $f'$, kết luận cực đại và cực tiểu.
-\end{BookSummary}
 
-\begin{BookFeature}[type=cheatsheet, title={Đạo hàm thường dùng}]
-$(x^n)' = n x^{n-1}$ \qquad $(\sin x)' = \cos x$ \qquad $(e^x)' = e^x$ \qquad
-$(\ln x)' = \dfrac{1}{x}$
+\begin{BookFormula}[title={Công thức cộng lượng giác}]
+  $\sin(a+b) = \sin a \cos b + \cos a \sin b$ và
+  $\cos(a+b) = \cos a \cos b - \sin a \sin b$.
+\end{BookFormula}
+
+\BookNote[kind=warning]{Không nhầm dấu của $\cos(a+b)$: vế phải là hiệu $\cos a \cos b - \sin a \sin b$.}
+
+\begin{BookFeature}[title={Bảng công thức tóm lược}]
+  $\sin 2a = 2\sin a \cos a$, $\cos 2a = \cos^2 a - \sin^2 a = 2\cos^2 a - 1$.
 \end{BookFeature}
 
-\begin{BookExam}[title={Kiểm tra nhanh 1}, duration={5 phút}]
-Chọn một đáp án cho mỗi câu.
-\end{BookExam}
-\begin{BookProblem}[topic={Cực trị}, level=1]
-Hàm số $y = x^3 - 3x + 2$ đạt cực đại tại điểm nào?
-\BookChoices[answer=B]{{$x = 1$}, {$x = -1$}, {$x = 0$}, {$x = 3$}}
-\end{BookProblem}
-\begin{BookSolution}
-$y' = 3x^2 - 3$ đổi dấu từ dương sang âm tại $x = -1$, nên chọn B.
-\end{BookSolution}
-\begin{BookProblem}[topic={Đơn điệu}, level=2]
-Xét tính đúng sai với $f(x) = x^2 - 2x$.
-\BookTrueFalse[answer={Đ, S}]{{$f$ đồng biến trên $(1; +\infty)$.}, {$f$ có cực đại.}}
-\end{BookProblem}
+\BookSection{Thẻ ghi nhớ và không gian tự ghi}
+\BookFlashcard{Đạo hàm của $\sin x$}{$\cos x$}
+\BookFlashcard{Đạo hàm của $\cos x$}{$-\sin x$}
 
-\BookChapter[intro={Phương trình đường thẳng, mặt phẳng và mặt cầu.}]{Toạ độ trong không gian}
-\BookSection{Mặt phẳng}
-\begin{BookCueLayout}
-\BookCue{Cần gì để viết phương trình?}
-Một điểm $M_0(x_0; y_0; z_0)$ và một vectơ pháp tuyến $\vec n = (A; B; C)$.
-\begin{BookFormula}
-A(x - x_0) + B(y - y_0) + C(z - z_0) = 0
-\end{BookFormula}
-\BookCue{Nhắc lại}
-\BookFlashcard{Khoảng cách từ $M$ đến mặt phẳng $(P)$}
-  {$\dfrac{|Ax_M + By_M + Cz_M + D|}{\sqrt{A^2 + B^2 + C^2}}$}
-\begin{BookChecklist}
-\BookItem{Viết được phương trình mặt phẳng qua ba điểm.}
-\BookItem{Tính được khoảng cách từ điểm đến mặt phẳng.}
-\end{BookChecklist}
-\BookWriteSpace[lines=10]
-\end{BookCueLayout}
-\BookPrintSolutions
-\BookPrintAnswers
-\BookPrintIndex
+\BookWriteSpace[lines=4, grid=dots]
+
+\begin{BookSummary}
+  Nhớ cặp quy luật De Morgan khi rút gọn biểu thức lôgic. Luyện viết lại công thức nhân đôi từ công thức cộng trước khi làm bài kiểm tra.
+\end{BookSummary}
+
+\BookBackCover[summary={Sổ tay mẫu style cornell (tsbook v2).}]
 \end{document}

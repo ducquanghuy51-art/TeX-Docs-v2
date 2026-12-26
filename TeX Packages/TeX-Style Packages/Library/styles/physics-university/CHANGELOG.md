@@ -1,8 +1,4 @@
-# Changelog: tsstyle-physics-university
+# Changelog — `tsstyle-physics-university`
 
-## [Unreleased]
-
-## [1.0.0] - 2026-12-19
-
-### Added
-- Viết lại trên lõi tsbook (plan-002, P4-03).
+## 2.0.0 — 2026-12-26
+- Bản phát hành đầu tiên (Phụ lục D12): `asymmetric-margin`, `source-libertinus`, `top-band`, `split-hero`, `numbered-rail`.

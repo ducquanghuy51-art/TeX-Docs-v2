@@ -1,0 +1,29 @@
+% Test for tsstate.lua; messages raised here: none
+\input{regression-test.tex}
+\documentclass[style=plain, lang=en]{tsbook}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\BookSetup{ on-error = warning }
+\begin{document}
+\START
+\TEST{lua-state-deferred-and-exam}{
+  \directlua{
+    local s = tsbook.state
+    s.reset()
+    s.push_deferred("solutions", 1, { id = "ex1" }, "Sol 1")
+    s.push_deferred("solutions", 2, { id = "ex2" }, "Sol 2")
+    local function cnt(t)
+      local n = 0
+      for _ in pairs(t) do n = n + 1 end
+      return n
+    end
+    local ch1 = s.pop_deferred("solutions", "chapter", 1)
+    local all = s.pop_deferred("solutions", "all", 0)
+    local ex = s.record_exam_score("midterm", 2.5, 10.0)
+    texio.write_nl("log", "ch1=" .. cnt(ch1) .. " all=" .. cnt(all)
+      .. " score=" .. tostring(ex.computed_total))
+  }
+}
+\END

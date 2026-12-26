@@ -1,8 +1,4 @@
-# Changelog: tsstyle-olympiad-topic
+# Changelog — `tsstyle-olympiad-topic`
 
-## [Unreleased]
-
-## [1.0.0] - 2026-12-19
-
-### Added
-- Viết lại trên lõi tsbook (plan-002, P4-11).
+## 2.0.0 — 2026-12-26
+- Bản phát hành đầu tiên (Phụ lục D11): `classic-wide`, `pagella`, `banner`, `square-badge`, `minimal-rule`.

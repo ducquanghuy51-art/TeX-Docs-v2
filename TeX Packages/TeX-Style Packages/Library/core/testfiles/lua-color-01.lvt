@@ -1,0 +1,22 @@
+% Test for tscolor.lua; messages raised here: none
+\input{regression-test.tex}
+\documentclass[style=plain, lang=en]{tsbook}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\BookSetup{ on-error = warning }
+\begin{document}
+\START
+\TEST{lua-color-wcag-and-cmyk}{
+  \directlua{
+    local c = tsbook.color
+    local H = string.char(35)
+    local cr = c.contrast_ratio(H .. "111827", H .. "FFFFFF")
+    local pr = c.project(H .. "111827", "print", "color", "ink.primary")
+    local dk = c.project(H .. "1D4ED8", "screen", "dark", "accent.primary")
+    texio.write_nl("log", "cr=" .. string.format(string.char(37) .. ".2f", cr)
+      .. " print=" .. pr.fill_op .. " dark_ok=" .. tostring(dk.fill_op ~= ""))
+  }
+}
+\END

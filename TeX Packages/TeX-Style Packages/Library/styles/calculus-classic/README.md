@@ -1,12 +1,7 @@
-# Style `calculus-classic`
+# `tsstyle-calculus-classic` — Giải tích Kinh điển (`Classic Calculus`)
 
-Giải tích cổ điển: đỏ thẫm và xanh đen, mở chương nền kem, cột lề rộng.
+Style giáo trình giải tích đại học theo bố cục lề bất đối xứng (`asymmetric-margin`), phông `pagella`, tiêu đề chương `split-hero`, mục `underlined`.
 
 ```latex
-\documentclass[style=calculus-classic]{tsbook}
+\documentclass[style=calculus-classic, lang=vi, paper=b5]{tsbook}
 ```
-
-- Cài đặt: `node scripts/sync-packages.mjs`.
-- Ví dụ: [examples/showcase.tex](examples/showcase.tex).
-- Đặc tả gốc: [design/master-spec.md](design/master-spec.md).
-- Giấy phép: chưa chọn (plan-002, cổng A4).

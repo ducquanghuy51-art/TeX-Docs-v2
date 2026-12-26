@@ -153,12 +153,15 @@ test('style-ci builds from the clean install; visual baseline detects a change',
   assert.ok(broken.results.every((r) => r.problems.length > 0));
 });
 
-// The editor ships copies of the class (scripts/sync-packages.mjs --sync-builtin); they must not drift.
+// The editor ships copies of the runtime lua engines and tsbook-schema.json; they must not drift.
 test('editor builtin_packages mirrors the library', () => {
   const builtin = path.join(ROOT, 'TeX Editor', 'builtin_packages');
   const lib = path.join(ROOT, 'TeX Packages', 'TeX-Style Packages', 'Library');
-  const sources = ['core', 'styles/plain', 'styles/olympiad-contest']
-    .flatMap((dir) => fs.readdirSync(path.join(lib, dir, 'src')).map((name) => path.join(lib, dir, 'src', name)));
+  const luaDir = path.join(lib, 'core', 'src', 'lua');
+  const sources = [
+    ...fs.readdirSync(luaDir).filter((n) => n.endsWith('.lua')).map((n) => path.join(luaDir, n)),
+    path.join(lib, 'tsbook-schema.json'),
+  ];
   const text = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   for (const source of sources) {
     const copy = path.join(builtin, path.basename(source));

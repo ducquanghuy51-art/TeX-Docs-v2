@@ -1,8 +1,6 @@
-# Changelog: tsstyle-plain
+# Changelog — `tsstyle-plain`
 
-## [Unreleased]
+## 2.0.0 — 2026-12-25
 
-## [1.0.0] - 2026-12-19
-
-### Added
-- First version (plan-002, P2).
+- Generated `tsstyle-plain.sty` from `style.toml` (Appendix D0).
+- Added `examples/showcase.tex`, `examples/conformance.tex`, and contract tests.

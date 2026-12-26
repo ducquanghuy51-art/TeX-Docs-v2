@@ -1,32 +1,46 @@
-% Showcase of olympiad-topic.
-\documentclass[style=olympiad-topic, solutions=end, paper=a4]{tsbook}
-\BookSetup{title={Chuyên đề Olympic}, author={TeX Docs}, year=2026}
+\documentclass[style=olympiad-topic, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Tổ hợp Hình học và Định lý Pick},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
 \begin{document}
+\BookCover[badge={Monograph}, tagline={Chuyên khảo Tổ hợp Hình học phẳng}]
+\BookTitlePage[note={Bản mẫu Phụ lục D11}]
 
-\BookContents[depth=1]
-\BookChapter{Các phương pháp cơ bản}
-\BookSection{Bất đẳng thức}
-\BookSubsection{Cauchy--Schwarz}
-\begin{BookTheorem}[title={Cauchy--Schwarz}, label=thm:cs]
-$(a_1b_1 + a_2b_2)^2 \le (a_1^2+a_2^2)(b_1^2+b_2^2)$.
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Đa giác trên Mạng lưới Nguyên}
+\BookSection{Định lý Pick và phép phân hoạch tam giác}
+
+\begin{BookTheorem}[title={Định lý Pick}]
+  Với đa giác đơn có các đỉnh nguyên, gọi $I$ là số điểm nguyên nằm bên trong và $B$ là số điểm nguyên trên biên. Khi đó diện tích đa giác là:
+  \[
+    S = I + \frac{B}{2} - 1.
+  \]
 \end{BookTheorem}
+
+\begin{BookStrategy}[title={Phân tích ý tưởng}]
+  Chứng minh tính cộng tính của đại lượng $f(P) = I(P) + \frac{B(P)}{2} - 1$ khi chia đa giác thành hai phần bởi một đường chéo nguyên, sau đó kiểm tra cho tam giác nguyên cơ sở có diện tích $1/2$.
+\end{BookStrategy}
+
 \begin{BookProof}
-Hiệu hai vế bằng $(a_1b_2 - a_2b_1)^2 \ge 0$.
+  Mọi đa giác nguyên đều có thể tam giác hóa thành các tam giác nguyên không chứa điểm nguyên nào khác ngoài $3$ đỉnh. Mỗi tam giác cơ sở có $I = 0$, $B = 3$, suy ra $f = 0 + 3/2 - 1 = 1/2$, đúng bằng diện tích của nó.
 \end{BookProof}
-\begin{BookProblem}[topic={Bất đẳng thức}, level=3, source={Đề luyện}, label=pb:one]
-Cho $a, b > 0$ với $a + b = 1$. Chứng minh $\dfrac1a + \dfrac1b \ge 4$.
-\begin{BookHint}
-Áp dụng Cauchy--Schwarz cho hai phân số.
-\end{BookHint}
-\begin{BookSolution}
-$\dfrac1a + \dfrac1b \ge \dfrac{(1+1)^2}{a+b} = 4$.
-\end{BookSolution}
+
+\begin{BookProblem}[title={Ứng dụng}]
+  Chứng minh rằng không tồn tại tam giác đều có cả ba đỉnh nằm trên lưới điểm nguyên $\mathbb{Z}^2$.
 \end{BookProblem}
-\begin{BookStrategy}
-Mẫu số cộng lại thành hằng số: nghĩ đến dạng Engel.
-\end{BookStrategy}
-\begin{BookStrategy}[kind=check]
-Đẳng thức xảy ra khi $a = b = \frac12$, thỏa giả thiết.
-\end{BookStrategy}
-\BookPrintSolutions
+
+\begin{BookSolution}
+  Diện tích tam giác nguyên luôn là số hữu tỉ (theo định lý Pick), trong khi diện tích tam giác đều cạnh $\sqrt{a}$ luôn là $\frac{a\sqrt{3}}{4}$, một số vô tỉ khi $a > 0$. Mâu thuẫn.
+\end{BookSolution}
+
+\begin{BookSummary}
+  Định lý Pick nối kết hình học diện tích với số học điểm nguyên trên mặt phẳng tọa độ $\mathbb{Z}^2$.
+\end{BookSummary}
+
+\BookBackCover[summary={Chuyên khảo mẫu style olympiad-topic (tsbook v2).}]
 \end{document}

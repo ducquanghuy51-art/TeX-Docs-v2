@@ -1,45 +1,49 @@
-% Showcase of calculus-classic.
-\documentclass[style=calculus-classic, solutions=end]{tsbook}
-\BookSetup{title={Giải tích 12}, author={Nhóm biên soạn}, year=2026}
+\documentclass[style=calculus-classic, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Định lý Giá trị Trung bình và Tiếp tuyến},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
 \begin{document}
-\BookContents[depth=1]
+\BookCover[badge={v2.0}, tagline={Giải tích Kinh điển -- Phép tính Vi phân}]
+\BookTitlePage[note={Bản mẫu Phụ lục D1}]
 
-\BookChapter[intro={Dùng đạo hàm để đọc hình dáng của đồ thị.}]{Khảo sát hàm số}
-\BookSection{Cực trị của hàm số}
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Định lý Giá trị Trung bình}
+\BookSection{Tiếp tuyến và xấp xỉ tuyến tính}
+
 \begin{BookObjectives}
-\BookItem{Tìm điểm tới hạn và xét dấu đạo hàm.}
-\BookItem{Lập bảng biến thiên của hàm bậc ba.}
+  \BookItem{Phát biểu và vận dụng định lý Lagrange trên đoạn $[a, b]$.}
+  \BookItem{Lập công thức xấp xỉ tuyến tính quanh điểm khả vi $x_0$.}
 \end{BookObjectives}
-\BookSubsection{Điều kiện cần và đủ}
-\begin{BookTheorem}[title={Định lí Fermat}]
-Nếu $f$ đạt cực trị tại $x_0$ và có đạo hàm tại đó thì $f'(x_0) = 0$.
+
+\BookMarginNote{Hệ số góc tiếp tuyến bằng đạo hàm tại tiếp điểm.}
+
+\begin{BookTheorem}[title={Định lý Lagrange}]
+  Nếu $f$ liên tục trên $[a,b]$ và khả vi trên $(a,b)$ thì tồn tại $c \in (a,b)$ sao cho
+  $f'(c) = \frac{f(b) - f(a)}{b - a}$.
 \end{BookTheorem}
-\begin{BookProof}
-Giả sử $x_0$ là điểm cực đại. Tỉ số $\frac{f(x_0+h)-f(x_0)}{h}$ không dương khi $h>0$ và không âm
-khi $h<0$, nên giới hạn chung bằng $0$.
-\end{BookProof}
-\BookMarginNote[title=Cách đọc]{Chiều ngược lại sai: xét $y = x^3$ tại $0$.}
-\begin{BookExample}[title={Hàm bậc ba}]
-Tìm cực trị của $y = x^3 - 3x$.
-\begin{BookSolution}
-\BookStep{$y' = 3x^2 - 3 = 0$ khi $x = \pm 1$.}
-\BookStep{Xét dấu: cực đại tại $x=-1$, cực tiểu tại $x=1$.}
-\end{BookSolution}
+
+\begin{BookConcept}[title={Xấp xỉ tuyến tính}]
+  Với $x$ gần $x_0$, ta xấp xỉ $f(x) \approx L(x) = f(x_0) + f'(x_0)(x - x_0)$.
+\end{BookConcept}
+
+\begin{BookExample}[title={Xấp xỉ $\sqrt{4{,}1}$}]
+  Xét $f(x) = \sqrt{x}$ tại $x_0 = 4$. Ta có $f(4) = 2$ và $f'(4) = 1/4$.
 \end{BookExample}
-\BookNote[kind=warning]{Đừng kết luận cực trị chỉ từ $f'(x_0)=0$.}
-\begin{BookStrategy}
-Tập xác định, đạo hàm, điểm tới hạn, bảng biến thiên, kết luận.
-\end{BookStrategy}
-\begin{BookFeature}[type=project, title={Tối ưu vỏ lon}]
-Với thể tích $V$ cho trước, tìm bán kính đáy để vỏ lon tốn ít kim loại nhất.
-\end{BookFeature}
-\begin{BookExercise}
-\BookQuestion[answer={$x=0$ và $x=2$}]{Tìm điểm cực trị của $y = x^3 - 3x^2$.}
-\BookQuestion{Chứng minh hàm $y = x^3 + x$ không có cực trị.}
-\end{BookExercise}
+
+\begin{BookSolution}
+  $L(4{,}1) = 2 + \frac{1}{4}(0{,}1) = 2{,}025$, rất sát giá trị thực $2{,}0248$.
+\end{BookSolution}
+
+\BookNote[kind=warning]{Không áp dụng định lý Lagrange nếu $f$ không khả vi tại một điểm bên trong $(a, b)$.}
+
 \begin{BookSummary}
-Cực trị xuất hiện tại điểm mà đạo hàm đổi dấu.
+  Định lý Giá trị Trung bình liên kết tốc độ biến thiên trung bình với tốc độ biến thiên tức thời.
 \end{BookSummary}
-\BookPrintSolutions
-\BookPrintAnswers
+
+\BookBackCover[summary={Tài liệu mẫu style calculus-classic (tsbook v2).}]
 \end{document}

@@ -1,0 +1,96 @@
+% \iffalse meta-comment
+% Part of tsbook (TeX-Style Library). Typeset through tsbook.dtx.
+% \fi
+%
+% \begin{documentation}
+% \section{tscore-margin: Margin notes and Cornell layout}
+% \end{documentation}
+%
+% \begin{implementation}
+%    \begin{macrocode}
+%<*code>
+%<@@=ts_margin>
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesExplPackage{tscore-margin}{@DATE@}{@VERSION@}{Margin notes and Cornell}
+
+\directlua{dofile(kpse.find_file("tsmargin.lua")~or~"tsmargin.lua")}
+
+\tl_new:N \l_@@_title_tl
+\tl_new:N \l_@@_badge_tl
+\tl_new:N \l_@@_lines_tl
+\tl_new:N \l_@@_grid_tl
+\tl_new:N \l_@@_alt_tl
+\int_new:N \g_@@_note_int
+\int_new:N \g_@@_cue_int
+
+\cs_new_protected:Npn \@@_read_opt:nN #1#2
+  {
+    \ts_key_if_given:nTF {#1}
+      { \ts_key_get:nN {#1} #2 }
+      { \tl_clear:N #2 }
+  }
+
+\cs_new_protected:Npn \ts_margin_note:n #1
+  {
+    \int_gincr:N \g_@@_note_int
+    \@@_read_opt:nN { title } \l_@@_title_tl
+    \par\noindent
+    \textbf{ \tl_if_empty:NTF \l_@@_title_tl { Note } { \l_@@_title_tl } : }~#1\par
+  }
+
+\cs_new_protected:Npn \ts_margin_figure:n #1
+  {
+    \@@_read_opt:nN { alt } \l_@@_alt_tl
+    \tl_if_blank:VT \l_@@_alt_tl
+      { \ts_msg_error:nnn { missing-alt } { BookMarginFigure } { } }
+    \par\noindent #1 \par
+  }
+
+\cs_new_protected:Npn \ts_margin_cuelayout_begin:
+  {
+    \@@_read_opt:nN { title } \l_@@_title_tl
+    \ts_frame_begin:nn { concept } { \l_@@_title_tl }
+  }
+\cs_new_protected:Npn \ts_margin_cuelayout_end:
+  { \ts_frame_end: }
+
+\cs_new_protected:Npn \ts_margin_cue:n #1
+  {
+    \int_gincr:N \g_@@_cue_int
+    \@@_read_opt:nN { badge } \l_@@_badge_tl
+    \par\noindent
+    \textbf{ \tl_if_empty:NTF \l_@@_badge_tl { Cue } { \l_@@_badge_tl } : }~#1\par
+  }
+
+\cs_new_protected:Npn \ts_margin_flashcard:nn #1#2
+  {
+    \@@_read_opt:nN { title } \l_@@_title_tl
+    \ts_frame_begin:nn { summary } { \l_@@_title_tl }
+    \noindent\textbf{#1}\par #2
+    \ts_frame_end:
+  }
+
+\cs_new_protected:Npn \ts_margin_writespace:
+  {
+    \@@_read_opt:nN { lines } \l_@@_lines_tl
+    \@@_read_opt:nN { grid } \l_@@_grid_tl
+    \tl_if_empty:NT \l_@@_lines_tl { \tl_set:Nn \l_@@_lines_tl { 4 } }
+    \tl_if_empty:NT \l_@@_grid_tl { \tl_set:Nn \l_@@_grid_tl { ruled } }
+    \directlua{
+      local~p~=~tsbook~and~tsbook.page;~
+      if~p~then~
+        local~s~=~p.write_grid_box(
+          "\tl_use:N \l_@@_grid_tl",~\tl_use:N \l_@@_lines_tl,~
+          tex.dimen.linewidth,~65536~*~18,~"0.8~0.8~0.8~RG");~
+        if~s~then~texio.write_nl("log",~"tsgrid~\tl_use:N \l_@@_grid_tl")~end~
+      end
+    }
+    \par\vspace{ \ts_token_dim:n { space.block } }
+  }
+
+\cs_new:Npn \ts_margin_note_count: { \int_use:N \g_@@_note_int }
+\cs_new:Npn \ts_margin_cue_count: { \int_use:N \g_@@_cue_int }
+
+%</code>
+%    \end{macrocode}
+% \end{implementation}

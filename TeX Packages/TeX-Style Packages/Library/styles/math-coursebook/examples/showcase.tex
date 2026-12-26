@@ -1,38 +1,61 @@
-% Showcase of math-coursebook.
-\documentclass[style=math-coursebook, solutions=end]{tsbook}
-\BookSetup{title={Toán trung học}, author={TeX Docs}, year=2026}
+\documentclass[style=math-coursebook, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Thống kê Mô tả và Xác suất},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
 \begin{document}
-\BookContents[depth=1]
+\BookCover[badge={v2.0}, tagline={Sách Giáo khoa Toán -- Thống kê \& Xác suất}]
+\BookTitlePage[note={Bản mẫu Phụ lục D5 (minh họa chapter\_cycle 3 màu)}]
 
-\BookChapter[intro={Tỉ số so sánh hai đại lượng cùng đơn vị.}]{Tỉ lệ, tốc độ và tỉ lệ thức}
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Thống kê Mô tả}
+\BookSection{Số trung bình và phương sai}
+
 \begin{BookObjectives}
-\BookItem{Rút gọn và chia theo một tỉ số.}
-\BookItem{Tính tốc độ và đổi đơn vị.}
+  \BookItem{Tính số trung bình mẫu $\bar{x}$ và phương sai $s^2$.}
+  \BookItem{So sánh độ phân tán giữa hai tập số liệu thực tế.}
 \end{BookObjectives}
-\BookSection{Rút gọn tỉ số}
-\BookMarginNote[title=Từ khóa]{tỉ số, tỉ số đơn giản nhất, tốc độ, tỉ lệ thức}
-\begin{BookExample}
-Rút gọn tỉ số $18 : 24$.
-\begin{BookSolution}
-Chia hai số cho ước chung lớn nhất là $6$: được $3 : 4$.
-\end{BookSolution}
-\end{BookExample}
-\begin{BookExercise}
-\BookQuestion[answer={$2:5$}]{Rút gọn $14 : 35$.}
-\BookQuestion[answer={$60$ và $40$}]{Chia $100$ theo tỉ số $3 : 2$.}
-\end{BookExercise}
-\begin{BookSummary}
-Tỉ số không đổi khi nhân hoặc chia cả hai phần cho cùng một số khác $0$.
-\end{BookSummary}
-\BookChapter{Biểu thức đại số}
-\BookSection{Thu gọn hạng tử đồng dạng}
-\begin{BookConcept}
-Hai hạng tử đồng dạng có cùng phần biến.
+
+\begin{BookConcept}[title={Phương sai mẫu}]
+  Với mẫu kích thước $n$, phương sai hiệu chỉnh là:
+  \[
+    s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2.
+  \]
 \end{BookConcept}
-\begin{BookExam}[duration={10 phút}]
-\BookExamPart[score=2]{Thu gọn biểu thức}
-Thu gọn $5a + 7 - 2a - 3$.
-\end{BookExam}
-\BookPrintSolutions
-\BookPrintAnswers
+
+\begin{BookExample}[title={Mẫu điểm kiểm tra}]
+  Cho mẫu $\{6, 7, 8, 9, 10\}$. Tính trung bình và phương sai mẫu.
+\end{BookExample}
+
+\begin{BookSolution}
+  Ta có $\bar{x} = 8$ và $s^2 = \frac{4+1+0+1+4}{4} = 2{,}5$.
+\end{BookSolution}
+
+\BookChapter{Xác suất Cổ điển}
+\BookSection{Bài toán rút bi ngẫu nhiên}
+
+\begin{BookExample}[title={Rút không hoàn lại}]
+  Hộp có $3$ bi đỏ và $2$ bi xanh. Rút ngẫu nhiên $2$ bi. Tính xác suất cả hai bi đều đỏ.
+\end{BookExample}
+
+\begin{BookExercise}
+  Xác suất rút được ít nhất một bi xanh trong bài toán trên là bao nhiêu?
+\end{BookExercise}
+
+\BookChoices{
+  $7/10$,
+  $3/10$,
+  $2/5$,
+  $3/5$
+}
+
+\begin{BookSummary}
+  Khi hai chương liên tiếp dùng \texttt{chapter\_cycle}, màu nhấn chủ đạo tự động chuyển đổi từ xanh ngọc sang tím mận rồi nâu đồng.
+\end{BookSummary}
+
+\BookBackCover[summary={Tài liệu mẫu style math-coursebook (tsbook v2).}]
 \end{document}

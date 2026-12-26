@@ -1,8 +1,4 @@
-# Changelog: tsstyle-cornell
+# Changelog — `tsstyle-cornell`
 
-## [Unreleased]
-
-## [1.0.0] - 2026-12-19
-
-### Added
-- Viết lại trên lõi tsbook (plan-002, P3-03).
+## 2.0.0 — 2026-12-25
+- Bản phát hành đầu tiên (thí điểm R2-03, Phụ lục D14): bố cục `cornell-split`, `chapter-tabs`, lưới chấm `dots`, thẻ `cheatsheet`.

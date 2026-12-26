@@ -1,0 +1,121 @@
+% \iffalse meta-comment
+% Part of tsbook (TeX-Style Library). Typeset through tsbook.dtx.
+% \fi
+%
+% \begin{documentation}
+% \section{tscore-floats: Figures, tables and QR links}
+% \end{documentation}
+%
+% \begin{implementation}
+%    \begin{macrocode}
+%<*code>
+%<@@=ts_floats>
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
+\ProvidesExplPackage{tscore-floats}{@DATE@}{@VERSION@}{Figures, tables and QR links}
+
+\directlua{dofile(kpse.find_file("tsqrcode.lua")~or~"tsqrcode.lua")}
+
+\int_new:N \g_@@_fig_int
+\int_new:N \g_@@_tbl_int
+\tl_new:N \l_@@_caption_tl
+\tl_new:N \l_@@_alt_tl
+\tl_new:N \l_@@_source_tl
+\tl_new:N \l_@@_ratio_tl
+\tl_new:N \l_@@_valign_tl
+\tl_new:N \l_@@_qr_tl
+\dim_new:N \l_@@_left_dim
+\dim_new:N \l_@@_right_dim
+\dim_new:N \l_@@_gap_dim
+\coffin_new:N \l_@@_left_coffin
+\coffin_new:N \l_@@_right_coffin
+
+\cs_new_protected:Npn \@@_read_opt:nN #1#2
+  {
+    \ts_key_if_given:nTF {#1}
+      { \ts_key_get:nN {#1} #2 }
+      { \tl_clear:N #2 }
+  }
+
+\cs_new_protected:Npn \ts_floats_figure:n #1
+  {
+    \int_gincr:N \g_@@_fig_int
+    \@@_read_opt:nN { alt } \l_@@_alt_tl
+    \@@_read_opt:nN { caption } \l_@@_caption_tl
+    \@@_read_opt:nN { source } \l_@@_source_tl
+    \tl_if_blank:VT \l_@@_alt_tl
+      { \ts_msg_error:nnn { missing-alt } { BookFigure } { } }
+    \par\addvspace{ \ts_token_dim:n { space.block } }
+    \noindent\centering #1\par
+    \tl_if_empty:NF \l_@@_caption_tl
+      {
+        \textbf{ \ts_lang_label:n { figure }~\int_use:N \g_@@_fig_int : }~
+        \l_@@_caption_tl \par
+      }
+    \addvspace{ \ts_token_dim:n { space.block } }
+  }
+
+\cs_new_protected:Npn \ts_floats_table_begin:
+  {
+    \int_gincr:N \g_@@_tbl_int
+    \@@_read_opt:nN { caption } \l_@@_caption_tl
+    \par\addvspace{ \ts_token_dim:n { space.block } }
+    \tl_if_empty:NF \l_@@_caption_tl
+      {
+        \noindent
+        \textbf{ \ts_lang_label:n { table }~\int_use:N \g_@@_tbl_int : }~
+        \l_@@_caption_tl \par
+      }
+  }
+\cs_new_protected:Npn \ts_floats_table_end:
+  { \par\addvspace{ \ts_token_dim:n { space.block } } }
+
+\cs_new_protected:Npn \ts_floats_beside:nn #1#2
+  {
+    \@@_read_opt:nN { ratio } \l_@@_ratio_tl
+    \@@_read_opt:nN { valign } \l_@@_valign_tl
+    \tl_if_empty:NT \l_@@_ratio_tl { \tl_set:Nn \l_@@_ratio_tl { 0.5 } }
+    \tl_if_empty:NT \l_@@_valign_tl { \tl_set:Nn \l_@@_valign_tl { top } }
+    \dim_set:Nn \l_@@_gap_dim { \ts_token_dim:n { box.pad-x } }
+    \dim_set:Nn \l_@@_right_dim { \linewidth - \l_@@_gap_dim }
+    \dim_set:Nn \l_@@_left_dim
+      { \fp_eval:n { \l_@@_ratio_tl } \l_@@_right_dim }
+    \dim_sub:Nn \l_@@_right_dim { \l_@@_left_dim }
+    \vcoffin_set:Nnn \l_@@_left_coffin { \l_@@_left_dim } {#1}
+    \vcoffin_set:Nnn \l_@@_right_coffin { \l_@@_right_dim } {#2}
+    \str_if_eq:VnTF \l_@@_valign_tl { center }
+      {
+        \coffin_join:NnnNnnnn \l_@@_left_coffin { r } { vc }
+          \l_@@_right_coffin { l } { vc } { \l_@@_gap_dim } { \c_zero_dim }
+      }
+      {
+        \coffin_join:NnnNnnnn \l_@@_left_coffin { r } { T }
+          \l_@@_right_coffin { l } { T } { \l_@@_gap_dim } { \c_zero_dim }
+      }
+    \par\noindent
+    \coffin_typeset:Nnnnn \l_@@_left_coffin { l } { T }
+      { \c_zero_dim } { \c_zero_dim }
+    \par
+  }
+
+\cs_new_protected:Npn \ts_floats_link:nn #1#2
+  {
+    \@@_read_opt:nN { qr } \l_@@_qr_tl
+    \str_if_eq:VnT \l_@@_qr_tl { true }
+      {
+        \directlua{
+          local~q~=~tsbook~and~tsbook.qrcode;~
+          if~q~then~
+            local~s~=~q.pdf_stream("#1",~36,~"0~0~0~rg");~
+            if~s~then~texio.write_nl("log",~"tsqr_ok")~end~
+          end
+        }
+      }
+    #2~(\texttt{#1})
+  }
+
+\cs_new:Npn \ts_floats_fig_count: { \int_use:N \g_@@_fig_int }
+\cs_new:Npn \ts_floats_tbl_count: { \int_use:N \g_@@_tbl_int }
+
+%</code>
+%    \end{macrocode}
+% \end{implementation}

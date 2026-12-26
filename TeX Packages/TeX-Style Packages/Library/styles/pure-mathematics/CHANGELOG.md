@@ -1,8 +1,4 @@
-# Changelog: tsstyle-pure-mathematics
+# Changelog — `tsstyle-pure-mathematics`
 
-## [Unreleased]
-
-## [1.0.0] - 2026-12-19
-
-### Added
-- Viết lại trên lõi tsbook (plan-002, P4-05).
+## 2.0.0 — 2026-12-26
+- Bản phát hành đầu tiên (Phụ lục D4): `asymmetric-margin`, `source-libertinus`, `top-band`, `split-hero`, `square-badge`.

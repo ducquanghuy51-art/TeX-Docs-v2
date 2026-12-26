@@ -1,0 +1,49 @@
+# styles/math-topics/style.toml — Chuyên đề Toán Hệ thống (Phụ lục D7)
+name        = "math-topics"
+title_vi    = "Chuyên đề Toán Hệ thống"
+title_en    = "Mathematics by Topics"
+category    = "highschool"
+layout      = "asymmetric-margin"
+font_preset = "pagella-fira"
+handwriting = false
+
+[tokens]
+"accent.primary"   = "#475E00"
+"accent.secondary" = "#245A94"
+"accent.tertiary"  = "#964300"
+chapter_cycle      = ["#475E00", "#006655", "#005E94", "#7D3582", "#963F00"]
+"page.inner"       = "18mm"
+"page.outer"       = "54mm"
+"margin.sep"       = "6mm"
+"margin.width"     = "38mm"
+
+[chrome]
+header_archetype = "chapter-tabs"
+footer_archetype = "rule-and-folio"
+background       = "none"
+
+[headings.chapter]
+archetype = "pill-frame"
+
+[headings.section]
+archetype = "left-bar"
+
+[headings.subsection]
+archetype = "clean-inline"
+
+[frames.concept]
+archetype = "floating-badge"
+
+[frames.theorem]
+archetype = "floating-badge"
+
+[frames.example]
+archetype = "accent-bar"
+
+[frames.summary]
+archetype = "card-outline"
+
+[pedagogy]
+step_style    = "tagged-inline"
+choice_marker = "circled"
+write_grid    = "ruled"

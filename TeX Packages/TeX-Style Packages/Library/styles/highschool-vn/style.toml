@@ -1,0 +1,57 @@
+# styles/highschool-vn/style.toml — Luyện thi & Đề chuẩn THPT (Phụ lục D8)
+name        = "highschool-vn"
+title_vi    = "Luyện thi & Đề chuẩn THPT"
+title_en    = "Vietnamese High School Exam"
+category    = "highschool"
+layout      = "classic-wide"
+font_preset = "latin-modern"
+handwriting = false
+
+[tokens]
+"accent.primary"   = "#163040"
+"accent.secondary" = "#144B73"
+"accent.tertiary"  = "#805112"
+"page.inner"       = "20mm"
+"page.outer"       = "20mm"
+
+[chrome]
+header_archetype = "clean-rule"
+footer_archetype = "centered-folio"
+background       = "none"
+
+[headings.part]
+archetype = "top-banner"
+
+[headings.chapter]
+archetype = "giant-numeral"
+
+[headings.section]
+archetype = "square-badge"
+
+[headings.subsection]
+archetype = "clean-inline"
+
+[frames.exam]
+archetype = "header-band"
+
+[frames.concept]
+archetype = "header-band"
+
+[frames.example]
+archetype = "minimal-rule"
+
+[frames.markscheme]
+archetype = "card-outline"
+
+[pedagogy]
+step_style    = "tagged-inline"
+choice_marker = "circled"
+write_grid    = "ruled"
+
+[labels.example]
+vi = "Câu"
+en = "Question"
+
+[labels.exampart]
+vi = "Phần"
+en = "Part"

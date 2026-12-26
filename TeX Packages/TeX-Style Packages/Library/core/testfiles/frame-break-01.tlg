@@ -1,0 +1,9 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: frame-break-three-slices
+============================================================
+tsframe card-outline first w=200.0 h=80.0
+tsframe card-outline middle w=200.0 h=80.0
+tsframe card-outline last w=200.0 h=80.0
+============================================================

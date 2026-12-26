@@ -1,0 +1,51 @@
+# styles/plain/style.toml — Style tham chiếu chuẩn (Phụ lục D0)
+name        = "plain"
+title_vi    = "Chuẩn Tối Giản"
+title_en    = "Plain Reference"
+category    = "general"
+layout      = "classic-wide"
+font_preset = "termes"
+handwriting = false
+
+[tokens]
+"accent.primary"   = "#1D4ED8"
+"accent.secondary" = "#0F6B63"
+"accent.tertiary"  = "#8A3B0C"
+
+[chrome]
+header_archetype = "clean-rule"
+footer_archetype = "outer-folio"
+background       = "none"
+
+[headings.part]
+archetype = "full-page"
+
+[headings.chapter]
+archetype = "academic-centered"
+
+[headings.section]
+archetype = "clean-inline"
+
+[headings.subsection]
+archetype = "clean-inline"
+
+[frames.theorem]
+archetype = "accent-bar"
+
+[frames.concept]
+archetype = "accent-bar"
+
+[frames.example]
+archetype = "minimal-rule"
+
+[frames.warning]
+archetype = "accent-bar"
+icon      = "warn"
+
+[frames.summary]
+archetype = "card-outline"
+
+[pedagogy]
+step_style    = "two-column"
+choice_marker = "parenthesized"
+write_grid    = "ruled"

@@ -1,0 +1,17 @@
+% Test for tscore-msg; messages raised here: unknown-token
+\input{regression-test.tex}
+\documentclass[style=plain, lang=en]{tsbook}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\BookSetup{ on-error = warning }
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST{msg-warning-mode}{
+  \ts_msg_error:nnn { unknown-token } { demo.token } { }
+  \TYPE{msg-ok}
+}
+\ExplSyntaxOff
+\END

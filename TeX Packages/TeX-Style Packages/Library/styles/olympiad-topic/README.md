@@ -1,12 +1,7 @@
-# Style `olympiad-topic`
+# `tsstyle-olympiad-topic` — Chuyên khảo Toán Olympiad (`Olympiad Monograph`)
 
-Chuyên đề Olympic: số mục trong ô xanh, khung bài toán có đường kẻ, màu cam tiết chế.
+Style chuyên khảo Olympiad bố cục rộng `classic-wide`, phông `pagella`, chương `banner`, mục `square-badge`, khung định lý và chứng minh `minimal-rule`.
 
 ```latex
-\documentclass[style=olympiad-topic]{tsbook}
+\documentclass[style=olympiad-topic, lang=vi, paper=b5]{tsbook}
 ```
-
-- Cài đặt: `node scripts/sync-packages.mjs`.
-- Ví dụ: [examples/showcase.tex](examples/showcase.tex).
-- Đặc tả gốc: [design/master-spec.md](design/master-spec.md).
-- Giấy phép: chưa chọn (plan-002, cổng A4).
