@@ -1,5 +1,5 @@
 status: success
-sha: 82322105f9a2cbe029b08e629525adc4d7185e67
+sha: e618e724f9c2b1e1ce2c952915573e512c58d441
 job: ts-solution-manual-all-latest
 
 full (solution-manual, all): OK
