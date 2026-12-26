@@ -42,7 +42,7 @@ Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`
 | S-math-lower-secondary | R2-04 | H | xong | style-rebuild | c86c3427 | Phụ lục D6 (`schola-franklin`, `handwriting=true`, `frame-border`, `dots`, CI run `51881302500` xanh) |
 | S-math-topics | R2-04 | H | xong | style-rebuild | c86c3427 | Phụ lục D7 (`pagella-fira`, `chapter_cycle` 5 màu, `left-bar`, CI run `51881302500` xanh) |
 | S-highschool-vn | R2-04 | H | xong | style-rebuild | f8a6951c | Phụ lục D8 (`classic-wide`, `latin-modern`, `part=top-banner`, đề 3 phần, `\BookAnswerSheet`, CI run `51882186556` xanh) |
-| S-solution-manual | R2-04 | H | chưa làm | | | Phụ lục D9 (`sans-modern`, `numbered-rail` `\BookStep`, `\BookScore`, QR) |
+| S-solution-manual | R2-04 | H | xong | style-rebuild | 82322105 | Phụ lục D9 (`sans-modern`, `banner`, `numbered-rail`, `\BookScore`, QR, CI run `51883398571` xanh) |
 | S-olympiad-topic | R2-04 | H | chưa làm | | | Phụ lục D11 (`pagella`, `banner`, chuyên khảo Định lý Pick `fastgraph`) |
 | S-physics-university | R2-04 | H | chưa làm | | | Phụ lục D12 (`source-libertinus`, khung chiến lược, sóng & PTVP) |
 | S-physics-diploma | R2-04 | H | chưa làm | | | Phụ lục D13 (`chapter_cycle` 5 màu, chuyên đề thí nghiệm, hồi quy OLS) |
