@@ -1,5 +1,5 @@
 status: success
-sha: 49f783acd63ee7f72098d61cdddc436eaa47804c
+sha: e618e724f9c2b1e1ce2c952915573e512c58d441
 job: ts-physics-diploma-all-latest
 
 full (physics-diploma, all): OK
