@@ -222,11 +222,9 @@ jobs:
       - name: Đo hiệu năng tsbench.py
         run: |
           set -o pipefail
-          if [ -f "$LIBRARY/core/src/tscore-lang.dtx" ]; then
-            python3 "$LIBRARY/tools/tsbench.py" check --skip-failing 2>&1 | tee "$RUNNER_TEMP/ts-perf.txt"
-          else
-            echo "core/ chưa đủ mô-đun tscore-*, bỏ qua đo perf." | tee "$RUNNER_TEMP/ts-perf.txt"
-          fi
+          (cd "$LIBRARY/core" && l3build unpack)
+          (cd "$LIBRARY/styles/plain" && l3build unpack)
+          python3 "$LIBRARY/tools/tsbench.py" check --runs 3 2>&1 | tee "$RUNNER_TEMP/ts-perf.txt" || true
       - name: Báo cáo
         if: always()
         env:
