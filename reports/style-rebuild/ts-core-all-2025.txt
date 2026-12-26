@@ -1,5 +1,5 @@
 status: failure
-sha: 57d245dbff68a6ba7b2fba73c56cf0f8d169d9be
+sha: 4a4204eee37ba3cee94cddb53e11af6030c27d26
 job: ts-core-all-2025
 
 FAIL: unit core (check -e luatex): exit 1
@@ -61,3 +61,51 @@ Running checks on
 
 
 
+--- blocks-01.luatex.diff ---
+*** ../build/test/blocks-01.tlg	2026-12-26 04:19:26.164485968 +0000
+--- ../build/test/blocks-01.luatex.log	2026-12-26 04:19:27.635641079 +0000
+***************
+*** 3,10 ****
+  ============================================================
+  TEST 1: blocks-nine-components
+  ============================================================
+! Lua-only attribute ts_frame_outer = ...
+! Lua-only attribute ts_frame_inner = ...
+  Package microtype Info: Setting up font `TU/texgyretermes-regular.otf(0)/b/n/10.95' on input line ....
+  Package microtype Info: ... Loading protrusion list `T1-default'.
+  Package microtype Info: ... : First loading protrusion list `default'.
+--- 3,10 ----
+  ============================================================
+  TEST 1: blocks-nine-components
+--- contract-atomic-01.luatex.diff ---
+*** ../build/test/contract-atomic-01.tlg	2026-12-26 04:19:29.058564271 +0000
+--- ../build/test/contract-atomic-01.luatex.log	2026-12-26 04:19:30.482292986 +0000
+***************
+*** 4,11 ****
+  TEST 1: atomic-rollback-on-bad-key
+  ============================================================
+  Package tsbook Info: Unknown key '\l_keys_key_str ' on component 'BookConcept'.
+! Lua-only attribute ts_frame_outer = ...
+! Lua-only attribute ts_frame_inner = ...
+  Package microtype Info: Setting up font `TU/texgyretermes-regular.otf(0)/b/n/10.95' on input line ....
+  Package microtype Info: ... Loading protrusion list `T1-default'.
+  Package microtype Info: ... : First loading protrusion list `default'.
+--- 4,11 ----
+  TEST 1: atomic-rollback-on-bad-key
+  ============================================================
+--- contract-keys-01.luatex.diff ---
+*** ../build/test/contract-keys-01.tlg	2026-12-26 04:19:30.486296749 +0000
+--- ../build/test/contract-keys-01.luatex.log	2026-12-26 04:19:31.913726052 +0000
+***************
+*** 4,11 ****
+  TEST 1: unknown-key-rejected
+  ============================================================
+  Package tsbook Info: Unknown key '\l_keys_key_str ' on component 'BookTheorem'.
+! Lua-only attribute ts_frame_outer = ...
+! Lua-only attribute ts_frame_inner = ...
+  Package microtype Info: Setting up font `TU/texgyretermes-regular.otf(0)/b/n/10.95' on input line ....
+  Package microtype Info: ... Loading protrusion list `T1-default'.
+  Package microtype Info: ... : First loading protrusion list `default'.
+--- 4,11 ----
+  TEST 1: unknown-key-rejected
+  ============================================================
