@@ -1,4 +1,33 @@
 status: failure
-sha: e618e724f9c2b1e1ce2c952915573e512c58d441
+sha: a68440c5c2e67c9533e669ca3ddfb2e132977d68
 job: ts-math-topics-all-2025
 
+FAIL: matrix math-topics screen+color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
+FAIL: matrix math-topics print+color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
+FAIL: matrix math-topics screen+gray: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
+FAIL: matrix math-topics screen+dark: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
+FAIL: ua2 math-topics: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
+pdf Info: reading namespace definitions tagpdf-ns-latex-book.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-latex.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-lab.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
+Inserting `tagpdf' in `pre_shipout_filter'.
+Inserting `tagpdf' in `pre_shipout_filter'.
+Package tagpdf Info: luamml has been enabled and will create an MathML file.
+Package tagpdf Info: Finalizing the tagging structure:
+(tagpdf)             Writing out ~174 structure objects
+(tagpdf)             with ~93 'MC' leaf nodes.
+(tagpdf)             Be patient if there are lots of objects!
+Package tagpdf Info: writing ParentTree
+Package tagpdf Info: writing IDTree
+Package tagpdf Info: writing RoleMap
+Package tagpdf Info: writing ClassMap
+Package tagpdf Info: writing NameSpaces
+Package tagpdf Info: writing StructElems
+Package tagpdf Info: writing Root
+FAIL: compute math-topics color: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
+FAIL: compute math-topics gray: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
+FAIL: visual math-topics: FAIL: [T7] showcase-page-01.png: md5 9fe1dc9c83682d8d2692512f6894cbfa not in ['f521ea4dcca90459981460462e6c5a28']
+
+FAIL: install math-topics: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `math-topics' on input line 610."], 'overfull': [], 'underfull': []}
