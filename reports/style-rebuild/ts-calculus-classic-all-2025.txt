@@ -1,6 +1,5 @@
-status: failure
-sha: 0332ae097c038767e47caabc25da34eaf07ee85a
+status: success
+sha: d0f6a1f673db62f01f0058f64c5e15cb547bb0a8
 job: ts-calculus-classic-all-2025
 
-FAIL: visual calculus-classic: FAIL: [T7] showcase-page-01.png: md5 73995b96f4ab8277a962e30503ddf2b7 not in ['a18c777676d927d687cfb20f433c4bfd']
-
+full (calculus-classic, all): OK
