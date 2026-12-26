@@ -1,10 +1,14 @@
 status: success
-sha: 59034736e0c20193e41cb88a757696d8f4d54d7e
+sha: a3ba25918b1472faa0c340eb399717e98979ff5e
 job: ts-perf
 
-FAIL: perf live-block: 1.211s > limit 0.050s
-FAIL: perf load: 1.149s > limit 0.250s
-tsbench: measured {"book-100p": 1.3543, "live-block": 1.2111, "load": 1.1494}
-  book-100p: 1.3543s (limit 1.500s)
-  live-block: 1.2111s (limit 0.050s)
-  load: 1.1494s (limit 0.250s)
+FAIL: perf book-100p: 1.766s > limit 1.500s
+FAIL: perf book-100p: regression 1.766s > 1.573s (base 1.430s)
+FAIL: perf live-block: 1.567s > limit 0.050s
+FAIL: perf live-block: regression 1.567s > 1.424s (base 1.294s)
+FAIL: perf load: 1.517s > limit 0.250s
+FAIL: perf load: regression 1.517s > 1.337s (base 1.215s)
+tsbench: measured {"book-100p": 1.7658, "live-block": 1.5667, "load": 1.5174}
+  book-100p: 1.7658s (limit 1.500s)
+  live-block: 1.5667s (limit 0.050s)
+  load: 1.5174s (limit 0.250s)
