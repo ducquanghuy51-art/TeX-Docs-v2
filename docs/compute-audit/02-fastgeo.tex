@@ -1,0 +1,90 @@
+\documentclass[10pt]{article}
+\usepackage[draw]{fastgeo}
+\input{audit-common.tex}
+
+\GeoSetup{on-error=warning, locale=vi}
+
+\begin{document}
+\AuditHeader{02 · GeoCompute (\texttt{fastgeo}, prefix \texttt{Geo})}{Kiểm tra đủ 8 đối tượng, 8 lệnh chung và 8 lệnh vẽ (3 kịch bản phức tạp $\times$ 3 theme).}
+
+\GeoDefinePoint{id=pt1, coords={(-3, 4)}}
+\GeoSolvePoint{id=pt1}
+\GeoSolvePoint{id=pt2, coords={(2.5, -1.5)}}
+\GeoSolvePoint{id=pt3, coords={(-1, -4)}}
+
+\GeoDefineLine{id=ln1, points={(-2, -1), (4, 3)}}
+\GeoSolveLine{id=ln1}
+\GeoSolveLine{id=ln2, points={(0, 5), (2, -3)}}
+\GeoSolveLine{id=ln3, eq={3x - 2y + 6 = 0}}
+
+\GeoDefineCircle{id=ci1, center={(-1, 2)}, radius=3}
+\GeoSolveCircle{id=ci1}
+\GeoSolveCircle{id=ci2, center={(2, -1)}, radius=1.5}
+\GeoSolveCircle{id=ci3, center={(0, 0)}, radius=4}
+
+\GeoDefineTriangle{id=tr1, points={{(-2, 0), (4, 0), (0, 1.5)}}}
+\GeoSolveTriangle{id=tr1}
+\GeoSolveTriangle{id=tr2, points={{(-1, -1), (3, 0), (1, 4)}}}
+\GeoSolveTriangle{id=tr3, points={{(-3, 2), (2, 2), (-0.5, -2)}}}
+
+\GeoDefinePolygon{id=pg1, points={{(0,0), (3,0), (4,2), (1.5,4), (-1,2)}}}
+\GeoSolvePolygon{id=pg1}
+\GeoSolvePolygon{id=pg2, points={{(0,0), (4,0), (1,1), (0,4)}}}
+\GeoSolvePolygon{id=pg3, points={{(-2,0), (-1,2), (1,2), (2,0), (1,-2), (-1,-2)}}}
+
+\GeoDefineConic{id=cn1, center={(1, -1)}, geo-params={5, 3}}
+\GeoSolveConic{id=cn1}
+\GeoSolveConic{id=cn2, center={(-2, 1)}, geo-params={4, 1.5}}
+\GeoSolveConic{id=cn3, center={(0, 0)}, geo-params={3, 3}}
+
+\GeoDefineTransform{id=tf1, target-obj={(2, -1)}, geo-params={3, 4}, center={(0, 0)}}
+\GeoSolveTransform{id=tf1}
+\GeoSolveTransform{id=tf2, target-obj={(-1, 3)}, geo-params={2, -2}}
+\GeoSolveTransform{id=tf3, target-obj={(1, 1)}, geo-params={-3, 1}}
+
+\GeoDefineSolid{id=sl1, center-3d={{0, 0, 0}}, radius=2.5}
+\GeoSolveSolid{id=sl1}
+\GeoSolveSolid{id=sl2, center-3d={{1, -2, 3}}, radius=4}
+\GeoSolveSolid{id=sl3, center-3d={{-1, 1, 0}}, radius=1.2}
+
+\GeoGet{from=tr1.area, into=\garea}
+\GeoShow{id=tr1}
+\GeoExport{id=ci1}
+
+\AuditTableStart
+\AuditCheck{fastgeo}{Point}{(-3,4)}{distance}{\GeoPrint{from=pt1.distance}}{\GeoVal{pt1.distance}}{5}
+\AuditCheck{fastgeo}{Line}{(-2,-1)-(4,3)}{slope}{\GeoPrint{from=ln1.slope}}{\GeoVal{ln1.slope}}{CONTAINS:0.666}
+\AuditCheck{fastgeo}{Circle}{r=3}{area}{\GeoPrint{from=ci1.area}}{\GeoVal{ci1.area}}{CONTAINS:28.27}
+\AuditCheck{fastgeo}{Triangle}{obtuse}{area}{\GeoPrint{from=tr1.area} ($\garea$)}{\GeoVal{tr1.area}}{4.5}
+\AuditCheck{fastgeo}{Triangle}{obtuse}{angles}{\GeoPrint{from=tr1.angles}}{\GeoVal{tr1.angles}}{NONEMPTY:angles}
+\AuditCheck{fastgeo}{Triangle}{obtuse}{orthocenter}{\GeoPrint{from=tr1.orthocenter}}{\GeoVal{tr1.orthocenter}}{NONEMPTY:ortho}
+\AuditCheck{fastgeo}{Polygon}{pentagon}{is-convex}{\GeoPrint{from=pg1.is-convex}}{\GeoVal{pg1.is-convex}}{true}
+\AuditCheck{fastgeo}{Polygon}{concave-quad}{is-convex}{\GeoPrint{from=pg2.is-convex}}{\GeoVal{pg2.is-convex}}{false}
+\AuditCheck{fastgeo}{Conic}{(5,3)}{eccentricity}{\GeoPrint{from=cn1.eccentricity}}{\GeoVal{cn1.eccentricity}}{0.8}
+\AuditCheck{fastgeo}{Transform}{shift}{image}{\GeoPrint{from=tf1.image}}{\GeoVal{tf1.image}}{NONEMPTY:image}
+\AuditCheck{fastgeo}{Solid}{r=2.5}{volume}{\GeoPrint{from=sl1.volume}}{\GeoVal{sl1.volume}}{CONTAINS:65.44}
+\AuditCheck{fastgeo}{Solid}{r=4}{surface-area}{\GeoPrint{from=sl2.surface-area}}{\GeoVal{sl2.surface-area}}{CONTAINS:201.06}
+\AuditTableEnd
+
+\begin{GeoScope}[decimals=2, locale=en]
+  \textbf{GeoScope:} \GeoPrint{from=ci1.area}
+\end{GeoScope}
+\GeoSolvePoint{id=pt_tmp, coords={(0,0)}}
+\AuditExpectErrBegin{geo-clear}
+\GeoClear{id=pt_tmp}
+\GeoShow{id=pt_tmp}
+\AuditExpectErrEnd{geo-clear}
+
+\clearpage
+\AuditDrawTriplet{GeoDrawPoint}{(-3, 4)}{\GeoDrawPoint{id=pt1}}{(2.5, -1.5)}{\GeoDrawPoint{id=pt2}}{(-1, -4)}{\GeoDrawPoint{id=pt3}}
+\AuditDrawTriplet{GeoDrawLine}{(-2,-1) tới (4,3)}{\GeoDrawLine{id=ln1}}{(0,5) tới (2,-3)}{\GeoDrawLine{id=ln2}}{3x-2y+6=0}{\GeoDrawLine{id=ln3}}
+\AuditDrawTriplet{GeoDrawCircle}{(-1,2), r=3}{\GeoDrawCircle{id=ci1}}{(2,-1), r=1.5}{\GeoDrawCircle{id=ci2}}{(0,0), r=4}{\GeoDrawCircle{id=ci3}}
+\clearpage
+\AuditDrawTriplet{GeoDrawTriangle}{Tam giác tù (-2,0),(4,0),(0,1.5)}{\GeoDrawTriangle{id=tr1}}{Tam giác nhọn (-1,-1),(3,0),(1,4)}{\GeoDrawTriangle{id=tr2}}{Tam giác cân âm}{\GeoDrawTriangle{id=tr3}}
+\AuditDrawTriplet{GeoDrawPolygon}{Ngũ giác lồi}{\GeoDrawPolygon{id=pg1}}{Tứ giác lõm}{\GeoDrawPolygon{id=pg2}}{Lục giác}{\GeoDrawPolygon{id=pg3}}
+\AuditDrawTriplet{GeoDrawConic}{Elip (5,3) tâm (1,-1)}{\GeoDrawConic{id=cn1}}{Elip dẹt (4,1.5)}{\GeoDrawConic{id=cn2}}{Tròn (3,3)}{\GeoDrawConic{id=cn3}}
+\clearpage
+\AuditDrawTriplet{GeoDrawTransform}{(2,-1) -> +(3,4)}{\GeoDrawTransform{id=tf1}}{(-1,3) -> +(2,-2)}{\GeoDrawTransform{id=tf2}}{(1,1) -> +(-3,1)}{\GeoDrawTransform{id=tf3}}
+\AuditDrawTriplet{GeoDrawSolid}{Cầu r=2.5}{\GeoDrawSolid{id=sl1}}{Cầu r=4}{\GeoDrawSolid{id=sl2}}{Cầu r=1.2}{\GeoDrawSolid{id=sl3}}
+
+\end{document}

@@ -1,0 +1,40 @@
+\documentclass[10pt]{article}
+\usepackage[draw]{fastsample}
+\input{audit-common.tex}
+
+\SampleSetup{on-error=warning, locale=vi}
+
+\begin{document}
+\AuditHeader{10 · SampleCompute (\texttt{fastsample}, prefix \texttt{Sample})}{Kiểm tra đối tượng mẫu \texttt{Pair} với phân số âm/lớn, đủ 8 lệnh chung và 1 lệnh vẽ.}
+
+\SampleDefinePair{id=sp1, a=-7/6, b=5/4}
+\SampleSolvePair{id=sp1}
+\SampleSolvePair{id=sp2, a=11/3, b=-8/5}
+\SampleSolvePair{id=sp3, a=-3/4, b=-9/2}
+\SampleGet{from=sp1.sum, into=\spsum}
+\SampleShow{id=sp1}
+\SampleExport{id=sp1}
+
+\AuditTableStart
+\AuditCheck{fastsample}{Pair}{-7/6, 5/4}{sum}{\SamplePrint{from=sp1.sum} ($\spsum$)}{\SampleVal{sp1.sum}}{{1}{12}}
+\AuditCheck{fastsample}{Pair}{-7/6, 5/4}{product}{\SamplePrint{from=sp1.product}}{\SampleVal{sp1.product}}{{-35}{24}}
+\AuditCheck{fastsample}{Pair}{-7/6, 5/4}{quotient}{\SamplePrint{from=sp1.quotient}}{\SampleVal{sp1.quotient}}{{-14}{15}}
+\AuditCheck{fastsample}{Pair}{11/3, -8/5}{sum}{\SamplePrint{from=sp2.sum}}{\SampleVal{sp2.sum}}{{31}{15}}
+\AuditCheck{fastsample}{Pair}{-3/4, -9/2}{quotient}{\SamplePrint{from=sp3.quotient}}{\SampleVal{sp3.quotient}}{{1}{6}}
+\AuditTableEnd
+
+\begin{SampleScope}[decimals=4, locale=en]
+  \textbf{SampleScope:} \SamplePrint{from=sp1.quotient}
+\end{SampleScope}
+\SampleSolvePair{id=sp_tmp, a=1, b=2}
+\AuditExpectErrBegin{sample-clear}
+\SampleClear{id=sp_tmp}
+\SampleShow{id=sp_tmp}
+\AuditExpectErrEnd{sample-clear}
+
+\AuditDrawTriplet{SampleDrawPair}
+  {a=-7/6, b=5/4}{\SampleDrawPair{id=sp1}}
+  {a=11/3, b=-8/5}{\SampleDrawPair{id=sp2}}
+  {a=-3/4, b=-9/2}{\SampleDrawPair{id=sp3}}
+
+\end{document}

@@ -1,0 +1,148 @@
+\documentclass[10pt]{article}
+\usepackage[draw]{fastprob}
+\input{audit-common.tex}
+
+\ProbSetup{on-error=warning, locale=vi}
+
+\begin{document}
+\AuditHeader{05 · ProbCompute (\texttt{fastprob}, prefix \texttt{Prob})}{Kiểm tra đủ 10 đối tượng, 8 lệnh chung và 8 lệnh vẽ (3 kịch bản phức tạp $\times$ 3 theme).}
+
+\ProbDefineCount{id=ct_c, op=comb, n=12, k=5}
+\ProbSolveCount{id=ct_c}
+\ProbSolveCount{id=ct_p, op=perm, n=10, k=4}
+\ProbSolveCount{id=ct_m, op=multinomial, n=9, parts={3, 4, 2}}
+\ProbSolveCount{id=ct_d, op=derangement, n=5}
+\ProbSolveCount{id=ct_cat, op=catalan, n=5}
+\ProbSolveCount{id=ct_s2, op=stirling2, n=5, k=3}
+
+\ProbDefineNewton{id=nw1, expr={(2*x-3)^5}, find-power=3, find-max-coeff=true}
+\ProbSolveNewton{id=nw1}
+\ProbSolveNewton{id=nw2, expr={(x^2 - 1/x)^6}, find-power=0}
+\ProbSolveNewton{id=nw3, expr={(3*x + 2*y)^4}}
+
+\ProbDefineClassical{id=cl1, favorable={15}, omega={42}, complement=true}
+\ProbSolveClassical{id=cl1}
+
+\ProbDefineUrn{id=u1, items={red:4, blue:3, green:2}, draw=3, event={red=2}}
+\ProbSolveUrn{id=u1}
+\ProbSolveUrn{id=u2, items={red:4, blue:3, green:2}, draw=3, replace=true, event={red=2}}
+\ProbSolveUrn{id=u3, items={red:4, blue:3, green:2}, draw=3, ordered=true, event={red=1}}
+
+\ProbDefineIncExc{id=ie1, sets={A:45, B:38, C:30, A&B:14, A&C:10, B&C:8, A&B&C:4}, universe=100}
+\ProbSolveIncExc{id=ie1}
+
+\ProbDefineEvents{id=ev1, names={A, B, C}, event-probs={A:1/2, B:2/5, C:1/4}, independent=true}
+\ProbSolveEvents{id=ev1, query={(A or B) and not C}, given={not C}}
+\ProbSolveEvents{id=ev2, event-probs={A:2/5, B:1/4}, mutually-exclusive=true, query={A or B}}
+
+\ProbDefineTree{id=tr1, branches={A/0.5, B/0.3, C/0.2}, children={A/D/0.02, A/G/0.98, B/D/0.05, B/G/0.95, C/D/0.1, C/G/0.9}, root-label=Nguồn}
+\ProbSolveTree{id=tr1, ask=bayes, hypothesis=C, evidence=D}
+
+\ProbDefineTable{id=tb1, counts={12, 18, 10; 15, 25, 20; 8, 12, 10}, rows={R1, R2, R3}, cols={C1, C2, C3}}
+\ProbSolveTable{id=tb1, first=row}
+
+\ProbDefineDistribution{id=db1, kind=binomial, n=10, p=3/10}
+\ProbSolveDistribution{id=db1, at=4}
+\ProbSolveDistribution{id=dh1, kind=hypergeom, pop=20, success=7, draw=5, at=2}
+\ProbSolveDistribution{id=dp1, kind=poisson, lambda=3.2, max-k=10, at=3}
+
+\ProbDefineRV{id=rv1, dist={-3/0.2, -1/0.15, 2/0.4, 6/auto}, var=X}
+\ProbSolveRV{id=rv1, linear={3, -2}, markov-a=4, chebyshev-k=2}
+
+\ProbGet{from=ct_c.value, into=\ccomb}
+\ProbShow{id=tr1}
+\ProbExport{id=ev1}
+
+\AuditTableStart
+\AuditCheck{fastprob}{Count}{C(12,5)}{value}{\ProbPrint{from=ct_c.value} ($\ccomb$)}{\ProbVal{ct_c.value}}{792}
+\AuditCheck{fastprob}{Count}{A(10,4)}{value}{\ProbPrint{from=ct_p.value}}{\ProbVal{ct_p.value}}{5040}
+\AuditCheck{fastprob}{Count}{multinom}{value}{\ProbPrint{from=ct_m.value}}{\ProbVal{ct_m.value}}{1260}
+\AuditCheck{fastprob}{Count}{derang-5}{value}{\ProbPrint{from=ct_d.value}}{\ProbVal{ct_d.value}}{44}
+\AuditCheck{fastprob}{Count}{catalan-5}{value}{\ProbPrint{from=ct_cat.value}}{\ProbVal{ct_cat.value}}{42}
+\AuditCheck{fastprob}{Count}{stirling2}{value}{\ProbPrint{from=ct_s2.value}}{\ProbVal{ct_s2.value}}{25}
+\AuditCheck{fastprob}{Newton}{(2x-3)^5}{n}{\ProbPrint{from=nw1.n}}{\ProbVal{nw1.n}}{5}
+\AuditCheck{fastprob}{Newton}{(2x-3)^5}{found-coeff}{\ProbPrint{from=nw1.found-coeff}}{\ProbVal{nw1.found-coeff}}{NONEMPTY:coeff}
+\AuditCheck{fastprob}{Newton}{(2x-3)^5}{max-coeff}{\ProbPrint{from=nw1.max-coeff}}{\ProbVal{nw1.max-coeff}}{NONEMPTY:max}
+\AuditCheck{fastprob}{Newton}{neg-pow}{found}{\ProbPrint{from=nw2.found}}{\ProbVal{nw2.found}}{NONEMPTY:found}
+\AuditCheck{fastprob}{Classical}{15/42}{prob}{\ProbPrint{from=cl1.prob}}{\ProbVal{cl1.prob}}{{5}{14}}
+\AuditCheck{fastprob}{Classical}{15/42}{comp}{\ProbPrint{from=cl1.complement-prob}}{\ProbVal{cl1.complement-prob}}{{9}{14}}
+\AuditCheck{fastprob}{Urn}{3color-no-rep}{prob}{\ProbPrint{from=u1.prob}}{\ProbVal{u1.prob}}{{5}{14}}
+\AuditCheck{fastprob}{Urn}{3color-rep}{prob}{\ProbPrint{from=u2.prob}}{\ProbVal{u2.prob}}{NONEMPTY:prob}
+\AuditCheck{fastprob}{Urn}{3color-ord}{prob}{\ProbPrint{from=u3.prob}}{\ProbVal{u3.prob}}{NONEMPTY:prob}
+\AuditCheck{fastprob}{IncExc}{3-sets}{union}{\ProbPrint{from=ie1.union}}{\ProbVal{ie1.union}}{85}
+\AuditCheck{fastprob}{IncExc}{3-sets}{neither}{\ProbPrint{from=ie1.neither}}{\ProbVal{ie1.neither}}{15}
+\AuditCheck{fastprob}{Events}{3-indep}{p-given}{\ProbPrint{from=ev1.p-given}}{\ProbVal{ev1.p-given}}{NONEMPTY:given}
+\AuditCheck{fastprob}{Events}{2-excl}{p-union}{\ProbPrint{from=ev2.p-union}}{\ProbVal{ev2.p-union}}{{13}{20}}
+\AuditCheck{fastprob}{Tree}{bayes-C|D}{denominator}{\ProbPrint{from=tr1.denominator}}{\ProbVal{tr1.denominator}}{{9}{200}}
+\AuditCheck{fastprob}{Tree}{bayes-C|D}{posterior}{\ProbPrint{from=tr1.posterior}}{\ProbVal{tr1.posterior}}{{4}{9}}
+\AuditCheck{fastprob}{Table}{3x3}{total}{\ProbPrint{from=tb1.total}}{\ProbVal{tb1.total}}{130}
+\AuditCheck{fastprob}{Distribution}{binom}{mean}{\ProbPrint{from=db1.mean}}{\ProbVal{db1.mean}}{{3}{1}}
+\AuditCheck{fastprob}{Distribution}{binom}{variance}{\ProbPrint{from=db1.variance}}{\ProbVal{db1.variance}}{{21}{10}}
+\AuditCheck{fastprob}{Distribution}{hypergeom}{pmf-at}{\ProbPrint{from=dh1.pmf-at}}{\ProbVal{dh1.pmf-at}}{NONEMPTY:pmf}
+\AuditCheck{fastprob}{Distribution}{poisson}{pmf-at}{\ProbPrint{from=dp1.pmf-at}}{\ProbVal{dp1.pmf-at}}{NONEMPTY:pmf}
+\AuditCheck{fastprob}{RV}{asym}{mean}{\ProbPrint{from=rv1.mean}}{\ProbVal{rv1.mean}}{{31}{20}}
+\AuditCheck{fastprob}{RV}{asym}{variance}{\ProbPrint{from=rv1.variance}}{\ProbVal{rv1.variance}}{NONEMPTY:var}
+\AuditTableEnd
+
+\begin{ProbScope}[decimals=3, locale=en]
+  \textbf{ProbScope:} \ProbPrint{from=tr1.posterior}
+\end{ProbScope}
+\ProbSolveClassical{id=cl_tmp, favorable={1}, omega={6}}
+\AuditExpectErrBegin{prob-clear}
+\ProbClear{id=cl_tmp}
+\ProbShow{id=cl_tmp}
+\AuditExpectErrEnd{prob-clear}
+
+\clearpage
+\AuditDrawTriplet{ProbDrawNewton}
+  {(2x-3)^5}{\ProbDrawNewton{id=nw1}}
+  {(x^2-1/x)^6}{\ProbDrawNewton{id=nw2}}
+  {(3x+2y)^4}{\ProbDrawNewton{id=nw3}}
+
+\ProbSolveClassical{id=cl2, favorable={3}, omega={10}}
+\ProbSolveClassical{id=cl3, favorable={11}, omega={12}}
+\AuditDrawTriplet{ProbDrawClassical}
+  {7/12}{\ProbDrawClassical{id=cl1}}
+  {3/10}{\ProbDrawClassical{id=cl2}}
+  {11/12}{\ProbDrawClassical{id=cl3}}
+
+\AuditDrawTriplet{ProbDrawUrn}
+  {3 màu không hoàn lại}{\ProbDrawUrn{id=u1}}
+  {3 màu có hoàn lại}{\ProbDrawUrn{id=u2}}
+  {3 màu có thứ tự}{\ProbDrawUrn{id=u3}}
+
+\clearpage
+\ProbSolveIncExc{id=ie2, sets={A:40, B:35, A&B:12}, universe=100}
+\ProbSolveIncExc{id=ie3, sets={A:60, B:50, C:40, A&B:25, A&C:20, B&C:15, A&B&C:10}, universe=100}
+\AuditDrawTriplet{ProbDrawIncExc}
+  {3 tập universe=100}{\ProbDrawIncExc{id=ie1}}
+  {2 tập giao nhau}{\ProbDrawIncExc{id=ie2}}
+  {3 tập chồng lấn lớn}{\ProbDrawIncExc{id=ie3}}
+
+\ProbSolveEvents{id=ev3, event-probs={A:1/3, B:1/2, A&B:1/10}}
+\AuditDrawTriplet{ProbDrawEvents}
+  {3 biến cố độc lập}{\ProbDrawEvents{id=ev1}}
+  {2 biến cố xung khắc}{\ProbDrawEvents{id=ev2}}
+  {2 biến cố phụ thuộc}{\ProbDrawEvents{id=ev3}}
+
+\ProbSolveTree{id=tr2, branches={X/0.7, Y/0.3}, children={X/U/0.4, X/V/0.6, Y/U/0.8, Y/V/0.2}, ask=total, event=U}
+\ProbSolveTree{id=tr3, branches={M/0.2, N/0.5, P/0.3}, children={M/S/0.9, M/F/0.1, N/S/0.6, N/F/0.4, P/S/0.3, P/F/0.7}, ask=bayes, hypothesis=M, evidence=S}
+\AuditDrawTriplet{ProbDrawTree}
+  {3 nhánh Bayes}{\ProbDrawTree{id=tr1}}
+  {2 nhánh toàn phần}{\ProbDrawTree{id=tr2}}
+  {3 nhánh khác tỷ lệ}{\ProbDrawTree{id=tr3}}
+
+\clearpage
+\AuditDrawTriplet{ProbDrawDistribution}
+  {Binomial(10,0.3)}{\ProbDrawDistribution{id=db1}}
+  {Hypergeom(20,7,5)}{\ProbDrawDistribution{id=dh1}}
+  {Poisson(3.2)}{\ProbDrawDistribution{id=dp1}}
+
+\ProbSolveRV{id=rv2, dist={0/1/8, 1/3/8, 2/3/8, 3/1/8}, var=Y}
+\ProbSolveRV{id=rv3, dist={-5/0.1, 0/0.2, 2/0.3, 4/0.4}, var=Z}
+\AuditDrawTriplet{ProbDrawRV}
+  {Bất đối xứng âm/dương}{\ProbDrawRV{id=rv1}}
+  {Đối xứng 0..3}{\ProbDrawRV{id=rv2}}
+  {Lệch trái mạnh}{\ProbDrawRV{id=rv3}}
+
+\end{document}

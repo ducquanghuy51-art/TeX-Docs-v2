@@ -1,0 +1,82 @@
+\documentclass[10pt]{article}
+\usepackage[draw]{fasttrig}
+\input{audit-common.tex}
+
+\TrigSetup{on-error=warning, locale=vi}
+
+\begin{document}
+\AuditHeader{09 · TrigCompute (\texttt{fasttrig}, prefix \texttt{Trig})}{Kiểm tra đủ 5 đối tượng (\texttt{Angle}, \texttt{Equation}, \texttt{Transform}, \texttt{Wave}, \texttt{Triangle}), 8 lệnh chung và 3 lệnh vẽ.}
+
+\TrigDefineAngle{id=ag1, angle={-5*pi/6}, unit=rad}
+\TrigSolveAngle{id=ag1}
+\TrigSolveAngle{id=ag2, angle=420, unit=deg}
+\TrigSolveAngle{id=ag3, angle={3*pi/4}, unit=rad}
+
+\TrigDefineEquation{id=eq1, eq={2*sin(x) - 1 = 0}}
+\TrigSolveEquation{id=eq1}
+\TrigSolveEquation{id=eq2, eq={cos(2*x) = 0}}
+\TrigSolveEquation{id=eq3, eq={sin(x) = 2}}
+
+\TrigDefineTransform{id=tf1, expr={2*sin(x)*cos(x)}, op=simplify}
+\TrigSolveTransform{id=tf1}
+\TrigSolveTransform{id=tf2, expr={1 + tan(x)^2}, op=simplify}
+\TrigSolveTransform{id=tf3, expr={sin(x) + cos(x) + x^2}, op=simplify}
+
+\TrigDefineWave{id=wv1, expr={3*sin(2*x - pi/3)}}
+\TrigSolveWave{id=wv1}
+\TrigSolveWave{id=wv2, expr={-1.5*cos(x/2)}}
+\TrigSolveWave{id=wv3, expr={0.5*sin(3*x)}}
+
+\TrigDefineTriangle{id=tt1, sides={4, 5, 8}}
+\TrigSolveTriangle{id=tt1}
+\TrigSolveTriangle{id=tt2, sides={5, 12, 13}}
+\TrigSolveTriangle{id=tt3, sides={7, 8, 9}}
+
+\TrigGet{from=tt2.area, into=\tarea}
+\TrigShow{id=ag1}
+\TrigExport{id=wv1}
+
+\AuditTableStart
+\AuditCheck{fasttrig}{Angle}{-5pi/6}{quadrant}{\TrigPrint{from=ag1.quadrant}}{\TrigVal{ag1.quadrant}}{3}
+\AuditCheck{fasttrig}{Angle}{-5pi/6}{sin}{\TrigPrint{from=ag1.sin}}{\TrigVal{ag1.sin}}{CONTAINS:-0.5}
+\AuditCheck{fasttrig}{Angle}{420deg}{quadrant}{\TrigPrint{from=ag2.quadrant}}{\TrigVal{ag2.quadrant}}{1}
+\AuditCheck{fasttrig}{Angle}{3pi/4}{quadrant}{\TrigPrint{from=ag3.quadrant}}{\TrigVal{ag3.quadrant}}{2}
+\AuditCheck{fasttrig}{Equation}{2sinx-1=0}{status}{\TrigPrint{from=eq1.status}}{\TrigVal{eq1.status}}{NONEMPTY:status}
+\AuditCheck{fasttrig}{Equation}{2sinx-1=0}{roots}{\TrigPrint{from=eq1.roots}}{\TrigVal{eq1.roots}}{NONEMPTY:roots}
+\AuditCheck{fasttrig}{Equation}{sinx=2}{status}{\TrigPrint{from=eq3.status}}{\TrigVal{eq3.status}}{NONEMPTY:none}
+\AuditCheck{fasttrig}{Transform}{2sinxcosx}{result}{\TrigPrint{from=tf1.result}}{\TrigVal{tf1.result}}{sin(2*x)}
+\AuditCheck{fasttrig}{Transform}{1+tan^2}{result}{\TrigPrint{from=tf2.result}}{\TrigVal{tf2.result}}{sec(x)^2}
+\AuditCheck{fasttrig}{Transform}{invalid}{is-valid}{\TrigPrint{from=tf3.is-valid}}{\TrigVal{tf3.is-valid}}{false}
+\AuditCheck{fasttrig}{Wave}{3sin(2x-pi/3)}{amplitude}{\TrigPrint{from=wv1.amplitude}}{\TrigVal{wv1.amplitude}}{3}
+\AuditCheck{fasttrig}{Wave}{-1.5cos(x/2)}{amplitude}{\TrigPrint{from=wv2.amplitude}}{\TrigVal{wv2.amplitude}}{1.5}
+\AuditCheck{fasttrig}{Triangle}{obtuse(4,5,8)}{area}{\TrigPrint{from=tt1.area}}{\TrigVal{tt1.area}}{CONTAINS:8.18}
+\AuditCheck{fasttrig}{Triangle}{5-12-13}{area}{\TrigPrint{from=tt2.area} ($\tarea$)}{\TrigVal{tt2.area}}{30}
+\AuditCheck{fasttrig}{Triangle}{5-12-13}{circumradius}{\TrigPrint{from=tt2.circumradius}}{\TrigVal{tt2.circumradius}}{6.5}
+\AuditTableEnd
+
+\begin{TrigScope}[decimals=2, locale=en]
+  \textbf{TrigScope:} \TrigPrint{from=tt1.area}
+\end{TrigScope}
+\TrigSolveAngle{id=ag_tmp, angle={pi/4}, unit=rad}
+\AuditExpectErrBegin{trig-clear}
+\TrigClear{id=ag_tmp}
+\TrigShow{id=ag_tmp}
+\AuditExpectErrEnd{trig-clear}
+
+\clearpage
+\AuditDrawTriplet{TrigDrawAngle}
+  {Góc -5pi/6 (góc III)}{\TrigDrawAngle{id=ag1}}
+  {Góc 420 độ (góc I)}{\TrigDrawAngle{id=ag2}}
+  {Góc 3pi/4 (góc II)}{\TrigDrawAngle{id=ag3}}
+
+\AuditDrawTriplet{TrigDrawWave}
+  {3*sin(2x - pi/3)}{\TrigDrawWave{id=wv1}}
+  {-1.5*cos(x/2)}{\TrigDrawWave{id=wv2}}
+  {0.5*sin(3x)}{\TrigDrawWave{id=wv3}}
+
+\AuditDrawTriplet{TrigDrawTriangle}
+  {Tam giác tù (4, 5, 8)}{\TrigDrawTriangle{id=tt1}}
+  {Tam giác vuông (5, 12, 13)}{\TrigDrawTriangle{id=tt2}}
+  {Tam giác nhọn (7, 8, 9)}{\TrigDrawTriangle{id=tt3}}
+
+\end{document}

@@ -1,0 +1,85 @@
+% audit-themes.tex — 3 theme thống nhất cho kiểm định TeX-Compute Library (plan-014)
+% Chỉ dùng 20 token và 47 role hợp lệ trong tccore-theme.dtx.
+
+\TCDefineTheme{
+  name   = audit-academic,
+  tokens = {
+    color.canvas     = {HTML}{FFFFFF},
+    color.ink        = {HTML}{111827},
+    color.primary    = {HTML}{0F4C81},
+    color.secondary  = {HTML}{B83227},
+    color.accent     = {HTML}{1B7A4E},
+    color.highlight  = {HTML}{FDE68A},
+    color.muted      = {HTML}{64748B},
+    color.axis       = {HTML}{1F2937},
+    color.grid       = {HTML}{E2E8F0},
+    line.thin        = 0.35pt,
+    line.normal      = 0.7pt,
+    line.thick       = 1.25pt,
+    layout.figure    = 7cm,
+  },
+  roles = {
+    axis                 = {draw=tcAxis, ->, >=stealth},
+    curve                = {draw=tcPrimary, line width=\TCToken{line.thick}},
+    area                 = {fill=tcHighlight, fill opacity=0.45},
+    venn.set             = {fill=tcPrimary, draw=tcPrimary, fill opacity=0.22},
+    chart.bar            = {fill=tcPrimary, draw=tcInk},
+    graph.edge.highlight = {draw=tcSecondary, line width=\TCToken{line.thick}},
+  },
+}
+
+\TCDefineTheme{
+  name   = audit-blueprint,
+  tokens = {
+    color.canvas     = {HTML}{F4F7FA},
+    color.ink        = {HTML}{0F172A},
+    color.primary    = {HTML}{1D4ED8},
+    color.secondary  = {HTML}{C2410C},
+    color.accent     = {HTML}{6D28D9},
+    color.highlight  = {HTML}{DBEAFE},
+    color.muted      = {HTML}{64748B},
+    color.axis       = {HTML}{334155},
+    color.grid       = {HTML}{CBD5E1},
+    line.thin        = 0.3pt,
+    line.normal      = 0.75pt,
+    line.thick       = 1.35pt,
+    layout.figure    = 7cm,
+  },
+  roles = {
+    axis                 = {draw=tcAxis, ->},
+    curve                = {draw=tcPrimary, line width=\TCToken{line.thick}},
+    area                 = {fill=tcHighlight, fill opacity=0.6},
+    venn.set             = {fill=tcAccent, draw=tcAccent, fill opacity=0.2},
+    chart.bar            = {fill=tcPrimary, draw=tcPrimary},
+    graph.edge.highlight = {draw=tcSecondary, line width=\TCToken{line.thick}},
+  },
+}
+
+\TCDefineTheme{
+  name   = audit-chalkboard,
+  tokens = {
+    color.canvas     = {HTML}{18222D},
+    color.ink        = {HTML}{F1F5F9},
+    color.primary    = {HTML}{FBBF24},
+    color.secondary  = {HTML}{38BDF8},
+    color.accent     = {HTML}{FB7185},
+    color.highlight  = {HTML}{334155},
+    color.muted      = {HTML}{94A3B8},
+    color.axis       = {HTML}{E2E8F0},
+    color.grid       = {HTML}{2C3A4B},
+    line.thin        = 0.35pt,
+    line.normal      = 0.8pt,
+    line.thick       = 1.4pt,
+    layout.figure    = 7cm,
+  },
+  roles = {
+    axis                 = {draw=tcAxis, ->},
+    line                 = {draw=tcInk, line cap=round},
+    curve                = {draw=tcPrimary, line width=\TCToken{line.thick}},
+    text                 = {text=tcInk, font=\TCToken{font.label}},
+    area                 = {fill=tcHighlight, fill opacity=0.65},
+    venn.set             = {fill=tcSecondary, draw=tcSecondary, fill opacity=0.28},
+    chart.bar            = {fill=tcPrimary, draw=tcInk},
+    graph.edge.highlight = {draw=tcAccent, line width=\TCToken{line.thick}},
+  },
+}

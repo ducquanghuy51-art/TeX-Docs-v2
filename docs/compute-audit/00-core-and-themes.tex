@@ -1,0 +1,107 @@
+\documentclass[10pt]{article}
+\usepackage[draw]{fastlinalg}
+\usepackage[draw]{fastprob}
+\input{audit-common.tex}
+
+\LPSetup{on-error=warning, locale=vi}
+\ProbSetup{on-error=warning, locale=vi}
+
+% Theme con kế thừa từ audit-academic để kiểm tra parent=
+\TCDefineTheme{
+  name   = audit-child,
+  parent = audit-academic,
+  tokens = {
+    color.primary = {HTML}{7C2D12},
+    line.thick    = 1.8pt,
+  },
+}
+\TCDefinePreset{name=round3, decimals=3, locale=en}
+
+\begin{document}
+\AuditHeader{00 · Core, Lệnh Toàn cục \& 3 Theme Thống nhất}{Kiểm tra đủ 7 lệnh \texttt{TC*}, \texttt{Setup}/\texttt{Scope}/\texttt{Print}/\texttt{Get}/\texttt{Val}/\texttt{Clear}/\texttt{Show}/\texttt{Export}, 3 theme \texttt{audit-*} + 5 theme sẵn có + \texttt{mode=bw}.}
+
+\section*{1. Kiểm tra Preset, Scope lồng nhau, Format số, Get/Val/Show/Export/Clear}
+\LPSolveSystem{id=csys, eq={3x + 2y = 5, x - 4y = 9}, vars={x, y}}
+\ProbSolveClassical{id=ccls, favorable={7}, omega={12}, complement=true}
+\LPGet{from=csys.det, into=\lpdet}
+\ProbGet{from=ccls.prob, into=\cprob}
+\TCShow{command=LPSolveSystem, id=csys, theme=true}
+\LPShow{id=csys}
+\LPExport{id=csys}
+
+\AuditTableStart
+\AuditCheck{core}{TC}{preset}{TCToken}{\TCToken{color.primary}}{\TCToken{color.primary}}{NONEMPTY:token}
+\AuditCheck{core}{LP}{default}{det}{\LPPrint{from=csys.det}}{\LPVal{csys.det}}{{-14}{1}}
+\AuditCheck{core}{LP}{get}{det}{$\lpdet$}{\lpdet}{{-14}{1}}
+\AuditCheck{core}{Prob}{fraction}{prob}{\ProbPrint{from=ccls.prob}}{\ProbVal{ccls.prob}}{{7}{12}}
+\AuditCheck{core}{Prob}{decimals=3}{prob}{\ProbPrint{from=ccls.prob, decimals=3}}{\ProbVal{ccls.prob}}{{7}{12}}
+\AuditCheck{core}{Prob}{scope-en}{%
+  \begin{ProbScope}[decimals=2, locale=en]%
+    \ProbPrint{from=ccls.prob}%
+  \end{ProbScope}%
+}{\ProbVal{ccls.prob}}{{7}{12}}
+\AuditCheck{core}{Prob}{preset-round3}{\ProbPrint{from=ccls.prob, preset=round3}}{\ProbVal{ccls.prob}}{{7}{12}}
+\AuditCheck{core}{Prob}{get}{prob}{$\cprob$}{\cprob}{{7}{12}}
+\AuditTableEnd
+
+\noindent\textbf{Thử \texttt{form} (qua \texttt{LPSetup}/\texttt{ProbSetup}):}
+\begin{LPScope}[locale=en, decimals=2]
+  \texttt{LPScope[en, decimals=2]: det = \LPPrint{from=csys.det}}
+\end{LPScope}
+\quad|\quad
+\begin{ProbScope}[locale=vi, decimals=4]
+  \texttt{ProbScope[vi, decimals=4]: prob = \ProbPrint{from=ccls.prob}}
+\end{ProbScope}
+\par
+
+\AuditExpectErrBegin{clear-id-check}
+\LPClear{id=csys}
+\LPShow{id=csys}
+\AuditExpectErrEnd{clear-id-check}
+
+\AuditExpectErrBegin{clear-all-check}
+\ProbClear{all=true}
+\ProbShow{id=ccls}
+\AuditExpectErrEnd{clear-all-check}
+
+\clearpage
+\section*{2. Đối chiếu cùng 1 hệ phương trình trên 3 Theme thống nhất + Theme con + \texttt{mode=bw}}
+\LPSolveSystem{id=thsys, eq={3x + 2y = -1, x - 4y = 9}, vars={x, y}}
+\noindent
+\begin{minipage}[t]{0.322\textwidth}
+  \AuditDrawBox{ThemeAcademic}{A}{audit-academic}{Nền sáng học thuật}{\LPDrawSystem{id=thsys}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.322\textwidth}
+  \AuditDrawBox{ThemeBlueprint}{B}{audit-blueprint}{Bản vẽ kỹ thuật}{\LPDrawSystem{id=thsys}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.322\textwidth}
+  \AuditDrawBox{ThemeChalkboard}{C}{audit-chalkboard}{Bảng tối tương phản}{\LPDrawSystem{id=thsys}}
+\end{minipage}
+\par\medskip
+\noindent
+\begin{minipage}[t]{0.322\textwidth}
+  \AuditDrawBox{ThemeChild}{Child}{audit-child}{Kế thừa parent=audit-academic}{\LPDrawSystem{id=thsys}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.322\textwidth}
+  \begingroup\TCTheme{name=audit-academic, mode=bw, for=fastlinalg}%
+  \AuditDrawBox{ThemeBW}{BW}{audit-academic}{Chế độ in đen trắng mode=bw}{\LPDrawSystem{id=thsys, theme=default}}%
+  \endgroup
+\end{minipage}\hfill
+\begin{minipage}[t]{0.322\textwidth}
+  \begingroup
+  \TCTheme{name=audit-academic}%
+  \TCStyle{role=line, style={draw=purple, dashed, line width=1.4pt}}%
+  \TCSetRenderer{role=point, code={\fill[orange] (\x,\y) rectangle ++(3pt,3pt);}}%
+  \AuditDrawBox{ThemeOverride}{Ov}{audit-academic}{Ghi đè TCStyle + TCSetRenderer}{\LPDrawSystem{id=thsys}}%
+  \endgroup
+\end{minipage}
+
+\section*{3. 5 Theme sẵn có trong \texttt{tccore}}
+\noindent
+\begin{minipage}[t]{0.19\textwidth}\AuditDrawBox{BuiltinDefault}{def}{default}{default}{\LPDrawSystem{id=thsys}}\end{minipage}\hfill
+\begin{minipage}[t]{0.19\textwidth}\AuditDrawBox{BuiltinSGK}{sgk}{sgk-vietnam}{sgk-vietnam}{\LPDrawSystem{id=thsys}}\end{minipage}\hfill
+\begin{minipage}[t]{0.19\textwidth}\AuditDrawBox{BuiltinCornell}{cor}{cornell-pastel}{cornell-pastel}{\LPDrawSystem{id=thsys}}\end{minipage}\hfill
+\begin{minipage}[t]{0.19\textwidth}\AuditDrawBox{BuiltinChalk}{chk}{chalkboard-edu}{chalkboard-edu}{\LPDrawSystem{id=thsys}}\end{minipage}\hfill
+\begin{minipage}[t]{0.19\textwidth}\AuditDrawBox{BuiltinSketch}{skt}{handwriting-sketch}{handwriting-sketch}{\LPDrawSystem{id=thsys}}\end{minipage}
+
+\end{document}

@@ -1,0 +1,110 @@
+\documentclass[10pt]{article}
+\usepackage[draw]{fastlinalg}
+\input{audit-common.tex}
+
+\LPSetup{on-error=warning, locale=vi}
+
+\begin{document}
+\AuditHeader{04 · LinAlgCompute (\texttt{fastlinalg}, prefix \texttt{LP})}{Kiểm tra đủ 5 đối tượng (\texttt{System}, \texttt{Matrix}, \texttt{Region}, \texttt{Objective}, \texttt{Reaction}), 8 lệnh chung và 3 lệnh vẽ.}
+
+\LPDefineSystem{id=sysd, eq={6x + 3y + z = 4, 2x - 6y + z = 5, 4x + 3y - 2z = -3}, vars={x, y, z}}
+\LPSolveSystem{id=sysd, method=gauss}
+\LPSolveSystem{id=syscr, eq={6x + 3y + z = 4, 2x - 6y + z = 5, 4x + 3y - 2z = -3}, vars={x, y, z}, method=cramer}
+\LPSolveSystem{id=sysin, eq={6x + 3y + z = 4, 2x - 6y + z = 5, 4x + 3y - 2z = -3}, vars={x, y, z}, method=inverse}
+\LPSolveSystem{id=sysp, eq={mx + y = 2, x + my = 2}, vars={x, y}, param=m}
+\LPSolveSystem{id=sysno, eq={x + y = 2, 2x + 2y = 5}, vars={x, y}}
+\LPSolveSystem{id=sysinf, eq={x + y = 2, 2x + 2y = 4}, vars={x, y}}
+
+\LPDefineMatrix{id=ma, entries={2, 1, 0; 1, 3, -1; 0, -1, 2}}
+\LPSolveMatrix{id=ma}
+\LPSolveMatrix{id=ms, entries={1, 2, 3; 2, 4, 6; 1, 1, 1}}
+\LPSolveMatrix{id=mb, entries={1, 0, -1; 2, 1, 0; -1, 2, 3}}
+\LPSolveMatrix{id=mmul, op=mul, left=ma, right=mb}
+\LPSolveMatrix{id=mpow, op=power, left=ma, power=3}
+\LPSolveMatrix{id=msmul, op=smul, left=ma, scalar=-3/2}
+\LPSolveMatrix{id=minv, op=inv, left=ma}
+
+\LPDefineRegion{id=rpent, ineq={x >= 0, y >= 0, x <= 4, y <= 4, x + y <= 6}, points={(1,1), (4,3), (2,4)}}
+\LPSolveRegion{id=rpent}
+\LPSolveRegion{id=remp, ineq={x >= 3, x <= 1}, points={(0,0)}}
+\LPSolveRegion{id=runb, ineq={x >= 1, y >= 2}}
+
+\LPDefineObjective{id=obj1, region=rpent, expr={3x + 5y}}
+\LPSolveObjective{id=obj1}
+\LPSolveObjective{id=objtie, region=rpent, expr={x + y}}
+
+\LPDefineReaction{id=rx1, reaction={KMnO4 + HCl -> KCl + MnCl2 + H2O + Cl2}}
+\LPSolveReaction{id=rx1}
+\LPSolveReaction{id=rx2, reaction={Fe2(SO4)3 + NH3 + H2O -> Fe(OH)3 + (NH4)2SO4}}
+\LPSolveReaction{id=rx3, reaction={Ca(OH)2 + H3PO4 -> Ca3(PO4)2 + H2O}}
+
+\LPGet{from=ma.det, into=\madet}
+\LPShow{id=sysd}
+\LPExport{id=rx1}
+
+\AuditTableStart
+\AuditCheck{fastlinalg}{System}{3x3-gauss}{status}{\LPPrint{from=sysd.status}}{\LPVal{sysd.status}}{unique}
+\AuditCheck{fastlinalg}{System}{3x3-gauss}{det}{\LPPrint{from=sysd.det}}{\LPVal{sysd.det}}{{108}{1}}
+\AuditCheck{fastlinalg}{System}{3x3-gauss}{solution}{\LPPrint{from=sysd.solution}}{\LPVal{sysd.solution}}{{{1}{2}}{{-1}{3}}{{2}{1}}}
+\AuditCheck{fastlinalg}{System}{3x3-cramer}{solution}{\LPPrint{from=syscr.solution}}{\LPVal{syscr.solution}}{{{1}{2}}{{-1}{3}}{{2}{1}}}
+\AuditCheck{fastlinalg}{System}{3x3-inv}{solution}{\LPPrint{from=sysin.solution}}{\LPVal{sysin.solution}}{{{1}{2}}{{-1}{3}}{{2}{1}}}
+\AuditCheck{fastlinalg}{System}{param-m}{det-polys}{\LPPrint{from=sysp.det-polys}}{\LPVal{sysp.det-polys}}{NONEMPTY:det-polys}
+\AuditCheck{fastlinalg}{System}{param-m}{generic-status}{\LPPrint{from=sysp.generic-status}}{\LPVal{sysp.generic-status}}{NONEMPTY:status}
+\AuditCheck{fastlinalg}{System}{none}{status}{\LPPrint{from=sysno.status}}{\LPVal{sysno.status}}{none}
+\AuditCheck{fastlinalg}{System}{infinite}{general-solution}{\LPPrint{from=sysinf.general-solution}}{\LPVal{sysinf.general-solution}}{NONEMPTY:general}
+\AuditCheck{fastlinalg}{Matrix}{3x3}{det}{\LPPrint{from=ma.det} ($\madet$)}{\LPVal{ma.det}}{{8}{1}}
+\AuditCheck{fastlinalg}{Matrix}{3x3}{trace}{\LPPrint{from=ma.trace}}{\LPVal{ma.trace}}{{7}{1}}
+\AuditCheck{fastlinalg}{Matrix}{3x3}{rank}{\LPPrint{from=ma.rank}}{\LPVal{ma.rank}}{3}
+\AuditCheck{fastlinalg}{Matrix}{singular}{det}{\LPPrint{from=ms.det}}{\LPVal{ms.det}}{{0}{1}}
+\AuditCheck{fastlinalg}{Matrix}{singular}{rank}{\LPPrint{from=ms.rank}}{\LPVal{ms.rank}}{2}
+\AuditCheck{fastlinalg}{Matrix}{mul}{entries}{\LPPrint{from=mmul.entries}}{\LPVal{mmul.entries}}{NONEMPTY:mul}
+\AuditCheck{fastlinalg}{Matrix}{pow3}{det}{\LPPrint{from=mpow.det}}{\LPVal{mpow.det}}{{512}{1}}
+\AuditCheck{fastlinalg}{Matrix}{smul}{trace}{\LPPrint{from=msmul.trace}}{\LPVal{msmul.trace}}{{-21}{2}}
+\AuditCheck{fastlinalg}{Matrix}{inv}{det}{\LPPrint{from=minv.det}}{\LPVal{minv.det}}{{1}{8}}
+\AuditCheck{fastlinalg}{Region}{pentagon}{status}{\LPPrint{from=rpent.status}}{\LPVal{rpent.status}}{bounded}
+\AuditCheck{fastlinalg}{Region}{pentagon}{vertex-count}{\LPPrint{from=rpent.vertex-count}}{\LPVal{rpent.vertex-count}}{5}
+\AuditCheck{fastlinalg}{Region}{pentagon}{area}{\LPPrint{from=rpent.area}}{\LPVal{rpent.area}}{{14}{1}}
+\AuditCheck{fastlinalg}{Region}{empty}{status}{\LPPrint{from=remp.status}}{\LPVal{remp.status}}{empty}
+\AuditCheck{fastlinalg}{Region}{unbounded}{status}{\LPPrint{from=runb.status}}{\LPVal{runb.status}}{unbounded}
+\AuditCheck{fastlinalg}{Objective}{3x+5y}{max-value}{\LPPrint{from=obj1.max-value}}{\LPVal{obj1.max-value}}{{26}{1}}
+\AuditCheck{fastlinalg}{Objective}{3x+5y}{min-value}{\LPPrint{from=obj1.min-value}}{\LPVal{obj1.min-value}}{{0}{1}}
+\AuditCheck{fastlinalg}{Objective}{tie}{max-unique}{\LPPrint{from=objtie.max-unique}}{\LPVal{objtie.max-unique}}{false}
+\AuditCheck{fastlinalg}{Reaction}{KMnO4}{coefficients}{\LPPrint{from=rx1.coefficients}}{\LPVal{rx1.coefficients}}{CONTAINS:16}
+\AuditCheck{fastlinalg}{Reaction}{Fe2SO43}{status}{\LPPrint{from=rx2.status}}{\LPVal{rx2.status}}{balanced}
+\AuditCheck{fastlinalg}{Reaction}{CaOH2}{status}{\LPPrint{from=rx3.status}}{\LPVal{rx3.status}}{balanced}
+\AuditTableEnd
+
+\begin{LPScope}[decimals=2, locale=en]
+  \textbf{LPScope:} \LPPrint{from=minv.det}
+\end{LPScope}
+\AuditExpectErrBegin{lp-clear}
+\LPClear{id=ma}
+\LPShow{id=ma}
+\AuditExpectErrEnd{lp-clear}
+
+\clearpage
+\LPSolveSystem{id=dsA, eq={3x + 2y = -1, x - 4y = 9}, vars={x, y}}
+\LPSolveSystem{id=dsB, eq={mx + y = 2, x - my = 1}, vars={x, y}, param=m}
+\LPSolveSystem{id=dsC, eq={2x - 3y = -11, 5x + 2y = -1}, vars={x, y}}
+\AuditDrawTriplet{LPDrawSystem}
+  {3x+2y=-1, x-4y=9}{\LPDrawSystem{id=dsA}}
+  {Tham số m in \{-2,0,2\}}{\LPDrawSystem{id=dsB, values={-2,0,2}, window={-6,6,-6,6}}}
+  {2x-3y=-11, 5x+2y=-1}{\LPDrawSystem{id=dsC}}
+
+\LPSolveRegion{id=drA, ineq={x >= 0, y >= 0, x <= 4, y <= 4, x + y <= 6}, points={(1,1),(4,3)}}
+\LPSolveRegion{id=drB, ineq={x >= -2, y >= -1, 2x + y <= 4, y - x <= 3}}
+\LPSolveRegion{id=drC, ineq={x >= 0, y >= 0, 2x + 3y >= 6, x <= 5, y <= 4}}
+\AuditDrawTriplet{LPDrawRegion}
+  {Ngũ giác + show-projections}{\LPDrawRegion{id=drA, show-projections=true}}
+  {Tứ giác góc âm}{\LPDrawRegion{id=drB, window={-3,5,-2,5}}}
+  {Miền dưới chặn 2x+3y>=6}{\LPDrawRegion{id=drC}}
+
+\LPSolveObjective{id=doA, region=drA, expr={3x + 5y}}
+\LPSolveObjective{id=doB, region=drB, expr={-2x + 4y}}
+\LPSolveObjective{id=doC, region=drC, expr={x + 2y}}
+\AuditDrawTriplet{LPDrawObjective}
+  {3x+5y trên ngũ giác}{\LPDrawObjective{id=doA}}
+  {-2x+4y trên tứ giác}{\LPDrawObjective{id=doB, window={-3,5,-2,5}}}
+  {x+2y trên miền chặn dưới}{\LPDrawObjective{id=doC}}
+
+\end{document}

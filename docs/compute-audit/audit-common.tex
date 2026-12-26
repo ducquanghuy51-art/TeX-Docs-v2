@@ -1,0 +1,97 @@
+% audit-common.tex — khung dùng chung cho toàn bộ tài liệu kiểm định TeX-Compute Library (plan-014)
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[a4paper,landscape,margin=1.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,longtable,graphicx,xcolor,tikz,hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black}
+
+\input{audit-themes.tex}
+
+\makeatletter
+\newsavebox{\audit@figbox}
+
+\newcommand{\AuditHeader}[2]{%
+  {\Large\bfseries #1}\hfill{\small\texttt{TeX-Compute Library Audit (plan-014)}}\par
+  {\small #2}\par\medskip\hrule\medskip
+}
+
+\newcommand{\AuditTableStart}{%
+  \begingroup\small
+  \begin{longtable}{@{}p{0.25\textwidth}p{0.43\textwidth}p{0.27\textwidth}@{}}
+  \toprule
+  \textbf{Đối tượng.Trường (Kịch bản)} & \textbf{Kết quả TeX in ra} & \textbf{Kỳ vọng (Expected)} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+}
+
+\newcommand{\AuditTableEnd}{%
+  \end{longtable}
+  \endgroup
+}
+
+% \AuditCheck{pkg}{obj}{scen}{field}{printed-tex}{raw-val}{expected}
+\newcommand{\AuditCheck}[7]{%
+  \begingroup
+    \edef\audit@raw{#6}%
+    \typeout{AUDIT-CHECK | #1 | #2 | #3 | #4 | GOT=\detokenize\expandafter{\audit@raw} | EXPECT=\detokenize{#7}}%
+  \endgroup
+  \texttt{#2.#4} {\footnotesize(#3)} & #5 & {\footnotesize\texttt{\detokenize{#7}}} \\
+}
+
+\newcommand{\AuditExpectErrBegin}[1]{%
+  \typeout{AUDIT-EXPECT-ERR-BEGIN | #1}%
+}
+\newcommand{\AuditExpectErrEnd}[1]{%
+  \typeout{AUDIT-EXPECT-ERR-END | #1}%
+}
+
+% \AuditDrawBox{DrawCmd}{Scen}{Theme}{Caption}{DrawCode}
+\newcommand{\AuditDrawBox}[5]{%
+  \begingroup
+    \TCTheme{name=#3}%
+    \ExplSyntaxOn\tc_draw_trace:n{on}\ExplSyntaxOff
+    \typeout{AUDIT-DRAW-BEGIN | #1 | #2 | #3}%
+    \sbox{\audit@figbox}{#5}%
+    \typeout{AUDIT-DRAW-END | #1 | #2 | #3}%
+    \ExplSyntaxOn\tc_draw_trace:n{off}\ExplSyntaxOff
+    \noindent\fcolorbox{black!30}{white}{%
+      \begin{minipage}[t][7.0cm][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+        \centering
+        \ifdim\wd\audit@figbox>\linewidth
+          \resizebox{\linewidth}{!}{\usebox{\audit@figbox}}%
+        \else
+          \ifdim\dimexpr\ht\audit@figbox+\dp\audit@figbox\relax>5.6cm
+            \resizebox{!}{5.6cm}{\usebox{\audit@figbox}}%
+          \else
+            \usebox{\audit@figbox}%
+          \fi
+        \fi
+        \par\vspace{3pt}
+        {\scriptsize\textbf{#2} (\texttt{#3}) — #4}
+      \end{minipage}%
+    }%
+  \endgroup
+}
+
+% \AuditDrawTriplet{DrawCmd}{CapA}{CodeA}{CapB}{CodeB}{CapC}{CodeC}
+\newcommand{\AuditDrawTriplet}[7]{%
+  \par\medskip
+  \noindent{\bfseries\texttt{\textbackslash #1}} {\footnotesize(3 kịch bản phức tạp $\times$ 3 theme thống nhất)}\par\smallskip
+  \noindent
+  \begin{minipage}[t]{0.322\textwidth}
+    \AuditDrawBox{#1}{A}{audit-academic}{#2}{#3}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.322\textwidth}
+    \AuditDrawBox{#1}{B}{audit-blueprint}{#4}{#5}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.322\textwidth}
+    \AuditDrawBox{#1}{C}{audit-chalkboard}{#6}{#7}
+  \end{minipage}
+  \par\medskip
+}
+\makeatother

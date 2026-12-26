@@ -1,0 +1,81 @@
+\documentclass[10pt]{article}
+\usepackage[draw]{fastseq}
+\input{audit-common.tex}
+
+\SeqSetup{on-error=warning, locale=vi}
+
+\begin{document}
+\AuditHeader{06 · SeqCompute (\texttt{fastseq}, prefix \texttt{Seq})}{Kiểm tra đủ 4 đối tượng (\texttt{Progression}, \texttt{Formula}, \texttt{Sum}, \texttt{Finance}), 8 lệnh chung và 4 lệnh vẽ.}
+
+\SeqDefineProgression{id=pr1, kind=ap, first-term=12, diff=-3, n=8}
+\SeqSolveProgression{id=pr1}
+\SeqSolveProgression{id=pr2, kind=gp, first-term=16, ratio=-1/2, n=6}
+\SeqSolveProgression{id=pr3, kind=gp, first-term=1, ratio=3/2, n=5}
+
+\SeqDefineFormula{id=fm1, expr={1/n}, n=8}
+\SeqSolveFormula{id=fm1}
+\SeqSolveFormula{id=fm2, expr={2*n^2 - n}, n=6}
+\SeqSolveFormula{id=fm3, expr={(-1)^n/n}, n=7}
+
+\SeqDefineSum{id=sm1, expr={2*n^2 - n}, lo=1, hi=10}
+\SeqSolveSum{id=sm1}
+\SeqSolveSum{id=sm2, expr={n^2}, lo=1, hi=10, target=100}
+\SeqSolveSum{id=sm3, expr={1/n}, lo=1, hi=6}
+
+\SeqDefineFinance{id=fi1, kind=compound, principal=10000, rate=8/100, periods=5}
+\SeqSolveFinance{id=fi1}
+\SeqSolveFinance{id=fi2, kind=annuity, payment=500, rate=1/20, periods=6}
+\SeqSolveFinance{id=fi3, kind=simple, principal=5000, rate=12/100, periods=4}
+
+\SeqGet{from=pr1.sum-n, into=\prsum}
+\SeqShow{id=pr1}
+\SeqExport{id=fi1}
+
+\AuditTableStart
+\AuditCheck{fastseq}{Progression}{AP-dec}{term-n}{\SeqPrint{from=pr1.term-n}}{\SeqVal{pr1.term-n}}{-9}
+\AuditCheck{fastseq}{Progression}{AP-dec}{sum-n}{\SeqPrint{from=pr1.sum-n} ($\prsum$)}{\SeqVal{pr1.sum-n}}{12}
+\AuditCheck{fastseq}{Progression}{AP-dec}{is-ap}{\SeqPrint{from=pr1.is-ap}}{\SeqVal{pr1.is-ap}}{true}
+\AuditCheck{fastseq}{Progression}{GP-alt}{term-n}{\SeqPrint{from=pr2.term-n}}{\SeqVal{pr2.term-n}}{CONTAINS:-0.5}
+\AuditCheck{fastseq}{Progression}{GP-alt}{is-gp}{\SeqPrint{from=pr2.is-gp}}{\SeqVal{pr2.is-gp}}{true}
+\AuditCheck{fastseq}{Formula}{1/n}{converges}{\SeqPrint{from=fm1.converges}}{\SeqVal{fm1.converges}}{NONEMPTY:converges}
+\AuditCheck{fastseq}{Formula}{quad}{terms}{\SeqPrint{from=fm2.terms}}{\SeqVal{fm2.terms}}{NONEMPTY:terms}
+\AuditCheck{fastseq}{Formula}{alt}{diffs}{\SeqPrint{from=fm3.diffs}}{\SeqVal{fm3.diffs}}{NONEMPTY:diffs}
+\AuditCheck{fastseq}{Sum}{2n^2-n}{total}{\SeqPrint{from=sm1.total}}{\SeqVal{sm1.total}}{715}
+\AuditCheck{fastseq}{Sum}{target-100}{found-index}{\SeqPrint{from=sm2.found-index}}{\SeqVal{sm2.found-index}}{7}
+\AuditCheck{fastseq}{Finance}{compound}{future-value}{\SeqPrint{from=fi1.future-value}}{\SeqVal{fi1.future-value}}{CONTAINS:14693}
+\AuditCheck{fastseq}{Finance}{simple}{interest}{\SeqPrint{from=fi3.interest}}{\SeqVal{fi3.interest}}{2400}
+\AuditCheck{fastseq}{Finance}{annuity}{future-value}{\SeqPrint{from=fi2.future-value}}{\SeqVal{fi2.future-value}}{NONEMPTY:fv}
+\AuditTableEnd
+
+\begin{SeqScope}[decimals=2, locale=en]
+  \textbf{SeqScope:} \SeqPrint{from=fi1.future-value}
+\end{SeqScope}
+\SeqSolveProgression{id=pr_tmp, kind=ap, first-term=1, diff=1, n=3}
+\AuditExpectErrBegin{seq-clear}
+\SeqClear{id=pr_tmp}
+\SeqShow{id=pr_tmp}
+\AuditExpectErrEnd{seq-clear}
+
+\clearpage
+\AuditDrawTriplet{SeqDrawProgression}
+  {CSC giảm d=-3}{\SeqDrawProgression{id=pr1}}
+  {CSN đan dấu q=-1/2}{\SeqDrawProgression{id=pr2}}
+  {CSN tăng q=3/2}{\SeqDrawProgression{id=pr3}}
+
+\AuditDrawTriplet{SeqDrawFormula}
+  {1/n hội tụ}{\SeqDrawFormula{id=fm1}}
+  {2n^2-n tăng nhanh}{\SeqDrawFormula{id=fm2}}
+  {(-1)^n/n dao động}{\SeqDrawFormula{id=fm3}}
+
+\clearpage
+\AuditDrawTriplet{SeqDrawSum}
+  {Tổng 2n^2-n (1..10)}{\SeqDrawSum{id=sm1}}
+  {Tìm chỉ số target=100}{\SeqDrawSum{id=sm2}}
+  {Tổng điều hòa H_6}{\SeqDrawSum{id=sm3}}
+
+\AuditDrawTriplet{SeqDrawFinance}
+  {Lãi kép 8\%, 5 kỳ}{\SeqDrawFinance{id=fi1}}
+  {Annuity 500, 6 kỳ}{\SeqDrawFinance{id=fi2}}
+  {Lãi đơn 12\%, 4 kỳ}{\SeqDrawFinance{id=fi3}}
+
+\end{document}

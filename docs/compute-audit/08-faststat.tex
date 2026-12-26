@@ -1,0 +1,80 @@
+\documentclass[10pt]{article}
+\usepackage[draw]{faststat}
+\input{audit-common.tex}
+
+\StatSetup{on-error=warning, locale=vi}
+
+\begin{document}
+\AuditHeader{08 · StatCompute (\texttt{faststat}, prefix \texttt{Stat})}{Kiểm tra đủ 4 đối tượng (\texttt{Dataset}, \texttt{Grouped}, \texttt{Contingency}, \texttt{RV}), 8 lệnh chung và 4 lệnh vẽ.}
+
+\StatDefineDataset{id=ds1, data={12, 15, 15, 18, 20, 20, 22, 24, 25, 28, 30, 95}}
+\StatSolveDataset{id=ds1}
+\StatSolveDataset{id=ds2, data={2, 4, 6, 8, 10}, weights={1, 2, 4, 2, 1}}
+\StatSolveDataset{id=ds3, data={-5, -2, 0, 0, 3, 7, 12}}
+
+\StatDefineGrouped{id=gr1, bins={[0,10), [10,20), [20,35), [35,50), [50,80)}, freqs={6, 14, 18, 9, 3}}
+\StatSolveGrouped{id=gr1}
+\StatSolveGrouped{id=gr2, bins={[0,5), [5,15), [15,20)}, freqs={10, 12, 8}}
+\StatSolveGrouped{id=gr3, bins={[10,20), [20,30), [30,40), [40,50)}, freqs={4, 15, 11, 5}}
+
+\StatDefineContingency{id=cn1, x-vals={1, 2, 3, 4, 5}, y-vals={2.1, 3.9, 6.2, 7.8, 10.1}}
+\StatSolveContingency{id=cn1}
+\StatSolveContingency{id=cn2, x-vals={1, 2, 3, 4, 5}, y-vals={9, 7, 5.5, 3, 1.5}}
+\StatSolveContingency{id=cn3, x-vals={10, 20, 30, 40}, y-vals={12, 15, 11, 14}}
+
+\StatDefineRV{id=srv1, kind=binomial, n=10, prob=0.35}
+\StatSolveRV{id=srv1}
+\StatSolveRV{id=srv2, kind=binomial, n=6, prob=0.8}
+\StatSolveRV{id=srv3, kind=binomial, n=12, prob=0.5}
+
+\StatGet{from=ds1.mean, into=\dmean}
+\StatShow{id=ds1}
+\StatExport{id=gr1}
+
+\AuditTableStart
+\AuditCheck{faststat}{Dataset}{outlier-95}{n}{\StatPrint{from=ds1.n}}{\StatVal{ds1.n}}{12}
+\AuditCheck{faststat}{Dataset}{outlier-95}{mean}{\StatPrint{from=ds1.mean} ($\dmean$)}{\StatVal{ds1.mean}}{CONTAINS:27}
+\AuditCheck{faststat}{Dataset}{outlier-95}{outliers}{\StatPrint{from=ds1.outliers}}{\StatVal{ds1.outliers}}{CONTAINS:95}
+\AuditCheck{faststat}{Dataset}{weighted}{mean}{\StatPrint{from=ds2.mean}}{\StatVal{ds2.mean}}{6}
+\AuditCheck{faststat}{Grouped}{unequal-w}{n}{\StatPrint{from=gr1.n}}{\StatVal{gr1.n}}{50}
+\AuditCheck{faststat}{Grouped}{unequal-w}{widths}{\StatPrint{from=gr1.widths}}{\StatVal{gr1.widths}}{CONTAINS:15}
+\AuditCheck{faststat}{Grouped}{unequal-w}{modal-class}{\StatPrint{from=gr1.modal-class}}{\StatVal{gr1.modal-class}}{NONEMPTY:modal}
+\AuditCheck{faststat}{Contingency}{pos-corr}{corr}{\StatPrint{from=cn1.corr}}{\StatVal{cn1.corr}}{CONTAINS:0.99}
+\AuditCheck{faststat}{Contingency}{neg-corr}{slope}{\StatPrint{from=cn2.slope}}{\StatVal{cn2.slope}}{CONTAINS:-1.9}
+\AuditCheck{faststat}{Contingency}{pos-corr}{row-totals}{\StatPrint{from=cn1.row-totals}}{\StatVal{cn1.row-totals}}{NONEMPTY:row}
+\AuditCheck{faststat}{RV}{binom(10,0.35)}{mean}{\StatPrint{from=srv1.mean}}{\StatVal{srv1.mean}}{3.5}
+\AuditCheck{faststat}{RV}{binom(10,0.35)}{variance}{\StatPrint{from=srv1.variance}}{\StatVal{srv1.variance}}{2.275}
+\AuditTableEnd
+
+\begin{StatScope}[decimals=2, locale=en]
+  \textbf{StatScope:} \StatPrint{from=ds1.mean}
+\end{StatScope}
+\StatSolveDataset{id=ds_tmp, data={1,2,3}}
+\AuditExpectErrBegin{stat-clear}
+\StatClear{id=ds_tmp}
+\StatShow{id=ds_tmp}
+\AuditExpectErrEnd{stat-clear}
+
+\clearpage
+\AuditDrawTriplet{StatDrawDataset}
+  {12 điểm có ngoại lai 95}{\StatDrawDataset{id=ds1}}
+  {Mẫu có trọng số}{\StatDrawDataset{id=ds2}}
+  {Mẫu chứa giá trị âm}{\StatDrawDataset{id=ds3}}
+
+\AuditDrawTriplet{StatDrawGrouped}
+  {5 lớp độ rộng không đều}{\StatDrawGrouped{id=gr1}}
+  {3 lớp lệch trái}{\StatDrawGrouped{id=gr2}}
+  {4 lớp đều}{\StatDrawGrouped{id=gr3}}
+
+\clearpage
+\AuditDrawTriplet{StatDrawContingency}
+  {Tương quan dương mạnh}{\StatDrawContingency{id=cn1}}
+  {Tương quan âm mạnh}{\StatDrawContingency{id=cn2}}
+  {Tương quan yếu}{\StatDrawContingency{id=cn3}}
+
+\AuditDrawTriplet{StatDrawRV}
+  {Binomial(10, 0.35)}{\StatDrawRV{id=srv1}}
+  {Binomial(6, 0.8)}{\StatDrawRV{id=srv2}}
+  {Binomial(12, 0.5)}{\StatDrawRV{id=srv3}}
+
+\end{document}

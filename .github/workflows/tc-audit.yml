@@ -1,0 +1,124 @@
+name: TeX-Compute Full Audit
+
+on:
+  push:
+    paths:
+      - "docs/compute-audit/**"
+      - "scripts/audit-compute.py"
+      - "scripts/test_audit_compute.py"
+      - ".github/workflows/tc-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LIBRARY: TeX Packages/TeX-Compute Library
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kiểm tra độ phủ 230/230 lệnh và 43/43 triplet lệnh vẽ
+        run: python3 scripts/audit-compute.py --check-coverage
+      - name: Unit test audit-compute.py
+        run: python3 -m unittest scripts/test_audit_compute.py -v
+
+  audit:
+    needs: coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          version: latest
+          packages: |
+            scheme-basic
+            collection-latexrecommended
+            collection-fontsrecommended
+            collection-xetex
+            collection-luatex
+            l3build
+            alphalph
+            enumitem
+            fancyvrb
+            hologo
+            hypdoc
+            underscore
+            makeindex
+            pgf
+            csquotes
+            vntex
+            babel-french
+            hyphen-french
+            babel-vietnamese
+            beamer
+            hyperref
+            booktabs
+            geometry
+            xcolor
+            amsmath
+            amsfonts
+            colortbl
+            tools
+      - name: Cài poppler-utils (pdftoppm, pdfinfo)
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Unpack toàn bộ TeX-Compute Library (core + 10 gói)
+        run: |
+          set -euo pipefail
+          DEST="$RUNNER_TEMP/tc-unpacked"
+          mkdir -p "$DEST"
+          for pkg in core FuncCompute GeoCompute GraphCompute LinAlgCompute ProbCompute SampleCompute SeqCompute SetCompute StatCompute TrigCompute; do
+            echo "=== Unpacking $pkg ==="
+            (cd "$LIBRARY/$pkg" && l3build unpack >/dev/null)
+            cp -f "$LIBRARY/$pkg/build/unpacked/"* "$DEST/"
+          done
+          ls -1 "$DEST"/*.sty | wc -l
+          for req in tccore.sty tctheme-default.code.tex fastfunc.sty fastgeo.sty fastgraph.sty fastlinalg.sty fastprob.sty fastsample.sty fastseq.sty fastset.sty faststat.sty fasttrig.sty; do
+            test -f "$DEST/$req" || { echo "THIẾU $req"; exit 1; }
+          done
+          echo "Unpack OK: đủ core + 10 gói + driver."
+      - name: Biên dịch 11 tài liệu kiểm định & render PNG 130 DPI
+        run: |
+          set -uo pipefail
+          DEST="$RUNNER_TEMP/tc-unpacked"
+          OUT="$RUNNER_TEMP/audit-out"
+          mkdir -p "$OUT"
+          export TEXINPUTS=".:$DEST:$PWD/docs/compute-audit:"
+          export max_print_line=10000
+          export error_line=254
+          export half_error_line=238
+          for src in docs/compute-audit/[0-9][0-9]-*.tex; do
+            stem=$(basename "$src" .tex)
+            work="$RUNNER_TEMP/work-$stem"
+            mkdir -p "$work"
+            cp "$src" "$work/$stem.tex"
+            echo "=== Compiling $stem ==="
+            (cd "$work" && pdflatex -interaction=nonstopmode "$stem.tex" > "$work/stdout.txt" 2>&1)
+            rc=$?
+            echo "$rc" > "$OUT/$stem.exit"
+            [ -f "$work/$stem.log" ] && cp "$work/$stem.log" "$OUT/$stem.log"
+            [ -f "$work/$stem.pdf" ] && cp "$work/$stem.pdf" "$OUT/$stem.pdf"
+            if [ -f "$OUT/$stem.pdf" ]; then
+              mkdir -p "$OUT/$stem"
+              pdftoppm -png -r 130 "$OUT/$stem.pdf" "$OUT/$stem/page"
+            fi
+            echo "  exit=$rc pdf=$(test -f "$OUT/$stem.pdf" && echo YES || echo NO)"
+          done
+          python3 scripts/audit-compute.py --analyze "$OUT" --out "$OUT/AUDIT-REPORT.md" --json "$OUT/audit-results.json"
+          cat "$OUT/AUDIT-REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload Artifact compute-full-audit (PDF + PNG + JSON + REPORT)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compute-full-audit
+          path: ${{ runner.temp }}/audit-out
+          retention-days: 14

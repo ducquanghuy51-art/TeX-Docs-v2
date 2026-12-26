@@ -1,0 +1,87 @@
+\documentclass[10pt]{article}
+\usepackage[draw]{fastfunc}
+\input{audit-common.tex}
+
+\CalcSetup{on-error=warning, locale=vi}
+
+\begin{document}
+\AuditHeader{01 · FuncCompute (\texttt{fastfunc}, prefix \texttt{Calc})}{Kiểm tra đủ 4 đối tượng (\texttt{Function}, \texttt{Calculus}, \texttt{Curve}, \texttt{ODE}), 8 lệnh chung và 4 lệnh vẽ.}
+
+\CalcDefineFunction{id=fn1, expr={x^3 - 3*x^2 - x + 3}, param=2}
+\CalcSolveFunction{id=fn1}
+\CalcSolveFunction{id=fn2, expr={-2*(x+1)^2 + 5}, param=-1}
+\CalcSolveFunction{id=fn3, expr={(2*x-1)/(x+1)}, param=1}
+
+\CalcDefineCalculus{id=ca1, func={x^3 - 2*x}, op=deriv, eval-at=1/2}
+\CalcSolveCalculus{id=ca1}
+\CalcSolveCalculus{id=ca2, func={x^3 - 2*x}, op=integral, lower-bound=-2, upper-bound=3}
+\CalcSolveCalculus{id=ca3, func={x^2 + 1}, op=tangent, eval-at=1}
+\CalcSolveCalculus{id=ca4, func={sin(x)}, op=taylor, eval-at=0, order=4}
+
+\CalcDefineCurve{id=cv1, eq={(x-1)^2/9 + (y+2)^2/4 = 1}}
+\CalcSolveCurve{id=cv1}
+\CalcSolveCurve{id=cv2, eq={x^2/4 - y^2/9 = 1}}
+\CalcSolveCurve{id=cv3, eq={x^2 + y^2 = 1}, x-expr={2*cos(t)}, y-expr={sin(2*t)}, t-range={0, 6.283}}
+
+\CalcDefineODE{id=od1, eq={y' = x - y}, init-point={(0, 1)}, lower-bound=0, upper-bound=1, step-size=0.1}
+\CalcSolveODE{id=od1}
+\CalcSolveODE{id=od2, eq={y' = -2*y}, init-point={(0, 3)}, lower-bound=0, upper-bound=1, step-size=0.1}
+\CalcSolveODE{id=od3, eq={y' = y*(1-y)}, init-point={(0, 0.2)}, lower-bound=0, upper-bound=2, step-size=0.2}
+
+\CalcGet{from=fn1.value, into=\fval}
+\CalcShow{id=fn1}
+\CalcExport{id=od1}
+
+\AuditTableStart
+\AuditCheck{fastfunc}{Function}{cubic-at-2}{value}{\CalcPrint{from=fn1.value} ($\fval$)}{\CalcVal{fn1.value}}{-3}
+\AuditCheck{fastfunc}{Function}{cubic}{roots}{\CalcPrint{from=fn1.roots}}{\CalcVal{fn1.roots}}{CONTAINS:3}
+\AuditCheck{fastfunc}{Function}{cubic}{extrema}{\CalcPrint{from=fn1.extrema}}{\CalcVal{fn1.extrema}}{NONEMPTY:extrema}
+\AuditCheck{fastfunc}{Function}{cubic}{symmetry}{\CalcPrint{from=fn1.symmetry}}{\CalcVal{fn1.symmetry}}{none}
+\AuditCheck{fastfunc}{Function}{parabola}{value}{\CalcPrint{from=fn2.value}}{\CalcVal{fn2.value}}{5}
+\AuditCheck{fastfunc}{Function}{parabola}{extrema}{\CalcPrint{from=fn2.extrema}}{\CalcVal{fn2.extrema}}{CONTAINS:-1}
+\AuditCheck{fastfunc}{Function}{rational}{asymptotes}{\CalcPrint{from=fn3.asymptotes}}{\CalcVal{fn3.asymptotes}}{NONEMPTY:asymptotes}
+\AuditCheck{fastfunc}{Function}{rational}{inverse}{\CalcPrint{from=fn3.inverse}}{\CalcVal{fn3.inverse}}{NONEMPTY:inverse}
+\AuditCheck{fastfunc}{Calculus}{deriv-at-1/2}{result}{\CalcPrint{from=ca1.result}}{\CalcVal{ca1.result}}{CONTAINS:-1.25}
+\AuditCheck{fastfunc}{Calculus}{integral}{result}{\CalcPrint{from=ca2.result}}{\CalcVal{ca2.result}}{NONEMPTY:integral}
+\AuditCheck{fastfunc}{Calculus}{tangent}{line}{\CalcPrint{from=ca3.line}}{\CalcVal{ca3.line}}{NONEMPTY:tangent-line}
+\AuditCheck{fastfunc}{Calculus}{taylor}{expr}{\CalcPrint{from=ca4.expr}}{\CalcVal{ca4.expr}}{NONEMPTY:taylor}
+\AuditCheck{fastfunc}{Curve}{ellipse}{conic-type}{\CalcPrint{from=cv1.conic-type}}{\CalcVal{cv1.conic-type}}{ellipse}
+\AuditCheck{fastfunc}{Curve}{hyperbola}{conic-type}{\CalcPrint{from=cv2.conic-type}}{\CalcVal{cv2.conic-type}}{hyperbola}
+\AuditCheck{fastfunc}{Curve}{param}{path}{\CalcPrint{from=cv3.path}}{\CalcVal{cv3.path}}{NONEMPTY:path}
+\AuditCheck{fastfunc}{ODE}{y'=x-y}{final-value}{\CalcPrint{from=od1.final-value}}{\CalcVal{od1.final-value}}{NONEMPTY:final}
+\AuditCheck{fastfunc}{ODE}{y'=-2y}{final-value}{\CalcPrint{from=od2.final-value}}{\CalcVal{od2.final-value}}{NONEMPTY:final}
+\AuditCheck{fastfunc}{ODE}{logistic}{status}{\CalcPrint{from=od3.status}}{\CalcVal{od3.status}}{NONEMPTY:status}
+\AuditTableEnd
+
+\begin{CalcScope}[decimals=2, locale=en]
+  \textbf{CalcScope:} \CalcPrint{from=od1.final-value}
+\end{CalcScope}
+\CalcSolveFunction{id=fn_tmp, expr={x}}
+\AuditExpectErrBegin{calc-clear}
+\CalcClear{id=fn_tmp}
+\CalcShow{id=fn_tmp}
+\AuditExpectErrEnd{calc-clear}
+
+\clearpage
+\AuditDrawTriplet{CalcDrawFunction}
+  {Bậc 3: x^3-3x^2-x+3}{\CalcDrawFunction{id=fn1}}
+  {Parabol úp ngược -2(x+1)^2+5}{\CalcDrawFunction{id=fn2}}
+  {Hữu tỉ (2x-1)/(x+1)}{\CalcDrawFunction{id=fn3}}
+
+\AuditDrawTriplet{CalcDrawCalculus}
+  {Đạo hàm x^3-2x tại 1/2}{\CalcDrawCalculus{id=ca1}}
+  {Tích phân [-2,3]}{\CalcDrawCalculus{id=ca2}}
+  {Tiếp tuyến x^2+1 tại 1}{\CalcDrawCalculus{id=ca3}}
+
+\clearpage
+\AuditDrawTriplet{CalcDrawCurve}
+  {Elip dịch tâm}{\CalcDrawCurve{id=cv1}}
+  {Hypebol x^2/4-y^2/9=1}{\CalcDrawCurve{id=cv2}}
+  {Lissajous tham số}{\CalcDrawCurve{id=cv3}}
+
+\AuditDrawTriplet{CalcDrawODE}
+  {y'=x-y, (0,1)}{\CalcDrawODE{id=od1}}
+  {y'=-2y, (0,3)}{\CalcDrawODE{id=od2}}
+  {Logistic y'=y(1-y)}{\CalcDrawODE{id=od3}}
+
+\end{document}
