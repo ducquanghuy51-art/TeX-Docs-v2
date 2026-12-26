@@ -1,4 +1,5 @@
-status: cancelled
-sha: e4ef8a8bb4bd2382f2f481b7ceaf0928a22c61cb
+status: success
+sha: 24881816ddbb5c886233bc0bc476013a764b43ca
 job: ts-perf
 
+tsbench: OK
