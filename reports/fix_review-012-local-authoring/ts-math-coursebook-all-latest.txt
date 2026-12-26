@@ -1,0 +1,5 @@
+status: success
+sha: 7c6e524cfe504b237ad0024e2e20bf3751ae62e5
+job: ts-math-coursebook-all-latest
+
+full (math-coursebook, all): OK
