@@ -1,7 +1,5 @@
-status: failure
-sha: 0332ae097c038767e47caabc25da34eaf07ee85a
+status: success
+sha: d0f6a1f673db62f01f0058f64c5e15cb547bb0a8
 job: ts-calculus-modern-all-2025
 
-FAIL: visual calculus-modern: FAIL: [T7] showcase-page-01.png: md5 50442af7829130347e8c4c7876d32b9d not in ['62109762cebc4dfde47ec2d6de108751', 'e27326cb86283bcd17a221aae2303e90']
-FAIL: [T7] showcase-page-02.png: md5 f53c614e810f274e0116bd42267edc6c not in ['20ea8c199cab01d70e9dc0d68eb4724d', 'aeacbac9002b383c6559c555737c5f51']
-
+full (calculus-modern, all): OK
