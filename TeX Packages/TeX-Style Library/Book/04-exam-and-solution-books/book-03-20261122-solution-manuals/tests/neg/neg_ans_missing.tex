@@ -1,0 +1,14 @@
+%EXPECT: ANS-MISSING
+%% checkmissing=true: cau 2 co trong ma tran nhung khong co hop chot
+\documentclass{article}
+\usepackage{vnsolmanual}
+\smsetup{checkmissing=true}
+\begin{document}
+\smheader{101}{Test}{Test}{}
+\begin{smquickkey}
+  \smkeymcq{1}{A}\smkeymcq{2}{B}
+\end{smquickkey}
+\begin{smsolution}[mucdo=NB, phan=1]{1}{De bai}
+  \smfinalmcq{A}{Giai thich}
+\end{smsolution}
+\end{document}

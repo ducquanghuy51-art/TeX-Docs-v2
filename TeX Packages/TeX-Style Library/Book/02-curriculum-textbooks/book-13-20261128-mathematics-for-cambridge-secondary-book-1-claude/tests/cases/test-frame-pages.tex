@@ -1,0 +1,34 @@
+% Khung trang của 12 trang mẫu, nội dung để trống. Nghiệm thu: tests/scripts/verify_frame.py.
+% Thứ tự trang PDF ứng với trang gốc 3,4,5,7,8,9,32,33,37,49,319,320.
+\documentclass{mcs}
+\begin{document}
+
+% --- frontmatter
+\mcsTheme{front}
+\setcounter{page}{3}\pagestyle{mcs-toc-first}\null
+\mcsRunningTitle{Contents}
+\pagestyle{mcs-toc-cont}\null
+\mcsRunningTitle{Introduction}
+\pagestyle{mcs-front}\null
+
+% --- chương 1
+\mcsTheme{ch1}
+\setcounter{page}{7}\pagestyle{mcs-opener}\null
+\mcsRunningChapter{1}{Sample chapter title}
+\pagestyle{mcs-chapter}\null\clearpage
+\null\clearpage
+\setcounter{page}{32}\null\clearpage
+\null
+
+% --- trang mở chương 2 và 3: đổi bộ màu
+\mcsTheme{ch2}
+\setcounter{page}{37}\pagestyle{mcs-opener}\null
+\mcsTheme{ch3}
+\setcounter{page}{49}\null
+
+% --- backmatter
+\mcsTheme{back}
+\setcounter{page}{319}\pagestyle{mcs-index}\null\clearpage
+\null
+
+\end{document}

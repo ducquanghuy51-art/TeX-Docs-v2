@@ -1,0 +1,222 @@
+%% igcse-boxes.sty (phan M5) -- CMP-24 Key words, CMP-25 "In this chapter".
+%% CMP-32, 33, 38, 40 thuoc M6. Khong dung tcolorbox: ve bang TikZ.
+%% Gia dinh: thanh tieu de Key words dung x cua than hop (mau lech +0.09 o p.1).
+%% Muc trong hop ngat dong bang \igcbr (ep nhu mau), khong tu ngat.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{igcse-boxes}[2026-11-27 v0.1 IGCSE boxes (M5)]
+
+\RequirePackage{igcse-tokens}
+\RequirePackage{igcse-colors}
+\RequirePackage{igcse-fonts}
+\RequirePackage{igcse-headings}
+\RequirePackage{tikz}
+
+\providecommand\igc@len[1]{\the\dimexpr#1\relax}
+
+% mau than Key words: COL19 / COL21 doc lap (khong phai tint cua mau chuong).
+% Chuong 3, 4 chua co mau (ADR-08): tint 29% cua mau chuong
+\newcommand\igc@kwcolours{%
+  \edef\igc@chapcol{\igcChapterColor{\value{chapter}}}%
+  \colorlet{igcKWbar}{\igc@chapcol!80!white}%
+  \colorlet{igcKWbody}{\igc@chapcol!29!white}%
+  \ifdefstring\igc@chapcol{COL08}{\colorlet{igcKWbody}{COL19}}{}%
+  \ifdefstring\igc@chapcol{COL09}{\colorlet{igcKWbody}{COL21}}{}}
+
+% ---------------- danh sach trong hop ----------------
+% moi muc: bullet Dax 18 mau chuong tai +8.50, chu tai +19.84; trong muc
+% leading 11, giua hai muc 13.83. Ket qua: \igc@listbox (cac dong, goc tai
+% baseline dong dau), \igc@lastbase, va danh sach dai Extended \igc@extspans.
+\newbox\igc@listbox
+\newdimen\igc@lastbase
+\newdimen\igc@boxy
+\newtoks\igc@extspans
+\newcommand\igc@itembullet{%
+  \rlap{\kern\igcDim{kw.bullet.x}%
+    \lower\dimexpr\igc@boxy+\igcDim{box.bullet.drop}\relax\hbox{%
+      \color{igcAccent}\igcTypKWI
+      \fontsize{\igcDim{typ.KWI.bullet}}{\igcDim{kw.lead}}\selectfont
+      \textbullet}}}
+% mot doan cua muc: tu xuong dong theo be rong hop (\igc@itemw); dong dau tai
+% \igc@boxy, moi dong them ha \igc@boxy them kw.lead
+\newbox\igc@itembox
+\newdimen\igc@itemw
+\newcommand\igc@itemline[1]{%
+  \setbox\igc@itembox\vtop{%
+    \hsize=\dimexpr\igc@itemw-\igcDim{kw.text.x}-\igcDim{box.item.right}\relax
+    \linewidth=\hsize \parindent=\z@ \parskip=\z@ \igc@ragged
+    \rightskip=\z@ \@plus 1fil\relax
+    \color@begingroup
+    \leavevmode\color{COL01}\igcTypKWI
+    \baselineskip=\igcDim{kw.lead}\relax
+    \ignorespaces#1\unskip\par
+    \xdef\igc@itemlines{\the\prevgraf}%
+    \color@endgroup}%
+  \rlap{\kern\igcDim{kw.text.x}\lower\igc@boxy\box\igc@itembox}%
+  \global\advance\igc@boxy\dimexpr\numexpr\igc@itemlines-1\relax
+    \dimexpr\igcDim{kw.lead}\relax\relax}
+\newcommand\igc@addext[2]{\global\igc@extspans=\expandafter{%
+  \the\igc@extspans\igc@extspan{#1}{#2}}}
+
+\ExplSyntaxOn
+\tl_new:N \l__igc_item_tl
+\tl_new:N \l__igc_top_tl
+\tl_new:N \l__igc_line_tl
+\seq_new:N \l__igc_items_seq
+\seq_new:N \l__igc_lines_seq
+\bool_new:N \l__igc_first_bool
+\bool_new:N \l__igc_ext_bool
+% \igc@collect{danh sach \item / \extendeditem; ngat dong \igcbr}
+\cs_new_protected:cpn { igc@collect } #1
+  {
+    \tl_set:Nn \l__igc_item_tl {#1}
+    \tl_replace_all:Nnn \l__igc_item_tl { \extendeditem } { \item \igcboxext }
+    \seq_set_split:NnV \l__igc_items_seq { \item } \l__igc_item_tl
+    \seq_pop_left:NN \l__igc_items_seq \l_tmpa_tl % phan truoc \item dau
+    \dim_gzero:c { igc@boxy }
+    \bool_set_true:N \l__igc_first_bool
+    \use:c { igc@extspans } = { }
+    \hbox_gset:cn { igc@listbox }
+      { \seq_map_function:NN \l__igc_items_seq \__igc_box_item:n }
+    \dim_gset:cn { igc@lastbase } { \use:c { igc@boxy } }
+  }
+\cs_new_protected:Npn \__igc_box_item:n #1
+  {
+    \bool_if:NTF \l__igc_first_bool
+      { \bool_set_false:N \l__igc_first_bool }
+      { \dim_gadd:cn { igc@boxy } { \igcDim { kw.pitch } } }
+    \tl_set:Nn \l__igc_item_tl {#1}
+    \tl_if_in:NnTF \l__igc_item_tl { \igcboxext }
+      {
+        \bool_set_true:N \l__igc_ext_bool
+        \tl_remove_all:Nn \l__igc_item_tl { \igcboxext }
+      }
+      { \bool_set_false:N \l__igc_ext_bool }
+    \tl_set:Ne \l__igc_top_tl { \dim_use:c { igc@boxy } }
+    \use:c { igc@itembullet }
+    \seq_set_split:NnV \l__igc_lines_seq { \igcbr } \l__igc_item_tl
+    \seq_pop_left:NN \l__igc_lines_seq \l__igc_line_tl
+    \exp_args:NV \__igc_box_line:n \l__igc_line_tl
+    \seq_map_inline:Nn \l__igc_lines_seq
+      {
+        \dim_gadd:cn { igc@boxy } { \igcDim { kw.lead } }
+        \__igc_box_line:n {##1}
+      }
+    \bool_if:NT \l__igc_ext_bool
+      {
+        \__igc_box_ext:Ve \l__igc_top_tl
+          { \dim_use:c { igc@boxy } }
+      }
+  }
+\cs_new_protected:Npn \__igc_box_line:n #1 { \use:c { igc@itemline } {#1} }
+\cs_new_protected:Npn \__igc_box_ext:nn #1#2 { \use:c { igc@addext } {#1} {#2} }
+\cs_generate_variant:Nn \__igc_box_ext:nn { Ve }
+% \igc@lines\tl\lenh : goi \lenh{so thu tu dong}{dong} cho tung dong
+\cs_new_protected:cpn { igc@lines } #1#2
+  {
+    \seq_set_split:NnV \l__igc_lines_seq { \igcbr } #1
+    \int_zero:N \l_tmpa_int
+    \seq_map_inline:Nn \l__igc_lines_seq
+      {
+        \exp_args:NV #2 \l_tmpa_int {##1}
+        \int_incr:N \l_tmpa_int
+      }
+  }
+\ExplSyntaxOff
+
+% ---------------- CMP-24: Key words ----------------
+\newdimen\igc@kwbottom
+\newcommand\keywords[1]{%
+  \igc@kwcolours
+  \igc@itemw=\dimexpr\igcDim{kw.w}\relax
+  \igc@collect{#1}%
+  % than: 12.63 + 13.83 (n-1) + 13.5
+  \global\igc@kwbottom=\dimexpr\igcDim{kwbar.y1}+\igcDim{kw.first.base}
+    +\igc@lastbase+\igcDim{kw.bottom}\relax
+  \igc@absblock{%
+    % thanh tieu de: chi bo goc tren-phai
+    \igc@abs{\igc@sbx}{\igcDim{kwbar.y1}}{\igc@tab}%
+    \sbox\@tempboxa{\color{COL13}\igcTypKWH Key words}%
+    \igc@abs{\dimexpr\igc@sbx+\igcDim{kw.w}/2-\wd\@tempboxa/2
+        +\igcDim{kw.title.shift}\relax}
+      {\dimexpr\igcDim{kwbar.y}+\igcDim{kw.title.base}\relax}
+      {\usebox\@tempboxa}%
+    \igc@abs{\igc@sbx}{\igc@kwbottom}{\color{igcKWbody}\vrule
+      \@width\igcDim{kw.w}%
+      \@height\dimexpr\igc@kwbottom-\igcDim{kwbar.y1}\relax\@depth\z@}%
+    \igc@abs{\igc@sbx}
+      {\dimexpr\igcDim{kwbar.y1}+\igcDim{kw.first.base}\relax}
+      {\copy\igc@listbox}}}
+\newcommand\igc@tab{%
+  \edef\igc@W{\igc@len{\igcDim{kw.w}}}%
+  \edef\igc@H{\igc@len{\igcDim{tab.h}}}%
+  \edef\igc@Rx{\igc@len{\igcDim{kw.w}-\igcDim{tab.radius.x}}}%
+  \edef\igc@Ry{\igc@len{\igcDim{tab.h}-\igcDim{tab.radius}}}%
+  \tikz[baseline=0bp]\fill[igcKWbar]
+    (0bp,0bp) -- (\igc@W,0bp) -- (\igc@W,\igc@Ry)
+    .. controls (\igc@W,\igc@Ry) and (\igc@W,\igc@H) .. (\igc@Rx,\igc@H)
+    -- (0bp,\igc@H) -- cycle;}
+
+% ---------------- CMP-25: "In this chapter you will learn how to:" --------
+% \learnbox[top=<y>,title={dong 1\igcbr dong 2}]{\item .. \extendeditem ..}
+\newdimen\igc@lrtop
+\newdimen\igc@lrh
+\newdimen\igc@lrfirst % tu dinh hop den baseline muc dau
+\pgfqkeys{/igc/learn}{
+  top/.code={\global\igc@lrtop=\dimexpr#1\relax},
+  title/.code={\def\igc@lrtitle{#1}}}
+\NewDocumentCommand\learnbox{O{}+m}{%
+  % mac dinh: duoi hop Key words 12.72 (K-3: moi chuong mot gia tri)
+  \global\igc@lrtop=\dimexpr\igc@kwbottom+\igcDim{learn.gap}\relax
+  \def\igc@lrtitle{In this chapter you\igcbr will learn how to:}%
+  \pgfqkeys{/igc/learn}{#1}%
+  \igc@itemw=\dimexpr\igcDim{learn.w}\relax
+  \igc@collect{#2}%
+  % dong tieu de dau 17.36; dong 2 +13.2; muc dau +16.67
+  \igc@lrfirst=\dimexpr\igcDim{learn.title.base}+\igcDim{typ.LRH.lead}
+    +\igcDim{learn.title.gap}\relax
+  \global\igc@lrh=\dimexpr\igc@lrfirst+\igc@lastbase
+    +\igcDim{learn.bottom}\relax
+  \typeout{IGC-LEARN|\the\igc@lrtop|\the\igc@lrh}%
+  \igc@absblock{%
+    \igc@abs{\igc@sbx}{\dimexpr\igc@lrtop+\igc@lrh\relax}{\igc@lrback}%
+    \igc@lines\igc@lrtitle\igc@lrtitleline
+    \igc@lrbands
+    \igc@abs{\igc@sbx}{\dimexpr\igc@lrtop+\igc@lrfirst\relax}
+      {\copy\igc@listbox}%
+    \igc@lrmarks}}
+% nen: bong cung COL24 lech 3.68, tren la gradient ngang COL22 -> COL23
+\newcommand\igc@lrback{%
+  \edef\igc@W{\igc@len{\igcDim{learn.w}}}%
+  \edef\igc@H{\the\igc@lrh}%
+  \edef\igc@S{\igc@len{\igcDim{learn.shadow}}}%
+  \rlap{\kern\igc@S\lower\igc@S\hbox{\color{COL24}\vrule
+    \@width\igc@W\@height\igc@H\@depth\z@}}%
+  \tikz[baseline=0bp]\shade[left color=COL22,right color=COL23]
+    (0bp,0bp) rectangle (\igc@W,\igc@H);}
+\newcommand\igc@lrtitleline[2]{% #1 so thu tu dong (tu 0), #2 chu
+  \igc@abs{\dimexpr\igc@sbx+\igcDim{learn.pad.left}\relax}
+    {\dimexpr\igc@lrtop+\igcDim{learn.title.base}
+       +\numexpr#1\relax\dimexpr\igcDim{typ.LRH.lead}\relax\relax}
+    {\color{COL01}\igcTypLRH#2}}
+% BR-19: dai nen 5% mau chuong duoi muc Extended, roi ngoac o le
+\newcommand\igc@bandtop[1]{\dimexpr\igc@lrtop+\igc@lrfirst+#1
+  -\igcDim{ext.band.above}\relax}
+\newcommand\igc@bandbot[1]{\dimexpr\igc@lrtop+\igc@lrfirst+#1
+  +\igcDim{ext.band.below}\relax}
+\newcommand\igc@lrbands{%
+  \def\igc@extspan##1##2{%
+    \igc@abs{\dimexpr\igc@sbx+\igcDim{ext.band.in.l}\relax}{\igc@bandbot{##2}}
+      {\color{igcAccent!5!white}\vrule
+        \@width\dimexpr\igcDim{learn.w}-\igcDim{ext.band.in.l}
+          -\igcDim{ext.band.in.r}\relax
+        \@height\dimexpr\igc@bandbot{##2}-\igc@bandtop{##1}\relax
+        \@depth\z@}}%
+  \the\igc@extspans}
+\newcommand\igc@lrmarks{%
+  \def\igc@extspan##1##2{%
+    \edef\igc@bt{\the\dimexpr\igc@bandtop{##1}\relax}%
+    \edef\igc@bb{\the\dimexpr\igc@bandbot{##2}\relax}%
+    \igc@extmark{\igc@bt}{\igc@bb}}%
+  \the\igc@extspans}
+
+\endinput

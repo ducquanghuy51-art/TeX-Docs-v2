@@ -1,0 +1,18 @@
+%EXPECT: NONE
+%LOG: EXPLAIN-DONE
+%% \smexplainwide (nhieu dong), \smconc, smcasio khong co \smscreen: khong duoc co thong bao
+\documentclass{article}
+\usepackage{vnsolmanual}
+\begin{document}
+\smheader{101}{Test}{x}{}
+\begin{smsolution}[mucdo=TH, phan=2]{1}{De bai}
+\smstep{1}{Bien doi}{%
+  \smexplainwide{\begin{aligned} f'(x)&=3x^{2}-3\\ &=3(x-1)(x+1)\end{aligned}}{Dao ham roi phan tich nhan tu.}
+  \smconc{a)}{Đ}{Khop voi buoc 1.}
+  \smconc{b)}{S}{Sai o dau.}}
+\begin{smcasio}{Khong co man hinh}
+  \smcstep{1}{Bam \smkey{CALC}.}
+\end{smcasio}
+\end{smsolution}
+\typeout{EXPLAIN-DONE}
+\end{document}

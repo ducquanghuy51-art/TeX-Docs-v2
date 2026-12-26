@@ -1,0 +1,13 @@
+%% BUG-27: five tokens that were literals before Batch 12 are changed; the output must follow
+\documentclass{calcet}
+\calcetsetup{CMP-06/runin-gap=40bp,XS/part-gap=24bp,XS/endmark=12bp,GFX/secant-w=4bp,STR-23/step-ex=20bp}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\runin{RUNHEAD}AFTERRUNIN text of the run-in paragraph.\par
+\begin{graphpanel}[width=100,height=80]\draw[calcet secant](10,10)--(90,70);\end{graphpanel}\par
+\begin{exerciseset}
+\exgroup{1--2}{GROUPTEXT find.}
+\exercise \exblank~ BLANKLINE.
+\exercise\begin{exparts}\expart{(a)}{PARTTEXT}\end{exparts}
+\end{exerciseset}
+\end{document}

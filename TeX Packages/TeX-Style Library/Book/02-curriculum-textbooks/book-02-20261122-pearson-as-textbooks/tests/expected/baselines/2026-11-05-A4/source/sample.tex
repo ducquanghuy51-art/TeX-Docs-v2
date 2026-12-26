@@ -1,0 +1,597 @@
+% !TEX program = lualatex
+% Pearson Edexcel AS/A level Further Mathematics, Core Pure Mathematics Book 1
+% Chapter 1: Complex numbers, typeset with the single-file pearson-cp1.sty.
+% Compile twice from this directory: lualatex sample.tex
+\documentclass[10pt,twoside,openany]{book}
+\usepackage{pearson-cp1}
+
+% Part label inside a question that mixes parts with running text.
+\newcommand{\qpart}[1]{\par\textbf{#1}\enspace}
+
+\begin{document}
+
+% ===========================================================================
+% Chapter opener
+% assets/opener-bg-1.jpg is not shipped yet, so the TikZ fallback is drawn.
+% ===========================================================================
+\cpChapterOpener{
+  title={Complex numbers},
+  image={assets/opener-bg-1.jpg},
+  objectives={%
+    \item Understand and use the definitions of imaginary and complex numbers \cpLink{page 2}
+    \item Add and subtract complex numbers \cpLink{pages 2--3}
+    \item Multiply complex numbers \cpLink{pages 5--6}
+    \item Understand the definition of a complex conjugate \cpLink{pages 6--8}
+    \item Divide complex numbers \cpLink{pages 7--8}
+    \item Solve quadratic equations that have complex roots \cpLink{pages 8--10}
+    \item Solve cubic or quartic equations that have complex roots \cpLink{pages 10--14}
+  },
+  context={%
+    Complex numbers contain a real and an imaginary part. Engineers and
+    physicists often describe quantities with two components using a single
+    complex number. This allows them to model complicated situations such as
+    air flow over a cyclist.
+  },
+  prior={%
+    \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=5mm, labelsep=2mm, itemsep=3pt, parsep=0pt, topsep=0pt]
+      \item Simplify each of the following:\\
+        \textbf{a}~$\sqrt{50}$\qquad\textbf{b}~$\sqrt{108}$\qquad\textbf{c}~$\sqrt{180}$
+        \cpBack{Pure Year 1, Chapter 1}
+      \item In each case, determine the number of distinct real roots of the
+        equation $\mathrm{f}(x) = 0$.\\
+        \textbf{a}~$\mathrm{f}(x) = 3x^2 + 8x + 10$\\
+        \textbf{b}~$\mathrm{f}(x) = 2x^2 - 9x + 7$\\
+        \textbf{c}~$\mathrm{f}(x) = 4x^2 + 12x + 9$
+        \cpBack{Pure Year 1, Chapter 2}
+      \item Find the solutions of $x^2 - 8x + 6 = 0$, giving your answers in
+        the form $a \pm \sqrt{b}$ where $a$ and $b$ are integers.
+        \cpBack{Pure Year 1, Chapter 2}
+      \item Write $\dfrac{7}{4 - \sqrt{3}}$ in the form $p + q\sqrt{3}$ where
+        $p$ and $q$ are rational numbers.
+        \cpBack{Pure Year 1, Chapter 1}
+    \end{enumerate}
+  }
+}
+
+% ===========================================================================
+% 1.1 Imaginary and complex numbers
+% ===========================================================================
+\section{Imaginary and complex numbers}
+
+\cpSideBySide[0.5\linewidth]{%
+  The quadratic equation $ax^2 + bx + c = 0$ has solutions given by
+  \[
+    x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+  \]
+  If the expression under the square root is negative, there are no real solutions.%
+}{Links}{%
+  For the equation $ax^2 + bx + c = 0$, the \textbf{discriminant} is $b^2 - 4ac$.
+  \begin{itemize}[label=\textbullet, leftmargin=1em, itemsep=0pt, topsep=1pt, parsep=0pt]
+    \item If $b^2 - 4ac > 0$, there are two distinct real roots.
+    \item If $b^2 - 4ac = 0$, there are two equal real roots.
+    \item If $b^2 - 4ac < 0$, there are no real roots.
+  \end{itemize}
+  \cpBack{Pure Year 1, Section 2.5}%
+}
+
+You can find solutions to the equation in all cases by extending the number
+system to include $\sqrt{-1}$. Since there is no real number that squares to
+produce $-1$, the number $\sqrt{-1}$ is called an \textbf{imaginary number}, and
+is represented using the letter $\mathrm{i}$. Sums of real and imaginary numbers,
+for example $3 + 2\mathrm{i}$, are known as \textbf{complex numbers}.
+
+\cpSideBySide[0.56\linewidth]{%
+  \begin{KeyPoint}
+    \begin{itemize}
+      \item $\mathrm{i} = \sqrt{-1}$
+      \item \textbf{An imaginary number is a number of the form $b\mathrm{i}$, where $b \in \mathbb{R}$.}
+      \item \textbf{A complex number is written in the form $a + b\mathrm{i}$, where $a, b \in \mathbb{R}$.}
+    \end{itemize}
+  \end{KeyPoint}%
+}{Notation}{%
+  The set of all complex numbers is written as $\mathbb{C}$.\\
+  For the complex number $z = a + b\mathrm{i}$:
+  \begin{itemize}[label=\textbullet, leftmargin=1em, itemsep=0pt, topsep=1pt, parsep=0pt]
+    \item $\mathrm{Re}(z) = a$ is the real part
+    \item $\mathrm{Im}(z) = b$ is the imaginary part
+  \end{itemize}%
+}
+
+% Example 1 (book page 2).
+\begin{WorkedExample}[][ex:surds]
+  \begin{ExProblem}
+    Write each of the following in terms of $\mathrm{i}$.\par
+    \textbf{a}\enspace $\sqrt{-36}$\qquad\qquad \textbf{b}\enspace $\sqrt{-28}$
+  \end{ExProblem}
+  \begin{ExSolution}
+    \exstep{\textbf{a}\quad \sqrt{-36} = \sqrt{36 \times (-1)} = \sqrt{36}\,\sqrt{-1} = 6\mathrm{i}}
+           {You can use the rules of surds to manipulate imaginary numbers.}
+    \exstep{\textbf{b}\quad \sqrt{-28} = \sqrt{28 \times (-1)} = \sqrt{28}\,\sqrt{-1}}{}
+    \exstepcont{\phantom{\textbf{b}\quad \sqrt{-28}} = \sqrt{4}\,\sqrt{7}\,\sqrt{-1} = 2\sqrt{7}\,\mathrm{i}}{}
+  \end{ExSolution}
+\end{WorkedExample}
+
+\begin{WatchOut}
+  An alternative way of writing $(2\sqrt{7})\mathrm{i}$ is $2\sqrt{7}\,\mathrm{i}$.
+  Avoid writing $2\sqrt{7}\mathrm{i}$ as this can easily be confused with
+  $2\sqrt{7\mathrm{i}}$.
+\end{WatchOut}
+
+In a complex number, the real part and the imaginary part cannot be combined
+to form a single term.
+
+\begin{KeyPoint}
+  \begin{itemize}
+    \item \textbf{Complex numbers can be added or subtracted by adding or
+      subtracting their real parts and adding or subtracting their imaginary parts.}
+    \item \textbf{You can multiply a real number by a complex number by
+      multiplying out the brackets in the usual way.}
+  \end{itemize}
+\end{KeyPoint}
+
+% Example 2 (book pages 2-3).
+\begin{WorkedExample}
+  \begin{ExProblem}
+    Simplify each of the following, giving your answers in the form
+    $a + b\mathrm{i}$, where $a, b \in \mathbb{R}$.\par\smallskip
+    \textbf{a}\enspace $(2 + 5\mathrm{i}) + (7 + 3\mathrm{i})$\qquad
+    \textbf{b}\enspace $(2 - 5\mathrm{i}) - (5 - 11\mathrm{i})$\qquad
+    \textbf{c}\enspace $2(5 - 8\mathrm{i})$\qquad
+    \textbf{d}\enspace $\dfrac{10 + 6\mathrm{i}}{2}$
+  \end{ExProblem}
+  \begin{ExSolution}
+    \exstep{\textbf{a}\quad (2 + 5\mathrm{i}) + (7 + 3\mathrm{i}) = (2 + 7) + (5 + 3)\mathrm{i}}
+           {Add the real parts and add the imaginary parts.}
+    \exstepcont{\phantom{\textbf{a}\quad (2 + 5\mathrm{i}) + (7 + 3\mathrm{i})} = 9 + 8\mathrm{i}}{}
+    \exstep{\textbf{b}\quad (2 - 5\mathrm{i}) - (5 - 11\mathrm{i}) = (2 - 5) + (-5 - (-11))\mathrm{i}}
+           {Subtract the real parts and subtract the imaginary parts.}
+    \exstepcont{\phantom{\textbf{b}\quad (2 - 5\mathrm{i}) - (5 - 11\mathrm{i})} = -3 + 6\mathrm{i}}{}
+    \exstep{\textbf{c}\quad 2(5 - 8\mathrm{i}) = (2 \times 5) - (2 \times 8)\mathrm{i} = 10 - 16\mathrm{i}}
+           {$2(5 - 8\mathrm{i})$ can also be written as $(5 - 8\mathrm{i}) + (5 - 8\mathrm{i})$.}
+    \exstep{\textbf{d}\quad \frac{10 + 6\mathrm{i}}{2} = \frac{10}{2} + \frac{6}{2}\mathrm{i} = 5 + 3\mathrm{i}}
+           {First separate into real and imaginary parts.}
+  \end{ExSolution}
+\end{WorkedExample}
+
+% Exercise 1A (book page 3).
+\begin{ExerciseSet}[nocalc][ex:1A]
+  \begin{cpQuestions}
+    \Q Write each of the following in the form $b\mathrm{i}$ where $b$ is a real number.
+      \cpTasks[5]{
+        \task $\sqrt{-9}$     \task $\sqrt{-49}$  \task $\sqrt{-121}$
+        \task $\sqrt{-10000}$ \task $\sqrt{-225}$ \task $\sqrt{-5}$
+        \task $\sqrt{-12}$    \task $\sqrt{-45}$  \task $\sqrt{-200}$
+        \task $\sqrt{-147}$
+      }
+    \Q Simplify, giving your answers in the form $a + b\mathrm{i}$, where $a, b \in \mathbb{R}$.
+      \cpTasks[2]{
+        \task $(5 + 2\mathrm{i}) + (8 + 9\mathrm{i})$
+        \task $(4 + 10\mathrm{i}) + (1 - 8\mathrm{i})$
+        \task $(7 + 6\mathrm{i}) + (-3 - 5\mathrm{i})$
+        \task $\left(\frac{1}{2} + \frac{1}{3}\mathrm{i}\right) + \left(\frac{5}{2} + \frac{5}{3}\mathrm{i}\right)$
+        \task $(20 + 12\mathrm{i}) - (11 + 3\mathrm{i})$
+        \task $(2 - \mathrm{i}) - (-5 + 3\mathrm{i})$
+        \task $(-4 - 6\mathrm{i}) - (-8 - 8\mathrm{i})$
+        \task $(3\sqrt{2} + \mathrm{i}) - (\sqrt{2} - \mathrm{i})$
+        \task $(-2 - 7\mathrm{i}) + (1 + 3\mathrm{i}) - (-12 + \mathrm{i})$
+        \task $(18 + 5\mathrm{i}) - (15 - 2\mathrm{i}) - (3 + 7\mathrm{i})$
+      }
+    \Q Simplify, giving your answers in the form $a + b\mathrm{i}$, where $a, b \in \mathbb{R}$.
+      \cpTasks[2]{
+        \task $2(7 + 2\mathrm{i})$
+        \task $3(8 - 4\mathrm{i})$
+        \task $2(3 + \mathrm{i}) + 3(2 + \mathrm{i})$
+        \task $5(4 + 3\mathrm{i}) - 4(-1 + 2\mathrm{i})$
+        \task $\dfrac{6 - 4\mathrm{i}}{2}$
+        \task $\dfrac{15 + 25\mathrm{i}}{5}$
+        \task $\dfrac{9 + 11\mathrm{i}}{3}$
+        \task $\dfrac{-8 + 3\mathrm{i}}{4} - \dfrac{7 - 2\mathrm{i}}{2}$
+      }
+    \QP Write in the form $a + b\mathrm{i}$, where $a$ and $b$ are simplified surds.
+      \cpTasks[2]{
+        \task $\dfrac{4 - 2\mathrm{i}}{\sqrt{2}}$
+        \task $\dfrac{2 - 6\mathrm{i}}{1 + \sqrt{3}}$
+      }
+    \Q
+      \cpSideBySide[0.52\linewidth]{%
+        Given that $z = 7 - 6\mathrm{i}$ and $w = 7 + 6\mathrm{i}$, find, in the
+        form $a + b\mathrm{i}$, where $a, b \in \mathbb{R}$:
+        \cpTasks[2]{
+          \task $z - w$
+          \task $w + z$
+        }%
+      }{Notation}{%
+        Complex numbers are often represented by the letter $z$ or the letter $w$.%
+      }
+    \QE Given that $z_1 = a + 9\mathrm{i}$, $z_2 = -3 + b\mathrm{i}$ and
+      $z_2 - z_1 = 7 + 2\mathrm{i}$, find $a$ and $b$ where $a, b \in \mathbb{R}$.
+      \cpMarks{2}
+    \QP Given that $z_1 = 4 + \mathrm{i}$ and $z_2 = 7 - 3\mathrm{i}$, find, in the
+      form $a + b\mathrm{i}$, where $a, b \in \mathbb{R}$:
+      \cpTasks[3]{
+        \task $z_1 - z_2$
+        \task $4z_2$
+        \task $2z_1 + 5z_2$
+      }
+    \QP Given that $z = a + b\mathrm{i}$ and $w = a - b\mathrm{i}$, $a, b \in \mathbb{R}$, show that:
+      \cpTasks[2]{
+        \task $z + w$ is always real
+        \task $z - w$ is always imaginary
+      }
+  \end{cpQuestions}
+\end{ExerciseSet}
+
+You can use complex numbers to find solutions to any quadratic equation with
+real coefficients.
+
+\begin{KeyPoint}
+  \begin{itemize}
+    \item \textbf{If $b^2 - 4ac < 0$ then the quadratic equation $ax^2 + bx + c = 0$
+      has two distinct complex roots, neither of which are real.}
+  \end{itemize}
+\end{KeyPoint}
+
+% Example 3 (book page 4).
+\begin{WorkedExample}
+  \begin{ExProblem}
+    Solve the equation $z^2 + 9 = 0$.
+  \end{ExProblem}
+  \begin{ExSolution}
+    \exstep{z^2 = -9}{}
+    \exstep{z = \pm\sqrt{-9} = \pm\sqrt{9 \times (-1)} = \pm\sqrt{9}\,\sqrt{-1} = \pm 3\mathrm{i}}
+           {Note that just as $z^2 = 9$ has two roots $+3$ and $-3$,
+            $z^2 = -9$ also has two roots $+3\mathrm{i}$ and $-3\mathrm{i}$.}
+    \exstep{z = +3\mathrm{i},\quad z = -3\mathrm{i}}{}
+  \end{ExSolution}
+\end{WorkedExample}
+
+% Example 4 (book page 4): two methods, stacked as in the book.
+\begin{WorkedExample}
+  \begin{ExProblem}
+    Solve the equation $z^2 + 6z + 25 = 0$.
+  \end{ExProblem}
+  \begin{ExSolution}
+    \begin{ExMethodBlock}{Method 1 (Completing the square)}
+      \exstep{z^2 + 6z = (z + 3)^2 - 9}
+             {Because $(z + 3)^2 = (z + 3)(z + 3) = z^2 + 6z + 9$}
+      \exstep{z^2 + 6z + 25 = (z + 3)^2 - 9 + 25 = (z + 3)^2 + 16}{}
+      \exstep{(z + 3)^2 + 16 = 0}{}
+      \exstep{(z + 3)^2 = -16}{}
+      \exstep{z + 3 = \pm\sqrt{-16} = \pm 4\mathrm{i}}
+             {$\sqrt{-16} = \sqrt{16 \times (-1)} = \sqrt{16}\,\sqrt{-1} = 4\mathrm{i}$}
+      \exstep{z = -3 \pm 4\mathrm{i}}{}
+      \exstep{z = -3 + 4\mathrm{i},\quad z = -3 - 4\mathrm{i}}
+             {You can use your calculator to find the complex roots of a
+              quadratic equation like this one.}
+    \end{ExMethodBlock}
+    \begin{ExMethodBlock}{Method 2 (Quadratic formula)}
+      \exstep{z = \frac{-6 \pm \sqrt{6^2 - 4 \times 1 \times 25}}{2}}
+             {Using $z = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$}
+      \exstep{\phantom{z} = \frac{-6 \pm \sqrt{-64}}{2}}{}
+      \exstep{z = \frac{-6 \pm 8\mathrm{i}}{2} = -3 \pm 4\mathrm{i}}
+             {$\sqrt{-64} = \sqrt{64 \times (-1)} = \sqrt{64}\,\sqrt{-1} = 8\mathrm{i}$}
+      \exstep{z = -3 + 4\mathrm{i},\quad z = -3 - 4\mathrm{i}}{}
+    \end{ExMethodBlock}
+  \end{ExSolution}
+\end{WorkedExample}
+
+% Exercise 1B (book pages 4-5).
+\begin{ExerciseSet}[nocalc][ex:1B]
+  \begin{cpQuestions}
+    \Q Solve each of the following equations. Write your answers in the form $\pm b\mathrm{i}$.
+      \cpTasks[3]{
+        \task $z^2 + 121 = 0$
+        \task $z^2 + 40 = 0$
+        \task $2z^2 + 120 = 0$
+        \task $3z^2 + 150 = 38 - z^2$
+        \task $z^2 + 30 = -3z^2 - 66$
+        \task $6z^2 + 1 = 2z^2$
+      }
+    \Q
+      \cpSideBySide[0.52\linewidth]{%
+        Solve each of the following equations. Write your answers in the form
+        $a \pm b\mathrm{i}$.
+        \cpTasks[1]{
+          \task $(z - 3)^2 - 9 = -16$
+          \task $2(z - 7)^2 + 30 = 6$
+          \task $16(z + 1)^2 + 11 = 2$
+        }%
+      }{Hint}{%
+        The left-hand side of each equation is in completed square form already.
+        Use inverse operations to find the values of $z$.%
+      }
+    \Q Solve each of the following equations. Write your answers in the form $a \pm b\mathrm{i}$.
+      \cpTasks[3]{
+        \task $z^2 + 2z + 5 = 0$
+        \task $z^2 - 2z + 10 = 0$
+        \task $z^2 + 4z + 29 = 0$
+        \task $z^2 + 10z + 26 = 0$
+        \task $z^2 + 5z + 25 = 0$
+        \task $z^2 + 3z + 5 = 0$
+      }
+    \Q Solve each of the following equations. Write your answers in the form $a \pm b\mathrm{i}$.
+      \cpTasks[3]{
+        \task $2z^2 + 5z + 4 = 0$
+        \task $7z^2 - 3z + 3 = 0$
+        \task $5z^2 - z + 3 = 0$
+      }
+    \Q The solutions to the quadratic equation $z^2 - 8z + 21 = 0$ are $z_1$ and $z_2$.
+      Find $z_1$ and $z_2$, giving each in the form $a \pm \mathrm{i}\sqrt{b}$.
+    \QEP The equation $z^2 + bz + 11 = 0$, where $b \in \mathbb{R}$, has distinct
+      non-real complex roots. Find the range of possible values of $b$.
+      \cpMarks{3}
+  \end{cpQuestions}
+\end{ExerciseSet}
+
+% ===========================================================================
+% 1.2 Multiplying complex numbers
+% ===========================================================================
+\section{Multiplying complex numbers}
+
+You can multiply complex numbers using the same technique that you use for
+multiplying brackets in algebra. You can use the fact that $\mathrm{i} = \sqrt{-1}$
+to simplify powers of $\mathrm{i}$.
+
+\begin{KeyPoint}
+  \begin{itemize}
+    \item \textbf{$\mathrm{i}^2 = -1$}
+  \end{itemize}
+\end{KeyPoint}
+
+% Example 5 (book page 5).
+\begin{WorkedExample}
+  \begin{ExProblem}
+    Express each of the following in the form $a + b\mathrm{i}$, where $a$ and
+    $b$ are real numbers.\par
+    \textbf{a}\enspace $(2 + 3\mathrm{i})(4 + 5\mathrm{i})$\qquad\qquad
+    \textbf{b}\enspace $(7 - 4\mathrm{i})^2$
+  \end{ExProblem}
+  \begin{ExSolution}
+    \exstep{\textbf{a}\quad (2 + 3\mathrm{i})(4 + 5\mathrm{i}) = 2(4 + 5\mathrm{i}) + 3\mathrm{i}(4 + 5\mathrm{i})}
+           {Multiply the two brackets as you would with real numbers.}
+    \exstepcont{\phantom{\textbf{a}\quad (2 + 3\mathrm{i})(4 + 5\mathrm{i})} = 8 + 10\mathrm{i} + 12\mathrm{i} + 15\mathrm{i}^2}{}
+    \exstepcont{\phantom{\textbf{a}\quad (2 + 3\mathrm{i})(4 + 5\mathrm{i})} = 8 + 10\mathrm{i} + 12\mathrm{i} - 15}
+               {Use the fact that $\mathrm{i}^2 = -1$.}
+    \exstepcont{\phantom{\textbf{a}\quad (2 + 3\mathrm{i})(4 + 5\mathrm{i})} = (8 - 15) + (10\mathrm{i} + 12\mathrm{i})}
+               {Add real parts and add imaginary parts.}
+    \exstepcont{\phantom{\textbf{a}\quad (2 + 3\mathrm{i})(4 + 5\mathrm{i})} = -7 + 22\mathrm{i}}{}
+    \exstep{\textbf{b}\quad (7 - 4\mathrm{i})^2 = (7 - 4\mathrm{i})(7 - 4\mathrm{i})}{}
+    \exstepcont{\phantom{\textbf{b}\quad (7 - 4\mathrm{i})^2} = 7(7 - 4\mathrm{i}) - 4\mathrm{i}(7 - 4\mathrm{i})}
+               {Multiply out the two brackets as you would with real numbers.}
+    \exstepcont{\phantom{\textbf{b}\quad (7 - 4\mathrm{i})^2} = 49 - 28\mathrm{i} - 28\mathrm{i} + 16\mathrm{i}^2}{}
+    \exstepcont{\phantom{\textbf{b}\quad (7 - 4\mathrm{i})^2} = 49 - 28\mathrm{i} - 28\mathrm{i} - 16}
+               {Use the fact that $\mathrm{i}^2 = -1$.}
+    \exstepcont{\phantom{\textbf{b}\quad (7 - 4\mathrm{i})^2} = (49 - 16) + (-28\mathrm{i} - 28\mathrm{i})}
+               {Add real parts and add imaginary parts.}
+    \exstepcont{\phantom{\textbf{b}\quad (7 - 4\mathrm{i})^2} = 33 - 56\mathrm{i}}{}
+  \end{ExSolution}
+\end{WorkedExample}
+
+% Example 6 (book page 5).
+\begin{WorkedExample}
+  \begin{ExProblem}
+    Simplify:\qquad
+    \textbf{a}\enspace $\mathrm{i}^3$\qquad
+    \textbf{b}\enspace $\mathrm{i}^4$\qquad
+    \textbf{c}\enspace $(2\mathrm{i})^5$
+  \end{ExProblem}
+  \begin{ExSolution}
+    \exstep{\textbf{a}\quad \mathrm{i}^3 = \mathrm{i} \times \mathrm{i} \times \mathrm{i} = \mathrm{i}^2 \times \mathrm{i} = -\mathrm{i}}
+           {$\mathrm{i}^2 = -1$}
+    \exstep{\textbf{b}\quad \mathrm{i}^4 = \mathrm{i} \times \mathrm{i} \times \mathrm{i} \times \mathrm{i} = \mathrm{i}^2 \times \mathrm{i}^2 = (-1) \times (-1) = 1}{}
+    \exstep{\textbf{c}\quad (2\mathrm{i})^5 = 2\mathrm{i} \times 2\mathrm{i} \times 2\mathrm{i} \times 2\mathrm{i} \times 2\mathrm{i}}
+           {$(2\mathrm{i})^5 = 2^5 \times \mathrm{i}^5$\\ First work out $2^5 = 32$.}
+    \exstepcont{\phantom{\textbf{c}\quad (2\mathrm{i})^5} = 32(\mathrm{i} \times \mathrm{i} \times \mathrm{i} \times \mathrm{i} \times \mathrm{i}) = 32(\mathrm{i}^2 \times \mathrm{i}^2 \times \mathrm{i})}{}
+    \exstepcont{\phantom{\textbf{c}\quad (2\mathrm{i})^5} = 32 \times (-1) \times (-1) \times \mathrm{i} = 32\mathrm{i}}{}
+  \end{ExSolution}
+\end{WorkedExample}
+
+% Exercise 1C (book page 6).
+\begin{ExerciseSet}[nocalc][ex:1C]
+  \begin{cpQuestions}
+    \Q Simplify each of the following, giving your answers in the form $a + b\mathrm{i}$.
+      \cpTasks[3]{
+        \task $(5 + \mathrm{i})(3 + 4\mathrm{i})$
+        \task $(6 + 3\mathrm{i})(7 + 2\mathrm{i})$
+        \task $(5 - 2\mathrm{i})(1 + 5\mathrm{i})$
+        \task $(13 - 3\mathrm{i})(2 - 8\mathrm{i})$
+        \task $(-3 - \mathrm{i})(4 + 7\mathrm{i})$
+        \task $(8 + 5\mathrm{i})^2$
+      }
+      \cpSideBySide[0.6\linewidth]{%
+        \begin{tasks}[start=7](2)
+          \task $(2 - 9\mathrm{i})^2$
+          \task $(1 + \mathrm{i})(2 + \mathrm{i})(3 + \mathrm{i})$
+          \task $(3 - 2\mathrm{i})(5 + \mathrm{i})(4 - 2\mathrm{i})$
+          \task $(2 + 3\mathrm{i})^3$
+        \end{tasks}%
+      }{Hint}{%
+        For part \textbf{h}, begin by multiplying the first pair of brackets.%
+      }
+    \QP \textbf{a}\enspace Simplify $(4 + 5\mathrm{i})(4 - 5\mathrm{i})$, giving your answer in the form $a + b\mathrm{i}$.
+      \qpart{b}Simplify $(7 - 2\mathrm{i})(7 + 2\mathrm{i})$, giving your answer in the form $a + b\mathrm{i}$.
+      \qpart{c}Comment on your answers to parts \textbf{a} and \textbf{b}.
+      \qpart{d}Prove that $(a + b\mathrm{i})(a - b\mathrm{i})$ is a real number for any real numbers $a$ and $b$.
+    \QP Given that $(a + 3\mathrm{i})(1 + b\mathrm{i}) = 25 - 39\mathrm{i}$, find two
+      possible pairs of values for $a$ and $b$.
+    \Q Write each of the following in its simplest form.
+      \cpTasks[4]{
+        \task $\mathrm{i}^6$
+        \task $(3\mathrm{i})^4$
+        \task $\mathrm{i}^5 + \mathrm{i}$
+        \task $(4\mathrm{i})^3 - 4\mathrm{i}^3$
+      }
+    \QP Express $(1 + \mathrm{i})^6$ in the form $a + b\mathrm{i}$, where $a$ and
+      $b$ are integers to be found.
+    \QP
+      \cpSideBySide[0.52\linewidth]{%
+        Find the value of the real part of $(3 - 2\mathrm{i})^4$.%
+      }{Problem-solving}{%
+        You can use the binomial theorem to expand $(a + b\mathrm{i})^n$.
+        \cpBack{Pure Year 1, Section 8.3}%
+      }
+    \QP $\mathrm{f}(z) = 2z^2 - z + 8$\par
+      Find:
+      \cpTasks[2]{
+        \task $\mathrm{f}(2\mathrm{i})$
+        \task $\mathrm{f}(3 - 6\mathrm{i})$
+      }
+    \QEP $\mathrm{f}(z) = z^2 - 2z + 17$\par
+      Show that $z = 1 - 4\mathrm{i}$ is a solution to $\mathrm{f}(z) = 0$.
+      \cpMarks{2}
+    \Q \textbf{a}\enspace Given that $\mathrm{i}^1 = \mathrm{i}$ and $\mathrm{i}^2 = -1$,
+      write $\mathrm{i}^3$ and $\mathrm{i}^4$ in their simplest forms.
+      \qpart{b}Write $\mathrm{i}^5$, $\mathrm{i}^6$, $\mathrm{i}^7$ and $\mathrm{i}^8$
+      in their simplest forms.
+      \qpart{c}Write down the value of:\par
+      \hspace*{1.2em}\textbf{i}\enspace $\mathrm{i}^{100}$\qquad
+      \textbf{ii}\enspace $\mathrm{i}^{253}$\qquad
+      \textbf{iii}\enspace $\mathrm{i}^{301}$
+  \end{cpQuestions}
+\end{ExerciseSet}
+
+\cpSideBySide[0.6\linewidth]{%
+  \begin{Challenge}
+    \begin{enumerate}[label=\textbf{\alph*}, leftmargin=1.5em, itemsep=2pt, topsep=0pt, parsep=0pt]
+      \item Expand $(a + b\mathrm{i})^2$.
+      \item Hence, or otherwise, find $\sqrt{40 - 42\mathrm{i}}$, giving your
+        answer in the form $a - b\mathrm{i}$, where $a$ and $b$ are positive integers.
+    \end{enumerate}
+  \end{Challenge}%
+}{Notation}{%
+  The \textbf{principal square root} of a complex number, $\sqrt{z}$, has a
+  positive real part.%
+}
+
+% ===========================================================================
+% Mixed exercise 1 (questions 10-22, book page 15; selection)
+% ===========================================================================
+\begin{MixedExercise}
+  \cpSetQuestion{10}
+  \QEP Given that $z = a + b\mathrm{i}$, show that
+    $\dfrac{z}{z^*} = \left(\dfrac{a^2 - b^2}{a^2 + b^2}\right)
+      + \left(\dfrac{2ab}{a^2 + b^2}\right)\mathrm{i}$
+    \cpMarks{4}
+  \QEP The complex number $z$ is defined by $z = \dfrac{3 + q\mathrm{i}}{q - 5\mathrm{i}}$,
+    where $q \in \mathbb{R}$.\par
+    Given that the real part of $z$ is $\frac{1}{13}$,
+    \cpTasks[1]{
+      \task find the possible values of $q$ \cpMarks{4}
+      \task write the possible values of $z$ in the form $a + b\mathrm{i}$, where
+        $a$ and $b$ are real constants. \cpMarks{1}
+    }
+  \QEP Given that $z = x + \mathrm{i}y$, find the value of $x$ and the value of $y$
+    such that $z + 4\mathrm{i}z^* = -3 + 18\mathrm{i}$ where $z^*$ is the complex
+    conjugate of $z$.
+    \cpMarks{5}
+  \cpSetQuestion{15}
+  \QE Given that $6 - 2\mathrm{i}$ is one of the roots of a quadratic equation with
+    real coefficients,
+    \cpTasks[1]{
+      \task write down the other root of the equation \cpMarks{1}
+      \task find the quadratic equation, giving your answer in the form
+        $z^2 + bz + c = 0$ where $b$ and $c$ are real constants. \cpMarks{2}
+    }
+  \cpSetQuestion{17}
+  \QEP $\mathrm{h}(z) = z^3 - 11z + 20$\par
+    Given that $2 + \mathrm{i}$ is a root of the equation $\mathrm{h}(z) = 0$,
+    solve $\mathrm{h}(z) = 0$ completely.
+    \cpMarks{4}
+  \cpSetQuestion{20}
+  \QE $\mathrm{f}(z) = z^4 - z^3 - 16z^2 - 74z - 60$
+    \cpTasks[1]{
+      \task Write $\mathrm{f}(z)$ in the form $(z^2 - 5z - 6)(z^2 + bz + c)$, where
+        $b$ and $c$ are real constants to be found. \cpMarks{2}
+      \task Hence find all the solutions to $\mathrm{f}(z) = 0$. \cpMarks{3}
+    }
+  \cpSetQuestion{22}
+  \QEP $\mathrm{f}(z) = z^4 - 2z^3 - 5z^2 + pz + 24$\par
+    Given that $\mathrm{f}(4) = 0$,
+    \cpTasks[1]{
+      \task find the value of $p$ \cpMarks{1}
+      \task solve completely the equation $\mathrm{f}(z) = 0$. \cpMarks{5}
+    }
+\end{MixedExercise}
+
+% ===========================================================================
+% Summary of key points
+% ===========================================================================
+\begin{ChapterSummary}
+  \item $\mathrm{i} = \sqrt{-1}$. An \textbf{imaginary number} is a number of the
+    form $b\mathrm{i}$, where $b \in \mathbb{R}$. A \textbf{complex number} is
+    written in the form $a + b\mathrm{i}$, where $a, b \in \mathbb{R}$.
+  \item Complex numbers can be added or subtracted by adding or subtracting their
+    real parts and adding or subtracting their imaginary parts.
+  \item You can multiply a real number by a complex number by multiplying out the
+    brackets in the usual way.
+  \item If $b^2 - 4ac < 0$ then the quadratic equation $ax^2 + bx + c = 0$ has two
+    distinct complex roots, neither of which are real.
+  \item $\mathrm{i}^2 = -1$
+  \item You can multiply complex numbers using the same technique that you use for
+    multiplying brackets in algebra, then use $\mathrm{i}^2 = -1$ to simplify.
+  \item Powers of $\mathrm{i}$ repeat with period 4:
+    $\mathrm{i}^3 = -\mathrm{i}$, $\mathrm{i}^4 = 1$, $\mathrm{i}^5 = \mathrm{i}$, \ldots
+\end{ChapterSummary}
+
+% ===========================================================================
+% Review exercise 2 (matrices; reproduced from the book's overview page)
+% ===========================================================================
+\begin{ReviewExercise}{2}
+  \QE $\mathbf{A} = \begin{pmatrix} 3 & 2 & p \\ 0 & 2 & -1 \end{pmatrix}$,
+    $\mathbf{B} = \begin{pmatrix} q & 0 \\ 3 & -1 \end{pmatrix}$,
+    $\mathbf{C} = \begin{pmatrix} 4 \\ -3 \\ 1 \end{pmatrix}$\par
+    where $p$ and $q$ are integers.\par
+    Determine whether or not the following products exist. Where the product
+    exists, evaluate the product in terms of $p$ and $q$. Where the product does
+    not exist, give a reason.
+    \qpart{a}$\mathbf{AB}$ \cpMarks{1}
+    \qpart{b}$\mathbf{BA}$ \cpMarks{1}
+    \qpart{c}$\mathbf{BAC}$ \cpMarks{1}
+    \qpart{d}$\mathbf{CBA}$ \cpMarks{1}
+    \cpSecRef{Section 6.2}
+  \QEP $\mathbf{M} = \begin{pmatrix} 0 & 3 \\ -1 & 2 \end{pmatrix}$,
+    $\mathbf{I} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$,
+    $\mathbf{O} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$\par
+    Find the values of the constants $a$ and $b$, such that
+    $\mathbf{M}^2 + a\mathbf{M} + b\mathbf{I} = \mathbf{O}$.
+    \cpMarks{3}
+    \cpSecRef{Sections 6.1, 6.2}
+  \QEP $\mathbf{A} = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$\par
+    Find an expression for $\lambda$, in terms of $a$, $b$, $c$ and $d$ so that
+    $\mathbf{A}^2 - (a + d)\mathbf{A} = \lambda\mathbf{I}$, where $\mathbf{I}$ is
+    the $2 \times 2$ identity matrix.
+    \cpMarks{3}
+    \cpSecRef{Sections 6.1, 6.2}
+  \QEP A matrix $\mathbf{A}$ is given as
+    $\mathbf{A} = \begin{pmatrix} 1 & 2 & b \\ 3 & 0 & 1 \\ a & -1 & 2 \end{pmatrix}$\par
+    Given that
+    $\mathbf{A}^2 = \begin{pmatrix} 3 & 3 & -1 \\ 7 & 5 & -1 \\ 9 & 6 & -1 \end{pmatrix}$,
+    find the values of $a$ and $b$.
+    \cpMarks{3}
+    \cpSecRef{Section 6.2}
+  \QEP $\mathbf{A} = \begin{pmatrix} 2 & 3 \\ p & -1 \end{pmatrix}$, where $p$ is
+    a real constant.\par
+    Given that $\mathbf{A}$ is singular,
+    \qpart{a}find the value of $p$. \cpMarks{2}
+    \par Given instead that $\det \mathbf{A} = 4$,
+    \qpart{b}find the value of $p$. \cpMarks{2}
+    \par Using the value of $p$ found in part \textbf{b},
+    \qpart{c}show that $\mathbf{A}^2 - \mathbf{A} = k\mathbf{I}$, stating the
+    value of the constant $k$. \cpMarks{2}
+    \cpSecRef{Section 6.3}
+  \QEP $\mathbf{A} = \begin{pmatrix} 4 & -1 \\ -6 & 2 \end{pmatrix}$,
+    $\mathbf{B}^{-1} = \begin{pmatrix} 2 & 0 \\ 3 & p \end{pmatrix}$
+    \qpart{a}Find $\mathbf{A}^{-1}$. \cpMarks{1}
+    \qpart{b}Find $(\mathbf{AB})^{-1}$, in terms of $p$. \cpMarks{3}
+    \par Given also that $\mathbf{AB} = \begin{pmatrix} -1 & 2 \\ 3 & -4 \end{pmatrix}$,
+    \qpart{c}find the value of $p$. \cpMarks{2}
+    \cpSecRef{Section 6.4}
+  \QEP $\mathbf{A} = \begin{pmatrix} k & 1 & -2 \\ 0 & -1 & k \\ 9 & 1 & 0 \end{pmatrix}$
+    where $k$ is a real constant.
+    \qpart{a}Find the values of $k$ for which $\mathbf{A}$ is singular. \cpMarks{3}
+    \par Given that $\mathbf{A}$ is non-singular,
+    \qpart{b}find $\mathbf{A}^{-1}$ in terms of $k$. \cpMarks{4}
+    \cpSecRef{Sections 6.3, 6.5}
+\end{ReviewExercise}
+
+\end{document}

@@ -1,0 +1,65 @@
+% ibp-core.sty -- hang so, don vi va co dung chung
+% Dac ta: design/IB_Physics_Master_Blueprint.md (muc 0.5, 7.2)
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesExplPackage{ibp-core}{2026-11-28}{0.1}{IB Physics: core}
+
+% ---- tuy chon (class chuyen xuong bang \PassOptionsToPackage) ----
+\bool_new:N  \g_ibp_compat_bool
+\bool_new:N  \g_ibp_draftgrid_bool
+\tl_new:N    \g_ibp_opener_parity_tl
+\tl_new:N    \g_ibp_fonts_tl
+\fp_new:N    \g_ibp_scale_fp
+\dim_new:N   \g_ibp_bodyheight_dim
+
+\DeclareKeys[ibp]
+  {
+    scale          .code:n = { \fp_gset:Nn \g_ibp_scale_fp {#1} },
+    bodyheight     .code:n = { \tl_gset:Nn \g_ibp_bodyheight_tl {#1} },
+    compat-source  .bool_gset:N = \g_ibp_compat_bool,
+    compat-source  .default:n = true,
+    opener-parity  .choices:nn = { source, grid }
+                     { \tl_gset:Nn \g_ibp_opener_parity_tl {#1} },
+    fonts          .choices:nn = { substitute, original }
+                     { \tl_gset:Nn \g_ibp_fonts_tl {#1} },
+    draftgrid      .bool_gset:N = \g_ibp_draftgrid_bool,
+    draftgrid      .default:n = true,
+  }
+\tl_new:N \g_ibp_bodyheight_tl
+\tl_gset:Nn \g_ibp_bodyheight_tl { 682 }        % R-04
+\fp_gset:Nn \g_ibp_scale_fp { 1 }               % R-01, CAL-A
+\tl_gset:Nn \g_ibp_opener_parity_tl { source }  % R-03
+\tl_gset:Nn \g_ibp_fonts_tl { substitute }      % R-02
+\ProcessKeyOptions[ibp]
+
+% ---- don vi ----
+% 1 px (anh goc rong 1569 px) = 612/1569 bp theo CAL-A
+\fp_const:Nn \c_ibp_bp_per_px_fp { 612 / 1569 }
+
+% \ibbp{51.5}  -> kich thuoc 51.5bp nhan he so ti le
+% \ibpx{132}   -> kich thuoc tu so do pixel
+% Ca hai khai trien duoc, dung duoc trong moi cho can mot <dimen>.
+\cs_new:Npn \ibbp #1
+  { \dim_eval:n { \fp_to_dim:n { (#1) * \g_ibp_scale_fp * 72.27/72 } } }
+\cs_new:Npn \ibpx #1
+  { \dim_eval:n { \fp_to_dim:n
+      { (#1) * \c_ibp_bp_per_px_fp * \g_ibp_scale_fp * 72.27/72 } } }
+
+% \ibPtNum{10.7} -> SO THUAN (don vi pt) cho \fontsize: NFSS can \f@size khong don vi
+\cs_new:Npn \ibPtNum #1
+  { \fp_eval:n { round ( (#1) * \g_ibp_scale_fp * 72.27/72 , 4 ) } }
+
+% he so ti le
+\NewDocumentCommand \ibScaleValue { } { \fp_use:N \g_ibp_scale_fp }
+
+\NewDocumentCommand \IfIbCompatTF { m m }
+  { \bool_if:NTF \g_ibp_compat_bool {#1} {#2} }
+\NewDocumentCommand \IfIbOpenerSourceTF { m m }
+  { \str_if_eq:VnTF \g_ibp_opener_parity_tl { source } {#1} {#2} }
+
+\str_if_eq:VnT \g_ibp_fonts_tl { original }
+  {
+    \msg_new:nnn { ibp } { no-original-fonts }
+      { Font~goc~chua~biet~ten~(WL-02).~Dung~fonts=substitute. }
+    \msg_error:nn { ibp } { no-original-fonts }
+  }
+\endinput

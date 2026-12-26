@@ -1,0 +1,96 @@
+%% Bản tiếng Việt ngắn: mọi nhãn do lớp tự in, để soát bản dịch (lang=vietnamese)
+\documentclass[lang=vietnamese]{calcet}
+
+\begin{document}
+\frontmatter
+\pagenumbering{roman}
+\tableofcontents
+
+\mainmatter
+\setcounter{chapter}{0}
+\chapterimage[Hình vẽ riêng cho bản thử]{figures/chapter-limits.png}
+\chaptersummary{Chương này nhắc lại khái niệm giới hạn và tính liên tục, đủ dùng để kiểm tra mọi nhãn mà lớp tự
+in bằng tiếng Việt.}
+\chapter{Giới hạn và liên tục}
+
+Phần mở đầu này đứng trước mục đầu tiên.  Văn bản tiếng Việt có nhiều dấu chồng nhau như \textit{ở, ữ, ặ, ỗ, ệ},
+nên cũng là phép thử cho phông chữ và khoảng cách dòng.
+
+\section{Khái niệm giới hạn}
+\sectionintro{Giới hạn trả lời câu hỏi: một đại lượng đang tiến về đâu?}
+
+\subsection{Định nghĩa không hình thức}
+\marginbox{Giới hạn chỉ quan tâm đến các giá trị \textbf{ở gần} điểm đang xét.}
+Nếu các giá trị của $f(x)$ gần $L$ bao nhiêu tùy ý khi $x$ đủ gần $a$ nhưng khác $a$, ta viết
+$\lim_{x\to a}f(x)=L$.  Khái niệm này không đòi hỏi $f$ phải xác định tại $a$.
+
+\begin{definition}\label{d:gh}
+Số $L$ được gọi là \term{giới hạn} của $f(x)$ khi $x$ tiến đến $a$.
+\end{definition}
+
+\begin{theorem}\label{t:mot}
+Giới hạn của một hàm số, nếu tồn tại, là duy nhất.
+\end{theorem}
+
+\begin{proof}
+Giả sử có hai giới hạn khác nhau $L$ và $M$.  Chọn $\varepsilon=|L-M|/2$ thì dẫn đến mâu thuẫn.
+\end{proof}
+
+\begin{warning}
+Bảng số chỉ cho ta dự đoán, không phải chứng minh.
+\end{warning}
+
+\begin{note}
+Dạng $0/0$ không phải là một giá trị.
+\end{note}
+
+\techmastery{Hãy phóng to đồ thị quanh điểm $x=1$ và quan sát.}
+\begin{example}\label{v:mot}
+Tính $\displaystyle\lim_{x\to1}\frac{x^2-1}{x-1}$.
+
+\solution Với $x\neq1$, phân thức bằng $x+1$, nên giới hạn bằng $2$.
+\end{example}
+
+Theo \cref{d:gh}, \cref{t:mot} và \cref{v:mot}, các tham chiếu chéo cũng được in bằng tiếng Việt.  Xem thêm
+\cref{h:mot} và \cref{b:mot}.
+
+\calcetfigure[align=center]{\begin{graphpanel}[width=180,height=100,step=10]
+  \draw[calcet curve] (20,15)--(160,90); \node[calcet open dot] at (90,52.5) {};
+\end{graphpanel}}{Đồ thị thiếu một điểm.}\label{h:mot}
+
+\begin{calcettable}[align=center]{|c|c|c|c|}
+\hline
+\cellcolor{calcet-tablehead}$x$ & $0{,}9$ & $0{,}99$ & $1{,}01$\\ \hline
+\cellcolor{calcet-tablehead}$f(x)$ & $1{,}9$ & $1{,}99$ & $2{,}01$\\ \hline
+\end{calcettable}\label{b:mot}
+
+\begin{quickcheck}
+\exercise Giới hạn hai phía tồn tại khi hai giới hạn \exblank\ bằng nhau.
+\exercise $\lim_{x\to2}(3x+1)=$ \exblank.
+\end{quickcheck}
+\begin{quickcheckanswers}
+\qcanswer{1}{một phía}
+\qcanswer{2}{$7$}
+\end{quickcheckanswers}
+
+\begin{exerciseset}
+\exgroup{1--2}{Tính giới hạn.}
+\exercise[graph] $\displaystyle\lim_{x\to0}\frac{\sin x}{x}$
+\exercise[cas] $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$
+\begin{focusonconcepts}
+\exercise Đúng hay sai: nếu giới hạn tồn tại thì hàm số xác định tại điểm đó?
+\exercise \exwriting Giải thích câu trả lời bằng lời của bạn.
+\end{focusonconcepts}
+\exercise Hoàn thành bảng giá trị.
+\begin{calcettable}{|c|c|c|}\hline \cellcolor{calcet-tablehead}$x$ & $1$ & $2$\\ \hline \cellcolor{calcet-tablehead}$y$ & & \\ \hline\end{calcettable}
+\end{exerciseset}
+
+\begin{chapterreview}
+\exercise Phát biểu định nghĩa hàm số liên tục tại một điểm.
+\exercise Cho một ví dụ về điểm gián đoạn bỏ được.
+\end{chapterreview}
+
+\begin{makingconnections}
+\exercise Hãy dùng định lý giá trị trung gian để chứng tỏ phương trình $x^3+x-1=0$ có nghiệm.
+\end{makingconnections}
+\end{document}

@@ -1,0 +1,418 @@
+{
+  "components": {
+    "page_count": 9,
+    "pages": [
+      {
+        "page": 1,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "0ee4bd6ab6e56fac7632cdedb7f401ad6964736397d35ebab63128f655d233f3",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 2,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "1de40b665e9b2b097f9c9fb25727551e3b4d9a0438038835b4168120c0542a68",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 3,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "6d73d9fef59e38f764d306eec5f7455f1ef28b8c4b22028157dfd5639073b2b4",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 4,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "f058860339bf2ee569f8c1c5f382cf05256ea38dcc870ce0544619e11cc3c06e",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 5,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "04c3762cd5dd870a5e606f22740f046ff0168cce4619526bdf2b30f02b20467a",
+        "example_continued": true,
+        "summary_continued": false
+      },
+      {
+        "page": 6,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "e4f0511fc1446854d162e5fb41fc374db9a97012fb57d29fb02a6a7b8639dffd",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 7,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "687f3b128968df5ecc71498cad01c2f2554f659540293260ae001a90a7e63539",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 8,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "bab75138eae1a5a29a118356d450cf18d006f11e864f36eddc178580e4e278f4",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 9,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "36b535a20b9d25680981416fe59a15cd5b5397f8cfc645a48f88973f3888e257",
+        "example_continued": false,
+        "summary_continued": false
+      }
+    ]
+  },
+  "pagination": {
+    "page_count": 20,
+    "pages": [
+      {
+        "page": 1,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "8e38228a33d9d63c647edf9625b283e032b6e438652d9d85605a1d43d1cffe2b",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 2,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "488d1dd17dd82d534a4d55fb47f3c82faf3237bd1dbcfdd334eea14c4b99b57d",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 3,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "58ca64500f4738c457d0318e8e0b18a8009e70cdd731374a3d9cd91343777e9b",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 4,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "33bee94502f6d18794a4bbdf8f740e48ac458facac26b384eabc7b236d1403c1",
+        "example_continued": true,
+        "summary_continued": false
+      },
+      {
+        "page": 5,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "1b35f4eff8dfc7ac3e8e72f319a01f24e27ef63c2285c037f39115d2e8d3916c",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 6,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "edcea1e4f1e10b9ab49587addeee7c54c2df1a863f79cefe314d9932761c649e",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 7,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "8f9df162b667e64ca95f8e96d15d704807c3e1763289aa5cabd90b1e382cb3f5",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 8,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "0a016677712b84c585523d3ee0cc86f29899c086c6c7d598352841d81f1f81d2",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 9,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "da22dbceeb432dceaa6c7d3ead20f268ccc7213f45c5a6a62b753319b0c4e481",
+        "example_continued": false,
+        "summary_continued": true
+      },
+      {
+        "page": 10,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "75e07d809593fb0f8944722b1e52fdcd3a23e0240568020d6ab1bd8d5a932638",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 11,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "d398358dcc47fa5207140d8f4395f835629f762e070da33da9f52bd275ffff4d",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 12,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "0a6c8e1f5743bc64ae0635c8de02d9e78d46172a21ca2728f07d3d893198d208",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 13,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "e34be2da6efc0e10d8f5f9bac316545940d72a90dad4bfe57c1e02b86d76f8e1",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 14,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "c725939889073f14e223b35b2de67e952ad3abcf0bcc4529d4df32edabb4bdfa",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 15,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "99b5fd82bbab7465d6196bbfd9911f4e904741502e2d6ef84f90239bb696bb3a",
+        "example_continued": true,
+        "summary_continued": false
+      },
+      {
+        "page": 16,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "16516bfa1f6279665c9792a96c8333ef92dd8cf9c4ec9f0f06e8ded8a02455f1",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 17,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "d7182bcf531d8cff120ea4f47596599eb212aac1120523ebaef797058bec53fd",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 18,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "47485f15ec50e33dcad50b6cacf4e4061b4ab0c9b312426375c32525a6e15d9b",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 19,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "7800571ddaf42e86205bd5e095aa351e6b938da76e7d2cded6f4aff8e58dcd6b",
+        "example_continued": false,
+        "summary_continued": false
+      },
+      {
+        "page": 20,
+        "size_pt": [
+          552.7559814453125,
+          751.1810302734375
+        ],
+        "pixels": [
+          1106,
+          1503
+        ],
+        "text_sha256": "6dca148bacbb4422af459fe323f02ac0b978b5d83b45ca44d5b7b9af00790ef8",
+        "example_continued": false,
+        "summary_continued": false
+      }
+    ]
+  }
+}

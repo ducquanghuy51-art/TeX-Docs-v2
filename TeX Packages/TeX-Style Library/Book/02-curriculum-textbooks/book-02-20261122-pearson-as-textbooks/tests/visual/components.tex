@@ -1,0 +1,9 @@
+% !TEX program = lualatex
+% Compile using: python tests/visual/build.py
+% The entire real sample is retained; no textbook content is abridged.
+\documentclass[10pt,twoside,openany]{book}
+\usepackage{pearson-cp1}
+\newcommand{\qpart}[1]{\par\textbf{#1}\enspace}
+\begin{document}
+\input{tests/visual/fixtures/sample-body.tex}
+\end{document}

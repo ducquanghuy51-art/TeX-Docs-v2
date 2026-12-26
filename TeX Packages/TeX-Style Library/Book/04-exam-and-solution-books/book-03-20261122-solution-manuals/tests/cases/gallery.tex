@@ -1,0 +1,127 @@
+%% Gallery: moi khoi cua vnsolmanual tren vai trang, dung de duyet bang mat khi doi thiet ke (P0 cua ke hoach 02).
+%% tests\gallery.ps1 thay "theme=aops,style=full" theo tung cau hinh va dung anh.
+\documentclass[11pt,a4paper]{article}
+\usepackage[theme=aops,style=full]{vnsolmanual}
+\begin{document}
+
+\smheader{900}{GALLERY --- Moi khoi cua goi}{Thoi gian 90 phut \ $\bullet$ \ Thang diem 10}{https://example.com/gallery}
+
+\begin{smquickkey}
+  \smkeysection{PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN}
+  \smkeymcq{1}{C}\smkeymcq{2}{B}\smkeymcq{3}{C}\smkeymcq{4}{D}
+  \smkeysection{PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI}
+  \smkeytf{1}{Đ}{S}{Đ}{S}\smkeytf{2}{Đ}{Đ}{S}{S}
+  \smkeysection{PHẦN III. TRẢ LỜI NGẮN}
+  \smkeysaq{1}{74,1}\smkeysaq{2}{-2}\smkeysaq{3}{0,9}
+\end{smquickkey}
+
+\begin{smexamreport}[nb=6,th=6,vd=6,vdc=4,time=90]
+  \smstrategy{7.0+}{Làm chắc nhận biết và thông hiểu trước.}
+  \smstrategy{8.5+}{Giữ nhịp NB, TH dưới 30 phút để dành cho VD.}
+  \smstrategy{9.5+}{Làm đủ VD và dành thời gian cho VDC.}
+\end{smexamreport}
+
+\clearpage
+%% ---------- Trắc nghiệm: idea, step, explain, final, tip, casio ----------
+\begin{smsolution}[mucdo=VD, id=G1, phan=1, dang={Cực trị hàm số}]{1}{%
+  Tìm $m$ để hàm số $y=x^3-3x^2+mx-1$ có hai điểm cực trị.
+  \par\smallskip
+  \textbf{A.} $m\ge3$. \quad \textbf{B.} $m>3$. \quad \textbf{C.} $m<3$. \quad \textbf{D.} $m\le3$.}
+\smidea{Hàm bậc ba có hai điểm cực trị khi $y'=0$ có \emph{hai nghiệm phân biệt}.}
+\smstep{1}{Tìm đạo hàm}{\smexplain{y'=3x^{2}-6x+m}{Đạo hàm của đa thức bậc ba.}}
+\smstep{2}{Lập điều kiện}{\smexplain{\Delta'=9-3m>0}{Hai nghiệm phân biệt.} \smscore{0.25}}
+\smstep{3}{Ghi chú nhiều dòng}{%
+  \smexplainwide{\begin{aligned} f'(x)&=3x^{2}-3\\ &=3(x-1)(x+1)\end{aligned}}{Đạo hàm rồi phân tích nhân tử.}
+  \smconc{a)}{Đ}{Khớp với kết quả.}\smconc{b)}{S}{Sai ở dấu.}}
+\smfinalmcq{C}{Hàm số có hai điểm cực trị $\iff \Delta'>0 \iff m<3$.}
+\begin{smfasttip}[time=15 giây]{Hàm bậc ba có hai cực trị $\iff b^{2}-3ac>0$}
+  Ở đây $a=1,\ b=-3,\ c=m$ nên \smformula{9-3m>0}.\par\smallskip
+  \smopt{A}{$m=3$: không có cực trị}{no}\quad \smopt{C}{$m=0$: có hai nghiệm}{ok}
+\end{smfasttip}
+\begin{smcasio}{CALC kiểm tra dấu --- fx-580VN X}
+  \smcstep{1}{Nhập $y'$:\par\smallskip \smkey{3}\smalpha{X}\smkey{x²}\smkey{-}\smkey{6}\smalpha{X}\smkey{+}\smkey{4}}
+  \smcstep{2}{Bấm \smkey{CALC}\smthen nhập $X=1$\smthen\smkey{=}.}
+  \smscreen{3X^2-6X+4}{1}
+  \smscreen{S<=>D}{1.333333333}
+\end{smcasio}
+\end{smsolution}
+
+%% ---------- Đúng / Sai từng ý ----------
+\begin{smsolution}[mucdo=TH, id=G2, phan=2, dang={Khảo sát hàm số}]{1}{%
+  Cho $f(x)=\frac{2x+1}{x-1}$. Xét tính đúng sai các mệnh đề a, b, c, d.}
+\begin{smtfsolution}
+  \smtfitem{a)}{Tập xác định là $\mathbb{R}\setminus\{1\}$.}{Đ}{%
+    \smtfstep{1}{Điều kiện xác định}Mẫu thức khác $0$.\smtfwhy{Điều kiện duy nhất là $x\neq1$.}}
+  \smtfitem{b)}{Hàm số nghịch biến trên tập xác định.}{S}{%
+    \smbbt[f,asym={2}]{$-\infty$,$1$,$+\infty$}{-,-}{$2$,$-\infty$,$+\infty$,$2$}
+    \smtfwhy{Chỉ nghịch biến trên \emph{từng khoảng}.}}
+  \smtfitem{c)}{Đồ thị có tiệm cận ngang $y=2$.}{Đ}{\smtfwhy{$\lim=2$.}}
+  \smtfitem{d)}{Đồ thị có đúng hai điểm nguyên.}{S}{\smtfwhy{Có bốn điểm nguyên.}}
+\end{smtfsolution}
+\end{smsolution}
+
+\clearpage
+%% ---------- Tự luận: barem, hai cách, hình, bbt, bẫy, mở rộng ----------
+\begin{smsolution}[mucdo=VDC, id=G3, phan=4, dang={GTLN, GTNN}]{1}{%
+  Tìm giá trị lớn nhất và nhỏ nhất của $y=x^{3}-3x^{2}+2$ trên $[-1;3]$.}
+\smimmini[0.40]{%
+  \smstep{1}{Điểm tới hạn}{\smexplain{y'=3x(x-2)}{Phân tích nhân tử.} \smscore{0.25}}
+  \smstep{2}{Bảng biến thiên}{%
+    \smbbt{$-1$,$0$,$2$,$3$}{+,-,+}{$-2$,$2$,$-2$,$2$}}%
+}{%
+  \smfigure[Đồ thị $y=x^{3}-3x^{2}+2$.]{%
+    \begin{tikzpicture}[x=1.0cm,y=0.5cm]
+      \smaxes{-1.2}{3.4}{-3}{3.4}
+      \smplot[smAnswer]{-1}{0}{\x*\x*\x-3*\x*\x+2}
+      \smplot[smScore]{0}{2}{\x*\x*\x-3*\x*\x+2}
+      \smplot[smAnswer]{2}{3}{\x*\x*\x-3*\x*\x+2}
+      \smhl{(0,2)}\smhl{(2,-2)}
+      \smnote[1.7cm]{(2,-2)}{(2.9,-2.4)}{Cực tiểu $(2;-2)$}
+    \end{tikzpicture}}%
+}
+\smfinalessay{\max y=2,\qquad \min y=-2}
+\begin{smrubric}{2.0}
+  \smrubrichead{CÁC MỐC CHẤM ĐIỂM}
+  \smrubricitem{0.50}{Tính đúng đạo hàm và giải đúng $y'=0$.}
+  \smrubricitem{0.50}{Tính đúng bốn giá trị tại đầu mút và điểm tới hạn.}
+  \smrubricitem{1.00}{So sánh và kết luận đúng GTLN, GTNN.}
+  \smrubrichead{ĐIỂM TRỪ KHI THIẾU ĐIỀU KIỆN}
+  \smrubricdeduct{0.25}{Không kiểm tra nghiệm có thuộc đoạn hay không.}
+\end{smrubric}
+\smtotalscore{2.0}
+\begin{smtwoways}{Cách 1: Tự luận}{Cách 2: Đặc biệt hoá}
+  Xét $f(x)=x^{3}-3x$. \smscore{0.25}\par
+  Cực đại $f(-1)=2$, cực tiểu $f(1)=-2$. \smscore{0.25}
+  \smwaybreak
+  \textbf{Thử $m=0$.} Ba nghiệm phân biệt.\par
+  {\itshape Cách 2 chỉ dùng cho trắc nghiệm.}
+\end{smtwoways}
+\begin{smtrap}{Lấy dấu bằng khi biện luận số nghiệm}
+  \smwrong[0.25]{Kết luận $-2\le m\le2$ vì cho rằng đường thẳng ``chạm'' cực trị vẫn đủ ba nghiệm.}
+  \smright{Khi $m=\pm2$ chỉ có hai nghiệm phân biệt nên phải lấy \emph{hai đầu mở}: $-2<m<2$.}
+\end{smtrap}
+\begin{smextend}{Từ một bài toán đến công thức tổng quát}
+  Với parabol $y=ax^{2}+bx+c$ cắt trục hoành tại $x_1<x_2$:
+  \smgeneral{S=\dfrac{|a|\,(x_2-x_1)^{3}}{6}}
+  \smsimilar{Tính diện tích giới hạn bởi $y=-x^2+2x+3$ và trục hoành.}{$S=\dfrac{32}{3}$}
+\end{smextend}
+\end{smsolution}
+
+%% ---------- Bài toán thực tế, trả lời ngắn ----------
+\begin{smrealworldsol}[linhvuc=Hình học tối ưu, mucdo=VDC, id=G4, phan=3]{1}{%
+  Từ tấm tôn hình vuông cạnh $10$ dm cắt bốn góc rồi gấp thành hộp không nắp. Tính thể tích lớn nhất (lít, làm tròn phần chục).}
+\smphase{1}{MÔ HÌNH HÓA TOÁN HỌC}{Gọi $x$ là cạnh hình vuông bị cắt, $0<x<5$.
+  \smexplain{V(x)=x(10-2x)^{2}}{Hàm mục tiêu.} \smscore{0.25}}
+\smphase{2}{GIẢI QUYẾT BÀI TOÁN GIẢI TÍCH}{%
+  \smexplain{V'(x)=(10-2x)(10-6x)}{Đạo hàm của một tích.}
+  \smbbt{$0$,$\dfrac53$,$5$}{+,-}{$0$,$\dfrac{2000}{27}$,$0$} \smscore{0.50}}
+\smphase{3}{ĐỐI CHIẾU \& QUY ĐỔI ĐƠN VỊ + LÀM TRÒN OMR}{%
+  $V_{\max}=\dfrac{2000}{27}\approx74{,}1$ lít. \smscore{0.25}
+  \smfinalsaq{74,1}}
+\smcheck{%
+  \smplaus{Chiều cao hộp}{$x\approx1{,}67$ dm}{phải nằm trong khoảng $(0;5)$}{ok}
+  \smplaus{Nếu đổi sai đơn vị}{$74\,100$ lít}{quá lớn đối với tấm tôn $10\times10$ dm}{no}}
+\smtotalscore{1.0}
+\end{smrealworldsol}
+
+\end{document}

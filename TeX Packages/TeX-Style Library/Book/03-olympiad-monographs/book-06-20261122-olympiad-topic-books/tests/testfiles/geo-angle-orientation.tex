@@ -1,0 +1,23 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo]{vnolympiad}
+\begin{document}
+\olympsection{Ký hiệu góc không phụ thuộc chiều nhập}
+% Với geo=fastgeo cả hai cách nhập cho CÙNG một góc nhỏ hơn 180 độ (bản TikZ cũ vẽ góc phản xạ khi nhập ngược chiều).
+\noindent
+\begin{tikzpicture}[olympscale=0.9cm]
+  \coordinate (A) at (0,0);\coordinate (B) at (2,0);\coordinate (C) at (-2,-0.4);
+  \draw[olympline](A)--(B) (A)--(C);\olympangle[2]{B}{A}{C}{7mm}\node at (0,-1.6) {$B,A,C$};
+\end{tikzpicture}\quad
+\begin{tikzpicture}[olympscale=0.9cm]
+  \coordinate (A) at (0,0);\coordinate (B) at (2,0);\coordinate (C) at (-2,-0.4);
+  \draw[olympline](A)--(B) (A)--(C);\olympangle[2]{C}{A}{B}{7mm}\node at (0,-1.6) {$C,A,B$};
+\end{tikzpicture}\quad
+\begin{tikzpicture}[olympscale=0.9cm]
+  \coordinate (P) at (0,0);\coordinate (Q) at (2,0);\coordinate (R) at (2,2);
+  \draw[olympline](P)--(Q)--(R);\olympright{P}{Q}{R}\node at (1,-0.6) {$P,Q,R$};
+\end{tikzpicture}\quad
+\begin{tikzpicture}[olympscale=0.9cm]
+  \coordinate (P) at (0,0);\coordinate (Q) at (2,0);\coordinate (R) at (2,2);
+  \draw[olympline](P)--(Q)--(R);\olympright{R}{Q}{P}\node at (1,-0.6) {$R,Q,P$};
+\end{tikzpicture}
+\end{document}

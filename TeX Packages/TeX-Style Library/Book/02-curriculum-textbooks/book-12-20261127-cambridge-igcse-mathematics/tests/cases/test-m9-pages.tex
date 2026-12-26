@@ -1,0 +1,11 @@
+% test-m9-pages.tex -- dot 2: p.10, p.12, p.16.
+% Truoc do (tu igcse/tests): python gen_m9_fixture.py ; gen_header.py ; gen_corner.py
+\documentclass{igcsemath}
+\begin{document}
+\newcommand\samplepage[1]{%
+  \IfFileExists{out/m9-p#1.tex}{\input{out/m9-p#1.tex}}
+    {\typeout{IGC-NOTE|thieu fixture m9-p#1}}}
+\samplepage{10}
+\samplepage{12}
+\samplepage{16}
+\end{document}

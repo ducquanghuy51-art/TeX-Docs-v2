@@ -1,0 +1,258 @@
+[
+  {
+    "file": "vnthptbook.sty",
+    "sha256": "9f26d94d3d2e375c2589b3d7e2b754edc026b5119649e8a08726ad5037ba92ba"
+  },
+  {
+    "file": "vnthptbook-options.code.tex",
+    "sha256": "c671bc55ec30abd2c655da93a613823daac9135f70e80c6c5cd6aa3deec458fa"
+  },
+  {
+    "file": "vnthptbook-foundation.code.tex",
+    "sha256": "5c2f00ce4179200f16a664230c9a8a47d3f069af6a5087daa622a210a786d522"
+  },
+  {
+    "file": "vnthptbook-data.code.tex",
+    "sha256": "2264bc7445755066c9cd9aeb6d8074126873cb9cd7eac07fda51de7f4dd5af86"
+  },
+  {
+    "file": "vnthptbook-questions.code.tex",
+    "sha256": "2232715e8ff893f09fea6a6f3d631a78ea16ec5492f678085946802695639045"
+  },
+  {
+    "file": "vnthptbook-solutions.code.tex",
+    "sha256": "5bcf37bc3fe1b9d658707fbf2b1330cb52e00d960c2754ac2c579ed45fdf6519"
+  },
+  {
+    "file": "vnthptbook-support.code.tex",
+    "sha256": "db6e612c96479aba6a0b28f5a2877a0bf6ac011b6d56c46a499a4617352981fd"
+  },
+  {
+    "file": "vnthptbook-editorial.code.tex",
+    "sha256": "be8865b5746f7d1565d1d3f1048b2cd3d97ac4f026ab605133fee6128297ede9"
+  },
+  {
+    "file": "vnthptbook-config.code.tex",
+    "sha256": "674a54e7c6b3b47ed19fc534c24e7a8324d9e045b0d941489abdae0b71adf088"
+  },
+  {
+    "file": "vnthptbook-accessibility.code.tex",
+    "sha256": "3a810b75680aba2dc2970dbd1446e7633ac6c42bc5d2c96dcfd741b253c331d7"
+  },
+  {
+    "file": "build-standalone.py",
+    "sha256": "60a44f79ac0f05d665bcee22c4c5221a88b9c300e0f011c9ad55c4add3c6372e"
+  },
+  {
+    "file": "README.md",
+    "sha256": "a5ca5417d1fd6b86f1fb16aa18b3d12553d5bc94a8c6bf0a84288851741416cc"
+  },
+  {
+    "file": "GUIDE-v3.0.md",
+    "sha256": "0fbfd14a58e48d406234a67d98aa1a7e8c859b053db9ef9e2a9828932cb4eeff"
+  },
+  {
+    "file": "FEATURES.md",
+    "sha256": "076e6cadc231dc43a043379bce190d3260c88cd1b7378948df06beed3eb9d621"
+  },
+  {
+    "file": "data-proof-content.tex",
+    "sha256": "af7cb9f09d603ef6915cef2ec0b85b60e5e7244279565d11f8f2539d92ad5119"
+  },
+  {
+    "file": "main.tex",
+    "sha256": "b5ee1ee702ef10e53ac45020641de906fb097c93029cd331a5d2388ce2712be0"
+  },
+  {
+    "file": "main.pdf",
+    "sha256": "a69b274a2ead9ac842e1a702c49416ede6575f809e6fba6adc32cc55d7fa0ef1"
+  },
+  {
+    "file": "main.vndata",
+    "sha256": "acc0aeaf3dc88dbb30b567156b2d381c23d83c0a8cf29f39b572bf79720ed4b0"
+  },
+  {
+    "file": "print.tex",
+    "sha256": "1ea2a191505e6923085f2ee4645a9c14fe20ce9495484d36f769b2174f03b5a5"
+  },
+  {
+    "file": "print.pdf",
+    "sha256": "732f8f69ac60cad2846ed9c1f1d6ce7bf84fb784031f16a4434ecd37ab259f17"
+  },
+  {
+    "file": "print.vndata",
+    "sha256": "acc0aeaf3dc88dbb30b567156b2d381c23d83c0a8cf29f39b572bf79720ed4b0"
+  },
+  {
+    "file": "a4.tex",
+    "sha256": "3e622ff056aa2a611ecfb9eba4acc443b654c86383cf3049526f0fddbdb9c771"
+  },
+  {
+    "file": "print-a4.tex",
+    "sha256": "1d42492fee05d2605492c69a440b6254515425f5f5967ad83309248833448ba9"
+  },
+  {
+    "file": "print-simplex.tex",
+    "sha256": "cb6c94fe329561e07a5e083477a14dfaa5d5a2dd848f994aa7b399b1ec140a93"
+  },
+  {
+    "file": "cover-crowded.tex",
+    "sha256": "910be3cb52bd03f07d0448d90e3653645feb337489c050ff53a5059e26d7df8e"
+  },
+  {
+    "file": "cover-long.tex",
+    "sha256": "f89ae850fd8dc46228ddf19b498af6e9ede6d5fa50c808e10265825d72269d81"
+  },
+  {
+    "file": "cover-long-a4.tex",
+    "sha256": "6f20857f4c59bab473e83338639541530b3f05edbc58f5e42e8200ccaf545a6f"
+  },
+  {
+    "file": "cover-long-print.tex",
+    "sha256": "7daf3194524d3fcfa7750720deeeaac86b5e029a2a4bafe8d4609a24f8fdd7eb"
+  },
+  {
+    "file": "cover-long-a4-print.tex",
+    "sha256": "696faddcf6dd5a37a2c3150324194c6af42d1556f541d132c2a721d01d1948b4"
+  },
+  {
+    "file": "cover-dense.tex",
+    "sha256": "ad2228b76d37b3eb81eb822bbdbb03ba1d0542870bd269279f3520414c292b61"
+  },
+  {
+    "file": "jacket-long.tex",
+    "sha256": "0aeb390ee291a8004b65e6df3ec229496cadd1e0560be448f337b7d2e3a74bb8"
+  },
+  {
+    "file": "jacket-long-print.tex",
+    "sha256": "5f6cdecaf7d729176ae6f28acfbbd8626ddd61a8b7b2c744d4269035c6bf2f77"
+  },
+  {
+    "file": "teacher.tex",
+    "sha256": "8c97600d0ea5d1f208d7aaf825dec19e9303b73df5e278cf542ecbb95aea0f10"
+  },
+  {
+    "file": "keyonly.tex",
+    "sha256": "365f9567335e10e1ee3ba54a17e6e764fe71c578bf61bf8cf40643fae77d8bde"
+  },
+  {
+    "file": "omr-start.tex",
+    "sha256": "5c6941066178b1f695554effc21b8d6b29049b3b40dd40810f2518c031d85f78"
+  },
+  {
+    "file": "compact.tex",
+    "sha256": "ba09af5974ca21645a76a40463302e3a63ccb69ce001c36cec1f12366e181297"
+  },
+  {
+    "file": "relaxed.tex",
+    "sha256": "2f54217858ac1ac98dbb6fb8593d785faaa77cee265749805fc5bdc0df87ff2d"
+  },
+  {
+    "file": "legacy-math.tex",
+    "sha256": "ab4e7b42deaea470b2e3d2f668d1cfeaeb8148a38d971f436ff6fbb2bc51cd8f"
+  },
+  {
+    "file": "scorecard-compact.tex",
+    "sha256": "fd5b1861c45e8263a2c39f54b6452025d35e56145b2a42e9ae5a98a473d10cfb"
+  },
+  {
+    "file": "semantic-test.tex",
+    "sha256": "96e5ea87321eb3b1d54e5bb9909d37974eafcde67ff36778199fc4e6b916b8ef"
+  },
+  {
+    "file": "columns-test.tex",
+    "sha256": "2932d448e0663dae468b23cb5f2dc18fd33c76d08fec70a3aa1099b7f5d273fd"
+  },
+  {
+    "file": "analytics-test.tex",
+    "sha256": "d2f8683422906285029c48d264cceb446a4b6a141151cfa04d478d718bfcd3cb"
+  },
+  {
+    "file": "omr-long.tex",
+    "sha256": "6366b6164f460a6a04feea1bd4cdae6cd02ed1975fdea009a7413c1e2f9bb2be"
+  },
+  {
+    "file": "omr-long-a4.tex",
+    "sha256": "c118d7df11a56f7bc060f3b15d958ac10d60c243c0d2f113976b21a650f08fd6"
+  },
+  {
+    "file": "omr-long-teacher.tex",
+    "sha256": "4100cc6d56bd41c7e90911b8a4cff15c87980ae0a832afebe33fbdafd728709d"
+  },
+  {
+    "file": "navigation-minimal.tex",
+    "sha256": "3708e76ac2a0f90cddd1c908d1ed74484339bf36cc01e7ef680000403a086719"
+  },
+  {
+    "file": "jacket.tex",
+    "sha256": "f13a0b68e57fc98b4c5a6cad98b9c66c4a02200d617a87d4e7f764d5baa4bc76"
+  },
+  {
+    "file": "jacket-a4.tex",
+    "sha256": "9beede5fae3d308aa2d4646e7432830f117e8566406813161391b4a99519dfa4"
+  },
+  {
+    "file": "jacket-print.tex",
+    "sha256": "6ba274d87cd3535de4020f74ea9741d77fc4ec8051f51f4e6b709f8962b001a4"
+  },
+  {
+    "file": "jacket-thin.tex",
+    "sha256": "d2e77376dd43093d0aeb740b192cb7144eeceb06259afd7394f857d275bb0e36"
+  },
+  {
+    "file": "profile-metrics.tex",
+    "sha256": "8450d3f960a6b486ce60cc4e8c9bde17a122130deab4929a773fbe40a238b544"
+  },
+  {
+    "file": "profile-metrics-print.tex",
+    "sha256": "0a5661fbdb27d3cc484f3594d14a620ccb619d701a8eb4277585513c04eccbe8"
+  },
+  {
+    "file": "profile-metrics-a4.tex",
+    "sha256": "f65676f6a84078edc7f6055fd5844eb3576bb21bcc409dfe9badf2474e83c4e6"
+  },
+  {
+    "file": "profile-metrics-print-a4.tex",
+    "sha256": "d47fd6d8aa42f81ed5cb21293f874572f9e0838be2013c567d0462568b07969f"
+  },
+  {
+    "file": "reading.tex",
+    "sha256": "84615fb16e5125effa91490292b61140f9c6d462d6aad1b5c13a7ec5d82b49ad"
+  },
+  {
+    "file": "reading.pdf",
+    "sha256": "f46e4fccd1f1c405b395a401ae580009e9688ed38353fdb77b969af5d6295d65"
+  },
+  {
+    "file": "reading.vndata",
+    "sha256": "acc0aeaf3dc88dbb30b567156b2d381c23d83c0a8cf29f39b572bf79720ed4b0"
+  },
+  {
+    "file": "reading-a4.tex",
+    "sha256": "7fd31b068b52c7a2665442132b174505c79bd08cc2555dfc90130b721da62d02"
+  },
+  {
+    "file": "reading-keyonly.tex",
+    "sha256": "2ffb194d08d6d2683833e615725cdb25e6f8718a1a19411d7135d701a623b11e"
+  },
+  {
+    "file": "accessibility-test.tex",
+    "sha256": "3db37b7070c9491e264ae01d8702130cc21928754f0be1cdf909eda420c92b1e"
+  },
+  {
+    "file": "design-test.tex",
+    "sha256": "99ca46a56c606f27d6f6c79bd84c7aa0853c10f001e992a7130363fb7b97d983"
+  },
+  {
+    "file": "data-proof-a.tex",
+    "sha256": "44eba804385c380e219801848d2c5627ca4b0db4069bea4a6a4b7ae03c03b237"
+  },
+  {
+    "file": "data-proof-b.tex",
+    "sha256": "893c9060244c2d781281a21999d7e73621b91f83ea534920d592d0afc38a0203"
+  },
+  {
+    "file": "query-test.tex",
+    "sha256": "8759bfe8e8ae915e9e1bdaab3e7ca0bfbc8797c0583e8e8d256483fd5c9156d8"
+  }
+]

@@ -1,0 +1,35 @@
+%% BUG-11, BUG-13, BUG-15, BUG-16: every block with its secondary marks, then the body of the book again.
+%% The answers are forced to a later page so that the page number in the note is not the page of the questions.
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\begin{quickcheck}
+\exgroup{1--2}{GROUPQC find.}
+\exercise first.
+\exercise \exwriting second.\exfigure{\rule{50bp}{20bp}}
+\end{quickcheck}
+\newpage
+\begin{exerciseset}
+\exgroup{1--2}{GROUPES find.}
+\exercise[graph] first.
+\exercise \exwriting second.\exfigure{\rule{50bp}{20bp}}
+\begin{focusonconcepts}\exercise inside the frame.\end{focusonconcepts}
+\end{exerciseset}
+\newpage
+\begin{quickcheckanswers}\qcanswer{1}{ANSWERONE}\end{quickcheckanswers}
+BODYTEXT after the blocks.
+\calcetfigure{\rule{80bp}{30bp}}{BODYFIGURE}
+\newpage
+\begin{chapterreview}
+\exgroup{1--2}{GROUPCR find.}
+\exercise[graph] first.
+\exercise \exwriting second.\exfigure{\rule{50bp}{20bp}}
+\begin{focusonconcepts}\exercise inside the frame.\end{focusonconcepts}
+\end{chapterreview}
+\begin{makingconnections}
+\exgroup{1--2}{GROUPMC find.}
+\exercise[graph] first.
+\exercise \exwriting second.\exfigure{\rule{50bp}{20bp}}
+\begin{focusonconcepts}\exercise inside the frame.\end{focusonconcepts}
+\end{makingconnections}
+\end{document}

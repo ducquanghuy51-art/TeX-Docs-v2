@@ -1,0 +1,14 @@
+% Khối chữ và lưới baseline. Trang không trang trí để đo được từng nét.
+% Trang 1 mang số lẻ (5), trang 2 mang số chẵn (6).
+\documentclass{mcs}
+\pagestyle{empty} % phải tắt toàn bộ khung trang
+\newcommand\probepage{%
+  HHHH\\ HHHH\\ HHHH\\ HHHH\par
+  HHHH\par
+  \vfill
+  \noindent\rule{\textwidth}{4\mcsU}}
+\begin{document}
+\setcounter{page}{5}
+\probepage\clearpage
+\probepage
+\end{document}

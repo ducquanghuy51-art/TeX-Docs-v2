@@ -1,0 +1,13 @@
+% Chuan hoa gia tri Dung/Sai: \sm@tfnorm dat \sm@tfcode (T|F) va \sm@tfsym (Đ|S)
+\documentclass{article}
+\input{regression-test}
+\usepackage{vnsolmanual}
+\makeatletter
+\begin{document}
+\START
+\TEST{Dung/Sai: cac gia tri hop le}{%
+  \def\check#1{\sm@tfnorm{#1}\TYPE{[#1] -> \sm@tfcode}}%
+  \check{Đ}\check{đ}\check{D}\check{d}\check{T}\check{t}\check{1}\check{Dung}\check{True}%
+  \check{S}\check{s}\check{F}\check{f}\check{N}\check{n}\check{0}\check{Sai}\check{False}%
+}
+\END

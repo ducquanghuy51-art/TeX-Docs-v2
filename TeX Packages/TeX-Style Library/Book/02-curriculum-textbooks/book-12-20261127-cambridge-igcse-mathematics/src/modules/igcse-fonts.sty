@@ -1,0 +1,320 @@
+%% igcse-fonts.sty -- nap font goc (ADR-02), lenh \igcTyp<ID>, \igcFontProbe.
+%% Tuy bien (dinh nghia TRUOC \documentclass):
+%%   \newcommand\igcFontPath{D:/duong/dan/font/}      % dung dau "/"
+%%   \newcommand\igcFontMapOverrides{\igcFontMap{Dax-Bold}{DaxOT-Bold.otf}}
+%% Ten lenh TeX khong chua chu so: SEC1->\igcTypSECOne, SEC2->\igcTypSECTwo,
+%% SEC3->\igcTypSECThree, QN2->\igcTypQNTwo. Dang chung: \igcUseTyp{SEC1}.
+%% Lenh TYP chi doi font + co + leading, KHONG doi mau.
+%% Khong dung tlig: giu nguyen ky tu nguon (nhay thang/cong, gach en nhap U+2013).
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesExplPackage{igcse-fonts}{2026-11-27}{0.1}{IGCSE type system}
+
+\providecommand \igcFontPath { ./fonts/ }
+\providecommand \igcFontMapOverrides { }
+\providecommand \ifigc@lrhbold { \iffalse }
+\RequirePackage{igcse-tokens}
+\RequirePackage[no-math]{fontspec}
+
+\msg_new:nnnn { igcse } { missing-fonts }
+  { Missing~font~file(s)~in~`#1':~#2 }
+  {
+    Define~\token_to_str:N \igcFontPath \ before~\token_to_str:N \documentclass,~
+    or~remap~names~with~\token_to_str:N \igcFontMapOverrides .
+  }
+\msg_new:nnn { igcse } { psname-mismatch }
+  { File~`#1'~has~PostScript~name~`#2',~expected~`#3'.~Check~version/metrics. }
+\msg_new:nnn { igcse } { unknown-face } { Unknown~font~face~`#1'. }
+\msg_new:nnn { igcse } { unknown-typ } { Unknown~type~style~`#1'. }
+\msg_new:nnn { igcse } { probe-absent }
+  { Optional~symbol~fonts~not~found~(ADR-05~fallback~applies):~#1 }
+
+% ---------------- bang anh xa face -> ten tep ----------------
+\prop_new:N \g__igc_fontmap_prop
+\seq_new:N \g__igc_faces_seq
+\NewDocumentCommand \igcFontMap { m m } { \prop_gput:Nnn \g__igc_fontmap_prop {#1} {#2} }
+\clist_map_inline:nn
+  {
+    Dax-Regular, Dax-Medium, Dax-MediumItalic, Dax-Bold, Dax-Black, Dax-Italic,
+    Formata-Light, Formata-LightItalic, Formata-Regular, Formata-Italic,
+    Formata-Medium, Formata-Bold, Formata-BoldCondensed,
+    MinionPro-Regular, MinionPro-It, MinionPro-Bold
+  }
+  {
+    \seq_gput_right:Nn \g__igc_faces_seq {#1}
+    \igcFontMap {#1} {#1.otf}
+  }
+\igcFontMapOverrides
+
+\tl_new:N \g__igc_fontpath_tl
+\tl_gset:Ne \g__igc_fontpath_tl { \igcFontPath }
+\str_if_eq:eeF { \str_item:Nn \g__igc_fontpath_tl { -1 } } { / }
+  { \tl_gput_right:Nn \g__igc_fontpath_tl { / } }
+
+\cs_new:Npn \__igc_file:n #1 { \prop_item:Nn \g__igc_fontmap_prop {#1} }
+\cs_generate_variant:Nn \__igc_file:n { e }
+\cs_new:Npn \__igc_fullpath:n #1 { \g__igc_fontpath_tl \__igc_file:n {#1} }
+
+% ---------------- ham Lua (viet ngoai ExplSyntax de giu dau cach) -------
+\ExplSyntaxOff
+\directlua{
+  function igcse_isfile(path)
+    tex.sprint(lfs.isfile(path) and "1" or "0")
+  end
+  function igcse_fontinfo(path, key)
+    local ok, info = pcall(fontloader.info, path)
+    if ok and type(info) == "table" then
+      if not info.fontname and info[1] then info = info[1] end
+      tex.sprint(-2, tostring(info[key] or "?"))
+    else
+      tex.sprint(-2, "?")
+    end
+  end
+}
+\ExplSyntaxOn
+
+% ---------------- kiem ton tai (loi dung, liet ke du ten tep) ----------------
+\seq_new:N \l__igc_missing_seq
+\seq_map_inline:Nn \g__igc_faces_seq
+  {
+    \str_if_eq:eeF
+      {
+        \lua_now:e
+          { igcse_isfile("\lua_escape:e { \__igc_fullpath:n {#1} }") }
+      }
+      { 1 }
+      { \seq_put_right:Ne \l__igc_missing_seq { \__igc_file:n {#1} } }
+  }
+\seq_if_empty:NF \l__igc_missing_seq
+  {
+    \msg_fatal:nnee { igcse } { missing-fonts }
+      { \g__igc_fontpath_tl }
+      { \seq_use:Nn \l__igc_missing_seq { ,~ } }
+  }
+
+% ---------------- kiem ten PostScript (canh bao neu khac) ----------------
+\cs_new:Npn \__igc_fontinfo:nn #1#2
+  {
+    \lua_now:e
+      { igcse_fontinfo("\lua_escape:e { \__igc_fullpath:n {#1} }", "#2") }
+  }
+\tl_new:N \l__igc_psname_tl
+\seq_map_inline:Nn \g__igc_faces_seq
+  {
+    \tl_set:Ne \l__igc_psname_tl { \__igc_fontinfo:nn {#1} { fontname } }
+    \str_if_eq:eeF { \l__igc_psname_tl } {#1}
+      {
+        \msg_warning:nneee { igcse } { psname-mismatch }
+          { \__igc_file:n {#1} } { \l__igc_psname_tl } {#1}
+      }
+  }
+
+% ---------------- ho font ----------------
+\tl_const:Nn \c__igc_features_tl
+  % WordSpace={1,0,0}: khoang trang khong co gian, nhu PDF mau (canh trai)
+  { Ligatures=Common, Kerning=On, RawFeature={-tlig}, WordSpace={1,0,0} }
+% \__igc_family:Nn \cs {face}
+\cs_new_protected:Npn \__igc_family:Nn #1#2
+  {
+    \use:e
+      {
+        \exp_not:N \newfontfamily \exp_not:N #1 { \__igc_file:n {#2} }
+          [ Path={ \g__igc_fontpath_tl } , \exp_not:V \c__igc_features_tl ]
+      }
+  }
+% \__igc_family:Nnn \cs {face dung} {face nghieng}
+\cs_new_protected:Npn \__igc_family:Nnn #1#2#3
+  {
+    \use:e
+      {
+        \exp_not:N \newfontfamily \exp_not:N #1 { \__igc_file:n {#2} }
+          [ Path={ \g__igc_fontpath_tl } , \exp_not:V \c__igc_features_tl ,
+            ItalicFont={ \__igc_file:n {#3} } ]
+      }
+  }
+\use:e
+  {
+    \exp_not:N \setmainfont { \__igc_file:n { MinionPro-Regular } }
+      [ Path={ \g__igc_fontpath_tl } , \exp_not:V \c__igc_features_tl ,
+        ItalicFont={ \__igc_file:n { MinionPro-It } } ,
+        BoldFont={ \__igc_file:n { MinionPro-Bold } } ]
+  }
+\__igc_family:Nnn \igc@ffDaxRegular     { Dax-Regular } { Dax-Italic }
+\__igc_family:Nnn \igc@ffDaxMedium      { Dax-Medium }  { Dax-MediumItalic }
+\__igc_family:Nn  \igc@ffDaxBold        { Dax-Bold }
+\__igc_family:Nn  \igc@ffDaxBlack       { Dax-Black }
+% TYP-WET: mau thu khoang cach chu -0.1 o co 12.5 (do tung glyph: buoc nao
+% cung hep hon dung 0.10), tuc LetterSpace = -0.8 phan tram co chu
+\use:e
+  {
+    \exp_not:N \newfontfamily \exp_not:N \igc@ffDaxBoldWE
+      { \__igc_file:n { Dax-Bold } }
+      [ Path={ \g__igc_fontpath_tl } , \exp_not:V \c__igc_features_tl ,
+        LetterSpace=-0.8 ]
+  }
+\__igc_family:Nnn \igc@ffFormataLight   { Formata-Light }   { Formata-LightItalic }
+% Formata Regular can ca dam (chu dam trong o vi du mau la Formata-Bold)
+\use:e
+  {
+    \exp_not:N \newfontfamily \exp_not:N \igc@ffFormataRegular
+      { \__igc_file:n { Formata-Regular } }
+      [ Path={ \g__igc_fontpath_tl } , \exp_not:V \c__igc_features_tl ,
+        ItalicFont={ \__igc_file:n { Formata-Italic } } ,
+        BoldFont={ \__igc_file:n { Formata-Bold } } ]
+  }
+\__igc_family:Nn  \igc@ffFormataMedium  { Formata-Medium }
+\__igc_family:Nn  \igc@ffFormataBold    { Formata-Bold }
+% TYP-SECN: mau xep so muc khong kerning (moi chu so rong dung 0.5 em)
+\use:e
+  {
+    \exp_not:N \newfontfamily \exp_not:N \igc@ffFormataBoldCond
+      { \__igc_file:n { Formata-BoldCondensed } }
+      [ Path={ \g__igc_fontpath_tl } , \exp_not:V \c__igc_features_tl ,
+        Kerning=Off ]
+  }
+\cs_new_protected:Npn \__igc_ffMinion: { }
+
+% TYP-FIG: Times New Roman la tuy chon (ADR-05), vang thi dung Minion
+\IfFontExistsTF { Times~New~Roman }
+  { \newfontfamily \igc@ffFigure { Times~New~Roman } [ \c__igc_features_tl ] }
+  { \cs_new_eq:NN \igc@ffFigure \scan_stop: }
+
+% ---------------- TYP ----------------
+% \__igc_deftyp:nnnn {hau to lenh} {ID token} {family cs} {series/shape}
+\prop_new:N \g__igc_typcs_prop
+\seq_new:N \g__igc_typ_seq
+\cs_new_protected:Npn \__igc_deftyp:nnNn #1#2#3#4
+  {
+    \seq_gput_right:Nn \g__igc_typ_seq {#2}
+    \prop_gput:Nnn \g__igc_typcs_prop {#2} {#1}
+    \cs_new_protected:cpn { igcTyp#1 }
+      {
+        \normalfont #3 #4
+        \fontsize { \igcDim { typ.#2.size } } { \igcDim { typ.#2.lead } }
+        \selectfont
+      }
+  }
+\cs_new_protected:Npn \__igc_deftyp:nNn #1#2#3 { \__igc_deftyp:nnNn {#1} {#1} #2 {#3} }
+% frontmatter / TOC
+\__igc_deftyp:nNn {TTL}   \igc@ffDaxBold {}
+\__igc_deftyp:nNn {FRONT} \igc@ffDaxMedium {}
+\__igc_deftyp:nNn {UNIT}  \igc@ffDaxBlack {}
+\__igc_deftyp:nNn {CHAP}  \igc@ffDaxBold {}
+\__igc_deftyp:nNn {SEC}   \igc@ffDaxMedium {}
+\__igc_deftyp:nNn {BM}    \igc@ffDaxBold {}
+\__igc_deftyp:nNn {BMSUB} \igc@ffDaxMedium {}
+\__igc_deftyp:nNn {SUP}   \igc@ffDaxMedium {}
+\__igc_deftyp:nNn {FOOT}  \igc@ffFormataRegular {}
+\__igc_deftyp:nNn {FOLIO} \igc@ffFormataRegular {}
+% than va hop le
+\__igc_deftyp:nNn {BODY}  \__igc_ffMinion: {}
+\__igc_deftyp:nNn {NOTE}  \igc@ffFormataLight {}
+\__igc_deftyp:nNn {NOTEL} \igc@ffDaxMedium {}
+\__igc_deftyp:nNn {HINT}  \igc@ffFormataLight {}
+\__igc_deftyp:nNn {TIPT}  \igc@ffDaxMedium {}
+\__igc_deftyp:nNn {BUL}   \__igc_ffMinion: {}
+\__igc_deftyp:nNn {RUNIN} \__igc_ffMinion: { \bfseries }
+\__igc_deftyp:nNn {ARW}   \__igc_ffMinion: {} % mui ten ve TikZ (ADR-17)
+% mo dau chuong
+\__igc_deftyp:nNn {NUM}   \igc@ffFormataMedium {}
+\__igc_deftyp:nNn {CHT}   \igc@ffDaxMedium {}
+\__igc_deftyp:nNn {KWH}   \igc@ffFormataBold {}
+\ifigc@lrhbold % ADR-07
+  \__igc_deftyp:nNn {LRH} \igc@ffFormataBold {}
+\else:
+  \__igc_deftyp:nNn {LRH} \igc@ffFormataMedium {}
+\fi:
+\__igc_deftyp:nNn {KWI}   \igc@ffDaxRegular {}
+\__igc_deftyp:nNn {CAP}   \__igc_ffMinion: { \bfseries }
+\__igc_deftyp:nNn {KEY}   \__igc_ffMinion: { \bfseries }
+\__igc_deftyp:nNn {EXT}   \igc@ffDaxRegular {}
+% noi dung chuong
+\__igc_deftyp:nnNn {SECOne}   {SEC1} \igc@ffDaxBold {}
+\__igc_deftyp:nNn  {SECN}            \igc@ffFormataBoldCond {}
+\__igc_deftyp:nnNn {SECTwo}   {SEC2} \igc@ffDaxMedium {}
+\__igc_deftyp:nnNn {SECThree} {SEC3} \igc@ffDaxMedium { \itshape }
+\__igc_deftyp:nNn {EXH}   \igc@ffDaxBold {}
+\__igc_deftyp:nNn {QN}    \igc@ffFormataMedium {} % ADR-06
+\__igc_deftyp:nNn {SUB}   \__igc_ffMinion: { \bfseries }
+\__igc_deftyp:nNn {WET}   \igc@ffDaxBoldWE {}
+\__igc_deftyp:nNn {WEQ}   \igc@ffFormataMedium {}
+\__igc_deftyp:nNn {WEA}   \igc@ffFormataRegular {}
+\__igc_deftyp:nNn {MATH}  \__igc_ffMinion: {}
+\__igc_deftyp:nNn {FIG}   \igc@ffFigure {}
+% Summary / Exam
+\__igc_deftyp:nNn {SUMH}  \__igc_ffMinion: { \bfseries }
+\__igc_deftyp:nNn {SUMB}  \__igc_ffMinion: {}
+\__igc_deftyp:nnNn {QNTwo} {QN2} \__igc_ffMinion: { \bfseries }
+\__igc_deftyp:nNn {MARK}  \__igc_ffMinion: {}
+\__igc_deftyp:nNn {SRC}   \__igc_ffMinion: { \itshape }
+
+% II.3: ten API \igcTypBody (= TYP-BODY)
+\cs_new_protected:Npn \igcTypBody { \igcTypBODY }
+
+\NewDocumentCommand \igcUseTyp { m }
+  {
+    \prop_get:NnNTF \g__igc_typcs_prop {#1} \l_tmpa_tl
+      { \use:c { igcTyp \l_tmpa_tl } }
+      { \msg_error:nnn { igcse } { unknown-typ } {#1} }
+  }
+\NewDocumentCommand \igcMapTyp { m }
+  { \seq_map_inline:Nn \g__igc_typ_seq {#1{##1}} }
+\NewDocumentCommand \igcTypCount { } { \seq_count:N \g__igc_typ_seq }
+
+% PDF mau: moi khoang trang bang nhau, ke ca sau dau cham (oracle ". . . ?")
+\frenchspacing
+
+% ADR-25: \normalsize = TYP-BODY
+\RenewDocumentCommand \normalsize { }
+  {
+    \fontsize { \igcDim { typ.BODY.size } } { \igcDim { typ.BODY.lead } }
+    \selectfont
+  }
+\AddToHook { begindocument/end } { \normalsize }
+
+% ---------------- probe va do do rong ----------------
+\box_new:N \l__igc_measure_box
+% \igcFontMeasure{ID TYP}{chuoi}{rong mong doi, don vi PDF}
+\NewDocumentCommand \igcFontMeasure { m m m }
+  {
+    \hbox_set:Nn \l__igc_measure_box { \igcUseTyp {#1} #2 }
+    \iow_term:e
+      {
+        IGC-ORACLE|#1|#2|Width=~
+        \fp_eval:n
+          { round ( \dim_to_fp:n { \box_wd:N \l__igc_measure_box } * 72 / 72.27 , 2 ) }
+        |#3
+      }
+    \fbox { \box_use:N \l__igc_measure_box }
+  }
+
+\seq_new:N \l__igc_absent_seq
+\NewDocumentCommand \igcFontProbe { }
+  {
+    \seq_map_inline:Nn \g__igc_faces_seq
+      {
+        \iow_term:e
+          {
+            IGC-FONT|##1|\__igc_file:n {##1}|
+            \__igc_fontinfo:nn {##1} { fontname }|
+            \__igc_fontinfo:nn {##1} { version }
+          }
+      }
+    \seq_clear:N \l__igc_absent_seq
+    \clist_map_inline:nn
+      { SymbolStd, Symbol, MT~Extra, STIXGeneral, Times~New~Roman }
+      {
+        \IfFontExistsTF {##1}
+          { \iow_term:n { IGC-GLYPHFONT|##1|present } }
+          {
+            \iow_term:n { IGC-GLYPHFONT|##1|absent }
+            \seq_put_right:Nn \l__igc_absent_seq {##1}
+          }
+      }
+    \seq_if_empty:NF \l__igc_absent_seq
+      {
+        \msg_warning:nne { igcse } { probe-absent }
+          { \seq_use:Nn \l__igc_absent_seq { ,~ } }
+      }
+  }
+
+\endinput

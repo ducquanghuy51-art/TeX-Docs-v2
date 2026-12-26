@@ -1,0 +1,224 @@
+% ibp-toc.sty -- CMP-03..10 (muc luc), CMP-14 (URL). Moi "px" do tren trang iv-vi.
+%
+% \tableofcontents          mo trang "Contents" roi doc .toc
+% Trong than tai lieu (ghi vao .toc, theo thu tu):
+%   \ibtocentry{ten}             muc L1 co so trang (Introduction, backmatter); CMP-10
+%   \ibtocgroup[khoang px]{ten}  nhom L1 khong so trang; CMP-03
+%   \ibtocnote{van ban}          doan ghi chu duoi nhom; CMP-08
+%   \ibtocoption{A}              chuong KE TIEP mang nhan Option A, khong so trang; CMP-06
+%   \ibtocappendix{Appendix}     dong Appendix (mau n = 17); CMP-09
+%   \ibtocplain{ten}             dong con khong so, khong so trang
+%   \ibtocbreak                  sang trang muc luc moi, doi sang nhip trang tiep theo
+% \ibchapter va \ibsection tu ghi dong cua chung.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-toc}[2026-11-29 v0.1 IB Physics: contents]
+\RequirePackage{ibp-core}
+\RequirePackage{ibp-colors}
+\RequirePackage{ibp-fonts}
+\RequirePackage{ibp-geometry}
+\RequirePackage{ibp-spacing}
+\RequirePackage{ibp-openers}
+
+% CMP-14. Robust: lenh di qua .aux roi .toc, neu khong se bi bung ra khi ghi.
+% \detokenize: URL co dau _ khong lam hong bien dich (khong dung duoc % va #).
+\DeclareRobustCommand\iburl[1]{{\ibType{URL}\detokenize{#1}}}
+
+% ---- nhip (px, khoang baseline -> baseline) ----
+% trang mo [0] va trang tiep theo [1]
+% Hieu chuan GD9 theo TONG tren ca trang (so lam tron trong dac ta lam lech 3-5 px)
+\def\ib@tocitem{39.9}      % VR-01b
+\def\ib@tocchap{52.6}      % VR-03 tren trang mo
+\newcommand\ib@tocmetricsnext{%
+  \gdef\ib@tocitem{38.5}% VR-01
+  \gdef\ib@tocchap{51}}% VR-03
+\newcommand\ib@tocmetricsfirst{%
+  \gdef\ib@tocitem{39.9}\gdef\ib@tocchap{52.6}}
+\newcommand*\ib@tocfirst{100}     % VR-04: "Contents" -> muc dau
+\newcommand*\ib@tocgroupskip{69}  % VR-05, VR-09
+\newcommand*\ib@tocnotefirst{38.6}% VR-10
+\newcommand*\ib@tocnotelead{31.1} % VR-11
+\newcommand*\ib@tocLone{69}       % VR-13
+\newcommand*\ib@tocLonelead{46.5} % VR-14
+% dinh trang tiep theo: baseline dong dau (y tren trang)
+\newcommand*\ib@toctopchap{204}
+\newcommand*\ib@toctopgroup{208}
+\newcommand*\ib@toctopline{200}   % baseline cua \hbox{} dau trang (topskip)
+
+% ---- hinh hoc ngang (px tu L) ----
+\newcommand*\ib@tocaxis{918}      % mep phai so trang (PAGE-02: L0 + 1177)
+\newcommand*\ib@tocwide{828}      % be rong toi da dong chuong, muc
+\newcommand*\ib@tocLonew{769}     % CMP-10: ~300 bp
+% CMP-05: nhan mau
+\newcommand*\ib@tabw{231}
+\newcommand*\ib@tabsep{27.5}      % mep phai nhan -> L
+\newcommand*\ib@tabup{24.4}       % dinh nhan tren baseline
+\newcommand*\ib@tabh{66.7}        % 26.2 bp
+\newcommand*\ib@optbase{21}       % baseline chu "Option X" duoi baseline chuong
+
+\newsavebox\ib@tocbox
+\newsavebox\ib@tocnumbox
+\newdimen\ib@tocoff
+\newif\ifib@toctop       % dong ke tiep nam dau trang tiep theo
+\newif\ifib@tocstarted
+\newif\ifib@tocnopage
+\newif\ifib@toclasttab   % dong vua dat co nhan mau va chua co dong con
+% khoang truoc dong CO NHAN. Chuong khong co muc nao thi nhan (66.7 px) se cham
+% nhan ke: chen them mot nhip muc [HYPOTHESIS, khong co mau]
+\newcommand\ib@toctabgap{%
+  \ifib@toclasttab \fpeval{\ib@tocchap+\ib@tocitem}\else \ib@tocchap \fi}
+\def\ib@tocoptpending{}
+\def\ib@tocoptnow{}
+\def\ib@tocfirstdelta{}
+
+% \ib@tocline{delta px}{leading px}{be rong px}{baseline dau trang}{noi dung}
+%   {so trang (rong = khong)}{kieu so trang}{vat o cot le}
+% Moi muc la MOT hop: baseline dong dau cach baseline truoc dung delta px (bat ke
+% chieu cao chu); so trang nam tren baseline DONG CUOI (CMP-10).
+\long\def\ib@tocline#1#2#3#4#5#6#7#8{%
+  \par
+  \edef\ib@tocdelta{#1}%
+  \ifx\ib@tocfirstdelta\@empty\else
+    \edef\ib@tocdelta{\ib@tocfirstdelta}\gdef\ib@tocfirstdelta{}\fi
+  \ifib@toctop
+    \global\ib@toctopfalse
+    \hbox{}\prevdepth=\z@
+    \edef\ib@tocdelta{\fpeval{#4-\ib@toctopline}}%
+  \fi
+  \setbox\ib@tocbox=\vtop{\color@begingroup
+    \hsize=\ibpx{#3}\linewidth=\hsize
+    \parindent\z@ \parskip\z@ \leftskip\z@ \rightskip=0pt plus 1fil
+    \hyphenpenalty\@M \exhyphenpenalty\@M
+    \lineskiplimit=-\maxdimen
+    \hbox{}%
+    \baselineskip=\ibpx{#2}\relax
+    % hop moc rong dung baselineskip: dong dau = moc + leading
+    % \ibType trong #5 dat lai \baselineskip: gan lai NGAY TRUOC \par
+    \noindent #5\strut\baselineskip=\ibpx{#2}\relax\par
+    \xdef\ib@toclastdp{\the\prevdepth}%
+    \color@endgroup}%
+  % do doi tu moc toi dong cuoi (tru leading cua dong dau)
+  \ib@tocoff=\dimexpr\dp\ib@tocbox-\ib@toclastdp-\ibpx{#2}\relax
+  \setbox\ib@tocnumbox=\hbox{\def\ib@a{#6}\ifx\ib@a\@empty\else#7#6\fi}%
+  \setbox\z@=\hbox to\linewidth{%
+    \rlap{\smash{#8}}%
+    % so dong 1 nam duoi moc dung #2 px: nang hop len de baseline hbox = dong dau
+    \rlap{\raise\ibpx{#2}\copy\ib@tocbox}%
+    \rlap{\kern\ibpx{\ib@tocaxis}%
+      \llap{\lower\ib@tocoff\copy\ib@tocnumbox}}%
+    \hss}%
+  \ht\z@=\ibpx{20}\dp\z@=\dimexpr\ib@tocoff+\ib@toclastdp\relax
+  \begingroup
+    \baselineskip=\ibpx{\ib@tocdelta}\lineskiplimit=-\maxdimen
+    \box\z@
+  \endgroup
+  \prevdepth=\ib@toclastdp\relax
+  \global\ib@toclasttabfalse}
+
+% CMP-05 / CMP-06: goc = (L, baseline dong chuong). #1 mau, #2 chu Option (co the rong)
+\newcommand\ib@toctab[2]{%
+  \llap{%
+    \rlap{\color{#1}\vrule width\ibpx{\ib@tabw}
+      height\ibpx{\ib@tabup} depth\ibpx{\fpeval{\ib@tabh-\ib@tabup}}}%
+    \edef\ib@a{#2}%
+    \ifx\ib@a\@empty\else
+      \rlap{\lower\ibpx{\ib@optbase}\hbox to\ibpx{\ib@tabw}{\hss
+        \ibType{TAB}Option~#2\hss}}%
+    \fi
+    \hskip\ibpx{\ib@tabw}\kern\ibpx{\ib@tabsep}}}
+
+% ---- CMP-04: chuong ----
+\def\ib@tocn{0}
+\renewcommand*\l@chapter[2]{%
+  \global\let\ib@tocoptnow\ib@tocoptpending
+  \gdef\ib@tocoptpending{}%
+  \ifx\ib@tocoptnow\@empty\global\ib@tocnopagefalse
+  \else\global\ib@tocnopagetrue\fi
+  % lay so chuong truoc de chon mau
+  \begingroup\def\numberline##1{\xdef\ib@tocn{##1}}%
+    \setbox\z@=\hbox{#1}\endgroup
+  \edef\ib@toccol{\ibCycle{\ib@tocn}}%
+  \def\ib@tocpg{\ifib@tocnopage\else#2\fi}%
+  \edef\ib@tocgap{\ib@toctabgap}%
+  % leading khi ten chuong xuong dong = nhip muc [HYPOTHESIS]
+  \ib@tocline{\ib@tocgap}{\ib@tocitem}{\ib@tocwide}{\ib@toctopchap}%
+    {\ibType{TOC-CH}\color{\ib@toccol}%
+     \def\numberline##1{Chapter ##1 }#1}%
+    {\ifib@tocnopage\else#2\fi}{\ibType{TOC-PG1}}%
+    {\ib@toctab{\ib@toccol}{\ib@tocoptnow}}%
+  \global\ib@toclasttabtrue\nobreak}
+% ---- CMP-07: muc ----
+\renewcommand*\l@section[2]{%
+  \ib@tocline{\ib@tocitem}{\ib@tocitem}{\ib@tocwide}{\ib@toctopline}%
+    {\ibType{TOC-SEC}\def\numberline##1{##1 }#1}%
+    {\ifib@tocnopage\else#2\fi}{\ibType{TOC-PG}}{}}
+% ---- CMP-10: muc L1 co so trang ----
+\newcommand*\l@ibfm[2]{%
+  \global\ib@tocnopagefalse
+  \ib@tocline{\ib@tocLone}{\ib@tocLonelead}{\ib@tocLonew}{\ib@toctopgroup}%
+    {\ibType{TOC-L1}#1}{#2}{\ibType{TOC-PG1}}{}}
+% ---- CMP-03 ----
+\long\def\ib@tocgroupline#1#2{%
+  \ib@tocline{#1}{\ib@tocLonelead}{\ib@tocaxis}{\ib@toctopgroup}%
+    {\ibType{TOC-L1}#2}{}{}{}%
+  \gdef\ib@tocaftergroup{1}\nobreak}
+\def\ib@tocaftergroup{0}
+% ---- CMP-08 ----
+\long\def\ib@tocnoteline#1{%
+  \ib@tocline{\ib@tocnotefirst}{\ib@tocnotelead}{1013}{\ib@toctopline}%
+    {\ibType{TOC-NOTE}#1}{}{}{}}
+% ---- CMP-09 ----
+\long\def\ib@tocappline#1{%
+  \global\ib@tocnopagetrue
+  \edef\ib@toccol{\ibCycle{17}}%
+  \edef\ib@tocgap{\ib@toctabgap}%
+  \ib@tocline{\ib@tocgap}{\ib@tocitem}{\ib@tocwide}{\ib@toctopchap}%
+    {\ibType{TOC-CH}\color{\ib@toccol}#1}{}{}%
+    {\ib@toctab{\ib@toccol}{}}%
+  \global\ib@toclasttabtrue\nobreak}
+\long\def\ib@tocplainline#1{%
+  \ib@tocline{\ib@tocitem}{\ib@tocitem}{\ib@tocwide}{\ib@toctopline}%
+    {\ibType{TOC-SEC}#1}{}{}{}}
+% moc cho ibp-compat (R-08), mac dinh khong lam gi
+\newcommand\ib@toccontinuation{}
+\newcommand\ib@tocbreakline{%
+  \par\newpage\ib@toccontinuation\ib@tocmetricsnext\global\ib@toctoptrue}
+\newcommand\ib@tocoptionline[1]{\gdef\ib@tocoptpending{#1}}
+
+% ---- lenh nguoi dung: ghi vao .toc ----
+\NewDocumentCommand\ibtocentry{m}{\addcontentsline{toc}{ibfm}{#1}}
+% so trang GHI TAY (du lieu): de giu dung so in trong ban goc khi no sai (CF-01)
+\NewDocumentCommand\ibtocentrypage{+m m}{%
+  \addtocontents{toc}{\protect\contentsline{ibfm}{\unexpanded{#1}}{#2}{}}}
+\NewDocumentCommand\ibtocgroup{O{\ib@tocgroupskip} +m}{%
+  \addtocontents{toc}{\protect\ib@tocgroupline{#1}{\unexpanded{#2}}}}
+\NewDocumentCommand\ibtocnote{+m}{%
+  \addtocontents{toc}{\protect\ib@tocnoteline{\unexpanded{#1}}}}
+\NewDocumentCommand\ibtocoption{m}{%
+  \addtocontents{toc}{\protect\ib@tocoptionline{#1}}}
+\NewDocumentCommand\ibtocappendix{O{Appendix}}{%
+  \addtocontents{toc}{\protect\ib@tocappline{#1}}}
+\NewDocumentCommand\ibtocplain{+m}{%
+  \addtocontents{toc}{\protect\ib@tocplainline{\unexpanded{#1}}}}
+\NewDocumentCommand\ibtocbreak{}{%
+  \addtocontents{toc}{\protect\ib@tocbreakline}}
+
+% ---- khung ----
+% Goi ngay sau \ibfmtitle: dong dau cach baseline tieu de \ib@tocfirst px
+\newenvironment{ibtoclist}
+  {\par
+   % bo khoang VR-15 ma \ibfmtitle da them cho doan than
+   \vskip-\dimexpr\ibpx{\ib@fmafter}-\ibLead\relax
+   \makeatletter
+   \ib@tocmetricsfirst
+   \global\ib@toctopfalse \global\ib@tocnopagefalse \global\ib@toclasttabfalse
+   \gdef\ib@tocoptpending{}%
+   \xdef\ib@tocfirstdelta{\ib@tocfirst}%
+   \parskip\z@ \parindent\z@}
+  {\par}
+
+\renewcommand\tableofcontents{%
+  \ibfmtitle{Contents}%
+  \begin{ibtoclist}%
+    \@starttoc{toc}%
+  \end{ibtoclist}}
+\endinput

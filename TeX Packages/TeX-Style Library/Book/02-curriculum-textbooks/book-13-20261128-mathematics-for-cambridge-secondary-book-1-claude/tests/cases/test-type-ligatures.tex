@@ -1,0 +1,13 @@
+% Mọi kiểu chữ phải giữ ligature kiểu TeX: "--" thành en dash, `` '' thành nháy kép cong.
+% Mỗi dòng dựng cùng một chuỗi bằng hai cách; hai bề rộng phải bằng nhau.
+\documentclass{mcs}
+\newcommand\probe[1]{%
+  \setbox0\hbox{\mcsType{#1}a--b ``c'' d}%
+  \setbox2\hbox{\mcsType{#1}a^^^^2013b ^^^^201cc^^^^201d d}%
+  \ifdim\wd0=\wd2 \else \ClassWarning{mcs}{Mat ligature TeX o kieu #1}\fi}
+\begin{document}
+\makeatletter
+\@for\t:=body,body-intro,body-bold,runin,toc-sec,toc-pnum,toc-ch,index,hero,toc-tab,boxtab,extab,ch,runch,h-sans,sec,minor,panel-h,boxsans,call,sign,table-sm,table\do{\probe{\t}}
+\makeatother
+x
+\end{document}

@@ -1,0 +1,93 @@
+% ibp-headings.sty -- CMP-17 (H2), CMP-18 (H3), CMP-24 (muc + idea), CMP-33 (H4)
+% CMP-25 (tieu de chu de NoS) di cung nhan le CMP-19: Giai doan 4.
+% Khong dung titlesec: khoang cach phai cong don (GR-11).
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-headings}[2026-11-28 v0.1 IB Physics: headings]
+\RequirePackage{ibp-core}
+\RequirePackage{ibp-colors}
+\RequirePackage{ibp-fonts}
+\RequirePackage{ibp-geometry}
+\RequirePackage{ibp-spacing}
+\RequirePackage{ibp-pagestyle}
+
+% TeX tinh khoang giua doan truoc va dong dau tieu de bang \baselineskip cua
+% TIEU DE. Tieu de co leading rieng khi ngat dong (VR-38), nen phan truoc duoc
+% bu: vskip = phan_cong_them + \ibLead - leading_tieu_de.
+% #1 phan cong them truoc, #2 leading tieu de (bp), #3 noi dung doan
+% \raggedright xoa \leftskip; vung hep cuc bo (CMP-36) dat hai kich thuoc nay
+\newdimen\ib@headleft \newdimen\ib@headright
+\newcommand\ib@headinset{%
+  \advance\leftskip\ib@headleft\relax \advance\rightskip\ib@headright\relax}
+\newcommand\ib@headblock[3]{%
+  \par\if@nobreak\else\penalty-300 \fi
+  \vskip\dimexpr#1+\ibLead-\ibbp{#2}\relax
+  \begingroup
+    \parindent\z@ \raggedright \hyphenpenalty\@M \exhyphenpenalty\@M
+    \ib@headinset
+    \interlinepenalty\@M
+    #3\par
+  \endgroup
+  \nobreak\vskip\ibPostHead
+  \@nobreaktrue \@afterindentfalse \@afterheading}
+\newcommand\ib@lead[1]{\baselineskip=\ibbp{#1}\relax}
+
+% CMP-17: o GEO-05 (8.6bp) tai mep trai cot, chu tai +17.2bp, ngat dong treo.
+\newlength\ibHtwoHang \setlength\ibHtwoHang{\ibbp{17.2}}
+\newcommand\ibHtwo[1]{%
+  \ib@headblock{\ibPreHtwo}{16}{%
+    \ibType{H-FM}\ib@lead{16}\hangindent=\ibHtwoHang \hangafter=1
+    \noindent\makebox[\ibHtwoHang][l]{\textcolor{ibChSquare}{\rule{\ibbp{8.6}}{\ibbp{8.6}}}}%
+    #1\strut}}
+% CMP-18: H3 xam, ngat dong ve mep trai
+\newcommand\ibHthree[1]{%
+  \ib@headblock{\ibPreHthree}{16.4}{\ibType{H-NAME}\ib@lead{16.4}\noindent#1\strut}}
+% CMP-33: H4 serif dam
+\newcommand\ibHfour[1]{%
+  \ib@headblock{\ibPreHfour}{\ibLeadValue}{%
+    \ibType{H4}\ib@lead{\ibLeadValue}\noindent#1\strut}}
+
+% CMP-24: "C.s Title -- idea", chung mot doan, leading 13.3bp, khong treo.
+% #2 idea la VAN BAN TU DO (CF-15), de rong thi bo dau gach. Chi #1 vao muc luc
+% va header. Tuy chon: phan cong them truoc (mac dinh \ibPreSection).
+% Ngay sau Essential Ideas (VR-28): baseline tieu de cach day rule 88 px, bat ke
+% chieu cao chu. Co \ifib@afteress bi xoa ngay khi co doan van khac chen vao.
+\newif\ifib@afteress
+\def\ib@presecdefault{\ibPreSection}
+\newcommand\ibsection[3][\ibPreSection]{%
+  \par\penalty-400
+  \refstepcounter{section}%
+  \def\ib@secarg{#1}%
+  \let\ib@seclimit\relax
+  \ifib@afteress
+    \global\ib@afteressfalse
+    \ifx\ib@secarg\ib@presecdefault
+      \vskip\dimexpr\ibpx{88}-\ibbp{13.3}\relax
+      \def\ib@seclimit{\lineskiplimit=-\maxdimen}%
+    \else
+      \vskip\dimexpr#1+\ibLead-\ibbp{13.3}\relax
+    \fi
+  \else
+    \vskip\dimexpr#1+\ibLead-\ibbp{13.3}\relax
+  \fi
+  \begingroup
+    \ib@seclimit
+    \parindent\z@ \raggedright \hyphenpenalty\@M \exhyphenpenalty\@M
+    \ib@headinset
+    \interlinepenalty\@M
+    \ib@lead{13.3}%
+    % muc luc va mark ghi TRONG doan tieu de: neu ghi truoc khoang cach, khi
+    % ngat trang chung o lai trang truoc (sai so trang va sai header)
+    \noindent
+    \addcontentsline{toc}{section}{\protect\numberline{\thesection}#2}%
+    \ibSectionHead{\thesection}{#2}%
+    {\ibType{SEC}\ib@lead{13.3}\thesection\ #2}%
+    \def\ib@idea{#3}%
+    \ifx\ib@idea\@empty\else
+      \ {\ibType{SEC-SUB}\ib@lead{13.3}-- #3}%
+    \fi
+    {\ibType{SEC-SUB}\ib@lead{13.3}\par}%
+  \endgroup
+  \nobreak\vskip\ibPostSection
+  \@nobreaktrue \@afterindentfalse \@afterheading}
+\renewcommand\thesection{\thechapter.\arabic{section}}
+\endinput

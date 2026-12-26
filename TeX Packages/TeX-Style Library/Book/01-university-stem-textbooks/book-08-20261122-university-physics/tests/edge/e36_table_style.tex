@@ -1,0 +1,12 @@
+% BUG-23, BUG-41: table title, padding, type and rules (design_08).
+\documentclass{article}
+\usepackage{pearson_physics_pages}
+
+\begin{document}
+\begin{AcademicZebraTable}[Using Significant Figures]{Operation}{Significant Figures in Result}
+\ZebraRow{ROWONE}{SINGLELINE}
+\ZebraRow{ROWTWO}{This rule is long enough to wrap over at least three lines inside the second column of the table so that the padding under the very last line of a tall cell can be measured, ending with LASTWORD}
+\ZebraRow{ROWTHREE}{short}
+\ZebraTableNote{Note: In this book we usually give three significant figures.}
+\end{AcademicZebraTable}
+\end{document}

@@ -1,0 +1,4 @@
+{
+ "_comment": "QG-2 (plan-004 R-3, approved 2026-11-27). Red checks measured on archive/2026-11-23_pre-plan-003 in Phase 1. Only these may be red until later phases; remove entries as bugs are closed, never add. Phase 3: 16 closed entries removed. Phase 4: type_audit closed and removed. Phase 5: e05, e06, e08, e19 closed and removed; no check may be red now.",
+ "allowed_red": {}
+}

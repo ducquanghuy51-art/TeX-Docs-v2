@@ -1,0 +1,13 @@
+% Figure 1.35 — pair of ochre vectors A and B with the angle between them (53.0 deg). Width 54 mm.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \useasboundingbox (0,0) rectangle (54,40);
+  \draw[axis] (4,6) -- (50,6) node[right] {\PTSetSizeTikz $x$};
+  \draw[axis] (6,2) -- (6,38) node[above] {\PTSetSizeTikz $y$};
+  \draw[refdash] (6,6) -- (6,6);
+  \draw[vbase] (6,6) -- ($(6,6)+(0:30mm)$);       % A along +x
+  \draw[vbase] (6,6) -- ($(6,6)+(53:26mm)$);      % B at 53 deg
+  \draw[angarc] ($(6,6)+(0:11mm)$) arc (0:53:11mm);
+  \node[labelsans] at ($(6,6)+(27:15mm)$) {\PTSetSizeTikz $53.0^\circ$};
+  \node[labelsans, anchor=north] at ($(6,6)+(15:31mm)$) {\PTSetSizeTikz $\vec A$};
+  \node[labelsans, anchor=west] at ($(6,6)+(53:27mm)$) {\PTSetSizeTikz $\vec B$};
+\end{tikzpicture}%

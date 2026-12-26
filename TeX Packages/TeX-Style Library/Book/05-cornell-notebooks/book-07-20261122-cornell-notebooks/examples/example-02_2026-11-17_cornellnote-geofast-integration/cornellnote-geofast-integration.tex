@@ -1,0 +1,242 @@
+\documentclass{article}
+\usepackage[paper=a4, mode=student, grid=dot]{cornellnote}
+\usepackage{fastgeo-draw}
+
+\newtcolorbox{CodeBox}[1][Mã nguồn LaTeX]{
+  enhanced, breakable, sharp corners,
+  colback=cnFaint, colframe=cnGrid, boxrule=0.5pt,
+  borderline west={2pt}{0pt}{cnMuted},
+  left=6pt, right=6pt, top=3pt, bottom=3pt,
+  before skip=4pt, after skip=4pt,
+  title={\sffamily\bfseries\scriptsize\color{cnPrimary}#1},
+  colbacktitle=cnGrid!35, titlerule=0pt
+}
+
+\begin{document}
+
+%% ======================================================================
+%% KỊCH BẢN 1: HÌNH LỆCH TÂM TỰ CĂN GIỮA & CO TỶ LỆ (fit-objects)
+%% ======================================================================
+\CornellHeader{Tích hợp GeoFast}{Kịch bản 1: Tự căn tâm \& Cô lập phạm vi}
+
+\CornellSection{Kịch bản 1: Tự động Căn tâm \& Co tỷ lệ (\texttt{fit-objects})}
+
+\begin{CodeBox}[Mã nguồn Kịch bản 1: Tam giác lệch gốc A(0,0), B(9,0), C(3,7) \& Đường thẳng Euler]
+\begin{Verbatim}[fontsize=\scriptsize]
+\CornellGeoPad[
+  width=6.5cm, height=5.5cm, padding=6mm, label={Đường thẳng Euler},
+  setup={
+    \GeoPoint{id=A,pos={0,0}}\GeoPoint{id=B,pos={9,0}}\GeoPoint{id=C,pos={3,7}}
+    \GeoTriangle{id=T,points={A,B,C}}
+    \GeoLine{id=L_bc,through={B,C}}
+    \GeoLine{id=L_euler,through={T_orthocenter,T_circumcenter}}
+    \GeoPoint{id=H_foot,type=proj,point=A,line=L_bc}
+  },
+  fit-objects={A,B,C,T_circumcircle}
+]{
+  \GeoDrawCircle{T_circumcircle}
+  \GeoDrawPolygon{A,B,C}
+  \GeoDrawSegment[geo auxiliary]{A,H_foot}
+  \GeoDrawStraight[length=4.5, geo secondary]{L_euler}
+  \GeoMarkRightAngle{B,H_foot,A}
+  \GeoDrawPoint{A,B,C,T_orthocenter,T_circumcenter}
+  \GeoDrawLabel{A,B,C}
+}
+\end{Verbatim}
+\end{CodeBox}
+
+\begin{center}
+\CornellGeoPad[
+  width=6.5cm, height=5.5cm, padding=6mm, label={Đường thẳng Euler},
+  setup={
+    \GeoPoint{id=A,pos={0,0}}\GeoPoint{id=B,pos={9,0}}\GeoPoint{id=C,pos={3,7}}
+    \GeoTriangle{id=T,points={A,B,C}}
+    \GeoLine{id=L_bc,through={B,C}}
+    \GeoLine{id=L_euler,through={T_orthocenter,T_circumcenter}}
+    \GeoPoint{id=H_foot,type=proj,point=A,line=L_bc}
+  },
+  fit-objects={A,B,C,T_circumcircle}
+]{
+  \GeoDrawCircle{T_circumcircle}
+  \GeoDrawPolygon{A,B,C}
+  \GeoDrawSegment[geo auxiliary]{A,H_foot}
+  \GeoDrawStraight[length=4.5, geo secondary]{L_euler}
+  \GeoMarkRightAngle{B,H_foot,A}
+  \GeoDrawPoint{A,B,C,T_orthocenter,T_circumcenter}
+  \GeoDrawLabel{A,B,C}
+}
+\end{center}
+
+%% ======================================================================
+%% KỊCH BẢN 2: CÔ LẬP PHẠM VI (scope=true) & ĐỌC GIÁ TRỊ \GeoValP
+%% ======================================================================
+\CornellSection{Kịch bản 2: Cô lập Phạm vi ID Trùng tên (\texttt{scope=true})}
+
+\begin{CodeBox}[Mã nguồn Kịch bản 2: Hai khối GeoSplit liên tiếp đều dùng ID A, B, C]
+\begin{Verbatim}[fontsize=\scriptsize]
+% Khối 1: Tam giác vuông 3-4-5 dùng ID A, B, C
+\CornellGeoSplit[fit-objects={A,B,C}, setup={
+  \GeoPoint{id=A,pos={0,0}}\GeoPoint{id=B,pos={4,0}}\GeoPoint{id=C,pos={0,3}}
+  \GeoTriangle{id=T,points={A,B,C}}
+}]{
+  \GeoDrawPolygon{A,B,C}\GeoDrawPoint{A,B,C}\GeoDrawLabel{A,B,C}
+}{
+  Diện tích $S_1 = \GeoPrint{T.area}$, bán kính $R_1 = \GeoValP{T.R}$.
+}
+% Khối 2: Tái sử dụng ID A, B, C với tọa độ hoàn toàn khác (8x6)
+\CornellGeoSplit[fit-objects={A,B,C}, setup={
+  \GeoPoint{id=A,pos={0,0}}\GeoPoint{id=B,pos={8,0}}\GeoPoint{id=C,pos={2,6}}
+  \GeoTriangle{id=T,points={A,B,C}}
+}]{ ... }{ ... }
+\end{Verbatim}
+\end{CodeBox}
+
+\CornellGeoSplit[
+  padding=5mm, label={Khối 1: A,B,C (3-4-5)},
+  setup={
+    \GeoPoint{id=A,pos={0,0}}\GeoPoint{id=B,pos={4,0}}\GeoPoint{id=C,pos={0,3}}
+    \GeoTriangle{id=T,points={A,B,C}}
+  },
+  fit-objects={A,B,C}
+]{
+  \GeoDrawPolygon{A,B,C}\GeoDrawPoint{A,B,C}\GeoDrawLabel{A,B,C}
+}{
+  \textbf{Kết quả Khối 1 (ID \texttt{A,B,C}):}\par
+  Diện tích $S_1 = \GeoPrint{T.area}$, bán kính $R_1 = \GeoValP{T.R}$.
+}
+
+\vspace{6pt}
+
+\CornellGeoSplit[
+  padding=5mm, label={Khối 2: A,B,C (mới)},
+  setup={
+    \GeoPoint{id=A,pos={0,0}}\GeoPoint{id=B,pos={8,0}}\GeoPoint{id=C,pos={2,6}}
+    \GeoTriangle{id=T,points={A,B,C}}
+  },
+  fit-objects={A,B,C}
+]{
+  \GeoDrawPolygon{A,B,C}\GeoDrawPoint{A,B,C}\GeoDrawLabel{A,B,C}
+}{
+  \textbf{Kết quả Khối 2 (ID \texttt{A,B,C} độc lập):}\par
+  Diện tích $S_2 = \GeoPrint{T.area}$, bán kính $R_2 = \GeoValP{T.R}$.
+}
+
+%% ======================================================================
+%% KỊCH BẢN 3: CHẾ ĐỘ SƯ PHẠM STUDENT vs. TEACHER (teacher-overlay)
+%% ======================================================================
+\CornellHeader{Tích hợp GeoFast}{Kịch bản 3: Bản Học sinh vs. Bản Giáo viên}
+
+\CornellSection{Kịch bản 3: Lớp Dựng hình Sư phạm (\texttt{teacher-overlay})}
+
+\begin{CodeBox}[Mã nguồn Kịch bản 3: Ẩn đường cao ở student, hiện đầy đủ ở teacher]
+\begin{Verbatim}[fontsize=\scriptsize]
+\CornellSetup{mode=student} % rồi chuyển sang \CornellSetup{mode=teacher}
+\CornellGeoSplit[
+  fit-objects={A,B,C,T_circumcircle},
+  setup={
+    \GeoPoint{id=A,pos={1.5,4}}\GeoPoint{id=B,pos={0,0}}\GeoPoint{id=C,pos={6,0}}
+    \GeoTriangle{id=T,points={A,B,C}}
+    \GeoLine{id=BC,through={B,C}}
+    \GeoPoint{id=H,type=proj,point=A,line=BC}
+  },
+  teacher-overlay={
+    \GeoDrawCircle{T_circumcircle}
+    \GeoDrawSegment[geo auxiliary]{A,H}
+    \GeoMarkRightAngle{B,H,A}
+  }
+]{ \GeoDrawPolygon{A,B,C}\GeoDrawPoint{A,B,C}\GeoDrawLabel{A,B,C} }{
+  $S_{\triangle ABC} = \CornellFillBlank[2cm]{\GeoPrint{T.area}}$
+}
+\end{Verbatim}
+\end{CodeBox}
+
+\CornellSetup{mode=student}
+\CornellGeoSplit[
+  padding=5mm, label={Chế độ Student},
+  setup={
+    \GeoPoint{id=A,pos={1.5,4}}\GeoPoint{id=B,pos={0,0}}\GeoPoint{id=C,pos={6,0}}
+    \GeoTriangle{id=T,points={A,B,C}}
+    \GeoLine{id=BC,through={B,C}}
+    \GeoPoint{id=H,type=proj,point=A,line=BC}
+  },
+  fit-objects={A,B,C,T_circumcircle},
+  teacher-overlay={
+    \GeoDrawCircle{T_circumcircle}
+    \GeoDrawSegment[geo auxiliary]{A,H}
+    \GeoMarkRightAngle{B,H,A}
+  }
+]{
+  \GeoDrawPolygon{A,B,C}\GeoDrawPoint{A,B,C}\GeoDrawLabel{A,B,C}
+}{
+  \textbf{Bản Học sinh (\texttt{mode=student}):}\par
+  Chỉ hiện đề bài: $S_{\triangle ABC} = \CornellFillBlank[2.2cm]{\GeoPrint{T.area}}$.
+}
+
+\vspace{6pt}
+
+\CornellSetup{mode=teacher}
+\CornellGeoSplit[
+  padding=5mm, label={Chế độ Teacher},
+  setup={
+    \GeoPoint{id=A,pos={1.5,4}}\GeoPoint{id=B,pos={0,0}}\GeoPoint{id=C,pos={6,0}}
+    \GeoTriangle{id=T,points={A,B,C}}
+    \GeoLine{id=BC,through={B,C}}
+    \GeoPoint{id=H,type=proj,point=A,line=BC}
+  },
+  fit-objects={A,B,C,T_circumcircle},
+  teacher-overlay={
+    \GeoDrawCircle{T_circumcircle}
+    \GeoDrawSegment[geo auxiliary]{A,H}
+    \GeoMarkRightAngle{B,H,A}
+  }
+]{
+  \GeoDrawPolygon{A,B,C}\GeoDrawPoint{A,B,C}\GeoDrawLabel{A,B,C}
+}{
+  \textbf{Bản Giáo viên (\texttt{mode=teacher}):}\par
+  Hiện đường tròn ngoại tiếp, đường cao $AH$ và đáp số: $S_{\triangle ABC} = \CornellFillBlank[2.2cm]{\GeoPrint{T.area}}$.
+}
+
+%% ======================================================================
+%% KỊCH BẢN 4: ĐỒNG BỘ CHẾ ĐỘ IN ĐEN TRẮNG (theme=classicbw)
+%% ======================================================================
+\CornellSetup{theme=classicbw}
+
+\begin{CornellCheatSheet}[cols=2, title={Kịch bản 4: Đồng bộ In Đen trắng (cornell-bw)}, card=04, scan={2 phút}]
+  \begin{CornellCSBlock}{01}{Hình học Phẳng Đa kênh Nét}
+    \begin{center}
+      \CornellGeoPad[
+        width=5.5cm, height=4.5cm, padding=5mm, label={Theme: cornell-bw},
+        setup={
+          \GeoPoint{id=A,pos={1,4.5}}\GeoPoint{id=B,pos={0,0}}\GeoPoint{id=C,pos={6,0}}
+          \GeoTriangle{id=T,points={A,B,C}}
+          \GeoLine{id=BC,through={B,C}}
+          \GeoPoint{id=H,type=proj,point=A,line=BC}
+        },
+        fit-objects={A,B,C,T_circumcircle}
+      ]{
+        \GeoDrawCircle{T_circumcircle}
+        \GeoDrawPolygon{A,B,C}
+        \GeoDrawSegment[geo auxiliary]{A,H}
+        \GeoMarkRightAngle{B,H,A}
+        \GeoDrawPoint{A,B,C,H}
+        \GeoDrawLabel{A,B,C,H}
+      }
+    \end{center}
+  \end{CornellCSBlock}
+
+  \begin{CornellCSBlock}{02}{Mã nguồn \& Quy tắc Nét}
+    \begin{CodeBox}[Kích hoạt tự động cornell-bw]
+\begin{Verbatim}[fontsize=\scriptsize]
+\CornellSetup{theme=classicbw}
+% fastgeo-draw tự động chuyển sang
+% theme cornell-bw:
+%  - circle: black, densely dashed
+%  - auxiliary: black!70, densely dotted
+%  - polygon: black, solid, 0.85pt
+\end{Verbatim}
+    \end{CodeBox}
+    \CornellCSItem{Diện tích}{\text{Tự động giữ độ tương phản khi photocopy}}
+  \end{CornellCSBlock}
+\end{CornellCheatSheet}
+
+\end{document}

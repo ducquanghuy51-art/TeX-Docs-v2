@@ -1,0 +1,7 @@
+%% BP M6 hard case 3: block table forced onto a verso page
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+Recto.\newpage VERSOPAGE.
+\begin{calcettable}[align=block,width=500.2bp,size=8]{|l|c|c|}\hline \cellcolor{calcet-tablehead}A&\cellcolor{calcet-tablehead}B&\cellcolor{calcet-tablehead}C\\\hline 1&2&3\\\hline\end{calcettable}
+\end{document}

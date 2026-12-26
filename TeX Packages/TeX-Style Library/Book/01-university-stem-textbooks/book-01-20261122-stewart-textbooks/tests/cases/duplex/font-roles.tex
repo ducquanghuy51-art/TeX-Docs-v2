@@ -1,0 +1,14 @@
+\documentclass[12pt]{article}
+\usepackage{stewartvn}
+\stsetsupportfont{10}{13}
+\stsetlabelfont{8.5}{10.5}
+\begin{document}
+\makeatletter
+{\stbodyfont\typeout{ROLE-BODY=\f@size/\the\baselineskip}}
+{\stsupportfont\typeout{ROLE-SUPPORT=\f@size/\the\baselineskip}}
+{\stlabelfont\typeout{ROLE-LABEL=\f@size/\the\baselineskip}}
+\makeatother
+\begin{stexample}{Typography roles}Body text.\begin{stsolution}
+\stexplain{x=1}{Supporting explanation.}
+\end{stsolution}\end{stexample}
+\end{document}

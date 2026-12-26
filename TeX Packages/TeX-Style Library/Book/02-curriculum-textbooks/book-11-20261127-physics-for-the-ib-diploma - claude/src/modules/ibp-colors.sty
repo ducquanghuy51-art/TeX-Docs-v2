@@ -1,0 +1,63 @@
+% ibp-colors.sty -- COL-00..29, RULE-COLOR, mau theo chuong (Blueprint 2.1)
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-colors}[2026-11-28 v0.1 IB Physics: colours]
+\RequirePackage{ibp-core}
+\RequirePackage{xcolor}
+
+% cau truc
+\definecolor{ibWhite}{HTML}{FFFFFF}      % COL-00
+\definecolor{ibBlack}{HTML}{000000}      % COL-01
+\definecolor{ibGray}{HTML}{6E6F73}       % COL-02
+% chu ky chuong COL-03..10
+\definecolor{ibC1}{HTML}{67B52D} \definecolor{ibC2}{HTML}{009A3C}
+\definecolor{ibC3}{HTML}{009DB0} \definecolor{ibC4}{HTML}{005EB0}
+\definecolor{ibC5}{HTML}{615BA5} \definecolor{ibC6}{HTML}{682B88}
+\definecolor{ibC7}{HTML}{B10015} \definecolor{ibC8}{HTML}{E95815}
+% chuc nang (HEX do duoc, khong dung cong thuc pha)
+\definecolor{ibURL}{HTML}{009EE7}        % COL-11
+\colorlet{ibCyan}{ibURL}
+\definecolor{ibNoS}{HTML}{4BAD32}        % COL-12
+\definecolor{ibSkills}{HTML}{F18308}     % COL-13
+\definecolor{ibNameGray}{HTML}{5B5B5E}   % COL-14
+\definecolor{ibCapRed}{HTML}{E0001B}     % COL-15
+\definecolor{ibKey}{HTML}{0084D5}        % COL-16
+\definecolor{ibCiSquare}{HTML}{93C975}   % COL-17
+\definecolor{ibToK}{HTML}{EE750C}        % COL-18
+\definecolor{ibToKFill}{HTML}{FFFBC1}    % COL-19
+\definecolor{ibPanel}{HTML}{9E007D}      % COL-20
+\definecolor{ibPanelFill}{HTML}{EEDDED}  % COL-21
+\definecolor{ibBand}{HTML}{D2E7BE}       % COL-22
+\definecolor{ibHand}{HTML}{774E9C}       % COL-23
+\definecolor{ibWE}{HTML}{222282}         % COL-24
+\definecolor{ibWEFill}{HTML}{D2D0E8}     % COL-25
+\definecolor{ibQFill}{HTML}{D5EFFC}      % COL-26
+\definecolor{ibQRule}{HTML}{8EC2E7}      % COL-27
+\definecolor{ibGridMinor}{HTML}{A3A3A3}  % COL-28
+\definecolor{ibGridMajor}{HTML}{818183}  % COL-29
+% COL-06 con la mau icon International mindedness
+\colorlet{ibGlobe}{ibC4}
+
+% RULE-COLOR: idx = ((n-1) mod 8)+1. \numexpr lam tron nen dung (2n-9)/16.
+\newcommand*\ibCycle[1]{ibC\the\numexpr#1-8*((2*(#1)-9)/16)\relax}
+
+% O H2 theo chuong (CF-10): mac dinh mau dac, rieng Ch 1 dung COL-17.
+% Chuong khac Ch 1, Ch 3 CHUA duoc kiem (WL-34).
+\@namedef{ib@chsquare@1}{ibCiSquare}
+\newcommand*\ibSetChapterSquare[2]{\@namedef{ib@chsquare@\the\numexpr#1\relax}{#2}}
+
+% \ibSetChapterColors{n}: dat ibChapter, ibChSquare, ibRuleColor
+\newcommand*\ibSetChapterColors[1]{%
+  \edef\ib@tmp{\ibCycle{#1}}%
+  \colorlet{ibChapter}{\ib@tmp}%
+  \colorlet{ibRuleColor}{\ib@tmp}%
+  \ifcsname ib@chsquare@\the\numexpr#1\relax\endcsname
+    \colorlet{ibChSquare}{\csname ib@chsquare@\the\numexpr#1\relax\endcsname}%
+  \else
+    \colorlet{ibChSquare}{\ib@tmp}%
+  \fi}
+% FM va backmatter dung xam (GR-23)
+\newcommand*\ibSetNeutralColors{%
+  \colorlet{ibChapter}{ibGray}\colorlet{ibRuleColor}{ibGray}%
+  \colorlet{ibChSquare}{ibGray}}
+\ibSetNeutralColors
+\endinput

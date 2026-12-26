@@ -1,0 +1,150 @@
+%% igm-fonts.sty -- maps TYP-* roles (tokens) onto the active font profile.
+%% No sizes, colours or correction factors are written in this file.
+\ProvidesExplPackage{igm-fonts}{2026-11-28}{0.1-m1a}{Type roles}
+\RequirePackage{igm-tokens}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+
+\msg_new:nnn { igm-fonts } { missing-file }
+  { Font~profile~'#1':~face~'#2'~needs~the~file~'#3',~which~was~not~found.~
+    Edit~igm-fontprofile-#1.def~or~install~the~file.~No~fallback~is~used. }
+\cs_generate_variant:Nn \msg_fatal:nnnnn { nnVnn }
+\msg_new:nnn { igm-fonts } { unknown-role } { Unknown~type~role~'#1'. }
+\msg_new:nnn { igm-fonts } { no-face }
+  { Role~'#1'~uses~face~'#2',~which~the~active~font~profile~does~not~define.~
+    For~'callout'~see~ADR-28. }
+
+\tl_new:N \g__igm_math_font_tl
+\tl_new:N \g__igm_bb_font_tl
+\prop_new:N \g__igm_face_prop        %% face -> {file}{features}{factor}
+\prop_new:N \g__igm_fit_prop         %% role -> factor
+
+\cs_new_protected:Npn \__igm_face:nnnn #1#2#3#4
+  { \prop_gput:Nnn \g__igm_face_prop {#1} { {#2} {#3} {#4} } }
+\cs_new_protected:Npn \__igm_fit:nn #1#2 { \prop_gput:Nnn \g__igm_fit_prop {#1} {#2} }
+
+\str_new:N \l__igm_profile_str
+\cs_if_exist:NTF \g__igm_opt_fontprofile_str
+  { \str_set_eq:NN \l__igm_profile_str \g__igm_opt_fontprofile_str }
+  { \str_set:Nn \l__igm_profile_str { substitute } }
+\file_input:n { igm-fontprofile- \l__igm_profile_str .def }
+
+%% ---------------------------------------------------------------- every face file must exist
+\cs_new_protected:Npn \__igm_check_face:nn #1#2 { \__igm_check_face_aux:nnnn {#1} #2 }
+\cs_new_protected:Npn \__igm_check_face_aux:nnnn #1#2#3#4
+  { \IfFontExistsTF {#2} { }
+      { \msg_fatal:nnVnn { igm-fonts } { missing-file } \l__igm_profile_str {#1} {#2} } }
+\prop_map_function:NN \g__igm_face_prop \__igm_check_face:nn
+
+%% ---------------------------------------------------------------- one font family per role
+%% Features: TeX ligatures, standard kerning and "liga" stay on; contextual alternates off.
+\tl_new:N \l__igm_features_tl
+\tl_new:N \l__igm_face_tl
+\tl_new:N \l__igm_factor_tl
+\dim_new:N \l__igm_em_dim
+
+\cs_new_protected:Npn \__igm_make_role:n #1
+  {
+    \tl_set_eq:Nc \l__igm_face_tl { c__igm_role_ #1 _face_tl }
+    \prop_get:NVNT \g__igm_face_prop \l__igm_face_tl \l__igm_features_tl
+      { \exp_last_unbraced:NV \__igm_make_role_aux:nnnn \l__igm_features_tl {#1} }
+  }
+\cs_new_protected:Npn \__igm_make_role_aux:nnnn #1#2#3#4
+  {
+    \prop_get:NnNF \g__igm_fit_prop {#4} \l__igm_factor_tl { \tl_set:Nn \l__igm_factor_tl {#3} }
+    \tl_set:Nn \l__igm_features_tl { Ligatures=TeX , RawFeature={-calt} }
+    \tl_if_empty:nF {#2} { \tl_put_right:Nn \l__igm_features_tl { , #2 } }
+    \fp_compare:nNnF { \l__igm_factor_tl } = { 1 }
+      { \tl_put_right:Nx \l__igm_features_tl { , FakeStretch= \l__igm_factor_tl } }
+    \str_if_eq:eeF { \tl_use:c { c__igm_role_ #4 _track_tl } } { 0 }
+      { \tl_put_right:Nx \l__igm_features_tl
+          { , LetterSpace= \fp_eval:n { \tl_use:c { c__igm_role_ #4 _track_tl } / 10 } } }
+    \__igm_serif_siblings:n {#4}
+    \exp_args:Ncx \__igm_new_family:Nnn { igm@family@ #4 } { \exp_not:V \l__igm_features_tl } {#1}
+  }
+\cs_new_protected:Npn \__igm_new_family:Nnn #1#2#3 { \newfontfamily #1 [#2] {#3} }
+
+%% Upright serif and mono roles also need their bold and italic siblings.
+\cs_new_protected:Npn \__igm_serif_siblings:n #1
+  {
+    \str_case:Vn \l__igm_face_tl
+      {
+        { serif } { \__igm_sibling:nn { BoldFont } { serif-bold }
+                    \__igm_sibling:nn { ItalicFont } { serif-italic }
+                    \__igm_sibling:nn { BoldItalicFont } { serif-bolditalic } }
+        { mono }  { \__igm_sibling:nn { BoldFont } { mono-bold }
+                    \__igm_sibling:nn { ItalicFont } { mono-italic } }
+      }
+  }
+\cs_new_protected:Npn \__igm_sibling:nn #1#2
+  { \prop_get:NnNT \g__igm_face_prop {#2} \l_tmpa_tl
+      { \tl_put_right:Nx \l__igm_features_tl { , #1= { \exp_last_unbraced:NV \use_i:nnn \l_tmpa_tl } } } }
+
+\clist_map_function:NN \g_igm_roles_clist \__igm_make_role:n
+
+%% ---------------------------------------------------------------- public selectors
+%% \IgmFont{role}: family + size + leading + measured word space.
+\NewDocumentCommand \IgmFont { m }
+  {
+    \clist_if_in:NnTF \g_igm_roles_clist {#1}
+      {
+        \cs_if_exist:cTF { igm@family@ #1 }
+          {
+            \use:c { igm@family@ #1 }
+            \fontsize { \dim_use:c { c__igm_role_ #1 _size_dim } }
+                      { \dim_use:c { c__igm_role_ #1 _lead_dim } }
+            \selectfont
+            \__igm_word_space:n {#1}
+          }
+          { \msg_error:nnnx { igm-fonts } { no-face } {#1} { \tl_use:c { c__igm_role_ #1 _face_tl } } }
+      }
+      { \msg_error:nnn { igm-fonts } { unknown-role } {#1} }
+  }
+%% \IgmRoleColour{role}: expandable colour name of the role.
+\cs_new:Npn \IgmRoleColour #1 { \tl_use:c { c__igm_role_ #1 _colour_tl } }
+%% \IgmStyle{role}: font and colour together; use inside a group, in horizontal mode.
+\NewDocumentCommand \IgmStyle { m } { \IgmFont {#1} \color { \IgmRoleColour {#1} } }
+
+%% Word space: a measured fraction of the em, set through \spaceskip. It is RIGID, as in the
+%% ragged-right sample (GR-13): justified text in these roles would give bad boxes.
+%% \spaceskip is absolute, so a size change without a new \IgmFont keeps the old value.
+\cs_new_protected:Npn \__igm_word_space:n #1
+  {
+    \tl_clear:N \l_tmpa_tl
+    \tl_if_exist:cTF { c__igm_num_space/ #1 _tl }
+      { \tl_set:Nn \l_tmpa_tl { space/ #1 } }
+      {
+        \tl_set_eq:Nc \l_tmpb_tl { c__igm_role_ #1 _face_tl }
+        \str_if_in:NnTF \l_tmpb_tl { serif }
+          { \tl_set:Nn \l_tmpa_tl { space/serif } }
+          { \tl_if_exist:cT { c__igm_num_space/ \l_tmpb_tl _tl }
+              { \tl_set:Nx \l_tmpa_tl { space/ \l_tmpb_tl } } }
+      }
+    \bool_lazy_and:nnTF
+      { ! \tl_if_empty_p:N \l_tmpa_tl }
+      { \str_if_eq_p:Vn \l__igm_profile_str { substitute } }
+      { %% \f@size is held in TeX points by the kernel: this is a unit read-back, not a measurement.
+        \dim_set:Nn \l__igm_em_dim { \f@size pt }
+        \spaceskip = \IgmNum { \l_tmpa_tl } \l__igm_em_dim
+        \xspaceskip = \spaceskip }
+      { \spaceskip = \c_zero_skip \xspaceskip = \c_zero_skip }
+  }
+
+%% ---------------------------------------------------------------- document and math fonts
+\cs_new_protected:Npn \__igm_text_font:Nn #1#2
+  { \prop_get:NnNT \g__igm_face_prop {#2} \l_tmpa_tl { \exp_last_unbraced:NNV \__igm_text_font_aux:Nnnn #1 \l_tmpa_tl } }
+\cs_new_protected:Npn \__igm_text_font_aux:Nnnn #1#2#3#4
+  { \tl_set:Nn \l__igm_features_tl { Ligatures=TeX , RawFeature={-calt} }
+    \tl_if_empty:nF {#3} { \tl_put_right:Nn \l__igm_features_tl { , #3 } }
+    \fp_compare:nNnF {#4} = { 1 } { \tl_put_right:Nn \l__igm_features_tl { , FakeStretch=#4 } }
+    \__igm_serif_siblings:n { }
+    \exp_args:Nx \__igm_apply:nNn { \exp_not:V \l__igm_features_tl } #1 {#2} }
+\cs_new_protected:Npn \__igm_apply:nNn #1#2#3 { #2 [#1] {#3} }
+
+\tl_set:Nn \l__igm_face_tl { serif }       \__igm_text_font:Nn \setmainfont { serif }
+\tl_set:Nn \l__igm_face_tl { din-regular } \__igm_text_font:Nn \setsansfont { din-regular }
+\tl_set:Nn \l__igm_face_tl { mono }        \__igm_text_font:Nn \setmonofont { mono }
+
+\exp_args:NV \setmathfont \g__igm_math_font_tl
+\cs_new_protected:Npn \__igm_bb_font:n #1 { \setmathfont {#1} [ range = bb ] }
+\exp_args:NV \__igm_bb_font:n \g__igm_bb_font_tl

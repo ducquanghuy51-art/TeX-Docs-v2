@@ -1,0 +1,39 @@
+%% calcet-math.sty -- L2 display math (CMP-28, STR-30, TYP-MATH/EQN/ANNOT).  Calibrated against the baseline table of Part 6.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-math}[2026/11/26 v0.1.0 calcet math (M6)]
+\makeatletter
+%% script sizes: sub 6.6, sub-sub 6.0
+\DeclareMathSizes{10}{10}{\calcettok{MATH/sub}}{\calcettok{MATH/subsub}}
+\DeclareMathSizes{9}{9}{\calcettok{MATH/sub}}{\calcettok{MATH/subsub}}
+\DeclareMathSizes{10.6}{10.6}{\calcettok{MATH/sub}}{\calcettok{MATH/subsub}}
+%% fraction rule 0.43 bp (STR-30): XeTeX has no \Umathfractionrule, so \frac family goes through \genfrac
+\AtBeginDocument{%
+  \renewcommand\frac[2]{\genfrac{}{}{\calcettok{STR-30/frac-rule}}{}{#1}{#2}}%
+  \renewcommand\dfrac[2]{\genfrac{}{}{\calcettok{STR-30/frac-rule}}{0}{#1}{#2}}%
+  \renewcommand\tfrac[2]{\genfrac{}{}{\calcettok{STR-30/frac-rule}}{1}{#1}{#2}}}
+%% display skips (rigid enough that flushbottom does not move formulas)
+\def\calcet@dispskips{\abovedisplayskip=\calcettok{DISP/above}\relax\belowdisplayskip=\calcettok{DISP/below}\relax
+  \abovedisplayshortskip=\calcettok{DISP/above-short}\relax\belowdisplayshortskip=\calcettok{DISP/below-short}\relax}
+\RequirePackage{etoolbox}
+\apptocmd\normalsize{\calcet@dispskips}{}{}
+\AtBeginDocument{\normalsize}
+\jot=\calcettok{DISP/jot}
+\AtBeginDocument{\@fleqnfalse}
+%% \calcetann{expression}{label}: underbrace with an italic 7 pt label (TYP-ANNOT).  The baseline of the label lies
+%% ANN/dy1 below the baseline of the formula.  The label is part of the box (nothing is smashed), so whatever follows
+%% is pushed down by it; ANN/below, calibrated, brings the next line to ANN/dy2 under the label.
+\newbox\calcet@annbrace \newbox\calcet@annlabel
+\newcommand\calcetann[2]{\mathop{\mathpalette\calcet@ann{{#1}{#2}}}\nolimits}
+\newcommand\calcet@ann[2]{\calcet@ann@#1#2}
+\newcommand\calcet@ann@[3]{% style, expression, label
+  \setbox\calcet@annbrace\hbox{\color@setgroup$\m@th#1\underbrace{#2}$\color@endgroup}%
+  \setbox\calcet@annlabel\hbox{\color@setgroup\calcettyp{ANNOT}#3\color@endgroup}%
+  \dimen@=\wd\calcet@annbrace \ifdim\wd\calcet@annlabel>\dimen@\dimen@=\wd\calcet@annlabel\fi
+  \edef\calcet@anndp{\the\dp\calcet@annbrace}%
+  \vtop{\offinterlineskip\hbox to\dimen@{\hss\box\calcet@annbrace\hss}%
+    \kern\dimexpr\calcettok{ANN/dy1}-\calcet@anndp-\ht\calcet@annlabel\relax
+    \hbox to\dimen@{\hss\box\calcet@annlabel\hss}\kern\ifinalign@\calcettok{ANN/below}\else\calcettok{ANN/below-text}\fi}}
+%% BUG-41: math in the 8 pt remark.  The text size 8.001 exists only inside `remark', so these sizes are local to it.
+\DeclareMathSizes{8.001}{\calcettok{MATH/rm-text}}{\calcettok{MATH/rm-sub}}{\calcettok{MATH/rm-subsub}}
+\makeatother
+\endinput

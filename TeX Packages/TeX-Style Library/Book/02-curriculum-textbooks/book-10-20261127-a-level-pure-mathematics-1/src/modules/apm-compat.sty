@@ -1,0 +1,83 @@
+% apm-compat.sty -- vá xung đột gói, lớp phủ draft/debuggrid, cảnh báo (M7b).
+% Nạp SAU hyperref/bookmark. Không thêm tính năng trình bày.
+% Mã đã cấp: E00..E06, E08 (môi trường sai chỗ), E07 (gói bị cấm), E10, E11;
+% W01..W14 (xem docs/README.md).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apm-compat}[2026/11/27 v0.2 APM compatibility (M7)]
+
+\apm@require{DBGstep} \apm@require{DBGrule}
+
+%=============================================================================
+% 1. GÓI BỊ CẤM (APM-E07, ADR-08/10): hai hệ furniture/mục lục/ghi chú chồng nhau
+%=============================================================================
+\newcommand\apm@forbid[2]{% #1 tên gói, #2 thay bằng gì
+  \AddToHook{package/#1/before}[apm@forbid]{%
+    \apm@err{E07}{Package '#1' conflicts with alevelpm1}%
+      {Remove it: #2.}}}
+\apm@forbid{fancyhdr}{headers and page tabs are drawn by apm-page}
+\apm@forbid{tocloft}{the contents use titletoc (apm-toc)}
+\apm@forbid{sidenotes}{margin notes use \string\apmtip\space and
+  \string\apmweblink}
+
+%=============================================================================
+% 2. VÁ SAU CÙNG
+%=============================================================================
+% AUD-01: bảo đảm cột ghi chú không đổi bên, kể cả khi gói khác bật lại.
+\AddToHook{begindocument}{\@mparswitchfalse}
+% Số trang La Mã và Ả Rập trùng nhau: tên đích không dựa vào số trang/bộ đếm.
+\hypersetup{hypertexnames=false}
+% Lệnh của lớp trong bookmark: giữ chữ, bỏ định dạng.
+\pdfstringdefDisableCommands{%
+  \def\apmterm#1{#1}%
+  \def\apmdblspace{ }%
+  \def\apmreg{®}%
+  \def\apmmarker#1{}%
+  \def\apmmark#1{}}
+
+%=============================================================================
+% 3. LỚP PHỦ draft / debuggrid (II.3.d)
+%=============================================================================
+% debuggrid: lưới 5 bp trong khổ trim và trục lề trong/ngoài.
+\newcommand\apm@drawgrid{%
+  \apmat{0bp}{0bp}{%
+    \begin{tikzpicture}[overlay, x=\apmDBGstep, y=-\apmDBGstep,
+        line width=\apmDBGrule]
+      \pgfmathtruncatemacro\apm@nx{\apmGEOonetrimW/\apmDBGstep}%
+      \pgfmathtruncatemacro\apm@ny{\apmGEOonetrimH/\apmDBGstep}%
+      \draw[COL08, opacity=.25] (0,0) grid (\apm@nx,\apm@ny);
+    \end{tikzpicture}}%
+  \apm@rect{\apmGEOsixinner}{0bp}{\apmGEOsixinner+\apmDBGrule}%
+    {\apmGEOonetrimH}{COL17}%
+  \apm@rect{\apmGEOsixouter}{0bp}{\apmGEOsixouter+\apmDBGrule}%
+    {\apmGEOonetrimH}{COL17}}
+% draft: khung vùng chữ (cột chính), cột ghi chú và đáy B.
+\newcommand\apm@drawframes{%
+  \begingroup
+  \def\apm@x{\ifodd\value{page}\apmGEOsixinner\else\apmGEOsixouter\fi}%
+  \apm@rect{\apm@x}{\apmGEOseventop}{\apm@x+\apmDBGrule}{\apmGEOsevenB}{COL15}%
+  \apm@rect{\apm@x+\apmGEOeightmain}{\apmGEOseventop}%
+    {\apm@x+\apmGEOeightmain+\apmDBGrule}{\apmGEOsevenB}{COL15}%
+  \apm@rect{\apm@x+\apmGEOsixfull}{\apmGEOseventop}%
+    {\apm@x+\apmGEOsixfull+\apmDBGrule}{\apmGEOsevenB}{COL15}%
+  \apm@rect{\apm@x}{\apmGEOseventop}{\apm@x+\apmGEOsixfull}%
+    {\apmGEOseventop+\apmDBGrule}{COL15}%
+  \apm@rect{\apm@x}{\apmGEOsevenB}{\apm@x+\apmGEOsixfull}%
+    {\apmGEOsevenB+\apmDBGrule}{COL15}%
+  \endgroup}
+\g@addto@macro\apm@page@overlay{%
+  \ifapm@debuggrid \apm@drawgrid \fi
+  \ifapm@draft \apm@drawframes \fi}
+
+% draft: đánh dấu dòng tràn và in MỘT LẦN danh sách giả định đang dùng.
+\ifapm@draft
+  \overfullrule=\apmDBGstep
+  \AddToHook{begindocument}{%
+    \apm@warn{W14}{Defaults marked [HYPOTHESIS] are in use (docs/ADR.md):
+      COL-04 K100 origin; COL-21 on cross-topic pages; GEO-15 odd-page
+      checklist mirrored; GEO-18 two-digit numbers; CMP-02 one image per
+      chapter; CMP-03 long titles grow upwards; CMP-07 front-matter header
+      split; GR-12 counters reset per chapter; GR-24 how ff is disabled;
+      SPC-11 checklist padding; WL-28 substitute fonts; WL-33 opener on an
+      even page}}
+\fi
+\endinput

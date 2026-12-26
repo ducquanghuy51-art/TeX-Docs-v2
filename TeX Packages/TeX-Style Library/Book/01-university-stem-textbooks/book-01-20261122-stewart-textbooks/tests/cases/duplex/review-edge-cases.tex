@@ -1,0 +1,14 @@
+\documentclass[11pt]{article}
+\usepackage{stewartvn}
+\newcommand{\reviewvalue}{FIRST}
+\begin{document}
+\stsection{1.1}{Review edge cases}
+\stexercises{1.1}
+\stexpart{I}{Questions}{Instructions}
+\begin{stmcq}ContextQuestion.\choices{\True A}{B}{C}{D}
+\loigiai{ContextValue: \reviewvalue. QuestionNumber: \thestq.}\end{stmcq}
+\renewcommand{\reviewvalue}{SECOND}
+\begin{stmcq}MultipleCorrectMarkers.\choices{\True A}{\True B}{C}{D}\loigiai{MarkerSolution.}\end{stmcq}
+\begin{stsaq}{12345}FiveCharacterAnswer.\loigiai{AnswerMarker: 12345.}\end{stsaq}
+\stprintsolutions
+\end{document}

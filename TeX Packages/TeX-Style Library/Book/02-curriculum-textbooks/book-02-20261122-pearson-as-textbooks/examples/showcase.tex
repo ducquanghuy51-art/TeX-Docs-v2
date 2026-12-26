@@ -1,0 +1,82 @@
+% !TEX program = lualatex
+\documentclass[10pt,twoside,openany]{book}
+\usepackage{pearson-cp1}
+
+\begin{document}
+
+% ===========================================================================
+% CHƯƠNG 1: SỐ PHỨC
+% ===========================================================================
+\cpChapterOpener{
+  title={Số phức},
+  image={assets/opener-bg-1.jpg},
+  objectives={%
+    \item Hiểu và vận dụng định nghĩa số ảo và số phức \cpLink{trang 2}
+    \item Thực hiện phép cộng, trừ, nhân, chia số phức \cpLink{trang 3--6}
+    \item Giải phương trình bậc hai và bậc cao có nghiệm phức \cpLink{trang 7--10}
+  },
+  context={%
+    Số phức gồm phần thực và phần ảo. Các kỹ sư và nhà vật lý thường biểu diễn
+    đại lượng hai thành phần bằng một số phức duy nhất để mô hình hóa mạch điện xoay chiều và dòng khí động lực học.
+  },
+  prior={%
+    \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=5mm, labelsep=2mm, itemsep=3pt, parsep=0pt, topsep=0pt]
+      \item Rút gọn $\sqrt{50}$, $\sqrt{108}$, $\sqrt{180}$. \cpBack{Giải tích 10, Chương 1}
+      \item Xác định số nghiệm thực của $3x^2 + 8x + 10 = 0$. \cpBack{Đại số 10, Chương 2}
+    \end{enumerate}
+  }
+}
+
+\section{Số ảo và số phức}
+Số đơn vị ảo $i$ thỏa mãn $i^2 = -1$. Mọi số phức có dạng $z = a + bi$ với $a, b \in \mathbb{R}$.
+
+\begin{WorkedExample}
+  \begin{ExProblem}
+    Giải phương trình $z^2 - 4z + 13 = 0$ trên tập số phức $\mathbb{C}$.
+  \end{ExProblem}
+  \begin{ExSolution}
+    Ta có $\Delta' = 2^2 - 13 = -9 = (3i)^2$, suy ra $z = 2 \pm 3i$.
+  \end{ExSolution}
+\end{WorkedExample}
+
+\begin{ChapterSummary}
+  \item $i^2 = -1$, liên hợp của $z = a + bi$ là $\bar{z} = a - bi$.
+  \item $z\bar{z} = a^2 + b^2 \ge 0$.
+\end{ChapterSummary}
+
+% ===========================================================================
+% CHƯƠNG 2: MẶT PHẲNG PHỨC VÀ DẠNG LƯỢNG GIÁC
+% ===========================================================================
+\cpChapterOpener{
+  title={Mặt phẳng phức và Dạng lượng giác},
+  image={assets/opener-bg-2.jpg},
+  objectives={%
+    \item Biểu diễn số phức trên sơ đồ Argand \cpLink{trang 12}
+    \item Tính mô-đun và ac-gu-men của số phức \cpLink{trang 14}
+    \item Viết số phức dưới dạng lượng giác $r(\cos\theta + i\sin\theta)$ \cpLink{trang 16}
+  },
+  context={%
+    Biểu diễn hình học trên mặt phẳng phức biến phép nhân số phức thành phép quay và vị tự,
+    rất hữu ích trong xử lý tín hiệu số và dao động điều hòa.
+  },
+  prior={%
+    \begin{enumerate}[label=\textbf{\arabic*}, leftmargin=5mm, labelsep=2mm, itemsep=3pt, parsep=0pt, topsep=0pt]
+      \item Tính $\cos\frac{\pi}{3}$ và $\sin\frac{\pi}{3}$. \cpBack{Lượng giác 11}
+      \item Tìm tọa độ điểm biểu diễn vectơ $\vec{u} = (3, -4)$. \cpBack{Hình học 10}
+    \end{enumerate}
+  }
+}
+
+\section{Sơ đồ Argand và Mô-đun}
+Với $z = x + yi$, mô-đun được xác định bởi $|z| = \sqrt{x^2 + y^2}$.
+
+\begin{WorkedExample}
+  \begin{ExProblem}
+    Viết $z = 1 + i\sqrt{3}$ dưới dạng $r(\cos\theta + i\sin\theta)$.
+  \end{ExProblem}
+  \begin{ExSolution}
+    Ta có $r = |z| = \sqrt{1^2 + (\sqrt{3})^2} = 2$ và $\arg(z) = \frac{\pi}{3}$, nên $z = 2\bigl(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\bigr)$.
+  \end{ExSolution}
+\end{WorkedExample}
+
+\end{document}

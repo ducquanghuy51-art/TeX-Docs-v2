@@ -1,0 +1,251 @@
+%% test-m5-opener.tex -- M5 stress tests (blueprint III-M5, 5). All text is made up;
+%% all pictures in assets/ are self-made placeholders.
+%% 1. nine panels at the CMP-10 sizes, both syllabus layouts, the card at three heights
+%% 2. a three-line topic name and twelve chapters with long codes
+%% 3. every opener below is called on an odd page after a one-page chapter
+%% 4. a syllabus piece and a card that are too long
+\documentclass{igcsebook}
+\newcommand\fillparas[2]{\count255=1
+  \loop\par #1-\the\count255\ filler paragraph.\ifnum\count255<#2\relax\advance\count255 1\repeat\par}
+\newcommand\entrytext[1]{#1 states a made up aim of this part of the course, long enough to
+  run on to a second line.}
+\newcommand\sixparas[1]{#1-a one made up paragraph of the story, long enough to need two or even
+three lines beside the picture.
+
+#1-b another made up paragraph of the story, long enough to need two or even three lines
+beside the picture.
+
+#1-c a third made up paragraph of the story, long enough to need two or even three lines of the card.
+
+#1-d a fourth made up paragraph of the story, which runs across the whole width of the card
+once it is below the caption of the picture, if there is one.}
+
+\begin{document}
+\mainmatter
+% page 1: so that the first opener has to skip nothing but the odd page
+\chapter{Warm up}
+wu-1 text.
+
+% ================================================================ topic 1: like sample T1
+\begin{topicopener}[photo=assets/photo-spread.png, width=342.19bp, height=372.36bp]{Number}
+  \panelchapter{E1.1, E1.3, E1.4}
+  \panelchapter{E1.9, E1.10}
+  \panelchapter[Panel name by hand]{E1.6, E1.13}
+  \begin{syllabus}[open=bottom]
+    \sylentry{E1.1}{\entrytext{sa}}
+    \sylentry{E1.2}{\entrytext{sb}
+
+      sc a second paragraph of the same entry.}
+    \sylentry{E1.3}{sd a short one with $a \leq x$ and $10^{n}$ and 5\textsuperscript{2}.}
+    \sylcolumnbreak
+    \sylentry{E1.4}{\entrytext{se}}
+    \sylentry{E1.5}{\entrytext{sf}}
+    \sylentry{E1.6}{sg the last entry of the left page.}
+  \end{syllabus}
+  \begin{syllabus}[open=top]
+    \sylentry{E1.7}{\entrytext{ta}}
+    \sylentry{E1.8}{\entrytext{tb}}
+    \sylcolumnbreak
+    \sylentry{E1.9}{\entrytext{tc}}
+    \sylentry{E1.10 (Ext only)}{td the very last entry.}
+  \end{syllabus}
+  \begin{historycard}{Made up thinkers}
+    \portrait{assets/portrait.png}{cp-1 a made up portrait\\(1000--1050)}
+    \sixparas{ha} Squares look like x\textsuperscript{2}, and \histop{(}\histvar{A}\histop{+}\histvar{B}\histop{)}
+    holds.
+  \end{historycard}
+\end{topicopener}
+\chapter{Chapter from the book itself}
+c1-1 first page of the first chapter of topic one.
+
+% ================================================================ topic 2: split again
+\begin{topicopener}[photo=assets/photo-spread.png, width=342.19bp, height=372.36bp]{Algebra}
+  \panelchapter{E2.1}
+  \panelchapter{E2.2}
+  \begin{syllabus}[open=bottom]
+    \sylentry{E2.1}{\entrytext{ua}}
+    \sylcolumnbreak
+    \sylentry{E2.2}{\entrytext{ub}}
+  \end{syllabus}
+  \begin{syllabus}[open=top, chamfer-y=8.77bp]
+    \sylentry{E2.3}{\entrytext{uc}}
+  \end{syllabus}
+  \begin{historycard}[bottom=522.26bp]{A middle story}
+    \portrait[width=101bp, height=127.39bp, right=5.58bp, top=7.52bp]{assets/portrait.png}
+      {cp-2 another portrait\\(1100--1150)}
+    \sixparas{hb}
+  \end{historycard}
+\end{topicopener}
+\chapter{Two}
+c2-1 text.
+
+% ================================================================ topic 3: like sample T3
+\begin{topicopener}[photo=assets/photo-spread.png, photo-y=-9.6bp, width=390.96bp,
+    height=220.43bp, rule-right=18.96bp]{Coordinate geometry}
+  \panelchapter{E3.1, E3.2, E3.3}
+  \begin{syllabus}
+    \sylentry{E3.1}{va a short aim.}
+    \sylentry{E3.2}{\entrytext{vb}}
+    \sylcolumnbreak
+    \sylentry{E3.3}{vc a short aim.}
+    \sylentry{E3.4}{\entrytext{vd}}
+  \end{syllabus}
+  \begin{historycard}[top=328.39bp]{The made up school}
+    \portrait[width=101bp, height=127.39bp, right=5.58bp, top=7.52bp]{assets/portrait.png}
+      {cp-3 a portrait\\(1200--1250)}
+    \sixparas{hc}
+
+    \sixparas{hd}
+  \end{historycard}
+\end{topicopener}
+\chapter{Three}
+c3-1 text.
+
+\clearpage
+c3-2 second page of chapter three, so that the next opener needs no filler.
+
+% ================================================================ topics 4 to 9: panels only
+\begin{topicopener}[width=367.7bp, height=265.07bp]{Geometry}
+  \panelchapter{E4.1}\panelchapter{E4.2}
+  \begin{historycard}[narrow=3]{Narrow by hand}
+    \portrait{assets/portrait.png}{cp-4 name\\(years)}
+    \sixparas{he}
+  \end{historycard}
+\end{topicopener}
+\chapter{Four}
+c4-1 text.
+
+\begin{topicopener}[width=329bp, height=246.65bp]{Mensuration}
+  \panelchapter{E5.1}\panelchapter{E5.2}
+  \begin{historycard}{No portrait}
+    \sixparas{hf}
+  \end{historycard}
+\end{topicopener}
+\chapter{Five}
+c5-1 text.
+
+\begin{topicopener}[width=294bp, height=259.56bp]{Trigonometry}
+  \panelchapter{E6.1}\panelchapter{E6.2}
+\end{topicopener}
+\chapter{Six}
+c6-1 text.
+
+\begin{topicopener}[width=390.96bp, height=266.49bp]{Matrices and \\ transformations}
+  \panelchapter{E7.1}\panelchapter{E7.2}
+\end{topicopener}
+\chapter{Seven}
+c7-1 text.
+
+\begin{topicopener}[width=342.19bp, height=231.96bp]{Probability}
+  \panelchapter{E8.1}
+\end{topicopener}
+\chapter{Eight}
+c8-1 text.
+
+% automatic width and height (ADR-14)
+\begin{topicopener}{Statistics}
+  \panelchapter{E9.1, E9.2}
+  \panelchapter{E9.3}
+\end{topicopener}
+\chapter{Nine}
+c9-1 text.
+
+% ================================================================ figures
+\chapter{Figures}
+\marginfig{assets/figure.png}
+mf-1 the paragraph beside the first margin figure, which says that the diagram to the
+left shows a made up shape.
+
+\fillparas{ga}{5}
+
+\marginfig[width=104.9bp, x=-16.1bp]{assets/figure.png}
+mf-2 a wider figure that reaches out to the left of the text frame.
+
+\fillparas{gb}{6}
+
+\marginfig[width=60bp, height=40bp, shift=3bp]{assets/figure.png}
+\section{se-1 A heading with a figure}
+sf-1 text under the heading.
+
+\fillparas{gc}{4}
+
+\marginfig[width=60bp, height=40bp]{assets/no-such-file.png}
+mf-4 a paragraph whose figure file is missing.
+
+\clearpage
+\begin{exercise}
+\question qa-1 Look at the four drawings.
+\begin{questionfigure}
+  \figitem[width=80bp, height=60bp]{assets/figure.png}{fa-1 first caption}
+  \figitem[width=80bp, height=60bp]{assets/figure.png}{fb-1 a second caption which is long
+    enough to run on to another line below the drawing it belongs to}
+  \figitem[width=80bp]{assets/figure.png}{fc-1 third}
+  \figitem[width=80bp, height=45bp]{assets/figure.png}{fd-1 fourth}
+\end{questionfigure}
+\question qb-1 The next question follows.
+\end{exercise}
+
+\begin{tikzpicture}
+  \draw[igm figure a] (0,0) rectangle (1,1);
+  \draw[igm figure b] (1.5,0) rectangle (2.5,1);
+  \draw[igm figure h] (3,0) circle (0.5);
+\end{tikzpicture}
+
+% ================================================================ stress 2: long panel
+\setcounter{igmtopic}{0}
+\begin{topicopener}[photo=assets/missing-photo.png]{A long topic name \\ that was given \\ three lines}
+  \panelchapter[A chapter with a long name and many codes]{E1.1, E1.2, E1.3, E1.4, E1.5, E1.6, E1.7}
+  \panelchapter[Another chapter with a long name]{E1.8, E1.9, E1.10, E1.11, E1.12}
+  \panelchapter[Three]{E1.13, E1.14}
+  \panelchapter[Four]{E1.15}
+  \panelchapter[Five]{E1.16}
+  \panelchapter[Six]{E1.17}
+  \panelchapter[Seven]{E1.18}
+  \panelchapter[Eight]{E1.19}
+  \panelchapter[A ninth chapter whose name is long enough to break onto a second line]{E1.20}
+  \panelchapter[Ten]{E1.21}
+  \panelchapter[Eleven]{E1.22}
+  \panelchapter[Twelve]{E1.23}
+  \begin{syllabus}[open=bottom]
+    \sylentry{E1.1}{\entrytext{wa}}
+  \end{syllabus}
+\end{topicopener}
+\chapter{Long panel follows}
+lp-1 text.
+
+% ================================================================ stress 4: too long
+\begin{topicopener}{Overflow}
+  \panelchapter{E2.1}
+  \begin{syllabus}
+    \sylentry{E2.1}{\entrytext{xa}}\sylentry{E2.2}{\entrytext{xb}}\sylentry{E2.3}{\entrytext{xc}}
+    \sylentry{E2.4}{\entrytext{xd}}\sylentry{E2.5}{\entrytext{xe}}\sylentry{E2.6}{\entrytext{xf}}
+    \sylentry{E2.7}{\entrytext{xg}}\sylentry{E2.8}{\entrytext{xh}}\sylentry{E2.9}{\entrytext{xi}}
+    \sylentry{E2.10}{\entrytext{xj}}\sylentry{E2.11}{\entrytext{xk}}\sylentry{E2.12}{\entrytext{xl}}
+    \sylentry{E2.13}{\entrytext{xm}}\sylentry{E2.14}{\entrytext{xn}}\sylentry{E2.15}{\entrytext{xo}}
+    \sylentry{E2.16}{\entrytext{xp}}\sylentry{E2.17}{\entrytext{xq}}\sylentry{E2.18}{\entrytext{xr}}
+    \sylcolumnbreak
+    \sylentry{E2.19}{\entrytext{xs}}
+  \end{syllabus}
+  \begin{historycard}{A story that is too long}
+    \sixparas{ya}
+
+    \sixparas{yb}
+
+    \sixparas{yc}
+
+    \sixparas{yd}
+
+    \sixparas{ye}
+
+    \sixparas{yf}
+
+    \sixparas{yg}
+
+    \sixparas{yh}
+
+    \sixparas{yi}
+  \end{historycard}
+\end{topicopener}
+\chapter{After the overflow}
+ov-1 text.
+\end{document}

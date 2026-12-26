@@ -1,0 +1,25 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo]{vnolympiad}
+\input{assert.tex}
+\makeatletter
+\ExplSyntaxOn
+% kiểm: độ dài 5mm đổi sang đơn vị toạ độ = 5mm / (đơn vị picture)
+\NewDocumentCommand \assertmm { m m }
+  {
+    \__olymp_geo_set_unit:
+    \fp_compare:nF { abs ( \__olymp_geo_mm:n { 5mm } - #2 ) < 0.0005 }
+      { \msg_error:nnn { assert } { fail } { #1 ~ got ~ \__olymp_geo_mm:n { 5mm } ~ expected ~ #2 } }
+  }
+\msg_new:nnn { assert } { fail } { ASSERT-FAIL:~#1 }
+\ExplSyntaxOff
+\makeatother
+\begin{document}
+\olympsection{Đổi mm sang đơn vị toạ độ}
+\begin{tikzpicture}[olympscale=0.5cm]\assertmm{0.5cm}{1}\end{tikzpicture}
+\begin{tikzpicture}[olympscale=1cm]\assertmm{1cm}{0.5}\end{tikzpicture}
+\begin{tikzpicture}[olympscale=2cm]\assertmm{2cm}{0.25}\end{tikzpicture}
+\begin{tikzpicture}[olympscale=1cm,scale=2]\assertmm{scale2}{0.25}\end{tikzpicture}
+\begin{tikzpicture}[olympscale=1cm,xshift=5cm,yshift=-2cm]\assertmm{xshift}{0.5}\end{tikzpicture}
+\begin{tikzpicture}[olympscale=1cm]\begin{scope}[xshift=9cm]\assertmm{scopeshift}{0.5}\end{scope}\end{tikzpicture}
+\begin{tikzpicture}[olympscale=1cm,rotate=30]\assertmm{rot}{0.5}\end{tikzpicture}
+\end{document}

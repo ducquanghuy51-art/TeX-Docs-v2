@@ -1,0 +1,57 @@
+[
+  {
+    "foreground": "cpText",
+    "background": "cpPaper",
+    "ratio": 14.45
+  },
+  {
+    "foreground": "cpTextMuted",
+    "background": "cpPaper",
+    "ratio": 8.37
+  },
+  {
+    "foreground": "cpStructure",
+    "background": "cpPaper",
+    "ratio": 6.15
+  },
+  {
+    "foreground": "cpPaper",
+    "background": "cpStructure",
+    "ratio": 6.15
+  },
+  {
+    "foreground": "cpText",
+    "background": "cpKnowledgeFill",
+    "ratio": 13.08
+  },
+  {
+    "foreground": "cpStructure",
+    "background": "cpKnowledgeFill",
+    "ratio": 5.57
+  },
+  {
+    "foreground": "cpExplanationText",
+    "background": "cpExplanationFill",
+    "ratio": 8.34
+  },
+  {
+    "foreground": "cpPaper",
+    "background": "cpExplanationText",
+    "ratio": 9.11
+  },
+  {
+    "foreground": "cpStructure",
+    "background": "cpExplanationFill",
+    "ratio": 5.63
+  },
+  {
+    "foreground": "cpPaper",
+    "background": "cpPurple",
+    "ratio": 8.02
+  },
+  {
+    "foreground": "cpText",
+    "background": "cpPurpleFill",
+    "ratio": 12.69
+  }
+]

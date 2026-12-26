@@ -1,0 +1,46 @@
+% C4: same-width role comparison and public placement routes.
+\documentclass[10pt,twoside,openany]{book}
+\usepackage{pearson-cp1}
+\newcommand{\CalloutParagraph}{Complex numbers have real and imaginary parts.
+The conjugate of $a+b\mathrm{i}$ is $a-b\mathrm{i}$. Their product is real.
+This identity lets us express a quotient with a real denominator.\par}
+\begin{document}
+\setcounter{chapter}{1}
+\section{Four explanatory roles}
+\begin{Notation}[i][0.6\linewidth]
+C401: The symbol $z^*$ denotes the complex conjugate of $z$.
+\end{Notation}
+\begin{WatchOut}[i][0.6\linewidth]
+C402: Do not confuse $\mathrm{i}^2=-1$ with $\mathrm{i}=-1$.
+\end{WatchOut}
+\begin{Hint}[i][0.6\linewidth]
+C403: Multiply the numerator and denominator by the conjugate.
+\end{Hint}
+\begin{ProblemSolving}[i][0.6\linewidth]
+C404: Compare real parts and imaginary parts to obtain two real equations.
+\end{ProblemSolving}
+\clearpage
+\section*{Placement and compatibility}
+\begin{ExerciseSet}\begin{cpQuestions}
+\Q \cpSideBySide[0.48\linewidth]{C405: Solve $z^2+4=0$.}
+{Watch out}{Remember both roots: $2\mathrm{i}$ and $-2\mathrm{i}$.}
+\Q \cpSideBySide[0.48\linewidth]{C406: Simplify $1/(1+\mathrm{i})$.}
+{Hint}{Use the conjugate $1-\mathrm{i}$.}
+\end{cpQuestions}\end{ExerciseSet}
+\begin{cpCallout}[i]{Problem-solving}[0.65\linewidth]
+C407: The generic environment selects the same strategy style.
+\end{cpCallout}
+\begin{cpCallout}[i]{Custom note}[0.65\linewidth]
+C408: Unknown labels retain the generic framed callout and floating label.
+\end{cpCallout}
+\clearpage
+\section*{Floated warning}
+\begin{WatchOut}[f][0.4\textwidth]
+C409: The conjugate changes the sign of the imaginary part only.
+\end{WatchOut}
+\CalloutParagraph\CalloutParagraph\CalloutParagraph\CalloutParagraph
+\par\vspace{12mm}
+\noindent\begin{cpCalloutBox}{Notation}[0.65\linewidth]
+C410: The bare box also uses the inline notation style.
+\end{cpCalloutBox}
+\end{document}

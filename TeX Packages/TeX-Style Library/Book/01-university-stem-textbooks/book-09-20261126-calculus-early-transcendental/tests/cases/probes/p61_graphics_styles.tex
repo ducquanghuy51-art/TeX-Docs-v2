@@ -1,0 +1,12 @@
+%% BUG-46: the styles for filled areas, side arrows, sans labels in figures (also turned) and the axis name
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\begin{tikzpicture}[x=1bp,y=1bp]
+\fill[calcet area](0,0)rectangle(60,30);
+\draw[calcet arrow](80,10)--(140,10);
+\node[calcet figtext]at(170,10){SANSLABEL};
+\node[calcet figtext rotated]at(215,20){TURNED};
+\node[calcet axisname]at(240,10){v};
+\end{tikzpicture}
+\end{document}

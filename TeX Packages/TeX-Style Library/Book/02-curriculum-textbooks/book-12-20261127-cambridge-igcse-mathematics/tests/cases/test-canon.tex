@@ -1,0 +1,70 @@
+% test-canon.tex -- tai lieu CHI dung lenh cua lop, khong co thong so nao lay
+% tu trang mau (khong \igcSkipBefore, \igcSideAt, \rlap, \vskip). audit_dod.py
+% dung no de kiem: lop khong tu tao sai lech vi mo (3B muc 8) va cac quy tac
+% BR / K chua nhom audit nao cham toi.
+\documentclass{igcsemath}
+\begin{document}
+% ---- trang PDF 1..3: muc luc tu data/toc-data.tex ----
+\igcTOC
+
+% ---- trang PDF 4 (recto): than, hop le, bai tap, bang, vi du ----
+\clearpage
+\igcSetPageContext[chapter=1,unit=1]{body}\setcounter{chapter}{1}
+\setcounter{section}{0}\setcounter{page}{3}
+\igcFooterLabel{Unit 1: Number}\igcRunningHead[1]{Canonical checks}
+\noindent PARA one\hint{HINTPROBE a side note.}\par
+PARA two with a \keyword{BODYKEY} in the text.\par
+PARA three.\par
+\rewind{REWINDPROBE a rewind note.}
+\section{First section}
+\begin{exercise}
+\item QONE first question.
+\item QTWO second question.
+\end{exercise}
+\section{Second section}
+\definitiontable{Number}{Definition}{Example}{%
+  \defrow{\keyword{TABLEKEY}}{A definition cell.}{1, 2, 3}}
+\begin{exercise}
+\item QTHREE question after a new section.
+\end{exercise}
+\begin{workedexample}
+  \westem{First worked example.}
+  \wecell{left}{right}
+\end{workedexample}
+\section{Third section}
+\begin{workedexample}
+  \westem{Second worked example, after another section.}
+  \wecell{left}{right}
+\end{workedexample}
+
+% ---- trang PDF 5 (verso): hop le o mat chan, van ban dai (khong gach noi) ----
+\clearpage\setcounter{page}{4}
+\noindent PARA four\hint{VERSOPROBE a side note.}\par
+\newcommand\longwords{Internationalisation considerations demonstrate
+  extraordinarily complicated representations of mathematical
+  generalisations throughout contemporary examinations. }
+\longwords\longwords\longwords\par
+
+% ---- trang PDF 6: mo dau chuong voi hinh giu cho (ART-FIG), hop learn ----
+\clearpage\setcounter{chapter}{1}\setcounter{page}{5}\igcUnit{1}{Number}
+\chapter{A canonical chapter}
+\begin{chapteropener}
+\keywords{\item alpha\item beta}
+\learnbox{\item LEARNPROBE only objective.}
+\chapterfigure[w=250bp,h=180bp]{}{A caption.}
+Opening paragraph.
+\end{chapteropener}
+
+% ---- trang PDF 7: Examination practice ----
+\clearpage\setcounter{page}{9}
+\begin{exampractice}
+\examsection{Exam-style questions}
+\item EXAMQ plain question.
+\item EXAMQ with a fraction \igcexamfrac{0.5}{4.25} in it.
+\item EXAMQ with an index \textit{x}\igcsup{2} and \textit{F}\igcsub{12}.
+\item EXAMQ the last plain question.
+\examsection{Past paper questions}
+\pastpaper{PAPERQ with a source.}{Placeholder source, 2000}{2}
+\pastpaper{PAPERQ without a source.}{}{1}
+\end{exampractice}
+\end{document}

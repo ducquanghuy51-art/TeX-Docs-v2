@@ -1,0 +1,21 @@
+%EXPECT: NONE
+%FLAGS: noerror
+%LOG: TOC-OK:FILLED
+%% \smtableofexams: 2 de, sau 2 luot co danh sach; khong loi/canh bao
+\documentclass{article}
+\usepackage{vnsolmanual}
+\begin{document}
+\smheader{101}{De mot}{x}{}
+\smtableofexams
+\begin{smsolution}[mucdo=TH, phan=1]{1}{De bai}
+\smstep{1}{Buoc}{ok}
+\end{smsolution}
+\clearpage
+\smheader{102}{De hai}{x}{}
+\begin{smsolution}[mucdo=TH, phan=1]{1}{De bai}
+\smstep{1}{Buoc}{ok}
+\end{smsolution}
+\makeatletter
+\typeout{TOC-OK:\ifdefempty{\sm@examlist}{EMPTY}{FILLED}}
+\makeatother
+\end{document}

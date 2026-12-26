@@ -1,0 +1,40 @@
+%% igcse-geometry.sty -- GEO-01, 02, 07, 10: kho trang, cot chinh, cot le.
+%% Sidebar LUON ben trai o ca hai mat (BR-13) nen le khong doi xung guong:
+%% sau geometry ta dat truc tiep \oddsidemargin / \evensidemargin.
+%% Recto = so trang le (\value{page}), ca khi dang danh so La Ma.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{igcse-geometry}[2026-11-27 v0.1 IGCSE page geometry (M2)]
+
+\RequirePackage{igcse-tokens}
+\RequirePackage{geometry}
+
+\geometry{
+  paperwidth=\igcDim{page.w},
+  paperheight=\igcDim{page.h},
+  textwidth=\igcDim{main.w},
+  left=\igcDim{main.x.recto},
+  top=\igcDim{text.top},
+  textheight=\dimexpr\igcDim{frame.bottom}-\igcDim{text.top}\relax,
+  headheight=0bp, headsep=0bp,
+  marginparwidth=\igcDim{sidebar.w},
+  marginparsep=\igcDim{gap.sb},
+}
+
+% LuaTeX: goc in mac dinh la (1in, 1in)
+\AddToHook{begindocument}{%
+  \setlength\oddsidemargin{\dimexpr\igcDim{main.x.recto}-1in\relax}%
+  \setlength\evensidemargin{\dimexpr\igcDim{main.x.verso}-1in\relax}%
+  \setlength\topskip{\igcDim{text.topskip}}%
+}
+\raggedbottom
+
+% --- mat trang. Dung tin cay trong header/footer (luc shipout). ---
+\newcommand\igcPageSide{\ifodd\c@page recto\else verso\fi}
+\newcommand\igcIfRecto{%
+  \ifodd\c@page\expandafter\@firstoftwo
+  \else\expandafter\@secondoftwo\fi}
+% toa do x mep trai cot chinh / cot le cua trang hien tai
+\newcommand\igcMainX{\igcDim{main.x.\igcPageSide}}
+\newcommand\igcSidebarX{\igcDim{sidebar.x.\igcPageSide}}
+
+\endinput

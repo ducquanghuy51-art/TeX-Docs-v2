@@ -1,0 +1,185 @@
+% mcs-opener.sty — trang mở chương: CMP-18 (nền hoạ tiết), CMP-19 (thẻ trắng), CMP-20 (số
+% chương), CMP-21 (tên chương), CMP-22A (hộp khung có tab đặc), CMP-26 (ảnh dán).
+% Trang mở chương là trang tĩnh: mọi khối đặt theo toạ độ TRANG (U).
+% Hoạ tiết nền, hình số chương và ảnh là asset GIỮ CHỖ đúng kích thước; thay khi có asset thật.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mcs-opener}[2026/11/29 v0.1 mcs chapter opener]
+
+\RequirePackage{mcs-core}
+\RequirePackage{mcs-pagedeco}
+\RequirePackage{mcs-lists}
+\RequirePackage{mcs-boxes}
+\RequirePackage{tikz}
+
+% ---------------------------------------------------------------- CMP-18…21
+\newsavebox\mcs@chnumbox
+\newsavebox\mcs@chnamebox
+
+% \mcsChapterOpener[<bề rộng hình số, U>][<x tên chương, U>]{<số>}{<tên>}
+% Mở trang mới, đặt bộ đếm và tab chạy cho cả chương, dùng page style mcs-opener cho trang này.
+% Trang sau trang mở chương phải tự gọi \pagestyle{mcs-chapter}.
+\NewDocumentCommand\mcsChapterOpener{O{\mcsM{open/num-width}}O{0}mm}{%
+  \mcsRunningChapter{#3}{#4}%
+  \pagestyle{mcs-opener}%
+  \xdef\mcs@opennumw{#1}%
+  % x tên chương: mặc định cách mép phải hình số một khoảng cố định
+  \ifdim#2pt>0pt \xdef\mcs@opentitlex{#2}%
+  \else
+    \xdef\mcs@opentitlex{\strip@pt\dimexpr#1pt+\mcsM{open/num-left}pt+\mcsM{open/title-gap}pt\relax}%
+  \fi
+  \global\sbox\mcs@chnumbox{\normalfont\mcsType{ch-badge}\color{white}#3}%
+  \global\sbox\mcs@chnamebox{\normalfont\mcsType{ch}\color{mcsAccent}#4}%
+  \ifdim\wd\mcs@chnamebox>\dimexpr\mcsD{open/title-right}-\mcs@opentitlex\mcsU\relax
+    \ClassWarning{mcs}{Tên chương dài hơn thẻ (trang \thepage)}%
+  \fi
+  \gdef\mcs@underlay{\mcs@drawopener}%
+  % trang chỉ có lớp nền và lớp phủ vẫn phải được xuất
+  \nointerlineskip\hbox{}\nointerlineskip}
+
+\newcommand\mcs@drawopener{%
+  % CMP-18: nền base tràn lề, hoạ tiết giữ chỗ lặp
+  \fill[mcsBase] (-10,-10) rectangle (1114,1454);
+  \foreach \mcs@ox in {-60,225,510,795,1080}{%
+    \foreach \mcs@oy in {-40,330,700,1070,1440}{%
+      \draw[mcsPattern,line width=\dimexpr 26\mcsU\relax,rounded corners=\dimexpr 70\mcsU\relax]
+        (\mcs@ox,\mcs@oy) rectangle ++(190,290);
+      \draw[mcsPattern,line width=\dimexpr 14\mcsU\relax,rounded corners=\dimexpr 36\mcsU\relax]
+        (\mcs@ox+55,\mcs@oy+55) rectangle ++(80,180);}}
+  % CMP-19: thẻ trắng, bóng mềm
+  \foreach \k in {0,1.5,3,4.5}{%
+    \fill[black,opacity=0.05,rounded corners=\mcsD{rad/card}]
+      (\mcsM{open/card-left}+4-\k,\mcsM{open/card-top}+6-\k)
+      rectangle (\mcsM{open/card-right}+2+\k,\mcsM{open/card-bottom}+3+\k);}
+  \fill[white,rounded corners=\mcsD{rad/card}]
+    (\mcsM{open/card-left},\mcsM{open/card-top}) rectangle (\mcsM{open/card-right},\mcsM{open/card-bottom});
+  % CMP-20: hình giữ chỗ — viền base, vòng trắng, lõi base
+  \fill[mcsBase,rounded corners=\dimexpr 24\mcsU\relax]
+    (\mcsM{open/num-left},\mcsM{open/num-top}) rectangle ++(\mcs@opennumw,\mcsM{open/num-height});
+  \fill[white,rounded corners=\dimexpr 18\mcsU\relax]
+    (\mcsM{open/num-left}+6,\mcsM{open/num-top}+6) rectangle ++(\mcs@opennumw-12,\mcsM{open/num-height}-12);
+  \fill[mcsBase,rounded corners=\dimexpr 12\mcsU\relax]
+    (\mcsM{open/num-left}+12,\mcsM{open/num-top}+12) rectangle ++(\mcs@opennumw-24,\mcsM{open/num-height}-24);
+  \node[inner sep=0pt] at (\mcsM{open/num-left}+\mcs@opennumw/2,\mcsM{open/num-top}+\mcsM{open/num-height}/2)
+    {\usebox\mcs@chnumbox};
+  % CMP-21
+  \node[anchor=base west,inner sep=0pt,outer sep=0pt] at (\mcs@opentitlex,\mcsM{open/title-base})
+    {\usebox\mcs@chnamebox};}
+
+% ---------------------------------------------------------------- CMP-22A
+% \mcsOpenBox[<khoá>]{<đỉnh khung, U>}{<tên trên tab>}{<nội dung một cột>}
+% \mcsOpenBoxTwo[<khoá>]{<đỉnh khung>}{<tên>}{<cột trái>}{<cột phải>}
+% Khoá: bottom=<y> (mặc định: baseline cuối + 33), first=<baseline dòng đầu dưới đỉnh khung>.
+% Nội dung cao hơn đáy đã khai, hoặc hộp ra ngoài thẻ trắng, là LỖI.
+\newbox\mcs@openL
+\newbox\mcs@openR
+\ExplSyntaxOn
+\keys_define:nn { mcs / openbox }
+  {
+    bottom .tl_set:N = \l_mcs_obottom_tl,
+    first  .tl_set:N = \l_mcs_ofirst_tl,
+  }
+\NewDocumentCommand \mcs@openkeys { m }
+  {
+    \tl_set:Nn \l_mcs_obottom_tl { 0 }
+    \tl_set:Nx \l_mcs_ofirst_tl { \mcsM { open/first } }
+    \keys_set:nn { mcs / openbox } { #1 }
+  }
+\cs_new:Npn \mcs@obottom { \l_mcs_obottom_tl }
+\cs_new:Npn \mcs@ofirst { \l_mcs_ofirst_tl }
+\ExplSyntaxOff
+
+\newcommand\mcs@opencell[3]{% hộp, bề rộng U, nội dung
+  {\color{black}%
+   \global\setbox#1=\vtop{\hsize=#2\mcsU \linewidth=\hsize
+     \normalfont\mcsType{boxsans}\parskip=0pt \parindent=0pt \lineskiplimit=-\maxdimen
+     \rightskip=0pt plus 1fil \parfillskip=0pt plus 1fil
+     \hbox{}\kern-\mcsD{vr/body}%
+     \global\mcs@colstarttrue \everypar{\global\mcs@colstartfalse}%
+     #3\par}\global\mcs@colstartfalse}}
+
+\NewDocumentCommand\mcsOpenBox{O{}mm+m}{%
+  \mcs@openkeys{#1}%
+  \mcs@opencell\mcs@openL{\mcsM{open/single-width}}{#4}%
+  \setbox\mcs@openR=\vtop{}%
+  \mcs@openshow{#2}{#3}}
+\NewDocumentCommand\mcsOpenBoxTwo{O{}mm+m+m}{%
+  \mcs@openkeys{#1}%
+  \mcs@opencell\mcs@openL{\mcsM{open/col-width}}{#4}%
+  \mcs@opencell\mcs@openR{\mcsM{open/col-width}}{#5}%
+  \mcs@openshow{#2}{#3}}
+
+\newsavebox\mcs@opentabbox
+\newcommand\mcs@openshow[2]{% đỉnh khung, tên
+  \dimen0=\dp\mcs@openL
+  \ifdim\dp\mcs@openR>\dimen0 \dimen0=\dp\mcs@openR \fi
+  \edef\mcs@natural{\the\dimexpr\mcs@ofirst\mcsU+\dimen0+\mcsD{open/last}\relax}%
+  \ifdim\mcs@obottom pt>0pt
+    \ifdim\dimexpr#1\mcsU+\mcs@natural-\mcsD{open/last}\relax>\dimexpr\mcs@obottom\mcsU-\mcsD{str/dual}\relax
+      \PackageError{mcs-opener}{Nội dung hộp mở chương cao quá đáy đã khai (trang \thepage)}{}%
+    \fi
+    \edef\mcs@natural{\the\dimexpr\mcs@obottom\mcsU-#1\mcsU\relax}%
+  \fi
+  \ifdim\dimexpr#1\mcsU+\mcs@natural\relax>\mcsD{open/card-bottom}%
+    \PackageError{mcs-opener}{Hộp mở chương ra ngoài thẻ trắng (trang \thepage)}{}%
+  \fi
+  % \newbox (không phải \newsavebox) vì mỗi hộp mở chương cần một thanh ghi mới
+  \newbox\mcs@opentabstore
+  \global\sbox\mcs@opentabstore{\normalfont\mcsType{boxtab}\color{white}#2}%
+  \newbox\mcs@openLstore \global\setbox\mcs@openLstore=\copy\mcs@openL
+  \newbox\mcs@openRstore \global\setbox\mcs@openRstore=\copy\mcs@openR
+  \edef\mcs@opencall{\noexpand\mcs@drawopenbox{#1}{\mcs@natural}{\mcs@ofirst}%
+    {\the\mcs@openLstore}{\the\mcs@openRstore}{\the\mcs@opentabstore}}%
+  \expandafter\mcs@openqueue\expandafter{\mcs@opencall}}
+\newcommand\mcs@openqueue[1]{\AddToHookNext{shipout/foreground}{\put(0,0){#1}}}
+
+\newcommand\mcs@drawopenbox[6]{%
+  \edef\mcs@oh{#2}%
+  \begin{tikzpicture}[x=\mcsU,y=\mcsU]
+    \useasboundingbox (0,0) rectangle (0,0);
+    \begin{scope}[shift={(0,-#1)}]
+      \draw[mcsAccent,fill=mcsPanel,line width=\mcsD{str/dual},
+            rounded corners=\dimexpr\mcsD{rad/dual}-\mcsD{str/dual}/2\relax]
+        (\mcsM{open/box-left}+\mcsM{str/dual}/2,-\mcsM{str/dual}/2)
+        rectangle ([shift={(\mcsM{open/box-right}-\mcsM{str/dual}/2,-\mcs@oh+\mcsM{str/dual}*\mcsU/2)}]0,0);
+      \begin{scope}[shift={(\mcsM{open/tab-left},\mcsM{open/tab-up})}]
+        \fill[white,rounded corners=\dimexpr\mcsD{rad/dualtab}+\mcsD{str/halo}\relax]
+          (-\mcsM{str/halo},\mcsM{str/halo}) rectangle
+          (\mcsM{open/tab-width}+\mcsM{str/halo},-\mcsM{dual/tab-height}-\mcsM{str/halo});
+        \fill[mcsAccent,rounded corners=\mcsD{rad/dualtab}] (0,0)
+          rectangle (\mcsM{open/tab-width},-\mcsM{dual/tab-height});
+        \node[anchor=base west,inner sep=0pt,outer sep=0pt]
+          at (\mcsM{dual/tab-pad},-\mcsM{dual/tab-base}) {\copy#6};
+      \end{scope}
+      \node[anchor=base west,inner sep=0pt,outer sep=0pt] at (\mcsM{open/text-left},-#3) {\copy#4};
+      \node[anchor=base west,inner sep=0pt,outer sep=0pt] at (\mcsM{open/text-right},-#3) {\copy#5};
+    \end{scope}
+  \end{tikzpicture}}
+
+% CMP-14B: gạch ngang cấp hai trong hộp mục tiêu, đặt BÊN TRONG một mục của mcsbullets: gạch
+% thẳng mép chữ cấp một, chữ thêm dash-indent; giữa các mục cách như giữa các mục cấp một.
+\newenvironment{mcsdashes}{%
+  \par
+  \parskip=\mcsD{vr/item}%
+  \advance\leftskip\mcsD{open/dash-indent}\relax
+  \def\item{\par\noindent\llap{\hbox to \mcsD{open/dash-indent}{--\hss}}\ignorespaces}%
+}{\par}
+
+% ---------------------------------------------------------------- CMP-26
+% \mcsPinnedPhoto{x}{y}{rộng}{cao}{góc nghiêng, độ}: x, y là tâm ảnh; góc dương là xoay theo
+% chiều kim đồng hồ trên trang. Ảnh giữ chỗ.
+\newcommand\mcsPinnedPhoto[5]{%
+  \AddToHookNext{shipout/foreground}{\put(0,0){\mcs@drawphoto{#1}{#2}{#3}{#4}{#5}}}}
+\newcommand\mcs@drawphoto[5]{%
+  \begin{tikzpicture}[x=\mcsU,y=-\mcsU]
+    \useasboundingbox (0,0) rectangle (0,0);
+    \begin{scope}[shift={(#1,#2)},rotate=-#5]
+      \fill[black,opacity=0.18] (-#3/2+5,-#4/2+7) rectangle (#3/2+5,#4/2+7);
+      \fill[white] (-#3/2,-#4/2) rectangle (#3/2,#4/2);
+      \fill[black!35] (-#3/2+7,-#4/2+7) rectangle (#3/2-7,#4/2-7);
+      \draw[black!55,line width=\mcsD{str/table}] (-#3/2+7,-#4/2+7) -- (#3/2-7,#4/2-7)
+        (-#3/2+7,#4/2-7) -- (#3/2-7,-#4/2+7);
+      \fill[white,opacity=0.65] (-65,-#4/2-18) rectangle (65,-#4/2+14);
+    \end{scope}
+  \end{tikzpicture}}
+
+\endinput

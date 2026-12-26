@@ -1,0 +1,292 @@
+% !TeX program = xelatex
+\documentclass[11pt,twoside,openany]{book}
+\providecommand\DemoMode{student}
+\providecommand\DemoPaper{19x27}
+\edef\LoadBook{\noexpand\usepackage[mode=\DemoMode,paper=\DemoPaper,theme=ocean]{vnthptbook}}
+\LoadBook
+\SetBookTitle{Toán THPT — Tư duy, phương pháp và luyện tập}
+\SetBookRunningTitle{TOÁN THPT / TƯ DUY VÀ PHƯƠNG PHÁP}
+\SetBookSubtitle{Tư duy, phương pháp\\và luyện tập}
+\SetBookYear{2026}
+\SetBookPublication{design={Bản mẫu vnthptbook 3.1},notice={Bản minh họa để kiểm tra dàn trang; chưa dùng để phát hành.}}
+\SetBookSpineTitle{TOÁN THPT · TƯ DUY VÀ PHƯƠNG PHÁP}
+\SetBookCoverTitle[76]{TOÁN\\THPT}
+\SetBookSeries{TỦ SÁCH TOÁN HỌC}
+\SetBookAuthor{Tài liệu minh họa}
+\SetBookEdition{Ấn bản tham khảo · 2026}
+% \SetBookImprint{Tên đơn vị xuất bản của bạn}
+\vnthptomrtrue
+\vnthptomrposition{end}
+\vnthptscorecardtrue
+\begin{document}
+\frontmatter
+\makebookcover
+\makebooktitlepage
+\makebookpublicationpage
+\tableofcontents
+\clearpage
+\SetBookNavigation{Hướng dẫn sử dụng}
+{\sffamily\bfseries\LARGE\color{maincolor}Cách đọc bản mẫu\par}\vspace{12pt}
+\makeatletter
+\ifvnthpt@teacher Bản giáo viên có đáp án và lời giải ngay sau câu hỏi để đối chiếu.\else
+ Đáp án đặt ở cuối sách. \ifvnthpt@print Xem số trang trong mục lục.\else Bấm vào số câu để đến \ifvnthpt@keyonly đáp án\else lời giải\fi; bấm số câu ở đích để quay về đề.\fi\fi
+\begin{description}
+\item[Đề 01] Có 12 câu nhiều lựa chọn, 4 câu Đúng/Sai và 6 câu trả lời ngắn.%
+ \ifvnthpt@keyonly\else
+  \ifvnthptomr\space Phiếu trả lời đặt \ifdefstring{\vnthpt@omr@position}{start}{trước các câu hỏi}{sau đề}.\fi
+  \ifvnthptscorecard\space Sau đề có phiếu tự đánh giá.\fi
+ \fi
+\makeatother
+\item[Đề 02] Minh họa dạng đề cũ, đánh số liên tục, bố cục lựa chọn một/hai/bốn cột, hình cạnh chữ và câu tự luận có điểm thành phần.
+\IfStrEq{\DemoMode}{keyonly}{}{\item[Lời giải] Có gợi ý, giải thích từng ý Đúng/Sai, mẹo máy tính, lưu ý về lỗi thường gặp và nhận xét mở rộng.}
+\item[Phụ lục] Giới thiệu các lệnh toán, bảng màu, lệnh bìa và các tùy chọn xuất bản. Tệp \texttt{FEATURES.md} chỉ rõ nơi kiểm tra từng nhóm tính năng.
+\end{description}
+\remarkbox{Các tệp \texttt{teacher.tex}, \texttt{keyonly.tex}, \texttt{print.tex}, \texttt{a4.tex} và \texttt{omr-start.tex} tạo các biến thể từ cùng một nội dung.}
+\mainmatter
+\partdescription{Đọc câu hỏi một cách chính xác, chọn một phương pháp ngắn gọn và kiểm tra lại kết quả.}
+\part{Luyện tập có hệ thống}
+\begin{examtest}[maso=101,nam=2026,thoigian=90 phút,truong=Bộ câu minh họa,mon=Toán,cachthuc={Nhiều lựa chọn · Đúng/Sai · Trả lời ngắn}]{Nền tảng và vận dụng}
+\exampart[type=mcq]{I}{Nhiều lựa chọn}{Mỗi câu chọn một phương án đúng; mỗi câu đúng được 0,25 điểm.}
+\begin{mcq}[mucdo=NB,nguon=Biên soạn]
+Nghiệm của phương trình \VNMathText{logarit cơ số hai của x bằng ba}{\log_2x=3} là
+\choices{$2$}{$4$}{\True $8$}{$16$}
+\begin{solution}Điều kiện $x>0$. Ta có $x=2^3=8$.\end{solution}
+\end{mcq}
+\begin{mcq}[mucdo=NB]
+Đạo hàm của $f(x)=x^3-3x+2$ là
+\choices{\True $3x^2-3$}{$3x^2+3$}{$x^2-3$}{$3x-3$}
+\begin{solution}Lấy đạo hàm từng hạng tử: $f'(x)=3x^2-3$.\pitfall{Hằng số có đạo hàm bằng $0$; đạo hàm của $-3x$ là $-3$.}\end{solution}
+\end{mcq}
+\begin{mcq}[mucdo=TH]
+Cho cấp số cộng có $u_1=2$, $d=3$. Khẳng định nào đúng?
+\choices{Số hạng thứ mười bằng $26$.}{\True Tổng mười số hạng đầu bằng $155$.}{Tổng mười số hạng đầu bằng $145$.}{Số hạng thứ mười bằng $32$.}
+\begin{solution}$u_{10}=2+9\cdot3=29$ nên $S_{10}=10(2+29)/2=155$.\end{solution}
+\end{mcq}
+\begin{mcq}[mucdo=NB]
+Môđun của số phức $z=3+4i$ bằng
+\choices{$3$}{$4$}{\True $5$}{$7$}
+\begin{solution}$|z|=\sqrt{3^2+4^2}=5$.\end{solution}
+\end{mcq}
+\begin{mcq}[mucdo=TH]
+Giá trị của $\displaystyle\int_0^2x\,dx$ bằng
+\choices{$1$}{\True $2$}{$3$}{$4$}
+\begin{solution}$\int_0^2x\,dx=[x^2/2]_0^2=2$.\casio{Có thể dùng chức năng tích phân xác định để kiểm tra lại giá trị vừa tính.}\end{solution}
+\end{mcq}
+\begin{mcq}[mucdo=NB]
+Vectơ pháp tuyến của mặt phẳng $2x-y+3z=4$ là
+\choices{$(2,1,3)$}{$(2,-1,-3)$}{$(1,2,3)$}{\True $(2,-1,3)$}
+\begin{solution}Các hệ số của $x,y,z$ tạo thành một vectơ pháp tuyến: $\vec n=(2,-1,3)$.\end{solution}
+\end{mcq}
+\begin{mcq}[mucdo=TH]
+Gieo một con xúc xắc cân đối. Xác suất xuất hiện mặt có số chấm chẵn là
+\choices{\True $\dfrac12$}{$\dfrac13$}{$\dfrac16$}{$\dfrac23$}
+\begin{solution}Có ba kết quả thuận lợi là $2,4,6$ trong sáu kết quả đồng khả năng; xác suất bằng $3/6=1/2$.\end{solution}
+\end{mcq}
+\begin{mcq}[mucdo=TH]
+Thể tích khối cầu có bán kính $r=3$ bằng
+\choices{$9\pi$}{$18\pi$}{\True $36\pi$}{$27\pi$}
+\begin{solution}$V=\frac43\pi r^3=\frac43\pi\cdot27=36\pi$.\end{solution}
+\end{mcq}
+\begin{mcq}[mucdo=VD]
+Giá trị lớn nhất của $f(x)=-x^2+4x+1$ trên $\R$ là
+\choices{$3$}{$4$}{\True $5$}{$6$}
+\begin{solution}$f(x)=5-(x-2)^2\le5$; dấu bằng tại $x=2$.\end{solution}
+\end{mcq}
+\begin{mcq}[mucdo=TH]
+Nghiệm của $3^{x-1}=9$ là
+\choices{$1$}{$2$}{\True $3$}{$4$}
+\begin{solution}Vì $9=3^2$ nên $x-1=2$, suy ra $x=3$.\end{solution}
+\end{mcq}
+\begin{mcq}[mucdo=VD]
+Trong $\Oxy$, điểm $M(1,2)$ cách đường thẳng \mbox{$3x+4y-1=0$} bao xa?
+\choices{$1$}{\True $2$}{$3$}{$4$}
+\begin{solution}$d=|3\cdot1+4\cdot2-1|/\sqrt{3^2+4^2}=10/5=2$.\end{solution}
+\end{mcq}
+\begin{mcq}[mucdo=VD]
+Hệ số của $x^2$ trong khai triển $(1+x)^5$ bằng
+\choices{$5$}{\True $10$}{$15$}{$20$}
+\begin{solution}Theo nhị thức Newton, hệ số cần tìm là $\binom52=10$.\end{solution}
+\end{mcq}
+\exampart[type=tfq]{II}{Đúng / Sai}{Mỗi câu gồm bốn ý. Đúng 1, 2, 3, 4 ý lần lượt được 0,1; 0,25; 0,5; 1 điểm.}
+\begin{tfq}[mucdo=TH]
+Cho $f(x)=x^2-2x+3$ trên $\R$.
+\tfchoices{\True $f'(x)=2x-2$.}{$f$ đồng biến trên $(-\infty,1)$.}{\True Giá trị nhỏ nhất của $f$ là $2$.}{$f(x)=0$ có hai nghiệm thực.}
+\begin{solution}\begin{tfsol}
+\tfitem{Đạo hàm của đa thức là $f'(x)=2x-2$.}
+\tfitem{Với $x<1$ thì $f'(x)<0$, nên $f$ nghịch biến.}
+\tfitem{Ta có $f(x)=(x-1)^2+2\ge2$; dấu bằng khi $x=1$.}
+\tfitem{Do $f(x)\ge2>0$, phương trình không có nghiệm thực.}
+\end{tfsol}\end{solution}
+\end{tfq}
+\begin{tfq}[mucdo=TH]
+Cho cấp số nhân $u_1=2$, công bội $q=3$.
+\tfchoices{\True $u_2=6$.}{\True $u_3=18$.}{$u_4=36$.}{\True $u_1+u_2+u_3=26$.}
+\begin{solution}\begin{tfsol}
+\tfitem{a}{D}{$u_2=u_1q=6$.}
+\tfitem{b}{D}{$u_3=u_1q^2=18$.}
+\tfitem{c}{S}{$u_4=u_1q^3=54$, khác $36$.}
+\tfitem{d}{D}{$2+6+18=26$.}
+\end{tfsol}\end{solution}
+\end{tfq}
+\begin{tfq}[mucdo=VD]
+Cho $z=1+i$.
+\tfchoices{\True $\overline z=1-i$.}{\True $|z|=\sqrt2$.}{$z^2=2$.}{\True $z\overline z=2$.}
+\begin{solution}\begin{tfsol}
+\tfitem{Đổi dấu phần ảo được $\overline z=1-i$.}
+\tfitem{$|z|=\sqrt{1^2+1^2}=\sqrt2$.}
+\tfitem{$z^2=1+2i+i^2=2i$, khác $2$.}
+\tfitem{$z\overline z=|z|^2=2$.}
+\end{tfsol}\end{solution}
+\end{tfq}
+\begin{tfq}[mucdo=VD]
+Cho $A(0,0,0)$, $B(1,2,2)$ trong không gian $\Oxyz$.
+\tfchoices{\True $\vec{AB}=(1,2,2)$.}{\True $AB=3$.}{Trung điểm của $AB$ là $(1,1,1)$.}{\True $B$ thuộc mặt cầu tâm $A$, bán kính $3$.}
+\begin{solution}\begin{tfsol}
+\tfitem{Lấy tọa độ điểm cuối trừ tọa độ điểm đầu.}
+\tfitem{$AB=\sqrt{1+4+4}=3$.}
+\tfitem{Trung điểm đúng là $(1/2,1,1)$.}
+\tfitem{Vì $AB=3$, điểm $B$ nằm trên mặt cầu đã cho.}
+\end{tfsol}\end{solution}
+\end{tfq}
+\exampart[type=saq]{III}{Trả lời ngắn}{Mỗi câu đúng được 0,5 điểm. Ghi mỗi ký tự vào một ô; dùng dấu phẩy thập phân.}
+\begin{saq}[mucdo=NB]{12}Tính $3\cdot4$.\begin{solution}$3\cdot4=12$.\end{solution}\end{saq}
+\begin{saq}[mucdo=TH]{-1,5}Tính $-3:2$.\begin{solution}$-3/2=-1{,}5$.\end{solution}\end{saq}
+\begin{saq}[mucdo=TH]{0,75}Viết $3/4$ dưới dạng số thập phân.\begin{solution}$3/4=0{,}75$.\end{solution}\end{saq}
+\begin{saq}[mucdo=VD]{2026}Biết $S=2000+26$, tính $S$.\begin{solution}$S=2026$.\end{solution}\end{saq}
+\begin{saq}[mucdo=NB]{8}Tính $2^3$.\begin{solution}$2^3=8$.\end{solution}\end{saq}
+\begin{saq}[mucdo=VD]{2,5}Tính trung bình cộng của $1,2,3,4$.\begin{solution}Trung bình là $(1+2+3+4)/4=2{,}5$.\end{solution}\end{saq}
+\end{examtest}
+\vnthptscorecardfalse
+\vnthptomrfalse
+\begin{examtest}[maso=202,format=old,lientuc=true,thoigian=30 phút,truong=Chuyên đề minh họa,mon=Toán,mota={Bố cục thích ứng, hình học và tự luận}]{Phương pháp và lập luận}
+\exampart[type=mcq]{A}{Lựa chọn và hình vẽ}{Minh họa bố cục một, hai và bốn cột; đánh số câu liên tục qua các phần.}
+\begin{mcq}[mucdo=NB,diem={0,25},nguon=Biên soạn]
+Giá trị của $i^4$ bằng
+\begingroup\renewcommand\vnthptchoicesforce{4}\choices{\True $1$}{$-1$}{$i$}{$-i$}\endgroup
+\begin{solution}$i^2=-1$ nên $i^4=(-1)^2=1$.\end{solution}
+\end{mcq}
+\begin{mcq}
+Chọn khẳng định đúng về hàm số $f(x)=x^2$.
+\begingroup\renewcommand\vnthptchoicesforce{2}
+\choices{\True Đồ thị nhận trục tung làm trục đối xứng.}{Hàm số đồng biến trên toàn bộ tập số thực.}{Đồ thị là một đường thẳng đi qua gốc tọa độ.}{Giá trị nhỏ nhất của hàm số bằng $-1$.}\endgroup
+\begin{solution}[flow]
+Vì $f(-x)=f(x)$ với mọi $x\in\R$, đồ thị đối xứng qua trục tung. Một hệ thức liên quan được trình bày toàn chiều ngang:
+\wideformula{\vnparen*{\frac{x+y}{2}}^2+\vnparen*{\frac{x-y}{2}}^2
+ =\frac{x^2+2xy+y^2+x^2-2xy+y^2}{4}=\frac{x^2+y^2}{2}.}
+Sau công thức rộng, mạch lập luận tiếp tục trước khi chuyển sang câu kế tiếp.
+\end{solution}
+\end{mcq}
+\begin{mcq}[mucdo=TH]
+Khẳng định nào sau đây đúng?
+\begingroup\renewcommand\vnthptchoicesforce{1}
+\choices{\True Nếu $a,b>0$ thì $\ln(ab)=\ln a+\ln b$.}{Với mọi $a,b>0$, luôn có $\ln(a+b)=\ln a+\ln b$.}{Nếu $a>0$ thì $\ln(a^2)=\ln a+2$.}{Với mọi $a>0$, luôn có $\ln a>0$.}\endgroup
+\begin{solution}Lôgarit biến tích các số dương thành tổng các lôgarit.\pitfall{Tránh tách $\ln(a+b)$ thành tổng hai lôgarit. Quy tắc trên áp dụng cho tích.}\end{solution}
+\end{mcq}
+\begin{mcq}[mucdo=VD]
+\immini[.33]{Miền phẳng được giới hạn bởi $y=x^2$, trục hoành và $x=2$. Diện tích miền bằng}{\VNGraphic{Đồ thị y bằng x bình phương đi qua gốc tọa độ. Đường thẳng x bằng hai cắt parabol tại điểm có tung độ bằng bốn. Miền cần tính diện tích nằm giữa parabol, trục hoành và đường thẳng x bằng hai.}{\begin{tikzpicture}[scale=.65]
+\fill[bglight](0,0)--plot[domain=0:2,samples=40](\x,{\x*\x})--(2,0)--cycle;
+\draw[-{Stealth}](-.3,0)--(2.6,0)node[right]{$x$};\draw[-{Stealth}](0,-.3)--(0,4.6)node[above]{$y$};
+\draw[maincolor,thick,domain=0:2.1,samples=40]plot(\x,{\x*\x});\draw[dashed](2,0)node[below]{$2$}--(2,4);\node[below left]at(0,0){$O$};
+\end{tikzpicture}}}
+\choices{$4$}{\True $\dfrac83$}{$\dfrac43$}{$8$}
+\begin{solution}$S=\int_0^2x^2\vndiff x=[x^3/3]_0^2=8/3$.\casio{Nhập hàm và hai cận để kiểm tra giá trị tích phân. Khi trình bày, vẫn ghi nguyên hàm và bước thay cận.}\end{solution}
+\end{mcq}
+\exampart[type=essayq]{B}{Tự luận}{Tiếp tục đánh số từ phần A.}
+\begin{essayq}[mucdo=VD,diem=1]
+Giải hệ phương trình $\heva{x+y=3\\x-y=1}$.
+\begin{solution}[short]\begin{argumentblock}
+Cộng hai phương trình được $2x=4$, suy ra $x=2$.\scoring{0,5 điểm}
+\par Thay vào $x+y=3$ được $y=1$.\scoring{0,5 điểm}
+\conclusion{Vậy nghiệm của hệ là $(2,1)$.}
+\end{argumentblock}\end{solution}
+\end{essayq}
+\begin{essayq}[mucdo=VDC,diem=2]
+Cho $a,b,c>0$ và $a+b+c=3$. Chứng minh
+\[\frac1{1+a}+\frac1{1+b}+\frac1{1+c}\ge\frac32.\]
+\begin{hint}Thử dùng bất đẳng thức Cauchy--Schwarz. Tính tổng ba mẫu số trước.\end{hint}
+\begin{solution}\begin{argumentblock}Theo Cauchy--Schwarz,
+\[\begin{aligned}
+&\left(\frac1{1+a}+\frac1{1+b}+\frac1{1+c}\right)\\
+&\qquad{}\cdot(3+a+b+c)\ge9.
+\end{aligned}\]
+\conclusion{Do $a+b+c=3$, suy ra tổng không nhỏ hơn $9/6=3/2$. Dấu bằng khi $a=b=c=1$.}\end{argumentblock}
+\remarkbox{Dạng tổng quát: với $x_i>0$, ta có $\sum_{i=1}^n1/x_i\ge n^2/(\sum_{i=1}^nx_i)$.}
+\end{solution}
+\end{essayq}
+\end{examtest}
+\partdescription{Đối chiếu kết quả, đọc lại cách lập luận và nhận ra những sai lầm thường gặp.}
+\IfStrEq{\DemoMode}{keyonly}{\part{Đáp án}}{\part{Đáp án và lời giải}}
+% Exam 02 mixes short two-column answers with a full-width mathematical argument.
+\SetExamSolutionColumns{1}{1}
+\SetExamSolutionColumns{2}{2}
+\SetPartSolutionColumns{2}{1}{1}
+\SetQuestionSolutionColumns{2}{1}{3}{2}
+\SetQuestionSolutionColumns{2}{1}{4}{2}
+\printallsolutions
+\partdescription{Tra cứu nhanh các thành phần trình bày, lệnh toán và tùy chọn của gói.}
+\part{Sổ tay sử dụng}
+\SetBookNavigation{Sổ tay sử dụng}
+{\sffamily\bfseries\LARGE\color{maincolor}Ngôn ngữ trình bày\par}\vspace{12pt}
+\textbf{Các tập số và vectơ.} Các lệnh ngắn tạo ra $\N$, $\Z$, $\Q$, $\R$, $\C$; các hệ trục $\Oxy$, $\Oxyz$ và vectơ $\vec{AB}$.
+
+\textbf{Hệ và tuyển.} Hai cách viết hệ cùng một cách viết tuyển:
+\[\heva{x+y=3\\x-y=1}\qquad\hebpt{x\ge0\\y\ge0}\qquad\hoac{x=1\\x=-1}.\]
+\textbf{Công thức nhiều dòng.} Gói giữ các môi trường chuẩn của amsmath và mathtools:
+\[\begin{aligned}
+|z_1+z_2|^2+|z_1-z_2|^2
+ &=2|z_1|^2+2|z_2|^2,\\
+|z_1z_2|&=|z_1|\,|z_2|.
+\end{aligned}\]
+\textbf{Ô trả lời.} Bốn ô có thể được gọi độc lập: \drawsaqbox{-1,5}.
+
+\textbf{Dữ liệu đáp án.} Đề 01 có \vnthptnkeys{1}{1} đáp án nhiều lựa chọn; câu 1 có đáp án \textbf{\vnthptgetkey{1}{1}{1}}. Chuỗi Đúng/Sai câu 1 được trình bày thành \vnthptformattf{DSDS}. Ký tự thứ hai của chuỗi ABCD là \vnthptanschar{ABCD}{2}. Hai mã T/F có thể hiển thị thành \vnthptdisptf{T}/\vnthptdisptf{F}.
+
+\textbf{Ma trận.} Đề 02 có \vnthptmatrixtotal{2} câu, trong đó \vnthptmatrixcount{2}{VDC} câu vận dụng cao. Mẫu ma trận được in dưới đây bằng lệnh gọi độc lập.
+\vnthptprintmatrix{2}
+\clearpage
+{\sffamily\bfseries\LARGE\color{maincolor}Typography toán học\par}\vspace{10pt}
+Chữ văn bản Latin Modern Roman được phối với Latin Modern Math. Phân số nội dòng như $\vninlinefrac{a+b}{c+d}$ giữ cỡ text; công thức phức tạp được đưa ra dòng riêng thay vì ép vào một dòng văn bản.
+\[
+ \vnparen*{\frac{a+b}{c+d}}^2
+ +\vnabs*{\frac{z_1}{z_2}}
+ +\vnnorm*{\begin{pmatrix}x\\y\end{pmatrix}}
+ \vnmathconditions{với $c+d\ne0$, $z_2\ne0$.}
+\]
+Các chỉ số $a_{n+1}$, $x^{n^2}$, $\sum_{k=1}^n k^2$ và căn thức $\sqrt{1+\sqrt{x^2+y^2}}$ dùng các cỡ ký hiệu và khoảng cách của font toán.
+\begin{argumentblock}
+\textbf{Một khối lập luận ngắn.} Với $x>0$, ta có
+\[
+ \int_1^x \frac1t\vndiff t=\ln x.
+\]
+\conclusion{Vậy nguyên hàm của $1/x$ trên $(0,+\infty)$ có dạng $\ln x+C$.}
+\end{argumentblock}
+\remarkbox{Khối lập luận ngắn giữ bước cuối và kết luận cùng nhau. Với lời giải dài, chỉ đánh dấu phần cuối cần gắn kết; không bọc cả nhiều trang trong một khối.}
+\clearpage
+{\sffamily\bfseries\LARGE\color{maincolor}Phân cấp nội dung hỗ trợ\par}\vspace{10pt}
+Mỗi vai trò có một tín hiệu riêng. Chữ, biểu tượng và kiểu cạnh vẫn giúp phân biệt khi in xám; không cần đặt tất cả nội dung trong những khung giống nhau.
+\guidance{Bắt đầu bằng cách xác định điều kiện của biến, rồi chọn một phép biến đổi phù hợp.}
+\remarkbox{Một kết quả có thể được nhìn theo nhiều cách. Hãy so sánh lập luận đại số với ý nghĩa hình học của nó.}
+\pitfall{Bình phương hai vế có thể sinh nghiệm ngoại lai. Cần đối chiếu với điều kiện ban đầu trước khi kết luận.}
+\casio{Dùng phép tính số để kiểm tra kết quả; phần trình bày vẫn cần nêu rõ công thức và điều kiện sử dụng.}
+\vspace{12pt}\textbf{Trong bản giáo viên.} Tiêu đề Lời giải đứng độc lập, không thêm một lớp khung bao quanh các lưu ý, nhận xét hoặc giải thích Đúng/Sai.
+\clearpage
+{\sffamily\bfseries\LARGE\color{maincolor}Màu sắc có tiết chế\par}\vspace{8pt}
+Các bảng màu dùng chung vai trò màu chính, màu phụ, nền nhẹ và màu nhấn; vì vậy các thành phần không cần viết lại khi đổi theme.
+\vnthptsettheme{ocean}\remarkbox{\textbf{Ocean.} Xanh mực và sắc nhấn ấm, là bảng màu dùng trong bản mẫu.}
+\vnthptsettheme{forest}\remarkbox{\textbf{Forest.} Xanh lá trầm, phù hợp các chuyên đề và sách tham khảo.}
+\vnthptsettheme{crimson}\remarkbox{\textbf{Crimson.} Đỏ trầm, dùng cho một hệ ấn phẩm riêng.}
+\vnthptsettheme{monochrome}\remarkbox{\textbf{Monochrome.} Bảng màu xám; tùy chọn print còn chuyển toàn bộ màu vẽ sang xám.}
+\vnthptsettheme{ocean}
+\vspace{12pt}{\sffamily\bfseries\Large\color{maincolor}Các lệnh bìa mới\par}\vspace{6pt}
+\begin{description}
+\item[\normalfont\ttfamily SetBookTitle] Tên sách trong metadata, đầu trang và nội dung.
+\item[\normalfont\ttfamily SetBookCoverTitle] Tiêu đề bìa có thể ngắt dòng riêng; đối số tùy chọn đặt cỡ chữ.
+\item[\normalfont\ttfamily SetBookSubtitle] Dòng phụ đề dưới tiêu đề bìa.
+\item[\normalfont\ttfamily SetBookAuthor] Tác giả hoặc thông tin biên soạn; đồng thời cập nhật PDF author.
+\item[\normalfont\ttfamily SetBookSeries] Tên tủ sách ở đầu bìa.
+\item[\normalfont\ttfamily SetBookEdition] Thông tin ấn bản ở chân bìa.
+\item[\normalfont\ttfamily SetBookImprint] Tên đơn vị xuất bản do tác giả cung cấp; mặc định để trống.
+\item[\normalfont\ttfamily makebookcover] Tạo bìa vector theo đúng khổ giấy đang chọn.
+\end{description}
+\makebookbackcover
+\end{document}

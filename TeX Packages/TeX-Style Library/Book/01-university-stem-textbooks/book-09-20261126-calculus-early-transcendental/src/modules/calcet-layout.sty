@@ -1,0 +1,49 @@
+%% calcet-layout.sty -- L1 page geometry (GEO-01..04), parity helpers, paragraph shape (GR-07).
+%% Model: \textwidth = main column (358.7 bp); the 502.2 bp block (left zone + column) is reached with negative offsets.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-layout}[2026/11/26 v0.1.0 calcet layout (M2)]
+\RequirePackage{geometry}
+\RequirePackage{changepage}
+\makeatletter
+%% numbers without unit: \calcetnum{key} -> 63.3   (token must end in `bp')
+\def\calcet@stripbp#1bp{#1}
+\newcommand\calcetnum[1]{\expandafter\expandafter\expandafter\calcet@stripbp\csname calcet@tok@#1\endcsname}
+\newcommand\calcetdim[1]{\dimexpr\calcettok{#1}\relax}
+
+%% parity: physical page odd = recto (oneside: always recto)
+\newcommand\calcetifrecto[2]{\if@twoside\ifodd\c@page #1\else #2\fi\else #1\fi}
+\newcommand\calcetcolzero{\calcetifrecto{\calcetnum{GEO-03/col0-recto}}{\calcetnum{GEO-03/col0-verso}}}
+\newcommand\calcetcol{\calcetcolzero}   % Blueprint name: left edge of the main column on this page (bp number)
+\newcommand\calcetblockleft{\calcetifrecto{\calcetnum{GEO-02/block-left-recto}}{\calcetnum{GEO-02/block-left-verso}}}
+%% the same for a given page number (#1); used when the page is only known at output time
+\newcommand\calcetblockleftof[1]{\if@twoside\ifodd#1 \calcetnum{GEO-02/block-left-recto}\else\calcetnum{GEO-02/block-left-verso}\fi
+  \else\calcetnum{GEO-02/block-left-recto}\fi}
+\newcommand\calcetleftzone{\dimexpr\calcetcolzero bp-\calcetblockleft bp\relax}   % col0 - block left
+\newcommand\calcetcolwidth{\calcettok{GEO-03/col-width}}
+\newcommand\calcetblockwidth{\dimexpr\calcetleftzone+\calcettok{GEO-03/col-width}\relax}   % = 502.1 recto / 502.2 verso (exact right edge x1 565.4 / 549.3)
+
+%% vertical: top of text = first baseline - topskip; header/footer positions by calibration tokens
+\newdimen\calcet@texttop
+\calcet@texttop=\dimexpr\calcettok{GEO-04/first-baseline}-\calcettok{GEO-04/topskip}\relax
+\newdimen\calcet@headsep
+\calcet@headsep=\dimexpr\calcet@texttop-\calcettok{GEO-04/header-baseline}+\calcettok{GEO-04/head-corr}\relax
+\newdimen\calcet@footskip
+\calcet@footskip=\dimexpr\calcettok{GEO-04/footer-baseline-front}-\calcet@texttop-\calcettok{GEO-04/textheight}-\calcettok{GEO-04/textheight-trim}+\calcettok{GEO-04/foot-corr}\relax
+
+\geometry{paperwidth=\calcettok{GEO-01/paper-w},paperheight=\calcettok{GEO-01/paper-h},
+  textwidth=\calcettok{GEO-03/col-width},left=\calcettok{GEO-03/col0-recto},
+  top=\calcet@texttop,height=\dimexpr\calcettok{GEO-04/textheight}+\calcettok{GEO-04/textheight-trim}\relax,
+  headheight=\calcettok{GEO-04/headheight},headsep=\calcet@headsep,footskip=\calcet@footskip}
+\newcommand\calcet@sidemargins{%
+  \oddsidemargin=\dimexpr\calcettok{GEO-03/col0-recto}-1in\relax
+  \evensidemargin=\dimexpr\calcettok{GEO-03/col0-verso}-1in\relax}
+\calcet@sidemargins
+\AtBeginDocument{\calcet@sidemargins}         % geometry may re-apply its own values
+\topskip=\calcettok{GEO-04/topskip}
+\parindent=\calcettok{GR-07/parindent}
+\parskip=\calcettok{GR-07/parskip}
+\topsep=\calcettok{GR-07/topsep}\partopsep=\z@
+\emergencystretch=\calcettok{GR-07/emergency}
+\flushbottom                    % pages are flush; any Underfull vbox is reported
+\makeatother
+\endinput

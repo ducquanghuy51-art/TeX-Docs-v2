@@ -1,0 +1,251 @@
+%% igm-opener-panel.sty -- shared state, chapter names and the title panel (CMP-10, CF-05, ADR-14).
+%% Part of igm-opener, which loads it; split off so that no module passes 350 lines.
+%% No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-opener-panel}{2026-11-28}{0.1-m5}{Topic openers: shared state, chapter names and the title panel}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-fonts}
+\RequirePackage{igm-draw}
+\RequirePackage{igm-layout}
+\RequirePackage{igm-furniture}
+\RequirePackage{igm-chapter}
+\RequirePackage{igm-figures}
+
+\msg_new:nnn { igm-opener } { overflow }
+  { Topic~#1:~#2~by~#3bp. }
+\msg_new:nnn { igm-opener } { outside }
+  { '#1'~belongs~inside~'topicopener'. }
+\msg_new:nnn { igm-opener } { piece-twice }
+  { Topic~#1:~a~second~Syllabus~piece~for~the~#2~page~replaces~the~first. }
+\msg_new:nnn { igm-opener } { no-title }
+  { The~title~of~chapter~#1~is~not~known~yet:~rerun~LaTeX,~or~give~it~as~the~optional~
+    argument~of~\token_to_str:N \panelchapter . }
+
+%% ================================================================ one source for chapter names
+%% \chapter records its short title in the .aux file; the panel reads it from there (CF-05).
+\cs_new_protected:Npn \IgmChapterData #1#2
+  { \tl_gclear_new:c { g__igm_chapter_name_ #1 _tl } \tl_gset:cn { g__igm_chapter_name_ #1 _tl } {#2} }
+\ExplSyntaxOff
+\AtBeginDocument{\immediate\write\@auxout{\string\providecommand\string\IgmChapterData[2]{}}}
+\ExplSyntaxOn
+\cs_new_eq:NN \__igm_opener_mark_chapter:nn \__igm_mark_chapter:nn
+\cs_set_protected:Npn \__igm_mark_chapter:nn #1#2
+  {
+    \__igm_opener_mark_chapter:nn {#1} {#2}
+    \iow_now:cx { @auxout } { \token_to_str:N \IgmChapterData {#1} { \exp_not:n {#2} } }
+  }
+
+%% ================================================================ state of one opener
+\bool_new:N \l__igm_in_opener_bool
+\tl_new:N \l__igm_op_topic_tl
+\tl_new:N \l__igm_op_photo_tl
+\tl_new:N \l__igm_op_photo_y_tl
+\tl_new:N \l__igm_op_width_tl
+\tl_new:N \l__igm_op_height_tl
+\tl_new:N \l__igm_op_ruleright_tl
+\int_new:N \l__igm_op_chapter_int
+\seq_new:N \l__igm_op_chapters_seq     %% {number}{override or empty}{codes}
+\tl_new:N \g__igm_op_pending_tl        %% side of the page about to be shipped
+%% measures kept for the shipout hooks (global, read when each page is built)
+\dim_new:N \g__igm_panel_w_dim
+\dim_new:N \g__igm_panel_h_dim
+\dim_new:N \g__igm_panel_rr_dim
+\dim_new:N \g__igm_panel_rule_two_dim
+\dim_new:N \g__igm_panel_head_dim
+\bool_new:N \g__igm_card_bool
+\dim_new:N \g__igm_card_top_dim
+\dim_new:N \g__igm_card_h_dim
+\clist_map_inline:nn { verso , recto }
+  {
+    \bool_new:c { g__igm_syl_ #1 _bool }
+    \tl_new:c { g__igm_syl_ #1 _open_tl }
+    \dim_new:c { g__igm_syl_ #1 _top_dim }
+    \dim_new:c { g__igm_syl_ #1 _h_dim }
+    \dim_new:c { g__igm_syl_ #1 _cy_dim }
+    \box_new:c { g__igm_syl_ #1 _one_box }
+    \box_new:c { g__igm_syl_ #1 _two_box }
+  }
+\box_new:N \g__igm_panel_label_box
+\box_new:N \g__igm_panel_title_box
+\box_new:N \g__igm_panel_head_box
+\box_new:N \g__igm_card_head_box
+\box_new:N \g__igm_card_body_box
+\box_new:N \g__igm_portrait_box
+\box_new:N \g__igm_caption_box
+\seq_new:N \g__igm_panel_lines_seq     %% baseline of each chapter entry
+\int_new:N \g__igm_panel_count_int
+
+\keys_define:nn { igm / opener }
+  {
+    photo .tl_set:N = \l__igm_op_photo_tl ,
+    photo-y .tl_set:N = \l__igm_op_photo_y_tl ,
+    width .tl_set:N = \l__igm_op_width_tl ,
+    height .tl_set:N = \l__igm_op_height_tl ,
+    rule-right .tl_set:N = \l__igm_op_ruleright_tl ,
+  }
+
+%% ================================================================ shared box tools
+%% A box whose reference point is its first baseline; \l__igm_lastbase_dim is the distance
+%% from there down to its last baseline.
+\dim_new:N \g__igm_lastdepth_dim
+\dim_new:N \l__igm_lastbase_dim
+\cs_new_protected:Npn \__igm_gvtop:Nnn #1#2#3   %% box, width, content
+  {
+    \vbox_gset_top:Nn #1
+      {
+        \dim_set:Nn \hsize {#2}
+        \skip_zero:N \leftskip \skip_zero:N \parskip \dim_zero:N \parindent
+        \skip_set:Nn \rightskip { \c_zero_dim plus 1fil }
+        \skip_zero:N \parfillskip \skip_set:Nn \parfillskip { \c_zero_dim plus 1fil }
+        \int_set:Nn \hyphenpenalty { \IgmNum { text/hyphen-penalty } }
+        #3 \par
+        %% an empty box has no last line (TeX then reports a negative 'ignore' depth)
+        \dim_gset:Nn \g__igm_lastdepth_dim { \dim_max:nn { \prevdepth } { \c_zero_dim } }
+      }
+    %% never leave a waiting colour behind for a paragraph elsewhere
+    \bool_gset_false:N \g__igm_ink_pending_bool
+  }
+\cs_new_protected:Npn \__igm_lastbase:N #1
+  { \dim_set:Nn \l__igm_lastbase_dim { \box_dp:N #1 - \g__igm_lastdepth_dim } }
+
+%% the first paragraph of a column or of the card sets its colour itself
+\bool_new:N \g__igm_ink_pending_bool
+\tl_new:N \l__igm_ink_tl
+\cs_new_protected:Npn \__igm_ink:
+  {
+    \bool_if:NT \g__igm_ink_pending_bool
+      { \bool_gset_false:N \g__igm_ink_pending_bool \color { \l__igm_ink_tl } }
+  }
+\AddToHook { para/begin } { \__igm_ink: }
+
+%% MATH-04 in formulas too: the script size that goes with the 8.5 text of both boxes
+\cs_new:Npn \__igm_ptnum:n #1 { \dim_to_decimal:n { \dim_eval:n {#1} } }
+\cs_new_protected:Npn \__igm_math_sizes:nnn #1#2#3 { \DeclareMathSizes {#1} {#1} {#2} {#3} }
+\cs_generate_variant:Nn \__igm_math_sizes:nnn { eee }
+\__igm_math_sizes:eee
+  { \__igm_ptnum:n { \use:c { c__igm_role_syl-body_size_dim } } }
+  { \__igm_ptnum:n { \IgmDim { math/sup-size } } }
+  { \__igm_ptnum:n { \use:c { c__igm_role_syl-body_size_dim } / 2 } }
+
+%% MATH-04: superscripts inside the syllabus and the card are 5.7 high, raised 2.75
+\cs_new_protected:Npn \__igm_sup:n #1
+  {
+    \box_move_up:nn { \IgmDim { opener/sup-raise } }
+      { \hbox:n { \fontsize { \IgmDim { math/sup-size } } { \c_zero_dim } \selectfont #1 } }
+  }
+
+%% ================================================================ CMP-10 the panel
+\dim_new:N \l__igm_pw_dim
+\dim_new:N \l__igm_wrap_dim
+\box_new:N \l__igm_measure_box
+\NewDocumentCommand \panelchapter { O{} m }
+  {
+    \bool_if:NF \l__igm_in_opener_bool { \msg_error:nnn { igm-opener } { outside } { \panelchapter } }
+    \int_incr:N \l__igm_op_chapter_int
+    \seq_put_right:Nx \l__igm_op_chapters_seq
+      { { \int_use:N \l__igm_op_chapter_int } { \exp_not:n {#1} } { \exp_not:n {#2} } }
+    \ignorespaces
+  }
+%% the content of one chapter line: label, name, and the codes as one unbreakable group
+\cs_new_protected:Npn \__igm_chapter_line:nnn #1#2#3
+  {
+    \IgmFont { op-chlabel } \color { \IgmRoleColour { op-chlabel } }
+    \c_igm_string_chapter_tl \c_space_tl #1 \c_space_tl
+    \IgmFont { op-chtitle }
+    \tl_if_blank:nTF {#2}
+      { \tl_if_exist:cTF { g__igm_chapter_name_ #1 _tl }
+          { \tl_use:c { g__igm_chapter_name_ #1 _tl } }
+          { ?? \msg_warning:nnn { igm-opener } { no-title } {#1} } }
+      {#2}
+    \tl_if_blank:nF {#3} { \c_space_tl \mbox { (#3) } }
+  }
+\cs_new_protected:Npn \__igm_widen:n #1
+  {
+    \hbox_set:Nn \l__igm_measure_box {#1}
+    \dim_set:Nn \l__igm_pw_dim { \dim_max:nn { \l__igm_pw_dim } { \box_wd:N \l__igm_measure_box } }
+  }
+\seq_new:N \l__igm_title_lines_seq
+%% ADR-14: width = longest line + text inset + 35, held inside [294, 391]
+\cs_new_protected:Npn \__igm_panel_width:n #1
+  {
+    \tl_if_empty:NTF \l__igm_op_width_tl
+      {
+        \dim_zero:N \l__igm_pw_dim
+        \__igm_widen:n { \IgmFont { op-title } \c_igm_string_topic_tl \c_space_tl \l__igm_op_topic_tl }
+        \seq_set_split:Nnn \l__igm_title_lines_seq { \\ } {#1}
+        \seq_map_inline:Nn \l__igm_title_lines_seq { \__igm_widen:n { \IgmFont { op-title } ##1 } }
+        \__igm_widen:n { \IgmFont { op-head } \c_igm_string_panel_head_tl }
+        \seq_map_inline:Nn \l__igm_op_chapters_seq { \__igm_widen:n { \__igm_chapter_line:nnn ##1 } }
+        \dim_gset:Nn \g__igm_panel_w_dim
+          { \dim_max:nn { \IgmDim { panel/min-w } }
+              { \dim_min:nn { \IgmDim { panel/max-w } }
+                  { \l__igm_pw_dim + \IgmDim { panel/text-x } + \IgmDim { panel/auto-pad } } } }
+      }
+      { \dim_gset:Nn \g__igm_panel_w_dim { \l__igm_op_width_tl } }
+  }
+\cs_new_protected:Npn \__igm_panel_chapter_box:nnn #1#2#3
+  {
+    \int_gincr:N \g__igm_panel_count_int
+    \box_if_exist:cF { g__igm_panel_ \int_use:N \g__igm_panel_count_int _box }
+      { \box_new:c { g__igm_panel_ \int_use:N \g__igm_panel_count_int _box } }
+    \exp_args:Nc \__igm_gvtop:Nnn { g__igm_panel_ \int_use:N \g__igm_panel_count_int _box }
+      { \l__igm_wrap_dim }
+      {
+        \dim_set:Nn \hangindent { \IgmDim { panel/hang } }
+        \int_set:Nn \hangafter { 1 }
+        \noindent \__igm_chapter_line:nnn {#1} {#2} {#3}
+      }
+  }
+\dim_new:N \l__igm_y_dim
+\cs_new_protected:Npn \__igm_panel_build:n #1
+  {
+    \dim_gset:Nn \g__igm_panel_rr_dim
+      { \tl_if_empty:NTF \l__igm_op_ruleright_tl { \IgmDim { panel/rule-right } }
+          { \l__igm_op_ruleright_tl } }
+    \__igm_panel_width:n {#1}
+    \dim_set:Nn \l__igm_wrap_dim
+      { \g__igm_panel_w_dim - \IgmDim { panel/text-x } - \g__igm_panel_rr_dim }
+    \hbox_gset:Nn \g__igm_panel_label_box
+      { \IgmStyle { op-title } \c_igm_string_topic_tl \c_space_tl \l__igm_op_topic_tl }
+    \__igm_gvtop:Nnn \g__igm_panel_title_box { \l__igm_wrap_dim }
+      { \IgmFont { op-title } \dim_set:Nn \baselineskip { \IgmDim { panel/title-lead } }
+        \noindent \color { \IgmRoleColour { op-title } } #1 }
+    \__igm_lastbase:N \g__igm_panel_title_box
+    %% second rule under the LAST line of the title; head and list follow it
+    \dim_gset:Nn \g__igm_panel_rule_two_dim
+      { \IgmDim { panel/base-title } + \l__igm_lastbase_dim + \IgmDim { panel/rule-after-title } }
+    \dim_gset:Nn \g__igm_panel_head_dim
+      { \g__igm_panel_rule_two_dim + \IgmDim { panel/base-head } - \IgmDim { panel/rule2 } }
+    \hbox_gset:Nn \g__igm_panel_head_box { \IgmStyle { op-head } \c_igm_string_panel_head_tl }
+    \int_gzero:N \g__igm_panel_count_int
+    \seq_gclear:N \g__igm_panel_lines_seq
+    \dim_set:Nn \l__igm_y_dim
+      { \g__igm_panel_head_dim + \IgmDim { panel/base-list } - \IgmDim { panel/base-head }
+        - \IgmDim { panel/list-lead } }
+    \seq_map_inline:Nn \l__igm_op_chapters_seq
+      {
+        \__igm_panel_chapter_box:nnn ##1
+        \dim_add:Nn \l__igm_y_dim { \IgmDim { panel/list-lead } }
+        \seq_gput_right:Nx \g__igm_panel_lines_seq { \dim_use:N \l__igm_y_dim }
+        \exp_args:Nc \__igm_lastbase:N { g__igm_panel_ \int_use:N \g__igm_panel_count_int _box }
+        \dim_add:Nn \l__igm_y_dim { \l__igm_lastbase_dim }
+      }
+    \int_compare:nNnT { \g__igm_panel_count_int } = { 0 }
+      { \dim_set_eq:NN \l__igm_y_dim \g__igm_panel_head_dim }
+    \tl_if_empty:NTF \l__igm_op_height_tl
+      { \dim_gset:Nn \g__igm_panel_h_dim
+          { \l__igm_y_dim + \IgmDim { panel/auto-bottom } - \IgmDim { opener/top } } }
+      {
+        \dim_gset:Nn \g__igm_panel_h_dim { \l__igm_op_height_tl }
+        \__igm_check:nnn { the~list~runs~past~the~bottom~of~the~title~panel }
+          { \l__igm_y_dim } { \IgmDim { opener/top } + \g__igm_panel_h_dim }
+      }
+  }
+%% warn when #2 lies below #3
+\cs_new_protected:Npn \__igm_check:nnn #1#2#3
+  {
+    \dim_compare:nNnT { \dim_eval:n {#2} - \dim_eval:n {#3} } > { \IgmDim { opener/check-slack } }
+      {
+        \msg_warning:nnxxx { igm-opener } { overflow } { \l__igm_op_topic_tl } {#1}
+          { \fp_eval:n { round( \dim_to_decimal_in_bp:n { \dim_eval:n { #2 - (#3) } } , 2 ) } }
+      }
+  }

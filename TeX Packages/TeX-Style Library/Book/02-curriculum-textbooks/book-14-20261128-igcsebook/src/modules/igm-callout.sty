@@ -1,0 +1,158 @@
+%% igm-callout.sty -- handwritten notes in the margin column, with a leader to what they
+%% explain (CMP-36, HR-27, TYP-CALLOUT; design_15; blueprint T1..T8; ADR-28).
+%% The sample places every callout by hand: the default positions here are our own choice,
+%% and every one of them has a key. No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-callout}{2026-11-28}{0.5-m4c}{Callouts}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-fonts}
+\RequirePackage{igm-coverage}
+
+\msg_new:nnn { igm-callout } { no-target }
+  { \token_to_str:N \callout \ needs~'to=<name>',~the~name~given~to~a~
+    \token_to_str:N \calloutanchor . }
+\msg_new:nnn { igm-callout } { bad-point } { '#1'~needs~a~point~written~as~{x,y}. }
+
+\lua_now:n { dofile ( assert ( kpse.find_file ( 'igm-callout.lua' , 'tex' ) , 'igm-callout.lua~not~found' ) ) }
+
+%% \calloutanchor{name}: the point a leader aims at (put it just before the thing explained).
+%% It takes no space, in text and in mathematics alike.
+%% FIX-01: between two paragraphs there is no line yet, and a mark made there would stand in
+%% the space above the text. Such a mark waits for the next line to start (a heading's line
+%% counts). The text of a \callout is a paragraph of its own and must not take it.
+\seq_new:N \g__igm_anchor_wait_seq
+\bool_new:N \l__igm_anchor_hold_bool
+\msg_new:nnn { igm-callout } { anchor-lost }
+  { The\\token_to_str:N \calloutanchor \ '#1'\is~followed~by~no~text:~it~marks~nothing. }
+\cs_new_protected:Npn \__igm_anchor:n #1 { \lua_now:e { igm_callout.anchor ( ' \tl_to_str:n {#1} ' ) } }
+\cs_generate_variant:Nn \__igm_anchor:n { V }
+\NewDocumentCommand \calloutanchor { m }
+  {
+    \mode_if_vertical:TF
+      { \seq_gput_right:Nx \g__igm_anchor_wait_seq { \tl_to_str:n {#1} } }
+      { \__igm_anchor:n {#1} }
+  }
+\cs_new_protected:Npn \__igm_anchor_release:
+  {
+    \bool_lazy_or:nnF
+      { \l__igm_anchor_hold_bool } { \seq_if_empty_p:N \g__igm_anchor_wait_seq }
+      {
+        \seq_map_function:NN \g__igm_anchor_wait_seq \__igm_anchor:n
+        \seq_gclear:N \g__igm_anchor_wait_seq
+      }
+  }
+\AddToHook { para/begin } { \__igm_anchor_release: }
+\AddToHook { enddocument }
+  { \seq_map_inline:Nn \g__igm_anchor_wait_seq { \msg_warning:nnn { igm-callout } { anchor-lost } {#1} } }
+
+%% ================================================================ keys
+\tl_new:N \l__igm_co_to_tl
+\tl_new:N \l__igm_co_at_tl
+\tl_new:N \l__igm_co_tail_tl
+\tl_new:N \l__igm_co_tip_tl
+\dim_new:N \l__igm_co_shift_dim
+\dim_new:N \l__igm_co_bend_dim
+\dim_new:N \l__igm_co_width_dim
+\keys_define:nn { igm / callout }
+  {
+    to .tl_set:N = \l__igm_co_to_tl ,
+    shift .dim_set:N = \l__igm_co_shift_dim ,   %% T1: moves the text down (negative: up)
+    bend .dim_set:N = \l__igm_co_bend_dim ,     %% T3: bow of the line (positive: downwards)
+    width .dim_set:N = \l__igm_co_width_dim ,
+    at .tl_set:N = \l__igm_co_at_tl ,           %% T5: {x from L, first baseline from the trim top}
+    tail .tl_set:N = \l__igm_co_tail_tl ,       %% T4: {x from L, y from the trim top}
+    tip .tl_set:N = \l__igm_co_tip_tl ,
+  }
+
+\box_new:N \l__igm_co_box
+\seq_new:N \l__igm_co_point_seq
+%% "name_x = ..., name_y = ...," for Lua, from a {x,y} key
+\cs_new_protected:Npn \__igm_co_point:nNN #1#2#3   %% lua prefix, key value, result
+  {
+    \tl_if_empty:NF #2
+      {
+        \exp_args:NNV \seq_set_from_clist:Nn \l__igm_co_point_seq #2
+        \int_compare:nNnF { \seq_count:N \l__igm_co_point_seq } = { 2 }
+          { \msg_error:nnn { igm-callout } { bad-point } {#1} }
+        \tl_put_right:Nx #3
+          { #1 _x = \dim_to_decimal_in_bp:n { \seq_item:Nn \l__igm_co_point_seq { 1 } } ,
+            #1 _y = \dim_to_decimal_in_bp:n { \seq_item:Nn \l__igm_co_point_seq { 2 } } , }
+      }
+  }
+\tl_new:N \l__igm_co_lua_tl
+
+%% ================================================================ T2 \callout
+%% \callout[to=name, shift=, bend=, width=, at={x,y}, tail={x,y}, tip={x,y}]{text}
+%% Write it on the same page as its anchor. It takes no space where it stands.
+\NewDocumentCommand \callout { O{} +m }
+  {
+    \group_begin:
+      \tl_clear:N \l__igm_co_to_tl \tl_clear:N \l__igm_co_at_tl
+      \tl_clear:N \l__igm_co_tail_tl \tl_clear:N \l__igm_co_tip_tl
+      \dim_zero:N \l__igm_co_shift_dim \dim_zero:N \l__igm_co_bend_dim
+      \dim_set:Nn \l__igm_co_width_dim { \IgmDim { callout/width } }
+      \keys_set:nn { igm / callout } {#1}
+      \tl_if_empty:NT \l__igm_co_to_tl { \msg_error:nn { igm-callout } { no-target } }
+      \__igm_co_typeset:n {#2}
+      \tl_clear:N \l__igm_co_lua_tl
+      \__igm_co_point:nNN { at } \l__igm_co_at_tl \l__igm_co_lua_tl
+      \__igm_co_point:nNN { tail } \l__igm_co_tail_tl \l__igm_co_lua_tl
+      \__igm_co_point:nNN { tip } \l__igm_co_tip_tl \l__igm_co_lua_tl
+      \lua_now:e
+        {
+          igm_callout.call ( \int_use:N \l__igm_co_box ,
+            { to = ' \tl_to_str:N \l__igm_co_to_tl ' ,
+              shift = \dim_to_decimal_in_bp:n { \l__igm_co_shift_dim } ,
+              bend = \dim_to_decimal_in_bp:n { \l__igm_co_bend_dim } ,
+              \l__igm_co_lua_tl } )
+        }
+    \group_end:
+    \ignorespaces
+  }
+%% the text: ragged right in the callout face; it never counts for the margin rule
+\cs_new_protected:Npn \__igm_co_typeset:n #1
+  {
+    %% a waiting mark belongs to the text of the page, not to this box
+    \bool_set_true:N \l__igm_anchor_hold_bool
+    \vbox_set_top:Nn \l__igm_co_box
+      {
+        \unsetattribute \igmcoverageattr
+        \dim_set_eq:NN \hsize \l__igm_co_width_dim
+        \dim_set:Nn \linewidth { \l__igm_co_width_dim }
+        \IgmFont { callout }
+        \skip_zero:N \leftskip \skip_zero:N \parskip \dim_zero:N \parindent
+        \skip_set:Nn \rightskip { \c_zero_dim plus 1fil }
+        \int_set:Nn \hyphenpenalty { \IgmNum { text/hyphen-penalty } }
+        %% the colour comes after the paragraph has started, so that the box keeps its height
+        \noindent \color { \IgmRoleColour { callout } } #1 \par
+      }
+  }
+
+%% ================================================================ hand-over to Lua
+\tl_new:N \l__igm_co_colour_tl
+\cs_new:Npn \__igm_co_bp:n #1 { \dim_to_decimal_in_bp:n { \IgmDim {#1} } }
+\AtBeginDocument
+  {
+    \extractcolorspecs { igmSaRed } \l_tmpa_tl \l__igm_co_colour_tl
+    \lua_now:e
+      {
+        igm_callout.setup {
+          head = \__igm_co_bp:n { callout/head } , angle = \IgmNum { callout/head-half-angle } ,
+          handle = \IgmNum { callout/handle } , width_stroke = \__igm_co_bp:n { callout/leader-w } ,
+          tailgap = \__igm_co_bp:n { callout/tail-gap } , tipgap = \__igm_co_bp:n { callout/tip-gap } ,
+          aim = \__igm_co_bp:n { callout/aim-height } ,
+          colour = { \l__igm_co_colour_tl } }
+      }
+  }
+\cs_new_protected:Npn \__igm_co_page:
+  {
+    \lua_now:e
+      {
+        igm_callout.page {
+          folio = \int_use:N \c@page ,
+          trim_x = \dim_to_decimal_in_bp:n { \g_igm_trim_x_dim } ,
+          trim_y = \dim_to_decimal_in_bp:n { \g_igm_trim_y_dim } ,
+          frame_left = \int_if_odd:nTF { \c@page }
+            { \__igm_co_bp:n { margin/L-recto } } { \__igm_co_bp:n { margin/L-verso } } }
+      }
+  }
+\AddToHook { shipout/background } [ igm/callout ] { \__igm_co_page: }

@@ -1,0 +1,61 @@
+\documentclass{article}
+\usepackage[paper=a4]{cornellnote}
+\usepackage{fastgeo-draw}
+
+\ExplSyntaxOn
+\NewDocumentCommand{\AssertBounds}{m m m}{
+  \bool_if:NF \l__cornell_geo_has_bounds_bool
+    { \PackageError{geofast-test}{Expected~has_bounds=true}{} }
+  \fp_compare:nNnF { round(\l__cornell_geo_cx_fp, 2) } = {#1}
+    { \PackageError{geofast-test}{Expected~cx=#1,~got~\fp_use:N \l__cornell_geo_cx_fp}{} }
+  \fp_compare:nNnF { round(\l__cornell_geo_cy_fp, 2) } = {#2}
+    { \PackageError{geofast-test}{Expected~cy=#2,~got~\fp_use:N \l__cornell_geo_cy_fp}{} }
+  \fp_compare:nNnF { \l__cornell_geo_scale_fp } < {#3}
+    { \PackageError{geofast-test}{Expected~scale<#3,~got~\fp_use:N \l__cornell_geo_scale_fp}{} }
+  \typeout{GEOFAST-BOUNDS: cx=\fp_use:N \l__cornell_geo_cx_fp, cy=\fp_use:N \l__cornell_geo_cy_fp, scale=\fp_use:N \l__cornell_geo_scale_fp}
+}
+\ExplSyntaxOff
+
+\begin{document}
+
+%% Test 2A: Hinh lech tam toan duong (10,20), (26,20), (14,32) + duong tron ngoai tiep
+\CornellGeoPad[
+  width=5.5cm, height=5cm, padding=6mm,
+  label={Test 2A: Auto-fit},
+  setup={
+    \GeoPoint{id=A,pos={10,20}}
+    \GeoPoint{id=B,pos={26,20}}
+    \GeoPoint{id=C,pos={14,32}}
+    \GeoTriangle{id=T,points={A,B,C}}
+  },
+  fit-objects={A,B,C,T_circumcircle}
+]{
+  \AssertBounds{18}{24}{0.25}
+  \GeoDrawCircle{T_circumcircle}
+  \GeoDrawPolygon{A,B,C}
+  \GeoDrawPoint{A,B,C}
+  \GeoDrawLabel{A,B,C}
+}
+
+\vspace{8pt}
+
+%% Test 2B: Co gian trong \CornellGeoSplit
+\CornellGeoSplit[
+  padding=5mm,
+  label={Test 2B: GeoSplit},
+  setup={
+    \GeoPoint{id=P,pos={100,200}}
+    \GeoPoint{id=Q,pos={112,200}}
+    \GeoPoint{id=R,pos={104,209}}
+  },
+  fit-objects={P,Q,R}
+]{
+  \GeoDrawPolygon{P,Q,R}
+  \GeoDrawPoint{P,Q,R}
+  \GeoDrawLabel{P,Q,R}
+}{
+  \textbf{Kiểm chứng \texttt{GeoSplit}:}\par
+  Tam giác $PQR$ đặt ở tọa độ $(100,200)$ tự động quy tâm và co vừa khít cột trái của \texttt{GeoSplit}.
+}
+
+\end{document}

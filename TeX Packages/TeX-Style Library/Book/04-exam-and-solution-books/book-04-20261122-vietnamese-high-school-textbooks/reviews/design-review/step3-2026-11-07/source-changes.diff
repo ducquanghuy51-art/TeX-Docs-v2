@@ -1,0 +1,212 @@
+--- step2/main.tex
++++ step3/main.tex
+@@ -166,7 +166,7 @@
+ Vì $f(-x)=f(x)$ với mọi $x\in\R$, đồ thị đối xứng qua trục tung. Một hệ thức liên quan được trình bày toàn chiều ngang:
+ \wideformula{\vnparen*{\frac{x+y}{2}}^2+\vnparen*{\frac{x-y}{2}}^2
+  =\frac{x^2+2xy+y^2+x^2-2xy+y^2}{4}=\frac{x^2+y^2}{2}.}
+-Sau công thức rộng, phần lời giải tiếp tục ở bố cục hai cột.
++Sau công thức rộng, mạch lập luận tiếp tục trước khi chuyển sang câu kế tiếp.
+ \end{solution}
+ \end{mcq}
+ \begin{mcq}[mucdo=TH]
+@@ -209,9 +209,12 @@
+ \end{examtest}
+ \partdescription{Đối chiếu kết quả, đọc lại cách lập luận và nhận ra những sai lầm thường gặp.}
+ \IfStrEq{\DemoMode}{keyonly}{\part{Đáp án}}{\part{Đáp án và lời giải}}
+-% Demonstrate one-column solutions for exam 01 and two-column solutions for exam 02.
++% Exam 02 mixes short two-column answers with a full-width mathematical argument.
+ \SetExamSolutionColumns{1}{1}
+ \SetExamSolutionColumns{2}{2}
++\SetPartSolutionColumns{2}{1}{1}
++\SetQuestionSolutionColumns{2}{1}{3}{2}
++\SetQuestionSolutionColumns{2}{1}{4}{2}
+ \printallsolutions
+ \partdescription{Tra cứu nhanh các thành phần trình bày, lệnh toán và tùy chọn của gói.}
+ \part{Sổ tay sử dụng}
+--- step2/vnthptbook-solutions.code.tex
++++ step3/vnthptbook-solutions.code.tex
+@@ -39,6 +39,21 @@
+ \newcommand{\vnthpttfcols}{2}
+ \newcommand{\vnthptsaqcols}{3}
+ \newcommand{\vnthptsolcols}{1}
++\newcommand\vnthpt@defaultsolcols{1}
++\newcommand\vnthpt@essaysolcols{1}
++\newcommand\vnthpt@targetsolcols{1}
++% Resolve design at a question boundary, before rendering its heading/hints.
++% Precedence: exam -> essay policy -> part -> question -> reading policy.
++\newcommand\vnthpt@selectsolutioncolumns[3]{%
++ \xdef\vnthpt@targetsolcols{\vnthptsolcols}%
++ \IfStrEq{\vnthptquestionmeta{#1}{#2}{#3}{type}}{essayq}{%
++  \ifdefstring{\vnthpt@essaysolcols}{inherit}{}{%
++   \xdef\vnthpt@targetsolcols{\vnthpt@essaysolcols}}}{}%
++ \ifcsdef{vnthpt@design@partcols@#1@#2}{%
++  \xdef\vnthpt@targetsolcols{\csuse{vnthpt@design@partcols@#1@#2}}}{}%
++ \ifcsdef{vnthpt@design@qcols@#1@#2@#3}{%
++  \xdef\vnthpt@targetsolcols{\csuse{vnthpt@design@qcols@#1@#2@#3}}}{}%
++ \ifvnthpt@accessible\gdef\vnthpt@targetsolcols{1}\fi}
+ 
+ \newcommand{\vnthpt@ke}{0}
+ \newcommand{\vnthpt@kp}{0}
+@@ -136,11 +151,18 @@
+ 
+ \newbox\vnthpt@solutionbox
+ \newbox\vnthpt@widebox
++\newcommand\vnthpt@pendingsolhead{}
++\newcommand\vnthpt@flushsolhead{%
++ \vnthpt@pendingsolhead\global\let\vnthpt@pendingsolhead\@empty}
++\long\def\vnthpt@renderrecord#1#2\@nil{%
++ \ifx#1\vnthptsolutiontext #1#2\else
++  \vnthpt@flushsolhead #1#2\fi}
+ \long\def\vnthptsolutiontext#1#2{%
+  \ifvnthpt@solmc
+-  \ifstrequal{#1}{flow}{#2}{%
++  \ifstrequal{#1}{flow}{\vnthpt@flushsolhead #2}{%
+    \setbox\vnthpt@solutionbox=\vbox{%
+-    \hsize=\linewidth\parindent=0pt\relax #2\par}%
++    \hsize=\linewidth\parindent=0pt\relax
++    \vnthpt@flushsolhead #2\par}%
+    % Even an explicitly short solution must fit a usable page/column.
+    % Unbox oversized content rather than creating an unbreakable overflow.
+    \ifdim\dimexpr\ht\vnthpt@solutionbox+\dp\vnthpt@solutionbox\relax>.8\textheight
+@@ -151,7 +173,7 @@
+     \else\unvbox\vnthpt@solutionbox\fi}%
+    \fi
+   }%
+- \else #2\fi}
++ \else\vnthpt@flushsolhead #2\fi}
+ % A command (not an environment): it can safely close and reopen multicols.
+ \long\def\wideformula#1{%
+  \par
+@@ -160,15 +182,16 @@
+   \global\let\vnthpt@wide@href\@currentHref
+   \global\vnthpt@solmcfalse\vnthpt@endmc
+   \setbox\vnthpt@widebox=\hbox{$\displaystyle #1$}%
+-  \Needspace{\dimexpr\ht\vnthpt@widebox+\dp\vnthpt@widebox+5\baselineskip\relax}%
++  % Include both display gaps and the actual minimum for resumed columns.
++  \Needspace{\dimexpr\ht\vnthpt@widebox+\dp\vnthpt@widebox+4\vnthpt@unit+\abovedisplayskip+\belowdisplayskip+4\baselineskip\relax}%
+   \par\addvspace{2\vnthpt@unit}%
+   \[\box\vnthpt@widebox\]
+   \par\addvspace{2\vnthpt@unit}%
+-  \global\vnthpt@solmctrue\vnthpt@beginmc
++  \global\vnthpt@solmctrue\vnthpt@beginmc[2]%
+   \let\@currentlabel\vnthpt@wide@label\let\@currentHref\vnthpt@wide@href
+  \else\[#1\]\fi}
+ 
+-\newcommand{\vnthpt@beginmc}{\setlength\columnsep{\vnthpt@colgap}\setlength\premulticols{\dimexpr\vnthpt@shortlines\baselineskip+2\baselineskip\relax}\begin{multicols}{\vnthptsolcols}\raggedcolumns}
++\newcommand{\vnthpt@beginmc}[1][\vnthpt@shortlines]{\setlength\columnsep{\vnthpt@colgap}\setlength\premulticols{\dimexpr#1\baselineskip+2\baselineskip\relax}\begin{multicols}{2}\raggedcolumns}
+ \newcommand{\vnthpt@endmc}{\end{multicols}}
+ \newcommand\vnthpt@solsubhead{\vnthpt@navexam{LỜI GIẢI}{\arabic{examcount}}
+ \phantomsection\label{exam:detail:\arabic{examcount}}\vnthpt@navtarget{vnthpt.nav.detail.\arabic{examcount}}
+@@ -196,6 +219,7 @@
+     }[]}{}}
+ 
+ \newcommand{\vnthpt@sol@exambegin}[1]{%
++  \edef\vnthptsolcols{\vnthpt@defaultsolcols}%
+   \ifcsdef{vnthpt@design@solcols@#1}{\edef\vnthptsolcols{\csuse{vnthpt@design@solcols@#1}}}{}%
+   \ifvnthpt@accessible\def\vnthptsolcols{1}\fi
+   \vnthpt@semanticparagraphs
+@@ -214,6 +238,7 @@
+   \par}
+ \newcommand{\printallsolutions}{%
+   \begingroup
++    \edef\vnthpt@defaultsolcols{\vnthptsolcols}%
+     \vnthpt@solpreviousfalse
+     \edef\vnthpt@savedexam{\the\value{examcount}}%
+     \renewcommand{\vnthpt@anchorprefix}{S}%
+@@ -333,27 +358,35 @@
+ \newcommand\vnthpt@sol@entry[4]{\ifvnthpt@keyonly\else
+  \ifvnthpt@solstarted\else\global\vnthpt@solstartedtrue\vnthpt@solsubhead\fi
+  \setcounter{examcount}{#1}\setcounter{partinexam}{#2}%
++ \vnthpt@selectsolutioncolumns{#1}{#2}{#3}%
++ \ifnum\vnthpt@targetsolcols=1\relax
++  \ifvnthpt@solmc\par\vnthpt@endmc\global\vnthpt@solmcfalse\fi
++ \fi
+  \edef\vnthpt@spid{#1.#2}%
+  \ifx\vnthpt@spid\vnthpt@lastspid\else
+   \global\let\vnthpt@lastspid\vnthpt@spid
+-  \ifnum\vnthptsolcols>1\relax
++  \ifvnthpt@flowsections\else
++   \ifvnthpt@solmc\par\vnthpt@endmc\global\vnthpt@solmcfalse\fi
++  \fi
++  \ifnum\vnthpt@targetsolcols=2\relax
+    \ifvnthpt@flowsections
+     \ifvnthpt@solmc\else\global\vnthpt@solmctrue\vnthpt@beginmc\fi
+    \else
+-    \ifvnthpt@solmc\par\vnthpt@endmc\global\vnthpt@solmcfalse\fi
++    \Needspace{\dimexpr\vnthpt@shortlines\baselineskip+6\baselineskip\relax}%
+    \fi
+   \fi
+   \ifnum#2>0\relax
+    \vnthpt@partbar{\vnthptpartmeta{#1}{#2}{symbol}}{\vnthptpartmeta{#1}{#2}{name}}{}%
+   \fi
+-  \ifnum\vnthptsolcols>1\relax
+-   \ifvnthpt@solmc\else\global\vnthpt@solmctrue\vnthpt@beginmc\fi
+-  \fi
++ \fi
++ \ifnum\vnthpt@targetsolcols=2\relax
++  \ifvnthpt@solmc\else\global\vnthpt@solmctrue\vnthpt@beginmc\fi
+  \fi
+  \edef\vnthpt@sid{#1.#2.#3}%
+  \ifx\vnthpt@sid\vnthpt@lastsid\else
+   \global\let\vnthpt@lastsid\vnthpt@sid
+-  \setcounter{question}{\numexpr#3-1\relax}\vnthpt@solhead{#1}{#2}{#3}%
+- \fi
+- \par #4\par\fi}
++  \setcounter{question}{\numexpr#3-1\relax}%
++  \gdef\vnthpt@pendingsolhead{\vnthpt@solhead{#1}{#2}{#3}}%
++ \fi
++ \par\vnthpt@renderrecord#4\relax\@nil\par\fi}
+ % =============================================================
+--- step2/vnthptbook-config.code.tex
++++ step3/vnthptbook-config.code.tex
+@@ -11,6 +11,10 @@
+  solution-openings/.is choice,
+  solution-openings/adaptive/.code={\def\vnthpt@solutionopenings{adaptive}},
+  solution-openings/page/.code={\def\vnthpt@solutionopenings{page}},
++ essay-solution-columns/.is choice,
++ essay-solution-columns/1/.code={\def\vnthpt@essaysolcols{1}},
++ essay-solution-columns/2/.code={\def\vnthpt@essaysolcols{2}},
++ essay-solution-columns/inherit/.code={\def\vnthpt@essaysolcols{inherit}},
+  density/.is choice,
+  density/balanced/.code={\def\vnthpt@density{balanced}\def\vnthpt@qspace{2\vnthpt@unit}\def\vnthpt@solspace{\vnthpt@unit}\setlength\parskip{3pt plus 1pt minus .5pt}},
+  density/compact/.code={\def\vnthpt@density{compact}\def\vnthpt@qspace{1.5\vnthpt@unit}\def\vnthpt@solspace{.75\vnthpt@unit}\setlength\parskip{2pt plus 1pt minus .5pt}},
+@@ -62,3 +66,9 @@
+ \newcommand\SetExamSolutionColumns[2]{%
+  \IfEqCase{#2}{{1}{\csgdef{vnthpt@design@solcols@#1}{1}}{2}{\csgdef{vnthpt@design@solcols@#1}{2}}}%
+  [\PackageError{vnthptbook}{Invalid per-exam solution columns}{Use 1 or 2.}]}
++\newcommand\SetPartSolutionColumns[3]{%
++ \IfEqCase{#3}{{1}{\csgdef{vnthpt@design@partcols@#1@#2}{1}}{2}{\csgdef{vnthpt@design@partcols@#1@#2}{2}}}%
++ [\PackageError{vnthptbook}{Invalid per-part solution columns}{Use 1 or 2.}]}
++\newcommand\SetQuestionSolutionColumns[4]{%
++ \IfEqCase{#4}{{1}{\csgdef{vnthpt@design@qcols@#1@#2@#3}{1}}{2}{\csgdef{vnthpt@design@qcols@#1@#2@#3}{2}}}%
++ [\PackageError{vnthptbook}{Invalid per-question solution columns}{Use 1 or 2.}]}
+--- step2/README.md
++++ step3/README.md
+@@ -71,6 +71,27 @@
+ 
+ Bằng chứng trước/sau và giới hạn của lần tinh chỉnh này nằm trong `design-review/step2-2026-11-07/REVIEW.md`; bộ chuẩn của Bước 1 được giữ nguyên.
+ 
++### Luồng một/hai cột và chuyển tiếp
++
++Lời giải tự luận mặc định dùng một cột để giữ mạch gợi ý, lập luận và kết luận. Các dạng câu khác kế thừa số cột của đề. Dùng `\vnthptsetup{essay-solution-columns=inherit}` để tự luận cũng kế thừa cấu hình đề như trước; có thể chọn riêng `1` hoặc `2`.
++
++Chọn theo nội dung tại ranh giới phần/câu, trước khi gọi `\printallsolutions`:
++
++```tex
++\SetExamSolutionColumns{2}{2}           % Nền của đề thứ hai: hai cột
++\SetPartSolutionColumns{2}{1}{1}       % Phần thứ nhất: một cột
++\SetQuestionSolutionColumns{2}{1}{3}{2} % Riêng câu 3: hai cột
++\SetQuestionSolutionColumns{2}{1}{4}{2} % Câu 4 tiếp tục hai cột
++```
++
++Các ID đề/phần là số thứ tự nội bộ, không phải mã đề hoặc chữ La Mã. Số câu là số lưu trong phần tương ứng; dạng đề đánh số liên tục vẫn dùng số liên tục đó. Thứ tự ưu tiên: cấu hình đề → chính sách tự luận → cấu hình phần → cấu hình câu. Bản đọc tuyến tính luôn ưu tiên một cột. Cấu hình riêng của một đề không còn truyền nhầm sang đề sau không có cấu hình riêng.
++
++Lựa chọn cột có hiệu lực từ nhãn câu và cả gợi ý của câu; không chỉ từ thân lời giải. Nhãn và nội dung lời giải ngắn được giữ chung khi cân bằng cột. Không tự suy đoán độ khó hay độ rộng công thức để đổi cột: với chứng minh dài hoặc công thức rộng cần giữ cùng lời dẫn, chọn một cột cho cả câu. `\wideformula` tiếp tục dùng được cho công thức riêng cần trải ngang giữa một luồng hai cột; phần nối lại hai cột chỉ cần chỗ cho bốn dòng cơ sở, đồng thời dự trữ cả công thức và khoảng cách hiển thị.
++
++`solution-sections=fullwidth` vẫn giữ tiêu đề phần trải ngang; `solution-sections=flow` cho tiêu đề đi trong cột khi phần kế tiếp tiếp tục hai cột. Nếu phần/câu kế tiếp chọn một cột, gói kết thúc luồng hai cột trước khi đặt tiêu đề. Khoảng cách, font, màu và nét không đổi.
++
++`design-review/step3-2026-11-07/REVIEW.md` lưu bằng chứng và kết quả kiểm tra của bước này. Trong demo, phần có công thức rộng dùng một cột và cặp lời giải ngắn dùng hai cột; câu mô tả chuyển tiếp trong nguồn được cập nhật cho đúng bố cục mới, không đổi nội dung toán.
++
+ Các cỡ chữ/leading trên dùng số pt, không thêm hậu tố. Cỡ chữ cần nằm trong 8–96 pt; leading không nhỏ hơn cỡ chữ. Khi tăng cỡ chữ, đặt cả hai khóa trong cùng lần cấu hình. Số cột lựa chọn: `auto`, `1`, `2`, `4`; số cột lời giải: `1`, `2`.
+ 
+ Khổ giấy, chế độ, chính sách in và lề gáy là tùy chọn lúc nạp gói. Chính sách `accessibility` chỉ đổi trong preamble. `accessibility=enhanced` ưu tiên bố cục tuyến tính, nên phương án và lời giải giữ một cột ngay cả khi nguồn cũ chọn nhiều cột. Các API `SetBook...`, `examtest`, `mcq`, `tfq`, `saq`, `essayq`, `solution` và các tùy chọn trước vẫn dùng được.

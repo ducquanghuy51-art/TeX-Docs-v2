@@ -1,0 +1,313 @@
+--- step3/vnthptbook-foundation.code.tex
++++ step4/vnthptbook-foundation.code.tex
+@@ -98,19 +98,14 @@
+ \linespread{1.075}
+ \raggedbottom
+ \setlength{\parindent}{0pt}
+-\setlength{\parskip}{3pt plus 1pt minus 1pt}
+ \setlength{\emergencystretch}{1.5em}
+ \renewcommand{\arraystretch}{1.25}
+-\setlength{\jot}{4pt}
+ % Multiline displays break only at an explicit author-selected \displaybreak.
+ \interdisplaylinepenalty=10000
+ \AtBeginDocument{%
+   \g@addto@macro\normalsize{%
+-    \abovedisplayskip=8pt plus 2pt minus 2pt\relax
+-    \belowdisplayskip=8pt plus 2pt minus 2pt\relax
+-    \abovedisplayshortskip=4pt plus 1pt\relax
+-    \belowdisplayshortskip=6pt plus 2pt minus 1pt\relax}%
+-  \normalsize}
++    \vnthpt@displayspacing}%
++  \normalsize\setlength\jot{\vnthpt@unit}}
+ \ifvnthpt@dispmath
+   \everymath\expandafter{\the\everymath\displaystyle}
+ \fi
+@@ -135,11 +130,31 @@
+ \setlength\vnthpt@hairline{.3pt}
+ \setlength\vnthpt@rule{.45pt}
+ \setlength\vnthpt@emphasis{2pt}
+-
+-
+-
+-
+-
++% Shared, live spacing roles. Physical cover/worksheet dimensions stay separate.
++\newcommand\vnthpt@spaceinline{.5\vnthpt@unit}
++\newcommand\vnthpt@spacelabel{.75\vnthpt@unit}
++\newcommand\vnthpt@spacerelated{\vnthpt@unit}
++\newcommand\vnthpt@spaceblockbefore{2\vnthpt@unit}
++\newcommand\vnthpt@spaceblockafter{\vnthpt@unit}
++\newcommand\vnthpt@spacesectionbefore{3\vnthpt@unit}
++\newcommand\vnthpt@spacesectionafter{2\vnthpt@unit}
++% Start just this paragraph without stacking parskip on an explicit role gap;
++% subsequent paragraphs retain the selected body/solution paragraph spacing.
++\newcommand\vnthpt@supportparagraph{%
++ \begingroup\setlength\parskip{0pt}\noindent\endgroup}
++\newcommand\vnthpt@parspace{.75\vnthpt@unit plus .25\vnthpt@unit minus .125\vnthpt@unit}
++\newcommand\vnthpt@solparspace{.5\vnthpt@unit plus .125\vnthpt@unit minus .125\vnthpt@unit}
++\newif\ifvnthpt@insolutions
++\newcommand\vnthpt@displayspacing{%
++ \abovedisplayskip=2\vnthpt@unit plus .5\vnthpt@unit minus .5\vnthpt@unit\relax
++ \belowdisplayskip=2\vnthpt@unit plus .5\vnthpt@unit minus .5\vnthpt@unit\relax
++ \abovedisplayshortskip=1\vnthpt@unit plus .25\vnthpt@unit\relax
++ \belowdisplayshortskip=1.5\vnthpt@unit plus .5\vnthpt@unit minus .25\vnthpt@unit\relax}
++\newcommand\vnthpt@applyspacing{%
++ \ifvnthpt@insolutions\setlength\parskip{\vnthpt@solparspace}%
++ \else\setlength\parskip{\vnthpt@parspace}\fi
++ \setlength\jot{\vnthpt@unit}\vnthpt@displayspacing}
++\vnthpt@applyspacing
+ \newcommand\vnthpt@density{balanced}
+ \newcommand\vnthpt@qspace{2\vnthpt@unit}
+ \newcommand\vnthpt@solspace{\vnthpt@unit}
+--- step3/vnthptbook-config.code.tex
++++ step4/vnthptbook-config.code.tex
+@@ -1,6 +1,6 @@
+ % vnthptbook 3.1 — config
+ \pgfkeys{/vnthpt/layout/.is family,/vnthpt/layout,
+- unit/.code={\setlength\vnthpt@unit{#1}},
++ unit/.code={\setlength\vnthpt@unit{#1}\vnthpt@applyspacing},
+  hairline/.code={\setlength\vnthpt@hairline{#1}},
+  rule/.code={\setlength\vnthpt@rule{#1}},
+  emphasis/.code={\setlength\vnthpt@emphasis{#1}},
+@@ -16,9 +16,9 @@
+  essay-solution-columns/2/.code={\def\vnthpt@essaysolcols{2}},
+  essay-solution-columns/inherit/.code={\def\vnthpt@essaysolcols{inherit}},
+  density/.is choice,
+- density/balanced/.code={\def\vnthpt@density{balanced}\def\vnthpt@qspace{2\vnthpt@unit}\def\vnthpt@solspace{\vnthpt@unit}\setlength\parskip{3pt plus 1pt minus .5pt}},
+- density/compact/.code={\def\vnthpt@density{compact}\def\vnthpt@qspace{1.5\vnthpt@unit}\def\vnthpt@solspace{.75\vnthpt@unit}\setlength\parskip{2pt plus 1pt minus .5pt}},
+- density/relaxed/.code={\def\vnthpt@density{relaxed}\def\vnthpt@qspace{2.5\vnthpt@unit}\def\vnthpt@solspace{1.5\vnthpt@unit}\setlength\parskip{4pt plus 1pt minus .5pt}}}
++ density/balanced/.code={\def\vnthpt@density{balanced}\def\vnthpt@qspace{2\vnthpt@unit}\def\vnthpt@solspace{\vnthpt@unit}\def\vnthpt@parspace{.75\vnthpt@unit plus .25\vnthpt@unit minus .125\vnthpt@unit}\def\vnthpt@solparspace{.5\vnthpt@unit plus .125\vnthpt@unit minus .125\vnthpt@unit}\vnthpt@applyspacing},
++ density/compact/.code={\def\vnthpt@density{compact}\def\vnthpt@qspace{1.5\vnthpt@unit}\def\vnthpt@solspace{.75\vnthpt@unit}\def\vnthpt@parspace{.5\vnthpt@unit plus .25\vnthpt@unit minus .125\vnthpt@unit}\def\vnthpt@solparspace{.375\vnthpt@unit plus .125\vnthpt@unit minus .125\vnthpt@unit}\vnthpt@applyspacing},
++ density/relaxed/.code={\def\vnthpt@density{relaxed}\def\vnthpt@qspace{2.5\vnthpt@unit}\def\vnthpt@solspace{1.5\vnthpt@unit}\def\vnthpt@parspace{1\vnthpt@unit plus .25\vnthpt@unit minus .125\vnthpt@unit}\def\vnthpt@solparspace{.75\vnthpt@unit plus .125\vnthpt@unit minus .125\vnthpt@unit}\vnthpt@applyspacing}}
+ 
+ \pgfkeys{/vnthpt/layout/column-gap/.code={\setlength\vnthpt@colgap{#1}},
+  /vnthpt/layout/short-solution-lines/.store in=\vnthpt@shortlines}
+--- step3/vnthptbook-questions.code.tex
++++ step4/vnthptbook-questions.code.tex
+@@ -91,7 +91,7 @@
+ \newcommand\vnthpt@qbegin[2]{\vnthpt@semanticparagraphs
+ \par\addvspace{\vnthptqskip}\Needspace{4\baselineskip}\noindent
+ \vnthpt@databeginquestion{#1}{#2}\vnthpt@qlabel\ }
+-\newcommand{\vnthpt@qfinish}{\vnthpt@pending\par\addvspace{4pt}}
++\newcommand{\vnthpt@qfinish}{\vnthpt@pending\par\addvspace{\vnthpt@spacerelated}}
+ \newenvironment{mcq}[1][]{\vnthpt@qbegin{mcq}{#1}}{\vnthpt@qfinish}
+ \newcommand{\vnthpt@choicebadge}[1]{%
+   \tikz[baseline=(vnthptb.base)]\node[vnthpt choice badge] (vnthptb) {#1};}
+@@ -102,7 +102,7 @@
+     \ifdefempty{\vnthpt@mckey}{\def\vnthpt@mckey{#1}}{}%
+   \fi}
+ \newcommand{\choices}[4]{%
+-  \par\addvspace{2pt}%
++  \par\addvspace{\vnthpt@spaceinline}%
+   \begingroup
+     \vnthpt@measure{A}{#1}\vnthpt@measure{B}{#2}%
+     \vnthpt@measure{C}{#3}\vnthpt@measure{D}{#4}%
+@@ -178,7 +178,7 @@
+     \vnthpt@tfmarks\par
+   \endgroup}
+ \newcommand{\tfchoices}[4]{%
+-  \par\addvspace{2pt}%
++  \par\addvspace{\vnthpt@spaceinline}%
+   \begingroup
+     \vnthpt@measure{A}{#1}\vnthpt@measure{B}{#2}%
+     \vnthpt@measure{C}{#3}\vnthpt@measure{D}{#4}%
+@@ -207,7 +207,7 @@
+   \endgroup}
+ \newcommand{\vnthpt@saqflush}{%
+   \global\let\vnthpt@pending\relax
+-  \par\addvspace{4pt}\noindent
++  \par\addvspace{\vnthpt@spacerelated}\noindent
+   {\sffamily\bfseries\color{maincolor}Đáp số:}\hspace{0.8em}%
+   \ifvnthpt@teacher\drawsaqbox{\vnthpt@saq@ans}\else\drawsaqbox{}\fi
+   \par}
+--- step3/vnthptbook-solutions.code.tex
++++ step4/vnthptbook-solutions.code.tex
+@@ -84,14 +84,14 @@
+   \endgroup
+   \kern1.2pt }
+ \newcommand\vnthpt@keyhead[2]{\vnthpt@navexam{ĐÁP ÁN}{#1}%
+-  \par\addvspace{8pt}\noindent
++  \par\addvspace{\vnthpt@spaceblockbefore}\noindent
+   {\sffamily\bfseries\small\color{subcolor}%
+    \ifnum#2>0
+      \vnthptpartmeta{#1}{#2}{symbol}\ \ensuremath{\cdot}\ \vnthptpartmeta{#1}{#2}{name}%
+    \else
+      Đáp án%
+    \fi\par}%
+-  \nobreak\vspace{3pt}}
++  \nobreak\vspace{\vnthpt@spacelabel}}
+ 
+ \newcommand{\vnthpt@mcqh}[1]{%
+   \advance\vnthpt@kn by 1 %
+@@ -200,8 +200,8 @@
+   \Needspace{12\baselineskip}%
+   \par\addvspace{3\vnthpt@unit}\noindent
+   {\vnthpt@fontsection\color{maincolor}HƯỚNG DẪN \& LỜI GIẢI CHI TIẾT\par}%
+-  \nobreak\vspace{2pt}{\color{accentcolor}\hrule height 1.2pt}%
+-  \nobreak\addvspace{4pt}}
++  \nobreak\vspace{\vnthpt@spaceinline}{\color{accentcolor}\hrule height 1.2pt}%
++  \nobreak\addvspace{\vnthpt@spacerelated}}
+ \newcommand{\vnthpt@dostart}{%
+   \global\vnthpt@solstartedtrue
+   \vnthpt@solsubhead
+@@ -223,7 +223,7 @@
+   \ifcsdef{vnthpt@design@solcols@#1}{\edef\vnthptsolcols{\csuse{vnthpt@design@solcols@#1}}}{}%
+   \ifvnthpt@accessible\def\vnthptsolcols{1}\fi
+   \vnthpt@semanticparagraphs
+-  \setlength\parskip{2pt plus .5pt minus .5pt}%
++  \vnthpt@applyspacing%
+   \vnthpt@nextsolutionpage
+   \setcounter{examcount}{#1}\setcounter{partinexam}{0}\setcounter{question}{0}%
+   \global\vnthpt@solstartedfalse\global\vnthpt@solmcfalse
+@@ -238,6 +238,7 @@
+   \par}
+ \newcommand{\printallsolutions}{%
+   \begingroup
++    \vnthpt@insolutionstrue
+     \edef\vnthpt@defaultsolcols{\vnthptsolcols}%
+     \vnthpt@solpreviousfalse
+     \edef\vnthpt@savedexam{\the\value{examcount}}%
+@@ -277,7 +278,7 @@
+ \newcommand\vnthpt@tfcontent[2]{{\sffamily\bfseries\small\color{maincolor}\vnthpt@pro@keylink{#1}{Câu~#1:}}\hspace{.5em}\vnthpt@tfbadge{#2}{1}{a}\,\vnthpt@tfbadge{#2}{2}{b}\,\vnthpt@tfbadge{#2}{3}{c}\,\vnthpt@tfbadge{#2}{4}{d}}
+ \newcommand\vnthpt@saqh[1]{\advance\vnthpt@kn by 1 \vnthpt@cellbeg\edef\vnthpt@kans{\vnthptgetkey{\vnthpt@ke}{\vnthpt@kp}{#1}}\vnthpt@bgcell{{\sffamily\bfseries\small\color{maincolor}\vnthpt@pro@keylink{#1}{Câu~#1:}}\hspace{.5em}\drawsaqbox{\vnthpt@kans}}\vnthpt@cellend}
+ \newcommand\vnthpt@solhead[3]{\par\addvspace{\vnthpt@solspace}\Needspace{4\baselineskip}\noindent\refstepcounter{question}%
+- {\vnthpt@fontlabel\color{maincolor}\vnthpt@pro@back{#1}{#2}{#3}{Câu~#3.}}{\sffamily\small\color{black!80}\vnthpt@solanswer{#1}{#2}{#3}}\par\nobreak\addvspace{2pt}\vnthpt@destwrite{question.S.#1.#2.#3}}
++ {\vnthpt@fontlabel\color{maincolor}\vnthpt@pro@back{#1}{#2}{#3}{Câu~#3.}}{\sffamily\small\color{black!80}\vnthpt@solanswer{#1}{#2}{#3}}\par\nobreak\addvspace{\vnthpt@spaceinline}\vnthpt@destwrite{question.S.#1.#2.#3}}
+ \ExplSyntaxOn
+ \cs_generate_variant:Nn \regex_match:nnTF {nV}
+ \cs_new:Npn \vnthptKeyRows #1#2 {\int_div_truncate:nn {#1+#2-1}{#2}}
+@@ -306,7 +307,7 @@
+    equal height group=\vnthpt@keygroup,minimum for current equal height group=1.15cm,
+    valign=top]
+    {\vnthpt@fontmeta\color{subcolor}\vnthpt@pro@keylink{#1}{Câu~#1}\par}%
+-   \nobreak\vspace{1pt}%
++   \nobreak\vspace{.25\vnthpt@unit}%
+    {\vnthpt@fontlabel\color{maincolor}\raggedright
+     \vnthpt@keycontent{\vnthpt@keytype}{\vnthpt@kans}\par}%
+   \end{tcolorbox}%
+--- step3/vnthptbook-support.code.tex
++++ step4/vnthptbook-support.code.tex
+@@ -28,9 +28,9 @@
+  \vnthpt@tfcontinuation
+  \begingroup\vnthpt@pro@checktruth{#2}%
+  \ifvnthpt@pro@truth\colorlet{vnthpt@pro@edge}{vnthptprotrue}\def\vnthpt@pro@word{ĐÚNG}\else\colorlet{vnthpt@pro@edge}{vnthptprofalse}\def\vnthpt@pro@word{SAI}\fi
+- \begin{tcolorbox}[enhanced,breakable,colback=vnthpt@pro@edge!3!white,colframe=vnthpt@pro@edge!25!white,boxrule=\vnthpt@hairline,arc=2pt,left=2\vnthpt@unit,right=2\vnthpt@unit,top=\vnthpt@unit,bottom=\vnthpt@unit,before skip=4pt,after skip=4pt,borderline west={\vnthpt@emphasis}{0pt}{vnthpt@pro@edge},title after break={Câu~\thequestion\space (tiếp) · ý #1},fonttitle=\vnthpt@fontmeta,coltitle=subcolor,colbacktitle=white]
++ \begin{tcolorbox}[enhanced,breakable,colback=vnthpt@pro@edge!3!white,colframe=vnthpt@pro@edge!25!white,boxrule=\vnthpt@hairline,arc=2pt,left=2\vnthpt@unit,right=2\vnthpt@unit,top=\vnthpt@unit,bottom=\vnthpt@unit,before skip=\vnthpt@spacerelated,after skip=\vnthpt@spacerelated,borderline west={\vnthpt@emphasis}{0pt}{vnthpt@pro@edge},title after break={Câu~\thequestion\space (tiếp) · ý #1},fonttitle=\vnthpt@fontmeta,coltitle=subcolor,colbacktitle=white]
+  \zref@labelbyprops{\vnthpt@tfrowlabel}{abspage}%
+- \tcbox[on line,colback=vnthpt@pro@edge,colframe=vnthpt@pro@edge,colupper=white,boxrule=0pt,arc=2pt,left=5pt,right=5pt,top=2pt,bottom=2pt]{\sffamily\bfseries\scriptsize #1)~\vnthpt@pro@word}\par\nobreak\smallskip #3\par\nobreak
++ \tcbox[on line,colback=vnthpt@pro@edge,colframe=vnthpt@pro@edge,colupper=white,boxrule=0pt,arc=2pt,left=5pt,right=5pt,top=2pt,bottom=2pt]{\sffamily\bfseries\scriptsize #1)~\vnthpt@pro@word}\par\nobreak\vspace{\vnthpt@spacelabel}#3\par\nobreak
+  \zref@labelbyprops{\vnthpt@tfrowlabel.end}{abspage}%
+  \end{tcolorbox}\endgroup
+  \edef\vnthpt@tfpreviouslabel{\vnthpt@tfrowlabel.end}}
+@@ -43,40 +43,40 @@
+  \vnthpt@pro@tfrow{\alph{vnthpttfsolitem}}{\vnthpt@pro@tfchar}{#1}%
+  }{\IfNoValueTF{#3}{\PackageError{vnthptbook}{tfitem needs explanation}{Use \string\tfitem{a}{D}{explanation}}}{\stepcounter{vnthpttfsolitem}\vnthpt@pro@tfrow{#1}{#2}{#3}}}}
+ \newcommand\vnthpt@pro@calcicon{\tikz[baseline=-.5ex,x=1pt,y=1pt]{\draw[rounded corners=1pt,line width=.8pt](0,0)rectangle(11,15);\draw(2,10)rectangle(9,13);\foreach \x in {3,5.5,8}{\foreach \y in {2,4.5,7}{\fill(\x,\y)circle[radius=.7pt];}}}}
+-\newcommand\vnthpt@pro@callout[4]{\par\begin{tcolorbox}[enhanced,breakable,colback=#2,colframe=#1!35!white,boxrule=\vnthpt@rule,arc=2pt,left=2\vnthpt@unit,right=2\vnthpt@unit,top=1.5\vnthpt@unit,bottom=1.5\vnthpt@unit,before skip=\vnthpt@unit,after skip=\vnthpt@unit,borderline west={\vnthpt@emphasis}{0pt}{#1}]
+- {\vnthpt@fontlabel\color{#1}#3\par}\smallskip #4\end{tcolorbox}\par}
++\newcommand\vnthpt@pro@callout[4]{\par\begin{tcolorbox}[enhanced,breakable,colback=#2,colframe=#1!35!white,boxrule=\vnthpt@rule,arc=2pt,left=2\vnthpt@unit,right=2\vnthpt@unit,top=1.5\vnthpt@unit,bottom=1.5\vnthpt@unit,before skip=\vnthpt@spaceblockbefore,after skip=\vnthpt@spaceblockafter,borderline west={\vnthpt@emphasis}{0pt}{#1}]
++ {\vnthpt@fontlabel\color{#1}#3\par}\nobreak\vspace{\vnthpt@spacelabel}#4\end{tcolorbox}\par}
+ 
+ % 2.6: four visual roles; feedback is an open typographic container.
+ \newtcolorbox{vnthptfeedback}[2]{%
+  enhanced,breakable,lines before break=4,frame hidden,colback=white,boxrule=0pt,
+  boxsep=0pt,left=0pt,right=0pt,top=\vnthpt@unit,bottom=0pt,
+- before skip=2\vnthpt@unit,after skip=2\vnthpt@unit,
++ before skip=\vnthpt@spaceblockbefore,after skip=\vnthpt@spaceblockafter,
+  before upper={{\vnthpt@fontlabel\color{#1}#2\par}%
+-  \nobreak\vspace{\vnthpt@unit}\nobreak\noindent}}
++  \nobreak\vspace{\vnthpt@spacelabel}\nobreak\noindent}}
+ \newcommand\vnthptsolhintbox[1]{%
+- \par\addvspace{2\vnthpt@unit}\noindent
++ \par\addvspace{\vnthpt@spaceblockbefore}\vnthpt@supportparagraph
+  {\vnthpt@fontmeta\bfseries\color{subcolor}\ensuremath{\rightarrow}\enspace HƯỚNG DẪN}\par\nobreak
+- \vspace{\vnthpt@unit}\noindent{\itshape #1\par}\addvspace{\vnthpt@unit}}
++ \vspace{\vnthpt@spacelabel}\vnthpt@supportparagraph{\itshape #1\par}\addvspace{\vnthpt@spaceblockafter}}
+ \NewDocumentCommand\guidance{+m}{\vnthptsolhintbox{#1}}
+ \newcommand\remarkbox[1]{%
+- \par\addvspace{2\vnthpt@unit}\noindent
++ \par\addvspace{\vnthpt@spaceblockbefore}\vnthpt@supportparagraph
+  {\vnthpt@fontmeta\bfseries\color{subcolor}NHẬN XÉT}\par\nobreak
+- \vspace{\vnthpt@unit}\noindent #1\par\addvspace{\vnthpt@unit}}
++ \vspace{\vnthpt@spacelabel}\vnthpt@supportparagraph #1\par\addvspace{\vnthpt@spaceblockafter}}
+ \newcommand\pitfall[1]{%
+  \par\begin{tcolorbox}[enhanced,breakable,frame hidden,boxrule=0pt,
+  colback=vnthptprowarn!5!white,boxsep=0pt,arc=0pt,
+  left=2\vnthpt@unit,right=2\vnthpt@unit,top=1.5\vnthpt@unit,bottom=1.5\vnthpt@unit,
+- before skip=2\vnthpt@unit,after skip=\vnthpt@unit,
++ before skip=\vnthpt@spaceblockbefore,after skip=\vnthpt@spaceblockafter,
+  borderline west={\vnthpt@emphasis}{0pt}{vnthptprowarn}]
+  {\vnthpt@fontmeta\bfseries\color{vnthptprowarn}\ensuremath{\triangle}\enspace LƯU Ý}\par\nobreak
+- \vspace{\vnthpt@unit}#1\end{tcolorbox}\par}
++ \vspace{\vnthpt@spacelabel}#1\end{tcolorbox}\par}
+ \newcommand\casio[1]{%
+  \par\begin{tcolorbox}[enhanced,breakable,frame hidden,boxrule=0pt,
+  colback=bglight,boxsep=0pt,arc=2pt,
+  left=2\vnthpt@unit,right=2\vnthpt@unit,top=1.5\vnthpt@unit,bottom=1.5\vnthpt@unit,
+- before skip=2\vnthpt@unit,after skip=\vnthpt@unit]
++ before skip=\vnthpt@spaceblockbefore,after skip=\vnthpt@spaceblockafter]
+  {\vnthpt@fontmeta\bfseries\color{maincolor}\vnthpt@pro@calcicon\enspace MẸO MÁY TÍNH}\par\nobreak
+- \vspace{\vnthpt@unit}#1\end{tcolorbox}\par}
++ \vspace{\vnthpt@spacelabel}#1\end{tcolorbox}\par}
+ 
+ % =============================================================
+ 
+--- step3/vnthptbook-editorial.code.tex
++++ step4/vnthptbook-editorial.code.tex
+@@ -15,11 +15,11 @@
+ % Spacious typography instead of ribbons, bevels and floating buttons.
+ \newcommand\vnthpt@editorialbanner[4]{%
+  \par\Needspace{10\baselineskip}\noindent
+- {\sffamily\bfseries\small\color{subcolor}#1\par}\nobreak\vspace{5pt}%
++ {\sffamily\bfseries\small\color{subcolor}#1\par}\nobreak\vspace{1.25\vnthpt@unit}%
+  {\raggedright\vnthpt@fonttitle\color{maincolor}#2\par}%
+- \nobreak\vspace{7pt}{\sffamily\small\color{black!70}#3\par}%
+- \nobreak\vspace{8pt}{\color{maincolor!25}\hrule height \vnthpt@rule}%
+- \nobreak\vspace{5pt}{\sffamily\footnotesize\color{subcolor}#4\par}\nobreak\vspace{12pt}}
++ \nobreak\vspace{1.75\vnthpt@unit}{\sffamily\small\color{black!70}#3\par}%
++ \nobreak\vspace{\vnthpt@spacesectionafter}{\color{maincolor!25}\hrule height \vnthpt@rule}%
++ \nobreak\vspace{1.25\vnthpt@unit}{\sffamily\footnotesize\color{subcolor}#4\par}\nobreak\vspace{3\vnthpt@unit}}
+ \newcommand\vnthpt@exambanner[1]{\vnthpt@navexam{ĐỀ BÀI}{\arabic{examcount}}\vnthpt@navtarget{vnthpt.nav.problem.\arabic{examcount}}%
+  
+  \vnthpt@editorialbanner{\vnthpt@examlabel\quad/\quad\vnthpt@e@nam}{#1}%
+@@ -29,11 +29,11 @@
+  \vnthpt@omr@atstart}
+ 
+ \newcommand\vnthpt@partbar[3]{%
+- \par\addvspace{3\vnthpt@unit}\Needspace{6\baselineskip}%
++ \par\addvspace{\vnthpt@spacesectionbefore}\Needspace{6\baselineskip}%
+  \noindent{\vnthpt@fontsection\color{maincolor}#1\quad #2\par}%
+  \nobreak\vspace{\vnthpt@unit}{\color{maincolor!20}\hrule height \vnthpt@rule}%
+  \ifblank{#3}{}{\nobreak\vspace{\vnthpt@unit}{\raggedright\sffamily\footnotesize\color{black!65}#3\par}}%
+- \nobreak\vspace{2\vnthpt@unit}}
++ \nobreak\vspace{\vnthpt@spacesectionafter}}
+ \newcommand\vnthpt@partpage[2]{\ifvnthpt@print \thispagestyle{empty}\SetBookNavigation{#2}\vspace*{23mm}%
+   {\vnthpt@fontlabel\vnthpt@partlabel{#1}\par}\vspace{18mm}%
+   {\vnthpt@fontpart\raggedright#2\par}\vspace{9mm}{\rule{12mm}{1.5pt}}\par\vspace{9mm}%
+--- step3/README.md
++++ step4/README.md
+@@ -92,6 +92,24 @@
+ 
+ `design-review/step3-2026-11-07/REVIEW.md` lưu bằng chứng và kết quả kiểm tra của bước này. Trong demo, phần có công thức rộng dùng một cột và cặp lời giải ngắn dùng hai cột; câu mô tả chuyển tiếp trong nguồn được cập nhật cho đúng bố cục mới, không đổi nội dung toán.
+ 
++### Nhịp khoảng cách
++
++Các khoảng cách nội dung dùng chung đơn vị `unit` (mặc định 4 pt), theo vai trò: chữ–phương án 0,5 đơn vị; tiêu đề–nội dung hỗ trợ 0,75; nội dung liên quan 1; trước/sau khối hỗ trợ 2/1; trước/sau cụm tiêu đề phần 3/2. Các khoảng cách riêng trong tiêu đề đề và bảng đáp án cũng đi theo đơn vị này. Khoảng cách nội dung không thay thế kích thước vật lý của bìa, ô viết tay hoặc lề trang.
++
++| Mật độ | Giữa đoạn văn | Giữa đoạn lời giải | Trước câu hỏi | Trước câu lời giải |
++|---|---:|---:|---:|---:|
++| compact | 2 pt | 1,5 pt | 6 pt | 3 pt |
++| balanced | 3 pt | 2 pt | 8 pt | 4 pt |
++| relaxed | 4 pt | 3 pt | 10 pt | 6 pt |
++
++Đây là giá trị tự nhiên khi `unit=4pt`, chưa tính phần co giãn hoặc khoảng cách dòng. Chọn mật độ và đơn vị bằng `\vnthptsetup{density=balanced,unit=4pt}`. Các giá trị theo đơn vị cập nhật cùng nhau; thay đơn vị có thể đổi vị trí ngắt trang. Font, cỡ chữ và giãn dòng chữ không đổi.
++
++Khoảng cách công thức ở cỡ chữ thường theo đơn vị: trước/sau 2/2; biến thể ngắn 1/1,5; giữa các dòng biến đổi 1. Mật độ không tự ép hẹp công thức. Lời giải dùng khoảng cách đoạn riêng theo mật độ, thay cho giá trị cố định trước đây. Đổi mật độ ngay trong luồng lời giải cũng dùng đúng vai trò này; sau `\printallsolutions`, cấu hình ngoài luồng được khôi phục.
++
++Hướng dẫn/Nhận xét và Lưu ý/Mẹo máy tính dùng cùng khoảng cách tiêu đề–nội dung. Với khối chữ mở, gói bỏ phần `parskip` bị cộng thêm ở đoạn đầu; những đoạn tiếp theo vẫn giữ khoảng cách theo mật độ. Nền, viền, biểu tượng và màu không đổi. Các ý Đúng/Sai giữ nhịp nhóm nhỏ riêng, tránh nới mỗi ý như một khối hỗ trợ độc lập.
++
++`design-review/step4-2026-11-07/REVIEW.md` lưu bản đối chiếu, phép đo trực tiếp trên PDF và các kiểm tra hồi quy của bước này.
++
+ Các cỡ chữ/leading trên dùng số pt, không thêm hậu tố. Cỡ chữ cần nằm trong 8–96 pt; leading không nhỏ hơn cỡ chữ. Khi tăng cỡ chữ, đặt cả hai khóa trong cùng lần cấu hình. Số cột lựa chọn: `auto`, `1`, `2`, `4`; số cột lời giải: `1`, `2`.
+ 
+ Khổ giấy, chế độ, chính sách in và lề gáy là tùy chọn lúc nạp gói. Chính sách `accessibility` chỉ đổi trong preamble. `accessibility=enhanced` ưu tiên bố cục tuyến tính, nên phương án và lời giải giữ một cột ngay cả khi nguồn cũ chọn nhiều cột. Các API `SetBook...`, `examtest`, `mcq`, `tfq`, `saq`, `essayq`, `solution` và các tùy chọn trước vẫn dùng được.

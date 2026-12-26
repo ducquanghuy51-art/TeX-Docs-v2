@@ -1,0 +1,266 @@
+%% igm-chapter.sty -- chapter openers, section headings, the topic level and .toc records
+%% (CMP-15..18, GEO-07, RHY-05, ADR-13, ADR-18, ADR-24, HR-03, GR-04).
+%% No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-chapter}{2026-11-28}{0.4-m3b}{Chapters and sections}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-fonts}
+\RequirePackage{igm-draw}
+\RequirePackage{igm-layout}
+\RequirePackage{igm-furniture}
+\RequirePackage{igm-coverage}
+\RequirePackage{igm-text}
+
+\msg_new:nnn { igm-chapter } { long-title }
+  { The~title~of~chapter~#1~takes~#2~lines.~Only~one~and~two~lines~were~observed~(ADR-24):~
+    it~keeps~growing~upwards,~unverified~layout.~Shorten~it~or~use~\iow_char:N\\\\. }
+\msg_new:nnn { igm-chapter } { too-many-topics }
+  { There~are~colours~and~panel~sizes~for~nine~topics~only~(GR-04,~GR-06):~this~would~be~topic~#1. }
+\msg_new:nnn { igm-chapter } { front-title }
+  { A~title~outside~the~main~matter~uses~the~measured~position~CMP-01,~but~where~the~text~
+    below~it~starts~was~not~measured~(unverified~layout). }
+
+\newcounter { igmtopic }
+
+\bool_new:N \g__igm_chapter_open_bool     %% a chapter of the main matter is running
+\bool_new:N \g__igm_after_opener_bool     %% nothing has been set below the opener yet
+\bool_new:N \g__igm_front_warned_bool
+
+%% ================================================================ closing a chapter
+%% The margin rule stops with the content on the last page of a chapter. Nothing is added
+%% to an empty page (that would ship an extra one): call before any \clearpage of your own.
+\cs_new_protected:Npn \__igm_close_chapter:
+  {
+    \par
+    \bool_if:NT \g__igm_chapter_open_bool
+      {
+        \dim_compare:nNnF { \pagegoal } = { \c_max_dim } { \IgmCoverageEnd }
+        \bool_gset_false:N \g__igm_chapter_open_bool
+      }
+  }
+%% \IgmEndChapter: use it when you must break the page yourself after the last chapter text.
+\NewDocumentCommand \IgmEndChapter { } { \__igm_close_chapter: }
+\AddToHook { cmd/backmatter/before } { \__igm_close_chapter: }
+\AddToHook { cmd/frontmatter/before } { \__igm_close_chapter: }
+\AddToHook { enddocument } { \__igm_close_chapter: }
+
+%% ================================================================ .toc records
+%% Every entry is  \contentsline{type}{\IgmTocText{label}{title}{colour}}{page}{...}
+%% Types: igmtopic, chapter, section, igminvestigation, igmfront, igmback.
+\cs_new_protected:Npn \__igm_toc:nnnn #1#2#3#4
+  { \addcontentsline { toc } {#1} { \protect \IgmTocText {#2} {#3} {#4} } }
+\cs_generate_variant:Nn \__igm_toc:nnnn { nxVn , nnVn , nxnx }
+%% public form, for other modules
+\NewDocumentCommand \IgmTocLine { m m m m } { \__igm_toc:nnnn {#1} {#2} {#3} {#4} }
+%% provisional printing until the contents module (M6)
+\providecommand \IgmTocText [ 3 ] { #1 ~ #2 }
+\clist_map_inline:nn { igmtopic , igminvestigation , igmfront , igmback }
+  { \cs_if_exist:cF { l@ #1 } { \cs_new_protected:cpn { l@ #1 } ##1##2 { } } }
+
+%% a title for the running head and the contents: explicit line breaks become spaces
+\tl_new:N \l__igm_title_tl
+\tl_new:N \l__igm_short_tl
+\cs_new_protected:Npn \__igm_flatten:Nn #1#2
+  {
+    \tl_set:Nn #1 {#2}
+    \tl_replace_all:Nnn #1 { \\ } { ~ }
+  }
+
+%% ================================================================ chapter opener
+\keys_define:nn { igm / chapter }
+  {
+    coverage .tl_set:N = \l__igm_chapter_coverage_tl ,
+    short .tl_set:N = \l__igm_short_option_tl ,
+  }
+\box_new:N \g__igm_chapter_title_box
+\tl_new:N \g__igm_chapter_label_tl
+
+%% the title: bottom line on the number's baseline, further lines grow upwards (CMP-17)
+\cs_new_protected:Npn \__igm_set_chapter_title:nn #1#2  %% title, line width
+  {
+    \vbox_gset:Nn \g__igm_chapter_title_box
+      {
+        \dim_set:Nn \hsize {#2}
+        \IgmFont { ch } \color { \IgmRoleColour { ch } }
+        \skip_zero:N \leftskip \skip_zero:N \parskip \dim_zero:N \parindent
+        \skip_set:Nn \rightskip { \c_zero_dim plus 1fil }
+        \int_set:Nn \hyphenpenalty { \IgmNum { text/hyphen-penalty } }
+        \noindent #1 \par
+        \int_gset:Nn \g__igm_title_lines_int { \prevgraf }
+      }
+  }
+\int_new:N \g__igm_title_lines_int
+
+%% drawn in the background of the next page shipped, which is the opener
+\cs_new_protected:Npn \__igm_draw_opener:
+  {
+    \IgmPageOverlay
+      {
+        \tl_set:Nx \l__igm_title_tl
+          { x0 = { \IgmIfRecto { \dim_use:N \c_zero_dim } { \dim_eval:n { - \IgmDim { page/bleed } } } } ,
+            x1 = { \IgmIfRecto { \IgmDim { chapblock/recto-right } } { \IgmDim { chapblock/verso-right } } } ,
+            y0 = { \dim_eval:n { - \IgmDim { page/bleed } } } ,
+            y1 = { \IgmDim { chapblock/bottom } } , corner = br ,
+            cx = { \IgmDim { shp/chamfer-large } } , cy = { \IgmDim { shp/chamfer-large } } }
+        \exp_args:NnV \IgmShadow { chap } \l__igm_title_tl
+        \tl_put_right:Nn \l__igm_title_tl { , fill = \l__igm_accent_tl }
+        \exp_args:NV \IgmShape \l__igm_title_tl
+        \__igm_text:nnnn { \IgmFrameLeft + \IgmDim { chapblock/num-centre } }
+          { \IgmDim { chapblock/num-base } } { }
+          { \IgmStyle { ch-num } \g__igm_chapter_label_tl }
+        \__igm_text:nnnn { \IgmFrameLeft + \IgmDim { chap/title-x } } { \IgmDim { chap/title-base } }
+          { left } { \box_use:N \g__igm_chapter_title_box }
+      }
+  }
+
+%% the strut at the top of the page from which the first material below a title is placed
+\cs_new_protected:Npn \__igm_page_strut: { \hbox { } \nobreak }
+
+\cs_new_protected:Npn \__igm_main_chapter:nn #1#2   %% keys or short title, title
+  {
+    \__igm_close_chapter:
+    \clearpage
+    \tl_clear:N \l__igm_chapter_coverage_tl
+    \tl_clear:N \l__igm_short_option_tl
+    \tl_if_blank:nF {#1}
+      { \tl_if_in:nnTF {#1} { = } { \keys_set:nn { igm / chapter } {#1} }
+          { \tl_set:Nn \l__igm_short_option_tl {#1} } }
+    \refstepcounter { chapter }
+    \tl_if_empty:NTF \l__igm_short_option_tl
+      { \__igm_flatten:Nn \l__igm_short_tl {#2} }
+      { \tl_set_eq:NN \l__igm_short_tl \l__igm_short_option_tl }
+    \thispagestyle { igmchapopen }
+    \exp_args:NnV \__igm_mark_chapter:nn { \thechapter } \l__igm_short_tl
+    %% a new chapter must not inherit the last section head of the one before
+    \markright { }
+    \tl_if_empty:NTF \l__igm_chapter_coverage_tl
+      { \IgmSetCoverage { core } }
+      { \exp_args:NV \IgmSetCoverage \l__igm_chapter_coverage_tl }
+    \tl_gset:Nx \g__igm_chapter_label_tl { \thechapter }
+    \__igm_set_chapter_title:nn {#2} { \IgmDim { text/width } - \IgmDim { chap/title-x } }
+    \int_compare:nNnT { \g__igm_title_lines_int } > { 2 }
+      { \msg_warning:nnxx { igm-chapter } { long-title } { \thechapter } { \int_use:N \g__igm_title_lines_int } }
+    \hook_gput_next_code:nn { shipout/background } { \__igm_draw_opener: }
+    \__igm_page_strut:
+    \__igm_toc:nxVn { chapter } { \thechapter } \l__igm_short_tl { igmTopic }
+    \bool_gset_true:N \g__igm_chapter_open_bool
+    \bool_gset_true:N \g__igm_after_opener_bool
+    \IgmBodyColumn
+  }
+\cs_new_protected:Npn \__igm_mark_chapter:nn #1#2 { \exp_args:Nx \IgmMarkChapter {#1} { \exp_not:n {#2} } }
+
+%% Text (not a heading) straight after the opener has its own first baseline (CF-36).
+\AddToHook { para/before }
+  {
+    \bool_if:NT \g__igm_after_opener_bool
+      {
+        \bool_gset_false:N \g__igm_after_opener_bool
+        \nobreak
+        \skip_vertical:n { \IgmDim { chap/first-text-base } - \IgmDim { base/first-10 }
+                           - \IgmDim { body/lead } - \parskip }
+      }
+  }
+
+%% CMP-01: titles of the front and back matter (and \chapter*)
+\cs_new_protected:Npn \__igm_matter_title:n #1
+  {
+    \__igm_close_chapter:
+    \clearpage
+    \thispagestyle { igmchapopen }
+    \bool_if:NF \g__igm_front_warned_bool
+      { \msg_warning:nn { igm-chapter } { front-title } \bool_gset_true:N \g__igm_front_warned_bool }
+    \__igm_set_chapter_title:nn {#1} { \IgmDim { text/width } - \IgmDim { title/front-x } }
+    \hook_gput_next_code:nn { shipout/background }
+      { \IgmPageOverlay
+          { \__igm_text:nnnn { \IgmFrameLeft + \IgmDim { title/front-x } } { \IgmDim { title/matter-base } }
+              { left } { \box_use:N \g__igm_chapter_title_box } } }
+    \__igm_page_strut:
+    \skip_vertical:n { \IgmDim { toc/first-open } - \IgmDim { base/first-10 } - \IgmDim { body/lead }
+                       - \parskip }
+  }
+
+\RenewDocumentCommand \chapter { s O{} m }
+  {
+    \bool_lazy_and:nnTF { ! \IfBooleanTF {#1} { \c_true_bool } { \c_false_bool } }
+      { \legacy_if_p:n { @mainmatter } }
+      { \__igm_main_chapter:nn {#2} {#3} }
+      { \__igm_matter_title:n {#3} }
+  }
+
+%% ================================================================ section headings (CMP-18)
+%% One unnumbered level, at the body column. An invisible strut makes the first line exactly
+%% as tall as the distance from the top of the text area to the first baseline of a page
+%% (87.01), so a heading lands there whether the page break was asked for or chosen by TeX.
+\box_new:N \l__igm_heading_box
+\bool_new:N \l__igm_first_heading_bool
+%% depth of the LAST line of a heading box: the box's own depth holds all its further lines,
+%% and TeX would measure the space below the heading from that
+\dim_new:N \g__igm_heading_depth_dim
+\cs_new_protected:Npn \__igm_heading_strut:
+  { \tex_vrule:D width \c_zero_dim height \dim_eval:n { \IgmDim { base/first-sec } - \IgmDim { text/top } }
+      depth \c_zero_dim \scan_stop: }
+\cs_new_protected:Npn \__igm_section:nn #1#2   %% short title (may be empty), title
+  {
+    \par
+    \tl_if_blank:nTF {#1} { \__igm_flatten:Nn \l__igm_short_tl {#2} }
+      { \tl_set:Nn \l__igm_short_tl {#1} }
+    %% read and clear before the heading's own paragraph runs the paragraph hook
+    \bool_set_eq:NN \l__igm_first_heading_bool \g__igm_after_opener_bool
+    \bool_gset_false:N \g__igm_after_opener_bool
+    \vbox_set_top:Nn \l__igm_heading_box
+      {
+        \dim_set:Nn \hsize { \IgmDim { col/body-w } }
+        \IgmFont { sec }
+        \skip_zero:N \leftskip \skip_zero:N \parskip \dim_zero:N \parindent
+        \skip_set:Nn \rightskip { \c_zero_dim plus 1fil }
+        \int_set:Nn \hyphenpenalty { \IgmNum { text/hyphen-penalty } }
+        \int_set:Nn \interlinepenalty { 10000 }
+        %% The colour comes after the paragraph has started: set before it, the colour
+        %% node would be the first item of the box and the box would have no height.
+        \noindent \color { \IgmRoleColour { sec } } \__igm_heading_strut: #2 \par
+        \dim_gset:Nn \g__igm_heading_depth_dim { \prevdepth }
+      }
+    \bool_if:NTF \l__igm_first_heading_bool
+      {
+        \nobreak
+        \skip_vertical:n { \IgmDim { chap/first-sec-base } - \IgmDim { base/first-10 }
+                           - \box_ht:N \l__igm_heading_box }
+        \nointerlineskip
+      }
+      {
+        \use:c { addpenalty } { \use:c { @secpenalty } }
+        %% straight after another heading: take back its 'after' space, so 26 still holds
+        \skip_if_eq:nnT { \tex_lastskip:D }
+          { \IgmDim { body/post-sec } - \IgmDim { body/lead } - \IgmDim { body/parskip } }
+          { \skip_vertical:n { - \tex_lastskip:D } }
+        \skip_vertical:n { \IgmDim { body/pre-sec } - \IgmDim { body/post-sec } }
+        \dim_set:Nn \baselineskip { \IgmDim { body/post-sec } }
+      }
+    %% with hyperref, every unnumbered entry needs an anchor of its own
+    \cs_if_exist_use:N \phantomsection
+    \moveright \dim_eval:n { \IgmDim { col/body-x } } \box_use_drop:N \l__igm_heading_box
+    \dim_set_eq:NN \prevdepth \g__igm_heading_depth_dim
+    \dim_set:Nn \baselineskip { \IgmDim { body/lead } }
+    \exp_args:NV \IgmMarkSection \l__igm_short_tl
+    \__igm_toc:nnVn { section } { } \l__igm_short_tl { igmTopic }
+    \nobreak
+    %% 16 to the next baseline: the next paragraph adds its own leading and parskip
+    \skip_vertical:n { \IgmDim { body/post-sec } - \IgmDim { body/lead } - \IgmDim { body/parskip } }
+    \use:c { @afterheading }
+    \ignorespaces
+  }
+\RenewDocumentCommand \section { s O{} m } { \__igm_section:nn {#2} {#3} }
+
+%% ================================================================ topic level (GR-04)
+%% \topic{title}: number, colour and contents record. The opening spread is added by M5.
+\NewDocumentCommand \topic { m }
+  {
+    \__igm_close_chapter:
+    \clearpage
+    \stepcounter { igmtopic }
+    \int_compare:nNnT { \c@igmtopic } > { 9 }
+      { \msg_error:nnx { igm-chapter } { too-many-topics } { \int_use:N \c@igmtopic } }
+    \exp_args:Nx \IgmSetPageTopic { \int_use:N \c@igmtopic }
+    \cs_if_exist_use:N \phantomsection
+    \__igm_toc:nxnx { igmtopic } { \int_use:N \c@igmtopic } {#1}
+      { igmTopicT \int_use:N \c@igmtopic }
+  }

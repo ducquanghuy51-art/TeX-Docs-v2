@@ -1,0 +1,243 @@
+%% BUG-53 / U-08: margin items called at stepped distances from the bottom of a page, on odd and on even pages.
+%% Case id = type letter, start parity (O/E), step.  ANCH<id> opens the paragraph that follows the call.
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\newcommand\sweepcase[2]{\clearpage\setcounter{page}{#1}\vbox to\dimexpr\textheight-#2bp\relax{}\par
+  \noindent Filler line before the call.\par}
+\newcommand\anchor[1]{\noindent ANCH#1 starts the paragraph after the call and runs on for a few lines so that the page
+  builder has something to move: alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi
+  rho sigma tau upsilon phi chi psi omega.\par}
+\sweepcase{101}{70}
+\marginbox{TAGBOa short note.}
+\anchor{BOa}
+\sweepcase{111}{52}
+\marginbox{TAGBOb short note.}
+\anchor{BOb}
+\sweepcase{121}{40}
+\marginbox{TAGBOc short note.}
+\anchor{BOc}
+\sweepcase{131}{34}
+\marginbox{TAGBOd short note.}
+\anchor{BOd}
+\sweepcase{141}{28}
+\marginbox{TAGBOe short note.}
+\anchor{BOe}
+\sweepcase{151}{22}
+\marginbox{TAGBOf short note.}
+\anchor{BOf}
+\sweepcase{161}{16}
+\marginbox{TAGBOg short note.}
+\anchor{BOg}
+\sweepcase{171}{10}
+\marginbox{TAGBOh short note.}
+\anchor{BOh}
+\sweepcase{181}{4}
+\marginbox{TAGBOi short note.}
+\anchor{BOi}
+\sweepcase{192}{70}
+\marginbox{TAGBEa short note.}
+\anchor{BEa}
+\sweepcase{202}{52}
+\marginbox{TAGBEb short note.}
+\anchor{BEb}
+\sweepcase{212}{40}
+\marginbox{TAGBEc short note.}
+\anchor{BEc}
+\sweepcase{222}{34}
+\marginbox{TAGBEd short note.}
+\anchor{BEd}
+\sweepcase{232}{28}
+\marginbox{TAGBEe short note.}
+\anchor{BEe}
+\sweepcase{242}{22}
+\marginbox{TAGBEf short note.}
+\anchor{BEf}
+\sweepcase{252}{16}
+\marginbox{TAGBEg short note.}
+\anchor{BEg}
+\sweepcase{262}{10}
+\marginbox{TAGBEh short note.}
+\anchor{BEh}
+\sweepcase{272}{4}
+\marginbox{TAGBEi short note.}
+\anchor{BEi}
+\sweepcase{281}{70}
+\marginfigure{\rule{90bp}{40bp}}{TAGFOa}
+\anchor{FOa}
+\sweepcase{291}{52}
+\marginfigure{\rule{90bp}{40bp}}{TAGFOb}
+\anchor{FOb}
+\sweepcase{301}{40}
+\marginfigure{\rule{90bp}{40bp}}{TAGFOc}
+\anchor{FOc}
+\sweepcase{311}{34}
+\marginfigure{\rule{90bp}{40bp}}{TAGFOd}
+\anchor{FOd}
+\sweepcase{321}{28}
+\marginfigure{\rule{90bp}{40bp}}{TAGFOe}
+\anchor{FOe}
+\sweepcase{331}{22}
+\marginfigure{\rule{90bp}{40bp}}{TAGFOf}
+\anchor{FOf}
+\sweepcase{341}{16}
+\marginfigure{\rule{90bp}{40bp}}{TAGFOg}
+\anchor{FOg}
+\sweepcase{351}{10}
+\marginfigure{\rule{90bp}{40bp}}{TAGFOh}
+\anchor{FOh}
+\sweepcase{361}{4}
+\marginfigure{\rule{90bp}{40bp}}{TAGFOi}
+\anchor{FOi}
+\sweepcase{372}{70}
+\marginfigure{\rule{90bp}{40bp}}{TAGFEa}
+\anchor{FEa}
+\sweepcase{382}{52}
+\marginfigure{\rule{90bp}{40bp}}{TAGFEb}
+\anchor{FEb}
+\sweepcase{392}{40}
+\marginfigure{\rule{90bp}{40bp}}{TAGFEc}
+\anchor{FEc}
+\sweepcase{402}{34}
+\marginfigure{\rule{90bp}{40bp}}{TAGFEd}
+\anchor{FEd}
+\sweepcase{412}{28}
+\marginfigure{\rule{90bp}{40bp}}{TAGFEe}
+\anchor{FEe}
+\sweepcase{422}{22}
+\marginfigure{\rule{90bp}{40bp}}{TAGFEf}
+\anchor{FEf}
+\sweepcase{432}{16}
+\marginfigure{\rule{90bp}{40bp}}{TAGFEg}
+\anchor{FEg}
+\sweepcase{442}{10}
+\marginfigure{\rule{90bp}{40bp}}{TAGFEh}
+\anchor{FEh}
+\sweepcase{452}{4}
+\marginfigure{\rule{90bp}{40bp}}{TAGFEi}
+\anchor{FEi}
+\sweepcase{461}{70}
+\marginphoto{TAGPOa}{Short caption of the photograph.}
+\anchor{POa}
+\sweepcase{471}{52}
+\marginphoto{TAGPOb}{Short caption of the photograph.}
+\anchor{POb}
+\sweepcase{481}{40}
+\marginphoto{TAGPOc}{Short caption of the photograph.}
+\anchor{POc}
+\sweepcase{491}{34}
+\marginphoto{TAGPOd}{Short caption of the photograph.}
+\anchor{POd}
+\sweepcase{501}{28}
+\marginphoto{TAGPOe}{Short caption of the photograph.}
+\anchor{POe}
+\sweepcase{511}{22}
+\marginphoto{TAGPOf}{Short caption of the photograph.}
+\anchor{POf}
+\sweepcase{521}{16}
+\marginphoto{TAGPOg}{Short caption of the photograph.}
+\anchor{POg}
+\sweepcase{531}{10}
+\marginphoto{TAGPOh}{Short caption of the photograph.}
+\anchor{POh}
+\sweepcase{541}{4}
+\marginphoto{TAGPOi}{Short caption of the photograph.}
+\anchor{POi}
+\sweepcase{552}{70}
+\marginphoto{TAGPEa}{Short caption of the photograph.}
+\anchor{PEa}
+\sweepcase{562}{52}
+\marginphoto{TAGPEb}{Short caption of the photograph.}
+\anchor{PEb}
+\sweepcase{572}{40}
+\marginphoto{TAGPEc}{Short caption of the photograph.}
+\anchor{PEc}
+\sweepcase{582}{34}
+\marginphoto{TAGPEd}{Short caption of the photograph.}
+\anchor{PEd}
+\sweepcase{592}{28}
+\marginphoto{TAGPEe}{Short caption of the photograph.}
+\anchor{PEe}
+\sweepcase{602}{22}
+\marginphoto{TAGPEf}{Short caption of the photograph.}
+\anchor{PEf}
+\sweepcase{612}{16}
+\marginphoto{TAGPEg}{Short caption of the photograph.}
+\anchor{PEg}
+\sweepcase{622}{10}
+\marginphoto{TAGPEh}{Short caption of the photograph.}
+\anchor{PEh}
+\sweepcase{632}{4}
+\marginphoto{TAGPEi}{Short caption of the photograph.}
+\anchor{PEi}
+\sweepcase{641}{70}
+\begin{biography}TAGGOa \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GOa}
+\sweepcase{651}{52}
+\begin{biography}TAGGOb \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GOb}
+\sweepcase{661}{40}
+\begin{biography}TAGGOc \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GOc}
+\sweepcase{671}{34}
+\begin{biography}TAGGOd \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GOd}
+\sweepcase{681}{28}
+\begin{biography}TAGGOe \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GOe}
+\sweepcase{691}{22}
+\begin{biography}TAGGOf \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GOf}
+\sweepcase{701}{16}
+\begin{biography}TAGGOg \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GOg}
+\sweepcase{711}{10}
+\begin{biography}TAGGOh \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GOh}
+\sweepcase{721}{4}
+\begin{biography}TAGGOi \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GOi}
+\sweepcase{732}{70}
+\begin{biography}TAGGEa \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GEa}
+\sweepcase{742}{52}
+\begin{biography}TAGGEb \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GEb}
+\sweepcase{752}{40}
+\begin{biography}TAGGEc \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GEc}
+\sweepcase{762}{34}
+\begin{biography}TAGGEd \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GEd}
+\sweepcase{772}{28}
+\begin{biography}TAGGEe \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GEe}
+\sweepcase{782}{22}
+\begin{biography}TAGGEf \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GEf}
+\sweepcase{792}{16}
+\begin{biography}TAGGEg \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GEg}
+\sweepcase{802}{10}
+\begin{biography}TAGGEh \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GEh}
+\sweepcase{812}{4}
+\begin{biography}TAGGEi \bioname{A. Person} was born and wrote many things. The text runs over a few lines in two columns so that the panel has some height of its own to carry across.\end{biography}
+\anchor{GEi}
+\sweepcase{821}{40}
+\marginbox{TAGSOa first.}
+\marginbox{SECONDSOa second.}
+\anchor{SOa}
+\sweepcase{831}{10}
+\marginbox{TAGSOb first.}
+\marginbox{SECONDSOb second.}
+\anchor{SOb}
+\sweepcase{842}{40}
+\marginbox{TAGSEa first.}
+\marginbox{SECONDSEa second.}
+\anchor{SEa}
+\sweepcase{852}{10}
+\marginbox{TAGSEb first.}
+\marginbox{SECONDSEb second.}
+\anchor{SEb}
+\end{document}

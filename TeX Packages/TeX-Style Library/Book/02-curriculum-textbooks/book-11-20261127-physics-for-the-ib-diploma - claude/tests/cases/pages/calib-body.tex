@@ -1,0 +1,24 @@
+% Noi dung hieu chuan dung chung. Chu la chu lap tu soan, khong lay tu sach.
+% Thanh chuan: magenta = be rong hien hanh (cot), xanh duong = toan khoi.
+\definecolor{calCol}{RGB}{255,0,255}
+\definecolor{calBlock}{RGB}{0,0,255}
+\newcommand\ibCalRule[1]{\noindent{\color{#1}\rule{\linewidth}{\ibbp{1.2}}}\par}
+\newcommand\ibCalFill{%
+  \noindent Every line in this block starts at the left edge of the text column.
+  Hold the ruler against the margin and read the position of the first letter.
+  Equal measures make the comparison simple, because the method is the same for
+  both pictures. Between the first and the last line the measure never changes.
+  Letters with straight stems are the most reliable for finding the edge.
+  Hence most sentences here begin with a capital that has a vertical stem.\par}
+\newcommand\ibCalLines{%
+  \noindent Measure here.\par\noindent Left edge here.\par\noindent Keep the margin.\par
+  \noindent Hold it steady.\par\noindent Report the value.\par\noindent Note the result.\par
+  \noindent Draw the line.\par\noindent Print it twice.\par\noindent Mark the baseline.\par
+  \noindent Pick one method.\par\noindent Read from the left.\par\noindent End of block.\par}
+\newcommand\ibCalibrationPage{%
+  \ibType{BODY}\ibRagged
+  \ibCalLines
+  \ibCalFill
+  \par\vskip\ibbp{12}\ibCalRule{calCol}\vskip\ibbp{12}%
+  \begin{ibFullBlock}\ibCalRule{calBlock}\end{ibFullBlock}%
+  \vskip\ibbp{12}\ibCalLines}

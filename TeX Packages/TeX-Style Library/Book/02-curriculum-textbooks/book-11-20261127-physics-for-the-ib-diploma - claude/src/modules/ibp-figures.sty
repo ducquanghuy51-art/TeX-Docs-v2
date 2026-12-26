@@ -1,0 +1,245 @@
+% ibp-figures.sty -- CMP-35 (6 che do dat hinh), CMP-36 (vung 2 cot cuc bo).
+% GR-20: bo cuc hinh dat TAY, khong float troi. Chu thich theo CMP-26.
+%
+%   \ibfigure[mode=M1]{mo ta}{vat the}      trong cot chu, chu thich o le
+%   \ibfigure[mode=M2]{mo ta}{vat the}      toan khoi, chu thich duoi
+%   \ibfigure[mode=M3]{mo ta}{vat the}      trong cot le, chu thich duoi
+%   \ibfigurepair[span=full|column]{mo ta 1}{vat 1}{mo ta 2}{vat 2}   (M2 cap)
+%   \begin{ibfigureside}[mode=M4|M5|M6]{mo ta}{vat the} chu \end{ibfigureside}
+%        M4 hinh cot trai rong, chu cot hep;  M5 hinh nua phai, chu ben trai;
+%        M6 trong hop (nhu M5, o chu thich theo mau hop)
+%   \ibmargincaptionhere{figure|table}{mo ta}   (M6: chu thich o le cua trang)
+% \ibtablefloat, \ibtablepair: cung giao dien cho bang.
+% Khoang cach: before = baseline dong truoc -> mep tren vat the (px);
+%              after  = day khoi -> baseline dong sau (px).
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-figures}[2026-11-29 v0.1 IB Physics: figure placement]
+\RequirePackage{ibp-core}
+\RequirePackage{ibp-colors}
+\RequirePackage{ibp-fonts}
+\RequirePackage{ibp-geometry}
+\RequirePackage{ibp-spacing}
+\RequirePackage{ibp-margin}
+\RequirePackage{ibp-captions}
+\RequirePackage{graphicx}
+\RequirePackage{keyval}
+
+% ---- hinh hoc (px anh goc) ----
+% before/after: nguon KHONG deu (truoc 23..33, sau 42..47) [HYPOTHESIS]
+\newcommand*\ibFloatBeforePx{26}
+\newcommand*\ibFloatAfterPx{43}
+\newcommand*\ib@fullin{15}          % toan khoi bat dau o L0+15
+\newcommand*\ib@marginin{16.4}      % chu thich o le: L0+16
+\newcommand*\ib@marginobj{8.5}      % M3: hinh va chu thich bat dau o L0+8.5 (trang 15)
+\newcommand*\ibSideCapGapPx{19.5}   % M4-M6: khe hinh -> o chu thich (3 mau: 19-20)
+\newcommand*\ib@offpx{257.8}        % L - L0
+\newcommand*\ibPairFullPx{636}      % khoang cach hai mep trai: cap toan khoi
+\newcommand*\ibPairColumnPx{542}    %                          cap trong cot
+\newcommand*\ibSideSplitPx{238}     % M4: chu bat dau o L+238
+\newcommand*\ibSideGapPx{25}        % M5, M6: khe chu -> hinh
+\newcommand*\ib@boxfiggap{17}
+\newcommand*\ibSideTopPx{15}        % dinh hinh ben = baseline dong dau - 15
+
+\newsavebox\ib@flt \newsavebox\ib@pa \newsavebox\ib@pb
+\newsavebox\ib@ca \newsavebox\ib@cb \newsavebox\ib@side \newsavebox\ib@sobj
+\newdimen\ib@fpd \newdimen\ib@fdim \newdimen\ib@fneed
+
+\define@key{ibfig}{mode}{\def\ib@fmode{#1}}
+\define@key{ibfig}{before}{\def\ib@fbefore{#1}}
+\define@key{ibfig}{after}{\def\ib@fafter{#1}}
+\define@key{ibfig}{shift}{\def\ib@fshift{#1}}
+\define@key{ibfig}{span}{\def\ib@fspan{#1}}
+\define@key{ibfig}{offset}{\def\ib@foffset{#1}}
+\define@key{ibfig}{split}{\def\ib@fsplit{#1}}
+\define@key{ibfig}{gap}{\def\ib@fgap{#1}}
+\define@key{ibfig}{drop}{\def\ib@fdrop{#1}}
+\newcommand\ib@figdefaults{%
+  \def\ib@fmode{M1}\edef\ib@fbefore{\ibFloatBeforePx}%
+  \edef\ib@fafter{\ibFloatAfterPx}\def\ib@fshift{0}\def\ib@fspan{full}%
+  \def\ib@foffset{}\edef\ib@fsplit{\ibSideSplitPx}%
+  \edef\ib@fgap{\ibSideGapPx}\def\ib@fdrop{0}}
+
+% ---- dat mot khoi da dung xong vao dong chay doc ----
+% \ib@place{hop}: dinh hop cach baseline truoc \ib@fbefore px
+\newcommand\ib@place[1]{%
+  \par
+  \ifdim\prevdepth>-1000pt \ib@fpd=\prevdepth\relax\else\ib@fpd=\z@\fi
+    % o dau trang glue nay bi bo; giua trang van cho ngat tai day
+  \ifdim\prevdepth>-1000pt \vskip\dimexpr\ibpx{\ib@fbefore}-\ib@fpd\relax \fi
+  \nointerlineskip\box#1\relax
+  \nobreak
+  \vskip\dimexpr\ibpx{\ib@fafter}-\baselineskip\relax
+  \prevdepth=\z@
+  \ibNoIndentNext}
+
+\newcommand\ib@abs{\hsize=\linewidth \@totalleftmargin\z@ \leftskip\z@
+  \parindent\z@ \parskip\z@}
+
+% ---- M1, M2, M3 ----
+\long\def\ib@float#1#2#3{% #1 figure|table, #2 mo ta, #3 vat the
+  \def\ib@mi{M1}\def\ib@mii{M2}\def\ib@miii{M3}%
+  \ifx\ib@fmode\ib@mi
+    \setbox\ib@flt=\vbox{\ib@abs
+      \moveright\ibpx{\ib@fshift}\vbox{\ib@abs
+        \ibWithMarginCaption{#1}{#2}{\hbox{#3}}}}%
+    \def\ib@fnext{\ib@place\ib@flt}%
+  \else\ifx\ib@fmode\ib@mii
+    \setbox\ib@flt=\vbox{\ib@abs
+      \moveright\dimexpr-\ibTextOff+\ibpx{\ib@fullin}+\ibpx{\ib@fshift}\relax
+      \vbox{\ib@abs\ibWithCaptionBelow{#1}{#2}{\hbox{#3}}}}%
+    \def\ib@fnext{\ib@place\ib@flt}%
+  \else\ifx\ib@fmode\ib@miii
+    % khong chiem cho tren dong chay: chu chay ben canh
+    \setbox\ib@flt=\vbox{\ib@abs
+      \ibWithCaptionBelow{#1}{#2}{\hbox{#3}}}%
+    \def\ib@fnext{%
+      \ib@atlastbaseline{%
+        \rlap{\kern\dimexpr-\ibTextOff+\ibpx{\ib@marginobj}+\ibpx{\ib@fshift}\relax
+          \lower\ibpx{\ib@fbefore}\hbox{\vtop{\kern\z@\copy\ib@flt}}}}}%
+  \else
+    \PackageError{ibp-figures}{mode phai la M1, M2 hoac M3
+      (M4-M6 dung moi truong ibfigureside)}{}%
+    \let\ib@fnext\relax
+  \fi\fi\fi
+  \ib@fnext}
+
+\NewDocumentCommand\ibfigure{O{} +m +m}{%
+  \par\begingroup\ib@figdefaults\setkeys{ibfig}{#1}%
+  \ib@float{figure}{#2}{#3}\ib@floatend}
+\NewDocumentCommand\ibtablefloat{O{} +m +m}{%
+  \par\begingroup\ib@figdefaults\setkeys{ibfig}{#1}%
+  \ib@float{table}{#2}{#3}\ib@floatend}
+% ra khoi nhom nhung giu prevdepth va viec bo thut dong ke tiep
+\newcommand\ib@floatend{\endgroup}
+
+% ---- cap song song, chu thich canh dinh ----
+\long\def\ib@pair#1#2#3#4#5{% #1 kind, #2 d1, #3 o1, #4 d2, #5 o2
+  \def\ib@a{full}%
+  \ifx\ib@fspan\ib@a
+    \def\ib@px{\dimexpr-\ibTextOff+\ibpx{\ib@fullin}+\ibpx{\ib@fshift}\relax}%
+    \ifx\ib@foffset\@empty \edef\ib@foffset{\ibPairFullPx}\fi
+  \else
+    \def\ib@px{\ibpx{\ib@fshift}}%
+    \ifx\ib@foffset\@empty \edef\ib@foffset{\ibPairColumnPx}\fi
+  \fi
+  \setbox\ib@pa=\vbox{\hbox{#3}}\setbox\ib@pb=\vbox{\hbox{#5}}%
+  \ib@fdim=\dimexpr\ht\ib@pa+\dp\ib@pa\relax
+  \ifdim\dimexpr\ht\ib@pb+\dp\ib@pb\relax>\ib@fdim
+    \ib@fdim=\dimexpr\ht\ib@pb+\dp\ib@pb\relax\fi
+  \ib@capbox\ib@ca{\wd\ib@pa}{#1}{#2}%
+  \ib@capbox\ib@cb{\wd\ib@pb}{#1}{#4}%
+  \setbox\ib@flt=\vbox{\ib@abs
+    \setbox\z@=\hbox{\rlap{\vtop{\kern\z@\box\ib@pa}}%
+      \kern\ibpx{\ib@foffset}\vtop{\kern\z@\box\ib@pb}}%
+    \ht\z@=\z@ \dp\z@=\ib@fdim
+    \nointerlineskip\moveright\ib@px\box\z@
+    \nointerlineskip\kern\dimexpr\ibpx{\ib@capbelow}-\ibLead\relax
+    \setbox\z@=\hbox{\rlap{\box\ib@ca}\kern\ibpx{\ib@foffset}\box\ib@cb}%
+    \ht\z@=\z@
+    \nointerlineskip\moveright\ib@px\box\z@}%
+  \ib@place\ib@flt}
+\NewDocumentCommand\ibfigurepair{O{} +m +m +m +m}{%
+  \par\begingroup\ib@figdefaults\setkeys{ibfig}{#1}%
+  \ib@pair{figure}{#2}{#3}{#4}{#5}\ib@floatend}
+\NewDocumentCommand\ibtablepair{O{} +m +m +m +m}{%
+  \par\begingroup\ib@figdefaults\setkeys{ibfig}{#1}%
+  \ib@pair{table}{#2}{#3}{#4}{#5}\ib@floatend}
+
+% ---- M4, M5, M6: hinh ben canh chu (khong ngat trang) ----
+\NewDocumentEnvironment{ibfigureside}{O{} +m +m}
+  {\par\ib@figdefaults\def\ib@fmode{M5}\setkeys{ibfig}{#1}%
+   \def\ib@miv{M4}\def\ib@mv{M5}\def\ib@mvi{M6}%
+   % vat the va chu thich duoi no; mo ta rong thi khong co chu thich
+   \setbox\ib@sobj=\vbox{\hbox{#3}}%
+   \ib@fdim=\wd\ib@sobj
+   \def\ib@desc{#2}%
+   \setbox\ib@side=\vbox{\hsize=\ib@fdim \linewidth=\ib@fdim
+     \@totalleftmargin\z@ \leftskip\z@ \rightskip\z@ \parindent\z@ \parskip\z@
+     \ifx\ib@desc\@empty
+       \hbox{\box\ib@sobj}%
+     \else
+       \def\ib@capwidth{0}% chu thich rong dung bang hinh
+       \edef\ib@capbelow{\fpeval{\ibSideCapGapPx+15}}%
+       \ibWithCaptionBelow{figure}{#2}{\box\ib@sobj}%
+     \fi}%
+   \ifx\ib@fmode\ib@miv
+     \edef\ib@sx{\the\dimexpr-\ibTextOff+\ibpx{\ib@fullin}+\ibpx{\ib@fshift}\relax}%
+     \edef\ib@slskip{\the\dimexpr\ibpx{\ib@fsplit}\relax}\def\ib@srskip{0pt}%
+   \else
+     % trong hop, hinh cach mep khung phai 17 px
+     \ifx\ib@fmode\ib@mvi \edef\ib@fshift{\fpeval{\ib@fshift-\ib@boxfiggap}}\fi
+     \edef\ib@sx{\the\dimexpr\linewidth-\ib@fdim+\ibpx{\ib@fshift}\relax}%
+     \def\ib@slskip{0pt}%
+     \edef\ib@srskip{\the\dimexpr\ib@fdim-\ibpx{\ib@fshift}+\ibpx{\ib@fgap}\relax}%
+   \fi
+   \ib@fneed=\dimexpr\ibLead-\ibpx{\ibSideTopPx}+\ibpx{\ib@fdrop}%
+     +\ht\ib@side+\dp\ib@side\relax
+   \ifdim\prevdepth>-1000pt \ib@fpd=\prevdepth\relax\else\ib@fpd=\z@\fi
+   \setbox\ib@flt=\vbox\bgroup
+     \hbox{}% moc: baseline dong dau = moc + \baselineskip
+     \setbox\z@=\hbox{\rlap{\kern\ib@sx\relax
+       \lower\dimexpr\ibLead-\ibpx{\ibSideTopPx}+\ibpx{\ib@fdrop}\relax
+       \hbox{\vtop{\kern\z@\box\ib@side}}}}%
+     \ht\z@=\z@ \dp\z@=\z@
+     \nointerlineskip\box\z@
+     \prevdepth=\z@
+     \ib@headleft=\ib@slskip\relax \ib@headright=\ib@srskip\relax
+     \advance\leftskip by \ib@slskip\relax
+     \advance\rightskip by \ib@srskip\relax
+     \ignorespaces}
+  {\par
+   \xdef\ib@sidepd{\the\prevdepth}%
+   \egroup
+   \penalty\z@
+   % hinh cao hon chu: phan bu phai nam TRONG cung mot hop. Hinh chi phu len
+   % (cao 0), nen neu phan bu o ngoai thi bo ngat trang khong biet chieu cao
+   % that va khoi tran xuong duoi day trang.
+   \ib@fdim=\dimexpr\ht\ib@flt+\dp\ib@flt\relax
+   \def\ib@spad{0}%
+   \ifdim\ib@fneed>\ib@fdim
+     \def\ib@spad{1}%
+     \setbox\ib@flt=\vbox{\unvbox\ib@flt
+       \kern\dimexpr\ib@fneed-\ib@fdim\relax}%
+   \fi
+   \kern-\ib@fpd
+   \nointerlineskip\box\ib@flt
+   \if1\ib@spad
+     \nobreak
+     \vskip\dimexpr\ibpx{\ib@fafter}-\ibLead\relax
+     \prevdepth=\z@
+     \ibNoIndentNext
+   \else
+     \prevdepth=\ib@sidepd\relax
+   \fi}
+
+% ---- chu thich o le cho vat the nam trong hop (M6) ----
+% KHONG dung zsavepos: noi dung tcolorbox bi pgf doi cho nen vi tri luu SAI.
+% Moi loai hop khai bao \ib@boxorigin = mep trai noi dung hop tinh tu L.
+% Dat o che do doc, ngay TRUOC vat the; khong chiem cho tren dong chay.
+\newcommand\ibmargincaptionhere[2]{%
+  \par
+  % doc TRUOC khi dung hop chu thich (doan ben trong hop se xoa co)
+  \edef\ib@capthis{\ib@capextra}\gdef\ib@capextra{0}%
+  \ib@capbox\ib@cap{\ibpx{\ib@capwidth}}{#1}{#2}%
+  \ifdim\prevdepth>-1000pt \ib@fpd=\prevdepth\relax\else\ib@fpd=\z@\fi
+  \setbox\z@=\hbox{\kern\dimexpr-\ibTextOff+\ibpx{\ib@marginin}%
+    -\ib@boxorigin\relax\vtop{\kern\ibpx{\ib@capthis}\copy\ib@cap}}%
+  \ht\z@=\z@ \dp\z@=\z@
+  \nointerlineskip\moveright\z@\box\z@
+  % chu thich di CUNG vat the ngay sau no, khong duoc o lai trang truoc
+  \nobreak\prevdepth=\ib@fpd}
+
+% ---- vat the gia va chu cai hinh ghep ----
+% \ibPlaceholder{rong px}{cao px}
+\newcommand\ibPlaceholder[2]{%
+  \textcolor{black!14}{\rule{\ibpx{#1}}{\ibpx{#2}}}}
+% \ibpart[mau]{a}{vat the}: nhan a, b o goc tren trai
+\newsavebox\ib@part
+\NewDocumentCommand\ibpart{O{black} m m}{%
+  \setbox\ib@part=\hbox{#3}%
+  \hbox{\rlap{\copy\ib@part}%
+    \rlap{\kern\ibpx{6}\raisebox{\dimexpr\ht\ib@part-\ibpx{22}\relax}%
+      [0pt][0pt]{\color{#1}\ibType{CAP-LABEL}#2}}%
+    \hskip\wd\ib@part
+    \vrule width0pt height\ht\ib@part depth\dp\ib@part}}
+\endinput

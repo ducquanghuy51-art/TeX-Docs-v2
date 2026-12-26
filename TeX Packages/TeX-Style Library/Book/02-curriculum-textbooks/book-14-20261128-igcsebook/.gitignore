@@ -1,0 +1,38 @@
+# Build & temporary LaTeX artifacts
+build/*
+!build/.gitkeep
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.idx
+*.ind
+*.ilg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.nav
+*.snm
+*.vrb
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.stdout
+*.pubanchors
+
+# Raw reference materials (PDFs, scans, external assets)
+raw/*
+!raw/.gitkeep
+Raw/
+
+# Python / OS / Editor caches
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

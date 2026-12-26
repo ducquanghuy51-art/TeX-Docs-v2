@@ -1,0 +1,191 @@
+% Nghiệm thu M5. Chạy trong alevelpm1/ (hai lượt vì ghi chú lề dùng .aux):
+%   latexmk tests/test-m5-boxes.tex
+%   python tests/py/measure_drawings.py m5
+% Trang 1-5 dựng lại các hộp trên trang mẫu; trang 6 trở đi là ca biên.
+\documentclass{alevelpm1}
+\apmsetup{runninghead={Chapter 1: Quadratics}}
+\newcommand\SolT[1]{\text{#1}}
+\begin{document}
+\setcounter{chapter}{1}
+% ------------------------------------------------ Trang 1 (lẻ): Explore, WE 1.1
+\begin{apmexplore}
+\apmpills*{\apmpill*{$2x^2+3x-5=(x-1)(x-2)$}}
+This is Rosa’s solution to the previous equation:
+
+\apmhandrow{Factorise the left-hand side:}{(x-1)(2x+5)}{=(x-1)(x-2)}
+\apmhandrow{Divide both sides by $(x-1)$:}{2x+5}{=x-2}
+\apmhandrow{Rearrange:}{x}{=-7}
+
+Discuss her solution with your classmates and explain why her solution is not
+fully correct.
+
+Now solve the equation correctly.
+\end{apmexplore}
+
+\begin{apmworked}
+Solve:
+
+\makebox[14.3bp][l]{}\makebox[188bp][l]{\apmTYPitem a\apmTYPbodyc\enspace
+  $6x^2+5=17x$}{\apmTYPitem b\apmTYPbodyc\enspace $9x^2-39x-30=0$}
+
+\apmanswer
+\apmsolrow[a]{6x^2+5 &= 17x}{Write in the form $ax^2+bx+c=0$.}
+\apmsolrow{6x^2-17x+5 &= 0}{Factorise.}
+\apmsolrow{(2x-5)(3x-1) &= 0}{Use the fact that if $pq=0$, then $p=0$ or $q=0$.}
+\apmsolrow{2x-5=0\SolT{ or }3x-1 &= 0}{Solve.}
+\apmsolline{x=\apmfrac{5}{2}\quad\SolT{or}\quad x &= \apmfrac{1}{3}}
+\apmsolrow[b]{9x^2-39x-30 &= 0}{Divide both sides by the common factor of 3.}
+\apmsolrow{3x^2-13x-10 &= 0}{Factorise.}
+\apmsolline{(3x+2)(x-5) &= 0}
+\apmsolrow{3x+2=0\SolT{ or }x-5 &= 0}{Solve.}
+\apmsolline{x=-\apmfrac{2}{3}\quad\SolT{or}\quad x &= 5}
+\end{apmworked}
+\clearpage
+% ------------------------------------------------ Trang 2 (chẵn): WE 1.2, 1.3
+\begin{apmworked}[wide, eqat=102.2bp]
+Solve $\apmfrac{21}{2x}-\apmfrac{2}{x+3}=1$.
+
+\apmanswer
+\apmsolrow{\apmfrac{21}{2x}-\apmfrac{2}{x+3} &= 1}{Multiply both sides by $2x(x+3)$.}
+\apmsolrow{21(x+3)-4x &= 2x(x+3)}{Expand brackets and rearrange.}
+\apmsolrow{2x^2-11x-63 &= 0}{Factorise.}
+\apmsolline{(2x+7)(x-9) &= 0}
+\apmsolrow{2x+7=0\SolT{ or }x-9 &= 0}{Solve.}
+\apmsolline{x=-\apmfrac{7}{2}\quad\SolT{or}\quad x &= 9}
+\end{apmworked}
+
+\begin{apmworked}[wide, eqat=102.2bp]
+Solve $\apmfrac{3x^2+26x+35}{x^2+8}=0$.
+
+\apmanswer
+\apmsolrow{\apmfrac{3x^2+26x+35}{x^2+8} &= 0}{Multiply both sides by $x^2+8$.}
+\apmsolrow{3x^2+26x+35 &= 0}{Factorise.}
+\apmsolline{(3x+5)(x+7) &= 0}
+\apmsolrow{3x+5=0\SolT{ or }x+7 &= 0}{Solve.}
+\apmsolline{x=-\apmfrac{5}{3}\quad\SolT{or}\quad x &= -7}
+\end{apmworked}
+\clearpage
+% ------------------------------------- Trang 3 (lẻ): WE 1.4 có hình, Explore 1.2
+\begin{apmworked}[wide]
+\apmboxfigure{\begin{apmfigure}[baseline=(current bounding box.north)]
+  \draw (0,0) rectangle (83.8,32.2);
+  \node[right] at (83.8,16.1) {\textit{x}};
+  \node[below] at (41.9,0) {6\textit{x} -- 7};
+\end{apmfigure}}
+A rectangle has sides of length $x$\,cm and $(6x-7)$\,cm.\\
+The area of the rectangle is 90\,cm$^2$.\\
+Find the lengths of the sides of the rectangle.
+
+\apmanswer
+\apmsolrow{\SolT{Area}=x(6x-7)=6x^2-7x &= 90}{Rearrange.}
+\apmsolrow{6x^2-7x-90 &= 0}{Factorise.}
+\apmsolline{(2x-9)(3x+10) &= 0}
+\apmsolrow{2x-9=0\SolT{ or }3x+10 &= 0}{Solve.}
+\apmsolrow{x=\apmfrac{9}{2}\quad\SolT{or}\quad x &= -\apmfrac{10}{3}}%
+  {Length is a positive quantity, so $x=4\frac12$.}
+\end{apmworked}
+
+\begin{apmexplore}
+\apmpills{\apmpill{\textbf{A}\quad$4^{(2x^2+x-6)}=1$}\hfill
+  \apmpill[COL08]{\textbf{B}\quad$(x^2-3x+1)^6=1$}\hfill
+  \apmpill[COL18]{\textbf{C}\quad$(x^2-3x+1)^{(2x^2+x-6)}=1$}}
+\makebox[16bp][l]{\apmTYPitem 1}Discuss with your classmates how you would solve
+each of these equations.
+
+\makebox[16bp][l]{\apmTYPitem 2}Solve:
+
+\makebox[16bp][l]{}\makebox[138bp][l]{{\apmTYPitem a}\enspace equation \textbf{A}}%
+\makebox[138bp][l]{{\apmTYPitem b}\enspace equation \textbf{B}}%
+{\apmTYPitem c}\enspace equation \textbf{C}
+
+\makebox[16bp][l]{\apmTYPitem 4}Discuss your results.
+\end{apmexplore}%
+\apmtip[-150bp]{Remember to check each of your answers.}
+\clearpage
+% --------------------------------------------- Trang 4 (chẵn): Prerequisite
+\begin{apmprereq}
+\apmprereqrow{IGCSE\apmreg\ / O Level Mathematics}%
+  {Solve quadratic equations by factorising.}%
+  {\apmcellq{1}{Solve:}\apmcellpart{a}{$x^2+x-12=0$}%
+   \apmcellpart{b}{$x^2-6x+9=0$}\apmcellpart{c}{$3x^2-17x-6=0$}}
+\apmprereqrow{IGCSE\apmreg\ / O Level Mathematics}{Solve linear inequalities.}%
+  {\apmcellq{2}{Solve:}\apmcellpart{a}{$5x-8>2$}%
+   \apmcellpart{b}{$3-2x\le7$}}
+\apmprereqrow{IGCSE\apmreg\ / O Level Mathematics}%
+  {Solve simultaneous linear equations.}%
+  {\apmcellq{3}{Solve:}\apmcellpart{a}{$2x+3y=13$}\apmcellpart{}{$7x-5y=-1$}%
+   \apmcellpart{b}{$2x-7y=31$}\apmcellpart{}{$3x+5y=-31$}}
+\apmprereqrow{IGCSE\apmreg\ / O Level Additional Mathematics}%
+  {Carry out simple manipulation of surds.}%
+  {\apmcellq{4}{Simplify:}\apmcellpart{a}{$\sqrt{20}$}%
+   \apmcellpart{b}{$(\sqrt{5})^2$}\apmcellpart[2.8bp]{c}{$\apmfrac{8}{\sqrt{2}}$}}
+\end{apmprereq}
+
+\section*{Why do we study quadratics?}
+At IGCSE / O Level, you will have learnt about straight-line graphs and their
+properties.\apmweblink[150bp]{Try the \textit{Quadratics} resource on the
+Underground Mathematics website.}
+\clearpage
+% ------------------------------------------- Trang 5 (lẻ): Key Point, WE 1.5
+Rearranging these gives the following important results:
+
+\begin{apmkeypoint}
+$x^2+2dx=(x+d)^2-d^2$\quad and\quad $x^2-2dx=(x-d)^2-d^2$
+\end{apmkeypoint}
+
+We can also use an algebraic method for completing the square, as shown in
+Worked example 1.5.
+
+\begin{apmworked}[wide, eqat=97bp]
+Express $2x^2-12x+3$ in the form $p(x-q)^2+r$, where $p$, $q$ and $r$ are
+constants to be found.
+
+\apmanswer
+\apmsolline{2x^2-12x+3 &= p(x-q)^2+r}
+\begin{apmsoltext}Expanding the brackets and simplifying gives:\end{apmsoltext}
+\apmsolline{2x^2-12x+3 &= px^2-2pqx+pq^2+r}
+\begin{apmsoltext}Comparing coefficients of $x^2$, coefficients of $x$ and the
+constant gives\end{apmsoltext}
+\begin{apmsoltext}
+\kern19.8bp$2=p$\apmeqlabel{1}\kern46bp$-12=-2pq$\apmeqlabel{2}\kern46bp
+$3=pq^2+r$\apmeqlabel[25bp]{3}
+\end{apmsoltext}
+\begin{apmsoltext}Substituting $p=2$ in equation \apmeqnum{2} gives
+$q=3$\end{apmsoltext}
+\end{apmworked}
+\clearpage
+% ------------------------- Trang 6, 7 (chẵn rồi lẻ): hai ghi chú xếp chồng
+First paragraph of an even page with two stacked notes.%
+\apmtip{Check that your answers satisfy the original equation.}%
+\apmweblink{Try the \textit{Factorisable quadratics} resource on the
+Underground Mathematics website.}
+\clearpage
+First paragraph of an odd page with two stacked notes.%
+\apmtip{Check that your answers satisfy the original equation.}%
+\apmweblink{Try the \textit{Factorisable quadratics} resource on the
+Underground Mathematics website.}
+\clearpage
+% ------------------------------- Trang 8, 9: Key Point không đủ chỗ ở đáy trang
+\noindent FILLTOP\par\vskip 625bp
+\noindent FILLBOTTOM\par
+\begin{apmkeypoint}
+$x^2+2dx=(x+d)^2-d^2$
+\end{apmkeypoint}
+After the moved key point.
+\clearpage
+% ------------------------------------ Trang 10: ghi chú vượt đáy -> APM-W03
+\noindent Top.\par\vskip 625bp
+\noindent A paragraph near the bottom.\apmtip{This note is anchored so low that
+it would pass the bottom of the text area, so the class moves it up.}
+\clearpage
+% --------------------------------------- Trang 11: bộ đếm reset, APM-W10
+\setcounter{chapter}{2}
+\setcounter{apmexplore}{0}\setcounter{apmworked}{0}\setcounter{apmkeypoint}{0}
+\begin{apmworked}
+\apmsolrow{y &= 1}{This comment is deliberately long so that it needs more than
+three lines inside the comment column, which has a fixed width of two hundred
+and ten points; the box grows instead of cutting the text off, and the class
+issues the warning for a long comment so that the author can shorten it.}
+\apmsolrow{y &= 2}{Short.}
+\end{apmworked}
+\end{document}

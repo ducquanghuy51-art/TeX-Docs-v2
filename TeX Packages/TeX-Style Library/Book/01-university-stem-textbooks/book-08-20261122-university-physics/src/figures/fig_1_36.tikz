@@ -1,0 +1,14 @@
+% Figure 1.36 — crimson force vectors on a body at O (45.0 deg between two forces). Width 54 mm.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \useasboundingbox (0,0) rectangle (54,40);
+  \fill[PTMagenta] (20,20) circle (2);             % body
+  \node[labelsans, anchor=north] at (20,15) {\PTSetSizeTikz body};
+  \draw[vred] (20,20) -- ($(20,20)+(0:24mm)$);     % F1 along +x
+  \draw[vred] (20,20) -- ($(20,20)+(45:24mm)$);    % F2 at 45 deg
+  \draw[vred] (20,20) -- ($(20,20)+(180:14mm)$);   % F3 opposing
+  \draw[angarc] ($(20,20)+(0:12mm)$) arc (0:45:12mm);
+  \node[labelsans] at ($(20,20)+(22:16mm)$) {\PTSetSizeTikz $45.0^\circ$};
+  \node[labelsans, anchor=south] at ($(20,20)+(0:25mm)$) {\PTSetSizeTikz $\vec F_1$};
+  \node[labelsans, anchor=west] at ($(20,20)+(45:25mm)$) {\PTSetSizeTikz $\vec F_2$};
+  \node[labelsans, anchor=east] at ($(20,20)+(180:15mm)$) {\PTSetSizeTikz $\vec F_3$};
+\end{tikzpicture}%

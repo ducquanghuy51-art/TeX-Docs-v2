@@ -1,0 +1,19 @@
+%% Full-feature demonstration of the calcet class.  Build with:  powershell -File build.ps1
+%% All text is written for this demo; names of people in the front matter are invented.
+\documentclass{calcet}
+\newcommand\dd{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+\frontmatter
+\pagenumbering{roman}
+\input{parts/front}
+\tableofcontents
+
+\mainmatter
+\setcounter{chapter}{0}% the class counts from 0; the next \chapter is therefore Chapter 1
+\input{parts/chapter1}
+\input{parts/chapter2}
+
+\appendix
+\input{parts/appendix}
+\end{document}

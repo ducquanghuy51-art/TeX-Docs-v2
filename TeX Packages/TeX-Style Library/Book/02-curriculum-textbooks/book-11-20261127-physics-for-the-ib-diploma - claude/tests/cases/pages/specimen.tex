@@ -1,0 +1,28 @@
+% Nap thu moi token TYP-*, chu ky mau va draftgrid
+\documentclass[draftgrid]{ib-physics}
+\makeatletter
+\newcommand\spec[1]{%
+  \par\noindent{\ibType{#1}%
+  \ifdim\f@size pt>30pt TYP-#1\else TYP-#1: Measure 0123456789 fi fl\fi
+  \strut}\par}
+\makeatother
+\begin{document}
+\ibSetChapterColors{3}
+\pagecolor{black!8}% de thay chu trang
+\spec{TOC-TITLE}\spec{TOC-L1}\spec{TOC-CH}\spec{TOC-SEC}\spec{TOC-PG}\spec{TOC-PG1}
+\spec{TOC-NOTE}\spec{TAB}\spec{HDR}\spec{HDR-FOLIO}\spec{URL}\spec{BODY}\spec{BODY-IT}
+\spec{BODY-KEY}\spec{KEYTERM}\spec{CH-NUM}\spec{CH}\spec{SEC}\spec{SEC-SUB}\spec{H-FM}
+\spec{H-NAME}\spec{H4}\spec{H-NOS}\spec{MARGIN-LABEL}\spec{ESS-LABEL}\spec{ESS-BODY}
+\spec{BOX}\spec{BOX-IT}\spec{TAB-BODY}\spec{TAB-HEAD}\spec{CAP-LABEL}\spec{CAP-DESC}
+\newpage
+\spec{WE-LABEL}\spec{TOK-TITLE}\spec{TOK-SUB}\spec{PANEL-LABEL}\spec{PANEL-TITLE}
+\spec{EXAM-TITLE}\spec{EXAM-SUB}\spec{EXAM-BODY}\spec{EXAM-LABEL}\spec{EXAM-TAB}
+\spec{CREDIT}\spec{BM-TITLE}\spec{ANS-CH}\spec{ANS-PAPER}\spec{ANS-BODY}\spec{REF-BODY}
+\spec{GL-TERM}\spec{GL-LEVEL}\spec{GL-LETTER}\spec{IDX}\spec{IDX-LETTER}\spec{BM-SUB}
+\par\vskip\ibbp{12}
+\ibType{BODY}\noindent Tracking: {\ibtrack{-20}tight sample line} / normal sample line /
+{\ibtrack{20}loose sample line}\par
+\noindent Cycle:
+\newcount\ibn \ibn=1
+\loop{\color{\ibCycle{\the\ibn}}\rule{8bp}{8bp}}\ \ifnum\ibn<17 \advance\ibn1 \repeat
+\end{document}

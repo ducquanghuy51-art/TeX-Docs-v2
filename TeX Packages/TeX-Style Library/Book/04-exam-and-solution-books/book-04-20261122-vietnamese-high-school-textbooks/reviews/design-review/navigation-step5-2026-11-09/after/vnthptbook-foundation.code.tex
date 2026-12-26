@@ -1,0 +1,296 @@
+% vnthptbook 3.1 — foundation
+\IfEqCase{\vnthpt@mathfont}{{auto}{}{legacy}{}}[\PackageError{vnthptbook}{Invalid mathfont option}{Use mathfont=auto or mathfont=legacy.}]
+\newif\ifvnthpt@student
+\newif\ifvnthpt@teacher
+\newif\ifvnthpt@keyonly
+\IfEqCase{\vnthpt@mode}{%
+  {student}{\vnthpt@studenttrue}%
+  {teacher}{\vnthpt@teachertrue}%
+  {keyonly}{\vnthpt@keyonlytrue}%
+}[\PackageError{vnthptbook}%
+   {Giá trị mode=\vnthpt@mode\space không hợp lệ}%
+   {Chỉ chấp nhận mode=student, mode=teacher hoặc mode=keyonly.}]
+\ifPDFTeX
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage[T5]{fontenc}
+  \RequirePackage{lmodern}
+\else
+  \RequirePackage{fontspec}
+  \ifvnthpt@autofont
+    \IfFontExistsTF{Latin Modern Roman}{\setmainfont{Latin Modern Roman}}{}
+    \IfFontExistsTF{Latin Modern Sans}{\setsansfont{Latin Modern Sans}}{}
+    \IfFontExistsTF{Latin Modern Mono}{\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}{}
+  \fi
+\fi
+\RequirePackage{fix-cm}
+\RequirePackage{amsmath,amssymb,mathtools}
+\ExplSyntaxOn
+\cs_new_protected:Npn \vnthptUMCompatibilityInfo
+ {
+  \msg_redirect_name:nnn {unicode-math}{mathtools-colon}{info}
+  \msg_redirect_name:nnn {unicode-math}{mathtools-overbracket}{info}
+ }
+\ExplSyntaxOff
+% 2.5: mathematical typography and explicit semantic break controls.
+\ifPDFTeX\else
+ \ifdefstring{\vnthpt@mathfont}{auto}{%
+  \IfFontExistsTF{Latin Modern Math}{%
+   % Explicit compatibility policy: keep the mathtools colon and bracket family.
+   \let\vnthpt@dblcolon\dblcolon\let\vnthpt@coloneqq\coloneqq
+   \let\vnthpt@Coloneqq\Coloneqq\let\vnthpt@eqqcolon\eqqcolon
+   \vnthptUMCompatibilityInfo
+   \RequirePackage[math-style=TeX,bold-style=TeX]{unicode-math}%
+   \AtBeginDocument{\let\dblcolon\vnthpt@dblcolon\let\coloneqq\vnthpt@coloneqq
+    \let\Coloneqq\vnthpt@Coloneqq\let\eqqcolon\vnthpt@eqqcolon}%
+   \setmathfont{Latin Modern Math}%
+  }{\PackageWarning{vnthptbook}{Latin Modern Math unavailable; keeping legacy math fonts}}%
+ }{}%
+\fi
+\DeclarePairedDelimiter\vnabs{\lvert}{\rvert}
+\DeclarePairedDelimiter\vnnorm{\lVert}{\rVert}
+\DeclarePairedDelimiter\vnparen{(}{)}
+\DeclarePairedDelimiter\vnbracket{[}{]}
+\newcommand\vninlinefrac[2]{\tfrac{#1}{#2}}
+\newcommand\vndiff{\mathop{}\!\mathrm{d}}
+\newcommand\vnmathconditions[1]{\quad\text{#1}}
+% Short argument blocks are author-marked; no measuring / replaying their content.
+\newenvironment{argumentblock}{\par\begin{samepage}%
+ \predisplaypenalty=10000\postdisplaypenalty=10000\relax
+}{\par\end{samepage}}
+\NewDocumentCommand\conclusion{+m}{%
+ \par\nopagebreak[4]\begingroup\interlinepenalty=10000\noindent#1\par\endgroup}
+\newcommand\vnthpt@semanticparagraphs{%
+ \clubpenalties 3 10000 10000 0\relax
+ \widowpenalties 3 10000 10000 0\relax
+ \displaywidowpenalty=10000\relax
+ \predisplaypenalty=10000\relax
+ \postdisplaypenalty=6000\relax}
+\thinmuskip=3mu plus .5mu minus .5mu
+\medmuskip=4mu plus 1mu minus 1mu
+\thickmuskip=5mu plus 1.5mu minus 1mu
+\mathsurround=0pt
+
+\RequirePackage{graphicx}
+\RequirePackage{tabularx,booktabs}
+\PassOptionsToPackage{dvipsnames,svgnames,table}{xcolor}
+\RequirePackage{xcolor}
+\ifvnthpt@print\selectcolormodel{gray}\fi
+\IfEqCase{\vnthpt@paper}{%
+  {19x27}{%
+    \edef\vnthpt@geomopts{paperwidth=19cm,paperheight=27cm,%
+      inner=2.0cm,outer=1.8cm,top=2.5cm,bottom=2.6cm,%
+      bindingoffset=\vnthpt@bindingoffset,%
+      headheight=18pt,headsep=0.6cm,footskip=1.1cm,heightrounded}}%
+  {a4}{%
+    \edef\vnthpt@geomopts{a4paper,%
+      inner=2.3cm,outer=2.0cm,top=2.7cm,bottom=2.8cm,%
+      bindingoffset=\vnthpt@bindingoffset,%
+      headheight=18pt,headsep=0.7cm,footskip=1.2cm,heightrounded}}%
+}[\PackageError{vnthptbook}%
+   {Giá trị paper=\vnthpt@paper\space không hợp lệ}%
+   {Chỉ chấp nhận paper=19x27 hoặc paper=a4.}]
+\ifvnthpt@print\else
+ \ifdefstring{\vnthpt@paper}{a4}{\edef\vnthpt@geomopts{a4paper,inner=22mm,outer=22mm,top=25mm,bottom=25mm,bindingoffset=\vnthpt@bindingoffset,headheight=18pt,headsep=6mm,footskip=11mm,heightrounded}}%
+ {\edef\vnthpt@geomopts{paperwidth=19cm,paperheight=27cm,inner=20mm,outer=20mm,top=23mm,bottom=23mm,bindingoffset=\vnthpt@bindingoffset,headheight=18pt,headsep=6mm,footskip=11mm,heightrounded}}
+\fi
+\ifdefstring{\vnthpt@sides}{one}{\edef\vnthpt@geomopts{\vnthpt@geomopts,twoside=false}}{\edef\vnthpt@geomopts{\vnthpt@geomopts,twoside=true}}
+\expandafter\RequirePackage\expandafter[\vnthpt@geomopts]{geometry}
+\linespread{1.075}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.25}
+% Multiline displays break only at an explicit author-selected \displaybreak.
+\interdisplaylinepenalty=10000
+\AtBeginDocument{%
+  \g@addto@macro\normalsize{%
+    \vnthpt@displayspacing}%
+  \normalsize\setlength\jot{\vnthpt@unit}}
+\ifvnthpt@dispmath
+  \everymath\expandafter{\the\everymath\displaystyle}
+\fi
+\RequirePackage{tikz}
+\usetikzlibrary{calc,positioning,shapes.geometric,arrows.meta,backgrounds}
+\RequirePackage[skins,breakable]{tcolorbox}
+\RequirePackage{needspace}
+\RequirePackage{microtype}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{environ}
+\renewcommand{\partname}{PHẦN}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\thepart}{\partname~\arabic{part}}
+% 2.4: shared typographic roles, spacing scale and stroke weights.
+\newlength\vnthpt@unit
+\newlength\vnthpt@hairline
+\newlength\vnthpt@rule
+\newlength\vnthpt@emphasis
+\setlength\vnthpt@unit{4pt}
+\setlength\vnthpt@hairline{.3pt}
+\setlength\vnthpt@rule{.45pt}
+\setlength\vnthpt@emphasis{2pt}
+% Shared, live spacing roles. Physical cover/worksheet dimensions stay separate.
+\newcommand\vnthpt@spaceinline{.5\vnthpt@unit}
+\newcommand\vnthpt@spacelabel{.75\vnthpt@unit}
+\newcommand\vnthpt@spacerelated{\vnthpt@unit}
+\newcommand\vnthpt@spaceblockbefore{2\vnthpt@unit}
+\newcommand\vnthpt@spaceblockafter{\vnthpt@unit}
+\newcommand\vnthpt@spacesectionbefore{3\vnthpt@unit}
+\newcommand\vnthpt@spacesectionafter{2\vnthpt@unit}
+% Start just this paragraph without stacking parskip on an explicit role gap;
+% subsequent paragraphs retain the selected body/solution paragraph spacing.
+\newcommand\vnthpt@supportparagraph{%
+ \begingroup\setlength\parskip{0pt}\noindent\endgroup}
+\newcommand\vnthpt@parspace{.75\vnthpt@unit plus .25\vnthpt@unit minus .125\vnthpt@unit}
+\newcommand\vnthpt@solparspace{.5\vnthpt@unit plus .125\vnthpt@unit minus .125\vnthpt@unit}
+\newif\ifvnthpt@insolutions
+\newcommand\vnthpt@displayspacing{%
+ \abovedisplayskip=2\vnthpt@unit plus .5\vnthpt@unit minus .5\vnthpt@unit\relax
+ % The following line continues the argument in a worked solution.
+ \ifvnthpt@insolutions
+  \belowdisplayskip=1.75\vnthpt@unit plus .5\vnthpt@unit minus .5\vnthpt@unit\relax
+ \else
+  \belowdisplayskip=2\vnthpt@unit plus .5\vnthpt@unit minus .5\vnthpt@unit\relax
+ \fi
+ \abovedisplayshortskip=1\vnthpt@unit plus .25\vnthpt@unit\relax
+ \belowdisplayshortskip=1.5\vnthpt@unit plus .5\vnthpt@unit minus .25\vnthpt@unit\relax}
+\newcommand\vnthpt@applyspacing{%
+ \ifvnthpt@insolutions\setlength\parskip{\vnthpt@solparspace}%
+ \else\setlength\parskip{\vnthpt@parspace}\fi
+ \setlength\jot{\vnthpt@unit}\vnthpt@displayspacing}
+\vnthpt@applyspacing
+\newcommand\vnthpt@density{balanced}
+\newcommand\vnthpt@qspace{2\vnthpt@unit}
+\newcommand\vnthpt@solspace{\vnthpt@unit}
+\newif\ifvnthpt@flowsections\vnthpt@flowsectionsfalse
+\newif\ifvnthpt@scnotes
+\vnthpt@scnotestrue
+\newcommand\vnthptsetup[1]{\pgfqkeys{/vnthpt/layout}{#1}\vnthpt@validateconfig}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+
+\newcommand{\vnthpt@deftheme}[4]{%
+  \definecolor{maincolor}{HTML}{#1}%
+  \definecolor{subcolor}{HTML}{#2}%
+  \definecolor{bglight}{HTML}{#3}%
+  \definecolor{accentcolor}{HTML}{#4}}
+\newcommand{\vnthptsettheme}[1]{%
+  \edef\vnthpt@theme{#1}%
+  \IfEqCase{#1}{%
+    {ocean}{\vnthpt@deftheme{183D50}{456B79}{F3F6F7}{AA793E}}%
+    {crimson}{\vnthpt@deftheme{7F1D2D}{B34A5C}{FAECEE}{C9A227}}%
+    {forest}{\vnthpt@deftheme{1B5E3B}{4E9F6E}{E8F4EC}{D9962B}}%
+    {monochrome}{\vnthpt@deftheme{1A1A1A}{5C5C5C}{EFEFEF}{8C8C8C}}%
+  }[\PackageError{vnthptbook}{Theme `#1' không hợp lệ}%
+    {Chỉ chấp nhận ocean, crimson, forest hoặc monochrome.}]%
+  \ifvnthpt@print\vnthpt@deftheme{101010}{333333}{FFFFFF}{333333}\fi
+  \ifcsdef{vnthpt@supportpalette}{\vnthpt@supportpalette}{}% 
+}
+\vnthptsettheme{\vnthpt@theme}
+\newcommand{\vnthpt@booktitle}{Tuyển tập Đề thi THPT Quốc gia Việt Nam}
+\newcommand{\vnthpt@booksubtitle}{}
+\newcommand{\vnthpt@bookyear}{}
+\newcommand{\SetBookTitle}[1]{\renewcommand{\vnthpt@booktitle}{#1}\hypersetup{pdftitle={#1}}}
+\newcommand{\SetBookSubtitle}[1]{\renewcommand{\vnthpt@booksubtitle}{#1}}
+\newcommand{\SetBookYear}[1]{\renewcommand{\vnthpt@bookyear}{#1}}
+\newcommand{\vnthptbooktitle}{\vnthpt@booktitle}
+\newcommand{\vnthptbooksubtitle}{\vnthpt@booksubtitle}
+\newcommand{\vnthptbookyear}{\vnthpt@bookyear}
+\newcommand{\vnthptimminiratio}{0.36}
+\newlength{\vnthptimminigap}
+\setlength{\vnthptimminigap}{1.2em}
+\newlength{\vnthpt@wfig}
+\newlength{\vnthpt@wtxt}
+\newsavebox{\vnthpt@figbox}
+\newcommand{\immini}[3][\vnthptimminiratio]{%
+\ifvnthpt@accessible\par #2\par\noindent #3\par\else 
+  \par\nobreak\addvspace{3pt}%
+  \begingroup
+    \setlength{\vnthpt@wfig}{#1\linewidth}%
+    \setlength{\vnthpt@wtxt}{\dimexpr\linewidth-\vnthpt@wfig-\vnthptimminigap\relax}%
+    \savebox{\vnthpt@figbox}{#3}%
+    \ifdim\wd\vnthpt@figbox>\vnthpt@wfig
+      \savebox{\vnthpt@figbox}{%
+        \resizebox{\vnthpt@wfig}{!}{\usebox{\vnthpt@figbox}}}%
+    \fi
+    \noindent
+    \begin{minipage}[t]{\vnthpt@wtxt}
+      \setlength{\parindent}{0pt}%
+      #2\par
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{\vnthpt@wfig}
+      \centering
+      \raisebox{\dimexpr\ht\strutbox-\height\relax}{\usebox{\vnthpt@figbox}}%
+    \end{minipage}%
+    \par
+  \endgroup
+  \addvspace{3pt}\fi}
+\newcommand{\vnthpt@partdesc}{}
+\newcommand{\partdescription}[1]{\gdef\vnthpt@partdesc{#1}}
+\newlength{\vnthpt@partw}
+\newcommand{\vnthpt@partlabel}[1]{\ifblank{#1}{}{\partname~#1}}
+
+\newcommand{\vnthpt@partpage@num}[1]{%
+  \edef\vnthpt@tmpnum{\two@digits{\value{part}}}%
+  \expandafter\vnthpt@partpage\expandafter{\vnthpt@tmpnum}{#1}}
+\newcommand{\vnthpt@partpage@star}[1]{\vnthpt@partpage{}{#1}}
+\titleformat{\part}[block]{\normalfont}{}{0pt}{\vnthpt@partpage@num}
+\titleformat{name=\part,numberless}[block]{\normalfont}{}{0pt}{\vnthpt@partpage@star}
+\titlespacing*{\part}{0pt}{0pt}{0pt}
+\providecommand{\partmark}[1]{\markboth{#1}{}}
+
+\newcommand{\vnthpt@hdfont}{\vnthpt@fontmeta}
+
+\newcommand{\vnthptsetexam}[2]{\markright{\vnthpt@exammark{#1}{#2}}}
+\newcommand{\vnthptclearexam}{\markright{}}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand\headrule{\ifdim\headrulewidth>0pt\ifvnthpt@print {\color{black!50}\hrule height\vnthpt@hairline width\headwidth\vskip-\vnthpt@hairline}\else {\color{maincolor!40}\hrule height \vnthpt@hairline width\headwidth\vskip-\vnthpt@hairline}\fi\fi}
+
+
+\AtBeginDocument{\pagestyle{vnthpt}}
+\newcommand{\vnthptmarkexamprob}[1]{\phantomsection\label{exam:prob:#1}}
+\newcommand{\vnthptmarkexamsol}[1]{\phantomsection\label{exam:sol:#1}}
+\newcommand{\vnthpt@sollabel}{\ifvnthpt@keyonly Đáp án\else Giải\fi}
+
+\newlength{\vnthpt@tocbw}
+\setlength{\vnthpt@tocbw}{5.6cm}
+
+\providecommand*{\toclevel@vnthptexam}{0}
+\providecommand*{\ttll@vnthptexam}{0}
+
+\titlecontents{part}[0pt]
+  {\addvspace{16pt}\sffamily\bfseries\large\color{maincolor}}
+  {\thecontentslabel\quad}{}
+  {\hfill\contentspage}
+  [{\color{accentcolor}\titlerule[0.8pt]}\addvspace{3pt}]
+\titlecontents{vnthptexam}[0pt]
+  {\addvspace{4pt}}
+  {}{}{}
+\renewcommand\tableofcontents{%
+  \cleardoublepage\SetBookNavigation{\contentsname}
+  \phantomsection
+  \pdfbookmark[-1]{\contentsname}{vnthpt.toc}\vnthpt@navtarget{vnthpt.toc}\thispagestyle{plain}%
+  \markboth{\contentsname}{\contentsname}%
+  {\noindent\sffamily\bfseries\fontsize{24}{28}\selectfont\color{maincolor}%
+   \contentsname\par\vspace{4pt}%
+   \noindent{\color{accentcolor}\rule{3cm}{2.5pt}}%
+   {\color{subcolor}\rule{\dimexpr\linewidth-3cm\relax}{0.5pt}}\par
+   \vspace{1.0cm}}%
+  \@starttoc{toc}}
+\RequirePackage[unicode,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
+\hypersetup{%
+  colorlinks=true,
+  linkcolor=maincolor,
+  urlcolor=subcolor,
+  citecolor=maincolor,
+  pdftitle={\vnthpt@booktitle},
+  pdfcreator={vnthptbook.sty}}
+\ifvnthpt@print
+  \hypersetup{hidelinks}
+\fi
+\newcommand\vnthptexamend{\vnthpt@omr@atend\vnthpt@sc@maybeprint}

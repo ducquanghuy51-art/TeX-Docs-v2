@@ -1,0 +1,13 @@
+%EXPECT: IMMINI-TALL
+%FLAGS: noerror
+%% Khoi smimmini cao hon mot trang: canh bao va xep tiep thay vi mat noi dung
+\documentclass{article}
+\usepackage{vnsolmanual}
+\begin{document}
+\smheader{101}{Test}{x}{}
+\smimmini[0.40]{%
+  \rule{0pt}{30cm} cot trai%
+}{%
+  hinh ve%
+}
+\end{document}

@@ -1,0 +1,457 @@
+%% calcet-tokens.sty -- L0 SSOT. Every colour, size and typographic spec lives ONLY here.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-tokens}[2026/11/26 v0.1.0 calcet tokens (M1)]
+\RequirePackage{xcolor}   % options (cmyk|rgb, table) were passed by calcet.cls
+
+%% Tokens are stored as global macros \calcet@tok@<key> / \calcet@stat@<key> (robust and fully expandable).
+\makeatletter
+%% \calcetset{key}{value}{status}   status: exact | estimated | hypothesis | user |
+%%                                  calibrated (tuned by measurement until the output matches an exact spec value)
+\gdef\calcet@toklist{}   % every key once, in definition order (printed by the draft option)
+\newcommand\calcetset[3]{%
+  \ifcsname calcet@tok@#1\endcsname\else\g@addto@macro\calcet@toklist{\calcet@tokrow{#1}}\fi
+  \expandafter\gdef\csname calcet@tok@#1\endcsname{#2}%
+  \expandafter\gdef\csname calcet@stat@#1\endcsname{#3}}
+\newcommand\calcettok[1]{\csname calcet@tok@#1\endcsname}
+\newcommand\calcetstatus[1]{\csname calcet@stat@#1\endcsname}
+\newcommand\calcettokcheck[1]{%
+  \ifcsname calcet@tok@#1\endcsname\else
+    \PackageError{calcet-tokens}{Token `#1' is not defined}{Add it to calcet-tokens.sty (SSOT).}\fi}
+%% \calcetsetup{key=value,...}  (user override of any token; status becomes `user')
+\ExplSyntaxOn
+\cs_new_protected:Npn \__calcet_setup_kv:nn #1 #2 { \calcetset {#1} {#2} { user } }
+\NewDocumentCommand \calcetsetup { m }
+  { \keyval_parse:NNn \use_none:n \__calcet_setup_kv:nn {#1} }
+\ExplSyntaxOff
+\makeatother
+
+%% ===================== COLOURS  (M2 colours; CMYK exact, HEX only sampled) =====================
+%% \calcetdefcolor{ID}{name}{model}{values}{status}  ->  colour `calcet-<name>'
+\newcommand\calcetdefcolor[5]{%
+  \definecolor{calcet-#2}{#3}{#4}%
+  \calcetset{#1/#3}{#4}{#5}\calcetset{#1/name}{calcet-#2}{#5}}
+\calcetdefcolor{COL-01}{red}{cmyk}{0,0.9,0.9,0.3}{exact}          % ~#B1221F
+\calcetdefcolor{COL-02}{blue}{cmyk}{1,0.4,0,0}{exact}             % ~#127BCA
+\calcetdefcolor{COL-03}{teal}{cmyk}{1,0,0.3,0}{exact}             % ~#00ABBF
+\calcetdefcolor{COL-04}{black}{cmyk}{0,0,0,1}{exact}              % ~#231F20 (ADR-06: single black)
+\colorlet{calcet-gray0}{calcet-black}\calcetset{COL-05/alias}{COL-04}{exact}  % COL-05 = alias
+\calcetdefcolor{COL-06}{white}{gray}{1}{exact}
+\calcetdefcolor{COL-07}{tealgreen}{cmyk}{0.7,0,0.3,0}{exact}      % ~#4DC3BB
+\calcetdefcolor{COL-08}{paleyellow}{cmyk}{0,0.02,0.15,0}{exact}   % #FFF8D7
+\calcetdefcolor{COL-09}{gray30}{cmyk}{0,0,0,0.3}{exact}           % ~#BDBCBC
+\calcetdefcolor{COL-10}{curve}{cmyk}{0.7,0.2,0,0}{exact}
+\calcetdefcolor{COL-11}{secant}{cmyk}{0.3,0.7,0,0}{exact}
+\calcetdefcolor{COL-12}{guide}{cmyk}{0,0.8,0.6,0}{exact}
+\definecolor{calcet-guidealt}{cmyk}{0.05,0.8,0.6,0}\calcetset{COL-12/alt}{0.05,0.8,0.6,0}{exact}
+\calcetdefcolor{COL-13}{area}{cmyk}{0.1,0,0,0.1}{exact}           % ~#CFE8F2
+\calcetdefcolor{COL-14}{tablehead}{cmyk}{0.2,0.08,0,0}{exact}
+\calcetdefcolor{COL-15}{techyellow}{cmyk}{0,0,0.2,0}{exact}       % ~#FFFCCC
+\calcetdefcolor{COL-16}{lightgreen}{cmyk}{0.1,0,0.1,0}{exact}     % ~#E6F6E5
+\calcetdefcolor{COL-17}{k40}{cmyk}{0,0,0,0.4}{exact}
+\calcetdefcolor{COL-18}{k50}{cmyk}{0,0,0,0.5}{exact}
+\calcetdefcolor{COL-19}{lightteal}{cmyk}{0.5,0,0.15,0}{exact}
+\calcetdefcolor{COL-20}{iconyellow}{cmyk}{0,0.1,0.3,0}{exact}
+\calcetdefcolor{COL-21}{iconblue}{cmyk}{0.2,0,0.1,0}{exact}
+\calcetdefcolor{COL-22}{orange}{cmyk}{0.1,0.5,1,0}{exact}         % ~#E08417
+\calcetdefcolor{COL-23}{lightred}{cmyk}{0,0.45,0.45,0.15}{exact}
+
+%% screen mode: RGB from the HEX values sampled in the spec (ADR-22).  Print keeps the CMYK above untouched.
+%% Colours without a sampled HEX keep xcolor's automatic conversion.  COL-14 is left out: its HEX belongs to the
+%% CMYK value the spec later replaced.
+\makeatletter
+\newcommand\calcetscreencolor[3]{% ID, name, HEX
+  \calcetset{#1/hex}{#3}{estimated}%
+  \ifdefstring\calcet@opt@mode{screen}{\definecolor{calcet-#2}{HTML}{#3}}{}}
+\calcetscreencolor{COL-01}{red}{B1221F}      \calcetscreencolor{COL-02}{blue}{127BCA}
+\calcetscreencolor{COL-03}{teal}{00ABBF}     \calcetscreencolor{COL-04}{black}{231F20}
+\calcetscreencolor{COL-07}{tealgreen}{4DC3BB}\calcetscreencolor{COL-08}{paleyellow}{FFF8D7}
+\calcetscreencolor{COL-09}{gray30}{BDBCBC}   \calcetscreencolor{COL-13}{area}{CFE8F2}
+\calcetscreencolor{COL-15}{techyellow}{FFFCCC}\calcetscreencolor{COL-16}{lightgreen}{E6F6E5}
+\calcetscreencolor{COL-22}{orange}{E08417}
+\colorlet{calcet-gray0}{calcet-black}        % keep the COL-05 alias on the same ink in both modes
+\makeatother
+
+%% ===================== UNITS & SIZE LADDER (GR-02, GR-22) =====================
+\calcetset{GR-02/pt-per-bp}{1.00375}{exact}      % 1 bp = 1.00375 TeX pt (spec convention)
+\calcetset{GR-22/body}{10/12}{exact}             % TYP-BODY
+\calcetset{GR-22/exercise}{9.5/11.5}{exact}      % true pitch 11.45 -> token below
+\calcetset{GR-22/exercise-pitch}{11.45}{exact}
+\calcetset{GR-22/biography}{9/10.95}{exact}
+\calcetset{GR-22/remark}{8/10}{exact}
+\calcetset{GR-22/techmastery}{7/10}{exact}
+
+%% ===================== FONT SET-UP TOKENS (ADR-02/03/04/05) =====================
+\calcetset{FONT/serif-name}{TeX Gyre Termes}{exact}
+\calcetset{FONT/sans-libre-reg}{Fira Sans}{estimated}
+\calcetset{FONT/sans-libre-light}{Fira Sans Light}{estimated}
+\calcetset{FONT/sans-libre-med}{Fira Sans Medium}{estimated}
+\calcetset{FONT/sans-libre-bold}{Fira Sans Bold}{estimated}      % bound by name: the automatic bold differs between machines
+\calcetset{FONT/icon-name}{TeX Gyre Heros}{exact}                % ADR-05: the "C" of the CAS icon
+\calcetset{FONT/sans-licensed}{Formata}{exact}
+\calcetset{FONT/sans-scale}{1.06}{estimated}      % calibrated against spec samples (WL-08)
+\calcetset{FONT/cal-tol}{3}{estimated}           % % tolerance on width samples (ADR-03)
+\calcetset{FONT/math-termes}{TeX Gyre Termes Math}{estimated}
+\calcetset{FONT/math-stix}{STIX Two Math}{estimated}
+\calcetset{FONT/math-fallback}{Latin Modern Math}{estimated}
+%% width samples from the SCL (bp): ID/face/size/text/expected
+\calcetset{CAL-1/typ}{OPEN}{exact}   \calcetset{CAL-1/text}{CONTENTS}{exact}                  \calcetset{CAL-1/bp}{130.6}{exact}
+\calcetset{CAL-2/typ}{OPEN}{exact}   \calcetset{CAL-2/text}{BEFORE CALCULUS}{exact}           \calcetset{CAL-2/bp}{232.1}{exact}
+\calcetset{CAL-3/typ}{SEC}{exact}    \calcetset{CAL-3/text}{FUNCTIONS}{exact}                 \calcetset{CAL-3/bp}{73.5}{exact}
+\calcetset{CAL-4/typ}{SUBSEC}{exact} \calcetset{CAL-4/text}{DEFINITION OF A FUNCTION}{exact}  \calcetset{CAL-4/bp}{125.3}{exact}
+\calcetset{CAL-5/typ}{TOCAPP}{exact} \calcetset{CAL-5/text}{APPENDICES}{exact}                \calcetset{CAL-5/bp}{71.3}{exact}
+\calcetset{CAL-6/typ}{TOCAPP}{exact} \calcetset{CAL-6/text}{TRIGONOMETRY REVIEW}{exact}       \calcetset{CAL-6/bp}{137.5}{exact}
+
+%% ===================== TYPOGRAPHY SPECS  TYP-*  =====================
+%% \calcetdeftyp{ID}{face}{size pt}{lead pt}{colour}{status}
+%% faces: serif serifit serifbf serifbi | sansreg sanslight sansmed sansbold sansit
+\newcommand\calcetdeftyp[6]{%
+  \calcetset{TYP-#1/face}{#2}{#6}\calcetset{TYP-#1/size}{#3}{#6}%
+  \calcetset{TYP-#1/lead}{#4}{#6}\calcetset{TYP-#1/color}{#5}{#6}}
+% body family (Times -> TeX Gyre Termes)
+\calcetdeftyp{BODY}{serif}{10}{12}{calcet-black}{exact}
+\calcetdeftyp{IT}{serifit}{10}{12}{calcet-black}{exact}
+\calcetdeftyp{BF}{serifbf}{10}{12}{calcet-black}{exact}
+\calcetdeftyp{BI}{serifbi}{10}{12}{calcet-black}{exact}
+\calcetdeftyp{BI12}{serifbi}{12}{14.4}{calcet-black}{hypothesis}   % WL-06
+\calcetdeftyp{BUL}{serif}{12}{12}{calcet-black}{exact}
+\calcetdeftyp{LIST}{serif}{8.532}{11.041}{calcet-black}{exact}   % 8.5/11 bp
+\calcetdeftyp{INTRO}{serifit}{10}{12}{calcet-black}{exact}
+\calcetdeftyp{MNOTE}{serifit}{9}{12}{calcet-black}{exact}
+\calcetdeftyp{CAPT}{serif}{6}{7.2}{calcet-black}{exact}
+\calcetdeftyp{DEFLBL}{serifbf}{10}{12}{calcet-blue}{exact}         % label word: \calcetscbf (ADR-02)
+\calcetdeftyp{FIGCAP}{serifbf}{8}{9.6}{calcet-black}{exact}
+\calcetdeftyp{FIGLBL}{serifit}{7.5}{8}{calcet-black}{exact}
+\calcetdeftyp{FIGSANS}{sansmed}{7.5}{8.5}{calcet-black}{exact}   % ADR-05: TradeGothic 7.5 -> sans medium
+\calcetdeftyp{SOL}{serifbi}{11}{13.2}{calcet-red}{exact}
+\calcetdeftyp{SOLPAREN}{serifbf}{11}{13.2}{calcet-red}{exact}   % TYP-SOL: upright parentheses
+\calcetdeftyp{TBLCAP}{serifbf}{9}{10.8}{calcet-black}{exact}
+\calcetdeftyp{TBL}{serif}{9}{12}{calcet-black}{exact}
+\calcetdeftyp{MCAPT}{serifit}{8}{9.5}{calcet-black}{estimated}
+\calcetdeftyp{EQN}{serif}{10}{12}{calcet-black}{exact}
+\calcetdeftyp{EQNRM}{serif}{8.03}{10}{calcet-black}{exact}      % equation number inside a remark: 8 bp
+\calcetdeftyp{EXBODY}{serif}{9.5}{11.493}{calcet-black}{exact}   % lead 11.45 bp
+\calcetdeftyp{EXNUM}{serifbf}{9.5}{11.493}{calcet-black}{exact}
+\calcetdeftyp{EXPART}{serif}{9.5}{11.493}{calcet-black}{exact}
+\calcetdeftyp{ANS}{serif}{9.5}{11.493}{calcet-black}{exact}
+\calcetdeftyp{ANSNUM}{serifbf}{9.5}{11.493}{calcet-blue}{exact}
+\calcetdeftyp{BIO}{serif}{9}{10.991}{calcet-black}{exact}   % lead 10.95 bp
+\calcetdeftyp{BIOCRED}{serif}{6}{7.2}{calcet-black}{exact}
+\calcetdeftyp{ANNOT}{serifit}{7}{8.4}{calcet-black}{estimated}     % ADR-04: math label refined in M6
+\calcetdeftyp{MATH}{serifit}{10}{12}{calcet-black}{exact}
+\calcetdeftyp{ENDMARK}{sansreg}{8}{8}{calcet-lightteal}{exact}      % glyph drawn in TikZ (ADR-05)
+% sans family (Formata -> Fira Sans, ADR-03)
+\calcetdeftyp{OPEN}{sansreg}{27}{32.4}{calcet-blue}{exact}
+\calcetdeftyp{SEC}{sansmed}{13.5}{16.2}{calcet-blue}{exact}
+\calcetdeftyp{SUBH}{sansmed}{10.5}{12.6}{calcet-blue}{estimated}
+\calcetdeftyp{RUNIN}{sansmed}{11}{13.2}{calcet-teal}{exact}
+\calcetdeftyp{SUBSEC}{sansmed}{9.5}{11.4}{calcet-blue}{exact}
+\calcetdeftyp{CHNUM}{sanslight}{60}{60}{calcet-white}{exact}
+\calcetdeftyp{SECNUM}{sansmed}{11}{13.2}{calcet-white}{exact}
+\calcetdeftyp{SUMM}{sansreg}{8}{12}{calcet-black}{exact}
+\calcetdeftyp{HEAD}{sansbold}{9}{11}{calcet-black}{exact}
+\calcetdeftyp{RUNHEAD}{sansmed}{9}{11}{calcet-black}{exact}
+\calcetdeftyp{FOLIO}{sansbold}{9}{11}{calcet-black}{exact}         % main matter; front matter: FOLIOF
+\calcetdeftyp{FOLIOF}{sansmed}{9}{11}{calcet-black}{exact}
+\calcetdeftyp{TOCCH}{sansmed}{12}{14}{calcet-blue}{exact}
+\calcetdeftyp{TOCCHNUM}{sansmed}{14}{14}{calcet-white}{exact}
+\calcetdeftyp{TOCCHPG}{sansmed}{11}{13.2}{calcet-black}{exact}
+\calcetdeftyp{TOCSEC}{sansreg}{10}{13.95}{calcet-black}{exact}
+\calcetdeftyp{TOCSECNUM}{sansmed}{10}{13.95}{calcet-red}{exact}
+\calcetdeftyp{TOCSECPG}{sansmed}{9}{13.95}{calcet-black}{exact}
+\calcetdeftyp{TOCAPP}{sansmed}{12}{14}{calcet-blue}{exact}
+\calcetdeftyp{TOCAPPLTR}{sansmed}{12}{14}{calcet-red}{exact}
+\calcetdeftyp{TOCLT}{sanslight}{12}{14}{calcet-red}{exact}
+\calcetdeftyp{TOCBLK}{sansmed}{12}{14}{calcet-black}{exact}
+\calcetdeftyp{TOCDESC}{sansreg}{10}{12}{calcet-black}{exact}
+\calcetdeftyp{EXLBL}{sansmed}{10}{12}{calcet-red}{exact}
+\calcetdeftyp{MBOX}{sansreg}{7}{10}{calcet-black}{exact}
+\calcetdeftyp{TMHEAD}{sansbold}{7.5}{9}{calcet-blue}{exact}
+\calcetdeftyp{QCHEAD}{sansmed}{10}{12}{calcet-blue}{exact}
+\calcetdeftyp{EXSETHEAD}{sansmed}{10}{12}{calcet-teal}{exact}
+\calcetdeftyp{EXRANGE}{sansmed}{9}{11}{calcet-teal}{exact}
+\calcetdeftyp{EXLEGEND}{sansreg}{8}{9.6}{calcet-teal}{exact}   % BUG-16: icon legend of a block heading
+\calcetdeftyp{EXNOTE}{sansreg}{8}{9.6}{calcet-blue}{exact}     % BUG-15: "(See page N for answers.)"
+\calcetdeftyp{WRITING}{sansmed}{9}{11}{calcet-teal}{exact}
+\calcetdeftyp{FOCUSLBL}{sansbold}{7.5}{9}{calcet-white}{estimated}  % letter-spaced (M7)
+\calcetdeftyp{SIDEBAR}{sansreg}{8}{10}{calcet-black}{exact}
+
+%% ===================== M2: GEOMETRY  GEO-01..07  (all dims end in `bp') =====================
+\calcetset{GEO-01/paper-w}{612bp}{exact}      \calcetset{GEO-01/paper-h}{738bp}{exact}
+\calcetset{GEO-02/block-width}{502.2bp}{exact}    % text block incl. left zone (verso 47.1 -> 549.3)
+\calcetset{GEO-02/block-left-recto}{63.3bp}{exact}\calcetset{GEO-02/block-left-verso}{47.1bp}{exact}
+\calcetset{GEO-02/shift}{16.1bp}{exact}
+\calcetset{GEO-03/col-width}{358.7bp}{exact}      % main column
+\calcetset{GEO-03/col0-recto}{206.7bp}{exact}     \calcetset{GEO-03/col0-verso}{190.6bp}{exact}
+\calcetset{GEO-03/margin-width}{131.9bp}{estimated}
+\calcetset{GEO-03/gap-margin}{11.5bp}{exact}      % ADR-09: 11.5 / 12.0 / 23.9 stay separate
+\calcetset{GEO-04/header-baseline}{42.9bp}{exact}
+\calcetset{GEO-04/first-baseline}{67.0bp}{exact}
+\calcetset{GEO-04/last-baseline}{694.0bp}{estimated}   % ADR-08
+\calcetset{GEO-04/topskip}{10bp}{estimated}
+\calcetset{GEO-04/textheight}{637bp}{estimated}        % ADR-08 (amended): last baseline 694.0 = text bottom (maxdepth absorbs descender); 639 bp was the box incl. descender
+\calcetset{GEO-04/textheight-trim}{0bp}{estimated}     % calibration, +-2 bp
+\calcetset{GEO-04/footer-baseline-front}{719.0bp}{exact}   % CMP-03a
+\calcetset{GEO-04/footer-baseline-chapter}{709.8bp}{exact} % CMP-03b
+\calcetset{GEO-04/headheight}{12bp}{estimated}
+\calcetset{GEO-04/head-corr}{0bp}{estimated}           % header baseline calibration
+\calcetset{GEO-04/foot-corr}{0bp}{estimated}           % footer baseline calibration
+\calcetset{GEO-04/head-gap}{10bp}{exact}               % folio <-> title (CMP-02/24)
+\calcetset{GEO-05a/toc-line-right}{565.4bp}{hypothesis}  % ADR-24: TOC lines run to the block edge (recto; WL-16)
+\calcetset{GEO-05b/hang}{11.9bp}{exact}                % ADR-24
+\calcetset{GEO-06/col-width}{239.2bp}{exact}           \calcetset{GEO-06/gap-exercise}{23.9bp}{exact}
+\calcetset{GEO-07/width}{502.2bp}{exact}\calcetset{GEO-07/height}{188.4bp}{exact}
+\calcetset{GEO-07/pad}{6bp}{exact}\calcetset{GEO-07/gap-bio}{12bp}{exact}
+%% ===================== M2: PARAGRAPH & SPACING  GR-07 =====================
+\calcetset{GR-07/parindent}{11.4bp}{estimated}
+\calcetset{GR-07/parskip}{0pt}{exact}
+\calcetset{GR-07/runin-before}{12pt}{exact}
+\calcetset{GR-07/topsep}{12pt}{exact}   \calcetset{GR-07/itemsep}{3pt}{exact}
+%% ===================== M2: STROKES  STR-01..05, STR-17 =====================
+\calcetset{STR-01/thickness}{1bp}{exact}
+\calcetset{STR-01/x0}{-13bp}{exact}      \calcetset{STR-01/x1}{649bp}{exact}      % ADR-07
+\calcetset{STR-05/thickness}{1bp}{exact} \calcetset{STR-05/length}{484.2bp}{exact}
+\calcetset{STR-05/left-offset}{47.8bp}{exact}                                     % x0 = col0 - 47.8
+\calcetset{STR-03/size}{23.9bp}{exact}
+\calcetset{STR-17/size}{5.8bp}{exact}
+\calcetset{GR-16/layers}{1 redbar,2 chapterrule,3 redblock,4 yellowbox,5 sectionrule+square,6 photo}{exact}
+\calcetset{GRID/step}{36bp}{estimated}   % debug grid
+
+%% STR-04 crop marks, only with trim=crop (ADR-10): the sheet is 720 x 846, the trim box sits 54 inside it
+%% a margin item stays on the page of its call if at least this much of what followed the call is on that page
+\calcetset{MB/follow-tol}{2bp}{hypothesis}
+\calcetset{STR-04/stock-w}{720bp}{exact}\calcetset{STR-04/stock-h}{846bp}{exact}\calcetset{STR-04/margin}{54bp}{exact}
+\calcetset{STR-04/unit}{1bp}{exact}\calcetset{STR-04/thickness}{0.398bp}{exact}\calcetset{STR-04/length}{18}{exact}\calcetset{STR-04/offset}{17.3}{exact}
+
+%% ===================== M3: CHAPTER OPENER (CMP-17/18/19, STR-02/10/11, GR-14/16) =====================
+\calcetset{STR-10/x0}{600.4bp}{exact}\calcetset{STR-10/x1}{648.2bp}{exact}
+\calcetset{STR-10/y0}{-18.6bp}{exact}\calcetset{STR-10/y1}{755.4bp}{exact}
+\calcetset{STR-02/w}{71.7bp}{exact}\calcetset{STR-02/h}{107.6bp}{exact}
+\calcetset{STR-02/chapter-dx}{59.8bp}{estimated}   % ADR-21: anchor = col0 + 59.8 (WL-23)
+\calcetset{STR-02/chapter-y0}{-11.7bp}{exact}\calcetset{STR-02/front-y0}{-10.7bp}{exact}
+\calcetset{STR-11/y0}{251.3bp}{exact}\calcetset{STR-11/x1}{649.1bp}{exact}
+\calcetset{CH/rule-y}{83.7bp}{exact}\calcetset{CH/num-baseline}{78.0bp}{exact}
+\calcetset{CH/name-baseline}{126.9bp}{exact}\calcetset{CH/name-dx}{-1.5bp}{exact}
+\calcetset{CH/front-name-baseline}{128.8bp}{exact}
+\calcetset{CH/image-y0}{50.0bp}{exact}\calcetset{CH/image-w}{192bp}{exact}\calcetset{CH/image-h}{180bp}{exact}
+\calcetset{CH/credit-baseline}{238.1bp}{exact}\calcetset{CH/credit-dx}{-0.2bp}{exact}
+\calcetset{CH/note-baseline}{270.0bp}{estimated}
+\calcetset{CH/summ-pad-left}{12bp}{exact}\calcetset{CH/summ-first}{18.3bp}{exact}
+\calcetset{CH/summ-last}{12bp}{exact}\calcetset{CH/summ-pad-right}{12bp}{estimated}
+\calcetset{CH/first-section-baseline}{436.5bp}{exact}   % opener: first heading baseline
+\calcetset{CH/summ-clear}{12bp}{hypothesis}              % BUG-51: free space above the first section square
+\calcetset{CH/first-section-max}{640bp}{hypothesis}       % lower than this, the first section takes the next page
+\calcetset{HEAD/num-pad}{2bp}{hypothesis}                 % BUG-38: least free space beside a number in its box
+\calcetset{CH/front-first-baseline}{179.0bp}{exact}      % CMP-04: first body line
+\calcetset{URL/slash-mu}{1.5mu}{estimated}              % P1 layer 4 item 6: "a small space" on both sides
+\calcetset{SUPP/parskip}{6bp}{exact}                    % GR-07: Supplements pages, 18.0 between paragraphs
+\calcetset{OPEN/pitch}{32.4pt}{exact}                    % ADR-13: 27 x 1.2, the TYP-OPEN lead
+%% ===================== M3: HEADINGS (CMP-05/21/22, STR-07/09, GR-15) =====================
+\calcetset{SEC/before}{39bp}{exact}                 % baseline->baseline from previous text (38.7-39.8)
+\calcetset{SEC/after-text}{29.9bp}{exact}           % before bullet / run-in / default
+\calcetset{SEC/after-intro}{23.9bp}{exact}          % before \sectionintro
+\calcetset{SEC/rule-dy}{5.5bp}{exact}               % rule below baseline
+\calcetset{SEC/square-top}{14bp}{exact}             % square top above baseline (436.5-422.5)
+\calcetset{SEC/title-dx}{29.8bp}{exact}             % 93.1 - 63.3
+\calcetset{SEC/flow-left}{240bp}{estimated}         % flow rules overshoot trim (invisible); ADR-07
+\calcetset{SEC/flow-right}{460bp}{estimated}
+\calcetset{STR-07/thickness}{1bp}{exact}\calcetset{STR-07/dy}{8.5bp}{exact}
+\calcetset{STR-09/size}{7bp}{exact}
+\calcetset{SUBSEC/before}{30bp}{estimated}          % mid-page (P4); ADR-13
+\calcetset{SUBSEC/after-rule}{24.4bp}{exact}
+\calcetset{CMP-09/before}{12bp}{estimated}
+%% ===================== M3: LISTS / FRONT MATTER (CMP-07/08/10/11) =====================
+\calcetset{CMP-07/leftmargin}{12bp}{estimated}      \calcetset{CMP-07/leftmargin-2col}{13.2bp}{exact}
+\calcetset{CMP-07/col-gap}{12bp}{hypothesis}   % LEAD-04: least room left of the second column
+\calcetset{CMP-07/col2-dx}{153.7bp}{exact}\calcetset{CMP-07/before-intro}{12pt}{exact}
+\calcetset{CMP-08/col-sep}{11.5bp}{estimated}
+\calcetset{CMP-08/rule-dy}{5.5bp}{exact}\calcetset{CMP-08/hang}{11.9bp}{exact}
+\calcetset{CMP-10/before}{27.5bp}{estimated}
+
+%% ===================== M4: TOC (CMP-12..16, GR-12/13, WL-15..18) =====================
+\calcetset{TOC/sq-dx}{35.9bp}{exact}             % square left = col0 - 35.9 (170.8 recto / 154.8 verso)
+\calcetset{TOC/sq-up}{2.4bp}{exact}              % square top above rule (R-2.4)
+\calcetset{TOC/title-dy}{14.9bp}{exact}          % chapter baseline = R + 14.9
+\calcetset{TOC/num-dy}{14.4bp}{exact}            % number baseline = title - 0.5
+\calcetset{TOC/ch-lead}{14bp}{exact}
+\calcetset{TOC/pg-gap-ch}{9.95bp}{exact}
+\calcetset{TOC/glue}{23bp plus 4bp minus 2.5bp}{hypothesis}   % GR-13 / WL-17
+\calcetset{TOC/first-sec-extra}{0.95bp}{exact}   % chapter baseline -> first section 14.9
+\calcetset{TOC/sec-lead}{11.955bp}{exact}        % second-line pitch 11.9-12.0
+\calcetset{TOC/sec-gap}{1.995bp}{exact}          % 13.95 - 11.955
+\calcetset{TOC/sec-num-comp}{2bp}{estimated}   % Fira digits narrower than Formata (title x spec 228.5 vs 226.5); 0bp with fonts=licensed
+\calcetset{TOC/sec-num-gap}{7.7bp}{exact}\calcetset{TOC/sec-pg-gap}{7bp}{exact}
+\calcetset{TOC/app-dx}{18bp}{exact}              % title x = col0 + 18.0 (224.7)
+\calcetset{TOC/app-lead}{13.9bp}{exact}\calcetset{TOC/app-gap}{7bp}{exact}   % pitch 20.9
+\calcetset{TOC/app-pg-gap}{8.4bp}{exact}\calcetset{TOC/lt-pg-gap}{10bp}{exact}
+\calcetset{TOC/back-extra}{10bp}{exact}          % D -> Answers 30.9 = 20.9 + 10
+\calcetset{TOC/desc-first}{14.9bp}{exact}\calcetset{TOC/desc-lead}{12bp}{exact}
+\calcetset{TOC/apphead-gap}{3.1bp}{exact}      % "APPENDICES" -> item A: 17.0 between baselines
+\calcetset{TOC/web-after-back}{8.6bp}{exact}   % "INDEX" -> web block title: 46.5
+\calcetset{TOC/desc-after-gap}{2.4bp}{exact}   % last description line -> first web item: 16.3
+\calcetset{TOC/top-rule-dy}{4.3bp}{exact}        % first row on a continued page: rule 62.7 (first baseline 67.0)
+\calcetset{TOC/first-rule-y}{227.5bp}{exact}     % first rule on the opening page
+\calcetset{TOC/desc-overrun}{18.5bp}{exact}  % ADR M4: only the web URL line may overrun, by this much
+\calcetset{TOC/appendix-need}{150bp}{hypothesis} % WL-18 \needspace
+\calcetset{ICON/size}{23.9bp}{exact}\calcetset{ICON/sunrise-w}{24.7bp}{exact}
+
+%% ===================== M5: BOXES (CMP-23/27/31/32/42/43; STR-08/16/19/26/27/28) =====================
+\calcetset{DEF/before}{12.6bp}{exact}\calcetset{DEF/after}{30bp}{exact}
+\calcetset{DEF/pad-left}{7bp}{exact}\calcetset{DEF/pad-right}{7bp}{estimated}
+\calcetset{DEF/num-gap}{10bp}{exact}\calcetset{DEF/lbl-gap}{10bp}{exact}
+\calcetset{DEF/first-baseline}{13.2bp}{exact}\calcetset{DEF/last-baseline}{8.4bp}{estimated}
+\calcetset{DEF/disp-clear}{2bp}{hypothesis}          % least space under a deep formula that ends a box
+\calcetset{DEF/strut-h}{8.4bp}{estimated}\calcetset{DEF/strut-d}{3bp}{estimated}
+\calcetset{STR-08/thickness}{1bp}{exact}
+\calcetset{EX/rule-w}{0.5bp}{exact}\calcetset{EX/rule-dy}{12.2bp}{exact}
+\calcetset{EX/tri}{5.8bp}{exact}\calcetset{EX/tri-gap}{5.6bp}{exact}\calcetset{EX/lbl-gap}{10bp}{exact}
+\calcetset{EX/sol-skip}{12pt}{exact}\calcetset{EX/end-gap}{6bp}{exact}
+\calcetset{EX/before}{34.2bp}{exact}                 % text baseline -> label baseline (spec part 6, B.4)
+\calcetset{EX/after-box}{37.53bp}{estimated}          % keeps the distance frame -> label of before Batch 9 (25.55)
+\calcetset{EX/after}{24bp}{estimated}
+\calcetset{MB/w}{131.5bp}{exact}\calcetset{MB/bar}{1.99bp}{exact}\calcetset{MB/bar-gap}{2.05bp}{exact}
+\calcetset{MB/pad-left}{5.9bp}{exact}\calcetset{MB/pad-right}{5.9bp}{estimated}
+\calcetset{MB/first-baseline}{11.5bp}{exact}\calcetset{MB/last-baseline}{6.5bp}{estimated}
+\calcetset{MB/stack-gap}{12bp}{estimated}\calcetset{MB/bottom}{694bp}{exact}
+\calcetset{TM/title-dy}{5.5bp}{exact}
+\calcetset{RM/bar}{1.99bp}{exact}\calcetset{RM/bar-dx}{8bp}{estimated}   % borderline offset (edge-based): bar centre = col0 - 7.0 (spec 183.6 verso)
+\calcetset{RM/gap}{6bp}{exact}
+\calcetset{RM/up}{6.4bp}{exact}\calcetset{RM/down}{0.1bp}{exact}\calcetset{RM/after}{22.7bp}{exact}
+\calcetset{BIO/pad}{6bp}{exact}\calcetset{BIO/sep}{12bp}{exact}\calcetset{BIO/pad-top}{7.4bp}{estimated}\calcetset{BIO/pad-bottom}{6.8bp}{estimated}   % total 188.4 for 16 lines (spec)
+\calcetset{BIO/img-w}{48bp}{exact}\calcetset{BIO/img-h}{60.3bp}{exact}\calcetset{BIO/img-hang}{11.9bp}{exact}
+\calcetset{BIO/img-top}{9.9bp}{exact}\calcetset{BIO/wrap-indent}{35.9bp}{exact}\calcetset{BIO/wrap-lines}{6}{exact}
+\calcetset{STR-27/thickness}{1bp}{exact}
+\calcetset{BIO/before}{12bp}{estimated}\calcetset{BIO/after}{12bp}{estimated}
+
+%% ===================== M6: MATH / FLOATS / GRAPHICS (CMP-25..30,33,41; STR-12..15,18,23,24,30) =====================
+\calcetset{STR-30/frac-rule}{0.43bp}{exact}
+\calcetset{MATH/sub}{6.6}{exact}\calcetset{MATH/subsub}{6}{exact}
+%% math inside `remark' (pt): 8.5 bp text math (spec part 6, B.1); script sizes have no sample
+\calcetset{MATH/rm-text}{8.53}{exact}\calcetset{MATH/rm-sub}{6}{hypothesis}\calcetset{MATH/rm-subsub}{5}{hypothesis}
+\calcetset{RM/lead}{10pt}{exact}\calcetset{RM/disp-above}{5.6bp}{calibrated}\calcetset{RM/disp-below}{5.7bp}{calibrated}
+\calcetset{DISP/above}{7.36bp}{calibrated}\calcetset{DISP/below}{7.46bp}{calibrated}
+\calcetset{DISP/above-short}{-4.8bp}{calibrated}\calcetset{DISP/below-short}{7.46bp}{calibrated}
+\calcetset{DISP/jot}{5.9bp}{estimated}
+\calcetset{ANN/dy1}{15.2bp}{exact}\calcetset{ANN/dy2}{17.9bp}{exact}
+%% room under the label that brings the next line to ANN/dy2: TeX adds different glue there in the two cases
+\calcetset{ANN/below}{2.5bp}{calibrated}        % in an alignment (next row)
+\calcetset{ANN/below-text}{1.2bp}{calibrated}   % single display (next line of text)
+\calcetset{STR-14/thickness}{0.5bp}{exact}\calcetset{TBL/row}{17.2bp}{exact}\calcetset{TBL/row-open}{12bp}{exact}
+\calcetset{TBL/cap-gap}{5.9bp}{calibrated}\calcetset{TBL/before}{30bp}{estimated}\calcetset{TBL/after}{24bp}{estimated}
+\calcetset{TBL/block-w}{500.2bp}{exact}\calcetset{TBL/block-dx}{1.6bp}{estimated}\calcetset{TBL/open-rule}{0.5bp}{exact}\calcetset{TBL/vdots-pitch}{6bp}{exact}
+%% tables and figures of exercises (spec part 5 B.3, part 7 B.1; ADR-16)
+\calcetset{TBL/row-ex}{18.25bp}{exact}\calcetset{TBL/ex-first}{26.8bp}{exact}\calcetset{TBL/ex-colsep}{3pt}{hypothesis}
+\calcetset{TBL/ex-before}{24bp}{hypothesis}\calcetset{TBL/ex-after}{18bp}{hypothesis}
+\calcetset{FIG/cap-slack}{0.1bp}{estimated}\calcetset{GFX/label-sep}{0.5bp}{estimated}
+\calcetset{STR-15/head-l}{4bp}{estimated}\calcetset{STR-15/head-w}{3bp}{estimated}
+\calcetset{FIG/ex-dx}{19.4bp}{exact}\calcetset{FIG/side-gap}{14bp}{exact}\calcetset{FIG/side-min}{36bp}{hypothesis}
+\calcetset{FONT/axis-name}{TeX Gyre Schola}{exact}
+\calcetset{FIG/tri}{5.8bp}{exact}\calcetset{FIG/tri-gap}{1.7bp}{exact}\calcetset{FIG/cap-dy}{8bp}{estimated}
+\calcetset{FIG/before}{24bp}{estimated}\calcetset{FIG/after}{24bp}{estimated}
+\calcetset{MF/w}{131.9bp}{exact}\calcetset{MF/h}{109.8bp}{exact}\calcetset{MF/credit-dy}{8.1bp}{exact}
+\calcetset{MF/cap-dy}{11bp}{exact}\calcetset{MF/cap-lead}{9.5bp}{exact}
+\calcetset{STR-12/thickness}{0.5bp}{exact}\calcetset{STR-13/thickness}{1.12bp}{exact}\calcetset{STR-13/dot}{3bp}{exact}
+\calcetset{STR-15/thickness}{0.6bp}{exact}\calcetset{STR-18/thickness}{0.75bp}{exact}
+\calcetset{STR-23/step-ex}{6.78bp}{exact}\calcetset{STR-23/step-fig}{14.84bp}{exact}\calcetset{STR-23/thickness}{0.5bp}{exact}
+\calcetset{STR-24/w}{8.8bp}{exact}\calcetset{STR-24/h}{9bp}{exact}\calcetset{STR-24/line}{0.5bp}{exact}
+
+%% design values moved out of calcet-primitives (BUG-27)
+\calcetset{GR-02/bp}{1bp}{exact}   % the coordinate unit of every page picture
+\calcetset{GRID/line}{0.25bp}{estimated}   % debug grid
+\calcetset{GRID/line-strong}{0.5bp}{estimated}
+%% design values moved out of calcet-hierarchy (BUG-27)
+\calcetset{CMP-06/runin-gap}{10bp}{estimated}   % run-in head -> text
+%% design values moved out of calcet-layout (BUG-27)
+\calcetset{GR-07/emergency}{3em}{estimated}   % emergency stretch
+%% design values moved out of calcet-opener (BUG-27)
+\calcetset{CH/placeholder-line}{0.5bp}{estimated}   % border of the picture placeholder
+%% design values moved out of calcet-graphics (BUG-27)
+\calcetset{STR-12/head-l}{3bp}{estimated}   % axis arrow head
+\calcetset{STR-12/head-w}{2.4bp}{estimated}
+\calcetset{GFX/secant-w}{0.75bp}{estimated}
+\calcetset{STR-15/dash-on}{2.5bp}{estimated}
+\calcetset{STR-15/dash-off}{1.8bp}{estimated}
+\calcetset{GFX/dot-line}{0.3bp}{estimated}
+\calcetset{STR-23/frame-w}{0.5bp}{estimated}
+%% design values moved out of calcet-floats (BUG-27)
+\calcetset{FIG/sub-gap}{4bp}{estimated}   % sub-figure -> its letter
+%% design values moved out of calcet-boxes (BUG-27)
+\calcetset{EX/rule-extra}{0.1bp}{estimated}   % the hair line runs this much past the label
+\calcetset{BIO/credit-up}{3bp}{estimated}   % photo credit above the lower edge
+%% design values moved out of calcet-exercises (BUG-27)
+\calcetset{XS/blank-dp}{0.25bp}{estimated}   % the blank sits this much below the baseline
+\calcetset{XS/endmark}{5.2bp}{estimated}   % side of the square that ends a group description
+\calcetset{XS/check-w}{15.4bp}{estimated}   % width of the drawn check mark
+\calcetset{XS/rag-stretch}{60bp}{estimated}   % right stretch of a ragged exercise column
+\calcetset{XS/fig-need}{90bp}{estimated}   % room asked before a figure of a split exercise
+\calcetset{XS/part-gap}{4bp}{estimated}   % sub-part letter -> text
+\calcetset{XS/fig-gap}{4bp}{estimated}   % space around an exercise figure
+\calcetset{XS/ans-num-gap}{3bp}{estimated}   % answer number -> answer
+%% ===================== M7: EXERCISES (CMP-34..40,44,45; STR-20,21,22,25,29; GEO-06; GR-19,25) =====================
+\calcetset{GEO-06/col-sep}{23.9bp}{exact}
+\calcetset{STR-20/thickness}{1.99bp}{exact}\calcetset{STR-20/dy}{7bp}{exact}
+\calcetset{XS/before}{26bp}{exact}
+%% BUG-30: centre of the STR-20 rule -> first baseline under it, per block (spec part 5 / 7)
+\calcetset{XS/first-qc}{19.0bp}{exact}\calcetset{XS/first-set}{18.2bp}{exact}\calcetset{XS/first-review}{18.9bp}{exact}
+%% BUG-24: lists inside an exercise block (no sample in the spec)
+\calcetset{XS/list-label}{6bp}{hypothesis}\calcetset{XS/enum-label}{13bp}{hypothesis}\calcetset{XS/list-sep}{4bp}{hypothesis}
+\calcetset{XS/num-right}{11.8bp}{exact}\calcetset{XS/text-x}{16.7bp}{exact}\calcetset{XS/ex-gap}{2bp}{exact}
+\calcetset{XS/part-col2}{113bp}{exact}\calcetset{XS/part-pitch}{15bp}{exact}\calcetset{XS/roman-x}{21.7bp}{exact}
+\calcetset{XS/blank}{35.9bp}{exact}\calcetset{XS/blank-th}{0.5bp}{exact}
+\calcetset{XS/grp-gap}{5bp}{exact}\calcetset{XS/grp-end}{8bp}{exact}\calcetset{XS/grp-after}{15bp}{exact}   % baseline to baseline
+\calcetset{XS/tech-hang}{3.9bp}{exact}
+\calcetset{XS/legend-gap}{20.3bp}{exact}\calcetset{XS/legend-lbl}{3.9bp}{exact}\calcetset{XS/legend-gap2}{14.4bp}{exact}
+\calcetset{XS/ans-gap}{11.9bp}{exact}\calcetset{XS/ans-before}{36.2bp plus 32bp}{exact}
+\calcetset{XS/ex-top}{2bp}{exact}\calcetset{XS/qc-chk}{19bp}{exact}\calcetset{XS/qc-gap}{16bp}{exact}\calcetset{XS/qc-note}{15bp}{exact}
+\calcetset{FOC/bar-w}{99.6bp}{exact}\calcetset{FOC/bar-h}{12.95bp}{exact}\calcetset{FOC/pad}{7bp}{exact}
+\calcetset{FOC/top}{15bp}{estimated}\calcetset{FOC/bottom}{7.3bp}{exact}\calcetset{FOC/rule}{0.5bp}{exact}   % FOC/top: unused since ADR-37
+\calcetset{FOC/before}{36.2bp}{exact}      % previous baseline -> top rule (p.79)
+\calcetset{FOC/first}{22.9bp}{exact}       % top rule -> first baseline
+\calcetset{FOC/after}{19.4bp}{exact}       % bottom rule -> next baseline
+\calcetset{FOC/pad-right}{7bp}{estimated}  % text ends 6.7 inside the rule on p.79
+\calcetset{FOC/frame-dx}{0.2bp}{exact}     % STR-21: x 63.5 against column edge 63.3
+\calcetset{FOC/frame-w}{238.6bp}{exact}
+\calcetset{FOC/col-top}{60.5bp}{exact}     % side rules in a column continued on a new page
+\calcetset{FOC/col-bottom}{696bp}{estimated} % side rules leaving a full (not last) page
+\calcetset{FOC/lbl-up}{4bp}{exact}         % label baseline above the bar bottom
+\calcetset{GEO-06/col-pitch}{263.05bp}{exact} % column 2 - column 1
+\calcetset{FOC/bar-dy}{2.3bp}{exact}\calcetset{FOC/lbl-x}{4.7bp}{exact}\calcetset{FOC/space}{12bp}{estimated}
+\calcetset{MC/band-x0}{-16.6bp}{exact}\calcetset{MC/band-x1}{631.4bp}{exact}\calcetset{MC/band-top}{79.9bp}{exact}
+%% MC/band-h is the height of the spec SAMPLE: reference only since ADR-17 (the band follows its content)
+\calcetset{MC/band-h}{392.6bp}{exact}\calcetset{MC/rule-y}{76bp}{exact}\calcetset{MC/first}{15bp}{exact}\calcetset{MC/last}{12.2bp}{exact}
+\calcetset{MC/head-baseline}{69bp}{estimated}
+%% Making Connections band (BUG-10, ADR-17)
+\calcetset{MC/next-top}{52bp}{hypothesis}    % WL-49: band top on a continuation page (first baseline 67 - 15)
+\calcetset{MC/full-bottom}{706.2bp}{hypothesis} % WL-49: band bottom on a page that is left full (694 + 12.2)
+%% block flow (BUG-02/03)
+\calcetset{XS/head-need}{80bp}{estimated}      % room for gap + heading + first lines, else the heading moves on
+\calcetset{XS/ans-need}{60bp}{estimated}       % same for the one-line answers block
+\calcetset{XS/col-need}{24bp}{estimated}       % two body lines: minimum room multicols asks for
+\calcetset{XS/set-before}{26bp}{estimated}     % mid-page Exercise Set: no sample in the spec
+\calcetset{XS/review-before}{35.4bp}{exact}    % answers line -> Chapter Review heading (spec part 7, B.3)
+%% ===================== PUBLISHED BUT NOT READ BY ANY MODULE (BUG-27) =====================
+%% Kept (frozen names).  Their status says so; changing one of them has no effect on the output.
+\makeatletter
+\newcommand\calcetreferenceonly[1]{\@for\calcet@k:=#1\do{%
+  \expandafter\xdef\csname calcet@stat@\calcet@k\endcsname{\csname calcet@stat@\calcet@k\endcsname, reference-only}}}
+%% width samples of the spec: the values that calibration with \calcetmeasure compares against (ADR-03)
+\calcetreferenceonly{CAL-1/typ,CAL-1/text,CAL-1/bp,CAL-2/typ,CAL-2/text,CAL-2/bp,CAL-3/typ,CAL-3/text,CAL-3/bp,CAL-4/typ,CAL-4/text,CAL-4/bp,CAL-5/typ,CAL-5/text,CAL-5/bp,CAL-6/typ,CAL-6/text,CAL-6/bp}
+%% colour records: the alias and the second guide colour are defined by name
+\calcetreferenceonly{COL-05/alias,COL-12/alt}
+%% measurements of the sample pages: the layout follows from other tokens
+\calcetreferenceonly{GEO-02/shift,GEO-03/gap-margin,GEO-05a/toc-line-right,GEO-06/col-width,GEO-06/gap-exercise,GEO-07/width,GEO-07/height,GEO-07/pad,GEO-07/gap-bio,MC/band-h,MC/head-baseline,TBL/block-w}
+%% size ladder of the spec in one place: the TYP specs carry the values that are used
+\calcetreferenceonly{GR-22/body,GR-22/exercise,GR-22/exercise-pitch,GR-22/biography,GR-22/remark,GR-22/techmastery,GR-07/runin-before}
+%% recorded for a later rule or an author option
+\calcetreferenceonly{ANN/dy2,FOC/top,GR-16/layers,ICON/sunrise-w,RM/gap,STR-23/step-fig,XS/qc-chk}
+%% sizes that live inside a declared vector drawing (D6 = B)
+\calcetreferenceonly{EX/tri,TBL/vdots-pitch}
+%% TYP-IT, BF, BI: \textit and \textbf of the body family give these
+\calcetreferenceonly{TYP-IT/face,TYP-IT/size,TYP-IT/lead,TYP-IT/color,TYP-BF/face,TYP-BF/size,TYP-BF/lead,TYP-BF/color,TYP-BI/face,TYP-BI/size,TYP-BI/lead,TYP-BI/color}
+%% TYP-EQN, MATH: displays use the math font at the body size (MATH/sub, MATH/subsub)
+\calcetreferenceonly{TYP-EQN/face,TYP-EQN/size,TYP-EQN/lead,TYP-EQN/color,TYP-MATH/face,TYP-MATH/size,TYP-MATH/lead,TYP-MATH/color}
+%% TYP-EXBODY, ANS, ANSNUM: exercise and answer text is set with TYP-EXPART and TYP-EXNUM, same sizes
+\calcetreferenceonly{TYP-EXBODY/face,TYP-EXBODY/size,TYP-EXBODY/lead,TYP-EXBODY/color,TYP-ANS/face,TYP-ANS/size,TYP-ANS/lead,TYP-ANS/color,TYP-ANSNUM/face,TYP-ANSNUM/size,TYP-ANSNUM/lead,TYP-ANSNUM/color}
+%% TYP-ENDMARK: the square is a rule (XS/endmark); TYP-HEAD: running heads use TYP-RUNHEAD
+\calcetreferenceonly{TYP-ENDMARK/face,TYP-ENDMARK/size,TYP-ENDMARK/lead,TYP-ENDMARK/color,TYP-HEAD/face,TYP-HEAD/size,TYP-HEAD/lead,TYP-HEAD/color}
+\makeatother
+\endinput

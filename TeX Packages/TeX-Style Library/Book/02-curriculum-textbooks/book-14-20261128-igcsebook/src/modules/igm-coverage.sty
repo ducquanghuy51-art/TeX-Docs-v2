@@ -1,0 +1,128 @@
+%% igm-coverage.sty -- the content-driven margin rule (CMP-19, HR-24, HR-26, ADR-22).
+%% Blue = Core and Extended, purple = Extended only. The coverage of content travels as a
+%% LuaTeX attribute; igm-coverage.lua reads the finished page and draws the rule.
+%% One compilation pass, no .aux data. No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-coverage}{2026-11-28}{0.3-m2b}{Coverage margin rule}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-furniture}
+
+\newattribute \igmcoverageattr   %% 1 core, 2 extended, 3 "take over from the content below"
+\newattribute \igmblockattr      %% 1 box top mark, 2 box bottom mark, 3 art block, 4 chapter end
+
+%% found like any TeX input, so TEXINPUTS alone is enough (no LUAINPUTS)
+\lua_now:n { dofile ( assert ( kpse.find_file ( 'igm-coverage.lua' , 'tex' ) , 'igm-coverage.lua~not~found' ) ) }
+\tl_const:Nx \c__igm_blockattr_tl { \lua_now:e { tex.sprint ( luatexbase.attributes.igmblockattr ) } }
+
+\msg_new:nnn { igm-coverage } { bad-value } { Coverage~must~be~'core'~or~'extended',~not~'#1'. }
+
+%% ================================================================ marking content
+\cs_new_protected:Npn \__igm_cov_set:n #1 { \setattribute \igmcoverageattr {#1} }
+
+%% Environments nest: leaving one restores the coverage around it.
+\NewDocumentEnvironment { core } { }     { \par \__igm_cov_set:n { 1 } } { \par }
+\NewDocumentEnvironment { extended } { } { \par \__igm_cov_set:n { 2 } } { \par }
+
+%% \IgmSetCoverage{core|extended}: the default from here on (a whole chapter).
+%% Use it outside the two environments.
+\NewDocumentCommand \IgmSetCoverage { m }
+  {
+    \str_case:nnF {#1}
+      { { core }     { \global \igmcoverageattr = 1 \scan_stop: }
+        { extended } { \global \igmcoverageattr = 2 \scan_stop: } }
+      { \msg_error:nnn { igm-coverage } { bad-value } {#1} }
+  }
+
+%% \IgmNoCoverage{material}: the rule ignores it (absolutely placed or decorative text).
+\NewDocumentCommand \IgmNoCoverage { +m }
+  { \group_begin: \unsetattribute \igmcoverageattr #1 \group_end: }
+
+%% ================================================================ declaring blocks (Q2)
+%% \IgmBlockBox{art}: pictures, rules and tables have no text of their own. The rule then
+%% uses the outer height and depth of this box.
+\NewDocumentCommand \IgmBlockBox { +m }
+  { \mode_leave_vertical: \__igm_blockbox:nn { 3 } {#1} }
+\cs_new_protected:Npn \__igm_blockbox:nn #1#2
+  { \tex_hbox:D attr ~ \c__igm_blockattr_tl \c_space_tl = #1 \c_space_tl {#2} }
+%% an empty box that only carries a mark; used by the tcolorbox style below
+\cs_new_protected:Npn \IgmBlockMark #1 { \__igm_blockbox:nn {#1} { } }
+
+%% \IgmCoverageEnd: call directly after the last material of a chapter. The rule on that
+%% page then stops with the content instead of running to the foot.
+\NewDocumentCommand \IgmCoverageEnd { }
+  {
+    \par
+    \dim_set_eq:NN \l_tmpa_dim \prevdepth
+    \nobreak \nointerlineskip
+    \hbox { \__igm_blockbox:nn { 4 } { } }
+    \dim_set_eq:NN \prevdepth \l_tmpa_dim
+  }
+
+%% tcolorbox: add the key 'igm block' to a box. Every piece of a breakable box marks its own
+%% top-left and bottom-right corner, and the title takes the coverage of the content below it.
+\ExplSyntaxOff
+\def\igm@blockcorner#1#2{\path (#1) node[inner sep=0cm,outer sep=0cm,anchor=base west]{\IgmBlockMark{#2}};}
+\tcbset{igm block/.style={enhanced,
+  before title={\setattribute\igmcoverageattr{3}},
+  underlay={\igm@blockcorner{frame.north west}{1}\igm@blockcorner{frame.south east}{2}}}}
+\ExplSyntaxOn
+
+%% ================================================================ material that never counts
+%% Page furniture is drawn in shipout hooks: drop the attribute before igm-furniture runs.
+\AddToHook { shipout/background } [ igm/coverage-off ] { \unsetattribute \igmcoverageattr }
+\DeclareHookRule { shipout/background } { igm/coverage-off } { before } { igm/furniture }
+
+%% Footnotes belong to no segment.
+\ExplSyntaxOff
+\AtBeginDocument{%
+  \let\igm@cov@makefntext\@makefntext
+  \long\def\@makefntext#1{\unsetattribute\igmcoverageattr\igm@cov@makefntext{#1}}}
+\ExplSyntaxOn
+
+%% ================================================================ hand-over to Lua
+\cs_new:Npn \__igm_cov_bp:n #1 { \dim_to_decimal_in_bp:n { \IgmDim {#1} } }
+\cs_new_protected:Npn \__igm_cov_colour:nN #1#2
+  { \extractcolorspecs {#1} \l_tmpa_tl #2 }
+\tl_new:N \l__igm_cov_core_tl
+\tl_new:N \l__igm_cov_ext_tl
+
+\cs_new_protected:Npn \__igm_cov_setup:
+  {
+    \__igm_cov_colour:nN { igmMarginCore } \l__igm_cov_core_tl
+    \__igm_cov_colour:nN { igmMarginExt }  \l__igm_cov_ext_tl
+    \lua_now:e
+      {
+        igm_coverage.setup {
+          enabled = \IgmOption { marginrule } ,
+          x_verso = \__igm_cov_bp:n { rule/verso-x } ,
+          x_recto = \__igm_cov_bp:n { rule/recto-x } ,
+          top = \__igm_cov_bp:n { rule/top } ,
+          top_opener = \__igm_cov_bp:n { rule/opener-top } ,
+          bottom = \__igm_cov_bp:n { rule/bottom } ,
+          inset = \__igm_cov_bp:n { rule/ink-inset } ,
+          width = \__igm_cov_bp:n { str/margin-w } ,
+          colour = { { \l__igm_cov_core_tl } , { \l__igm_cov_ext_tl } } }
+      }
+  }
+
+%% Runs after the furniture, which has just worked out the page style of this page.
+\cs_new_protected:Npn \__igm_cov_page:
+  {
+    \lua_now:e
+      {
+        igm_coverage.page {
+          style = ' \l__igm_style_tl ' ,
+          recto = \int_if_odd:nTF { \c@page } { true } { false } ,
+          mainmatter = \legacy_if:nTF { @mainmatter } { true } { false } ,
+          folio = \int_use:N \c@page ,
+          trim_x = \dim_to_decimal_in_bp:n { \g_igm_trim_x_dim } ,
+          trim_y = \dim_to_decimal_in_bp:n { \g_igm_trim_y_dim } }
+      }
+  }
+\AddToHook { shipout/background } [ igm/coverage-page ] { \__igm_cov_page: }
+\DeclareHookRule { shipout/background } { igm/coverage-page } { after } { igm/furniture }
+
+\AtBeginDocument
+  {
+    \__igm_cov_setup:
+    \global \igmcoverageattr = 1 \scan_stop:   %% ADR-22: core is the default
+  }

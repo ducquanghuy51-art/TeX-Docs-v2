@@ -1,0 +1,273 @@
+% mcs-metrics.def — số đo theo đơn vị U = \paperwidth/1104 (design/master-spec.md).
+% Mọi trị số là số thuần (đơn vị U). Đọc bằng \mcsM{khoá}; đổi sang độ dài bằng \mcsD{khoá}.
+\ProvidesFile{mcs-metrics.def}[2026/11/29 v0.1 mcs metrics]
+
+% GEO — lưới trang
+\mcsSetMetric{geo/inner}{84}
+\mcsSetMetric{geo/outer}{101}
+\mcsSetMetric{geo/textwidth}{919}
+\mcsSetMetric{geo/body-top}{100}
+\mcsSetMetric{geo/body-bottom}{1400}
+\mcsSetMetric{geo/first-baseline}{116}
+\mcsSetMetric{geo/column}{442}
+\mcsSetMetric{geo/gutter}{35}
+
+% VR — nhịp dọc
+\mcsSetMetric{vr/body}{24}
+\mcsSetMetric{vr/par}{12}
+\mcsSetMetric{vr/par-intro}{15}
+\mcsSetMetric{vr/item}{6}
+\mcsSetMetric{vr/question}{12}
+\mcsSetMetric{vr/display}{12}
+\mcsSetMetric{vr/toc}{26.05}
+
+% STR, RAD — nét và góc bo
+\mcsSetMetric{str/hero}{3.5}
+\mcsSetMetric{str/halo}{4}
+\mcsSetMetric{str/qbox}{2}
+\mcsSetMetric{str/ring}{4}
+\mcsSetMetric{str/frame}{4}
+\mcsSetMetric{str/table}{1}
+\mcsSetMetric{rad/band}{27}
+\mcsSetMetric{rad/hero}{23}
+\mcsSetMetric{rad/herobar}{9}
+\mcsSetMetric{rad/tab}{12}
+
+% CMP-01 — dải đầu trang
+\mcsSetMetric{band/left}{55}
+\mcsSetMetric{band/right}{1049}
+\mcsSetMetric{band/bottom}{54}
+
+% CMP-03 — bốn preset tab chạy: x0, x1, y0, y1, đệm chữ phía ngoài, baseline chữ
+\mcsSetMetric{tab/front-even/x0}{102}  \mcsSetMetric{tab/front-even/x1}{531}
+\mcsSetMetric{tab/front-even/y0}{37}   \mcsSetMetric{tab/front-even/y1}{73}
+\mcsSetMetric{tab/front-even/pad}{12}  \mcsSetMetric{tab/front-even/base}{63}
+\mcsSetMetric{tab/front-odd/x0}{571}   \mcsSetMetric{tab/front-odd/x1}{999}
+\mcsSetMetric{tab/front-odd/y0}{37}    \mcsSetMetric{tab/front-odd/y1}{73}
+\mcsSetMetric{tab/front-odd/pad}{17}   \mcsSetMetric{tab/front-odd/base}{63}
+\mcsSetMetric{tab/chapter-even/x0}{102} \mcsSetMetric{tab/chapter-even/x1}{503}
+\mcsSetMetric{tab/chapter-even/y0}{34}  \mcsSetMetric{tab/chapter-even/y1}{70}
+\mcsSetMetric{tab/chapter-even/pad}{17} \mcsSetMetric{tab/chapter-even/base}{59}
+\mcsSetMetric{tab/chapter-odd/x0}{571}  \mcsSetMetric{tab/chapter-odd/x1}{999}
+\mcsSetMetric{tab/chapter-odd/y0}{34}   \mcsSetMetric{tab/chapter-odd/y1}{70}
+\mcsSetMetric{tab/chapter-odd/pad}{17}  \mcsSetMetric{tab/chapter-odd/base}{59}
+
+% CMP-10 — folio
+\mcsSetMetric{folio/odd-x}{1055.5}
+\mcsSetMetric{folio/odd-y}{1386.5}
+\mcsSetMetric{folio/even-x}{50}
+\mcsSetMetric{folio/even-y}{1386}
+\mcsSetMetric{folio/radius}{25.25}
+\mcsSetMetric{folio/halo}{4} % quầng trắng, chỉ thấy trên nền màu
+\mcsSetMetric{folio/digit-drop}{7.5} % baseline chữ số thấp hơn tâm đĩa
+
+% CMP-02 — tiêu đề lớn (toạ độ y theo trang; x tính từ mép trái khối chữ)
+\mcsSetMetric{hero/top}{101}      \mcsSetMetric{hero/bottom}{158}
+\mcsSetMetric{hero/bar-top}{117}  \mcsSetMetric{hero/bar-bottom}{141}
+\mcsSetMetric{hero/pad}{22}       \mcsSetMetric{hero/baseline}{141}
+
+% CMP-04…09 — mục lục (GEO-COL; thụt lề tính từ mép cột)
+\mcsSetMetric{toc/column}{436}    \mcsSetMetric{toc/gutter}{41}
+\mcsSetMetric{toc/label}{47}      \mcsSetMetric{toc/hang}{22}
+\mcsSetMetric{toc/number}{40}     % ô số trang, cũng là phần chừa phải của tên
+\mcsSetMetric{toc/first-hero}{205} \mcsSetMetric{toc/first-cont}{113}
+
+% CMP-12…17 — hai cột, dấu đầu dòng, lời tác giả, hộp số câu
+\mcsSetMetric{vr/body-intro}{24}
+\mcsSetMetric{vr/prelist}{12}      % phần thêm giữa câu dẫn và danh sách
+\mcsSetMetric{vr/head}{30}         % baseline tiêu đề CMP-11A đến baseline thân
+\mcsSetMetric{vr/note-extra}{25}   % phần thêm trước nhãn lời tác giả (tổng 64 giữa hai baseline)
+\mcsSetMetric{list/indent1}{30}    % chữ cấp 1 so với mép cột
+\mcsSetMetric{list/indent2}{27}    % chữ cấp 2 so với chữ cấp 1
+\mcsSetMetric{list/ring-x}{-22}    % tâm vòng so với mép chữ và baseline
+\mcsSetMetric{list/ring-y}{7}
+\mcsSetMetric{list/ring-r}{5}      % bán kính đường tâm; nét str/ring
+\mcsSetMetric{list/disc-x}{-23}
+\mcsSetMetric{list/disc-y}{6}
+\mcsSetMetric{list/disc-r}{4.75}
+\mcsSetMetric{qbox/width}{28}
+\mcsSetMetric{qbox/height}{17}
+\mcsSetMetric{qbox/depth}{5}
+\mcsSetMetric{qbox/depth-filled}{6}
+
+% CMP-32, CMP-11C/D — tiêu đề trong chương
+\mcsSetMetric{sec/label}{73}       % tên mục tại +73
+\mcsSetMetric{vr/sec-after}{30}    % baseline tiêu đề đến baseline thân
+
+% CMP-27, CMP-28 — khối bài tập (toạ độ ngang tính từ mép trái khối)
+\mcsSetMetric{ex-block/pad}{17}       % tiêu đề và lời dẫn
+\mcsSetMetric{ex-block/title}{33}     % đỉnh khối đến baseline tiêu đề
+\mcsSetMetric{ex-block/continued}{31} % đỉnh khối đến baseline đầu của mảnh tiếp
+\mcsSetMetric{ex-block/title-after}{30}
+\mcsSetMetric{ex-block/bottom}{19}    % baseline cuối đến đáy khối
+\mcsSetMetric{q/number-right}{39.5}
+% Một chữ số hẹp hơn hai chữ số một bước này (đo trên tr.9, tr.15 so với tr.33).
+\mcsSetMetric{q/digit-step}{11}
+\mcsSetMetric{q/stem}{50}
+\mcsSetMetric{q/box-left}{17}
+
+% Toán: dấu âm viết cao và ô cần điền (đo trên tr.33, M6)
+\mcsSetMetric{math/ng-before}{2.5}
+\mcsSetMetric{math/ng-width}{7.5}
+\mcsSetMetric{math/ng-thick}{1.1}
+\mcsSetMetric{math/ng-raise}{12.2}
+\mcsSetMetric{math/ng-after}{3}
+\mcsSetMetric{math/ng-table-width}{5}
+\mcsSetMetric{math/ng-table-raise}{9}
+\mcsSetMetric{math/blank-width}{14.5}
+\mcsSetMetric{math/blank-height}{16}
+\mcsSetMetric{math/blank-depth}{2}
+\mcsSetMetric{math/blank-rule}{1.1}
+\mcsSetMetric{math/blank-side}{0}
+\mcsSetMetric{math/times-scale}{1.3}
+\mcsSetMetric{math/times-drop}{1}
+\mcsSetMetric{math/times-trim}{2.9}
+
+% CMP-29
+\mcsSetMetric{table/pad}{8}
+% Đỉnh khối nền xám hoặc khung hộp so với baseline đứng trước (đầu cột: 92 + 8 = 100).
+\mcsSetMetric{ex-block/top}{8}
+
+% CMP-22C — hộp Example
+\mcsSetMetric{ex/pad}{15}
+\mcsSetMetric{ex/first}{53}        % đỉnh khung đến baseline đầu
+\mcsSetMetric{ex/bottom}{22}       % baseline cuối đến đáy khung
+\mcsSetMetric{ex/tab-width}{156}
+% Khoảng giữa chữ EXAMPLE và số, hẹp hơn khoảng trắng của font (đo trên tr.19, 23).
+\mcsSetMetric{ex/tab-space}{3}
+\mcsSetMetric{ex/tab-height}{33}
+\mcsSetMetric{ex/tab-out}{9}       % tab nhô trái
+\mcsSetMetric{ex/tab-up}{7}        % đỉnh tab cao hơn đỉnh khung
+\mcsSetMetric{ex/tab-pad}{17}
+\mcsSetMetric{ex/tab-base}{23}     % baseline chữ tab dưới đỉnh tab
+\mcsSetMetric{ex/dots-above}{22}   % baseline cuối của đề đến đường chấm
+\mcsSetMetric{ex/dots-below}{30}   % đường chấm đến baseline đầu của lời giải
+\mcsSetMetric{ex/dots-left}{14}
+\mcsSetMetric{ex/dots-right}{20}
+\mcsSetMetric{rad/example}{26}
+\mcsSetMetric{rad/extab}{13}
+
+% CMP-14C — chấm accent của nội dung chương
+\mcsSetMetric{list/indent-dot}{29}
+\mcsSetMetric{list/dot-x}{-21.5}
+\mcsSetMetric{list/dot-y}{6}
+\mcsSetMetric{list/dot-r}{3.5}
+
+% CMP-33, hộp chức năng (đo trên tr.19)
+\mcsSetMetric{call/tab-width}{278}
+\mcsSetMetric{call/tab-height}{36}
+\mcsSetMetric{rad/callout}{16}
+\mcsSetMetric{call/icon-x}{37}
+\mcsSetMetric{call/icon-y}{18.5}
+\mcsSetMetric{call/icon-r}{25}
+\mcsSetMetric{call/icon-ring}{3.5}
+\mcsSetMetric{call/title-x}{74}
+\mcsSetMetric{call/title-base}{28}
+\mcsSetMetric{call/pad}{18}
+\mcsSetMetric{call/first}{65}
+\mcsSetMetric{call/par}{6}
+\mcsSetMetric{call/bottom}{19}
+\mcsSetMetric{call/part}{35}
+% CMP-34
+\mcsSetMetric{clip/top}{12}
+\mcsSetMetric{clip/bottom}{22}
+% CMP-31
+\mcsSetMetric{str/bubble}{1.2}
+\mcsSetMetric{rad/bubble}{10}
+\mcsSetMetric{bubble/first}{18}
+% CMP-35
+\mcsSetMetric{str/key}{1.5}
+\mcsSetMetric{rad/key}{6}
+\mcsSetMetric{key/width}{24}
+\mcsSetMetric{key/height}{17}
+\mcsSetMetric{key/depth}{7}
+% CMP-29C và CMP-30
+\mcsSetMetric{str/axis}{1.1}
+\mcsSetMetric{axis/left}{50}
+\mcsSetMetric{axis/right}{77}
+\mcsSetMetric{axis/up}{45}
+\mcsSetMetric{axis/down}{77}
+\mcsSetMetric{axis/head-x}{49}
+\mcsSetMetric{axis/head-y}{25}
+\mcsSetMetric{axis/side-x}{29}
+\mcsSetMetric{axis/side-y}{46}
+\mcsSetMetric{axis/col0}{20}
+\mcsSetMetric{axis/colsep}{38}
+\mcsSetMetric{axis/row0}{43}
+\mcsSetMetric{axis/rowsep}{32}
+\mcsSetMetric{numline/tick}{5}
+\mcsSetMetric{numline/label}{23}
+\mcsSetMetric{numline/over}{11}
+\mcsSetMetric{numline/below}{27}
+% CMP-36
+\mcsSetMetric{note/pad}{6}
+
+% CMP-22B, 23, 24, 25 (đo trên tr.34–36)
+\mcsSetMetric{dual/top}{121}
+\mcsSetMetric{dual/width}{923}
+\mcsSetMetric{dual/split}{637}
+\mcsSetMetric{str/dual}{4}
+\mcsSetMetric{rad/dual}{33}
+\mcsSetMetric{dual/head}{78}
+\mcsSetMetric{dual/first-head}{108}
+\mcsSetMetric{dual/first-plain}{45}
+\mcsSetMetric{dual/row-first}{29}
+\mcsSetMetric{dual/row-bottom}{10}
+\mcsSetMetric{dual/pad}{33}
+\mcsSetMetric{dual/left-text}{34}
+\mcsSetMetric{dual/right-num}{26}
+\mcsSetMetric{dual/right-text}{29}
+\mcsSetMetric{dual/inner}{12}
+\mcsSetMetric{str/dualdot}{2.2}
+\mcsSetMetric{dual/sep-left}{34}
+\mcsSetMetric{dual/sep-right}{23}
+\mcsSetMetric{dual/tab-width}{193}
+\mcsSetMetric{dual/tab-height}{50}
+\mcsSetMetric{dual/tab-up}{21}
+\mcsSetMetric{rad/dualtab}{16}
+\mcsSetMetric{dual/tab-pad}{17}
+\mcsSetMetric{dual/tab-base}{36}
+\mcsSetMetric{dual/button-r}{13}
+\mcsSetMetric{dual/prev}{31}
+\mcsSetMetric{dual/next}{27}
+
+% Trang mở chương: CMP-18…21, 22A (đo trên tr.7, 37, 49)
+\mcsSetMetric{open/card-left}{84}
+\mcsSetMetric{open/card-right}{1003}
+\mcsSetMetric{open/card-top}{83}
+\mcsSetMetric{open/card-bottom}{1361}
+\mcsSetMetric{rad/card}{40}
+\mcsSetMetric{open/num-left}{133}
+\mcsSetMetric{open/num-top}{111}
+\mcsSetMetric{open/num-height}{118}
+\mcsSetMetric{open/num-width}{50}
+\mcsSetMetric{open/title-gap}{32}
+\mcsSetMetric{open/title-base}{227}
+\mcsSetMetric{open/title-right}{960}
+\mcsSetMetric{open/box-left}{130}
+\mcsSetMetric{open/box-right}{975}
+\mcsSetMetric{open/tab-left}{117}
+\mcsSetMetric{open/tab-width}{326}
+\mcsSetMetric{open/tab-up}{7}
+\mcsSetMetric{open/first}{78}
+\mcsSetMetric{open/last}{33}
+\mcsSetMetric{open/text-left}{160}
+\mcsSetMetric{open/text-right}{568}
+\mcsSetMetric{open/col-width}{392}
+\mcsSetMetric{open/single-width}{400}
+\mcsSetMetric{open/dash-indent}{16}
+
+% CMP-37, lưới GEO-IDX (đo trên tr.319, 320). Vị trí cột tính từ mép trái khối chữ.
+\mcsSetMetric{idx/col1}{0}
+\mcsSetMetric{idx/col2}{238}
+\mcsSetMetric{idx/col3}{477}
+\mcsSetMetric{idx/col4}{716}
+\mcsSetMetric{idx/colwidth}{210}
+\mcsSetMetric{idx/sub}{16}
+\mcsSetMetric{idx/subsub}{32}
+\mcsSetMetric{idx/runover}{49}
+\mcsSetMetric{idx/group}{10}
+\mcsSetMetric{idx/pitch}{20.04}
+\mcsSetMetric{idx/top}{111}
+
+\endinput

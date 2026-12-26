@@ -1,0 +1,16 @@
+%EXPECT: NONE
+%LOG: SIZES=OK
+%% style=compact phai giu thu tu tiny < scriptsize < footnotesize < small < normalsize
+\documentclass[11pt]{article}
+\usepackage[style=compact]{vnsolmanual}
+\begin{document}
+\makeatletter
+{\tiny\xdef\sizeA{\f@size}}
+{\scriptsize\xdef\sizeB{\f@size}}
+{\footnotesize\xdef\sizeC{\f@size}}
+{\small\xdef\sizeD{\f@size}}
+{\normalsize\xdef\sizeE{\f@size}}
+\ifdim\sizeA pt<\sizeB pt \ifdim\sizeB pt<\sizeC pt \ifdim\sizeC pt<\sizeD pt \ifdim\sizeD pt<\sizeE pt
+  \typeout{SIZES=OK}\fi\fi\fi\fi
+\typeout{SIZELIST=\sizeA,\sizeB,\sizeC,\sizeD,\sizeE}
+\end{document}

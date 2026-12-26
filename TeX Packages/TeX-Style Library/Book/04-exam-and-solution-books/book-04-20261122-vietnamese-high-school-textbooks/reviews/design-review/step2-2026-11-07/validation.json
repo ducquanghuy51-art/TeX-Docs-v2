@@ -1,0 +1,236 @@
+{
+  "engine": "XeTeX 3.141592653-2.6-0.999997 (TeX Live 2025)",
+  "cases": {
+    "main": {
+      "pages": 26,
+      "links_checked": 157,
+      "warnings": []
+    },
+    "print": {
+      "pages": 34,
+      "links_checked": 103,
+      "warnings": []
+    },
+    "reading": {
+      "pages": 26,
+      "links_checked": 160,
+      "warnings": []
+    },
+    "main-page": {
+      "pages": 27,
+      "links_checked": 160,
+      "warnings": []
+    },
+    "a4": {
+      "pages": 26,
+      "links_checked": 156,
+      "warnings": []
+    },
+    "print-a4": {
+      "pages": 32,
+      "links_checked": 103,
+      "warnings": []
+    },
+    "reading-a4": {
+      "pages": 25,
+      "links_checked": 156,
+      "warnings": []
+    },
+    "teacher": {
+      "pages": 30,
+      "links_checked": 173,
+      "warnings": []
+    },
+    "keyonly": {
+      "pages": 21,
+      "links_checked": 100,
+      "warnings": []
+    },
+    "pageflow-regression": {
+      "pages": 10,
+      "links_checked": 42,
+      "warnings": []
+    },
+    "accessibility-test": {
+      "pages": 4,
+      "links_checked": 21,
+      "warnings": []
+    },
+    "columns-test": {
+      "pages": 4,
+      "links_checked": 31,
+      "warnings": []
+    },
+    "semantic-test": {
+      "pages": 6,
+      "links_checked": 24,
+      "warnings": []
+    }
+  },
+  "checks": {
+    "main": {
+      "before_pages": 27,
+      "after_pages": 26,
+      "identical_page_indices": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "data_and_question_key_destinations_unchanged": true
+    },
+    "print": {
+      "before_pages": 34,
+      "after_pages": 34,
+      "identical_page_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "data_and_question_key_destinations_unchanged": true
+    },
+    "reading": {
+      "before_pages": 26,
+      "after_pages": 26,
+      "identical_page_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "data_and_question_key_destinations_unchanged": true
+    },
+    "explicit_page_policy_changed_pages": [
+      18
+    ],
+    "continuation_context_and_page_policy": true,
+    "columns_single_execution_and_footnote_once": true,
+    "semantic_boundaries": {
+      "OPENING-A": [
+        2
+      ],
+      "OPENING-B": [
+        2
+      ],
+      "LAST-STEP": [
+        4
+      ],
+      "CONCLUSION": [
+        4
+      ],
+      "Boundary fixture for the final argument.": [
+        3
+      ]
+    },
+    "oversized_short_and_multiparagraph_tf": {
+      "tf_paragraphs_once": 38,
+      "short_paragraphs_once": 44,
+      "continued_tf_pages": [
+        4,
+        5,
+        6
+      ],
+      "content_executed_once": true
+    },
+    "standalone_pixel_and_data_parity": true,
+    "baseline_76_files_intact": true,
+    "convergence": [
+      {
+        "case": "main",
+        "aux_unchanged": true,
+        "all_pages_pixel_unchanged": true
+      },
+      {
+        "case": "print",
+        "aux_unchanged": true,
+        "all_pages_pixel_unchanged": true
+      },
+      {
+        "case": "reading",
+        "aux_unchanged": true,
+        "all_pages_pixel_unchanged": true
+      },
+      {
+        "case": "pageflow-regression",
+        "aux_unchanged": true,
+        "all_pages_pixel_unchanged": true
+      }
+    ]
+  },
+  "source_hashes": {
+    "vnthptbook.sty": "9f26d94d3d2e375c2589b3d7e2b754edc026b5119649e8a08726ad5037ba92ba",
+    "vnthptbook-options.code.tex": "c671bc55ec30abd2c655da93a613823daac9135f70e80c6c5cd6aa3deec458fa",
+    "vnthptbook-foundation.code.tex": "97411d041c8b9e9f82f847ba44f7e2492e77ae2bfcbff2f078419ee9c9f1304d",
+    "vnthptbook-data.code.tex": "2264bc7445755066c9cd9aeb6d8074126873cb9cd7eac07fda51de7f4dd5af86",
+    "vnthptbook-questions.code.tex": "49becdbba649bc7e91319e7b4c389cbd09847a553465cf2d1a29e34450a05b93",
+    "vnthptbook-solutions.code.tex": "ece0006ae58cb33eee14e3d8bb7910d35a9f23b1a6a7419995f49a4af7898443",
+    "vnthptbook-support.code.tex": "efaa4a10a33dced318a57a4a76a13525e87bfaee8e92f19b9df4c5cdb2a6ffac",
+    "vnthptbook-editorial.code.tex": "747f75038f5e133e759419666aac9fa692ac7a37ff5a161c6462f136eda4e808",
+    "vnthptbook-config.code.tex": "50804237ec18879a4faf568ff2c01ccaa8566a6e67d4fba7e29de3a462cb6fe8",
+    "vnthptbook-accessibility.code.tex": "3a810b75680aba2dc2970dbd1446e7633ac6c42bc5d2c96dcfd741b253c331d7"
+  },
+  "passed": true
+}

@@ -1,0 +1,9 @@
+%% BUG-09: maths, commands and Vietnamese in labelled titles; real small capitals
+\documentclass{calcet}
+\newcommand\mybook{\emph{Calculus}}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\begin{definition}Plain.\end{definition}
+\begin{theorem}[The $\frac{0}{0}$ Rule of \mybook]Body.\end{theorem}
+\begin{note}[Định Nghĩa Giới Hạn]Hàm.\end{note}
+\end{document}

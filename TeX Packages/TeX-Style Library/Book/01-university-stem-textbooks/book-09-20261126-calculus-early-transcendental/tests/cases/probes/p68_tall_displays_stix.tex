@@ -1,0 +1,12 @@
+%% U-06 (record only): skips around tall displays, math=stix
+\documentclass[math=stix]{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\noindent Short.\par\nointerlineskip\vskip-\parskip
+\noindent SHORTLINE.
+\[ f(x)=\frac{\sin x}{x} \]
+AFTERONE the text after the first tall display goes on here with ascenders.\par
+\noindent LONGLINE a full line before a tall display, filled out to the right edge of the column \hfill\null
+\[ \int_{0}^{1}\frac{x^{2}+1}{\sqrt{1+\dfrac{1}{x}}}\,dx=\sum_{k=1}^{n}k \]
+AFTERTWO the text after the second tall display goes on here with ascenders.\par
+\end{document}

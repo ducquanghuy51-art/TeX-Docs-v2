@@ -1,0 +1,47 @@
+%% igm-fontprofile-substitute.def -- ADR-01 (1A): free fonts shipped with TeX Live.
+%% Only this file and igm-tokens.sty may hold measurements or correction factors.
+%% \__igm_face:nnnn {face} {file} {extra fontspec features} {default horizontal factor}
+%% \__igm_fit:nn   {role} {horizontal factor}  -- replaces the face default for one role.
+\ProvidesExplFile{igm-fontprofile-substitute.def}{2026-11-28}{0.1-m1a}{Substitute font profile}
+
+\__igm_face:nnnn { din-light }     { FiraSans-Light.otf }   { Numbers={Lining,Tabular} } { 1 }
+\__igm_face:nnnn { din-regular }   { FiraSans-Regular.otf } { Numbers={Lining,Tabular} } { 1 }
+\__igm_face:nnnn { din-italic }    { FiraSans-Italic.otf }  { Numbers={Lining,Tabular} } { 1 }
+\__igm_face:nnnn { din-medium }    { FiraSans-Medium.otf }  { Numbers={Lining,Tabular} } { 1 }
+\__igm_face:nnnn { din-bold }      { FiraSans-Bold.otf }    { Numbers={Lining,Tabular} } { 1 }
+\__igm_face:nnnn { din-black }     { FiraSans-Heavy.otf }   { Numbers={Lining,Tabular} } { 1.058 }
+%% Officina roles: ADR-01 scales the whole face.
+\__igm_face:nnnn { officina-book } { FiraSans-Book.otf }    { Numbers={Lining,Tabular} , Scale=0.916 } { 1 }
+\__igm_face:nnnn { officina-bold } { FiraSans-Bold.otf }    { Numbers={Lining,Tabular} , Scale=0.916 } { 1 }
+%% Times Ten roles: ADR-01 widens TeX Gyre Termes horizontally.
+\__igm_face:nnnn { serif }            { texgyretermes-regular.otf }    { } { 1.078 }
+\__igm_face:nnnn { serif-bold }       { texgyretermes-bold.otf }       { } { 1.078 }
+\__igm_face:nnnn { serif-italic }     { texgyretermes-italic.otf }     { } { 1.078 }
+\__igm_face:nnnn { serif-bolditalic } { texgyretermes-bolditalic.otf } { } { 1.078 }
+%% Courier Std roles.
+%% No "liga": a ligature would merge two monospaced cells; the sample keeps one cell per letter.
+\__igm_face:nnnn { mono }         { texgyrecursor-regular.otf } { RawFeature={-liga} } { 1 }
+\__igm_face:nnnn { mono-bold }    { texgyrecursor-bold.otf }    { RawFeature={-liga} } { 1 }
+\__igm_face:nnnn { mono-italic }  { texgyrecursor-italic.otf }  { RawFeature={-liga} } { 1 }
+%% Callouts (ADR-28, approved): Comic Neue Regular (SIL OFL, TeX Live) at 12 x 0.975 = 11.7 bp.
+%% Only part of the Vietnamese alphabet is in this face.
+\__igm_face:nnnn { callout }      { ComicNeue-Regular.otf }     { Scale=0.975 } { 1 }
+
+%% Math: TeX Gyre Termes Math; blackboard letters from STIX Two Math (ADR-01).
+\tl_gset:Nn \g__igm_math_font_tl { texgyretermes-math.otf }
+\tl_gset:Nn \g__igm_bb_font_tl   { STIXTwoMath-Regular.otf }
+
+%% Per-role fit against the calibration strings of CHECKPOINT 1.4.
+%% One factor per role, fitted from the measured width of that role's string(s).
+%% FIT-BEGIN
+\__igm_fit:nn { toc-ttitle } { 1.0246 }
+\__igm_fit:nn { sec } { 0.9782 }
+\__igm_fit:nn { idx-letter } { 1.02 }
+\__igm_fit:nn { idx-entry } { 0.9648 }
+\__igm_fit:nn { toc-tlabel } { 1.0177 }
+\__igm_fit:nn { op-title } { 1.0056 }
+\__igm_fit:nn { ex-label } { 0.9471 }
+\__igm_fit:nn { toc-ctitle } { 0.9894 }
+\__igm_fit:nn { body } { 1.0852 }
+\__igm_fit:nn { syl-body } { 1.0884 }
+%% FIT-END

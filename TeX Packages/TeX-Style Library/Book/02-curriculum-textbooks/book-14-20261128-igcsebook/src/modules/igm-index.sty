@@ -1,0 +1,330 @@
+%% igm-index.sty -- index entries and the three-column index (GEO-09, 10, RHY-09,
+%% CMP-33..35, MIC-17, 20, HR-18..20, GR-17, ADR-19). The page furniture (CMP-30..32) is
+%% the page style igmindex. tools/igm-index.lua sorts the entries between two runs; latexmk
+%% calls it through latexmkrc.
+%% No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-index}{2026-11-28}{0.1-m6b}{Index}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-fonts}
+\RequirePackage{igm-furniture}
+\RequirePackage{igm-chapter}
+
+\msg_new:nnn { igm-index } { empty }
+  { The~index~is~empty:~run~latexmk~with~latex/latexmkrc,~or~run~
+    'texlua~igm-index.lua~\c_sys_jobname_str .idx'~and~compile~again. }
+\msg_new:nnn { igm-index } { too-tall }
+  { An~index~entry~of~#1~lines~does~not~fit~into~one~column. }
+
+\use:c { makeindex }
+
+%% ================================================================ writing the records
+%% {kind}{display}{sort}{extra}{page}: see the head of igm-index.lua. The texts are written
+%% as strings: \write expands once more when the page is shipped, and would otherwise turn
+%% \pi into the name the maths package uses inside.
+\cs_new_protected:Npn \__igm_idx_write:nnnn #1#2#3#4
+  {
+    \@bsphack
+    \protected@write \@indexfile { }
+      { \token_to_str:N \indexentry
+        { {#1} { \tl_to_str:n {#2} } { \tl_to_str:n {#3} } { \tl_to_str:n {#4} } } { \thepage } }
+    \@esphack
+  }
+\cs_generate_variant:Nn \__igm_idx_write:nnnn { VnVn }
+%% the words ignored at the start of a sub-entry travel with the records (ADR-19)
+\AtBeginDocument
+  {
+    \iow_now:cx { @indexfile }
+      { \token_to_str:N \indexentry
+        { { config } { \c_igm_string_idx_stopwords_tl } { } { } } { 0 } }
+  }
+
+\tl_new:N \l__igm_idx_sort_tl
+\tl_new:N \l__igm_idx_kind_tl
+\keys_define:nn { igm / idx }
+  {
+    sort .tl_set:N = \l__igm_idx_sort_tl ,
+    range .choices:nn = { begin , end } { \tl_set_eq:NN \l__igm_idx_kind_tl \l_keys_choice_tl } ,
+  }
+%% \idx[sort=, range=begin|end]{main} or {main!sub}. Pages that follow each other stay
+%% apart; a range is printed only between range=begin and range=end.
+\NewDocumentCommand \idx { O{} m }
+  {
+    \group_begin:
+      \tl_clear:N \l__igm_idx_sort_tl
+      \tl_set:Nn \l__igm_idx_kind_tl { page }
+      \keys_set:nn { igm / idx } {#1}
+      \__igm_idx_write:VnVn \l__igm_idx_kind_tl {#2} \l__igm_idx_sort_tl { }
+    \group_end:
+  }
+%% \idxsee{term}{target}: 'see also target' below the term
+\NewDocumentCommand \idxsee { m m } { \__igm_idx_write:nnnn { see } {#1} { } {#2} }
+
+%% ================================================================ the entries as boxes
+%% A unit is one entry with all its turned lines, together with the group letter above it
+%% if it is the first of its group: neither can be parted from it (HR-18, CMP-34).
+\int_new:N \g__igm_idx_count_int
+\bool_new:N \g__igm_idx_letter_bool
+\box_new:N \g__igm_idx_letter_box
+\box_new:N \l__igm_idx_entry_box
+\box_new:N \l__igm_idx_wrap_box
+\dim_new:N \g__igm_idx_lastdepth_dim
+\int_new:N \g__igm_idx_lines_int
+
+\cs_new:Npn \igmidxnumbers { \c_igm_string_idx_numbers_tl }
+\cs_new_protected:Npn \__igm_idx_letter:n #1
+  {
+    \hbox_gset:Nn \g__igm_idx_letter_box { \IgmStyle { idx-letter } #1 }
+    \bool_gset_true:N \g__igm_idx_letter_bool
+  }
+%% CMP-33: main entries at 0, sub-entries at 9, turned lines of both at 18
+\cs_new_protected:Npn \__igm_idx_entry:nn #1#2   %% indent, content
+  {
+    \vbox_set_top:Nn \l__igm_idx_entry_box
+      {
+        \dim_set:Nn \hsize { \IgmDim { idx/col-w } }
+        \IgmFont { idx-entry }
+        \dim_set:Nn \baselineskip { \IgmDim { idx/lead } }
+        \skip_set:Nn \leftskip { \IgmDim { idx/indent-turn } }
+        \skip_set:Nn \rightskip { \c_zero_dim plus 1fil }
+        \skip_set:Nn \parfillskip { \c_zero_dim plus 1fil }
+        \skip_zero:N \parskip \dim_zero:N \parindent
+        \int_set:Nn \hyphenpenalty { \IgmNum { text/hyphen-penalty } }
+        \int_set:Nn \exhyphenpenalty { \IgmNum { text/hyphen-penalty } }
+        \noindent \color { \IgmRoleColour { idx-entry } }
+        \tex_kern:D \dim_eval:n { #1 - \IgmDim { idx/indent-turn } } \scan_stop:
+        #2 \par
+        \dim_gset:Nn \g__igm_idx_lastdepth_dim { \prevdepth }
+        \int_gset:Nn \g__igm_idx_lines_int { \prevgraf }
+      }
+    \int_gincr:N \g__igm_idx_count_int
+    \__igm_idx_store:n { \int_use:N \g__igm_idx_count_int }
+  }
+\cs_new_protected:Npn \__igm_idx_store:n #1
+  {
+    \box_if_exist:cF { g__igm_idx_ #1 _box }
+      { \box_new:c { g__igm_idx_ #1 _box } \box_new:c { g__igm_idx_ #1 _head_box } }
+    \tl_gclear_new:c { g__igm_idx_ #1 _extra_tl }
+    \tl_gset:cx { g__igm_idx_ #1 _extra_tl }
+      { \dim_eval:n { \box_dp:N \l__igm_idx_entry_box - \g__igm_idx_lastdepth_dim } }
+    \tl_gclear_new:c { g__igm_idx_ #1 _lines_tl }
+    \tl_gset:cx { g__igm_idx_ #1 _lines_tl } { \int_use:N \g__igm_idx_lines_int }
+    %% wrapped first: taking the height from a vertical box would move its text down
+    \hbox_set:Nn \l__igm_idx_wrap_box { \box_use:N \l__igm_idx_entry_box }
+    \box_set_wd:Nn \l__igm_idx_wrap_box { \c_zero_dim }
+    \box_set_ht:Nn \l__igm_idx_wrap_box { \c_zero_dim }
+    \box_set_dp:Nn \l__igm_idx_wrap_box { \c_zero_dim }
+    \box_gset_eq:cN { g__igm_idx_ #1 _box } \l__igm_idx_wrap_box
+    \tl_gclear_new:c { g__igm_idx_ #1 _head_tl }
+    \bool_if:NTF \g__igm_idx_letter_bool
+      {
+        \tl_gset:cn { g__igm_idx_ #1 _head_tl } { yes }
+        \box_gset_eq:cN { g__igm_idx_ #1 _head_box } \g__igm_idx_letter_box
+        \box_gset_wd:cn { g__igm_idx_ #1 _head_box } { \c_zero_dim }
+        \box_gset_ht:cn { g__igm_idx_ #1 _head_box } { \c_zero_dim }
+        \box_gset_dp:cn { g__igm_idx_ #1 _head_box } { \c_zero_dim }
+        \bool_gset_false:N \g__igm_idx_letter_bool
+      }
+      { \tl_gclear:c { g__igm_idx_ #1 _head_tl } }
+  }
+%% MIC-17: three spaces between the term and its pages
+\cs_new_protected:Npn \__igm_idx_line:nnn #1#2#3   %% indent, term, pages
+  {
+    \__igm_idx_entry:nn {#1}
+      { #2 \tl_if_blank:nF {#3} { \skip_horizontal:n { \IgmDim { idx/term-sep } } #3 } }
+  }
+
+\NewDocumentEnvironment { igmindex } { }
+  {
+    \cs_set_protected:Npn \igmidxletter ##1 { \__igm_idx_letter:n {##1} }
+    \cs_set_protected:Npn \igmidxmain ##1##2
+      { \__igm_idx_line:nnn { \IgmDim { idx/indent-main } } {##1} {##2} }
+    \cs_set_protected:Npn \igmidxsub ##1##2
+      { \__igm_idx_line:nnn { \IgmDim { idx/indent-sub } } {##1} {##2} }
+    %% CMP-35: only the words 'see also' are italic
+    \cs_set_protected:Npn \igmidxsee ##1
+      { \__igm_idx_entry:nn { \IgmDim { idx/indent-sub } }
+          { \group_begin: \IgmFont { idx-xref } \c_igm_string_idx_see_tl \group_end: \c_space_tl ##1 } }
+    \ignorespaces
+  }
+  { }
+
+%% ================================================================ columns and pages
+\int_new:N \g__igm_idx_page_int
+\int_new:N \l__igm_ip_next_int          %% first unit not yet placed
+\int_new:N \l__igm_ip_col_int
+\bool_new:N \l__igm_ip_empty_bool       %% the column has nothing yet
+\bool_new:N \l__igm_ip_stop_bool
+\bool_new:N \l__igm_ip_draw_bool
+\dim_new:N \l__igm_ip_y_dim             %% last baseline of the column
+\dim_new:N \l__igm_ip_head_dim
+\dim_new:N \l__igm_ip_first_dim
+\dim_new:N \l__igm_ip_last_dim
+\dim_new:N \l__igm_ip_limit_dim
+\dim_new:N \l__igm_ip_low_dim
+\dim_new:N \l__igm_ip_high_dim
+\dim_new:N \l__igm_ip_mid_dim
+\box_new:N \l__igm_ip_page_box
+%% GEO-10: the opening page and the following pages have their own first baselines
+\cs_new:Npn \__igm_ip_top:n #1    %% 9 or 13
+  {
+    \int_compare:nNnTF { \g__igm_idx_page_int } = { 0 }
+      { \str_if_eq:nnTF {#1} { 9 } { \IgmDim { idx/open-col23 } } { \IgmDim { idx/open-col1 } } }
+      { \IgmDim { idx/cont-base- #1 } }
+  }
+\cs_new:Npn \__igm_ip_bottom:
+  {
+    \int_compare:nNnTF { \g__igm_idx_page_int } = { 0 }
+      { \IgmDim { idx/open-bottom } } { \IgmDim { idx/cont-bottom } }
+  }
+
+\cs_new_protected:Npn \__igm_ip_put:Nnn #1#2#3   %% box, column, baseline from the trim
+  {
+    \hbox_set:Nn \l__igm_ip_page_box
+      {
+        \hbox_unpack_drop:N \l__igm_ip_page_box
+        \hbox_overlap_right:n
+          {
+            \skip_horizontal:n { \IgmDim { idx/col-pitch } * (#2) }
+            \box_move_down:nn { #3 - \IgmDim { base/first-10 } } { \box_use:N #1 }
+          }
+      }
+  }
+\cs_generate_variant:Nn \__igm_ip_put:Nnn { c }
+
+%% where unit #1 would stand in the column being filled
+\cs_new_protected:Npn \__igm_ip_try:n #1
+  {
+    \tl_if_empty:cTF { g__igm_idx_ #1 _head_tl }
+      {
+        \dim_set:Nn \l__igm_ip_first_dim
+          { \bool_if:NTF \l__igm_ip_empty_bool { \__igm_ip_top:n { 9 } }
+              { \l__igm_ip_y_dim + \IgmDim { idx/lead } } }
+      }
+      {
+        %% RHY-09: 21 above a group letter, 14 below it
+        \dim_set:Nn \l__igm_ip_head_dim
+          { \bool_if:NTF \l__igm_ip_empty_bool { \__igm_ip_top:n { 13 } }
+              { \l__igm_ip_y_dim + \IgmDim { idx/before-letter } } }
+        \dim_set:Nn \l__igm_ip_first_dim { \l__igm_ip_head_dim + \IgmDim { idx/after-letter } }
+      }
+    \dim_set:Nn \l__igm_ip_last_dim { \l__igm_ip_first_dim + \tl_use:c { g__igm_idx_ #1 _extra_tl } }
+  }
+\cs_new_protected:Npn \__igm_ip_accept:n #1
+  {
+    \bool_if:NT \l__igm_ip_draw_bool
+      {
+        \tl_if_empty:cF { g__igm_idx_ #1 _head_tl }
+          { \__igm_ip_put:cnn { g__igm_idx_ #1 _head_box } { \l__igm_ip_col_int } { \l__igm_ip_head_dim } }
+        \__igm_ip_put:cnn { g__igm_idx_ #1 _box } { \l__igm_ip_col_int } { \l__igm_ip_first_dim }
+      }
+    \dim_set_eq:NN \l__igm_ip_y_dim \l__igm_ip_last_dim
+    \bool_set_false:N \l__igm_ip_empty_bool
+    \int_incr:N \l__igm_ip_next_int
+  }
+\cs_generate_variant:Nn \__igm_ip_try:n { V }
+\cs_generate_variant:Nn \__igm_ip_accept:n { V }
+%% three columns down to \l__igm_ip_limit_dim, starting with unit \l__igm_ip_next_int
+\cs_new_protected:Npn \__igm_ip_fill:
+  {
+    \int_step_inline:nnn { 0 } { 2 }
+      {
+        \int_set:Nn \l__igm_ip_col_int {##1}
+        \bool_set_true:N \l__igm_ip_empty_bool
+        \bool_set_false:N \l__igm_ip_stop_bool
+        \bool_do_until:nn
+          { \l__igm_ip_stop_bool || \int_compare_p:n { \l__igm_ip_next_int > \g__igm_idx_count_int } }
+          {
+            \int_compare:nNnTF { \l__igm_ip_next_int } > { \g__igm_idx_count_int }
+              { \bool_set_true:N \l__igm_ip_stop_bool }
+              {
+                \__igm_ip_try:V \l__igm_ip_next_int
+                \dim_compare:nNnTF { \l__igm_ip_last_dim }
+                  > { \l__igm_ip_limit_dim + \IgmDim { idx/limit-slack } }
+                  { \bool_set_true:N \l__igm_ip_stop_bool }
+                  { \__igm_ip_accept:V \l__igm_ip_next_int }
+              }
+          }
+      }
+  }
+%% would everything that is left fit down to \l__igm_ip_limit_dim?
+\int_new:N \l__igm_ip_save_int
+\prg_new_protected_conditional:Npnn \__igm_ip_if_rest_fits: { TF }
+  {
+    \int_set_eq:NN \l__igm_ip_save_int \l__igm_ip_next_int
+    \bool_set_false:N \l__igm_ip_draw_bool
+    \__igm_ip_fill:
+    \int_compare:nNnTF { \l__igm_ip_next_int } > { \g__igm_idx_count_int }
+      { \int_set_eq:NN \l__igm_ip_next_int \l__igm_ip_save_int \prg_return_true: }
+      { \int_set_eq:NN \l__igm_ip_next_int \l__igm_ip_save_int \prg_return_false: }
+  }
+%% HR-20: on the last page the shortest depth that still takes everything
+\cs_new_protected:Npn \__igm_ip_balance:
+  {
+    \dim_set:Nn \l__igm_ip_low_dim { \__igm_ip_top:n { 9 } }
+    \dim_set:Nn \l__igm_ip_high_dim { \__igm_ip_bottom: }
+    \int_step_inline:nn { \IgmNum { idx/balance-steps } }
+      {
+        \dim_set:Nn \l__igm_ip_mid_dim { ( \l__igm_ip_low_dim + \l__igm_ip_high_dim ) / 2 }
+        \dim_set_eq:NN \l__igm_ip_limit_dim \l__igm_ip_mid_dim
+        \__igm_ip_if_rest_fits:TF
+          { \dim_set_eq:NN \l__igm_ip_high_dim \l__igm_ip_mid_dim }
+          { \dim_set_eq:NN \l__igm_ip_low_dim \l__igm_ip_mid_dim }
+      }
+    \dim_set_eq:NN \l__igm_ip_limit_dim \l__igm_ip_high_dim
+  }
+\cs_new_protected:Npn \__igm_ip_page:
+  {
+    \hbox_set:Nn \l__igm_ip_page_box { }
+    \int_compare:nNnT { \g__igm_idx_page_int } = { 0 }
+      {
+        %% CMP-01: the title stands where 'Contents' stands
+        \hbox_set:Nn \l__igm_idx_entry_box { \IgmStyle { ch } \c_igm_string_index_tl }
+        \box_set_ht:Nn \l__igm_idx_entry_box { \c_zero_dim }
+        \box_set_dp:Nn \l__igm_idx_entry_box { \c_zero_dim }
+        \box_set_wd:Nn \l__igm_idx_entry_box { \c_zero_dim }
+        \__igm_ip_put:Nnn \l__igm_idx_entry_box { 0 } { \IgmDim { toc/title-base } }
+      }
+    \dim_set:Nn \l__igm_ip_limit_dim { \__igm_ip_bottom: }
+    \__igm_ip_if_rest_fits:TF { \__igm_ip_balance: } { \dim_set:Nn \l__igm_ip_limit_dim { \__igm_ip_bottom: } }
+    \bool_set_true:N \l__igm_ip_draw_bool
+    \int_set_eq:NN \l__igm_ip_save_int \l__igm_ip_next_int
+    \__igm_ip_fill:
+    %% a unit taller than a column must not stop the run
+    \int_compare:nNnT { \l__igm_ip_next_int } = { \l__igm_ip_save_int }
+      {
+        \int_compare:nNnF { \l__igm_ip_next_int } > { \g__igm_idx_count_int }
+          {
+            \msg_warning:nnx { igm-index } { too-tall }
+              { \tl_use:c { g__igm_idx_ \int_use:N \l__igm_ip_next_int _lines_tl } }
+            \int_set:Nn \l__igm_ip_col_int { 0 }
+            \bool_set_true:N \l__igm_ip_empty_bool
+            \__igm_ip_try:V \l__igm_ip_next_int
+            \__igm_ip_accept:V \l__igm_ip_next_int
+          }
+      }
+    \thispagestyle { igmindex }
+    \box_set_wd:Nn \l__igm_ip_page_box { \c_zero_dim }
+    \box_set_ht:Nn \l__igm_ip_page_box { \c_zero_dim }
+    \box_set_dp:Nn \l__igm_ip_page_box { \c_zero_dim }
+    \hbox:n { \box_use_drop:N \l__igm_ip_page_box }
+    \clearpage
+    \int_gincr:N \g__igm_idx_page_int
+  }
+
+\NewDocumentCommand \printbookindex { }
+  {
+    \IgmEndChapter
+    \clearpage
+    \group_begin:
+      \int_gzero:N \g__igm_idx_count_int
+      \int_gzero:N \g__igm_idx_page_int
+      \bool_gset_false:N \g__igm_idx_letter_bool
+      %% the kernel reports a missing file, which is what makes latexmk run the sorting step
+      \use:c { @input } { \c_sys_jobname_str .ind }
+      \int_compare:nNnT { \g__igm_idx_count_int } = { 0 }
+        { \msg_warning:nn { igm-index } { empty } }
+      \int_set:Nn \l__igm_ip_next_int { 1 }
+      \__igm_ip_page:
+      \int_while_do:nNnn { \l__igm_ip_next_int } < { \g__igm_idx_count_int + 1 } { \__igm_ip_page: }
+    \group_end:
+  }

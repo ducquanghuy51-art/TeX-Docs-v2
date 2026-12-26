@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{cornellnote}
+\usepackage{fastgeo-draw}
+
+\ExplSyntaxOn
+\NewDocumentCommand{\CheckFpEq}{m m m}{
+  \fp_compare:nNnF {#1} = {#2}
+    { \PackageError{geofast-test}{#3}{} }
+}
+\ExplSyntaxOff
+
+\begin{document}
+
+%% Test 1A: Co lap ID trung ten (C3)
+\CornellGeoPad[label={Pad 1: AB=4}]{
+  \GeoPoint{id=A,pos={0,0}}
+  \GeoPoint{id=B,pos={4,0}}
+  \CheckFpEq{sqrt((\GeoValP{B.x}-\GeoValP{A.x})^2+(\GeoValP{B.y}-\GeoValP{A.y})^2)}{4}{Pad 1 expected AB=4}
+  \GeoDrawSegment{A,B}
+}
+\enspace
+\CornellGeoPad[label={Pad 2: AB=10}]{
+  \GeoPoint{id=A,pos={0,0}}
+  \GeoPoint{id=B,pos={10,0}}
+  \CheckFpEq{sqrt((\GeoValP{B.x}-\GeoValP{A.x})^2+(\GeoValP{B.y}-\GeoValP{A.y})^2)}{10}{Pad 2 expected AB=10}
+  \GeoDrawSegment{A,B}
+}
+
+%% Kiem tra khong ro ri A ra ngoai scope
+\GeoIfDefined{A}{\PackageError{geofast-test}{Point A leaked outside scope=true GeoPad}{}}{}
+
+%% Test 1B: Chia se diem khi scope=false
+\CornellGeoPad[scope=false, label={Pad 3: scope=false}]{
+  \GeoPoint{id=P,pos={2,3}}
+  \GeoDrawPoint{P}
+}
+\enspace
+\CornellGeoPad[scope=false, label={Pad 4: doc P.x}]{
+  \CheckFpEq{\GeoValP{P.x}}{2}{Expected shared P.x=2 with scope=false}
+  \GeoDrawPoint{P}
+}
+
+%% Test 1C: Chong vo khi dan nguyen geofigure vao GeoPad (C1)
+\CornellGeoPad[label={Pad 5: nested geofigure}]{
+  \begin{geofigure}[theme=default, scale=0.5]
+    \GeoPoint{id=X,pos={-2,-1}}
+    \GeoPoint{id=Y,pos={2,-1}}
+    \GeoPoint{id=Z,pos={0,2}}
+    \GeoDrawPolygon{X,Y,Z}
+    \GeoDrawPoint{X,Y,Z}
+  \end{geofigure}
+}
+
+\end{document}

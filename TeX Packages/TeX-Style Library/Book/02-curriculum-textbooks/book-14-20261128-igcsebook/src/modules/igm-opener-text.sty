@@ -1,0 +1,243 @@
+%% igm-opener-text.sty -- syllabus pieces and the history card (CMP-12..14, RHY-03, 04, MATH-04, 05).
+%% Part of igm-opener, which loads it; split off so that no module passes 350 lines.
+%% No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-opener-text}{2026-11-28}{0.1-m5}{Topic openers: syllabus pieces and the history card}
+\RequirePackage{igm-opener-panel}
+
+%% ================================================================ CMP-12 the syllabus
+%% \begin{syllabus}[open=none|top|bottom, chamfer-y=]
+%%   \sylentry{E1.1}{text} ... \sylcolumnbreak ...
+%% \end{syllabus}
+%% open=bottom: the first piece, at the foot of the left page; open=top: its continuation at
+%% the head of the right page; open=none: a whole box at the head of the right page.
+\str_new:N \l__igm_syl_open_str
+\tl_new:N \l__igm_syl_cy_tl
+\keys_define:nn { igm / syllabus }
+  {
+    open .choices:nn = { none , top , bottom } { \str_set:NV \l__igm_syl_open_str \l_keys_choice_tl } ,
+    open .initial:n = none ,
+    chamfer-y .tl_set:N = \l__igm_syl_cy_tl ,
+  }
+\bool_new:N \g__igm_col_started_bool
+\NewDocumentCommand \sylentry { m +m }
+  {
+    \par
+    \bool_if:NT \g__igm_col_started_bool
+      { \skip_vertical:n { \IgmDim { syl/entry } - \IgmDim { syl/lead } - \parskip } }
+    \bool_gset_true:N \g__igm_col_started_bool
+    \bool_gset_false:N \g__igm_ink_pending_bool
+    \group_begin: \noindent \IgmStyle { syl-code } #1 \par \group_end:
+    \color { \IgmRoleColour { syl-body } }
+    \skip_vertical:n { - \parskip }
+    #2 \par
+  }
+\NewDocumentCommand \sylcolumnbreak { }
+  { \msg_error:nnn { igm-opener } { outside } { \sylcolumnbreak } }
+\seq_new:N \l__igm_syl_seq
+\tl_new:N \l__igm_syl_column_tl
+\cs_new_protected:Npn \__igm_syl_column:Nn #1#2
+  {
+    \bool_gset_false:N \g__igm_col_started_bool
+    \__igm_gvtop:Nnn #1 { \IgmDim { syl/col-w } }
+      {
+        \IgmFont { syl-body }
+        \skip_set:Nn \parskip { \IgmDim { syl/para } - \IgmDim { syl/lead } }
+        \cs_set_eq:NN \textsuperscript \__igm_sup:n
+        %% a colour set before the first paragraph would leave the box without a height
+        \bool_gset_true:N \g__igm_ink_pending_bool
+        \tl_set:Nn \l__igm_ink_tl { \IgmRoleColour { syl-body } }
+        #2
+      }
+  }
+\tl_new:N \l__igm_side_tl
+\dim_new:N \l__igm_first_dim
+\dim_new:N \l__igm_deep_dim
+\NewDocumentEnvironment { syllabus } { O{} +b }
+  {
+    \bool_if:NF \l__igm_in_opener_bool { \msg_error:nnn { igm-opener } { outside } { syllabus } }
+    \tl_clear:N \l__igm_syl_cy_tl
+    \keys_set:nn { igm / syllabus } { open = none }
+    \keys_set:nn { igm / syllabus } {#1}
+    \tl_set:Nx \l__igm_side_tl { \str_if_eq:VnTF \l__igm_syl_open_str { bottom } { verso } { recto } }
+    \bool_if:cT { g__igm_syl_ \l__igm_side_tl _bool }
+      { \msg_warning:nnxx { igm-opener } { piece-twice } { \l__igm_op_topic_tl } { \l__igm_side_tl } }
+    \bool_gset_true:c { g__igm_syl_ \l__igm_side_tl _bool }
+    \tl_gset:cx { g__igm_syl_ \l__igm_side_tl _open_tl } { \l__igm_syl_open_str }
+    \dim_gset:cn { g__igm_syl_ \l__igm_side_tl _cy_dim }
+      { \tl_if_empty:NTF \l__igm_syl_cy_tl { \IgmDim { shp/chamfer-box } } { \l__igm_syl_cy_tl } }
+    \seq_set_split:Nnn \l__igm_syl_seq { \sylcolumnbreak } {#2}
+    %% first baseline below the top edge: below the head and its rule, or a continuation
+    \dim_set:Nn \l__igm_first_dim
+      { \str_if_eq:VnTF \l__igm_syl_open_str { top } { \IgmDim { syl/cont-first } }
+          { \IgmDim { syl/rule } + \IgmDim { syl/first-code } } }
+    \dim_zero:N \l__igm_deep_dim
+    \seq_pop_left:NNF \l__igm_syl_seq \l__igm_syl_column_tl { \tl_clear:N \l__igm_syl_column_tl }
+    \__igm_syl_keep:nV { one } \l__igm_syl_column_tl
+    \seq_pop_left:NNF \l__igm_syl_seq \l__igm_syl_column_tl { \tl_clear:N \l__igm_syl_column_tl }
+    \__igm_syl_keep:nV { two } \l__igm_syl_column_tl
+    \dim_gset:cn { g__igm_syl_ \l__igm_side_tl _h_dim }
+      {
+        \l__igm_first_dim + \l__igm_deep_dim +
+        \str_case:Vn \l__igm_syl_open_str
+          { { none } { \IgmDim { syl/pad-max } } { top } { \IgmDim { syl/pad-min } }
+            { bottom } { \IgmDim { syl/pad-broken } } }
+      }
+  }
+  { \ignorespacesafterend }
+\cs_new_protected:Npn \__igm_syl_keep:nn #1#2
+  {
+    \exp_args:Nc \__igm_syl_column:Nn { g__igm_syl_ \l__igm_side_tl _ #1 _box } {#2}
+    \exp_args:Nc \__igm_lastbase:N { g__igm_syl_ \l__igm_side_tl _ #1 _box }
+    \dim_set:Nn \l__igm_deep_dim { \dim_max:nn { \l__igm_deep_dim } { \l__igm_lastbase_dim } }
+  }
+\cs_generate_variant:Nn \__igm_syl_keep:nn { nV }
+
+%% ================================================================ CMP-13, 14 the history card
+%% \begin{historycard}[bottom=|top=, narrow=, pad=]{Title}
+%%   \portrait[width=, height=, right=, top=]{file}{caption}     (first, if there is one)
+%%   paragraphs
+%% \end{historycard}
+%% Text lines beside the portrait are narrow. Their number follows from the caption; the key
+%% 'narrow' sets it by hand. MATH-05: \histvar{x} is an italic variable, \histop{=} an operator.
+\tl_new:N \l__igm_card_top_tl
+\tl_new:N \l__igm_card_bottom_tl
+\tl_new:N \l__igm_card_pad_tl
+\int_new:N \l__igm_card_narrow_int
+\keys_define:nn { igm / card }
+  {
+    top .tl_set:N = \l__igm_card_top_tl ,
+    bottom .tl_set:N = \l__igm_card_bottom_tl ,
+    pad .tl_set:N = \l__igm_card_pad_tl ,
+    narrow .int_set:N = \l__igm_card_narrow_int ,
+  }
+\tl_new:N \l__igm_pt_w_tl \tl_new:N \l__igm_pt_h_tl \tl_new:N \l__igm_pt_right_tl \tl_new:N \l__igm_pt_top_tl
+\keys_define:nn { igm / portrait }
+  {
+    width .tl_set:N = \l__igm_pt_w_tl , height .tl_set:N = \l__igm_pt_h_tl ,
+    right .tl_set:N = \l__igm_pt_right_tl , top .tl_set:N = \l__igm_pt_top_tl ,
+  }
+\bool_new:N \g__igm_portrait_bool
+\dim_new:N \g__igm_portrait_x_dim     %% from the card's left edge
+\dim_new:N \g__igm_portrait_y_dim     %% from the card's top edge
+\dim_new:N \g__igm_portrait_h_dim
+\dim_new:N \g__igm_caption_base_dim   %% from the card's top edge
+\dim_new:N \g__igm_caption_last_dim
+\bool_new:N \l__igm_in_card_bool
+\int_new:N \g__igm_card_lines_int
+\int_new:N \g__igm_card_pars_int
+\int_new:N \l__igm_card_k_int
+
+\NewDocumentCommand \portrait { O{} m +m }
+  {
+    \bool_if:NF \l__igm_in_card_bool { \msg_error:nnn { igm-opener } { outside } { \portrait } }
+    \tl_set:Nn \l__igm_pt_w_tl { \IgmDim { portrait/w } }
+    \tl_set:Nn \l__igm_pt_h_tl { \IgmDim { portrait/h } }
+    \tl_set:Nn \l__igm_pt_right_tl { \IgmDim { portrait/right } }
+    \tl_set:Nn \l__igm_pt_top_tl { \IgmDim { portrait/top } }
+    \keys_set:nn { igm / portrait } {#1}
+    \bool_gset_true:N \g__igm_portrait_bool
+    \dim_gset:Nn \g__igm_portrait_x_dim
+      { \IgmDim { text/width } - ( \l__igm_pt_right_tl ) - ( \l__igm_pt_w_tl ) }
+    \dim_gset:Nn \g__igm_portrait_y_dim { \l__igm_pt_top_tl }
+    \dim_gset:Nn \g__igm_portrait_h_dim { \l__igm_pt_h_tl }
+    \hbox_gset:Nn \g__igm_portrait_box { \IgmImage {#2} { \l__igm_pt_w_tl } { \l__igm_pt_h_tl } }
+    \dim_gset:Nn \g__igm_caption_base_dim
+      { \g__igm_portrait_y_dim + \g__igm_portrait_h_dim + \IgmDim { card/caption } }
+    %% the caption is not card text: it neither takes the card's line shape nor counts
+    \bool_set_false:N \l__igm_in_card_bool
+    \__igm_gvtop:Nnn \g__igm_caption_box { \IgmDim { text/width } - \g__igm_portrait_x_dim }
+      { \IgmFont { cap } \noindent \color { \IgmRoleColour { cap } } #3 }
+    \__igm_lastbase:N \g__igm_caption_box
+    \dim_gset:Nn \g__igm_caption_last_dim { \g__igm_caption_base_dim + \l__igm_lastbase_dim }
+    \bool_set_true:N \l__igm_in_card_bool
+    \ignorespaces
+  }
+
+%% full width of the card text, and the width left of the portrait
+\cs_new:Npn \__igm_card_full: { \IgmDim { text/width } - \IgmDim { card/text-x } - \IgmDim { card/text-x } }
+\cs_new:Npn \__igm_card_narrow:
+  { \g__igm_portrait_x_dim - \IgmDim { card/wrap-gap } - \IgmDim { card/text-x } }
+%% \parshape is dropped at the end of every paragraph: set it again with the lines left over
+\cs_new_protected:Npn \__igm_card_shape:
+  {
+    \bool_lazy_and:nnT { \l__igm_in_card_bool } { \g__igm_portrait_bool }
+      {
+        \int_compare:nNnTF { \l__igm_card_narrow_int } > { -1 }
+          { \int_set:Nn \l__igm_card_k_int { \l__igm_card_narrow_int - \g__igm_card_lines_int } }
+          {
+            %% a line is narrow while its baseline lies above caption + one line
+            \int_set:Nn \l__igm_card_k_int
+              {
+                \fp_eval:n
+                  {
+                    ceil( ( \dim_to_fp:n { \g__igm_caption_last_dim + \IgmDim { card/lead }
+                              - \IgmDim { card/head } - \IgmDim { card/body }
+                              - \IgmDim { card/lead } * \g__igm_card_lines_int
+                              - ( \IgmDim { card/para } - \IgmDim { card/lead } ) * \g__igm_card_pars_int } )
+                          / \dim_to_fp:n { \IgmDim { card/lead } } - 0.001 )
+                  }
+              }
+          }
+        \int_compare:nNnT { \l__igm_card_k_int } > { 0 } { \__igm_card_parshape: }
+      }
+  }
+\tl_new:N \l__igm_shape_tl
+\cs_new_protected:Npn \__igm_card_parshape:
+  {
+    \tl_set:Nx \l__igm_shape_tl
+      { \prg_replicate:nn { \l__igm_card_k_int }
+          { ~ \dim_use:N \c_zero_dim \c_space_tl \dim_eval:n { \__igm_card_narrow: } } }
+    \tex_parshape:D \int_eval:n { \l__igm_card_k_int + 1 } ~ \l__igm_shape_tl
+      \c_zero_dim \dim_eval:n { \__igm_card_full: } \scan_stop:
+  }
+\AddToHook { para/begin } { \__igm_card_shape: }
+\AddToHook { para/after }
+  {
+    \bool_if:NT \l__igm_in_card_bool
+      { \int_gadd:Nn \g__igm_card_lines_int { \tex_prevgraf:D } \int_gincr:N \g__igm_card_pars_int }
+  }
+
+\NewDocumentEnvironment { historycard } { O{} m +b }
+  {
+    \bool_if:NF \l__igm_in_opener_bool { \msg_error:nnn { igm-opener } { outside } { historycard } }
+    \tl_clear:N \l__igm_card_top_tl
+    \tl_set:Nn \l__igm_card_bottom_tl { \IgmDim { card/default-bottom } }
+    \tl_set:Nn \l__igm_card_pad_tl { \IgmDim { card/pad-min } }
+    \int_set:Nn \l__igm_card_narrow_int { -1 }
+    \keys_set:nn { igm / card } {#1}
+    \bool_gset_true:N \g__igm_card_bool
+    \bool_gset_false:N \g__igm_portrait_bool
+    \int_gzero:N \g__igm_card_lines_int
+    \int_gzero:N \g__igm_card_pars_int
+    \hbox_gset:Nn \g__igm_card_head_box { \IgmStyle { his-head } #2 }
+    \__igm_gvtop:Nnn \g__igm_card_body_box { \__igm_card_full: }
+      {
+        \bool_set_true:N \l__igm_in_card_bool
+        \IgmFont { his-body }
+        \skip_set:Nn \parskip { \IgmDim { card/para } - \IgmDim { card/lead } }
+        %% FIX-01: with a line shape (\parshape) and endlessly stretchable line ends, every
+        %% way of breaking into the same number of lines costs the same, and TeX could leave
+        %% a first line of one word. A limited stretch makes a short line cost something; the
+        %% high tolerance keeps a hard paragraph from running past its room instead.
+        \skip_set:Nn \rightskip { \c_zero_dim plus \IgmDim { card/ragged-stretch } }
+        \int_set:Nn \tolerance { \IgmNum { card/tolerance } }
+        \int_set:Nn \hbadness { \IgmNum { card/tolerance } + 1 }
+        \cs_set_eq:NN \textsuperscript \__igm_sup:n
+        \cs_set_protected:Npn \histvar ##1
+          { \group_begin: \rmfamily \itshape \selectfont ##1 \group_end: }
+        \cs_set_protected:Npn \histop ##1 { \ensuremath { \mathord { ##1 } } }
+        \bool_gset_true:N \g__igm_ink_pending_bool
+        \tl_set:Nn \l__igm_ink_tl { \IgmRoleColour { his-body } }
+        #3
+      }
+    \__igm_lastbase:N \g__igm_card_body_box
+    %% height follows the text, or the caption if that reaches lower
+    \dim_set:Nn \l__igm_y_dim { \IgmDim { card/head } + \IgmDim { card/body } + \l__igm_lastbase_dim }
+    \bool_if:NT \g__igm_portrait_bool
+      { \dim_set:Nn \l__igm_y_dim { \dim_max:nn { \l__igm_y_dim } { \g__igm_caption_last_dim } } }
+    \dim_gset:Nn \g__igm_card_h_dim { \l__igm_y_dim + \l__igm_card_pad_tl }
+    \dim_gset:Nn \g__igm_card_top_dim
+      { \tl_if_empty:NTF \l__igm_card_top_tl
+          { \l__igm_card_bottom_tl - \g__igm_card_h_dim } { \l__igm_card_top_tl } }
+  }
+  { \ignorespacesafterend }

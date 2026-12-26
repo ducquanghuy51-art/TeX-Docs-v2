@@ -1,0 +1,244 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modules/cp-chapter}[2026/11/05 Pearson CP1 Chapter & Section]
+
+\RequirePackage{modules/cp-pagestyle}
+
+% ---------------------------------------------------------------------------
+% Navigation links (section 3.2).
+% \cpLink ends the current paragraph with a right-aligned "-> page X". The
+% TeXbook right-flush pattern keeps it at the right margin even when it has to
+% drop to its own line (a plain \hfill would be discarded at the line break).
+% \cpBack puts "<- Pure Year 1, ..." on its own right-aligned line.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\cpLink}{m}{%
+  {\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil
+   \mbox{\cpNavigationFont\bfseries\footnotesize\color{cpStructure}$\rightarrow$~#1}%
+   \parfillskip=0pt\finalhyphendemerits=0\par}%
+}
+
+\NewDocumentCommand{\cpBack}{m}{%
+  \par\nopagebreak\hfill\mbox{\cpNavigationFont\itshape\footnotesize\color{cpStructure}$\leftarrow$~#1}\par
+}
+
+% ---------------------------------------------------------------------------
+% Chapter opener keys.
+% ---------------------------------------------------------------------------
+\pgfkeys{
+  /cp/opener/.cd,
+  title/.store in=\cp@op@title,
+  image/.store in=\cp@op@image,
+  objectives/.store in=\cp@op@objectives,
+  context/.store in=\cp@op@context,
+  prior/.store in=\cp@op@prior
+}
+
+\newsavebox{\cp@op@objbox}
+\newsavebox{\cp@op@ctxbox}
+\newsavebox{\cp@op@priorbox}
+
+% Card styles. The cards are typeset into save boxes and placed as TikZ nodes,
+% so they must be unbreakable and must not add before/after skips.
+\tcbset{
+  cp/opener-objectives/.style={%
+    enhanced,
+    width=\cpObjectivesRatio\textwidth,
+    coltext=cpText,
+    colback=cpKnowledgeFill,
+    colframe=cpKnowledgeFill,
+    boxrule=0pt,
+    arc=\cpRadiusCallout,
+    left=\cpBoxPad,
+    right=\cpBoxPad,
+    top=\cpInsetLarge,
+    bottom=\cpInsetMedium,
+    fontupper=\cpBodyFont\small,
+    cp/pill-overlay={cpStructure}{Objectives},
+    nobeforeafter%
+  },
+  cp/opener-card/.style={%
+    enhanced,
+    coltext=cpText,
+    colback=cpPaper,
+    colframe=cpStructure,
+    boxrule=\cpRuleBadge,
+    arc=\cpRadiusCard,
+    left=\cpInsetMedium,
+    right=\cpInsetMedium,
+    top=\cpInsetMedium,
+    bottom=\cpInsetMedium,
+    fontupper=\small\cpBodyFont,
+    nobeforeafter%
+  },
+}
+
+% Fallback bottom-half artwork: dark blue gradient with smooth air-flow
+% streamlines. Coordinates depend only on the loop index, so the picture is
+% identical on every compilation.
+\newcommand{\cp@op@fallbackbg}{%
+  \begin{scope}
+    \clip (current page.south west) rectangle ([yshift=0.50\paperheight]current page.south east);
+    \shade[top color=cpStructure!85!black, bottom color=cpText!90]
+      (current page.south west) rectangle ([yshift=0.50\paperheight]current page.south east);
+    \begin{scope}[shift={(current page.south west)}]
+      \foreach \i in {0,...,13} {%
+        \pgfmathsetlengthmacro{\cp@op@ya}{(16+\i*8.5)*1mm}%
+        \pgfmathsetlengthmacro{\cp@op@yb}{\cp@op@ya + 16mm*sin(\i*37)}%
+        \pgfmathsetlengthmacro{\cp@op@yc}{\cp@op@ya - 14mm*cos(\i*53)}%
+        \pgfmathsetlengthmacro{\cp@op@yd}{\cp@op@ya + 10mm*sin(\i*71 + 20)}%
+        \pgfmathsetmacro{\cp@op@alpha}{0.28 + 0.14*mod(\i,3)}%
+        \draw[cpKnowledgeFill, line width=7pt, opacity=0.06, line cap=round]
+          (-5mm,\cp@op@ya)
+          .. controls (0.30\paperwidth,\cp@op@yb) and (0.62\paperwidth,\cp@op@yc)
+          .. (\paperwidth+5mm,\cp@op@yd);
+        \draw[cpPaper, line width=0.6pt, opacity=\cp@op@alpha, line cap=round]
+          (-5mm,\cp@op@ya)
+          .. controls (0.30\paperwidth,\cp@op@yb) and (0.62\paperwidth,\cp@op@yc)
+          .. (\paperwidth+5mm,\cp@op@yd);
+      }%
+      \foreach \i in {0,...,4} {%
+        \pgfmathsetlengthmacro{\cp@op@ya}{(40+\i*18)*1mm}%
+        \draw[cpKnowledgeFill, line width=14pt, opacity=0.05, line cap=round]
+          (-10mm,\cp@op@ya)
+          .. controls (0.35\paperwidth,\cp@op@ya+22mm) and (0.65\paperwidth,\cp@op@ya-18mm)
+          .. (\paperwidth+10mm,\cp@op@ya+6mm);
+      }%
+    \end{scope}
+  \end{scope}%
+}
+
+% ---------------------------------------------------------------------------
+% \cpChapterOpener{title=..., image=..., objectives=..., context=..., prior=...}
+% objectives: \item list (use \cpLink at the end of each item).
+% context:    paragraph text.
+% prior:      any body, typically an enumerate with \cpBack lines.
+% The whole page is drawn in one remember-picture overlay; compile twice.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\cpChapterOpener}{m}{%
+  \pgfqkeys{/cp/opener}{title={}, image={}, objectives={}, context={}, prior={},#1}%
+  \ifdefempty{\cp@op@image}{\let\cp@op@image\cp@chapterimage}{}%
+  \cleardoublepage
+  \thispagestyle{plain}%
+  \refstepcounter{chapter}%
+  \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}\cp@op@title}%
+  \markboth{Chapter \thechapter}{\cp@op@title}%
+  \setcounter{section}{0}%
+  \setcounter{cpexample}{0}%
+  \setcounter{cpexercise}{0}%
+  \sbox{\cp@op@objbox}{%
+    \begin{tcolorbox}[cp/opener-objectives]
+      {\bfseries After completing this chapter you should be able to:\par}
+      \begin{itemize}[
+        label={\color{cpStructure}\textbullet},
+        leftmargin=\cpInsetLarge,
+        labelsep=\cpGapMedium,
+        itemsep=\cpObjectiveItemSep,
+        parsep=0pt,
+        topsep=\cpListCompactSep
+      ]
+        \cp@op@objectives
+      \end{itemize}
+    \end{tcolorbox}%
+  }%
+  \sbox{\cp@op@ctxbox}{%
+    \begin{tcolorbox}[cp/opener-card, width=\cpContextRatio\textwidth]
+      \cp@op@context
+    \end{tcolorbox}%
+  }%
+  \sbox{\cp@op@priorbox}{%
+    \begin{tcolorbox}[cp/opener-card, width=\cpPriorRatio\textwidth, top=\cpCalloutTop,
+                      cp/pill-overlay={cpStructure}{Prior knowledge check}, nobeforeafter]
+      \cp@op@prior
+    \end{tcolorbox}%
+  }%
+  \noindent
+  \begin{tikzpicture}[remember picture, overlay]
+    % (d) bottom half: image or fallback artwork
+    \cp@op@drawbackground
+    % (e) context card
+    \node[anchor=south west, inner sep=0pt]
+      at ([xshift=\cpMarginIn, yshift=\cpOpenerCardOffset]current page.south west)
+      {\usebox{\cp@op@ctxbox}};
+    % (f) prior knowledge card
+    \node[anchor=south east, inner sep=0pt]
+      at ([xshift=-\cpMarginOut, yshift=\cpOpenerCardOffset]current page.south east)
+      {\usebox{\cp@op@priorbox}};
+    % (a) chapter title
+    \node[
+      anchor=north west,
+      inner sep=0pt,
+      text width=\cpOpenerTitleRatio\textwidth,
+      align=left,
+      text=cpStructure,
+      font=\fontsize{26}{30}\selectfont\cpHeadingFont\mdseries
+    ] at ([xshift=\cpMarginIn, yshift=-\cpOpenerCardOffset]current page.north west) {\cp@op@title};
+    % (b) huge chapter number
+    \node[
+      anchor=north east,
+      inner sep=0pt,
+      text=cpStructure,
+      font=\fontsize{95}{95}\selectfont\cpHeadingFont
+    ] at ([xshift=-\cpMarginOut, yshift=-\cpOpenerNumberOffset]current page.north east) {\thechapter};
+    % (c) objectives box
+    \node[anchor=north west, inner sep=0pt]
+      at ([xshift=\cpMarginIn, yshift=-\cpOpenerObjectivesOffset]current page.north west)
+      {\usebox{\cp@op@objbox}};
+  \end{tikzpicture}%
+  \null\clearpage
+}
+
+\newif\ifcp@op@useimage
+\newcommand{\cp@op@drawbackground}{%
+  \cp@op@useimagefalse
+  \ifcp@draft\else
+    \ifdefempty{\cp@op@image}{}{%
+      \IfFileExists{\cp@op@image}{\cp@op@useimagetrue}{}%
+    }%
+  \fi
+  \ifcp@op@useimage
+    \node[anchor=south west, inner sep=0pt] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=0.50\paperheight]{\cp@op@image}};
+  \else
+    \cp@op@fallbackbg
+  \fi
+}
+
+% ---------------------------------------------------------------------------
+% Sectioning (section 3.2), titlesec with [explicit].
+% \needspace is issued in the format argument, where titlesec is still in
+% vertical mode.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\cpSectionHeader}{m m}{%
+  \sbox{\cp@section@badge}{{\normalsize\cpStructureLabel[cpStructure]{#1}}}%
+  \setlength{\cp@section@textwidth}{\dimexpr\linewidth-\wd\cp@section@badge-\cpSectionLabelGap\relax}%
+  \sbox{\cp@section@title}{\parbox[t]{\cp@section@textwidth}{\Large\cpHeadingFont\color{cpText}\raggedright #2}}%
+  \raisebox{\dimexpr\ht\cp@section@title-\ht\cp@section@badge\relax}{\usebox{\cp@section@badge}}%
+  \hspace{\cpSectionLabelGap}\usebox{\cp@section@title}%
+}
+
+% Measure the actual badge, including multi-digit numbers. A top-aligned
+% text column preserves the same indent even after an explicit \\ break.
+% The title is indivisible; titlesec's after penalty attaches the paragraph.
+% Needspace is an extra reserve, not an estimate of the title's real height.
+\newsavebox{\cp@section@badge}
+\newsavebox{\cp@section@title}
+\newlength{\cp@section@textwidth}
+\titleformat{\section}[block]
+  {\needspace{5\baselineskip}\normalfont}
+  {}
+  {0pt}
+  {\cpSectionHeader{\thesection}{#1}}
+\titleformat{name=\section, numberless}[block]
+  {\needspace{5\baselineskip}\normalfont}
+  {}
+  {0pt}
+  {\parbox[t]{\linewidth}{\Large\cpHeadingFont\color{cpText}\raggedright #1}}
+\titlespacing*{\section}{0pt}{\cpSectionBefore}{\cpSectionAfter}
+
+\titleformat{\subsection}[block]
+  {\needspace{3\baselineskip}\cpHeadingFont\fontsize{11}{13}\selectfont\color{cpStructure}}
+  {}
+  {0pt}
+  {#1}
+\titlespacing*{\subsection}{0pt}{\cpSubsectionBefore}{\cpInsetSmall}
+
+\endinput

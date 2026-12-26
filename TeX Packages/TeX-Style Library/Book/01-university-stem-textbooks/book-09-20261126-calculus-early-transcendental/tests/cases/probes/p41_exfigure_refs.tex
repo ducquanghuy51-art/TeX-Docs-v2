@@ -1,0 +1,13 @@
+%% BUG-07: references and link targets of exercise figures in two blocks
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\begin{exerciseset}
+\exercise one
+\exercise two \exfigure{\rule{40bp}{15bp}}\label{a} \exfigure{\rule{40bp}{15bp}}\label{b}
+\end{exerciseset}
+\begin{chapterreview}
+\exercise review one \exfigure{\rule{40bp}{15bp}}\label{c}
+\end{chapterreview}
+REFS: \ref{a}; \ref{b}; \ref{c}.
+\end{document}

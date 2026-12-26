@@ -1,0 +1,21 @@
+%EXPECT: NONE
+%% Moi gia tri hop le cua Dung/Sai, ma tran + loi giai khop nhau: khong duoc co canh bao nao
+\documentclass{article}
+\usepackage{vnsolmanual}
+\begin{document}
+\smheader{101}{Test}{Test}{}
+\begin{smquickkey}
+  \smkeymcq{1}{A}
+  \smkeytf{1}{Đ}{đ}{D}{d}
+  \smkeytf{2}{T}{t}{1}{Dung}
+  \smkeytf{3}{S}{s}{F}{f}
+  \smkeytf{4}{N}{n}{0}{Sai}
+  \smkeysaq{1}{-0,5}
+\end{smquickkey}
+\begin{smsolution}[mucdo=NB, phan=1]{1}{De bai}
+  \smfinalmcq{A}{Giai thich}
+\end{smsolution}
+\begin{smsolution}[mucdo=NB, phan=3]{1}{De bai}
+  \smfinalsaq{-0,5}
+\end{smsolution}
+\end{document}

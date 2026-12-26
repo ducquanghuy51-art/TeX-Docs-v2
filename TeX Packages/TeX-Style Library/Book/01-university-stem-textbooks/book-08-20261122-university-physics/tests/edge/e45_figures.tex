@@ -1,0 +1,22 @@
+% one figure per page; the line W[...] carries the natural width of the figure
+\documentclass{article}
+\usepackage{pearson_physics_pages}
+\newsavebox{\figbox}
+\begin{document}
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_1_2.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_1_8.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_1_12.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_1_13.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_1_14.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_1_33.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_1_34.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_1_35.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_1_36.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_1_37.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_1_38.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_sum_1_parallelogram.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_sum_2_components.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_sum_3_unit_vectors.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_sum_4_dot_product.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\clearpage\thispagestyle{empty}\noindent\sbox\figbox{\input{figures/fig_sum_5_cross_product.tikz}}\usebox\figbox\par\vspace{90pt}\noindent W[\the\wd\figbox]
+\end{document}

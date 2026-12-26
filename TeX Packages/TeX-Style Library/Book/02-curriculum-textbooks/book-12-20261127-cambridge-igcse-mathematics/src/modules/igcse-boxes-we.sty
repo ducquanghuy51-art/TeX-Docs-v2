@@ -1,0 +1,338 @@
+%% igcse-boxes-we.sty -- CMP-32 Worked example, CMP-33 bang dinh nghia, CMP-40
+%% hop so. Tach tu igcse-boxes (gioi han 350 dong). ART-SHW.
+%% Moi hop la MOT khoi khong ngat (BR-23): khong vua trang thi sang trang sau.
+%%   \begin{workedexample}[column, split=.., right=.., cellgap=..]
+%%     \westem{Dong de bai\igcbr\weitem{(a)}{..}}
+%%     \wecell[(a)]{o trai}{o phai}      % dong trong o ngat bang \igcbr
+%%     \wecell[minh=60bp]{..}{..}        % o chua hinh: dat chieu cao toi thieu
+%%   \end{workedexample}
+%% Vi tri chia hai cot va mep phai o thay doi theo tung hop trong mau, nen la
+%% tuy chon (mac dinh theo token, khac nhau khi co / khong co nhan hang).
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{igcse-boxes-we}[2026-11-27 v0.1 IGCSE worked examples (M6)]
+
+\RequirePackage{igcse-tokens}
+\RequirePackage{igcse-colors}
+\RequirePackage{igcse-fonts}
+\RequirePackage{igcse-headings}
+\RequirePackage{igcse-boxes}
+\RequirePackage{igcse-questions}
+\RequirePackage{tikz}
+
+% ---------------- dung chung: khoi ve tuyet doi trong dong chu -----------
+\newbox\igc@blockbox
+% \igc@rrect{x}{y dinh}{rong}{cao}{mau}: y tinh tu dinh khoi, xuong duoi
+\newcommand\igc@rrect[5]{%
+  \rlap{\kern\dimexpr#1\relax
+    \lower\dimexpr#2+#4\relax\hbox{\color{#5}\vrule
+      \@width\dimexpr#3\relax\@height\dimexpr#4\relax\@depth\z@}}}
+% \igc@rput{x}{y baseline}{noi dung}
+\newcommand\igc@rput[3]{%
+  \rlap{\kern\dimexpr#1\relax\lower\dimexpr#2\relax\hbox{#3}}}
+% \igc@frame{x}{y}{rong}{cao}{net}{mau}: khung vien, tim net tren canh
+\newcommand\igc@frame[6]{%
+  \igc@rrect{#1-#5/2}{#2-#5/2}{#3+#5}{#5}{#6}%
+  \igc@rrect{#1-#5/2}{#2+#4-#5/2}{#3+#5}{#5}{#6}%
+  \igc@rrect{#1-#5/2}{#2}{#5}{#4}{#6}%
+  \igc@rrect{#1+#3-#5/2}{#2}{#5}{#4}{#6}}
+% ART-SHW: bong mem phai/duoi, muc den tung lop khop do sang do tren p.4
+\newcommand\igc@weshadow[4]{% x, y dinh, rong, cao
+  \edef\igc@W{\igc@len{#3}}\edef\igc@H{\igc@len{#4}}%
+  \edef\igc@Sp{\igc@len{\igcDim{we.shadow.spread}}}%
+  \igc@rput{#1}{#2+#4}{%
+    \begin{tikzpicture}[baseline=0bp]
+      \useasboundingbox (0bp,0bp) rectangle (0bp,0bp);
+      \foreach \i/\k in {9/2,8/4,7/7,6/12,5/17,4/23,3/30,2/35,1/39,0/42}{%
+        \pgfmathsetmacro\igct{\igc@Sp*(\i+1)/10}
+        \fill[black!\k, rounded corners=\igct pt*0.7]
+          (\igc@Sp-\igct pt, -\igct pt) rectangle
+          (\igc@W+\igct pt, \igc@H-\igc@Sp+\igct pt);}
+    \end{tikzpicture}}}
+% dat khoi: #1 khoang tu baseline truoc den dinh khoi, #2 dinh khi dau trang
+\newcommand\igc@placeblock[3]{% #3 chieu cao khoi
+  \par
+  \ifdim\pagegoal=\maxdimen
+    \igc@topline
+    \vskip\dimexpr#2-\igcDim{fm.vii.base}\relax
+  \else
+    \ifdim\igc@skipbefore>-\maxdimen
+      \dimen@=\igc@skipbefore
+    \else
+      \dimen@=\dimexpr#1\relax
+    \fi
+    \advance\dimen@-\prevdepth
+    \vskip\dimen@
+  \fi
+  \global\igc@skipbefore=-\maxdimen
+  \nointerlineskip
+  \ht\igc@blockbox=\z@ \dp\igc@blockbox=\dimexpr#3\relax
+  \box\igc@blockbox
+  % day khoi dong vai "baseline truoc" cua phan tu ke tiep
+  \prevdepth=\z@}
+
+% ---------------- CMP-32: worked example ----------------
+\newif\ifigc@wecol % ten rieng: \ifigc@wecolumn la class option
+\newif\ifigc@welabels
+\newdimen\igc@wey      % dinh phan tu ke tiep, tinh tu dinh HOP (duoi tab)
+\newdimen\igc@wew      % rong hop
+\newdimen\igc@wex      % mep trai hop so voi mep trai cot chinh
+\newdimen\igc@wesplit
+\newdimen\igc@weright
+\newdimen\igc@wecellgap
+\newbox\igc@webody
+\newbox\igc@wel
+\newbox\igc@wer
+\newcount\igc@wecells
+\pgfqkeys{/igc/we}{
+  column/.code={\global\igc@wecoltrue},
+  split/.code={\def\igc@wesplitopt{#1}},
+  right/.code={\def\igc@werightopt{#1}},
+  cellgap/.code={\def\igc@wegapopt{#1}},
+  cellx/.code={\def\igc@wecellxopt{#1}}}
+\newcommand\igc@weadd[1]{%
+  \global\setbox\igc@webody\hbox{\unhbox\igc@webody#1}}
+
+% de bai: dong dau cach dinh hop 15.9, leading 12
+\newcommand\westem[1]{%
+  \setbox\igc@wel\vtop{%
+    \hsize=\dimexpr\igc@wew-\dimexpr\igcDim{we.pad.left}\relax*2\relax
+    \linewidth=\hsize \parindent=\z@ \parskip=\z@ \igc@ragged
+    \color@begingroup
+    \leavevmode\color{COL01}\igcTypWEA\strut\ignorespaces#1\unskip\par
+    \xdef\igc@welast{\the\prevdepth}%
+    \color@endgroup}%
+  \dimen@=\dimexpr\dp\igc@wel-\igc@welast\relax
+  \edef\igc@welines{\the\dimen@}%
+  \igc@weadd{\igc@rput{\dimexpr\igc@wex+\igcDim{we.pad.left}\relax}
+    {\dimexpr\igcDim{tab.h}+\igcDim{we.stem.base}\relax}{\box\igc@wel}}%
+  % dinh o dau = baseline dong de cuoi + cellgap
+  \global\igc@wey=\dimexpr\igcDim{we.stem.base}+\igc@welines
+    +\igc@wecellgap\relax}
+% nhan trong hop: Formata Medium (TYP-WEQ); chu de bai la Regular (do tren mau,
+% khac ho so ghi Medium cho ca de bai)
+\newcommand\welabel[1]{{\igcTypWEQ#1}}
+\newcommand\weitem[2]{\makebox[\igcDim{we.label.w}][l]{\welabel{#1}}#2}
+
+\newcommand\igc@wecellbox[3]{% #1 hop, #2 rong o, #3 noi dung
+  \setbox#1\vtop{%
+    \hsize=\dimexpr#2-\dimexpr\igcDim{we.cell.pad}\relax*2\relax
+    \linewidth=\hsize \parindent=\z@ \parskip=\z@ \igc@ragged
+    \color@begingroup
+    \leavevmode\color{COL01}\igcTypWEA\strut\ignorespaces#3\unskip\par
+    \xdef\igc@welast{\the\prevdepth}%
+    \color@endgroup}}
+
+% \wecell[nhan hoac minh=..]{trai}{phai}: cao = 12 n + 3.14
+\NewDocumentCommand\wecell{O{}+m+m}{%
+  \def\igc@welabel{#1}\def\igc@weminh{0bp}%
+  \igc@wecheckopt#1=\igc@stopopt
+  \ifnum\igc@wecells=\z@
+    \ifdefempty\igc@welabel{\global\igc@welabelsfalse}
+      {\global\igc@welabelstrue}%
+    \igc@wecolumns
+  \else
+    \global\advance\igc@wey\igcDim{we.cell.row.gap}\relax
+  \fi
+  \global\advance\igc@wecells\@ne
+  \ifigc@welabels \dimen@=\igcDim{we.cell.x.lab}\relax
+  \else \dimen@=\igcDim{we.cell.x}\relax \fi
+  \ifdefempty\igc@wecellxopt{}{\dimen@=\dimexpr\igc@wecellxopt\relax}%
+  \edef\igc@cellx{\the\dimen@}%
+  \igc@wecellbox\igc@wel{\igc@wesplit-\igc@cellx}{#2}%
+  % chieu cao theo o nhieu dong hon: do ngay sau khi dan tung o
+  \edef\igc@leftlast{\the\dimexpr\dp\igc@wel-\igc@welast\relax}%
+  \igc@wecellbox\igc@wer{\igc@wew-\igc@weright-\igc@wesplit}{#3}%
+  \dimen@=\dimexpr\dp\igc@wer-\igc@welast\relax
+  \ifdim\igc@leftlast>\dimen@ \dimen@=\igc@leftlast\relax \fi
+  \advance\dimen@\dimexpr\igcDim{we.cell.lead}
+    +\igcDim{we.cell.extra}\relax
+  \ifdim\dimen@<\dimexpr\igc@weminh\relax
+    \dimen@=\dimexpr\igc@weminh\relax \fi
+  \edef\igc@cellh{\the\dimen@}%
+  \edef\igc@celltop{\the\dimexpr\igcDim{tab.h}+\igc@wey\relax}%
+  \igc@weadd{%
+    \igc@rrect{\igc@wex+\igc@cellx}{\igc@celltop}
+      {\igc@wesplit-\igc@cellx}{\igc@cellh}{COL13}%
+    \igc@rrect{\igc@wex+\igc@wesplit}{\igc@celltop}
+      {\igc@wew-\igc@weright-\igc@wesplit}{\igc@cellh}{COL13}%
+    \igc@rrect{\igc@wex+\igc@wesplit-\igcRulWESEP/2}{\igc@celltop}
+      {\igcRulWESEP}{\igc@cellh}{COL27}%
+    \ifigc@welabels
+      \igc@rput{\igc@wex+\igcDim{we.pad.left}}
+        {\igc@celltop+\igcDim{we.cell.base}}
+        {\color{COL01}\igcTypWEQ\igc@welabel}%
+    \fi
+    \igc@rput{\igc@wex+\igc@cellx+\igcDim{we.cell.pad}}
+      {\igc@celltop+\igcDim{we.cell.base}}{\box\igc@wel}%
+    \igc@rput{\igc@wex+\igc@wesplit+\igcDim{we.cell.pad}}
+      {\igc@celltop+\igcDim{we.cell.base}}{\box\igc@wer}}%
+  \global\advance\igc@wey\dimexpr\igc@cellh\relax}
+\def\igc@wecheckopt#1=#2\igc@stopopt{%
+  \ifstrequal{#1}{minh}
+    {\def\igc@welabel{}\igc@wereadminh#2\igc@stopopt}{}}
+\def\igc@wereadminh#1=\igc@stopopt{\def\igc@weminh{#1}}
+% Hop tu do (nhieu hon hai cot o, phim may tinh, toan xep tang):
+%   \wecanvas{cao hop}{\webox{x}{y}{rong}{cao} .. \weat{x}{y}{noi dung} ..}
+% x tinh tu mep trai hop, y tu dinh hop (duoi tab). Khung, tab, bong van do
+% workedexample ve; goi mot lan trong hop, thay cho \wecell.
+\newcommand\webox[4]{%
+  \igc@weadd{\igc@rrect{\igc@wex+#1}{\igcDim{tab.h}+#2}{#3}{#4}{COL13}}}
+\newcommand\weat[3]{%
+  \igc@weadd{\igc@rput{\igc@wex+#1}{\igcDim{tab.h}+#2}
+    {\color{COL01}\igcTypWEA#3}}}
+\newcommand\wecanvas[2]{%
+  \global\igc@wey=\z@ #2%
+  \global\igc@wey=\dimexpr#1\relax
+  \global\igc@wecells=\z@}
+
+\newcommand\igc@wecolumns{%
+  \global\igc@wesplit=\dimexpr\ifdefempty\igc@wesplitopt
+    {\ifigc@welabels\igcDim{we.split.lab}\else\igcDim{we.split}\fi}
+    {\igc@wesplitopt}\relax
+  \global\igc@weright=\dimexpr\ifdefempty\igc@werightopt
+    {\ifigc@welabels\igcDim{we.right.lab}\else\igcDim{we.right}\fi}
+    {\igc@werightopt}\relax}
+
+\newenvironment{workedexample}[1][]
+  {\par\refstepcounter{igcWE}%
+   \def\igc@wesplitopt{}\def\igc@werightopt{}\def\igc@wegapopt{}%
+   \def\igc@wecellxopt{}%
+   % class option `wecolumn' (ADR-23) la mac dinh cho moi hop
+   \ifigc@wecolumn\global\igc@wecoltrue\else\global\igc@wecolfalse\fi
+   \pgfqkeys{/igc/we}{#1}%
+   % rong toan khung (ADR-23) hoac chi cot chinh
+   \ifigc@wecol
+     \global\igc@wex=\igcDim{we.inset}\relax
+     \global\igc@wew=\dimexpr\igcDim{main.w}
+       -\igcDim{we.inset}*2\relax
+   \else
+     \global\igc@wex=\dimexpr\igcDim{we.inset}
+       -\igcDim{main.x.\igcPageSide}+\igcDim{sidebar.x.\igcPageSide}\relax
+     \global\igc@wew=\dimexpr\igcDim{we.w}\relax
+   \fi
+   \igc@wecellgap=\dimexpr\ifdefempty\igc@wegapopt
+     {\igcDim{we.cell.gap.stem}}{\igc@wegapopt}\relax
+   \global\igc@wecells=\z@ \global\igc@wey=\z@
+   \global\setbox\igc@webody\hbox{}\ignorespaces}
+  {\igc@wefinish}
+\newcommand\igc@wefinish{%
+  \ifnum\igc@wecells>\z@ \global\advance\igc@wey\igcDim{we.cell.bottom}\relax
+  \fi
+  \edef\igc@weh{\the\igc@wey}%
+  \edef\igc@tabx{\the\dimexpr\igc@wex-\igcDim{we.inset}\relax}%
+  \setbox\igc@blockbox\hbox{%
+    \ifigc@wecol\else
+      \igc@sideblock{\igcDim{tab.h}+\igc@weh}%
+    \fi
+    \igc@weshadow{\igc@tabx}{0bp}{\igcDim{wet.tab.w}}{\igcDim{tab.h}}%
+    \igc@weshadow{\igc@wex}{\igcDim{tab.h}}{\igc@wew}{\igc@weh}%
+    \igc@rrect{\igc@wex}{\igcDim{tab.h}}{\igc@wew}{\igc@weh}{COL27}%
+    \igc@frame{\igc@wex}{\igcDim{tab.h}}{\igc@wew}{\igc@weh}{\igcRulWE}
+      {COL28}%
+    \igc@rput{\igc@tabx}{\igcDim{tab.h}}{\igc@wetab}%
+    \igc@rput{\igc@wex+\igcDim{wet.title.x}}
+      {\igcDim{tab.h}-\igcDim{wet.title.base}}
+      {\color{COL13}\igcTypWET Worked example \theigcWE}%
+    \unhbox\igc@webody}%
+  \igc@placeblock{\igcDim{we.before}}{\igcDim{we.top}}
+    {\igcDim{tab.h}+\igc@weh}%
+  \gdef\igc@afterbox{we}}
+% tab: chi bo goc tren-phai (nhu thanh Key words)
+\newcommand\igc@wetab{%
+  \edef\igc@W{\igc@len{\igcDim{wet.tab.w}}}%
+  \edef\igc@H{\igc@len{\igcDim{tab.h}}}%
+  \edef\igc@Rx{\igc@len{\igcDim{wet.tab.w}-\igcDim{tab.radius.x}}}%
+  \edef\igc@Ry{\igc@len{\igcDim{tab.h}-\igcDim{tab.radius}}}%
+  \tikz[baseline=0bp]\fill[COL28]
+    (0bp,0bp) -- (\igc@W,0bp) -- (\igc@W,\igc@Ry)
+    .. controls (\igc@W,\igc@Ry) and (\igc@W,\igc@H) .. (\igc@Rx,\igc@H)
+    -- (0bp,\igc@H) -- cycle;}
+
+% ---------------- CMP-33: bang dinh nghia 3 cot ----------------
+%   \definitiontable{Dau 1}{Dau 2}{Dau 3}{\defrow{..}{..}{..} ...}
+\newbox\igc@tcell@a \newbox\igc@tcell@b \newbox\igc@tcell@c
+\newdimen\igc@tbly
+\newbox\igc@tblbody
+\newcommand\igc@tblx[1]{% mep trai cot #1 so voi mep trai cot chinh
+  \dimexpr\igcDim{tbl.inset}
+    \ifnum#1>1 +\igcDim{tbl.col.1}\fi \ifnum#1>2 +\igcDim{tbl.col.2}\fi
+    \relax}
+\newcommand\igc@tblwidth{\dimexpr\igcDim{tbl.col.1}+\igcDim{tbl.col.2}
+  +\igcDim{tbl.col.3}\relax}
+\newcommand\igc@tblcell[3]{% hop, cot, noi dung
+  \setbox#1\vtop{%
+    \hsize=\dimexpr\igcDim{tbl.col.#2}
+      -\igcDim{tbl.pad}-\igcDim{tbl.pad.right}\relax
+    \linewidth=\hsize \parindent=\z@ \parskip=\z@ \igc@ragged
+    \color@begingroup
+    \leavevmode\color{COL01}\igcTypBODY\strut\ignorespaces#3\unskip\par
+    \xdef\igc@welast{\the\prevdepth}%
+    \color@endgroup}%
+  \dimen@=\dimexpr\dp#1-\igc@welast\relax
+  \ifdim\dimen@>\dimen@ii \dimen@ii=\dimen@ \fi}
+\newcommand\igc@gridline[4]{% x, y, rong, cao
+  \igc@rrect{#1}{#2}{#3}{#4}{igcAccent}}
+% hang: cao = 12 n + 6.27, baseline dau cach dinh hang 12.77
+\NewDocumentCommand\defrow{O{}+m+m+m}{%
+  \dimen@ii=\z@
+  \igc@tblcell\igc@tcell@a{1}{#2}%
+  \igc@tblcell\igc@tcell@b{2}{#3}%
+  \igc@tblcell\igc@tcell@c{3}{#4}%
+  % [cao] = chieu cao hang dan tay
+  \edef\igc@rowh{\the\dimexpr\ifblank{#1}
+    {\dimen@ii+\igcDim{base}+\igcDim{tbl.row.extra}}{#1}\relax}%
+  \global\setbox\igc@tblbody\hbox{\unhbox\igc@tblbody
+    \igc@gridline{\igc@tblx{1}}{\igc@tbly+\igc@rowh-\igcRulTBL/2}
+      {\igc@tblwidth}{\igcRulTBL}%
+    \igc@rput{\igc@tblx{1}+\igcDim{tbl.pad}}
+      {\igc@tbly+\igcDim{tbl.text.base}}{\box\igc@tcell@a}%
+    \igc@rput{\igc@tblx{2}+\igcDim{tbl.pad}}
+      {\igc@tbly+\igcDim{tbl.text.base}}{\box\igc@tcell@b}%
+    \igc@rput{\igc@tblx{3}+\igcDim{tbl.pad}}
+      {\igc@tbly+\igcDim{tbl.text.base}}{\box\igc@tcell@c}}%
+  \global\advance\igc@tbly\igc@rowh\relax}
+\newcommand\igc@tblhead[2]{% cot, chu (canh giua)
+  \sbox\@tempboxa{\color{COL01}\igcTypBODY\bfseries#2}%
+  \igc@rput{\igc@tblx{#1}+(\igcDim{tbl.col.#1}-\wd\@tempboxa)/2}
+    {\igcDim{tbl.text.base}}{\copy\@tempboxa}}
+\newcommand\igc@tblv[1]{% net doc tai x
+  \igc@gridline{#1-\igcRulTBL/2}{0bp}{\igcRulTBL}{\igc@tblh}}
+\newcommand\definitiontable[4]{%
+  \par
+  \global\igc@tbly=\igcDim{tbl.head.h}\relax
+  \global\setbox\igc@tblbody\hbox{}%
+  #4%
+  \edef\igc@tblh{\the\igc@tbly}%
+  \setbox\igc@blockbox\hbox{%
+    \igc@rrect{\igc@tblx{1}}{0bp}{\igcDim{tbl.col.1}}{\igcDim{tbl.head.h}}{COL30}%
+    \igc@rrect{\igc@tblx{2}}{0bp}{\igcDim{tbl.col.2}}{\igcDim{tbl.head.h}}{COL30}%
+    \igc@rrect{\igc@tblx{3}}{0bp}{\igcDim{tbl.col.3}}{\igcDim{tbl.head.h}}{COL30}%
+    \igc@gridline{\igc@tblx{1}}{0bp-\igcRulTBL/2}{\igc@tblwidth}{\igcRulTBL}%
+    \igc@gridline{\igc@tblx{1}}{\igcDim{tbl.head.h}-\igcRulTBL/2}
+      {\igc@tblwidth}{\igcRulTBL}%
+    \igc@tblhead{1}{#1}\igc@tblhead{2}{#2}\igc@tblhead{3}{#3}%
+    \unhbox\igc@tblbody
+    \igc@tblv{\igc@tblx{1}}\igc@tblv{\igc@tblx{2}}\igc@tblv{\igc@tblx{3}}%
+    \igc@tblv{\igc@tblx{3}+\igcDim{tbl.col.3}}}%
+  \igc@placeblock{\igcDim{tbl.before}}{\igcDim{we.top}}{\igc@tblh}%
+  \gdef\igc@afterbox{table}}
+
+% ---------------- CMP-40: hop so ----------------
+% \numberbox{a,b,c,...} : trong exercise, TRUOC \item dau; dong so mang tieu de
+\newcommand\numberbox[1]{%
+  % phai re nhanh NGOAI doi so: \ifdefstring khong khai trien duoc
+  \ifdefstring\igc@afterbox{we}{\igc@vgap{\igcDim{ex.after.we}}}
+    {\igc@vgap{\igcDim{ex.before}}}%
+  \gdef\igc@afterbox{none}%
+  \noindent\kern-\leftskip \igc@exheading
+  \dimen@=\dimexpr\igcDim{numbox.dx}+\igcDim{numbox.pad}\relax
+  \@for\igc@n:=#1\do{%
+    \rlap{\kern\dimen@\color{COL01}\igcTypBODY\igc@n}%
+    \advance\dimen@\igcDim{numbox.pitch}\relax}%
+  \rlap{\raisebox{\dimexpr\igcDim{numbox.base}-\igcDim{numbox.h}\relax}[\z@]
+    [\z@]{%
+    \igc@frame{\igcDim{numbox.dx}}{-\igcDim{numbox.h}}{\igcDim{numbox.w}}
+      {\igcDim{numbox.h}}{\igcRulTBL}{COL01}}}%
+  \par}
+
+\endinput

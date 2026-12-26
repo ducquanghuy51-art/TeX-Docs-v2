@@ -1,0 +1,28 @@
+%% igm-fontprofile-licensed.def -- fonts you hold a licence for (ADR-01).
+%% The file names below are PLACEHOLDERS: edit them to match your own font files,
+%% then put the files where LuaLaTeX can find them. A missing file stops the run;
+%% this profile never falls back to the substitute fonts.
+%% Do not use fonts extracted from the sample PDF (ADR-23).
+\ProvidesExplFile{igm-fontprofile-licensed.def}{2026-11-28}{0.1-m1a}{Licensed font profile}
+
+\__igm_face:nnnn { din-light }        { DIN-Light.otf }                { } { 1 }
+\__igm_face:nnnn { din-regular }      { DIN-Regular.otf }              { } { 1 }
+\__igm_face:nnnn { din-italic }       { DIN-RegularItalic.otf }        { } { 1 }
+\__igm_face:nnnn { din-medium }       { DIN-Medium.otf }               { } { 1 }
+\__igm_face:nnnn { din-bold }         { DIN-Bold.otf }                 { } { 1 }
+\__igm_face:nnnn { din-black }        { DIN-Black.otf }                { } { 1 }
+\__igm_face:nnnn { officina-book }    { OfficinaSansStd-Book.otf }     { } { 1 }
+\__igm_face:nnnn { officina-bold }    { OfficinaSansStd-Bold.otf }     { } { 1 }
+\__igm_face:nnnn { serif }            { TimesTenLTStd-Roman.otf }      { } { 1 }
+\__igm_face:nnnn { serif-bold }       { TimesTenLTStd-Bold.otf }       { } { 1 }
+\__igm_face:nnnn { serif-italic }     { TimesTenLTStd-Italic.otf }     { } { 1 }
+\__igm_face:nnnn { serif-bolditalic } { TimesTenLTStd-BoldItalic.otf } { } { 1 }
+\__igm_face:nnnn { mono }             { CourierStd.otf }               { RawFeature={-liga} } { 1 }
+\__igm_face:nnnn { mono-bold }        { CourierStd-Bold.otf }          { RawFeature={-liga} } { 1 }
+\__igm_face:nnnn { mono-italic }      { CourierStd-Oblique.otf }       { RawFeature={-liga} } { 1 }
+%% Callouts (ADR-28): your own file, like every other face of this profile.
+\__igm_face:nnnn { callout }          { ZemkeHandITCStd.otf }          { } { 1 }
+
+%% Math fonts stay on free defaults unless you change them here.
+\tl_gset:Nn \g__igm_math_font_tl { texgyretermes-math.otf }
+\tl_gset:Nn \g__igm_bb_font_tl   { STIXTwoMath-Regular.otf }

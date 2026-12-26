@@ -1,0 +1,28 @@
+{
+  "pages": [
+    {
+      "pixels": "eaa2447762c1d868161d1ca4a98b39f2e4705656f61da56e073ecba589ef3976",
+      "text": "3365cb4a032c02ed951088dd87d1abcc2d0448952ec70237130d1908676793ee",
+      "links": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "pixels": "5a06e69fd0690570cc63cf2be5bcb5c18766812e1a68a4abf1ba726c85db777a",
+      "text": "16a86090c417debe1135fe91b0f4f1382af3f5afd8073e0fb9b62557f3f2b5db",
+      "links": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "pixels": "6860c6a12660bbca321d64a981db523af484f65a99bf29bb745c2f92cc4fc9dc",
+      "text": "f689c0c5b709f956a02b617c29d5e8c99c9de72e283e99a79cb5a7dd70ae7eaa",
+      "links": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "toc": [
+    [
+      1,
+      "Adaptive solution layouts",
+      1
+    ]
+  ],
+  "page_count": 3,
+  "guard": []
+}

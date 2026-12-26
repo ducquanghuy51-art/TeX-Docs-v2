@@ -1,0 +1,67 @@
+[
+  {
+    "case": "main",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "print",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "reading",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "columns-test",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "column-transitions-flow",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "pageflow-regression",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "compact",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "relaxed",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "main-softbadge",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "support-proof-print-softbadge",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "navigation-proof",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "navigation-proof-no-toc",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "navigation-proof-large",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  }
+]

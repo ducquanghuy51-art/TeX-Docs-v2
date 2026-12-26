@@ -1,0 +1,14 @@
+\ifdefined\olopts\else\def\olopts{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[\olopts]{vnolympiad}
+\input{assert.tex}
+\begin{document}
+\olympsection{Phương trình hàm}
+\begin{olympproblem}[stars=3]{Ví dụ} Tìm $f:\mathbb R\to\mathbb R$ thoả $f(x+y)=f(x)+f(y)$. \end{olympproblem}
+\begin{feqlist}[P(x,y)]
+\feqsub{x\gets 0,\ y\gets 0}{f(0)=0}
+\feqsub[lab:odd]{y\gets -x}{f(-x)=-f(x)}
+\feqsub{y\gets x}{f(2x)=2f(x)}
+\end{feqlist}
+Từ phép thế \ref{lab:odd} suy ra $f$ lẻ.
+\end{document}

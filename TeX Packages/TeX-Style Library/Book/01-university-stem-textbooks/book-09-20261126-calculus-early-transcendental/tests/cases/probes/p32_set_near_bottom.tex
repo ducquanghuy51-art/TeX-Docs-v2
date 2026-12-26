@@ -1,0 +1,10 @@
+%% BUG-03: no orphaned heading
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+Fill.
+\vspace*{\dimexpr\textheight-\pagetotal-40bp\relax}
+
+LASTLINE.
+\begin{exerciseset}\exercise BOTTOMITEM\end{exerciseset}
+\end{document}

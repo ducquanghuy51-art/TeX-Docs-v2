@@ -1,0 +1,56 @@
+%% text, or any block, between \chapter and the first \section must start below the opener
+\documentclass{calcet}
+\begin{document}
+\mainmatter
+\chapter{Case PARA}
+FIRSTPARA text written before any section of the chapter. It goes on for a second line so that the pitch of the paragraph can be seen on the page.\par SECONDPARA.
+\section{AfterPARA}
+TAILPARA.
+\chapter{Case SUBSEC}
+\subsection{Early subheading}FIRSTSUBSEC body text.
+\section{AfterSUBSEC}
+TAILSUBSEC.
+\chapter{Case DEF}
+\begin{definition}FIRSTDEF body of a definition.\end{definition}
+\section{AfterDEF}
+TAILDEF.
+\chapter{Case LIST}
+\begin{itemize}\item FIRSTLIST item.\item Second item.\end{itemize}
+\section{AfterLIST}
+TAILLIST.
+\chapter{Case MATH}
+\[ x^2+y^2=1 \] FIRSTMATH after.
+\section{AfterMATH}
+TAILMATH.
+\chapter{Case EXAMPLE}
+\begin{example}FIRSTEXAMPLE statement.\end{example}
+\section{AfterEXAMPLE}
+TAILEXAMPLE.
+\chapter{Case REMARK}
+\begin{remark}FIRSTREMARK text.\end{remark}
+\section{AfterREMARK}
+TAILREMARK.
+\chapter{Case PANEL}
+\begin{graphpanel}[width=100,height=80]\draw[calcet secant](10,10)--(90,70);\end{graphpanel}\par FIRSTPANEL after.
+\section{AfterPANEL}
+TAILPANEL.
+\chapter{Case QUICK}
+\begin{quickcheck}\exercise FIRSTQUICK item.\end{quickcheck}
+\section{AfterQUICK}
+TAILQUICK.
+\chapter{Case EXSET}
+\begin{exerciseset}\exercise FIRSTEXSET item.\end{exerciseset}
+\section{AfterEXSET}
+TAILEXSET.
+\chapter{Case RUNIN}
+\runin{FIRSTRUNIN}text after the run-in head.
+\section{AfterRUNIN}
+TAILRUNIN.
+\chapter{Case INTRO}
+\sectionintro{FIRSTINTRO text.}
+\section{AfterINTRO}
+TAILINTRO.
+\chapter{Case SPACE}\label{lead:space}\vspace{20bp}
+\section{AfterSPACE}
+TAILSPACE.
+\end{document}

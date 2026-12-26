@@ -1,0 +1,386 @@
+--- step5/vnthptbook-config.code.tex
++++ step6/vnthptbook-config.code.tex
+@@ -30,11 +30,18 @@
+ \ifvnthpt@print
+  \def\vnthpt@choiceoutline{black!85}\def\vnthpt@tfoutline{black!85}\def\vnthpt@omroutline{black!85}\def\vnthpt@writingdivider{black!70}\def\vnthpt@keyoutline{black!50}
+ \else
+- \def\vnthpt@choiceoutline{maincolor!45}\def\vnthpt@tfoutline{black!40}\def\vnthpt@omroutline{maincolor!55}\def\vnthpt@writingdivider{maincolor!35}\def\vnthpt@keyoutline{maincolor!25}
++ \def\vnthpt@choiceoutline{maincolor!65}\def\vnthpt@tfoutline{black!60}\def\vnthpt@omroutline{maincolor!65}\def\vnthpt@writingdivider{maincolor!35}\def\vnthpt@keyoutline{maincolor!25}
+ \fi
+ 
+ \def\vnthpt@metapt{9}\def\vnthpt@metaleading{12}
+ \newcommand\vnthpt@fontmeta{\sffamily\fontsize{\vnthpt@metapt}{\vnthpt@metaleading}\selectfont}
++\def\vnthpt@navigationpt{9}\def\vnthpt@navigationleading{12}
++\newcommand\vnthpt@fontnav{\sffamily\fontsize{\vnthpt@navigationpt}{\vnthpt@navigationleading}\selectfont}
++\newcommand\vnthpt@navink{maincolor!75!black}
++\newcommand\vnthpt@secondaryink{subcolor!75!black}
++\newcommand\vnthpt@fontpage{\sffamily\small}
++\newcommand\vnthpt@fontchoice{\sffamily\bfseries\small}
++\newcommand\vnthpt@fonttfmark{\sffamily\bfseries\footnotesize}
+ \def\vnthpt@labelpt{11}\def\vnthpt@labelleading{14}
+ \newcommand\vnthpt@fontlabel{\sffamily\bfseries\fontsize{\vnthpt@labelpt}{\vnthpt@labelleading}\selectfont}
+ \def\vnthpt@sectionpt{13}\def\vnthpt@sectionleading{17}
+@@ -49,6 +56,7 @@
+  section-size/.store in=\vnthpt@sectionpt,section-leading/.store in=\vnthpt@sectionleading,
+  label-size/.store in=\vnthpt@labelpt,label-leading/.store in=\vnthpt@labelleading,
+  meta-size/.store in=\vnthpt@metapt,meta-leading/.store in=\vnthpt@metaleading,
++ navigation-size/.store in=\vnthpt@navigationpt,navigation-leading/.store in=\vnthpt@navigationleading,
+  solution-columns/.code={\IfEqCase{#1}{{1}{\def\vnthptsolcols{1}}{2}{\def\vnthptsolcols{2}}}[\PackageError{vnthptbook}{Invalid solution-columns}{Use 1 or 2.}]},
+  choice-columns/.is choice,
+  choice-columns/auto/.code={\def\vnthptchoicesforce{auto}},
+@@ -64,7 +72,9 @@
+  \ifdim\@tempdima<8pt\PackageError{vnthptbook}{Type size is below 8pt}{Use numeric point sizes of at least 8.}\fi
+  \ifdim\@tempdima>96pt\PackageError{vnthptbook}{Type size exceeds 96pt}{Use numeric point sizes up to 96.}\fi
+  \ifdim\@tempdimb<\@tempdima\PackageError{vnthptbook}{Leading is smaller than type size}{Set the corresponding leading key in the same configuration.}\fi}
+-\newcommand\vnthpt@validateconfig{\forcsvlist{\vnthpt@validatefont}{meta,label,section,title,part}}
++\newcommand\vnthpt@validateconfig{\forcsvlist{\vnthpt@validatefont}{meta,label,section,title,part,navigation}%
++ \ifdim\vnthpt@navigationpt pt>12pt\PackageError{vnthptbook}{Navigation type exceeds 12pt}{Use navigation-size between 8 and 12.}\fi
++ \ifdim\vnthpt@navigationleading pt>16pt\PackageError{vnthptbook}{Navigation leading exceeds 16pt}{Use navigation-leading no larger than 16.}\fi}
+ 
+ \newcommand\SetExamSolutionColumns[2]{%
+  \IfEqCase{#2}{{1}{\csgdef{vnthpt@design@solcols@#1}{1}}{2}{\csgdef{vnthpt@design@solcols@#1}{2}}}%
+--- step5/vnthptbook-questions.code.tex
++++ step6/vnthptbook-questions.code.tex
+@@ -45,12 +45,12 @@
+ 
+ \tikzset{%
+   vnthpt choice badge/.style={circle,inner sep=0pt,minimum size=0.52cm,
+-    line width=0.5pt,font=\sffamily\bfseries\small,
++    line width=\vnthpt@rule,font=\vnthpt@fontchoice,
+     draw=vnthptbdraw,fill=vnthptbfill,text=vnthptbtext},
+   vnthpt tf box/.style={rectangle,inner sep=0pt,minimum size=0.5cm,
+-    line width=0.5pt,font=\sffamily\bfseries\footnotesize},
++    line width=\vnthpt@rule,font=\vnthpt@fonttfmark},
+   vnthpt saq cell/.style={rectangle,inner sep=0pt,minimum size=0.62cm,
+-    line width=0.6pt,draw=maincolor,fill=white,text=black,
++    line width=1.5\vnthpt@rule,draw=maincolor,fill=white,text=black,
+     font=\sffamily\bfseries\large},
+ }
+ \newcommand*{\True}{\global\vnthpt@seentruetrue}
+@@ -77,13 +77,13 @@
+   }[\PackageWarning{vnthptbook}%
+       {mucdo=\vnthpt@q@mucdo\space không hợp lệ (chỉ NB, TH, VD, VDC)}%
+     \colorlet{vnthptlv}{gray}]%
+-  \tcbox[on line,colback=vnthptlv!10,colframe=vnthptlv,colupper=vnthptlv,%
+-         boxrule=0.3pt,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt,boxsep=0pt,%
+-         fontupper=\sffamily\bfseries\scriptsize]{\vnthpt@q@mucdo}}
++  \tcbox[on line,colback=vnthptlv!10,colframe=vnthptlv,colupper=vnthptlv!65!black,%
++         boxrule=\vnthpt@hairline,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt,boxsep=0pt,%
++         fontupper=\vnthpt@fontmeta\bfseries]{\vnthpt@q@mucdo}}
+ \newcommand{\vnthpt@srctag}{%
+-  \tcbox[on line,colback=bglight,colframe=subcolor!60,boxrule=0.3pt,arc=2pt,%
++  \tcbox[on line,colback=bglight,colframe=subcolor!60,boxrule=\vnthpt@hairline,arc=2pt,%
+          left=3pt,right=3pt,top=1pt,bottom=1pt,boxsep=0pt]%
+-    {\sffamily\scriptsize\color{subcolor}\vnthpt@q@nguon}}
++    {\vnthpt@fontmeta\color{maincolor!75!black}\vnthpt@q@nguon}}
+ \newcommand{\vnthpt@teachertags}{%
+   \ifdefempty{\vnthpt@q@mucdo}{}{\ \vnthpt@leveltag}%
+   \ifdefempty{\vnthpt@q@nguon}{}{\ \vnthpt@srctag}}
+--- step5/vnthptbook-editorial.code.tex
++++ step6/vnthptbook-editorial.code.tex
+@@ -4,7 +4,7 @@
+ \newcommand\vnthpt@destwrite[1]{\if@filesw\protected@write\@auxout{}{\string\vnthpt@destrecord{#1}}\fi}
+ 
+ 
+-\newcommand\vnthpt@badge[1]{{\sffamily\small\color{maincolor}\thepage}}
++\newcommand\vnthpt@badge[1]{{\vnthpt@fontpage\color{\vnthpt@navink}\thepage}}
+ 
+ \newcommand\SetBookRunningTitle[1]{\gdef\vnthpt@runningtitle{#1}}
+ \newcommand\vnthpt@runningtitle{\vnthpt@booktitle}
+@@ -15,11 +15,11 @@
+ % Spacious typography instead of ribbons, bevels and floating buttons.
+ \newcommand\vnthpt@editorialbanner[4]{%
+  \par\Needspace{10\baselineskip}\noindent
+- {\sffamily\bfseries\small\color{subcolor}#1\par}\nobreak\vspace{1.25\vnthpt@unit}%
++ {\sffamily\bfseries\small\color{\vnthpt@secondaryink}#1\par}\nobreak\vspace{1.25\vnthpt@unit}%
+  {\raggedright\vnthpt@fonttitle\color{maincolor}#2\par}%
+  \nobreak\vspace{1.75\vnthpt@unit}{\sffamily\small\color{black!70}#3\par}%
+  \nobreak\vspace{\vnthpt@spacesectionafter}{\color{maincolor!25}\hrule height \vnthpt@rule}%
+- \nobreak\vspace{1.25\vnthpt@unit}{\sffamily\footnotesize\color{subcolor}#4\par}\nobreak\vspace{3\vnthpt@unit}}
++ \nobreak\vspace{1.25\vnthpt@unit}{\sffamily\footnotesize\color{\vnthpt@secondaryink}#4\par}\nobreak\vspace{3\vnthpt@unit}}
+ \newcommand\vnthpt@exambanner[1]{\vnthpt@navexam{ĐỀ BÀI}{\arabic{examcount}}\vnthpt@navtarget{vnthpt.nav.problem.\arabic{examcount}}%
+  
+  \vnthpt@editorialbanner{\vnthpt@examlabel\quad/\quad\vnthpt@e@nam}{#1}%
+@@ -99,43 +99,46 @@
+  \ifnum#2>0\relax
+   \makebox[\headwidth][l]{\textbf{#1}\enspace/\enspace Đề \two@digits{#2}\hfill Mã đề #4}%
+  \else\parbox[b]{.96\headwidth}{\raggedright#3}\fi}
++% Navigation items only appear when a destination exists in the settled aux.
++\newif\ifvnthpt@navfirst
++\newif\ifvnthpt@navmixed
++\newcommand\vnthpt@navitem[2]{%
++ \ifcsname vnthpt@dest@#1\endcsname
++  \ifvnthpt@navfirst\vnthpt@navfirstfalse\else\hspace{2.5\vnthpt@unit}\fi
++  \hyperlink{#1}{\textcolor{\vnthpt@navink}{#2}}%
++ \fi}
+ \newcommand\vnthpt@navlinks[4]{%
+- \vnthpt@safejump{vnthpt.toc}{Mục lục}%
++ \vnthpt@navitem{vnthpt.toc}{Mục lục}%
+  \ifnum#2>0\relax
+-  \quad\vnthpt@safejump{vnthpt.nav.problem.#2}{Đề bài}%
+-  \quad\vnthpt@safejump{vnthpt.nav.key.#2}{Đáp án}%
+-  \ifvnthpt@keyonly\else
+-   \ifcsdef{vnthpt@dest@vnthpt.nav.detail.#2}{\quad\vnthpt@safejump{vnthpt.nav.detail.#2}{Lời giải}}{}%
+-  \fi
++  \vnthpt@navitem{vnthpt.nav.problem.#2}{Đề bài}%
++  \vnthpt@navitem{vnthpt.nav.key.#2}{Đáp án}%
++  \ifvnthpt@keyonly\else\vnthpt@navitem{vnthpt.nav.detail.#2}{Lời giải}\fi
+  \fi}
+-\newcommand\vnthpt@navhead{{\vnthpt@fontmeta\color{subcolor}%
+- \def\vnthpt@firstrole{}\def\vnthpt@firstid{0}\def\vnthpt@firstcode{}\def\vnthpt@lastrole{}\def\vnthpt@lastid{0}\def\vnthpt@lastname{}\def\vnthpt@lastcode{}%
++\newcommand\vnthpt@readnavmarks{%
++ \def\vnthpt@firstrole{}\def\vnthpt@firstid{0}\def\vnthpt@firstcode{}%
++ \def\vnthpt@lastrole{}\def\vnthpt@lastid{0}\def\vnthpt@lastname{}\def\vnthpt@lastcode{}%
+  \def\vnthpt@navdata##1##2##3##4{\def\vnthpt@firstrole{##1}\def\vnthpt@firstid{##2}\def\vnthpt@firstcode{##4}}\firstmarks\vnthpt@navmarks
+  \def\vnthpt@navdata##1##2##3##4{\def\vnthpt@lastrole{##1}\def\vnthpt@lastid{##2}\def\vnthpt@lastname{##3}\def\vnthpt@lastcode{##4}}\botmarks\vnthpt@navmarks
++ \vnthpt@navmixedfalse
++ \ifnum\vnthpt@firstid>0\relax\ifnum\vnthpt@lastid>0\relax
++  \ifnum\vnthpt@firstid=\vnthpt@lastid\relax\else\vnthpt@navmixedtrue\fi
++ \fi\fi}
++\newcommand\vnthpt@navhead{{\vnthpt@fontnav\color{\vnthpt@navink}%
++ \vnthpt@readnavmarks
+  \ifdefstring{\vnthpt@firstrole}{ĐÁP ÁN}{\ifdefstring{\vnthpt@lastrole}{LỜI GIẢI}{\def\vnthpt@lastrole{ĐÁP ÁN · LỜI GIẢI}}{}}{}%
+- \ifnum\vnthpt@firstid>0\relax
+-  \ifnum\vnthpt@firstid=\vnthpt@lastid\relax
+-   \vnthpt@navheading{\vnthpt@lastrole}{\vnthpt@lastid}{\vnthpt@lastname}{\vnthpt@lastcode}%
+-  \else
+-   \makebox[\headwidth][l]{\textbf{ĐÁP ÁN · LỜI GIẢI}\enspace/\enspace
+-    Đề \two@digits{\vnthpt@firstid}–\two@digits{\vnthpt@lastid}\hfill
+-    Mã đề \vnthpt@firstcode\,/\,\vnthpt@lastcode}%
+-  \fi
++ \ifvnthpt@navmixed
++  \makebox[\headwidth][l]{\textbf{ĐÁP ÁN · LỜI GIẢI}\enspace/\enspace
++   Đề \two@digits{\vnthpt@firstid}–\two@digits{\vnthpt@lastid}\hfill
++   Mã đề \vnthpt@firstcode\,/\,\vnthpt@lastcode}%
+  \else\vnthpt@navheading{\vnthpt@lastrole}{\vnthpt@lastid}{\vnthpt@lastname}{\vnthpt@lastcode}\fi}}
+-\newcommand\vnthpt@navfoot{\ifvnthpt@print\else {\sffamily\fontsize{8}{10}\selectfont\color{subcolor}%
+- \def\vnthpt@firstid{0}\def\vnthpt@lastid{0}%
+- \def\vnthpt@navdata##1##2##3##4{\def\vnthpt@firstid{##2}}\firstmarks\vnthpt@navmarks
+- \def\vnthpt@navdata##1##2##3##4{\def\vnthpt@lastid{##2}}\botmarks\vnthpt@navmarks
+- \ifnum\vnthpt@firstid>0\relax
+-  \ifnum\vnthpt@firstid=\vnthpt@lastid\relax
+-   \let\vnthpt@navdata\vnthpt@navlinks\botmarks\vnthpt@navmarks
+-  \else
+-   \vnthpt@safejump{vnthpt.toc}{Mục lục}%
+-   \quad\vnthpt@safejump{vnthpt.nav.problem.\vnthpt@firstid}{Đề \two@digits{\vnthpt@firstid}}%
+-   \quad\vnthpt@safejump{vnthpt.nav.key.\vnthpt@firstid}{Đáp án \two@digits{\vnthpt@firstid}}%
+-   \quad\vnthpt@safejump{vnthpt.nav.problem.\vnthpt@lastid}{Đề \two@digits{\vnthpt@lastid}}%
+-   \quad\vnthpt@safejump{vnthpt.nav.key.\vnthpt@lastid}{Đáp án \two@digits{\vnthpt@lastid}}%
+-  \fi
++\newcommand\vnthpt@navfoot{\ifvnthpt@print\else {\vnthpt@fontnav\color{\vnthpt@navink}%
++ \vnthpt@navfirsttrue\vnthpt@readnavmarks
++ \ifvnthpt@navmixed
++  \vnthpt@navitem{vnthpt.toc}{Mục lục}%
++  \vnthpt@navitem{vnthpt.nav.problem.\vnthpt@firstid}{Đề \two@digits{\vnthpt@firstid}}%
++  \vnthpt@navitem{vnthpt.nav.key.\vnthpt@firstid}{Đáp án \two@digits{\vnthpt@firstid}}%
++  \vnthpt@navitem{vnthpt.nav.problem.\vnthpt@lastid}{Đề \two@digits{\vnthpt@lastid}}%
++  \vnthpt@navitem{vnthpt.nav.key.\vnthpt@lastid}{Đáp án \two@digits{\vnthpt@lastid}}%
+  \else\let\vnthpt@navdata\vnthpt@navlinks\botmarks\vnthpt@navmarks\fi}\fi}
+ \fancypagestyle{vnthpt}{\fancyhf{}\fancyhead[L]{\vnthpt@navhead}%
+  \if@twoside\fancyfoot[LE,RO]{\vnthpt@badge{}}\fancyfoot[RE,LO]{\vnthpt@navfoot}%
+@@ -146,14 +149,14 @@
+ \newcommand\SetBookNavigation[1]{\vnthpt@navstate{}{0}{#1}{}}
+ \AtBeginDocument{\SetBookNavigation{\vnthpt@runningtitle}}
+ 
+-\newcommand\vnthpt@toclink[3]{\@ifundefined{r@#2}{}{\hyperref[#2]{#1~\pageref*{#2}}#3}}
+-\newcommand\vnthpttocbadge[1]{{\vnthpt@fontmeta\color{subcolor}%
++\newcommand\vnthpt@toclink[3]{\@ifundefined{r@#2}{}{\hyperref[#2]{\textcolor{\vnthpt@navink}{#1~\pageref*{#2}}}#3}}
++\newcommand\vnthpttocbadge[1]{{\vnthpt@fontnav\color{\vnthpt@navink}%
+  \vnthpt@toclink{Đề}{exam:prob:#1}{}%
+  \vnthpt@toclink{\quad Đáp án}{exam:key:#1}{}%
+  \ifvnthpt@keyonly\else\vnthpt@toclink{\quad Lời giải}{exam:detail:#1}{}\fi}}
+ \newcommand\vnthpttocexam[4][prob]{\begingroup\parindent=0pt\leftskip=1.2em\rightskip=0pt
+  {\vnthpt@fontlabel\hyperref[exam:#1:#2]{Đề \two@digits{#2}\enspace/\enspace #3}\par}%
+- {\raggedright\leftskip=1.2em\vnthpt@fontmeta\color{subcolor}#4\par}%
++ {\raggedright\leftskip=1.2em\vnthpt@fontmeta\color{\vnthpt@secondaryink}#4\par}%
+  \vnthpttocbadge{#2}\par\endgroup}
+ \NewDocumentCommand\vnthpt@tocrow{O{prob} m m m}{\begingroup
+  \protected@edef\vnthpt@ta{#2}\protected@edef\vnthpt@tb{#3}\protected@edef\vnthpt@tc{#4}%
+--- step5/vnthptbook-foundation.code.tex
++++ step6/vnthptbook-foundation.code.tex
+@@ -244,7 +244,7 @@
+ 
+ \renewcommand{\headrulewidth}{0.4pt}
+ \renewcommand{\footrulewidth}{0pt}
+-\renewcommand\headrule{\ifdim\headrulewidth>0pt\ifvnthpt@print {\color{black!50}\hrule height\vnthpt@hairline width\headwidth\vskip-\vnthpt@hairline}\else {\color{maincolor!25}\hrule height \vnthpt@hairline width\headwidth\vskip-.35pt}\fi\fi}
++\renewcommand\headrule{\ifdim\headrulewidth>0pt\ifvnthpt@print {\color{black!50}\hrule height\vnthpt@hairline width\headwidth\vskip-\vnthpt@hairline}\else {\color{maincolor!40}\hrule height \vnthpt@hairline width\headwidth\vskip-\vnthpt@hairline}\fi\fi}
+ 
+ 
+ \AtBeginDocument{\pagestyle{vnthpt}}
+--- step5/vnthptbook-solutions.code.tex
++++ step6/vnthptbook-solutions.code.tex
+@@ -85,7 +85,7 @@
+   \kern1.2pt }
+ \newcommand\vnthpt@keyhead[2]{\vnthpt@navexam{ĐÁP ÁN}{#1}%
+   \par\addvspace{\vnthpt@spaceblockbefore}\noindent
+-  {\sffamily\bfseries\small\color{subcolor}%
++  {\sffamily\bfseries\small\color{\vnthpt@secondaryink}%
+    \ifnum#2>0
+      \vnthptpartmeta{#1}{#2}{symbol}\ \ensuremath{\cdot}\ \vnthptpartmeta{#1}{#2}{name}%
+    \else
+@@ -268,7 +268,7 @@
+ \newcommand\vnthpt@pro@back[4]{\hyperlink{question.P.#1.#2.#3}{#4}}
+ \newcommand\vnthpt@qlabel{{\vnthpt@fontlabel\color{maincolor}%
+   \ifdefstring{\vnthpt@anchorprefix}{P}{\vnthpt@pro@dest{\arabic{examcount}}{\arabic{partinexam}}{\arabic{question}}{Câu~\thequestion.}}{Câu~\thequestion.}}%
+-  \ifdefempty{\vnthpt@q@diem}{}{\ {\sffamily\bfseries\small\color{subcolor}[\vnthpt@q@diem\ điểm]}}%
++  \ifdefempty{\vnthpt@q@diem}{}{\ {\sffamily\bfseries\small\color{\vnthpt@secondaryink}[\vnthpt@q@diem\ điểm]}}%
+   \ifvnthpt@teacher\vnthpt@teachertags\fi}
+ 
+ \newcommand\vnthpt@mcqcell[2]{\begingroup
+@@ -306,7 +306,7 @@
+    top=.75\vnthpt@unit,bottom=.75\vnthpt@unit,before skip=0pt,after skip=0pt,
+    equal height group=\vnthpt@keygroup,minimum for current equal height group=1.15cm,
+    valign=top]
+-   {\vnthpt@fontmeta\color{subcolor}\vnthpt@pro@keylink{#1}{Câu~#1}\par}%
++   {\vnthpt@fontmeta\color{\vnthpt@secondaryink}\vnthpt@pro@keylink{#1}{Câu~#1}\par}%
+    \nobreak\vspace{.25\vnthpt@unit}%
+    {\vnthpt@fontlabel\color{maincolor}\raggedright
+     \vnthpt@keycontent{\vnthpt@keytype}{\vnthpt@kans}\par}%
+--- step5/vnthptbook-support.code.tex
++++ step6/vnthptbook-support.code.tex
+@@ -115,7 +115,7 @@
+   boxrule=\vnthpt@hairline,arc=2pt,boxsep=0pt,left=2\vnthpt@unit,right=2\vnthpt@unit,
+   top=2\vnthpt@unit,bottom=2\vnthpt@unit,before skip=\vnthpt@unit,after skip=2\vnthpt@unit]
+   {\vnthpt@fontlabel\color{maincolor}Ma trận mức độ\par}\nobreak\vspace{\vnthpt@unit}%
+-  {\vnthpt@fontmeta\color{subcolor}\raggedright Mẫu số: toàn bộ \vnthptmatrixtotal{#1} câu, kể cả câu chưa phân loại.\par}%
++  {\vnthpt@fontmeta\color{\vnthpt@secondaryink}\raggedright Mẫu số: toàn bộ \vnthptmatrixtotal{#1} câu, kể cả câu chưa phân loại.\par}%
+   \vspace{\vnthpt@unit}%
+   {\vnthpt@fontmeta\renewcommand\arraystretch{1.25}%
+    \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrr@{}}
+@@ -131,7 +131,7 @@
+    \bottomrule
+    \end{tabularx}\par}%
+   \vspace{\vnthpt@unit}%
+-  {\vnthpt@fontmeta\color{subcolor}\raggedright\ifnum\vnthptmatrixtotal{#1}>0
++  {\vnthpt@fontmeta\color{\vnthpt@secondaryink}\raggedright\ifnum\vnthptmatrixtotal{#1}>0
+    Tỷ lệ làm tròn đến 0,1\%; phân bổ phần dư để tổng bằng 100,0\%.
+    \else Chưa có câu hỏi để tính tỷ lệ.\fi\par}%
+  \end{tcolorbox}\endgroup}
+@@ -142,7 +142,7 @@
+ \newcommand\vnthpt@reflection[3]{%
+  \par\vspace{3\vnthpt@unit}%
+  {\vnthpt@fontlabel\color{maincolor}#1\quad #2}\par
+- {\vnthpt@fontmeta\color{subcolor}#3}\par
++ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}#3}\par
+  \foreach \i in {1,2}{\vspace{4\vnthpt@unit}\noindent{\color{maincolor!20}\rule{\linewidth}{\vnthpt@hairline}}\par}}
+ \newcommand\vnthpt@compactscorecard{\par\ifvnthpt@scnotes\clearpage\else\Needspace{16\baselineskip}\fi\begin{tcolorbox}[enhanced,breakable,colback=white,colframe=maincolor!35,boxrule=\vnthpt@rule,arc=3pt,left=3\vnthpt@unit,right=3\vnthpt@unit,top=2\vnthpt@unit,bottom=2\vnthpt@unit,borderline north={\vnthpt@emphasis}{0pt}{accentcolor},before skip=9pt,after skip=9pt]
+  {\vnthpt@fontsection\color{maincolor}Kết quả và tự đánh giá}\par{\sffamily\scriptsize\color{black!60}Tự đối chiếu đáp án, tính điểm và ghi kết quả.}\smallskip\hrule\smallskip
+@@ -155,7 +155,7 @@
+  \ifvnthpt@scnotes
+   \par\vspace{3\vnthpt@unit}
+   {\vnthpt@fontsection\color{maincolor}Đọc lại cách mình làm}\par\vspace{\vnthpt@unit}
+-  {\vnthpt@fontmeta\color{subcolor}Ghi ngắn gọn để chọn đúng nội dung cần ôn.}\par
++  {\vnthpt@fontmeta\color{\vnthpt@secondaryink}Ghi ngắn gọn để chọn đúng nội dung cần ôn.}\par
+   \vnthpt@reflection{01}{Những câu cần làm lại}{Ghi số câu và lỗi sai quan trọng nhất.}
+   \vnthpt@reflection{02}{Điều cần nhớ}{Viết lại công thức, điều kiện hoặc một bước lập luận.}
+   \vnthpt@reflection{03}{Lần luyện tập tiếp theo}{Chọn một việc cụ thể và thời điểm thực hiện.}
+@@ -169,16 +169,16 @@
+  \nobreak\vspace{\vnthpt@unit}}
+ \newcommand\vnthpt@studyrow{\rule{0pt}{.05\textheight}&&\\\hline}
+ \newcommand\vnthpt@studyline[1]{%
+- {\vnthpt@fontmeta\color{subcolor}#1\par}\vspace{15pt}%
++ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}#1\par}\vspace{15pt}%
+  {\color{maincolor!30}\hrule height\vnthpt@hairline}\par}
+ 
+ \newcommand\vnthpt@learningpage{%
+  \clearpage\begingroup\setlength\parskip{2pt}\thispagestyle{vnthptstudy}%
+- {\vnthpt@fontmeta\color{subcolor}PHIẾU TỰ ĐÁNH GIÁ\hfill Mã đề \vnthptexammeta{\arabic{examcount}}{code}\par}%
++ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}PHIẾU TỰ ĐÁNH GIÁ\hfill Mã đề \vnthptexammeta{\arabic{examcount}}{code}\par}%
+  \vspace{2\vnthpt@unit}%
+  {\vnthpt@fonttitle\color{maincolor}Nhật ký sau bài làm\par}%
+  \vspace{\vnthpt@unit}%
+- {\vnthpt@fontmeta\color{subcolor}\vnthptexammeta{\arabic{examcount}}{name}\par}%
++ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}\vnthptexammeta{\arabic{examcount}}{name}\par}%
+  \vspace{2\vnthpt@unit}%
+  {\vnthpt@fontmeta Họ và tên:\ \rule{.40\linewidth}{\vnthpt@hairline}\hfill Ngày:\ \rule{.18\linewidth}{\vnthpt@hairline}\par}%
+  \vnthpt@studystep{}{Kết quả của lần làm này}%
+@@ -188,11 +188,11 @@
+  \vspace{\vnthpt@unit}%
+  {\vnthpt@fontmeta Thời gian hoàn thành:\ \rule{1.4cm}{\vnthpt@hairline}\ phút\par}%
+  \vspace{\vnthpt@unit}%
+- {\vnthpt@fontmeta\color{subcolor}\raggedright
++ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}\raggedright
+  Thang điểm mẫu: I — 0,25 điểm/câu; III — 0,5 điểm/câu.
+  Phần II đúng 1/2/3/4 ý: 0,1/0,25/0,5/1 điểm.\par}%
+  \vnthpt@studystep{01}{Phân tích lỗi sai}%
+- {\vnthpt@fontmeta\color{subcolor}\raggedright
++ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}\raggedright
+  Ưu tiên lỗi cần sửa nhất. Nguyên nhân có thể là kiến thức, phương pháp, đọc đề, tính toán hoặc thời gian.\par}%
+  \vspace{\vnthpt@unit}%
+  {\vnthpt@fontmeta\renewcommand\arraystretch{1.1}%
+@@ -214,7 +214,7 @@
+  {\vnthpt@fontmeta Ngày làm lại:\ \rule{2.4cm}{\vnthpt@hairline}\hfill
+  Dấu hiệu đã tiến bộ:\ \rule{.35\linewidth}{\vnthpt@hairline}\par}%
+  \vfill
+- {\vnthpt@fontmeta\color{subcolor}Làm lại câu sai trước khi xem lời giải; chỉ chọn ít nội dung để ôn thật kỹ.\par}\clearpage\endgroup}
++ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}Làm lại câu sai trước khi xem lời giải; chỉ chọn ít nội dung để ôn thật kỹ.\par}\clearpage\endgroup}
+ \newcommand\vnthptprintscorecard{\ifvnthpt@scnotes\vnthpt@learningpage\else\vnthpt@compactscorecard\fi}
+ 
+ \newcommand\vnthpt@sc@maybeprint{\ifvnthptscorecard\ifvnthpt@keyonly\else
+@@ -339,9 +339,9 @@
+  }\par\endgroup}
+ \newcommand\vnthpt@omr@heading[3]{%
+  \par\addvspace{3\vnthpt@unit}\noindent
+- {\sffamily\bfseries\small\color{subcolor}#1}\hspace{.7em}%
++ {\sffamily\bfseries\small\color{\vnthpt@secondaryink}#1}\hspace{.7em}%
+  {\vnthpt@fontsection\color{maincolor}#2}\hfill
+- {\vnthpt@fontmeta\color{subcolor}#3 câu}\par
++ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}#3 câu}\par
+  \nobreak\vspace{\vnthpt@unit}{\color{maincolor!25}\hrule height \vnthpt@rule}\nobreak\vspace{2\vnthpt@unit}}
+ \newcommand\vnthptomrstart{\clearpage}
+ \NewDocumentCommand\printanswersheet{o}{\begingroup
+@@ -364,17 +364,17 @@
+    overlay first and middle={\node[anchor=south east,inner sep=0pt,
+     font=\vnthpt@fontmeta,text=subcolor] at ([xshift=-3mm,yshift=2mm]frame.south east) {Còn tiếp ở trang sau};}]
+    \noindent\begin{minipage}[t]{.73\linewidth}\vspace{0pt}%
+-    {\sffamily\bfseries\scriptsize\color{subcolor}\MakeUppercase{\vnthptexammeta{\vnthpt@omr@exam}{subject}}\quad/\quad LUYỆN TẬP\par}%
++    {\sffamily\bfseries\scriptsize\color{\vnthpt@secondaryink}\MakeUppercase{\vnthptexammeta{\vnthpt@omr@exam}{subject}}\quad/\quad LUYỆN TẬP\par}%
+     \vspace{5pt}{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{maincolor}Phiếu trả lời\par}%
+-    \vspace{4pt}{\raggedright\sffamily\footnotesize\color{subcolor}\vnthptexammeta{\vnthpt@omr@exam}{name}\par}%
++    \vspace{4pt}{\raggedright\sffamily\footnotesize\color{\vnthpt@secondaryink}\vnthptexammeta{\vnthpt@omr@exam}{name}\par}%
+    \end{minipage}\hfill
+    \begin{minipage}[t]{.23\linewidth}\vspace{0pt}\raggedleft
+-    {\sffamily\scriptsize\color{subcolor}MÃ ĐỀ\par}%
++    {\sffamily\scriptsize\color{\vnthpt@secondaryink}MÃ ĐỀ\par}%
+     \vspace{5pt}{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{maincolor}\vnthptexammeta{\vnthpt@omr@exam}{code}\par}%
+-    \vspace{4pt}{\sffamily\scriptsize\color{subcolor}\ifvnthpt@teacher Bản đối chiếu\else Bài làm cá nhân\fi\par}%
++    \vspace{4pt}{\sffamily\scriptsize\color{\vnthpt@secondaryink}\ifvnthpt@teacher Bản đối chiếu\else Bài làm cá nhân\fi\par}%
+    \end{minipage}\par
+    \vspace{15pt}\noindent
+-   {\sffamily\scriptsize\color{subcolor}\noindent
++   {\sffamily\scriptsize\color{\vnthpt@secondaryink}\noindent
+     \makebox[.65\linewidth][l]{\strut HỌ VÀ TÊN}\hfill
+     \makebox[.29\linewidth][l]{\strut LỚP / SỐ BÁO DANH}\par}%
+    \vspace{14pt}\noindent
+@@ -392,7 +392,7 @@
+     \vnthpt@omr@grid{\vnthpt@omr@exam}{saq}%
+    \fi
+    \par\vspace{13pt}{\color{maincolor!20}\hrule height \vnthpt@rule}\vspace{7pt}%
+-   {\raggedright\sffamily\fontsize{8}{11}\selectfont\color{subcolor}%
++   {\raggedright\sffamily\fontsize{8}{11}\selectfont\color{\vnthpt@secondaryink}%
+     \ifvnthpt@teacher Các ô đậm biểu thị đáp án đúng.\else
+      Tô kín một ô ở mỗi câu phần I; chọn Đ hoặc S cho từng ý phần II.\fi\par
+     Phần III: mỗi ô một ký tự, kể cả dấu âm và dấu phẩy.\par
+--- step5/README.md
++++ step6/README.md
+@@ -125,6 +125,20 @@
+ 
+ `design-review/step5-2026-11-07/REVIEW.md` có ảnh hai kiểu nhãn, bản màu/đen trắng, phép đo căn chỉnh và tương phản, cùng kết quả kiểm tra.
+ 
++### Nhãn, nét và điều hướng
++
++Nhãn câu vẫn dùng vai trò label; nhãn A–D và dấu chọn Đúng/Sai giữ cỡ chữ và kích thước hình hiện có. Nét vòng A–D và ô Đúng/Sai dùng `rule` (mặc định 0,45 pt); ô trả lời ngắn dùng 1,5 lần rule. Vòng chọn trên màn hình được làm rõ hơn, trong khi bản in giữ màu nét đậm. Nhãn mức độ và nguồn trong bản giáo viên dùng vai trò meta, mặc định 9 pt, với màu chữ đậm hơn. Các chữ phụ ở bảng đáp án, ma trận và phiếu học tập cũng dùng màu phụ đã tăng độ rõ.
++
++Đầu trang, chân trang và dòng liên kết trong mục lục dùng vai trò điều hướng riêng, mặc định 9/12 pt. Font thân bài, khoảng cách dòng và lề không đổi. Có thể chỉnh trong phạm vi 8–12 pt, leading không nhỏ hơn cỡ chữ và không quá 16 pt:
++
++```tex
++\vnthptsetup{navigation-size=9,navigation-leading=12}
++```
++
++Chân trang chỉ hiện mục có đích thật: Mục lục, Đề bài, Đáp án, Lời giải. Các mục cách nhau 2,5 đơn vị; không hiển thị chữ giống liên kết khi phần tương ứng chưa được xuất. Bản in tiếp tục bỏ menu chân trang và giữ số trang. Trang có hai đề ghi rõ cả hai mã và có liên kết phân biệt; chuyển về ngữ cảnh chung bằng `\SetBookNavigation` không tạo số đề 00. Dùng `\SetBookRunningTitle` để chọn tên chạy ngắn khi tên sách dài.
++
++Nét đầu trang dùng đúng hairline (mặc định 0,3 pt), với màu rõ hơn trên màn hình. Bìa, đồ thị và các kích thước ô viết tay không được thu/phóng theo thay đổi này. `design-review/step6-2026-11-07/REVIEW.md` lưu đối chiếu, phép đo vùng bấm/nét và kết quả kiểm tra.
++
+ Các cỡ chữ/leading trên dùng số pt, không thêm hậu tố. Cỡ chữ cần nằm trong 8–96 pt; leading không nhỏ hơn cỡ chữ. Khi tăng cỡ chữ, đặt cả hai khóa trong cùng lần cấu hình. Số cột lựa chọn: `auto`, `1`, `2`, `4`; số cột lời giải: `1`, `2`.
+ 
+ Khổ giấy, chế độ, chính sách in và lề gáy là tùy chọn lúc nạp gói. Chính sách `accessibility` chỉ đổi trong preamble. `accessibility=enhanced` ưu tiên bố cục tuyến tính, nên phương án và lời giải giữ một cột ngay cả khi nguồn cũ chọn nhiều cột. Các API `SetBook...`, `examtest`, `mcq`, `tfq`, `saq`, `essayq`, `solution` và các tùy chọn trước vẫn dùng được.

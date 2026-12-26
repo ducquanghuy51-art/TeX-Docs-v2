@@ -1,0 +1,297 @@
+% ibp-refmatter.sty -- CMP-42 (tieu de mo), CMP-49..56 (Glossary, Index,
+% Acknowledgements) va vung nhieu cot PAGE-06 / PAGE-07. "px" do tren trang
+% 548..585.
+%
+%   \ibbackmattertitle[level=Standard level]{Glossary}
+%   \begin{ibBackColumns}{2}  ... \end{ibBackColumns}
+%   \ibbackmattertitle[origin=text]{Acknowledgements}     (mot cot, dat ngay)
+% Goi \ibBackMatterHeads{trai}{phai} TRUOC de dat header cac trang tiep theo.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-refmatter}[2026-11-29 v0.1 IB Physics: back matter]
+\RequirePackage{ibp-core}
+\RequirePackage{ibp-colors}
+\RequirePackage{ibp-fonts}
+\RequirePackage{ibp-geometry}
+\RequirePackage{ibp-spacing}
+\RequirePackage{ibp-pagestyle}
+\RequirePackage{ibp-toc}
+\RequirePackage{keyval}
+
+% ---- nhip (px) ----
+\newcommand*\ib@bmbase{227}        % VR-43a: baseline dong 1 cua tieu de mo
+\newcommand*\ib@bmlead{73}         % VR-43b
+\newcommand*\ib@bmlevel{80}        % VR-48a: tieu de -> cap do
+\newcommand*\ib@bmfirsttwo{63}     % VR-43c: tieu de 2 dong -> dong chu dau cot
+\newcommand*\ib@bmfirstone{80}     % tieu de 1 dong (Index)
+\newcommand*\ib@bmfirstlevel{58}   % duoi cap do (cot 2 trang mo Glossary)
+\newcommand*\ib@bmtop{199.5}       % baseline dong chu dau cot, trang tiep theo
+\newcommand*\ib@textareatop{172.5} % mep tren vung chu (67.3 bp)
+\newcommand*\ib@reflead{28.5}      % VR-47, VR-44
+% CMP-50..52
+\newcommand*\ib@glhang{22}         % 8.6 bp
+% hieu chuan GD11 tren anh: baseline dau cach dinh hop 30 px
+\newcommand*\ib@notein{16}         % dem trai hop ghi chu (dac ta 15)
+\newcommand*\ib@notefirst{30}      % dinh hop -> baseline dau
+\newcommand*\ib@notebottom{15}     % baseline cuoi -> day hop
+% CMP-53, 54
+\newcommand*\ib@ixsubin{22}
+\newcommand*\ib@ixhang{51.5}
+\newcommand*\ib@ixgap{19.5}        % khoang thuat ngu -> so trang
+\newcommand*\ib@ixbefore{49}       % VR-49a [ESTIMATED: nguon 40..49]
+\newcommand*\ib@ixafter{36}        % VR-49b [ESTIMATED: nguon 35..45]
+% CMP-55, 56
+\newcommand*\ib@acklead{31.2}      % VR-50c
+\newcommand*\ib@ackpar{29}         % +11.5 bp giua hai doan
+\newcommand*\ib@subfirst{82}       % VR-50a
+\newcommand*\ib@subbefore{81}      % VR-50d
+\newcommand*\ib@subafter{46}       % VR-50b
+
+\newlength\ib@lead@cur
+% \ib@bline{delta px}: doan KE TIEP co baseline dau cach baseline truoc delta px.
+% La glue nen tu bi bo o dau cot / dau trang (khi do \topskip quyet dinh).
+\newcommand\ib@bline[1]{%
+  \par
+  \vskip\dimexpr\ibpx{#1}-\ib@lead@cur\relax}
+\newcommand\ib@setlead[1]{%
+  \setlength\ib@lead@cur{\ibpx{#1}}\baselineskip=\ib@lead@cur}
+% che do chung trong phan cuoi sach: nhip chinh xac, so mu khong day dong
+\newcommand\ib@bmsetup{%
+  \parindent\z@ \parskip\z@ \raggedright
+  \hyphenpenalty\@M \exhyphenpenalty\@M
+  \lineskiplimit=-\maxdimen}
+
+% ---- CMP-42 ----
+\newsavebox\ib@bmbox
+\newdimen\ib@bmoff
+\def\ib@bmpending{}
+\def\ib@bmlevelpending{}
+\define@key{ibbm}{origin}{\def\ib@bmorigin{#1}}
+% dong muc luc ghi SAU khi da sang trang cua tieu de (neu goi \ibtocentry
+% truoc tieu de, dong bi ghi vao trang truoc khi phan truoc la mot cot)
+\define@key{ibbm}{toc}{\def\ib@bmtoc{#1}}
+\def\ib@bmtoc{}
+% CF-29: co tieu de nguon khac nhau giua cac phan (24..25.9 bp)
+\define@key{ibbm}{scale}{\def\ib@bmscale{#1}}
+\def\ib@bmscale{1}
+\define@key{ibbm}{level}{\def\ib@bmlevelpending{#1}}
+% dung hop tieu de nhieu dong (\\) : baseline dong 1 = moc + \ib@bmlead
+\newcommand\ib@bmbuild[1]{%
+  \setbox\ib@bmbox=\vtop{\color@begingroup
+    \hsize=\ibBlockW \linewidth=\hsize \ib@bmsetup
+    \hbox{}\baselineskip=\ibpx{\ib@bmlead}%
+    \noindent\ibType{BM-TITLE}%
+    \fontsize{\ibPtNum{25*\ib@bmscale}}{\ibPtNum{28.5}}\selectfont
+    \baselineskip=\ibpx{\ib@bmlead}#1\par
+    \xdef\ib@bmlastdp{\the\prevdepth}%
+    \color@endgroup}%
+  % tu baseline dong 1 den baseline dong cuoi
+  \ib@bmoff=\dimexpr\dp\ib@bmbox-\ib@bmlastdp-\ibpx{\ib@bmlead}\relax
+  \ht\ib@bmbox=\z@}
+
+\NewDocumentCommand\ibbackmattertitle{O{} +m}{%
+  \clearpage
+  \ibSetNeutralColors
+  \def\ib@bmorigin{block}\def\ib@bmlevelpending{}\def\ib@bmscale{1}\def\ib@bmtoc{}%
+  \setkeys{ibbm}{#1}%
+  \ifx\ib@bmtoc\@empty\else
+    \expandafter\ibtocentry\expandafter{\ib@bmtoc}%
+  \fi
+  \def\ib@a{text}%
+  \ifx\ib@bmorigin\ib@a
+    % mot cot (Acknowledgements): dat ngay tai cot chu
+    \thispagestyle{empty}%
+    \ib@bmbuild{#2}%
+    \hbox{}\nointerlineskip
+    \kern\dimexpr\ibpx{\ib@bmbase}-\ibpx{\ib@bmlead}-\ibTopMargin-\topskip\relax
+    \nointerlineskip\box\ib@bmbox
+    \nobreak\kern-\ib@bmlastdp\relax
+    \prevdepth=\z@
+    \global\ib@subfirsttrue
+  \else
+    % luoi nhieu cot: ibBackColumns se dat tieu de lam phan dau trai ngang
+    \long\gdef\ib@bmpending{#2}%
+  \fi}
+
+% ---- vung nhieu cot ----
+\define@key{ibbc}{top}{\def\ib@bctop{#1}}
+\define@key{ibbc}{first}{\def\ib@bcfirst{#1}}
+\newcommand\ib@bcpreamble{}
+\newcommand\ib@bcmake{%
+  \ib@bmbuild{\ib@bmpending}%
+  % y (px) baseline dong cuoi cua tieu de
+  \edef\ib@bmlasty{\fpeval{\ib@bmbase
+    + round(\strip@pt\ib@bmoff / \strip@pt\dimexpr\ibpx{100}\relax * 100, 2)}}%
+  \ifx\ib@bmlevelpending\@empty
+    \ifdim\ib@bmoff>\ibpx{20}\edef\ib@bcgap{\ib@bmfirsttwo}%
+    \else\edef\ib@bcgap{\ib@bmfirstone}\fi
+    \setbox\@ne=\box\voidb@x
+  \else
+    \edef\ib@bmlasty{\fpeval{\ib@bmlasty+\ib@bmlevel}}%
+    \edef\ib@bcgap{\ib@bmfirstlevel}%
+  \fi
+  \ifx\ib@bcfirst\@empty\else\edef\ib@bcgap{\ib@bcfirst}\fi
+  % chieu cao phan dau: cot bat dau o day, dong chu dau cot co baseline cach
+  % do (\ib@bctop - 172.5) px
+  \edef\ib@bch{\fpeval{\ib@bmlasty+\ib@bcgap-\ib@bctop}}}
+
+\newcommand\ib@bctitleblock{%
+  \vbox to\ibpx{\ib@bch}{%
+    \hsize=\ibBlockW
+    \kern\dimexpr\ibpx{\ib@bmbase}-\ibpx{\ib@bmlead}-\ibpx{\ib@textareatop}\relax
+    \nointerlineskip\copy\ib@bmbox
+    \ifx\ib@bmlevelpending\@empty\else
+      \nointerlineskip
+      \kern\dimexpr\ibpx{\ib@bmlevel}-\ib@bmlastdp-\dp\ib@bmbox+\dp\ib@bmbox\relax
+      \hbox{\smash{\ibType{GL-LEVEL}\ib@bmlevelpending}}%
+    \fi
+    \vss}}
+
+\NewDocumentEnvironment{ibBackColumns}{O{} m}
+  {\def\ib@bctop{\ib@bmtop}\def\ib@bcfirst{}%
+   \setkeys{ibbc}{#1}%
+   \ib@fullgrid
+   \ifnum#2=3 \columnsep=\ibpx{34}\else\columnsep=\ibpx{33}\fi
+   \def\ib@ncols{#2}%
+   \ib@bmsetup
+   \ibType{REF-BODY}\ib@setlead{\ib@reflead}%
+   \topskip=\dimexpr\ibpx{\ib@bctop}-\ibpx{\ib@textareatop}\relax
+   \multicolsep=\z@ \premulticols=\z@ \postmulticols=\z@
+   \raggedcolumns
+   \maxdepth=\ibbp{4}%
+   \ifx\ib@bmpending\@empty
+     \def\ib@next{\begin{multicols*}{#2}}%
+   \else
+     \ib@bcmake
+     \thispagestyle{empty}%
+     \def\ib@next{\begin{multicols*}{#2}[\ib@bctitleblock]}%
+   \fi
+   \ib@next
+   \ib@bmsetup
+   \ibType{REF-BODY}\ib@setlead{\ib@reflead}}
+  {\end{multicols*}%
+   \long\gdef\ib@bmpending{}\gdef\ib@bmlevelpending{}%
+   \ib@restoregrid}
+\newcommand\ib@ncols{3}
+
+% ================= CMP-49..52: Glossary =================
+\newif\ifib@glafternote
+\newcommand*\ib@glnoteafter{54}    % VR-48c (trang mo)
+\def\ib@glnotegap{11}              % dinh cot -> dinh hop ghi chu (trang mo)
+\def\ib@glafter{54}
+\newcommand\gl[2]{%
+  \par
+  \hangindent=\ibpx{\ib@glhang}\hangafter=1
+  \noindent\textbf{#1} #2\par}
+% dong rieng trong mot muc (cong thuc, muc con), thut 8.6 bp
+\newcommand\ibglsub[1]{%
+  \par\leftskip=\ibpx{\ib@glhang}\noindent#1\par\leftskip=\z@}
+\newcommand\ibglletter[1]{%
+  \par\penalty-100
+  \ifib@glafternote
+    \global\ib@glafternotefalse
+    % VR-48c: do tu DAY hop
+    \vskip\dimexpr\ibpx{\ib@glafter}-\ib@lead@cur\relax\prevdepth=\z@
+  \fi
+  {\noindent\ibType{GL-LETTER}\ib@setlead{\ib@reflead}#1\par}\nobreak}
+\newsavebox\ib@notebox
+\newcommand\ibglnote[1]{%
+  \par
+  \setbox\ib@notebox=\vtop{\color@begingroup
+    \hsize=\columnwidth \linewidth=\hsize \ib@bmsetup
+    \hbox{}\leftskip=\ibpx{\ib@notein}\rightskip=\ibpx{9} plus 1fil
+    \ibType{REF-BODY}\baselineskip=\ibpx{\ib@reflead}%
+    \noindent#1\par
+    \xdef\ib@notedp{\the\prevdepth}%
+    \color@endgroup}%
+  \edef\ib@noteh{\the\dimexpr\ibpx{\ib@notefirst}+\dp\ib@notebox-\ib@notedp
+    -\ibpx{\ib@reflead}+\ibpx{\ib@notebottom}\relax}%
+  % phan trong phia tren nam TRONG hop: ~kern o dau cot se bi bo
+  \setbox\@ne=\vbox{\hsize=\columnwidth
+    \kern\ibpx{\ib@glnotegap}%
+    \hbox{\rlap{\color{ibToKFill}\vrule width\columnwidth
+        height\ib@noteh depth\z@}%
+      \raise\dimexpr\ib@noteh-\ibpx{\ib@notefirst}+\ibpx{\ib@reflead}\relax
+        \rlap{\box\ib@notebox}%
+      \vrule width\z@ height\ib@noteh depth\z@\hss}}%
+  \nointerlineskip\box\@ne
+  \nobreak\prevdepth=\z@
+  \global\ib@glafternotetrue}
+
+% CMP-51 sang trang (trang 577): dong DAU TIEN cua mot ibBackColumns moi (moi
+% truong tu sang trang). Cap do nam TRONG cot 1, cot 2 bat dau tu dinh.
+% (Khong ngat trang ben trong multicols.)
+\NewDocumentCommand\ibgllevel{m}{%
+  \par
+  % baseline cap do y = 219: chinh bang chieu cao cot chong
+  {\ib@setlead{\ib@reflead}%
+   \noindent\vrule width\z@ height\ibpx{\fpeval{219-\ib@textareatop}}depth\z@
+   \ibType{GL-LEVEL}#1\par}%
+  \nobreak
+  \gdef\ib@glnotegap{32}\gdef\ib@glafter{44}}
+
+% ================= CMP-53, 54: Index =================
+\newif\ifib@ixafterletter
+\newcommand\ib@ixline[3]{% #1 thut, #2 thuat ngu, #3 so trang (co the rong)
+  \par
+  \ifib@ixafterletter
+    \global\ib@ixafterletterfalse
+    \vskip\dimexpr\ibpx{\ib@ixafter}-\ib@lead@cur\relax
+  \fi
+  {\leftskip=\ibpx{#1}\relax
+   \parindent=\dimexpr-\ibpx{#1}\relax
+   \hangindent=\dimexpr\ibpx{\ib@ixhang}-\ibpx{#1}\relax \hangafter=1
+   \parindent=\z@
+   \noindent#2%
+   \def\ib@a{#3}\ifx\ib@a\@empty\else\hskip\ibpx{\ib@ixgap}#3\fi\par}}
+\newcommand\ibix[2]{\ib@ixline{0}{#1}{#2}}
+\newcommand\ibixsub[2]{\ib@ixline{\ib@ixsubin}{#1}{#2}}
+\newcommand\ibixsee[2]{\ib@ixline{0}{#1 \textit{see} #2}{}}
+\newcommand\ibixletter[1]{%
+  \par\penalty-100
+  \vskip\dimexpr\ibpx{\ib@ixbefore}-\ib@lead@cur\relax
+  {\noindent\ibType{IDX-LETTER}\ib@setlead{\ib@reflead}#1\par}\nobreak
+  \global\ib@ixafterlettertrue}
+% Index dung chu khac Glossary: goi ngay sau \begin{ibBackColumns}{3}
+\newcommand\ibindexstyle{\ibType{IDX}\ib@setlead{\ib@reflead}}
+
+% ================= CMP-55, 56: Acknowledgements =================
+\newif\ifib@subfirst
+\newif\ifib@creditfirst
+\newif\ifib@subjust
+\newcommand\ibbmsub[1]{%
+  \par\penalty-200
+  % TOAN BO trong mot nhom: ngoai luoi nhieu cot, thiet lap phan cuoi sach
+  % (khong thut dong, lineskiplimit) khong duoc ro sang chu phia sau
+  \begingroup\ib@bmsetup\ib@setlead{\ib@acklead}%
+  \ifib@subfirst
+    \global\ib@subfirstfalse
+    \vskip\dimexpr\ibpx{\ib@subfirst}-\ib@lead@cur\relax
+  \else
+    \ib@bline{\ib@subbefore}%
+  \fi
+  {\noindent\ibType{BM-SUB}\ib@setlead{\ib@acklead}#1\par}%
+  \endgroup\nobreak
+  \global\ib@subjusttrue}
+% doan thuong trong Acknowledgements
+\newenvironment{ibackpar}
+  {\par\ib@bmsetup\ib@setlead{\ib@acklead}%
+   \ifib@subjust
+     \global\ib@subjustfalse
+     \vskip\dimexpr\ibpx{\ib@subafter}-\ib@lead@cur\relax
+   \else
+     \vskip\ibpx{\ib@ackpar}\relax
+   \fi
+   \noindent\ibType{BODY}\ib@setlead{\ib@acklead}\ignorespaces}
+  {\par}
+% doan ghi nguon chay lien
+\newenvironment{ibcredits}
+  {\ibackpar\global\ib@creditfirsttrue\ignorespaces}
+  {\endibackpar}
+% \ibcreditentry{trang}{vi tri}{nguon};  \ibcreditalso{vi tri}{nguon} cung trang
+\newcommand\ibcreditsep{; }
+\newcommand\ibcreditentry[3]{%
+  \ifib@creditfirst\global\ib@creditfirstfalse\else\unskip\ibcreditsep\fi%
+  \textbf{p.#1}\def\ib@a{#2}\ifx\ib@a\@empty\else~\textit{#2}\fi~#3\ignorespaces}
+\newcommand\ibcreditalso[2]{%
+  \unskip, \def\ib@a{#1}\ifx\ib@a\@empty\else\textit{#1}~\fi#2\ignorespaces}
+\endinput

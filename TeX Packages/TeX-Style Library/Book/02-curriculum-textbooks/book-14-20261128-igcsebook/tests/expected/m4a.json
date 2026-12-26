@@ -1,0 +1,57 @@
+{
+  "source": "design/design_14 (CHECKPOINT v8): CMP-21, CMP-22, CMP-25, RHY-06, STR-06, STR-07, GR-10, GR-15, CF-15, CF-19, CF-20; ADR-16",
+  "tolerance_bp": 0.25,
+  "colour_tolerance": 0.002,
+  "pages": 16,
+  "L": { "recto": 56.0, "verso": 59.75 },
+  "colours": { "purple": [0.31, 0.254, 0.576], "tbldot": [0.0, 0.63, 0.897], "cream": [1.0, 0.995, 0.921],
+               "head": [0.861, 0.945, 0.988], "white": [1.0, 1.0, 1.0] },
+  "deltas": [
+    ["23 from body text to the first line of an exercise", 1, "bo-1", "qa-1", 23],
+    ["11 between the lines of a question (qa-2 is the third)", 1, "qa-1", "qa-2", 22],
+    ["17 between questions", 1, "qa-2", "qa-3", 17],
+    ["11 from a question to its first row of parts", 1, "qa-3", "pa-1", 11],
+    ["11 between rows of parts", 1, "pa-1", "pa-4", 11],
+    ["17 from the last row to the next question", 1, "pa-4", "pb-1", 17],
+    ["a row below a two-line part: 11 below its last line", 1, "pb-1", "pb-3", 22],
+    ["17 after the grid", 1, "pb-3", "qa-4", 17],
+    ["20.5 from an exercise to body text", 1, "qa-4", "bo-2", 20.5],
+    ["23 before an exercise again", 1, "bo-3", "qb-1", 23],
+    ["28.5 from an exercise to a heading (CF-15)", 1, "qb-1", "sa-2", 28.5],
+    ["wrapped part: next row 11 below its third line", 3, "wr-1", "wr-3", 33],
+    ["ladder: bo-8 is 10 + 5 rows + 16 below bo-7", 4, "bo-7", "bo-8", 98.2]
+  ],
+  "left_from_L": [
+    ["qa-1", 1, 120], ["qa-2", 1, 120], ["bo-1", 1, 108], ["bo-2", 1, 108], ["pa-1", 1, 132], ["pa-2", 1, 238],
+    ["pa-3", 1, 344], ["pa-4", 1, 132], ["pb-1", 1, 132], ["pb-2", 1, 291], ["in-1", 2, 108]
+  ],
+  "baselines": [
+    ["exercise at the head of a page", 2, "in-1", 81.9],
+    ["exercise straight below a chapter opener", 16, "qz-1", 135.06]
+  ],
+  "labels": [
+    [1, "1.1", "qa-1"], [1, "1.2", "qb-1"], [2, "1.3", "in-1"], [3, "1.4", "qc-1"], [5, "1.5", "ra-1"],
+    [8, "1.6", "rb-1"], [11, "1.7", "rc-1"], [14, "1.8", "rd-1"], [16, "2.1", "qz-1"]
+  ],
+  "continuation": [
+    [6, "1.5", "ra-5", "auto, a left-hand page: label"],
+    [15, "1.8", "rd-5", "cont=always on a right-hand page: label"]
+  ],
+  "no_continuation": [
+    [9, "auto, a right-hand page"], [12, "cont=never on a left-hand page"]
+  ],
+  "question_numbers": [[6, "ra-5", "5"], [9, "rb-5", "5"], [16, "qz-1", "1"], [1, "qb-1", "1"]],
+  "grids": { "page": 2, "origin_from_L": 120, "width": 300, "gutter": 18, "letters": "abcdefghijkl",
+             "sets": [["gd", 4, 12], ["ge", 5, 12], ["gc", 3, 12], ["gb", 2, 12], ["gf", 1, 2]] },
+  "tables": {
+    "page": 4,
+    "ladder": { "x": 120.5, "widths": [27, 27], "rows": [14.44, 14.44, 14.44, 14.44, 14.44],
+                "above": "bo-7", "below": "bo-8" },
+    "xy": { "x": 120.5, "right": 359.75, "first": 16.1, "columns": 11, "rows_min": 15.15, "head": "col" },
+    "bank": { "x": 127.5, "widths": [42, 73.2, 73.2, 73.2], "rows": [15.48, 14.44, 14.44, 14.44], "head": "row" }
+  },
+  "log_allow": [
+    "unicode-math Warning: I'm going to overwrite the following commands",
+    "unicode-math Warning: Using \\\\overbracket and \\\\underbracket from"
+  ]
+}

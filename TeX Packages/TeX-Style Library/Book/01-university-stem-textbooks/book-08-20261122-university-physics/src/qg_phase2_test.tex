@@ -1,0 +1,66 @@
+% QG-2.x verification document for Phase 2 components.
+% Build: pdflatex -interaction=nonstopmode qg_phase2_test.tex  (run twice)
+\documentclass[10pt]{article}
+\usepackage[allowpdftex]{pearson_physics_components}
+\pagestyle{fancy}
+\renewcommand{\headrule}{}
+\begin{document}
+
+% ---- Page 1 (odd / recto): CautionBox, StrategyBox 1-col, Example, TYU, Zebra table
+\section*{PAGE ONE}
+
+\CautionBox{The meaning of the word `theory'}{Caution text body. The word theory in physics means a well-tested model.}
+
+\StrategyBox[1]{1.1}{Solving Physics Problems}%
+  {Identify the relevant concepts and target variable.}%
+  {Set up the problem with a sketch and listed quantities.}%
+  {Execute the chosen equations and carry units through.}%
+  {Evaluate whether the answer is reasonable.}
+
+\WorkedExample{1.1}{Adding Vectors}%
+  {A car drives $3\,\text{km}$ east and then $4\,\text{km}$ north. Find the displacement.}%
+  {Use the Pythagorean theorem; the two legs are perpendicular.}%
+  {$R=\sqrt{3^2+4^2}=\cancelunit{km}\,5\ \text{km}$}%
+  {Check: $5 > 4$, consistent with the triangle inequality.}
+
+\TestYourUnderstanding{1.2}{(i) Which quantity is a vector? (ii) Which is a scalar? (iii) Does mass have direction? (iv) Is speed a vector? (v) Is velocity a vector?}
+
+\begin{AcademicZebraTable}{Quantity}{Unit}
+  \ZebraRow{Length}{metre (m)}
+  \ZebraRow{Mass}{kilogram (kg)}
+  \ZebraRow{Time}{second (s)}
+  \ZebraTableNote{Note: Table values are illustrative test data.}
+\end{AcademicZebraTable}
+
+\newpage
+% ---- Page 2 (even / verso): StrategyBox 2-col, Frontiers sidebar in margin column
+\section*{PAGE TWO}
+
+\StrategyBox[2]{1.2}{Two-Column Test}%
+  {Identify the forces acting on the body.}%
+  {Set up a free-body diagram.}%
+  {Execute Newton's second law component by component.}%
+  {Evaluate the sign and magnitude.}
+
+\PGRow{%
+  Main column text for the even page. This paragraph sits in the main column on verso pages.
+}{%
+  \FrontiersSidebar{Frontiers of Research}{Test Scientist}{Test Institute, Test Country}{none}{%
+    Sidebar body text in sans-serif, 8.6pt, spanning the full width of the box.}%
+}
+
+\newpage
+% ---- Page 3 (odd / recto): Chapter opener kit
+\ChapterOpenerKit[Units, Physical Quantities and Vectors]{1}{none}%
+  {\lettrine[lines=3]{P}{hysics} is an experimental science. Physicists observe the phenomena of nature and try to find patterns that relate these phenomena to one another. These patterns are called physical theories or, when they are very well established and of broad use, physical laws or principles. The development of physical theory requires creativity at every stage.}%
+  {Is this a question?}%
+  {\item Describe the nature of physics.\item Use units consistently.}
+
+\newpage
+% ---- Page 4 (even / verso): Chapter opener kit (mirror)
+\ChapterOpenerKit[Motion Along a Straight Line]{2}{none}%
+  {\lettrine[lines=3]{M}{irror} test intro text on the verso page.}%
+  {Mirror question?}%
+  {\item Mirror goal one.}
+
+\end{document}

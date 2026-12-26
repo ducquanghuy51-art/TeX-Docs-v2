@@ -1,0 +1,98 @@
+% Nghiệm thu M3. Chạy trong alevelpm1/:
+%   latexmk tests/test-m3-opener.tex
+%   python tests/py/pixel_diff.py
+% pixel_diff.py định nghĩa \apmtestimage để dùng ảnh trích từ PDF mẫu.
+\documentclass{alevelpm1}
+\providecommand\apmtestimage{assets/chapter-placeholder.jpg}
+\makeatletter
+% Mốc đo: in số trang và các độ dài ra log.
+\newcommand\apmtestmark[1]{\typeout{APM-MARK #1 page=\the\c@page}}
+\makeatother
+
+\begin{document}
+% ------------------------------------------------ (A) tái tạo trang mẫu số 1 ---
+\chapter{Quadratics}\label{ch:one}
+\chapterimage{\apmtestimage}
+\begin{apmobjectives}
+  \item carry out the process of completing the square for a quadratic
+    polynomial $ax^2+bx+c$ and use a completed square form
+  \item find the discriminant of a quadratic polynomial $ax^2+bx+c$ and use
+    the discriminant
+  \item solve quadratic equations, and quadratic inequalities, in one unknown
+  \item solve by substitution a pair of simultaneous equations of which one is
+    linear and one is quadratic
+  \item recognise and solve equations in $x$ that are quadratic in some
+    function of $x$
+  \item understand the relationship between a graph of a quadratic function and
+    its associated algebraic equation, and use the relationship between points
+    of intersection of graphs and solutions of equations.
+\end{apmobjectives}
+
+% ------------------------------------------------- (B) trang nội dung 1.1 ------
+\apmtestmark{B}
+\section{Solving quadratic equations by factorisation}
+You already know the factorisation method and the quadratic formula method to
+solve quadratic equations algebraically.
+
+This section consolidates and builds on your previous work on solving quadratic
+equations by factorisation.
+
+At IGCSE / O Level, you will have learnt about straight-line graphs and their
+properties. Differentiation and coefficients appear later in the course, where
+longer paragraphs check that no word is ever hyphenated at the end of a line,
+however awkward the resulting ragged right margin might become for a reader.
+
+\section{Completing the square}
+Mid-page heading followed by body text. The baseline distances above and below
+this heading are measured by the script.
+\subsection*{An unnumbered subsection}
+It uses the same type style as a section.
+
+\begin{itemize}
+  \item base list item with the round bullet
+  \item another item
+\end{itemize}
+
+\apmsectionbefore{\apmSPCsixbeforerule}
+\noindent\rule{\textwidth}{0.5bp}
+\section*{Why do we study quadratics?}
+Unnumbered heading after a rule.
+
+% Tiêu đề sát đáy trang phải sang trang mới cùng thân.
+\vskip 430bp
+Filler line near the bottom of the page.
+\section{A heading that must not be orphaned}
+Body after the moved heading.
+
+\clearpage
+% ------------------------------------- (C1) tiêu đề 2 dòng, trang chẵn/lẻ ------
+\apmtestmark{C1}
+\ifodd\value{page}\null\clearpage\fi
+\chapter{A very long chapter title that really must wrap onto two lines}
+\chapterimage{\apmtestimage}
+\begin{apmobjectives}
+  \item use the first objective of a chapter that opens on an even page
+  \item finish the list with a full stop.
+\end{apmobjectives}
+Text of the page after an even opener.
+
+% --------------------------------- (C2) Chapter 10, trang lẻ, mục tiêu 3 dòng --
+\clearpage
+\apmtestmark{C2}
+\ifodd\value{page}\else\null\clearpage\fi
+\setcounter{chapter}{9}
+\chapter{Integration}
+\chapterimage{\apmtestimage}
+\begin{apmobjectives}
+  \item understand the relationship between a graph of a quadratic function and
+    its associated algebraic equation, and use the relationship between points
+    of intersection of graphs and solutions of equations, and describe in full
+    sentences how each of these ideas connects to the others
+  \item finish the list with a full stop.
+\end{apmobjectives}
+
+% -------------------- (C3) chương không có mục tiêu: opener xuất ở đoạn đầu ----
+\chapter{Series}
+\chapterimage{\apmtestimage}
+The first paragraph after a chapter without objectives starts on the next page.
+\end{document}

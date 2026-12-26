@@ -1,0 +1,132 @@
+%% calcet-hierarchy.sty -- L2 sections, sub-sections, run-in, intro, bullets, \term (CMP-05/06/07/21/22, GR-14/15).
+%% Own heading code (no titlesec): baselines are placed with zero-height boxes and explicit skips.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-hierarchy}[2026/11/26 v0.1.0 calcet hierarchy (M3)]
+\RequirePackage{enumitem}
+\makeatletter
+%% chapter 0 is the first main-matter chapter (GR-14)
+\AtBeginDocument{\setcounter{chapter}{-1}}
+%% ---- vertical placement helpers ----
+%% next zero-height box has its baseline D below the previous baseline
+\newcommand\calcet@vskipto[1]{\par\dimen@=\prevdepth\nointerlineskip
+  \ifdim\dimen@<\z@\vskip#1\relax\else\vskip\dimexpr#1-\dimen@\relax\fi}
+%% next TEXT line has its baseline D below the previous baseline (prevdepth 0 after zero boxes)
+\newcommand\calcet@gotext[1]{\vskip\dimexpr#1-\baselineskip\relax}
+\newif\ifcalcet@chapfirst   \newif\ifcalcet@afterintro
+\newcommand\calcet@zbox[1]{\nointerlineskip\hbox to\hsize{#1\hfil}}
+\newcommand\calcet@picture[1]{\begin{tikzpicture}[overlay,x=\calcettok{GR-02/bp},y=\calcettok{GR-02/bp},baseline=\z@]#1\end{tikzpicture}}
+
+%% ---- SECTION  (CMP-05): square + rule overflowing the margins + uppercase title ----
+\renewcommand\section{\@ifstar{\calcet@sectionstar}{\calcet@sectionnum}}
+\newcommand\calcet@sectionnum{\@dblarg\calcet@sectioni}
+\def\calcet@sectioni[#1]#2{%
+  \refstepcounter{section}\sectionmark{#1}%
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
+  \calcet@sectionhead{\thesection}{#2}}
+\newcommand\calcet@sectionstar[1]{\calcet@sectionhead{}{#1}}
+%% ADR-13: a longer title wraps under its first line (pitch = TYP-SEC lead); square and number stay on the
+%% first line; the rule and the space after the heading follow the LAST line.  The title is set ONCE, as a TeX
+%% box: the box that is measured is the box that is printed (a second typesetting in a TikZ node broke the lines
+%% differently).  \leavevmode comes before the colour so the first item of the \vtop is a line, not a whatsit;
+%% the colour group lives inside the box.
+\newcommand\calcet@sectitle[1]{\parindent\z@\raggedright\leavevmode\color@setgroup\calcettyp{SEC}\MakeUppercase{#1}\par\color@endgroup}
+\newbox\calcet@secbox \newdimen\calcet@secextra
+\newcommand\calcet@measuresec[2]{% width, title
+  \global\setbox\calcet@secbox\vtop{\hsize=\dimexpr#1\relax\calcet@sectitle{#2}}%
+  \begingroup
+  \setbox\tw@\vbox{\hsize=\dimexpr#1\relax\calcet@sectitle{#2}}%
+  \global\calcet@secextra=\dimexpr\ht\tw@-\ht\calcet@secbox\relax
+  \endgroup}
+\newcommand\calcet@sectionhead[2]{%
+  \edef\calcet@L{\fpeval{\calcetcolzero-\calcetblockleft}}%
+  \edef\calcet@secw{\fpeval{\calcetnum{GEO-03/col-width}+\calcet@L-\calcetnum{SEC/title-dx}}}%
+  \calcet@measuresec{\calcet@secw bp}{#2}%
+  \edef\calcet@ruley{\fpeval{\calcetnum{SEC/rule-dy}+\number\calcet@secextra/65781.76}}%
+  \par
+  \ifcalcet@chapfirst\ifdim\prevdepth=1sp \else\global\calcet@chapfirstfalse\fi\fi
+  \ifcalcet@chapfirst \prevdepth=\z@ \calcet@vskipto{\z@}%  first thing of the chapter: on the reserved baseline
+  \else \calcet@vskipto{\calcettok{SEC/before}}\fi
+  \global\calcet@chapfirstfalse\global\calcet@afterintrofalse
+  \calcet@zbox{\calcet@picture{%
+    \draw[line width=\calcettok{STR-01/thickness},calcet-black]
+      (-\calcetnum{SEC/flow-left},-\calcet@ruley)--(\calcetnum{SEC/flow-right},-\calcet@ruley);
+    \ifx\relax#1\relax\else
+      \fill[calcet-red](-\calcet@L,\calcetnum{SEC/square-top})rectangle++(\calcetnum{STR-03/size},-\calcetnum{STR-03/size});
+      \node[anchor=base,inner sep=0]at(-\calcet@L+\fpeval{\calcetnum{STR-03/size}/2},0){\calcettyp{SECNUM}\calcet@fitnum{\calcetnum{STR-03/size}}{#1}};
+    \fi
+    \node[anchor=base west,inner sep=0]at(-\calcet@L+\calcetnum{SEC/title-dx},0){\copy\calcet@secbox};}}%
+  \ifdim\calcet@secextra>\z@\nobreak\vskip\calcet@secextra\fi   % no page break between the title and its space
+  \nobreak\calcet@gotext{\calcettok{SEC/after-text}}\@afterindentfalse\@afterheading}
+
+%% ---- intro paragraph + closing red rule (CMP-21) ----
+\newcommand\sectionintro[1]{%
+  \vskip-\dimexpr\calcettok{SEC/after-text}-\calcettok{SEC/after-intro}\relax
+  \noindent{\calcettyp{INTRO}#1\par}%
+  \nobreak\calcet@vskipto{\dimexpr\calcettok{STR-07/dy}-\calcettok{STR-07/thickness}/2\relax}%
+  \nointerlineskip\hbox to\hsize{\color{calcet-red}\vrule height \dimexpr\calcettok{STR-07/thickness}/2\relax
+     depth \dimexpr\calcettok{STR-07/thickness}/2\relax width\hsize}\par\nobreak
+  \global\calcet@afterintrotrue\@afterindentfalse\@afterheading}
+
+%% ---- SUBSECTION (CMP-22): hanging 7x7 square, uppercase blue title ----
+%% \subsection[short]{long}, \subsection{long}, \subsection*{long}.  CMP-22 shows no number; the unstarred form
+%% still gets a link target, a level-2 bookmark and a .toc line (not printed: tocdepth = 1).  \ref gives the
+%% section number and jumps to the sub-heading; \nameref gives the short title.
+\renewcommand\subsection{\@ifstar{\calcet@subsectionstar}{\@dblarg\calcet@subsectionnum}}
+\newcommand\calcet@subsectionstar[1]{\calcet@subsectionhead{}{#1}}
+\newcounter{calcet@subsec}
+\def\calcet@subsectionnum[#1]#2{%
+  \stepcounter{calcet@subsec}%
+  \calcet@subsectionhead{%
+    \phantomsection\xdef\calcet@subhref{\@currentHref}\addcontentsline{toc}{subsection}{#1}}{#2}%
+  \let\@currentHref\calcet@subhref      % the target was made inside the heading box: keep it for \label
+  \def\@currentlabelname{#1}}
+\AtBeginDocument{\ifdefined\bookmarksetup\bookmarksetup{depth=2}\fi}
+\newcommand\calcet@subsectionhead[2]{% #1 anchor material (empty when starred)  #2 title
+  \ifcalcet@afterintro \calcet@vskipto{\calcettok{SUBSEC/after-rule}}\else
+    \calcet@vskipto{\calcettok{SUBSEC/before}}\fi
+  \global\calcet@afterintrofalse\global\calcet@chapfirstfalse
+  \calcet@zbox{#1\calcet@picture{%
+    \fill[calcet-tealgreen](-\calcetnum{GEO-05b/hang},0)rectangle++(\calcetnum{STR-09/size},\calcetnum{STR-09/size});
+    \node[anchor=base west,inner sep=0]at(0,0){\calcettyp{SUBSEC}\MakeUppercase{#2}};}}%
+  \par\nobreak\@afterindentfalse\@afterheading}
+
+%% ---- CMP-09 unnumbered sub-heading (Bold-Italic 12) ----
+\newcommand\calcetsubheading[1]{\par\vskip\calcettok{CMP-09/before}\noindent{\calcettyp{BI12}#1}\par\nobreak\@afterindentfalse\@afterheading}
+
+%% ---- CMP-06 run-in head ----
+\newcommand\runin[1]{\par\vskip\calcettok{CMP-07/before-intro}\noindent{\calcettyp{RUNIN}#1}\hspace{\calcettok{CMP-06/runin-gap}}\ignorespaces}
+\newcommand\term[1]{\textbf{\textit{#1}}}                  % TYP-BI
+
+%% ---- CMP-07 bullets (1 column) and 2-column grid ----
+\setlist[itemize]{label={\calcettyp{BUL}\textbullet},leftmargin=\calcettok{CMP-07/leftmargin},labelsep=\z@,
+  labelwidth=\calcettok{CMP-07/leftmargin},itemsep=\calcettok{GR-07/itemsep},topsep=\calcettok{GR-07/topsep},
+  parsep=\z@,partopsep=\z@,itemindent=\z@,align=left}
+%% CMP-07 two columns, read row by row.  The rows keep the spacing of the one-column list (topsep above, itemsep
+%% between rows, topsep below) and the paragraph after the last row is not indented.  The end of the grid is found by
+%% itself: the next paragraph of text closes it; a heading, a list or a box brings its own space and just drops the
+%% request.  Struts and \prevdepth make the rows independent of the glyphs in them.
+\newcommand\calcet@bulletcell[2]{\parbox[t]{#1}{\hangindent=\calcettok{CMP-07/leftmargin-2col}\hangafter=1\noindent
+  \hbox to\calcettok{CMP-07/leftmargin-2col}{\calcettyp{BUL}\textbullet\hss}\strut#2\strut\par}}
+\newif\ifcalcet@bulletopen
+\newcommand\calcetbulletrow[2]{%
+  \ifcalcet@bulletopen\global\calcet@bulletopenfalse\par\addvspace{\calcettok{GR-07/itemsep}}%
+  \else\par\if@nobreak\else\addvspace{\calcettok{GR-07/topsep}}\fi\fi
+  \calcet@nomarktrue   % neither a cell nor the line that holds the row may take an end mark
+  \noindent\hbox to\hsize{\calcet@bulletcell{\dimexpr\calcettok{CMP-07/col2-dx}-\calcettok{CMP-07/col-gap}\relax}{#1}%
+    \hskip\calcettok{CMP-07/col-gap}%
+    \calcet@bulletcell{\dimexpr\hsize-\calcettok{CMP-07/col2-dx}\relax}{#2}\hfil}\par\calcet@nomarkfalse
+  \prevdepth=\dp\strutbox\global\calcet@bulletopentrue}
+\newif\ifcalcet@bulletend   % the paragraph being started is the first one after the grid
+\AddToHook{para/before}{\ifcalcet@bulletopen
+    \@tempswafalse\ifnum\currentgrouptype<2 \@tempswatrue\fi\ifnum\currentgrouptype=14 \@tempswatrue\fi
+    \if@tempswa\global\calcet@bulletopenfalse\global\calcet@bulletendtrue\addvspace{\calcettok{GR-07/topsep}}\fi\fi}
+\AddToHook{para/begin}{\ifcalcet@bulletend\global\calcet@bulletendfalse\OmitIndent\fi}
+\newcommand\calcet@bulletdrop{\ifcalcet@bulletopen\global\calcet@bulletopenfalse\par\addvspace{\calcettok{GR-07/topsep}}\fi}
+\AtBeginDocument{\pretocmd\section{\calcet@bulletdrop}{}{}\pretocmd\subsection{\calcet@bulletdrop}{}{}%
+  \pretocmd\chapter{\calcet@bulletdrop}{}{}}
+\AddToHook{env/itemize/before}{\calcet@bulletdrop}\AddToHook{env/enumerate/before}{\calcet@bulletdrop}
+\AddToHook{env/definition/before}{\calcet@bulletdrop}\AddToHook{env/theorem/before}{\calcet@bulletdrop}
+\AddToHook{env/example/before}{\calcet@bulletdrop}\AddToHook{env/remark/before}{\calcet@bulletdrop}
+\AddToHook{enddocument}{\global\calcet@bulletopenfalse}
+\makeatother
+\endinput

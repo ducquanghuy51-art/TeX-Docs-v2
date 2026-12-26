@@ -1,0 +1,8 @@
+%% BUG-25: same document with and without trim=crop
+\documentclass[trim=crop,draft]{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\marginbox{MARGINWORD note.}\par ANCHOR text with a link to Section~\ref{x}.\label{x}
+\begin{exerciseset}\exercise a\begin{focusonconcepts}\exercise b\end{focusonconcepts}\exercise c\end{exerciseset}
+\begin{makingconnections}\exercise d\end{makingconnections}
+\end{document}

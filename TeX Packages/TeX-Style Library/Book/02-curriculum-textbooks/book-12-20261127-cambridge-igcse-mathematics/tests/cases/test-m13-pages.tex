@@ -1,0 +1,9 @@
+% test-m13-pages.tex -- p.8, p.11.
+\documentclass{igcsemath}
+\begin{document}
+\newcommand\samplepage[1]{%
+  \IfFileExists{out/m13-p#1.tex}{\input{out/m13-p#1.tex}}
+    {\typeout{IGC-NOTE|thieu fixture m13-p#1}}}
+\samplepage{8}
+\samplepage{11}
+\end{document}

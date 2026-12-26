@@ -1,0 +1,17 @@
+% Hanh vi Giai doan 4: co icon; trang 1 = recto, trang 2 = verso
+\documentclass{ib-physics}
+\input{behmargin-body}
+\begin{document}
+\ibSetChapterColors{3}\setcounter{chapter}{3}\setcounter{page}{1}
+\ibBehMargin
+\newpage
+\ibBehMargin
+\newpage
+% --- thanh moc NoS vat qua hai trang ---
+\newcount\ibn
+\loop Qfill line.\par \advance\ibn1 \ifnum\ibn<46 \repeat
+\begin{ibNoS}{Qns a topic that straddles two pages}
+\ibn=0 \loop Qin line.\par \advance\ibn1 \ifnum\ibn<18 \repeat
+\end{ibNoS}
+Qend after the environment.
+\end{document}

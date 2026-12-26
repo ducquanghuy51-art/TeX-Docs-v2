@@ -1,0 +1,28 @@
+% vnthptbook 3.1 — options
+\SetupKeyvalOptions{family=vnthpt, prefix=vnthpt@}
+\DeclareStringOption[ocean]{theme}
+\DeclareStringOption[student]{mode}
+\DeclareStringOption[19x27]{paper}
+\DeclareStringOption[auto]{bindingoffset}
+\DeclareStringOption[screen]{output}
+\DeclareStringOption[auto]{sides}
+\DeclareStringOption[auto]{openings}
+\DeclareStringOption[standard]{accessibility}
+\DeclareBoolOption{print}
+% Inline mathematics should follow the surrounding text size.
+\DeclareBoolOption[false]{dispmath}
+\DeclareBoolOption[true]{legacyvec}
+\DeclareBoolOption[true]{autofont}
+\DeclareStringOption[auto]{mathfont}
+\ProcessKeyvalOptions*
+% Legacy print is an alias for output=print. Profiles own page geometry.
+\ifvnthpt@print\def\vnthpt@output{print}\fi
+\IfEqCase{\vnthpt@output}{{screen}{\vnthpt@printfalse}{print}{\vnthpt@printtrue}}[\PackageError{vnthptbook}{Invalid output}{Use screen or print.}]
+\ifdefstring{\vnthpt@bindingoffset}{auto}{\ifvnthpt@print\def\vnthpt@bindingoffset{8mm}\else\def\vnthpt@bindingoffset{0mm}\fi}{}
+\ifdefstring{\vnthpt@sides}{auto}{\ifvnthpt@print\def\vnthpt@sides{two}\else\def\vnthpt@sides{one}\fi}{}
+\IfEqCase{\vnthpt@sides}{{one}{\@twosidefalse\@mparswitchfalse}{two}{\@twosidetrue\@mparswitchtrue}}[\PackageError{vnthptbook}{Invalid sides}{Use auto, one or two.}]
+\newif\ifvnthpt@recto
+\ifdefstring{\vnthpt@openings}{auto}{\ifvnthpt@print\if@twoside\def\vnthpt@openings{recto}\else\def\vnthpt@openings{any}\fi\else\def\vnthpt@openings{any}\fi}{}
+\IfEqCase{\vnthpt@openings}{{recto}{\vnthpt@rectotrue}{any}{\vnthpt@rectofalse}}[\PackageError{vnthptbook}{Invalid openings}{Use auto, recto or any.}]
+\ifvnthpt@recto\if@twoside\else\PackageError{vnthptbook}{Recto openings require sides=two}{Use openings=any for single-sided output.}\fi\fi
+\@ifundefined{if@openright}{}{\ifvnthpt@recto\@openrighttrue\else\@openrightfalse\fi}

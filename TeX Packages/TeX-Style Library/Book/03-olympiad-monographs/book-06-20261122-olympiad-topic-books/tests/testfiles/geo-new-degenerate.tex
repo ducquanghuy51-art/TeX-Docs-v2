@@ -1,0 +1,10 @@
+%! expect-error: Degenerate construction
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo]{vnolympiad}
+\begin{document}
+\olympsection{Giao của hai đường song song}
+\begin{tikzpicture}[olympscale=1cm]
+  \coordinate (A) at (0,0);\coordinate (B) at (4,0);\coordinate (C) at (0,1);\coordinate (D) at (4,1);
+  \olympintersect{X}{A}{B}{C}{D}
+\end{tikzpicture}
+\end{document}

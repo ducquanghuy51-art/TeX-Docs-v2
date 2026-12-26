@@ -1,0 +1,226 @@
+%% calcet-floats.sty -- L2 tables and figures as NON-floating blocks (CMP-25/26/29/30/33, GR-21).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-floats}[2026/11/26 v0.1.0 calcet floats (M6)]
+\RequirePackage{array,booktabs,colortbl,graphicx}
+\makeatletter
+%% ---------- keys ----------
+\pgfkeys{/calcet/blk/.cd,align/.store in=\calcet@blk@align,width/.store in=\calcet@blk@width,size/.store in=\calcet@blk@size,
+  dir/.store in=\calcet@blk@dir,caption/.store in=\calcet@blk@caption,first/.store in=\calcet@blk@first,
+  align=right,width=,size=9,dir=u,caption=true,first=auto}
+%% every call starts from the defaults of its own context (#1 align, #2 caption, #3 first column), then reads its keys
+\newcommand\calcet@blkkeys[4]{\def\calcet@blk@align{#1}\def\calcet@blk@caption{#2}\def\calcet@blk@first{#3}%
+  \def\calcet@blk@width{}\def\calcet@blk@size{9}\def\calcet@blk@dir{u}\pgfkeys{/calcet/blk/.cd,#4}}
+\def\calcet@kw@true{true}\def\calcet@kw@auto{auto}\def\calcet@kw@u{u}\def\calcet@kw@l{l}\def\calcet@kw@r{r}
+%% horizontal placement of a box: right | center | left | block
+\newcommand\calcet@placebox[1]{\hbox to\hsize{%
+  \ifx\calcet@blk@align\calcet@kw@right\hfil\box#1\else
+  \ifx\calcet@blk@align\calcet@kw@center\hfil\box#1\hfil\else
+  \ifx\calcet@blk@align\calcet@kw@block\kern\dimexpr-\calcetleftzone+\calcettok{TBL/block-dx}\relax\box#1\hfil\else
+  \box#1\hfil\fi\fi\fi}}
+\def\calcet@kw@right{right}\def\calcet@kw@center{center}\def\calcet@kw@block{block}
+%% ---------- triangles + number (GR-21): dir u = up (under a figure), r = right, l = left ----------
+\newcommand\calcet@captri[1]{\begin{tikzpicture}[x=1bp,y=1bp,baseline=0pt]
+  \ifx u#1\fill[calcet-figmark](0,-0.5)--(5.8,-0.5)--(2.9,5.3)--cycle;\else
+  \ifx r#1\fill[calcet-figmark](0,-0.5)--(5.8,2.4)--(0,5.3)--cycle;\else
+  \fill[calcet-figmark](5.8,-0.5)--(0,2.4)--(5.8,5.3)--cycle;\fi\fi\end{tikzpicture}}
+\newcommand\calcet@capw{\dimexpr\hsize-\calcettok{FIG/cap-slack}\relax}
+\newcommand\calcetfigcap[2][u]{\hbox{\calcet@captri{#1}\kern\calcettok{FIG/tri-gap}\vtop{\hsize=\dimexpr\calcet@capw-\calcettok{FIG/tri}-\calcettok{FIG/tri-gap}\relax\raggedright\calcettyp{FIGCAP}#2\par}}}
+%% ---------- place a vtop (first baseline = caption/figure baseline) with baseline gaps before / after ----------
+\newcommand\calcet@blocknext[3]{\setbox\z@\vtop{\offinterlineskip #1}%
+  \par\vskip\dimexpr#2-\baselineskip\relax\calcet@placebox\z@\par\prevdepth=\z@\vskip\dimexpr#3-\baselineskip\relax}
+%% ---------- CMP-29 grid table, CMP-30 open table; inside an exercise block: Table Ex-k (ADR-16) ----------
+\newbox\calcet@tbox \newbox\calcet@cbox
+\newif\ifcalcet@extable      % true while the table being set belongs to an exercise
+\newif\ifcalcet@reviewblk    % set by chapterreview: its tables sit flush right, without caption, first column shaded
+%% k is the number of the exercise; the counter extab only gives every table its own link target
+\newcounter{extab}
+\renewcommand\theextab{Ex-\arabic{exnum}}
+\def\theHextab{extab.\the\calcet@blk.\arabic{extab}}
+\NewDocumentEnvironment{calcettable}{O{} m +b}{\calcet@anytable{grid}{#1}{#2}{#3}}{}
+\NewDocumentEnvironment{calcetopentable}{O{} m +b}{\calcet@anytable{open}{#1}{#2}{#3}}{}
+\def\calcet@anytable#1#2#3#4{\par
+  \ifcalcet@inxs\calcet@extabletrue\else\calcet@extablefalse\fi
+  \ifcalcet@extable
+    \ifnum\value{exnum}=\z@
+      \PackageError{calcet-floats}{A table of an exercise block before the first \string\exercise}
+        {The table takes the number of the exercise it belongs to.}\fi
+    \def\calcet@kind{#1}\def\calcet@kindgrid{grid}%
+    \edef\calcet@tmp{\ifx\calcet@kind\calcet@kindgrid\calcettok{TBL/ex-first}\else auto\fi}%
+    \ifcalcet@reviewblk\def\calcet@tmpb{{right}{false}}\else\def\calcet@tmpb{{center}{true}}\fi
+    \expandafter\calcet@blkkeysex\calcet@tmpb{#2}%
+    \refstepcounter{extab}%
+  \else
+    \calcet@blkkeys{right}{true}{auto}{#2}\refstepcounter{table}%
+  \fi
+  \calcet@settable{#1}{#3}{#4}%
+  \ifcalcet@extable\expandafter\calcet@exfinish\else\expandafter\calcet@tablefinish\fi
+  \calcet@exportlabel}
+%% LEAD-02: the number is stepped inside the group of the environment, so a \label written after the table would
+%% silently take whatever came before it.  What \label reads is carried out of the group, as \calcetfigure leaves it
+\newcommand\calcet@exportlabel{%
+  \global\let\calcet@lab@text\@currentlabel
+  \global\let\calcet@lab@href\@currentHref
+  \global\let\calcet@lab@counter\@currentcounter
+  \global\let\calcet@lab@name\@currentlabelname
+  \global\let\calcet@lab@cref\cref@currentlabel}
+\newcommand\calcet@importlabel{%
+  \let\@currentlabel\calcet@lab@text
+  \let\@currentHref\calcet@lab@href
+  \let\@currentcounter\calcet@lab@counter
+  \let\@currentlabelname\calcet@lab@name
+  \let\cref@currentlabel\calcet@lab@cref}
+\AddToHook{env/calcettable/after}{\calcet@importlabel}
+\AddToHook{env/calcetopentable/after}{\calcet@importlabel}
+\newcommand\calcet@blkkeysex[3]{\expandafter\calcet@blkkeys@\expandafter{\calcet@tmp}{#1}{#2}{#3}}
+\newcommand\calcet@blkkeys@[4]{\calcet@blkkeys{#2}{#3}{#1}{#4}}
+%% ---- the first column of an exercise grid table: a fixed width (key first=<length>|auto); shaded in a Review
+\newcommand\calcet@firstcolumn[1]{\def\calcet@cols{#1}%
+  \ifcalcet@extable\ifx\calcet@blk@first\calcet@kw@auto\else\def\calcet@pre{}\calcet@fcscan#1\calcet@end\fi\fi}
+\def\calcet@fcscan#1#2\calcet@end{\ifx|#1\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+  {\appto\calcet@pre{|}\calcet@fcscan#2\calcet@end}{\calcet@fcrep{#1}{#2}}}
+\newcommand\calcet@fcrep[2]{\def\calcet@fct{#1}\@tempswafalse
+  \ifx\calcet@fct\calcet@kw@l\@tempswatrue\fi\ifx\calcet@fct\calcet@kw@r\@tempswatrue\fi
+  \def\calcet@kwc{c}\ifx\calcet@fct\calcet@kwc\@tempswatrue\fi
+  \if@tempswa
+    \edef\calcet@fcw{\the\dimexpr\calcet@blk@first-2\tabcolsep-\calcettok{STR-14/thickness}\relax}%
+    \expandafter\calcet@fcbuild\expandafter{\calcet@fcw}{#1}{#2}%
+  \else\PackageWarning{calcet-floats}{The first column is not l, c or r: its width is left alone}\fi}
+\newcommand\calcet@fcbuild[3]{\ifcalcet@reviewblk\def\calcet@fcs{>{\columncolor{calcet-tablehead}}}\else\def\calcet@fcs{}\fi
+  \expandafter\appto\expandafter\calcet@pre\expandafter{\calcet@fcs w{#2}{#1}#3}\let\calcet@cols\calcet@pre}
+%% ---- one setting of the tabular with column padding #4; #1 grid|open, #2 preamble, #3 body
+\newcommand\calcet@onetable[4]{\setbox\calcet@tbox\hbox{\begingroup\calcettyp{TBL}\fontsize{\calcet@blk@size}{12}\selectfont
+    \tabcolsep=#4\relax\arrayrulecolor{calcet-blue}%
+    \def\calcet@kind{#1}\def\calcet@kindgrid{grid}%
+    \ifx\calcet@kind\calcet@kindgrid
+      \setlength\arrayrulewidth{\calcettok{STR-14/thickness}}%
+      \edef\calcet@rowh{\ifcalcet@extable\calcetnum{TBL/row-ex}\else\calcetnum{TBL/row}\fi}%
+      \renewcommand\arraystretch{\fpeval{(\calcet@rowh-\calcetnum{STR-14/thickness})*1.00375/\f@baselineskip}}%
+    \else
+      \heavyrulewidth=\calcettok{TBL/open-rule}\lightrulewidth=\calcettok{TBL/open-rule}\cmidrulewidth=\calcettok{TBL/open-rule}%
+      \renewcommand\arraystretch{\fpeval{\calcetnum{TBL/row-open}*1.00375/\f@baselineskip}}%
+    \fi
+    \calcet@firstcolumn{#2}%
+    \expandafter\calcet@tabular\expandafter{\calcet@cols}{#3}\endgroup}}
+\newcommand\calcet@tabular[2]{\begin{tabular}[t]{#1}#2\end{tabular}}
+%% ---- BUG-18: width=<length> is shared out INSIDE the columns (the padding grows), so that the text stays centred in
+%% its cell and a cell colour fills the whole cell.  The table is measured with two paddings: the difference gives the
+%% number of paddings without reading the preamble.
+\newdimen\calcet@sep \newdimen\calcet@wa
+\newcommand\calcet@settable[3]{%
+  \ifcalcet@extable\calcet@sep=\dimexpr\calcettok{TBL/ex-colsep}\relax\else\calcet@sep=\tabcolsep\fi
+  \ifx\calcet@blk@width\@empty\calcet@onetable{#1}{#2}{#3}{\calcet@sep}%
+  \else
+    \edef\calcet@keepeq{\the\c@equation}\edef\calcet@keepfn{\the\c@footnote}% the trial settings must not count
+    \calcet@onetable{#1}{#2}{#3}{\calcet@sep}\calcet@wa=\wd\calcet@tbox
+    \calcet@onetable{#1}{#2}{#3}{\dimexpr\calcet@sep+\p@\relax}%
+    \global\c@equation=\calcet@keepeq\relax\global\c@footnote=\calcet@keepfn\relax
+    \ifdim\wd\calcet@tbox>\calcet@wa
+      \calcet@sep=\dimexpr\calcet@sep+\fpeval{(\number\dimexpr\calcet@blk@width\relax-\number\calcet@wa)
+        /(\number\wd\calcet@tbox-\number\calcet@wa)} pt\relax
+    \fi
+    \ifdim\calcet@sep<\z@\PackageWarning{calcet-floats}{The table is wider than width=\calcet@blk@width}\calcet@sep=\z@\fi
+    \calcet@onetable{#1}{#2}{#3}{\calcet@sep}%
+  \fi}
+%% body table: caption centred above
+\newcommand\calcet@tablefinish{%
+  \ifx\calcet@blk@caption\calcet@kw@true
+    \setbox\calcet@cbox\hbox to\wd\calcet@tbox{\hfil\color@setgroup\calcettyp{TBLCAP}\calcetlabel{table}~\thetable\color@endgroup\hfil}%
+    \calcet@blocknext{\box\calcet@cbox\kern\dimexpr\calcettok{TBL/cap-gap}-\dp\calcet@cbox\relax\box\calcet@tbox}
+      {\calcettok{TBL/before}}{\calcettok{TBL/after}}%
+  \else\calcet@blocknext{\box\calcet@tbox}{\calcettok{TBL/before}}{\calcettok{TBL/after}}\fi}
+%% exercise table: caption (triangle up) under its left edge; the exercise's hanging indent is off while it is placed
+\newcommand\calcet@exfinish{\begingroup\calcet@nohang
+  \ifx\calcet@blk@caption\calcet@kw@true
+    \calcet@undercaption{\calcet@tbox}{\calcetlabel{table}~\theextab}%
+    \calcet@blocknext{\box\calcet@tbox\kern\dimexpr\calcettok{FIG/cap-dy}-\ht\calcet@cbox\relax\box\calcet@cbox}
+      {\calcettok{TBL/ex-before}}{\calcettok{TBL/ex-after}}%
+  \else\calcet@blocknext{\box\calcet@tbox}{\calcettok{TBL/ex-before}}{\calcettok{TBL/ex-after}}\fi
+  \endgroup}
+%% vertical dots, pitch 6.0 (CMP-30)
+\newcommand\calcetvdots{\begin{tikzpicture}[x=1bp,y=1bp,baseline=0pt]\fill(0,-3)circle(0.55)(0,3)circle(0.55)(0,9)circle(0.55);\end{tikzpicture}}
+%% ---------- captions beside or under a figure (BUG-19/20, GR-21): the triangle always points at the figure ----------
+\newdimen\calcet@capnat \newdimen\calcet@capwd
+\newcommand\calcet@measurecap[1]{\setbox\calcet@cbox\hbox{\color@setgroup\calcettyp{FIGCAP}#1\color@endgroup}\calcet@capnat=\wd\calcet@cbox}
+%% under the object in box #1: the caption block is as wide as the object, or as its own text if that is wider, never
+%% wider than the line; so the whole block has its true width and can be aligned
+\newcommand\calcet@undercaption[2]{\calcet@measurecap{#2}%
+  \calcet@capwd=\dimexpr\calcet@capnat+\calcettok{FIG/tri}+\calcettok{FIG/tri-gap}+\p@\relax
+  \ifdim\wd#1>\calcet@capwd\calcet@capwd=\wd#1\fi
+  \ifdim\calcet@capwd>\dimexpr\hsize-\calcettok{FIG/cap-slack}\relax\calcet@capwd=\dimexpr\hsize-\calcettok{FIG/cap-slack}\relax\fi
+  \setbox\calcet@cbox\hbox{\edef\calcet@capw{\the\calcet@capwd}\calcetfigcap[u]{#2}}}
+%% beside the object: its last line on the bottom of the object.  #1 = l (right of it, triangle first) or r (left of it)
+\newcommand\calcet@sidecaption[3]{% side, available width (dimen), text
+  \calcet@measurecap{#3}\calcet@capwd=\dimexpr\calcet@capnat+\p@\relax
+  \ifdim\calcet@capwd>#2\relax\calcet@capwd=#2\relax\fi
+  \setbox\calcet@cbox\hbox{\def\calcet@sidetext{\vbox{\hsize=\calcet@capwd\raggedright\calcettyp{FIGCAP}#3\par}}%
+    \ifx#1\calcet@kw@l\calcet@captri{l}\kern\calcettok{FIG/tri-gap}\calcet@sidetext
+    \else\calcet@sidetext\kern\calcettok{FIG/tri-gap}\calcet@captri{r}\fi}}
+%% sets box #1 (object) and the caption text #3 according to \calcet@blk@dir into \calcet@abox (a vtop)
+\newbox\calcet@abox \newdimen\calcet@room
+\newcommand\calcet@assemble[3]{% object box, room for the whole assembly (dimen), caption text
+  \calcet@room=\dimexpr#2-\wd#1-\calcettok{FIG/side-gap}-\calcettok{FIG/tri}-\calcettok{FIG/tri-gap}\relax
+  \ifx\calcet@blk@dir\calcet@kw@u\else\ifdim\calcet@room<\dimexpr\calcettok{FIG/side-min}\relax
+      \typeout{calcet: no room beside the figure (page \thepage): its caption goes under it}\def\calcet@blk@dir{u}\fi\fi
+  \ifx\calcet@blk@dir\calcet@kw@u
+    \calcet@undercaption{#1}{#3}%
+    \global\setbox\calcet@abox\vtop{\offinterlineskip\box#1\kern\dimexpr\calcettok{FIG/cap-dy}-\ht\calcet@cbox\relax\box\calcet@cbox}%
+  \else
+    \calcet@sidecaption{\calcet@blk@dir}{\calcet@room}{#3}%
+    \global\setbox\calcet@abox\vtop{\offinterlineskip
+      \ifx\calcet@blk@dir\calcet@kw@l
+        \hbox{\edef\calcet@dpx{\the\dp#1}\copy#1\kern\calcettok{FIG/side-gap}\lower\calcet@dpx\copy\calcet@cbox}%
+      \else
+        \hbox{\lower\dp#1\copy\calcet@cbox\kern\calcettok{FIG/side-gap}\copy#1}%
+      \fi}%
+  \fi}
+%% ---------- CMP-26 wide / in-column figure (non-floating) ----------
+%% default: flush left, caption under it.  dir=l: caption on the right, triangle pointing left; dir=r: caption on the
+%% left, triangle pointing right
+\NewDocumentCommand\calcetfigure{O{} m g}{\par\calcet@blkkeys{left}{true}{auto}{#1}\refstepcounter{figure}%
+  \setbox\calcet@tbox\hbox{#2}%
+  \calcet@assemble{\calcet@tbox}{\hsize}{\calcetlabel{figure}~\thefigure\IfValueT{#3}{\ #3}}%
+  \calcet@blocknext{\box\calcet@abox}{\calcettok{FIG/before}}{\calcettok{FIG/after}}}
+%% Blueprint names: \calcetfig is \calcetfigure; \widefigure sets it across the whole block (CMP-26)
+\NewDocumentCommand\calcetfig{O{} m g}{\IfValueTF{#3}{\calcetfigure[#1]{#2}{#3}}{\calcetfigure[#1]{#2}}}
+\NewDocumentCommand\widefigure{O{} m g}{\IfValueTF{#3}{\calcetfigure[align=block,#1]{#2}{#3}}{\calcetfigure[align=block,#1]{#2}}}
+\newcommand\subfig[2]{\vtop{\offinterlineskip\setbox\z@\hbox{#2}\edef\calcet@subw{\the\wd\z@}%
+  \box\z@\kern\calcettok{FIG/sub-gap}\hbox to\calcet@subw{\hss\calcettyp{FIGCAP}\fontsize{9}{9}\selectfont\mdseries #1\hss}}}
+%% ---------- margin figure / photo (absolute, stacked with margin boxes: ADR-23) ----------
+\newcount\calcet@figid
+\AddToHook{shipout/after}{\ifx\calcet@mglist\@empty\global\calcet@figid=\z@\fi}   % no stored item left to copy them
+\NewDocumentCommand\marginfigure{O{0} m g}{\calcet@mgbegin\global\advance\calcet@figid\@ne\refstepcounter{figure}%
+  \ifcsname calcet@fb@\the\calcet@figid\endcsname\else   % allocate a slot once; the id restarts after shipout
+    \expandafter\newbox\csname calcet@fb@\the\calcet@figid\endcsname\expandafter\newbox\csname calcet@fc@\the\calcet@figid\endcsname\fi
+  \expandafter\global\expandafter\setbox\csname calcet@fb@\the\calcet@figid\endcsname\hbox{#2}%
+  \expandafter\global\expandafter\setbox\csname calcet@fc@\the\calcet@figid\endcsname\hbox{\def\calcet@capw{\calcettok{MF/w}}\calcetfigcap[u]{\calcetlabel{figure}~\thefigure\IfValueT{#3}{\ #3}}}%
+  \xdef\calcet@fh{\calcet@bpnum{\ht\csname calcet@fb@\the\calcet@figid\endcsname+\dp\csname calcet@fb@\the\calcet@figid\endcsname}}%
+  \xdef\calcet@fcd{\calcet@bpnum{\dp\csname calcet@fc@\the\calcet@figid\endcsname}}%
+  \edef\calcet@tmp{\noexpand\node[anchor=north west,inner sep=0]at(0,0)
+      {\noexpand\copy\expandafter\noexpand\csname calcet@fb@\the\calcet@figid\endcsname};
+    \noexpand\node[anchor=base west,inner sep=0]at(0,\fpeval{\calcet@fh+\calcetnum{FIG/cap-dy}})
+      {\noexpand\copy\expandafter\noexpand\csname calcet@fc@\the\calcet@figid\endcsname};}%
+  \expandafter\calcetlayer\expandafter5\expandafter{\calcet@tmp}%
+  \calcet@mgend{\fpeval{\calcet@fh+\calcetnum{FIG/cap-dy}+\calcet@fcd+3}}{0}{#1}}
+%% CMP-33: photo 131.9 x 109.8 + credit (+8.1) + italic caption (+11, pitch 9.5).  \marginphotoimage{file} before
+%% \marginphoto gives the picture of the NEXT photo; without a file (or if it is missing) a grey frame keeps its place
+\gdef\calcet@mphoto{}
+\newcommand\marginphotoimage[1]{\gdef\calcet@mphoto{#1}}
+\NewDocumentCommand\marginphoto{O{0} m m}{\calcet@mgbegin
+  \setbox\z@\vbox{\hsize=\calcettok{MF/w}\color@setgroup\calcettyp{MCAPT}\raggedright#3\par\global\calcet@mblines=\prevgraf\color@endgroup}%
+  \xdef\calcet@fh{\fpeval{\calcetnum{MF/h}+\calcetnum{MF/credit-dy}+\calcetnum{MF/cap-dy}+\calcetnum{MF/cap-lead}*(\the\calcet@mblines-1)+2}}%
+  \@tempswafalse
+  \ifx\calcet@mphoto\@empty\else\IfFileExists{\calcet@mphoto}{\@tempswatrue}
+    {\PackageWarning{calcet-floats}{Margin photo `\calcet@mphoto' not found: a grey frame keeps its place}}\fi
+  \if@tempswa
+    \edef\calcet@tmp{\noexpand\node[anchor=north west,inner sep=0]at(0,0)
+      {\noexpand\includegraphics[width=\calcettok{MF/w},height=\calcettok{MF/h}]{\calcet@mphoto}};}%
+  \else
+    \edef\calcet@tmp{\noexpand\fill[calcet-gray30](0,0)rectangle++(\calcetnum{MF/w},\calcetnum{MF/h});}%
+  \fi
+  \expandafter\calcetlayer\expandafter4\expandafter{\calcet@tmp}%
+  \gdef\calcet@mphoto{}%
+  \calcet@textlayer{5}{0}{\fpeval{\calcetnum{MF/h}+\calcetnum{MF/credit-dy}}}{\calcetnum{MF/w}}{CAPT}{#2}{\@firstofone}%
+  \calcet@textlayer{5}{0}{\fpeval{\calcetnum{MF/h}+\calcetnum{MF/credit-dy}+\calcetnum{MF/cap-dy}}}{\calcetnum{MF/w}}{MCAPT}{#3}{\@firstofone}%
+  \calcet@mgend{\calcet@fh}{0}{#1}}
+\makeatother
+\endinput

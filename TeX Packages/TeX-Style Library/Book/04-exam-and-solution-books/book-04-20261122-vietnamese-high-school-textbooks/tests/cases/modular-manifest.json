@@ -1,0 +1,54 @@
+{
+  "version": "3.1",
+  "load_order": [
+    "vnthptbook-options.code.tex",
+    "vnthptbook-foundation.code.tex",
+    "vnthptbook-data.code.tex",
+    "vnthptbook-questions.code.tex",
+    "vnthptbook-solutions.code.tex",
+    "vnthptbook-support.code.tex",
+    "vnthptbook-editorial.code.tex",
+    "vnthptbook-config.code.tex",
+    "vnthptbook-accessibility.code.tex"
+  ],
+  "loader_sha256": "9f26d94d3d2e375c2589b3d7e2b754edc026b5119649e8a08726ad5037ba92ba",
+  "modules": {
+    "vnthptbook-options.code.tex": {
+      "lines": 28,
+      "sha256": "c671bc55ec30abd2c655da93a613823daac9135f70e80c6c5cd6aa3deec458fa"
+    },
+    "vnthptbook-foundation.code.tex": {
+      "lines": 273,
+      "sha256": "97411d041c8b9e9f82f847ba44f7e2492e77ae2bfcbff2f078419ee9c9f1304d"
+    },
+    "vnthptbook-data.code.tex": {
+      "lines": 261,
+      "sha256": "2264bc7445755066c9cd9aeb6d8074126873cb9cd7eac07fda51de7f4dd5af86"
+    },
+    "vnthptbook-questions.code.tex": {
+      "lines": 267,
+      "sha256": "49becdbba649bc7e91319e7b4c389cbd09847a553465cf2d1a29e34450a05b93"
+    },
+    "vnthptbook-solutions.code.tex": {
+      "lines": 329,
+      "sha256": "1fdbd220ba8ba47c04a1a5f91f16d52bc13b25c92fe6d32ae3b896ac604758ff"
+    },
+    "vnthptbook-support.code.tex": {
+      "lines": 366,
+      "sha256": "ca2fb191b5ee1ab62088816ac695887ec238ddcc7b8be3d2be920818ca717437"
+    },
+    "vnthptbook-editorial.code.tex": {
+      "lines": 455,
+      "sha256": "322dcda48f9800b94d13e0379b578ce117040e0d30e7a162e93317758dc7005e"
+    },
+    "vnthptbook-config.code.tex": {
+      "lines": 61,
+      "sha256": "f2eb59a7763311a58c6124423a456c50685e9adf9f0255a513f2f35db7d7a59d"
+    },
+    "vnthptbook-accessibility.code.tex": {
+      "lines": 45,
+      "sha256": "3a810b75680aba2dc2970dbd1446e7633ac6c42bc5d2c96dcfd741b253c331d7"
+    }
+  },
+  "standalone_sha256": "edd49a30774f1b877caccaba3b2c7170fbcc8110f4c213e279c6f5cf522ef393"
+}

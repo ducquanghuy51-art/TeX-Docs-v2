@@ -1,0 +1,267 @@
+% vnthptbook 3.1 — questions
+\newcommand{\vnthpt@examlabel}{ĐỀ SỐ \two@digits{\value{examcount}}}
+\newcommand{\vnthpt@solbuttontext}{%
+  \ifvnthpt@keyonly Xem Bảng đáp án tại trang~\else
+    Xem Bảng đáp án \& Lời giải tại trang~\fi
+  \pageref*{\vnthpt@solref}}
+\newcommand{\vnthpt@chip}[2]{%
+  \tcbox[on line,colback=white,colframe=subcolor!55,boxrule=\vnthpt@rule,arc=2.5pt,
+         left=5pt,right=5pt,top=2pt,bottom=2pt,boxsep=0pt]{%
+    \footnotesize\sffamily\textcolor{subcolor}{#1:}\ \textbf{#2}}}
+
+\newenvironment{examtest}[2][]{
+ \vnthptexamstart\vnthpt@databeginexam{#1}{#2}
+ \vnthptsetexam{#2}{\vnthpt@e@maso}\vnthptmarkexamprob{\theexamcount}
+ \addexamtotoc{\theexamcount}{#2}{\vnthpt@tocdesc}\vnthpt@exambanner{#2}
+}{\par\vnthpt@dataendexam\vnthptexamend}
+
+\newcommand\exampart[4][]{\par\vnthpt@databeginpart{#1}{#2}{#3}{#4}\vnthpt@partbar{#2}{#3}{#4}}
+\providecommand{\vnthptsolexambegin}[1]{}
+\providecommand{\vnthptsolexamend}[1]{}
+\providecommand{\vnthptsolpart}[2]{}
+\providecommand{\vnthptsolentry}[4]{}
+\newcommand{\vnthptinputsolutions}{%
+  \vnthptclosesolutions
+  \IfFileExists{\vnthpt@solfilename}%
+    {\begingroup\makeatletter\input{\vnthpt@solfilename}\endgroup}%
+    {\PackageWarning{vnthptbook}{Chưa có tệp lời giải \vnthpt@solfilename\space (biên dịch lần nữa)}}}
+\newif\ifvnthpt@hl
+\newif\ifvnthpt@seentrue
+\newbox\vnthpt@tmpbox
+\newcount\vnthpt@ntrue
+\newlength{\vnthpt@maxw}
+\newlength{\vnthpt@cellw}
+\newlength{\vnthpt@lblw}   \setlength{\vnthpt@lblw}{0.8cm}
+\newlength{\vnthpt@tfboxw} \setlength{\vnthpt@tfboxw}{1.25cm}
+\newcommand{\vnthptchoiceshort}{0.22}
+\newcommand{\vnthptchoicemid}{0.45}
+\newcommand{\vnthptchoicesforce}{auto}
+\newcommand{\vnthptqskip}{\vnthpt@qspace}
+\newcommand{\vnthpt@qtype}{mcq}
+\newcommand{\vnthpt@q@mucdo}{}
+\newcommand{\vnthpt@q@nguon}{}
+\newcommand{\vnthpt@q@diem}{}
+\newcommand{\vnthpt@pending}{}
+
+\tikzset{%
+  vnthpt choice badge/.style={circle,inner sep=0pt,minimum size=0.52cm,
+    line width=0.5pt,font=\sffamily\bfseries\small,
+    draw=vnthptbdraw,fill=vnthptbfill,text=vnthptbtext},
+  vnthpt tf box/.style={rectangle,inner sep=0pt,minimum size=0.5cm,
+    line width=0.5pt,font=\sffamily\bfseries\footnotesize},
+  vnthpt saq cell/.style={rectangle,inner sep=0pt,minimum size=0.62cm,
+    line width=0.6pt,draw=maincolor,fill=white,text=black,
+    font=\sffamily\bfseries\large},
+}
+\newcommand*{\True}{\global\vnthpt@seentruetrue}
+\newcommand{\vnthpt@measure}[2]{%
+  \expandafter\long\expandafter\def\csname vnthpt@o@#1\endcsname{#2}%
+  \global\vnthpt@seentruefalse
+  \setbox\vnthpt@tmpbox\hbox{#2}%
+  \expandafter\edef\csname vnthpt@w@#1\endcsname{\the\wd\vnthpt@tmpbox}%
+  \ifvnthpt@seentrue
+    \expandafter\def\csname vnthpt@t@#1\endcsname{1}%
+  \else
+    \expandafter\def\csname vnthpt@t@#1\endcsname{0}%
+  \fi}
+\newcommand{\vnthpt@upmax}[1]{%
+  \ifdim\csuse{vnthpt@w@#1}>\vnthpt@maxw
+    \setlength{\vnthpt@maxw}{\csuse{vnthpt@w@#1}}%
+  \fi}
+\newcommand{\vnthpt@leveltag}{%
+  \IfEqCase{\vnthpt@q@mucdo}{%
+    {NB}{\colorlet{vnthptlv}{green!45!black}}%
+    {TH}{\colorlet{vnthptlv}{blue!65!black}}%
+    {VD}{\colorlet{vnthptlv}{orange!85!black}}%
+    {VDC}{\colorlet{vnthptlv}{red!70!black}}%
+  }[\PackageWarning{vnthptbook}%
+      {mucdo=\vnthpt@q@mucdo\space không hợp lệ (chỉ NB, TH, VD, VDC)}%
+    \colorlet{vnthptlv}{gray}]%
+  \tcbox[on line,colback=vnthptlv!10,colframe=vnthptlv,colupper=vnthptlv,%
+         boxrule=0.3pt,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt,boxsep=0pt,%
+         fontupper=\sffamily\bfseries\scriptsize]{\vnthpt@q@mucdo}}
+\newcommand{\vnthpt@srctag}{%
+  \tcbox[on line,colback=bglight,colframe=subcolor!60,boxrule=0.3pt,arc=2pt,%
+         left=3pt,right=3pt,top=1pt,bottom=1pt,boxsep=0pt]%
+    {\sffamily\scriptsize\color{subcolor}\vnthpt@q@nguon}}
+\newcommand{\vnthpt@teachertags}{%
+  \ifdefempty{\vnthpt@q@mucdo}{}{\ \vnthpt@leveltag}%
+  \ifdefempty{\vnthpt@q@nguon}{}{\ \vnthpt@srctag}}
+
+\newcommand\vnthpt@qbegin[2]{\vnthpt@semanticparagraphs
+\par\addvspace{\vnthptqskip}\Needspace{4\baselineskip}\noindent
+\vnthpt@databeginquestion{#1}{#2}\vnthpt@qlabel\ }
+\newcommand{\vnthpt@qfinish}{\vnthpt@pending\par\addvspace{\vnthpt@spacerelated}}
+\newenvironment{mcq}[1][]{\vnthpt@qbegin{mcq}{#1}}{\vnthpt@qfinish}
+\newcommand{\vnthpt@choicebadge}[1]{%
+  \tikz[baseline=(vnthptb.base)]\node[vnthpt choice badge] (vnthptb) {#1};}
+
+\newcommand{\vnthpt@pickkey}[1]{%
+  \ifnum\csuse{vnthpt@t@#1}=1 %
+    \advance\vnthpt@ntrue by 1 %
+    \ifdefempty{\vnthpt@mckey}{\def\vnthpt@mckey{#1}}{}%
+  \fi}
+\newcommand{\choices}[4]{%
+  \par\addvspace{\vnthpt@spaceinline}%
+  \begingroup
+    \vnthpt@measure{A}{#1}\vnthpt@measure{B}{#2}%
+    \vnthpt@measure{C}{#3}\vnthpt@measure{D}{#4}%
+    \def\vnthpt@mckey{}\vnthpt@ntrue=0 %
+    \vnthpt@pickkey{A}\vnthpt@pickkey{B}\vnthpt@pickkey{C}\vnthpt@pickkey{D}%
+    \ifcase\vnthpt@ntrue
+      \PackageWarning{vnthptbook}%
+        {Đề \theexamcount, câu \thequestion: không phương án nào có \string\True}%
+      \def\vnthpt@mckey{?}%
+    \or
+    \else
+      \PackageWarning{vnthptbook}%
+        {Đề \theexamcount, câu \thequestion: có nhiều hơn một \string\True
+         (lấy phương án đầu tiên)}%
+    \fi
+    \vnthptregisterkey{\vnthpt@mckey}%
+    \setlength{\vnthpt@maxw}{0pt}%
+    \vnthpt@upmax{A}\vnthpt@upmax{B}\vnthpt@upmax{C}\vnthpt@upmax{D}%
+    \def\vnthpt@choicelayout{1}%
+    \ifdim\vnthpt@maxw<\dimexpr\vnthptchoiceshort\linewidth\relax
+      \ifdim\vnthpt@maxw<\dimexpr.248\linewidth-\vnthpt@lblw\relax
+        \def\vnthpt@choicelayout{4}%
+      \fi
+    \fi
+    \ifnum\vnthpt@choicelayout=1
+      \ifdim\vnthpt@maxw<\dimexpr\vnthptchoicemid\linewidth\relax
+        \ifdim\vnthpt@maxw<\dimexpr.495\linewidth-\vnthpt@lblw\relax
+          \def\vnthpt@choicelayout{2}%
+        \fi
+      \fi
+    \fi
+    \ifdefstring{\vnthptchoicesforce}{auto}{}%
+      {\edef\vnthpt@choicelayout{\vnthptchoicesforce}}%
+    \ifvnthpt@accessible\def\vnthpt@choicelayout{1}\fi
+    \noindent
+    \ifnum\vnthpt@choicelayout=4
+      \setlength{\vnthpt@cellw}{.248\linewidth}%
+      \vnthpt@choicecell{A}\hfill\vnthpt@choicecell{B}\hfill
+      \vnthpt@choicecell{C}\hfill\vnthpt@choicecell{D}\par
+    \else\ifnum\vnthpt@choicelayout=2
+      \setlength{\vnthpt@cellw}{.495\linewidth}%
+      \vnthpt@choicecell{A}\hfill\vnthpt@choicecell{B}\par\vskip3pt\noindent
+      \vnthpt@choicecell{C}\hfill\vnthpt@choicecell{D}\par
+    \else
+      \setlength{\vnthpt@cellw}{\linewidth}%
+      \vnthpt@choicecell{A}\par\vskip2pt\noindent
+      \vnthpt@choicecell{B}\par\vskip2pt\noindent
+      \vnthpt@choicecell{C}\par\vskip2pt\noindent
+      \vnthpt@choicecell{D}\par
+    \fi\fi
+  \endgroup}
+\newenvironment{tfq}[1][]{\vnthpt@qbegin{tfq}{#1}}{\vnthpt@qfinish}
+\newcommand{\vnthpt@tfc}[1]{\ifnum\csuse{vnthpt@t@#1}=1 D\else S\fi}
+
+\newcommand{\vnthpt@tfmarks}{%
+  \begin{tikzpicture}[baseline=(vnthptD.base)]
+    \node[vnthpt tf box,draw=vnthptDdraw,fill=vnthptDfill,text=vnthptDtext]
+      (vnthptD) {Đ};
+    \node[vnthpt tf box,draw=vnthptSdraw,fill=vnthptSfill,text=vnthptStext,
+          right=3pt of vnthptD] (vnthptS) {S};
+  \end{tikzpicture}}
+\newcommand{\vnthpt@tfrow}[2]{%
+  \begingroup
+    \vnthpt@tfstyle{D}{0}\vnthpt@tfstyle{S}{0}%
+    \ifvnthpt@teacher
+      \ifnum\csuse{vnthpt@t@#2}=1 \vnthpt@tfstyle{D}{1}\else\vnthpt@tfstyle{S}{1}\fi
+    \fi
+    \noindent\makebox[\vnthpt@lblw][l]{\sffamily\bfseries\color{maincolor}#1)}%
+    \begin{minipage}[t]{\dimexpr\linewidth-\vnthpt@lblw-\vnthpt@tfboxw-0.6em\relax}%
+      \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+      \csuse{vnthpt@o@#2}\strut\par
+    \end{minipage}\hfill
+    \vnthpt@tfmarks\par
+  \endgroup}
+\newcommand{\tfchoices}[4]{%
+  \par\addvspace{\vnthpt@spaceinline}%
+  \begingroup
+    \vnthpt@measure{A}{#1}\vnthpt@measure{B}{#2}%
+    \vnthpt@measure{C}{#3}\vnthpt@measure{D}{#4}%
+    \edef\vnthpt@tfkey{\vnthpt@tfc{A}\vnthpt@tfc{B}\vnthpt@tfc{C}\vnthpt@tfc{D}}%
+    \vnthptregisterkey{\vnthpt@tfkey}%
+    \vnthpt@tfrow{a}{A}\par\vskip2pt
+    \vnthpt@tfrow{b}{B}\par\vskip2pt
+    \vnthpt@tfrow{c}{C}\par\vskip2pt
+    \vnthpt@tfrow{d}{D}\par
+  \endgroup}
+\newcommand{\vnthpt@tfitem}[3]{%
+  \StrChar{#1}{#2}[\vnthpt@tfch]#3)~\vnthptdisptf{\vnthpt@tfch}}
+\newcommand{\vnthptformattf}[1]{%
+  \vnthpt@tfitem{#1}{1}{a}\space--\space\vnthpt@tfitem{#1}{2}{b}\space--\space
+  \vnthpt@tfitem{#1}{3}{c}\space--\space\vnthpt@tfitem{#1}{4}{d}}
+\newcommand{\vnthpt@fmtch}[1]{\IfEqCase{#1}{{-}{\ensuremath{-}}}[#1]}
+\newcommand{\drawsaqbox}[1]{%
+  \begingroup
+    \def\vnthpt@saqstr{#1}%
+    \begin{tikzpicture}[baseline=-0.11cm]
+      \foreach \vnthpt@i in {1,2,3,4}{%
+        \StrChar{\vnthpt@saqstr}{\vnthpt@i}[\vnthpt@tmpch]%
+        \node[vnthpt saq cell] at ({0.62*(\vnthpt@i-1)},0)
+          {\vnthpt@fmtch{\vnthpt@tmpch}};}
+    \end{tikzpicture}%
+  \endgroup}
+\newcommand{\vnthpt@saqflush}{%
+  \global\let\vnthpt@pending\relax
+  \par\addvspace{\vnthpt@spacerelated}\noindent
+  {\sffamily\bfseries\color{maincolor}Đáp số:}\hspace{0.8em}%
+  \ifvnthpt@teacher\drawsaqbox{\vnthpt@saq@ans}\else\drawsaqbox{}\fi
+  \par}
+\newenvironment{saq}[2][]{%
+  \vnthpt@qbegin{saq}{#1}%
+  \def\vnthpt@saq@ans{#2}%
+  \StrLen{#2}[\vnthpt@saqlen]%
+  \ifnum\vnthpt@saqlen>4
+    \PackageWarning{vnthptbook}%
+      {Đề \theexamcount, câu \thequestion: đáp số `#2' dài hơn 4 ký tự}%
+  \fi
+  \ifnum\vnthpt@saqlen<1
+    \PackageWarning{vnthptbook}%
+      {Đề \theexamcount, câu \thequestion: đáp số rỗng}%
+  \fi
+  \vnthptregisterkey{#2}%
+  \global\let\vnthpt@pending\vnthpt@saqflush
+}{\vnthpt@qfinish}
+\newenvironment{essayq}[1][]{\vnthpt@qbegin{essayq}{#1}}{\vnthpt@qfinish}
+\newcommand{\scoring}[1]{%
+  \leavevmode\unskip\nobreak\hfill\nobreak
+  \hbox{\setlength{\fboxsep}{2.2pt}%
+    \colorbox{accentcolor!85}{\sffamily\bfseries\scriptsize\textcolor{black}{#1}}}}
+\newcommand{\vnthpt@curkey}{%
+  \ifcsdef{vnthpt@key@\theexamcount @\thepartinexam @\thequestion}%
+    {\vnthptgetkey{\theexamcount}{\thepartinexam}{\thequestion}}{}}
+\newcommand{\vnthpt@teacheranswer}{%
+  \edef\vnthpt@tmpkey{\vnthpt@curkey}%
+  \ifdefempty{\vnthpt@tmpkey}{}{%
+    \IfEqCase{\vnthpt@qtype}{%
+      {mcq}{\ \ensuremath{\cdot}\ Đáp án: \textbf{\vnthpt@tmpkey}}%
+      {tfq}{\ \ensuremath{\cdot}\ Đáp án: \vnthptformattf{\vnthpt@tmpkey}}%
+      {saq}{\ \ensuremath{\cdot}\ Đáp số: \textbf{\vnthpt@tmpkey}}%
+    }[]}}
+
+
+\NewEnviron{solution}[1][auto]{%
+ \vnthpt@pending
+ \def\vnthpt@solutionmode{#1}%
+ \IfEqCase{#1}{{auto}{}{short}{}{flow}{}}[\PackageError{vnthptbook}{Invalid solution mode}{Use auto, short or flow.}]%
+ \edef\vnthpt@bodystring{\expandafter\detokenize\expandafter{\BODY}}%
+ \IfSubStr{\vnthpt@bodystring}{\detokenize{wideformula}}{\def\vnthpt@solutionmode{flow}}{}%
+ \IfSubStr{\vnthpt@bodystring}{\detokenize{footnote}}{\def\vnthpt@solutionmode{flow}}{}%
+ \IfSubStr{\vnthpt@bodystring}{\detokenize{newpage}}{\def\vnthpt@solutionmode{flow}}{}%
+ \IfSubStr{\vnthpt@bodystring}{\detokenize{clearpage}}{\def\vnthpt@solutionmode{flow}}{}%
+ \edef\vnthpt@recordbody{\noexpand\vnthptsolutiontext{\vnthpt@solutionmode}{\expandafter\unexpanded\expandafter{\BODY}}}%
+ \expandafter\vnthptregistersol\expandafter{\vnthpt@recordbody}%
+ \ifvnthpt@teacher
+  \begin{vnthptfeedback}{maincolor}{Lời giải\vnthpt@teacheranswer}\BODY\end{vnthptfeedback}%
+ \fi}
+\NewEnviron{hint}{%
+ \vnthpt@pending
+ \begingroup
+  \edef\vnthpt@tmphint{\noexpand\vnthptsolhintbox{\expandafter\unexpanded\expandafter{\BODY}}}%
+  \expandafter\vnthptregistersol\expandafter{\vnthpt@tmphint}%
+ \endgroup
+ \ifvnthpt@teacher\expandafter\vnthptsolhintbox\expandafter{\BODY}\fi}

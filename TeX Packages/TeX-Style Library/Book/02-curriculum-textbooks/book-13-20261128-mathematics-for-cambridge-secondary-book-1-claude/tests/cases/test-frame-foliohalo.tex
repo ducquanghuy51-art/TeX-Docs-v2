@@ -1,0 +1,9 @@
+% Nền màu phủ kín để đo quầng trắng của folio (CMP-10).
+\documentclass{mcs}
+\AddToHook{shipout/background}[mcs/testfill]{%
+  \put(0,0){\color{mcsBase}\rule[-\paperheight]{\paperwidth}{\paperheight}}}
+\DeclareHookRule{shipout/background}{mcs/testfill}{before}{mcs-pagedeco}
+\begin{document}
+\mcsTheme{ch2}
+\setcounter{page}{37}\pagestyle{mcs-opener}\null
+\end{document}

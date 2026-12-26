@@ -1,0 +1,49 @@
+\documentclass{article}
+\newcommand\FillBlank[1]{External #1}
+\newenvironment{FormulaCard}[1]{External #1}{}
+\def\endWatchOutBox{External end}
+\providecommand\CornellShortNames{true}
+\edef\LoadCornell{\noexpand\usepackage[shortnames=\CornellShortNames]{cornellnote}}
+\LoadCornell
+\newcommand\CheckName[1]{%
+  \ifcsname#1\endcsname\else\PackageError{cornellnote-test}{Missing #1}{}\fi}
+\newcommand\CheckAbsent[1]{%
+  \ifcsname#1\endcsname\PackageError{cornellnote-test}{Unexpected #1}{}\fi}
+\newcommand\CheckExternal{%
+  \edef\actual{\FillBlank{A}}\def\expected{External A}%
+  \ifx\actual\expected\else\PackageError{cornellnote-test}{External command overwritten}{}\fi
+  \CheckName{FormulaCard}\CheckName{endFormulaCard}%
+  \CheckName{endWatchOutBox}\CheckAbsent{WatchOutBox}}
+\newcommand\CheckAliases{%
+  \CheckName{cnformula}\CheckName{endcnformula}\CheckName{GraphSketchPad}%
+  \CheckName{QCExplanation*}\CheckName{endQCExplanation*}\CheckName{CSKeySeq}}
+\newcommand\CheckNoAliases{%
+  \CheckAbsent{cnformula}\CheckAbsent{endcnformula}\CheckAbsent{GraphSketchPad}%
+  \CheckAbsent{QCExplanation*}\CheckAbsent{endQCExplanation*}\CheckAbsent{CSKeySeq}}
+\edef\flag{\CornellShortNames}\def\enabled{true}
+\ifx\flag\enabled\CheckAliases\else\CheckNoAliases\fi
+\CheckExternal
+\CornellSetup{shortnames=false}
+\CheckNoAliases
+\CheckExternal
+\CornellSetup{shortnames=true}
+\CheckAliases
+\CheckExternal
+\begin{document}
+\begin{FormulaCard}{legacy name from another package}
+  External body.
+\end{FormulaCard}
+\begin{CornellFormulaCard}{Công thức}
+  $a^2+b^2=c^2$.
+\end{CornellFormulaCard}
+\begin{cnformula}Legacy alias.\end{cnformula}
+\CornellSetup{shortnames=false}
+\CheckNoAliases
+\begin{CornellFormulaCompare}{So sánh dài}{Phần trên}{Phần dưới}
+  \ExplSyntaxOn
+  \int_step_inline:nn {90} { Dòng~#1.\par }
+  \ExplSyntaxOff
+  \tcblower
+  End of long comparison.
+\end{CornellFormulaCompare}
+\end{document}

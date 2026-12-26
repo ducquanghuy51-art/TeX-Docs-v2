@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[twoside,mode=keyonly]{stewartvn}
+\stnumbering{section}
+\begin{document}
+\tableofcontents\stmainmatter
+\stchapter{1}{FirstChapter}{Application}{}\label{chap:first}
+\stsection{1.1}{FirstLesson}\label{sec:first}
+\begin{stexample}[id=ex:first]{FirstExample}First example body.\end{stexample}
+\begin{stdefinition}\label{th:first}First definition body.\end{stdefinition}
+\stformula[eq:first]{auto}{x=1}
+\begin{equation}\label{eq:second}y=2\end{equation}
+\stexercises{1.1}
+\stexpart{PART A}{FirstPart}{Instructions}
+\begin{stmcq}[id=q:first]FirstQuestionMarker.\choices{\True A}{B}{C}{D}\loigiai{FirstSolutionMarker.}\end{stmcq}
+\stexpart{PART B}{SecondPart}{Instructions}
+\begin{stmcq}[id=q:second]SecondQuestionMarker.\choices{A}{\True B}{C}{D}\loigiai{SecondSolutionMarker.}\end{stmcq}
+\stsection{1.2}{SecondLesson}
+\begin{stexample}[id=ex:second]{SecondExample}Second example body.\end{stexample}
+\begin{sttheorem}\label{th:second}Second theorem body.\end{sttheorem}
+\stformula[eq:third]{auto}{z=3}
+\stchapter{2}{SecondChapter}{Application}{}
+\stsection{2.1}{ThirdLesson}
+\begin{stexample}[id=ex:third]{ThirdExample}Third example body.\end{stexample}
+\begin{sttheorem}\label{th:third}Third theorem body.\end{sttheorem}
+\stformula[eq:fourth]{auto}{w=4}
+\stresetex
+\begin{stexample}[id=ex:reset]{Manual reset}Manual reset body.\end{stexample}
+\stresethm
+\begin{sttheorem}\label{th:reset}Manual reset theorem.\end{sttheorem}
+CrossQuestionReference: \stqref{q:second}.
+\stprintsolutions
+\end{document}

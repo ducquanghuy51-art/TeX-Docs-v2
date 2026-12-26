@@ -1,0 +1,16 @@
+{
+  "modules": 9,
+  "standalone_reproducible": true,
+  "standalone_render_equal": true,
+  "runtime_string_patches": 0,
+  "single_declaration_renderers": 12,
+  "data_has_no_drawing_or_typography": true,
+  "data_equal_across_main_print_reader_teacher_keyonly": true,
+  "data_equal_across_two_designs": true,
+  "design_visual_delta": 1.1248235180350064,
+  "questions": 28,
+  "answers": 26,
+  "question_metadata_api_checked": true,
+  "source_sha256": "edd49a30774f1b877caccaba3b2c7170fbcc8110f4c213e279c6f5cf522ef393",
+  "invalid_font_configuration_rejected": true
+}

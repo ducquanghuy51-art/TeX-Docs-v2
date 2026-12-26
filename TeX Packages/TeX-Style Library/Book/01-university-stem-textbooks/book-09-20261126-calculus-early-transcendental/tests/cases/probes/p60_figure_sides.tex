@@ -1,0 +1,19 @@
+%% BUG-19, BUG-20, BUG-21: caption directions of body figures; margin photo with, and without, its file
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\calcetfigure{\rule{100bp}{40bp}}{UNDERCAP}
+\calcetfigure[dir=l]{\rule{100bp}{40bp}}{RIGHTCAP}
+\calcetfigure[dir=r,align=right]{\rule{100bp}{40bp}}{LEFTCAP}
+\calcetfigure[align=center]{\rule{100bp}{40bp}}{CENTRECAP}
+\calcetfigure[align=right]{\rule{100bp}{40bp}}{ENDCAP}
+\newpage
+\marginphotoimage{example-image-a.png}
+\marginphoto{CREDITREAL}{Caption of the real picture.}
+\noindent Text beside the real photo.\par\vspace{200bp}
+\marginphotoimage{no-such-picture}
+\marginphoto{CREDITGONE}{Caption without a file.}
+\noindent Text beside the missing photo.\par\vspace{200bp}
+\marginphoto{CREDITNONE}{Caption with no file asked for.}
+\noindent Text beside the plain photo.
+\end{document}

@@ -1,0 +1,502 @@
+%% ==========================================================================
+%%  vnolympiad-geo.sty  --  gói giao diện (front end) của `fastgeo` cho `vnolympiad`
+%%
+%%  Vai trò (xem plans/plan-002_*): `fastgeo` TÍNH TOÁN hình học; `vnolympiad` giữ STYLE.
+%%  Gói này chỉ làm: nạp fastgeo-draw (và kiểm phiên bản), định nghĩa theme `vnolympiad`
+%%  (gọi tên các style TikZ sẵn có của vnolympiad), môi trường `olympgeofigure`, và một
+%%  vài tiện ích chính sách lỗi. Chỉ dùng API công khai của fastgeo
+%%  (python qa/lint_frontend.py của fastgeo kiểm điều này).
+%%
+%%  Nạp tự động bởi  \usepackage[geo=fastgeo]{vnolympiad}  hoặc  [geo=auto]  (nếu tìm thấy fastgeo).
+%%  Yêu cầu: fastgeo >= 2.4 (hợp đồng "backend API" bắt đầu từ 2.4).
+%% ==========================================================================
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{vnolympiad-geo}[2026/11/16 1.0.1 fastgeo front end for vnolympiad (theme, figure environment)]
+
+\@ifpackageloaded{vnolympiad}{}{%
+  \PackageError{vnolympiad-geo}{vnolympiad must be loaded before vnolympiad-geo}%
+    {Use \string\usepackage[geo=fastgeo]{vnolympiad} (it loads this package), or load vnolympiad first.}}
+
+\RequirePackage{fastgeo-draw}
+\@ifundefined{GeoRequireVersion}
+  {\PackageError{vnolympiad-geo}{The loaded fastgeo is too old (\string\GeoRequireVersion\space is missing)}%
+     {vnolympiad-geo needs fastgeo 2.4 or newer; update fastgeo.sty and fastgeo-draw.sty.}}
+  {\GeoRequireVersion{2.4}}
+
+%% --------------------------------------------------------------------------
+%%  1. Theme `vnolympiad`: mỗi phần tử gọi tên STYLE đã có của vnolympiad
+%%     (một nguồn style duy nhất; đổi theme= của gói thì hình đổi theo).
+%% --------------------------------------------------------------------------
+\GeoDefineTheme{vnolympiad}{
+  point            = {fill=olNavy, draw=white, line width=0.35pt},
+  point label      = {olymplabel},
+  segment          = {olympline},
+  line             = {olympline},
+  polygon          = {olympline},
+  circle           = {olympcircle},
+  arc              = {olympcircle},
+  fill             = {olFillPoly},
+  angle mark       = {olymp angle},
+  right angle mark = {olymp angle},
+  equal tick       = {olympline},
+  leader           = {olympaux},
+  locus plot       = {olympcurve},
+  primary          = {olympline},
+  secondary        = {olympaux},
+  auxiliary        = {olympaux},
+  locus            = {olympconcyclic},
+  aux point        = {rectangle, fill=white, draw=olNavy, line width=0.4pt, inner sep=1.3pt},
+  locus point      = {rectangle, rotate=45, fill=olTeal, draw=olTeal, line width=0.4pt, inner sep=1.1pt}
+}
+
+%% --------------------------------------------------------------------------
+%%  2. Chính sách suy biến (khoá geo-degenerate=error|warn của vnolympiad)
+%% --------------------------------------------------------------------------
+\ExplSyntaxOn
+\msg_new:nnn { vnolympiad } { geo-degenerate }
+  { Degenerate~construction:~object~`#1'~is~undefined~(#2). }
+%  \olympgeocheck{<id>}{<mô tả>}: nếu đối tượng fastgeo <id> không xác định (nan) thì báo lỗi hoặc cảnh báo
+%  theo geo-degenerate (mặc định: lỗi), có nêu tên đối tượng (cảnh báo của fastgeo không nêu tên).
+\NewDocumentCommand \olympgeocheck { m m }
+  {
+    \GeoIfDefined {#1} { }
+      {
+        \ol@ifgeodegenerror
+          { \msg_error:nnnn { vnolympiad } { geo-degenerate } {#1} {#2} }
+          { \msg_warning:nnnn { vnolympiad } { geo-degenerate } {#1} {#2} }
+      }
+  }
+%  Đặt on-error của fastgeo theo chính sách (chỉ gọi BÊN TRONG geofigure, nơi \GeoSetupPush/Pop đã bao quanh).
+\newcommand \ol@geo@applypolicy
+  { \ol@ifgeodegenerror { \GeoSetup { on-error = error } } { \GeoSetup { on-error = warning } } }
+\ExplSyntaxOff
+
+%% --------------------------------------------------------------------------
+%%  3. Môi trường hình
+%% --------------------------------------------------------------------------
+%  \begin{olympgeofigure}[<tuỳ chọn tikzpicture>] ... \end{olympgeofigure}
+%  = \geofigure[theme=vnolympiad,...]: phạm vi đối tượng riêng, \GeoSetupPush/Pop riêng, theme vnolympiad.
+%  Ví dụ: [olympscale=0.8cm]. Dùng lại id (A,B,C,O,H...) giữa các hình: tên đối tượng không được giải phóng.
+\NewDocumentEnvironment{olympgeofigure}{O{}}
+  {\geofigure[theme=vnolympiad,#1]\ol@geo@applypolicy}
+  {\endgeofigure}
+
+%% --------------------------------------------------------------------------
+%%  4. [Phase 2] Các lệnh hình học của vnolympiad tính bằng fastgeo (CÙNG CHỮ KÝ với bản TikZ/calc)
+%%
+%%  Mỗi tham số điểm là: (a) một TOẠ ĐỘ TikZ (\coordinate (A) at (x,y);) -> được nhập vào fastgeo
+%%  (\olympimport, độ chính xác ~ 1,5e-5 pt / độ dài đơn vị), hoặc (b) id một đối tượng fastgeo.
+%%  Kết quả được tính bằng fastgeo (16 chữ số) rồi XUẤT thành \coordinate để dùng với \olymppoint, \draw...
+%%  Đơn vị: kích thước ký hiệu (mm) được đổi sang đơn vị toạ độ theo |\pgfpointtransformed{\pgfpointxy{1}{0}}|
+%%  (tự bù scale=, rotate=); giả định x,y cùng độ dài và vuông góc.
+%% --------------------------------------------------------------------------
+\ExplSyntaxOn
+\msg_new:nnn { vnolympiad } { geo-undefined-point }
+  { Point~`#1'~is~neither~a~TikZ~coordinate~nor~a~fastgeo~object. }
+\msg_new:nnn { vnolympiad } { geo-small-unit }
+  { Importing~TikZ~coordinate~`#1':~the~coordinate~unit~is~very~small~(<~0.05cm),~so~the~imported~value~is~only~accurate~to~about~1.5e-5pt/unit. }
+\msg_new:nnn { vnolympiad } { geo-no-unit }
+  { The~coordinate~unit~of~this~picture~is~zero~or~not~available;~fastgeo~marks~cannot~be~sized~in~mm. }
+
+\tl_new:N \l__olymp_geo_key_tl
+\bool_new:N \l__olymp_geo_hit_bool
+\dim_new:N \l__olymp_geo_px_dim
+\dim_new:N \l__olymp_geo_py_dim
+\dim_new:N \l__olymp_geo_ux_dim
+\dim_new:N \l__olymp_geo_uy_dim
+\fp_new:N  \l__olymp_geo_unit_fp
+\fp_new:N  \l__olymp_geo_ix_fp
+\fp_new:N  \l__olymp_geo_iy_fp
+
+% --- 2.1  Đơn vị vật lý của vector (1,0) sau mọi biến đổi (x=, y=, olympscale, scale, rotate), tính bằng pt
+\cs_new_protected:Npn \__olymp_geo_set_unit:
+  {
+    % vector (1,0) đã biến đổi TRỪ phần tịnh tiến (xshift/shift): T(1,0) - T(0,0)
+    \pgfpointtransformed { \pgfpointxy { 0 } { 0 } }
+    \dim_set_eq:NN \l__olymp_geo_px_dim \pgf@x
+    \dim_set_eq:NN \l__olymp_geo_py_dim \pgf@y
+    \pgfpointtransformed { \pgfpointxy { 1 } { 0 } }
+    \fp_set:Nn \l__olymp_geo_unit_fp
+      {
+        sqrt ( ( \dim_to_fp:n { \pgf@x - \l__olymp_geo_px_dim } ) ^ 2
+             + ( \dim_to_fp:n { \pgf@y - \l__olymp_geo_py_dim } ) ^ 2 )
+      }
+    \fp_compare:nNnT \l__olymp_geo_unit_fp = { 0 }
+      { \msg_error:nn { vnolympiad } { geo-no-unit } \fp_set:Nn \l__olymp_geo_unit_fp { 28.45274 } }
+  }
+% --- 2.2  độ dài (có đơn vị) -> số đơn vị toạ độ (6 chữ số thập phân); phải gọi \__olymp_geo_set_unit: trước
+\cs_new:Npn \__olymp_geo_mm:n #1
+  { \fp_to_decimal:n { round ( \dim_to_fp:n {#1} / \l__olymp_geo_unit_fp , 6 ) } }
+
+% --- 2.4  Nhập một \coordinate TikZ thành điểm fastgeo cùng tên: chia cho vector x,y CHƯA biến đổi
+\cs_new_protected:Npn \__olymp_geo_import_one:n #1
+  {
+    \pgfpointanchor {#1} { center }
+    \dim_set_eq:NN \l__olymp_geo_px_dim \pgf@x
+    \dim_set_eq:NN \l__olymp_geo_py_dim \pgf@y
+    \pgfpointxy { 1 } { 0 }
+    \dim_set_eq:NN \l__olymp_geo_ux_dim \pgf@x
+    \pgfpointxy { 0 } { 1 }
+    \dim_set_eq:NN \l__olymp_geo_uy_dim \pgf@y
+    % [Phase 4] bộ nhớ đệm: cùng toạ độ vật lý, cùng đơn vị và điểm fastgeo còn giá trị đã nhập -> bỏ qua
+    \tl_set:Nx \l__olymp_geo_key_tl
+      { \dim_use:N \l__olymp_geo_px_dim , \dim_use:N \l__olymp_geo_py_dim , \dim_use:N \l__olymp_geo_ux_dim , \dim_use:N \l__olymp_geo_uy_dim }
+    \bool_set_false:N \l__olymp_geo_hit_bool
+    \cs_if_exist:cT { ol@geokey@ #1 }
+      {
+        \tl_if_eq:NcT \l__olymp_geo_key_tl { ol@geokey@ #1 }
+          {
+            \GeoIfDefined {#1}
+              {
+                \tl_set:Nx \l_tmpb_tl { \GeoVal { #1 .x } }
+                \tl_if_eq:NcT \l_tmpb_tl { ol@geox@ #1 } { \bool_set_true:N \l__olymp_geo_hit_bool }
+              }
+              { }
+          }
+      }
+    \bool_if:NF \l__olymp_geo_hit_bool { \__olymp_geo_import_do:n {#1} }
+  }
+\cs_new_protected:Npn \__olymp_geo_import_do:n #1
+  {
+    \dim_compare:nNnT { \dim_abs:n { \l__olymp_geo_ux_dim } } < { 1.4226pt }
+      { \msg_warning:nnn { vnolympiad } { geo-small-unit } {#1} }
+    \fp_set:Nn \l__olymp_geo_ix_fp { \dim_to_fp:n { \l__olymp_geo_px_dim } / \dim_to_fp:n { \l__olymp_geo_ux_dim } }
+    \fp_set:Nn \l__olymp_geo_iy_fp { \dim_to_fp:n { \l__olymp_geo_py_dim } / \dim_to_fp:n { \l__olymp_geo_uy_dim } }
+    \use:x
+      {
+        \exp_not:N \GeoPoint
+          { id = \exp_not:n {#1} , pos = { \fp_to_decimal:n { \l__olymp_geo_ix_fp } , \fp_to_decimal:n { \l__olymp_geo_iy_fp } } }
+      }
+    \tl_gset_eq:cN { ol@geokey@ #1 } \l__olymp_geo_key_tl
+    \tl_gset:cx { ol@geox@ #1 } { \GeoVal { #1 .x } }
+  }
+% --- 2.3  Bảo đảm <id> là đối tượng fastgeo:
+%      toạ độ TikZ do người dùng viết (không phải bản xuất của fastgeo) -> nhập lại (mỗi lần; tránh dùng số cũ);
+%      toạ độ là bản xuất của fastgeo (cờ cục bộ ol@geoexp@<id>) -> giữ; không có toạ độ -> phải là đối tượng fastgeo.
+\cs_new_protected:Npn \__olymp_geo_ensure_one:n #1
+  {
+    \pgfutil@ifundefined { pgf@sh@ns@ #1 }
+      { \GeoIfDefined {#1} { } { \msg_error:nnn { vnolympiad } { geo-undefined-point } {#1} } }
+      { \cs_if_exist:cF { ol@geoexp@ #1 } { \__olymp_geo_import_one:n {#1} } }
+  }
+\cs_new_protected:Npn \__olymp_geo_ensure:n #1
+  { \clist_map_function:nN {#1} \__olymp_geo_ensure_one:n }
+
+% --- 2.5  Xuất an toàn: chỉ khi đối tượng xác định; ngược lại theo geo-degenerate (có nêu tên); không tạo (0,0) ngầm
+\cs_new_protected:Npn \__olymp_geo_export_now:nn #1#2
+  {
+    \GeoIfDefined {#1}
+      { \GeoExportTikZ {#1} \cs_set_eq:cN { ol@geoexp@ #1 } \scan_stop: }
+      {
+        \ol@ifgeodegenerror
+          { \msg_error:nnnn { vnolympiad } { geo-degenerate } {#1} {#2} }
+          { \msg_warning:nnnn { vnolympiad } { geo-degenerate } {#1} {#2} }
+      }
+  }
+% xuất nếu <id> là đối tượng fastgeo chưa có toạ độ TikZ (dùng ở \olymppoint); bỏ qua chuỗi không phải id đơn
+\cs_new_protected:Npn \__olymp_geo_export_if_needed:n #1
+  {
+    \tl_if_in:nnF {#1} { , }
+      {
+        \tl_if_in:nnF {#1} { ( }
+          {
+            \pgfutil@ifundefined { pgf@sh@ns@ #1 }
+              { \GeoIfDefined {#1} { \__olymp_geo_export_now:nn {#1} { } } { } }
+              { }
+          }
+      }
+  }
+
+\NewDocumentCommand \olympimport { m }
+  { \clist_map_inline:nn {#1} { \__olymp_geo_import_one:n {##1} } }
+
+% --- 2.12 \olymppoint: tự xuất đối tượng fastgeo chưa có toạ độ, rồi vẽ như bản cũ
+\RenewDocumentCommand \olymppoint { +m +m +m }
+  {
+    \__olymp_geo_export_if_needed:n {#1}
+    \ol@tikz@olymppoint {#1} {#2} {#3}
+  }
+% --- 2.6 / 2.7 / 2.8 / 2.9  dựng hình
+\RenewDocumentCommand \olympcircumcenter { +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 }
+    \GeoCircumcenterFromPoints {#1} { #2 , #3 , #4 }
+    \__olymp_geo_export_now:nn {#1} { circumcenter~of~#2,#3,#4 }
+  }
+\RenewDocumentCommand \olymporthocenter { +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 }
+    \GeoOrthocenter {#1} {#2} {#3} {#4}
+    \__olymp_geo_export_now:nn {#1} { orthocenter~of~#2,#3,#4 }
+  }
+\RenewDocumentCommand \olympfoot { +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 }
+    \GeoLine { id = olympFootLine , through = { #3 , #4 } }
+    \GeoSolve { type = project , point = #2 , onto = olympFootLine , point-out = #1 }
+    \__olymp_geo_export_now:nn {#1} { foot~of~#2~on~#3#4 }
+  }
+\RenewDocumentCommand \olympcircumcircle { O{olympcircle} +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 }
+    \GeoCircle { id = olympCircumcircle , through = { #2 , #3 , #4 } }
+    \GeoIfDefined { olympCircumcircle }
+      { \GeoDrawCircle [ #1 ] { olympCircumcircle } }
+      {
+        \ol@ifgeodegenerror
+          { \msg_error:nnnn { vnolympiad } { geo-degenerate } { olympCircumcircle } { circumcircle~of~#2,#3,#4 } }
+          { \msg_warning:nnnn { vnolympiad } { geo-degenerate } { olympCircumcircle } { circumcircle~of~#2,#3,#4 } }
+      }
+  }
+% --- 2.10 / 2.11 ký hiệu góc: kích thước theo mm TUYỆT ĐỐI (đổi sang đơn vị toạ độ); luôn là góc nhỏ hơn 180 độ
+\RenewDocumentCommand \olympangle { O{1} +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 }
+    \__olymp_geo_set_unit:
+    \tl_set:Nx \l_tmpa_tl
+      { radius = \__olymp_geo_mm:n {#5} , arcs = #1 , gap = \__olymp_geo_mm:n { 0.9mm } , style = olymp~angle }
+    \use:x { \exp_not:N \GeoMarkAngle [ \l_tmpa_tl ] { \exp_not:n { #2 , #3 , #4 } } }
+  }
+\RenewDocumentCommand \olympright { O{2.2mm} +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 }
+    \__olymp_geo_set_unit:
+    \tl_set:Nx \l_tmpa_tl { size = \__olymp_geo_mm:n {#1} , style = olymp~angle }
+    \use:x { \exp_not:N \GeoMarkRightAngle [ \l_tmpa_tl ] { \exp_not:n { #2 , #3 , #4 } } }
+  }
+
+%% --------------------------------------------------------------------------
+%%  5. [Phase 3] Lệnh MỚI tận dụng backend fastgeo (chỉ có khi nạp vnolympiad-geo)
+%%     Quy ước: tham số điểm = toạ độ TikZ hoặc id fastgeo (như mục 4).
+%%     * Lệnh cho ĐIỂM tạo \coordinate tên <id> (dùng với \olymppoint, \draw...).
+%%     * Lệnh cho ĐƯỜNG THẲNG tạo đối tượng fastgeo <L> (vẽ bằng \olympstraight{L}; dùng tiếp trong lệnh dựng).
+%%     id nội bộ dùng lại ở mỗi lần gọi: olympLn1, olympLn2, olympCl1, olympCl2, olympSa/Sb/Sc, olympRi, olympTri.
+%% --------------------------------------------------------------------------
+% đường thẳng nội bộ qua hai điểm
+\cs_new_protected:Npn \__olymp_geo_line:nnn #1#2#3 { \GeoLine { id = #1 , through = { #2 , #3 } } }
+% đường tròn nội bộ tâm #2 đi qua #3
+\cs_new_protected:Npn \__olymp_geo_circle:nnn #1#2#3 { \GeoCircle { id = #1 , center = #2 , pass = #3 } }
+% độ dài |#2#3| lưu vào scalar #1 (đọc bằng \GeoVal{#1.value})
+\cs_new_protected:Npn \__olymp_geo_dist:nnn #1#2#3 { \GeoDistance { id = #1 , from = #2 , to = #3 } }
+
+\NewDocumentCommand \olympmidpoint { +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 }
+    \GeoMidpoint {#1} {#2} {#3}
+    \__olymp_geo_export_now:nn {#1} { midpoint~of~#2#3 }
+  }
+\NewDocumentCommand \olympcentroid { +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 }
+    \GeoPoint { id = #1 , type = centroid , of = { #2 , #3 , #4 } }
+    \__olymp_geo_export_now:nn {#1} { centroid~of~#2#3#4 }
+  }
+% tâm nội tiếp: tọa độ trọng tâm (a:b:c), a=|BC|, b=|CA|, c=|AB|
+\NewDocumentCommand \olympincenter { +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 }
+    \__olymp_geo_dist:nnn { olympSa } {#3} {#4}
+    \__olymp_geo_dist:nnn { olympSb } {#4} {#2}
+    \__olymp_geo_dist:nnn { olympSc } {#2} {#3}
+    \use:x
+      {
+        \exp_not:N \GeoPoint
+          {
+            id = \exp_not:n {#1} , type = barycenter , of = { \exp_not:n { #2 , #3 , #4 } } ,
+            weights = { \GeoVal { olympSa.value } , \GeoVal { olympSb.value } , \GeoVal { olympSc.value } }
+          }
+      }
+    \__olymp_geo_export_now:nn {#1} { incenter~of~#2#3#4 }
+  }
+% tâm bàng tiếp ĐỐI DIỆN đỉnh thứ nhất (#2): tọa độ trọng tâm (-a:b:c)
+\NewDocumentCommand \olympexcenter { +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 }
+    \__olymp_geo_dist:nnn { olympSa } {#3} {#4}
+    \__olymp_geo_dist:nnn { olympSb } {#4} {#2}
+    \__olymp_geo_dist:nnn { olympSc } {#2} {#3}
+    \use:x
+      {
+        \exp_not:N \GeoPoint
+          {
+            id = \exp_not:n {#1} , type = barycenter , of = { \exp_not:n { #2 , #3 , #4 } } ,
+            weights = { - \GeoVal { olympSa.value } , \GeoVal { olympSb.value } , \GeoVal { olympSc.value } }
+          }
+      }
+    \__olymp_geo_export_now:nn {#1} { excenter~opposite~#2~of~#2#3#4 }
+  }
+% đối xứng qua đường thẳng AB / qua điểm O
+\NewDocumentCommand \olympreflect { +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 }
+    \__olymp_geo_line:nnn { olympLn1 } {#3} {#4}
+    \GeoPoint { id = #1 , type = reflection , point = #2 , across = olympLn1 }
+    \__olymp_geo_export_now:nn {#1} { reflection~of~#2~in~#3#4 }
+  }
+\NewDocumentCommand \olymppointreflect { +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 }
+    \GeoPointReflect {#1} {#2} {#3}
+    \__olymp_geo_export_now:nn {#1} { point~reflection~of~#2~in~#3 }
+  }
+% nghịch đảo của P trong đường tròn tâm O đi qua A
+\NewDocumentCommand \olympinvert { +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 }
+    \__olymp_geo_dist:nnn { olympRi } {#3} {#4}
+    \use:x
+      { \exp_not:N \GeoPoint { id = \exp_not:n {#1} , type = inversion , point = \exp_not:n {#2} , center = \exp_not:n {#3} , radius = \GeoVal { olympRi.value } } }
+    \__olymp_geo_export_now:nn {#1} { inversion~of~#2 }
+  }
+% giao điểm: AB ∩ CD ; đường thẳng AB với đường tròn (O; qua T) ; hai đường tròn (O1; qua T1), (O2; qua T2). [which] = 1 hoặc 2
+\NewDocumentCommand \olympintersect { +m +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 , #5 }
+    \__olymp_geo_line:nnn { olympLn1 } {#2} {#3}
+    \__olymp_geo_line:nnn { olympLn2 } {#4} {#5}
+    \GeoPoint { id = #1 , type = intersection , of = { olympLn1 , olympLn2 } }
+    \__olymp_geo_export_now:nn {#1} { intersection~of~#2#3~and~#4#5 }
+  }
+\NewDocumentCommand \olympintersectlc { O{1} +m +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #3 , #4 , #5 , #6 }
+    \__olymp_geo_line:nnn { olympLn1 } {#3} {#4}
+    \__olymp_geo_circle:nnn { olympCl1 } {#5} {#6}
+    \GeoPoint { id = #2 , type = intersection , of = { olympLn1 , olympCl1 } , which = #1 }
+    \__olymp_geo_export_now:nn {#2} { line~#3#4~meets~circle~(#5;#6) }
+  }
+\NewDocumentCommand \olympintersectcc { O{1} +m +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #3 , #4 , #5 , #6 }
+    \__olymp_geo_circle:nnn { olympCl1 } {#3} {#4}
+    \__olymp_geo_circle:nnn { olympCl2 } {#5} {#6}
+    \GeoPoint { id = #2 , type = intersection , of = { olympCl1 , olympCl2 } , which = #1 }
+    \__olymp_geo_export_now:nn {#2} { circles~(#3;#4)~and~(#5;#6)~meet }
+  }
+% hai tiếp điểm của tiếp tuyến kẻ từ P đến đường tròn (O; qua R)
+\NewDocumentCommand \olymptangentpoints { +m +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #3 , #4 , #5 }
+    \__olymp_geo_circle:nnn { olympCl1 } {#4} {#5}
+    \GeoSolve { type = tangent-points , point = #3 , circle = olympCl1 , points-out = { #1 , #2 } }
+    \__olymp_geo_export_now:nn {#1} { tangent~point~from~#3 }
+    \__olymp_geo_export_now:nn {#2} { tangent~point~from~#3 }
+  }
+% đường thẳng (đối tượng fastgeo): vuông góc / song song / phân giác trong / trục đẳng phương
+\NewDocumentCommand \olympperp { +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 }
+    \GeoPerpendicularLineFromPoints {#1} {#2} {#3} {#4}
+    \olympgeocheck {#1} { perpendicular~from~#2~to~#3#4 }
+  }
+\NewDocumentCommand \olympparallel { +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 }
+    \__olymp_geo_line:nnn { olympLn1 } {#3} {#4}
+    \GeoLine { id = #1 , point = #2 , parallel-to = olympLn1 }
+    \olympgeocheck {#1} { parallel~through~#2~to~#3#4 }
+  }
+\NewDocumentCommand \olympbisector { O{} +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #3 , #4 , #5 }
+    \tl_if_blank:nTF {#1}
+      { \GeoAngleBisector {#2} {#3} {#4} {#5} }
+      {
+        \GeoAngleBisector {#2} [#1] {#3} {#4} {#5}
+        \__olymp_geo_export_now:nn {#1} { foot~of~bisector~from~#4 }
+      }
+    \olympgeocheck {#2} { bisector~at~#4~of~#3#4#5 }
+  }
+\NewDocumentCommand \olympradicalaxis { +m +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 , #5 }
+    \__olymp_geo_circle:nnn { olympCl1 } {#2} {#3}
+    \__olymp_geo_circle:nnn { olympCl2 } {#4} {#5}
+    \GeoRadicalAxis { id = #1 , circles = { olympCl1 , olympCl2 } }
+    \olympgeocheck {#1} { radical~axis~of~(#2;#3)~and~(#4;#5) }
+  }
+% vẽ (style olympline): đường thẳng-đối-tượng, đoạn có kéo dài, đường thẳng qua hai điểm
+\NewDocumentCommand \olympstraight { O{8} +m }
+  { \GeoDrawStraight [ olympline , length = #1 ] {#2} }
+\NewDocumentCommand \olympsegment { O{0} +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 }
+    \GeoDrawSegment [ olympline , extend = #1 ] { #2 , #3 }
+  }
+\NewDocumentCommand \olympextline { O{0.6} +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 }
+    \GeoDrawLine [ overshoot = #1 , style = olympline ] { #2 , #3 }
+  }
+% gạch đánh dấu hai đoạn bằng nhau: AB = CD (kích thước theo mm tuyệt đối)
+\NewDocumentCommand \olympequal { O{1} +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 , #5 }
+    \__olymp_geo_set_unit:
+    \tl_set:Nx \l_tmpa_tl
+      { ticks = #1 , size = \__olymp_geo_mm:n { 1.5mm } , gap = \__olymp_geo_mm:n { 0.7mm } , style = olympline }
+    \use:x { \exp_not:N \GeoMarkEqualSegments [ \l_tmpa_tl ] { \exp_not:n { #2 , #3 , #4 , #5 } } }
+  }
+% dấu song song: n mũi tên ">" ở giữa đoạn AB (kích thước mm tuyệt đối; giả định x, y cùng độ dài và vuông góc)
+\fp_new:N \l__olymp_geo_ux_fp
+\fp_new:N \l__olymp_geo_uy_fp
+\fp_new:N \l__olymp_geo_cx_fp
+\fp_new:N \l__olymp_geo_cy_fp
+\fp_new:N \l__olymp_geo_s_fp
+\fp_new:N \l__olymp_geo_g_fp
+\fp_new:N \l__olymp_geo_t_fp
+\NewDocumentCommand \olympparallelmark { O{1} +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 }
+    \__olymp_geo_set_unit:
+    \__olymp_geo_dist:nnn { olympSa } {#2} {#3}
+    \fp_set:Nn \l__olymp_geo_ux_fp { ( \GeoVal { #3 .x } - \GeoVal { #2 .x } ) / \GeoVal { olympSa.value } }
+    \fp_set:Nn \l__olymp_geo_uy_fp { ( \GeoVal { #3 .y } - \GeoVal { #2 .y } ) / \GeoVal { olympSa.value } }
+    \fp_set:Nn \l__olymp_geo_cx_fp { ( \GeoVal { #3 .x } + \GeoVal { #2 .x } ) / 2 }
+    \fp_set:Nn \l__olymp_geo_cy_fp { ( \GeoVal { #3 .y } + \GeoVal { #2 .y } ) / 2 }
+    \fp_set:Nn \l__olymp_geo_s_fp { \__olymp_geo_mm:n { 1.3mm } }
+    \fp_set:Nn \l__olymp_geo_g_fp { \__olymp_geo_mm:n { 1.5mm } }
+    \int_step_inline:nn {#1}
+      {
+        \fp_set:Nn \l__olymp_geo_t_fp { ( ##1 - ( #1 + 1 ) / 2 ) * \l__olymp_geo_g_fp }
+        \draw [ olympline ]
+          (
+            \fp_eval:n { \l__olymp_geo_cx_fp + ( \l__olymp_geo_t_fp - \l__olymp_geo_s_fp ) * \l__olymp_geo_ux_fp - 0.8 * \l__olymp_geo_s_fp * \l__olymp_geo_uy_fp } ,
+            \fp_eval:n { \l__olymp_geo_cy_fp + ( \l__olymp_geo_t_fp - \l__olymp_geo_s_fp ) * \l__olymp_geo_uy_fp + 0.8 * \l__olymp_geo_s_fp * \l__olymp_geo_ux_fp }
+          )
+          --
+          (
+            \fp_eval:n { \l__olymp_geo_cx_fp + \l__olymp_geo_t_fp * \l__olymp_geo_ux_fp } ,
+            \fp_eval:n { \l__olymp_geo_cy_fp + \l__olymp_geo_t_fp * \l__olymp_geo_uy_fp }
+          )
+          --
+          (
+            \fp_eval:n { \l__olymp_geo_cx_fp + ( \l__olymp_geo_t_fp - \l__olymp_geo_s_fp ) * \l__olymp_geo_ux_fp + 0.8 * \l__olymp_geo_s_fp * \l__olymp_geo_uy_fp } ,
+            \fp_eval:n { \l__olymp_geo_cy_fp + ( \l__olymp_geo_t_fp - \l__olymp_geo_s_fp ) * \l__olymp_geo_uy_fp - 0.8 * \l__olymp_geo_s_fp * \l__olymp_geo_ux_fp }
+          ) ;
+      }
+  }
+% đường Simson / Steiner của P đối với tam giác ABC (dựng tam giác nội bộ olympTri)
+\NewDocumentCommand \olympsimson { +m +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 , #5 }
+    \GeoTriangle { id = olympTri , points = { #3 , #4 , #5 } }
+    \GeoSimsonLine { id = #1 , point = #2 , in = olympTri }
+    \olympgeocheck {#1} { Simson~line~of~#2 }
+  }
+\NewDocumentCommand \olympsteiner { +m +m +m +m +m }
+  {
+    \__olymp_geo_ensure:n { #2 , #3 , #4 , #5 }
+    \GeoTriangle { id = olympTri , points = { #3 , #4 , #5 } }
+    \GeoSteinerLine { id = #1 , point = #2 , in = olympTri }
+    \olympgeocheck {#1} { Steiner~line~of~#2 }
+  }
+% nhãn tự động (fastgeo \GeoAutoLabel; style theo theme)
+\NewDocumentCommand \olymplabelauto { +m }
+  {
+    \clist_map_inline:nn {#1} { \__olymp_geo_export_if_needed:n {##1} }
+    \GeoAutoLabel {#1}
+  }
+\ExplSyntaxOff
+
+\endinput

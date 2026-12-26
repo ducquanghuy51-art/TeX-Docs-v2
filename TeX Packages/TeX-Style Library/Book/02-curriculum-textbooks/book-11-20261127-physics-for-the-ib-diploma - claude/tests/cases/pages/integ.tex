@@ -1,0 +1,217 @@
+% Sinh tu examples/ib-sample.tex -- khong sua tay
+% ib-sample.tex -- tai lieu mau dung MOI thanh phan cua class ib-physics,
+% theo trinh tu mot cuon sach. Toan bo noi dung la chu gia.
+%
+% Bien dich (tu thu muc nay):
+%   latexmk -lualatex ib-sample.tex        (hoac -xelatex)
+% voi TEXINPUTS tro toi ..//tex//
+\documentclass{ib-physics}
+
+\newcommand\Para{This is dummy running text for the sample document. It is long
+enough to wrap over several lines in the text column, so that paragraphs,
+indents and page breaks behave as they would in a real chapter.\par}
+
+\begin{document}
+% ======================= phan dau sach =======================
+\pagenumbering{roman}
+\tableofcontents
+
+% \ibtocentry dat SAU tieu de mo, de ghi dung trang
+\ibfmtitle{Introduction}
+\ibtocentry{Introduction}
+\Para
+\Para
+\begin{ibbullets}
+\item \textbf{Core:} a dummy list item that is long enough to wrap onto a second
+line of the text column.
+\item \textbf{Options:} another dummy list item.
+\end{ibbullets}
+\begin{ibNoS}{A topic about the nature of science}
+\ibglobe\Para\Para
+\end{ibNoS}
+\Para
+\ibblankpage
+
+% ======================= chuong 1 =======================
+\clearpage
+\pagenumbering{arabic}
+\ibtocgroup{Core}
+\chapter{Measurement in a dummy world}
+\begin{ibessential}
+\item A first dummy essential idea that wraps over two lines of the box so that
+the hanging indent can be seen.
+\item A second dummy essential idea.
+\end{ibessential}
+\ibsection{Measuring things}{a dummy essential idea that follows the section
+title and wraps onto the next line}
+\ibHtwo{Fundamental and derived units}
+\Para
+\ibgears\Para
+\ibHthree{Derived units}
+The unit of speed is \unit{\metre\per\second} and a typical mass is
+\qty{346}{\gram}. \Para
+\ibtablefloat{Some dummy derived units\label{tab:units}}{%
+\begin{ibtable}[dense=compact,width=column]{L{337}L{437}L{239}}%
+  {Derived unit & Quantity & Combined units}
+newton (N) & force & \unit{\kilogram\metre\per\second\squared} \\
+joule (J) & energy & \unit{\kilogram\metre\squared\per\second\squared} \\
+watt (W) & power & \unit{\kilogram\metre\squared\per\second\cubed} \\
+\end{ibtable}}
+Table~\ref{tab:units} lists some units. A formula follows:
+\ibEq{T = 2\pi\sqrt{\frac{l}{g}}}
+\Para
+\begin{ibBandBox}\ibBandEq{y = \frac{ab}{c}}\end{ibBandBox}
+\Para
+\begin{ibExample}{A dummy question that asks for a power.}
+\begin{ibSolution}
+\ibBoxEq{P = \frac{mgh}{t}}
+\ibBoxEq{= \qty{3.5}{\watt}}
+\end{ibSolution}
+\end{ibExample}
+\begin{ibQuestions}
+\item A first self-assessment question.\label{q:first}
+\item A second one with parts.
+\begin{ibparts}
+\item First part.
+\item Second part.
+\end{ibparts}
+\end{ibQuestions}
+\ibsection{Uncertainties and graphs}{another dummy essential idea}
+\begin{ibNoS}{Uncertainties}
+\Para\ibhand\Para
+\end{ibNoS}
+\ibfigure{A dummy graph with error bars\label{fig:graph}}{%
+\begin{tikzpicture}
+\begin{axis}[ibplot, ibsize={580}{420}, xmin=0, xmax=10, ymin=0, ymax=50,
+  xtick distance=1, ytick distance=10, minor tick num=4,
+  xlabel={Time/s}, ylabel={Distance/m}]
+\addplot[ibdata, domain=0:9.5, samples=40] {0.5*x^2};
+\iberrorpoint{4}{8}{0.4}{2}
+\iberrorpoint{8}{32}{0.4}{2}
+\end{axis}
+\end{tikzpicture}}
+Figure~\ref{fig:graph} shows the data. \Para
+\begin{ibToK}{Fundamental concepts}
+\ibToKLead{A dummy leading question in italics about what we mean by a word.}
+A short discussion in a Theory of Knowledge box that runs over a few lines.
+\end{ibToK}
+\Para
+\begin{ibPanel}{Additional\\Perspectives}{A dummy historical aside}
+\ibmargincaptionhere{figure}{A portrait placeholder}
+\centerline{\ibPlaceholder{360}{300}}
+Panel text that follows the picture, with enough words to wrap over more than
+one line of the panel.\par
+\end{ibPanel}
+\begin{ibfigureside}[mode=M5]{A figure beside the text}{\ibPlaceholder{420}{230}}
+\Para\Para
+\end{ibfigureside}
+\Para
+\ibfigurepair{The first of two pictures}{\ibPlaceholder{612}{300}}%
+  {The second of two pictures}{\ibPlaceholder{619}{300}}
+\Para\Para\Para\Para\Para\Para
+
+\begin{ibExamSection}
+\ibexampaper{Paper 1 IB style questions}
+\begin{ibexam}
+\item Which of these dummy statements is correct?
+\begin{ibopts}
+\item the first one
+\item the second one
+\item the third one
+\item the fourth one.
+\end{ibopts}
+\item A question that has a graph. The graph is shown below.
+\ibexamfigure{%
+\begin{tikzpicture}\begin{axis}[ibplot exam, xmin=0, xmax=5, ymin=0, ymax=50,
+  xtick={0,1,2,3,4,5}, ytick={0,10,...,50}, xlabel={mass/kg}, ylabel={weight/N}]
+\iberrorcross{1}{10}{0.1}{1}\iberrorcross{4}{40}{0.1}{1}
+\end{axis}\end{tikzpicture}}
+\noindent These results suggest that:\par
+\begin{ibopts}
+\item one thing
+\item another thing.
+\end{ibopts}
+\item Which row is right?
+\ibexamtable{%
+\begin{ibtable}[dense=exam]{A{157}E{337}E{281}}%
+  { & \ibhshift{-60}Absolute value & \ibhshift{-69}Percentage value}
+A & \textpm\ 0.02 A & \textpm\ 1\% \\
+B & \textpm\ 0.01 A & \textpm\ 0.5\% \\
+\end{ibtable}}
+\ibcredit{Dummy Organization}
+\end{ibexam}
+\end{ibExamSection}
+
+% ======================= chuong 2 =======================
+\chapter[Mechanics]{A second dummy chapter about mechanics}
+\begin{ibessential}
+\item One dummy idea.
+\end{ibessential}
+\ibsection{Motion}{dummy idea}
+\ibHtwo{Speed}
+\Para\Para
+\ibfigure{Another figure\label{fig:two}}{\ibPlaceholder{500}{200}}
+Figure~\ref{fig:two} is the first figure of this chapter.
+\begin{ibQuestions}
+\item Question numbering restarts in each chapter.\label{q:two}
+\end{ibQuestions}
+\Para\Para\Para\Para\Para\Para\Para\Para\Para\Para\Para\Para
+REFS \ref{tab:units} \ref{fig:graph} \ref{fig:two} \ref{q:first} \ref{q:two}
+ENDREFS\par
+
+% ======================= phan cuoi sach =======================
+\clearpage
+\ibtocbreak
+\ibtocgroup[68]{Answers, glossary and index}
+\ibtocnote{A dummy note with an address: \iburl{www.example.org/more_pages}.}
+\ibBackMatterHeads{Answers}{Answers to dummy questions}
+\ibbackmattertitle[scale=1.028, toc={Answers to dummy questions}]{Answers to dummy\\questions}
+\begin{ibBackColumns}{3}
+\ibanschapter{1}{Measurement in a dummy world}
+\ibpaper{1}
+\ibkeygrid{B,C,A}
+\ibpaper{2}
+\newcount\ibq
+\ibq=0
+\loop\ifnum\ibq<45 \advance\ibq1
+  \ans{\the\ibq}{a}{A dummy answer that may wrap over two lines of the column}
+\repeat
+\anstwo{46}{a}{\qty{10}{\kilogram}}{c}{\qty{16}{\metre}}
+\end{ibBackColumns}
+
+\ibBackMatterHeads{Glossary}{Glossary}
+\ibbackmattertitle[level=Standard level, toc=Glossary]{Glossary}
+\begin{ibBackColumns}{2}
+\ibglnote{A dummy note about the words in this list.}
+\ibglletter{A}
+\newcount\ibg
+\loop\ifnum\ibg<20 \advance\ibg1
+  \gl{Dummy term}{A dummy definition long enough to need a second line in the
+  glossary column.}
+\repeat
+\end{ibBackColumns}
+
+\ibBackMatterHeads{Acknowledgements}{Acknowledgements}
+\ibbackmattertitle[origin=text, toc=Acknowledgements]{Acknowledgements}
+\ibbmsub{Photo credits}
+\begin{ibcredits}
+\ibcreditentry{4}{l}{A dummy picture library}
+\ibcreditalso{r}{another library}
+\ibcreditentry{8}{}{A third source}
+\end{ibcredits}
+\ibbmsub{Artwork credits}
+\begin{ibackpar}A dummy paragraph about the artwork.\end{ibackpar}
+
+\ibBackMatterHeads{Index}{Index}
+\ibbackmattertitle[toc=Index]{Index}
+\begin{ibBackColumns}[top=196,first=75]{3}
+\ibindexstyle
+\ibixletter{A}
+\newcount\ibi
+\loop\ifnum\ibi<60 \advance\ibi1
+  \ibix{dummy entry}{12, 34}
+  \ibixsub{dummy subentry}{56--7}
+\repeat
+\ibixsee{another word}{dummy entry}
+\end{ibBackColumns}
+\end{document}

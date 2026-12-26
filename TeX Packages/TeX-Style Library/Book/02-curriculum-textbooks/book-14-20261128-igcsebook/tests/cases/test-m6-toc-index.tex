@@ -1,0 +1,177 @@
+%% test-m6-toc-index.tex -- M6 stress tests (blueprint III-M6, 5). M6-A: the contents
+%% (tests 1 and 2). The index part (tests 3 and 4) is added by M6-B.
+%% All names are made up; only the numbers of chapters per topic and the page numbers
+%% are those of the sample contents, so that its baselines can be compared.
+\documentclass{igcsebook}
+%% start a new page and give it this number
+\newcommand\at[1]{\IgmEndChapter\clearpage\setcounter{page}{#1}}
+\newcommand\maketopic[2]{\at{#1}\topic{#2}\null}
+\newcommand\makechapter[3][]{\at{#2}\chapter[#1]{#3}text.}
+\newcommand\makeinv[1]{\at{#1}\investigation text.}
+
+\begin{document}
+\frontmatter
+\tableofcontents
+\tocfront{Introduction}{v}
+\tocfront{How to use this book}{v}
+\mainmatter
+
+% ================================================================ test 1: the whole book
+\maketopic{2}{Counting}
+\makechapter{4}{Numbers and the way we name them}
+\section{se-1 A section that the contents must not list}
+\makechapter{13}{Rounding}
+\makechapter{24}{Sums, products and their order}
+\makechapter{30}{Whole numbers, parts of numbers and per cent}
+\makechapter{43}{More work with per cent}
+\makechapter{50}{Sharing in a given ratio}
+\makechapter{62}{Powers and very large numbers}
+\makechapter{73}{Saving and spending}
+\makechapter{83}{Clocks}
+\makechapter{85}{Sets and the diagrams of John Venn}
+\makeinv{96}
+
+\maketopic{100}{Letters and curves}
+\makechapter{102}{Writing and rearranging expressions in algebra}
+\makechapter{122}{Powers in algebra}
+\makechapter{126}{Equations of several kinds}
+\makechapter{147}{Regions on a grid}
+\makechapter{153}{Patterns}
+\makechapter{166}{Variation}
+\makechapter{172}{Graphs drawn from real situations}
+\makechapter{193}{Graphs of rules}
+\makechapter{219}{Gradients of curves and how to find them}
+\makechapter{239}{Machines}
+\makeinv{245}
+
+\maketopic{248}{Points on a grid}
+\makechapter{250}{Lines and their equations}
+\makeinv{277}
+
+\maketopic{280}{Shapes}
+\makechapter{282}{Names for shapes and how to construct them}
+\makechapter{293}{Shapes alike and shapes equal}
+\makechapter{310}{Mirrors}
+\makechapter{318}{Facts about angles}
+\makeinv{341}
+
+\maketopic{344}{Measuring}
+\makechapter{346}{Units}
+\makechapter{351}{Lengths round, spaces inside}
+\makeinv{386}
+
+\maketopic{390}{Triangles}
+\makechapter{392}{Directions}
+\makechapter{394}{Right triangles}
+\makechapter{418}{Triangles of any kind}
+\makeinv{436}
+
+\maketopic{438}{Arrows and moves of shapes}
+\makechapter{440}{Arrows}
+\makechapter{452}{Moving shapes}
+\makeinv{471}
+
+\maketopic{474}{Chance}
+\makechapter{476}{Chance events}
+\makechapter{488}{Two chances at once}
+\makeinv{498}
+
+\maketopic{502}{Data}
+\makechapter{504}{Averages, middle values and spread}
+\makechapter{510}{Gathering, showing and reading data}
+\makechapter{532}{Running totals}
+\makeinv{541}
+
+\at{544}\backmatter
+\tocback{Index}{544}
+
+% ================================================================ test 2: long names, 4 digits
+\mainmatter
+\setcounter{igmtopic}{0}
+\maketopic{1230}{A long topic}
+\makechapter[short={A chapter with an extremely long name that goes on and on about every
+  single thing it covers, so that it cannot possibly stand on one line of the contents and
+  not even on two, because there is far too much of it to say in that room, and then it
+  still goes on a little more}]{1234}{Long}
+\makechapter[short={A name long enough to come very close to the page number of the line}]%
+  {1240}{Close}
+
+% a block longer than a page
+\maketopic{1300}{A topic with very many chapters}
+\newcount\manyc
+\manyc=1301
+\loop
+  \at{\the\manyc}\chapter{Filler chapter on page \the\manyc}x.
+  \advance\manyc1
+\ifnum\manyc<1345 \repeat
+
+% an empty page argument means the page where the command stands
+\at{1400}\backmatter
+\null
+\tocback{Last pages}{}
+
+% ================================================================ test 3: sorting
+% the angles group in a scrambled order; it must come out as in the sample
+\at{1500}\null
+\idx{angles!in a triangle}\idx{angles!within parallel lines}\idx{angles!supplementary}
+\idx{angles!of irregular polygons}\idx{angles!at a point}\idx{angles!between a tangent and a radius}
+\idx{angles!in a semicircle}\idx{angles!sum of interior angles of a polygon}
+\idx{angles!alternate segment theorem}\idx{angles!in a quadrilateral}
+\idx{angles!between a line and a plane}\idx{angles!in the same segment of a circle}
+\idx{angles!of elevation and depression}\idx{angles!sum of exterior angles of a polygon}
+\idx{angles!at the centre of a circle}\idx{angles!in opposite segments of a circle}
+\idx{right angles}\idx{right angle--hypotenuse--side}\idx{right-angled triangles}
+\idx{acute angles}\idx{acute-angled triangles}
+\idx{2-D shapes}\idx{3-D shapes}
+\idx{$x$-axis}\idx{empty set ($\emptyset$)}\idx[sort=pi]{$\pi$ (pi)}\idx{Gauss, Carl Friedrich}
+\idx[sort=duong thang]{đường thẳng}
+\idx{cube roots}
+\at{1501}\null \idx{cube roots}\idx[range=begin]{square numbers}
+\at{1502}\null \idx[range=end]{square numbers}
+\at{1509}\null \idx{square numbers}\idx[range=begin]{teens}
+\at{1513}\null \idx[range=end]{teens}
+\idxsee{angles}{bearings}
+
+% ================================================================ test 4: a long index
+% made-up entries under every letter but J and W; some turn twice, some have sub-entries
+\ExplSyntaxOn
+% \idx writes its argument as it stands: expand the counter before the call
+\cs_new_protected:Npn \testletter #1#2
+  {
+    \int_step_inline:nn { 24 }
+      {
+        \int_compare:nNnTF { \int_mod:nn {##1} { 9 } } = { 4 }
+          { \exp_args:Ne \idx { #1 term ~ \int_to_alph:n {##1} ~ with ~ a ~ description ~ that ~ is ~
+                   long ~ enough ~ to ~ turn ~ twice ~ in ~ a ~ column } }
+          { \exp_args:Ne \idx { #1 term ~ \int_to_alph:n {##1} } }
+        \int_compare:nNnT { \int_mod:nn {##1} { 4 } } = { 0 }
+          {
+            \exp_args:Ne \idx { #1 term ~ \int_to_alph:n {##1} ! of ~ one ~ kind }
+            \exp_args:Ne \idx { #1 term ~ \int_to_alph:n {##1} ! in ~ another ~ case }
+          }
+      }
+    \exp_args:Ne \idxsee { #1 term ~ a } { another ~ term }
+  }
+\ExplSyntaxOff
+\newcount\letterpage \letterpage=1520
+\makeatletter
+\@for\L:=A,B,C,D,E,F,G,H,I,K,L,M,N,O,P,Q,R,S,T,U,V,X,Y,Z\do{%
+  \at{\the\letterpage}\null\expandafter\testletter\expandafter{\L}{}%
+  \global\advance\letterpage1 }
+\makeatother
+
+% more entries under Z, so that the last index page is partly filled
+\at{1550}\null
+\newcount\morec \morec=100
+\loop \expandafter\idx\expandafter{\expanded{Zzz extra \the\morec}}\advance\morec1
+\ifnum\morec<220 \repeat
+
+% a calibration string of the sample: width of its line
+\at{178}\null\idx{acceleration}
+\at{185}\null\idx[range=begin]{acceleration}
+\at{186}\null\idx[range=end]{acceleration}
+
+\at{1600}
+\printbookindex
+\end{document}
+

@@ -1,0 +1,19 @@
+%% LEAD-02: a label written AFTER a table names that table (body, open table, exercise, review)
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\begin{example}Before.\end{example}
+\begin{calcettable}{|c|}\hline a\\\hline\end{calcettable}\label{t:grid}
+\calcetfigure{\rule{40bp}{20bp}}{A figure}\label{f:one}
+\begin{calcetopentable}{c}\toprule b\\\bottomrule\end{calcetopentable}\label{t:open}
+\begin{calcettable}{|c|}\hline \label{t:inside}c\\\hline\end{calcettable}
+\begin{exerciseset}
+\exercise one.
+\exercise two.\begin{calcettable}{|c|c|}\hline d&e\\\hline\end{calcettable}\label{t:ex}
+\end{exerciseset}
+REFA \ref{t:grid}; \cref{t:grid}.
+
+REFB \ref{t:open}; \cref{t:open}.
+
+REFC \ref{t:inside}; \ref{f:one}; \ref{t:ex}.
+\end{document}

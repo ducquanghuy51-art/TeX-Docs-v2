@@ -1,0 +1,68 @@
+% mcs-fontprofile-free.def — hồ sơ font tự do (ADR-002; plan-001, D5).
+% Đây là font THẾ. Chỉ Times (TeX Gyre Termes) khớp metric; các họ khác khác hình chữ gốc.
+% Hệ số được khớp ở mốc M3 (tests/scripts/survey_fonts.py): cỡ theo chiều cao chữ,
+% độ giãn ngang theo bề rộng. Kiểm lại bằng tests/scripts/verify_type.py.
+\ProvidesFile{mcs-fontprofile-free.def}[2026/11/29 v0.2 mcs free font profile]
+
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+
+% Mặt chữ: \mcsDeclareFace{tên}{tên file hoặc họ}{tuỳ chọn fontspec}
+\mcsDeclareFace{serif}{texgyretermes}{Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic}
+\mcsDeclareFace{slab-bold}{RobotoSlab-Bold.otf}{}   % Apache 2.0 / OFL (gói roboto)
+\mcsDeclareFace{slab}{RobotoSlab-Regular.otf}{}
+% Chỉ cho chữ trắng trên tab (ADR-004): đậm gần bản gốc hơn Roboto Slab Bold.
+\mcsDeclareFace{slab-black}{AlphaSlabOne-Regular.otf}{}  % OFL (gói alfaslabone)
+\mcsDeclareFace{sans-heavy}{LibreFranklin-ExtraBold.otf}{}  % OFL
+\mcsDeclareFace{sans-bold}{LibreFranklin-Bold.otf}{}
+\mcsDeclareFace{sans}{LibreFranklin}{Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic}
+\mcsDeclareFace{condensed}{RobotoCondensed-Regular.otf}{}
+\mcsDeclareFace{rounded}{QTVagaRound-Bold.otf}{}    % OFL / GPL2+ (gói qualitype)
+\mcsDeclareFace{hand}{ComicNeue-Regular.otf}{}      % OFL; CHƯA khớp số đo, chờ duyệt
+
+% Kiểu chữ: \mcsDeclareType{tên}{mặt chữ}{cỡ U}{baseline U}{giãn ngang}
+\mcsDeclareType{body}{serif}{20}{24}{1}
+\mcsDeclareType{body-bold}{serif}{20}{24}{1}
+\mcsDeclareType{toc-sec}{serif}{18.97}{26.05}{1}
+\mcsDeclareType{index}{serif}{15.97}{20.04}{1}
+\mcsDeclareType{toc-ch}{slab-bold}{18.82}{26.05}{1.1}
+% Số trang trong mục lục: chữ số bản gốc hẹp hơn, khớp theo trung vị mọi số trang tr.3-4 (M4).
+\mcsDeclareType{toc-pnum}{serif}{18.97}{26.05}{0.973}
+\mcsDeclareType{toc-pnum-ch}{slab-bold}{18.82}{26.05}{1.049}
+\mcsDeclareType{hero}{slab-bold}{33.01}{39.6}{1.054}
+\mcsDeclareType{toc-tab}{slab-black}{19.88}{24}{0.992}
+\mcsDeclareType{boxtab}{slab-black}{30.35}{36.4}{0.999}
+\mcsDeclareType{extab}{slab-bold}{20.08}{24.1}{1.061}
+\mcsDeclareType{ch}{slab-bold}{49.45}{59.3}{1.089}
+\mcsDeclareType{runch}{slab}{18.61}{22}{0.938}
+\mcsDeclareType{h-sans}{sans-heavy}{22.11}{28}{1.086}
+\mcsDeclareType{sec}{sans-heavy}{27.62}{27.5}{1.077}
+\mcsDeclareType{minor}{sans-heavy}{18.12}{21.7}{0.997}
+\mcsDeclareType{panel-h}{sans-heavy}{21.85}{26.2}{1.029}
+\mcsDeclareType{boxsans}{sans}{18.23}{24}{1.041}
+\mcsDeclareType{call}{sans}{16.51}{22}{1.045}
+\mcsDeclareType{sign}{sans-bold}{18.03}{21.6}{1.026}
+\mcsDeclareType{call-label}{sans-bold}{16.51}{22}{1.045}
+\mcsDeclareType{folio}{sans-bold}{20.35}{22}{0.927}
+\mcsDeclareType{table-sm}{condensed}{14.94}{22}{0.998}
+\mcsDeclareType{table}{condensed}{17.48}{24}{0.985}
+\mcsDeclareType{ch-badge}{rounded}{60}{60}{1}  % số chương trong hình giữ chỗ
+\mcsDeclareType{calltitle}{rounded}{25.9}{31.1}{1.008}
+
+% Chữ thân của trang giới thiệu: cùng cỡ và cùng nhịp với thân chương (VR-BODY).
+\mcsDeclareType{body-intro}{serif}{20}{24}{1}
+% Nhãn đầu mục CMP-15: trong bản mẫu hẹp hơn Times Bold ≈3,7% (trung vị 13 nhãn của tr.5, M5);
+% nhãn "A note from the author:" thì không (body-bold).
+\mcsDeclareType{runin}{serif}{20}{24}{0.963}
+
+% Chưa có mẫu đủ để khớp (giá trị tạm, chưa kiểm chứng):
+\mcsDeclareType{qnum}{sans-bold}{18}{22}{1}       % số trong hộp CMP-16, chữ số cao ≈13U
+\mcsDeclareType{q-number}{sans-heavy}{18}{24}{1}  % TYP-NUM, đối chiếu trên tr.33
+\mcsDeclareType{q-label}{sans-bold}{18}{24}{1}    % TYP-SUB
+\mcsDeclareType{runch-num}{sans-bold}{19}{22}{1}  % số chương trên tab chạy
+\mcsDeclareType{hand}{hand}{18}{20}{1}            % bóng thoại
+\mcsDeclareType{hand-sm}{hand}{15}{15.6}{1}       % bóng thoại chữ nhỏ (tr.15)
+
+\endinput

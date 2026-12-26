@@ -1,0 +1,45 @@
+% Hành vi các hộp và hình của mốc M7, dùng nội dung tự viết.
+% Kiểm tự động bằng tests/scripts/verify_boxes.py. Toạ độ ghi chú là đơn vị U.
+\documentclass{mcs}
+\begin{document}
+\mcsTheme{ch1}
+\mcsRunningChapter{3}{Sample}
+\setcounter{page}{9}\pagestyle{mcs-chapter}
+\mcsColumns{%
+  HHH                                       % baseline 116
+  \begin{mcscallout}{tech}                  % đỉnh tab 124
+    HHH\par                                 % +65
+    \mcsurl{HHH}                            % +65 +22 +6
+  \end{mcscallout}
+  \mcsAdjust{16}
+  \begin{mcscallout}{invest}
+    \mcsboxpart{a}{HHH\\HHH}
+    \mcsboxpart{b}{HHH}
+  \end{mcscallout}
+  \mcsAdjust{16}
+  HHH \mcskey{5} HHH                        % phím không làm giãn dòng
+  \par\mcsAdjust{0}
+  HHH
+}{%
+  HHH
+  \begin{mcsclipping}
+    HHH HHH
+  \end{mcsclipping}
+  \mcsAdjust{90}
+  \hbox{\kern60\mcsU\mcsaxistable{HH\\HH}{HH\\HH}{0/0/1,1/0/4,0/1/2,1/1/5}}
+  \mcsAdjust{190}
+  \hbox{\kern30\mcsU\mcsnumberline{36}{1,2,3,4,5,6,7,8,9,10,11}{\mcsjump{7}{2}{34}{H}\mcsjump{2}{6}{-56}{H}}}
+  \mcsAdjust{120}
+  \hbox{\mcscellgrid{3}{3}{40}{mcs-col-13}}
+  \mcsAdjust{60}
+  \hbox{\mcsnote{HHH}}
+}
+\mcsbubble{600}{1250}{760}{1300}{660}{1330}{HHH\\HHH}
+\clearpage
+% hộp rộng cả khối chữ: tab giữ nguyên bề rộng
+\begin{mcscallout}[full]{activity}
+  HHH
+  \mcsboxhead{HHH}
+  \mcsboxpart{1}{HHH}
+\end{mcscallout}
+\end{document}

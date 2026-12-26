@@ -1,0 +1,9 @@
+%! expect-error: Degenerate construction
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo]{vnolympiad}
+\begin{document}
+\olympsection{Suy biến: lỗi}
+\GeoPoint{id=P,pos={0,0}}\GeoPoint{id=Q,pos={1,1}}\GeoPoint{id=R2,pos={3,3}}
+\GeoCircumcenterFromPoints{OO}{P,Q,R2}
+\olympgeocheck{OO}{tâm ngoại tiếp của PQR}
+\end{document}

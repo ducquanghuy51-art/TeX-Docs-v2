@@ -1,0 +1,37 @@
+\olympmonograph{3}{Bất đẳng thức Cauchy--Schwarz}{Nguyễn Văn A -- THPT Chuyên}{Đại số}{Tóm tắt ngắn của chuyên đề để kiểm thử bố cục khung tóm tắt, gồm hai ba dòng chữ tiếng Việt có dấu.}
+\olympsection{Kiến thức nền tảng}
+\olympsubsection{Định nghĩa và định lý}
+\begin{dinhnghia}[Hàm lồi] Hàm $f$ gọi là \emph{lồi} nếu $f(\tfrac{x+y}{2})\le \tfrac{f(x)+f(y)}{2}$. \end{dinhnghia}
+\begin{dinhly}[Cauchy--Schwarz] Với mọi số thực $a_i,b_i$ ta có $\bigl(\sum a_ib_i\bigr)^2\le \sum a_i^2\sum b_i^2$. \end{dinhly}
+\begin{chungminh} Xét tam thức bậc hai $\sum (a_i x-b_i)^2\ge 0$. \end{chungminh}
+\begin{olympproblem}[mohs=25,tag={Đại số}]{IMO 2001 Problem 2}
+Cho $a,b,c>0$. Chứng minh $\dfrac{a}{\sqrt{a^2+8bc}}+\dfrac{b}{\sqrt{b^2+8ca}}+\dfrac{c}{\sqrt{c^2+8ab}}\ge 1$.
+\end{olympproblem}
+\begin{motivation}
+\walkstep{1}{Nhận diện dạng}
+Bất đẳng thức thuần nhất, đối xứng.
+\walkstep{2}{Chọn kỹ thuật}
+Dùng Hölder.
+\end{motivation}
+\begin{keyestimate}{Hölder}
+$\bigl(\sum \frac{a}{\sqrt{x}}\bigr)^2\bigl(\sum a x\bigr)\ge (\sum a)^3$.
+\end{keyestimate}
+\begin{construction}{Đạt giá trị nhỏ nhất}
+\conbound{$\ge 1$}
+Chứng minh chặn dưới bằng Hölder.
+\conattain{$a=b=c$}
+Dấu bằng đạt khi ba biến bằng nhau.
+\conconclude{Giá trị nhỏ nhất là $1$.}
+\end{construction}
+\begin{postmortem}
+Bài toán xuất hiện tại IMO 2001; lời giải gốc dùng đánh giá tiếp tuyến.
+\end{postmortem}
+\begin{techniqueatlas}{Bất đẳng thức}
+\atlasrow{Tổng các căn thức}{Hölder}{Nâng luỹ thừa}
+\atlasrow{Tích bằng hằng số}{AM--GM}{Chuẩn hoá}
+\end{techniqueatlas}
+\olympexercises
+\begin{olympex}[level=1,source={Vòng Tỉnh}] Chứng minh $a^2+b^2\ge 2ab$. \end{olympex}
+\begin{olympex}[level=2,source={VMO}] Cho $x+y=1$. Tìm $\min x^2+y^2$. \end{olympex}
+\begin{olympex}[level=3,source={TST}] Chứng minh $\sum a^3\ge 3abc$ với $a,b,c\ge0$. \end{olympex}
+\begin{olympex}[level=4,source={IMO}] Cho $n\ge2$. Chứng minh bất đẳng thức Cauchy. \end{olympex}

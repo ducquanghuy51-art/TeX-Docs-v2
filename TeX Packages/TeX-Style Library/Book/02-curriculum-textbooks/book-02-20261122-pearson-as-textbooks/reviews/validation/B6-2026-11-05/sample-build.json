@@ -1,0 +1,11 @@
+{
+  "stable": true,
+  "passes": [
+    {
+      "pass": 1,
+      "exit_code": 0,
+      "aux_sha256": "f2be9ef77f2b9ec3badba536598d6dfcaf5fd68d2a02e48f1047428062d49900",
+      "stable": true
+    }
+  ]
+}

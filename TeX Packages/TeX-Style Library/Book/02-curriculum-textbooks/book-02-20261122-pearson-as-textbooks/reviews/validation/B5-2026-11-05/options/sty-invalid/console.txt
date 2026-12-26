@@ -1,0 +1,27 @@
+This is LuaHBTeX, Version 1.22.0 (TeX Live 2025) 
+ restricted system commands enabled.
+(./validation/B5-2026-11-05/options/sty-invalid/driver.tex
+LaTeX2e <2025-06-01> patch level 1
+L3 programming layer <2025-09-02>
+ (c:/texlive/2025/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2025/01/22 v1.4n Standard LaTeX document class
+(c:/texlive/2025/texmf-dist/tex/latex/base/bk10.clo)) (./pearson-cp1.sty
+(c:/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(c:/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty)
+(c:/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(c:/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty))
+
+! Package pearson-cp1 Error: Unsupported fontsize 13.
+
+See the pearson-cp1 package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.36 }
+      
+ 377 words of node memory still in use:
+   2 hlist, 1 rule, 1 dir, 3 kern, 1 glyph, 3 attribute, 48 glue_spec, 3 attrib
+ute_list, 1 if_stack, 1 write nodes
+   avail lists: 2:10,3:2,4:1,5:1,7:2,9:3
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on check.log.

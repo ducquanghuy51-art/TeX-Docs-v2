@@ -1,0 +1,10 @@
+%EXPECT: BBT-LIST
+%FLAGS: noerror
+%% asym o dau mut / thieu gia tri cho moc asym: canh bao, khong ve (strict=false)
+\documentclass{article}
+\usepackage[strict=false]{vnsolmanual}
+\begin{document}
+\smheader{101}{Test}{x}{}
+\smbbt[asym={2}]{$-\infty$,$1$,$+\infty$}{-,-}{$2$,$-\infty$,$2$}
+\smbbt[asym={1}]{$-\infty$,$1$,$+\infty$}{-,-}{$2$,$2$,$-\infty$,$2$}
+\end{document}

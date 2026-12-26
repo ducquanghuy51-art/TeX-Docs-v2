@@ -1,0 +1,16 @@
+%! expect-warning: Degenerate construction
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo,geo-degenerate=warn]{vnolympiad}
+\input{assert.tex}
+\begin{document}
+\olympsection{Macro cũ với ba điểm thẳng hàng: cảnh báo, không có điểm (0,0) ngầm}
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);\coordinate (B) at (1,1);\coordinate (C) at (3,3);
+  \olympcircumcenter{O}{A}{B}{C}
+  % điểm O KHÔNG được tạo (không xuất (0,0)); \olymppoint{O} sẽ báo lỗi TikZ, nên ta kiểm bằng \pgfutil@ifundefined
+  \makeatletter
+  \pgfutil@ifundefined{pgf@sh@ns@O}{}{\errmessage{ASSERT-FAIL: O duoc tao du suy bien}}
+  \makeatother
+\end{tikzpicture}
+Tài liệu vẫn biên dịch.
+\end{document}

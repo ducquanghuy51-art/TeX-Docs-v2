@@ -1,0 +1,160 @@
+{
+  "components": {
+    "page_count": 9,
+    "same_page_count": true,
+    "pages": [
+      {
+        "page": 1,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 2,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 3,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 4,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 5,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 6,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 7,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 8,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 9,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      }
+    ]
+  },
+  "pagination": {
+    "page_count": 20,
+    "same_page_count": true,
+    "pages": [
+      {
+        "page": 1,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 2,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 3,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 4,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 5,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 6,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 7,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 8,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 9,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 10,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 11,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 12,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 13,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 14,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 15,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 16,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 17,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 18,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 19,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      },
+      {
+        "page": 20,
+        "same_text": true,
+        "same_pixels_144dpi": true
+      }
+    ]
+  },
+  "palette_blocks_synchronized": true
+}

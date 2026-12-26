@@ -1,0 +1,102 @@
+%% igcse-body.sty -- GEO-08, CMP-11 (doan than), CMP-20 (run-in), CMP-19
+%% (khoi ghi cong), tieu de mo dau phan.
+%% Gia dinh: \igcPartTitle, khoi toan khung va acknowledgements dat o day vi M3
+%% khong tao igcse-frontmatter.sty; M4 co the chuyen sang file do.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{igcse-body}[2026-11-27 v0.1 IGCSE body text (M3)]
+
+\RequirePackage{igcse-tokens}
+\RequirePackage{igcse-colors}
+\RequirePackage{igcse-fonts}
+\RequirePackage{igcse-geometry}
+
+% ---------------- CMP-11: canh trai, khong gach noi (BR-26) ----------------
+% rightskip co dan HUU HAN (khong phai fil): TeX uu tien lap day dong nhu mau
+\newcommand\igc@ragged{%
+  \rightskip=\z@ \@plus \igcDim{body.rag}\relax
+  \leftskip=\z@skip
+  \parfillskip=\z@ \@plus 1fil\relax
+  \pretolerance=\@M \tolerance=\@M
+  \hyphenpenalty=\@M \exhyphenpenalty=\@M
+  \emergencystretch=\z@}
+\AddToHook{begindocument}[igcse/body]{\igc@ragged\color{COL01}}
+\setlength\parindent{0bp}
+\setlength\lineskiplimit{-\maxdimen}% nhip 12 khong doi du co glyph cao
+
+% parskip theo ngu canh: 6.0 (front) / 5.67 (trong chuong)
+\newcommand\igcBodyMode[1]{%
+  \ifstrequal{#1}{front}
+    {\global\parskip=\igcDim{parskip.front}\relax}
+    {\global\parskip=\igcDim{parskip.body}\relax}}
+\def\igc@contexthook#1{\igcBodyMode{#1}}
+\igcBodyMode{front}
+
+% khoang 24.0 sau khoi co dem (3A 1.5a): goi giua hai doan
+\newcommand\igcParPad{%
+  \par\vskip\dimexpr\igcDim{par.pad}-\igcDim{base}-\parskip-\parskip\relax
+  \vskip\parskip}
+% ngat dong cuong buc, khong gach noi
+\newcommand\igcbr{\unskip\newline}
+
+% ---------------- CMP-20: run-in ----------------
+% "Hints: ..." -- dam + dau hai cham thuong. Neu bat dau doan moi sau mot doan
+% dan, khoang cach la 14.83 (thay parskip bang 2.83).
+\newcommand\runin[1]{%
+  \ifvmode
+    \ifdim\prevdepth>-\@m\p@ % khac ignore_depth: truoc do da co dong chu
+      \vskip\dimexpr\igcDim{add.mm}-\parskip\relax
+    \fi
+  \fi
+  \leavevmode{\bfseries #1}: \ignorespaces}
+\newcommand\keyword[1]{{\bfseries\color{COL25}#1}}
+
+% ---------------- tieu de mo dau phan (CMP-03, mot phan) ----------------
+% Dat sau \clearpage. Baseline tieu de 120.89; dong chu dau 147.39.
+% Ban sao *: toan khung (Acknowledgements).
+\newcommand\igc@fullshift{%
+  \dimexpr\igcDim{main.x.\igcPageSide}
+    -\igcDim{sidebar.x.\igcPageSide}\relax}
+\NewDocumentCommand\igcPartTitle{sm}{%
+  \par
+  \begingroup
+  \parskip=\z@
+  \noindent
+  \IfBooleanT{#1}{\kern-\igc@fullshift}%
+  \smash{\lower\dimexpr\igcDim{fm.title.base}-\igcDim{fm.vii.base}\relax
+    \hbox{\color{COL01}\igcTypTTL #2}}%
+  \par
+  \nointerlineskip
+  % dong ke tiep: baseline = fm.text.base
+  \vskip\dimexpr\igcDim{fm.text.base}-\igcDim{fm.vii.base}
+    -\igcDim{text.topskip}\relax
+  \hbox{\vrule\@width\z@\@height\igcDim{text.topskip}}%
+  \kern-\igcDim{base}%
+  \prevdepth=\z@
+  \endgroup
+  \@nobreaktrue
+  \vskip-\parskip}
+
+% khoi chu rong toan khung 535.74 tren trang co cot le
+\newenvironment{igcfullwidth}
+  {\par\advance\leftskip-\igc@fullshift\relax}
+  {\par}
+
+% ---------------- CMP-19: acknowledgements ----------------
+% du lieu: \igcAckLead{...} \igcAckNote{...} \igcCredit{nhan}{nguon} ...
+\newcommand\igcAckLead[1]{{\bfseries #1\par}}
+\newcommand\igcAckNote[1]{#1\par}
+\newif\ifigc@firstcredit
+\newcommand\igcCredit[2]{%
+  \ifigc@firstcredit\global\igc@firstcreditfalse\else; \fi
+  \ifblank{#1}{}{#1 }#2\ignorespaces}
+\newenvironment{igccredits}
+  {\par\vskip\dimexpr\igcDim{ack.credits.gap}-\igcDim{base}-\parskip\relax
+   \global\igc@firstcredittrue}
+  {\par}
+% ack.fit: dung sai lam tron de dong sat mep khung ngat dung nhu mau
+\newenvironment{acknowledgements}
+  {\clearpage\igcPartTitle*{Acknowledgements}\begin{igcfullwidth}%
+   \advance\rightskip-\igcDim{ack.fit}\relax}
+  {\end{igcfullwidth}}
+
+\endinput

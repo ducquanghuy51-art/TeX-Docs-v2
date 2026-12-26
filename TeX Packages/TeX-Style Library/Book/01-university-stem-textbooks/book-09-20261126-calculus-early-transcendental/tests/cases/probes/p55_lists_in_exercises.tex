@@ -1,0 +1,15 @@
+%% BUG-24: lists inside the blocks of exercises, and the text after them
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+BODYBEFORE text of the book.
+\begin{itemize}\item BODYITEM a list in the body text\end{itemize}
+\begin{exerciseset}
+\exercise LEADTEXT of the first exercise, which is long enough to run on to a second line of its column.
+\begin{itemize}\item ITEMA\item ITEMB with words enough to run on to a second line of the column here\end{itemize}
+AFTERLIST the text of the same exercise goes on after the list and is long enough to need a second line too.
+\exercise NEXTEX next.
+\begin{enumerate}\item ENUMA\item ENUMB\begin{itemize}\item NESTED\end{itemize}\end{enumerate}
+\exercise LASTEX last.
+\end{exerciseset}
+\end{document}

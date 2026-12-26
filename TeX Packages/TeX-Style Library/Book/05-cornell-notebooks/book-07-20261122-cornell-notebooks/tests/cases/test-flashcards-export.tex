@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[export-anki=true]{cornellnote}
+
+\begin{document}
+
+\CornellChapterDivider{number=1, short-title={Giải tích}, title={Đạo hàm \& Tích phân}, subtitle={Flashcards ôn tập}}
+\CornellHeader{Giải tích}{Đạo hàm và Cực trị}
+
+\CueFlashcard[tag=daoham, id=fc01]{Đạo hàm của $\sin x$ là gì?}{$(\sin x)' = \cos x$}
+\CueFlashcard[tag=daoham]{Đạo hàm của $\cos x$ là gì?}{$(\cos x)' = -\sin x$}
+\CueFlashcard[tag=daoham]{Đạo hàm của $e^x$ là gì?}{$(e^x)' = e^x$}
+\CueFlashcard[tag=daoham]{Đạo hàm của $\ln x$ là gì?}{$(\ln x)' = \dfrac{1}{x}$ ($x>0$)}
+\CueFlashcard[tag=cuctri]{Điều kiện cần để hàm khả vi đạt cực trị tại $x_0$?}{$f'(x_0) = 0$}
+\CueFlashcard[tag=tiemcan]{Tiệm cận ngang của $y = \dfrac{ax+b}{cx+d}$?}{$y = \dfrac{a}{c}$ ($c \neq 0$)}
+
+\CornellChapterDivider{number=2, short-title={Oxyz}, title={Hình học Oxyz}, subtitle={Flashcards không gian}}
+\CornellHeader{Hình học Oxyz}{Mặt phẳng và Mặt cầu}
+
+\CueFlashcard[tag=oxyz]{Vectơ pháp tuyến của $(P): Ax+By+Cz+D=0$?}{$\vec{n} = (A; B; C)$}
+\CueFlashcard[tag=oxyz]{Bán kính mặt cầu $x^2+y^2+z^2-2ax-2by-2cz+d=0$?}{$R = \sqrt{a^2+b^2+c^2-d}$}
+\CueFlashcard{Tích vô hướng $\vec{a}\cdot\vec{b} = 0$ khi nào?}{Khi $\vec{a} \perp \vec{b}$}
+\CueFlashcard[tag=khoangcach]{Khoảng cách từ $O(0;0;0)$ đến $(P): Ax+By+Cz+D=0$?}{$d = \dfrac{|D|}{\sqrt{A^2+B^2+C^2}}$}
+
+\CornellPrintFlashcards[layout=duplex]
+
+\CornellPrintFlashcards[chapter=current, layout=foldable]
+
+\end{document}

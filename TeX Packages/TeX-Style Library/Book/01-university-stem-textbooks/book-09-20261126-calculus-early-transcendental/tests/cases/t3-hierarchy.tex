@@ -1,0 +1,20 @@
+\documentclass{calcet}
+\usepackage{lipsum}
+\begin{document}
+\mainmatter
+\chaptersummary{Short summary of three lines is expected here so that the yellow box is measured with the stated formula and the text wraps over exactly three lines of the column width.}
+\chapter{Hierarchy Test}
+\section{A Section Whose Title Is Deliberately Long Enough To Wrap Onto A Second Line Of The Heading}
+\lipsum[1]
+\runin{Run-in Head}\lipsum[2]
+\begin{itemize}\item First bullet\item Second bullet with a longer text that wraps onto a second line to check the hanging indent of the list label\end{itemize}
+\calcetbulletrow{Left cell}{Right cell}
+\subsection{Mid-page Subsection}
+\lipsum[3]
+\section{Second Section}
+\lipsum[4-6]
+\subsection{Subsection near page end}
+\lipsum[7-9]
+\subsection{Another subsection}
+\lipsum[10-14]
+\end{document}

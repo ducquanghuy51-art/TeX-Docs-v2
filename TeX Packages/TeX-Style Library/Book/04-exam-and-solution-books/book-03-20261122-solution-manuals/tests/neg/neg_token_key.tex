@@ -1,0 +1,8 @@
+%EXPECT: TOKEN-KEY
+%% \smsettoken voi ten token khong ton tai
+\documentclass{article}
+\usepackage{vnsolmanual}
+\smsettoken{R@xx}{8pt}
+\begin{document}
+\smheader{101}{A}{x}{}
+\end{document}

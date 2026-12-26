@@ -1,0 +1,88 @@
+% !TEX program = lualatex
+\documentclass[11pt,twoside,openright]{book}
+\usepackage[theme=navy,paper=17x24,binding=6mm]{olympiadbook}
+
+\booktitle{Tuyển tập Đề thi\\Olympic \& Học sinh giỏi}
+\booksubtitle{Showcase tổng hợp olympiadbook}
+\bookpublisher{Nhà xuất bản minh họa}
+\settopicorder{Đại số, Số học, Hình học, Tổ hợp}
+
+\begin{document}
+\frontmatter
+\makecover
+\maketitlepage
+\tableofcontents
+
+\mainmatter
+\part{Đề thi}
+
+\begin{examset}[nam=2025, kythi={Đề minh họa}, thoigian={180 phút}, tongdiem={14 điểm},
+  nguon={Showcase}, mota={Hai bài toán bất đẳng thức và số học tiêu biểu.}]%
+  {Đề thi chọn đội tuyển}
+
+\begin{problem}[diem=7, dokho=2, chuyende={Đại số}, nguon={Bất đẳng thức Nesbitt}]
+Cho $a,b,c$ là các số thực dương. Chứng minh rằng
+\[
+\frac{a}{b+c}+\frac{b}{c+a}+\frac{c}{a+b}\ \ge\ \frac{3}{2}.
+\]
+\begin{hint}
+Viết $\dfrac{a}{b+c}=\dfrac{a^2}{a(b+c)}$ rồi áp dụng bất đẳng thức Cauchy--Schwarz.
+\end{hint}
+\begin{solution}[Cách 1]
+\begin{lemma}[Cauchy--Schwarz dạng Engel]
+Với $a_i, x_i > 0$ ta có $\sum_{i=1}^n \dfrac{a_i^2}{x_i} \ge \dfrac{(\sum_{i=1}^n a_i)^2}{\sum_{i=1}^n x_i}$.
+\end{lemma}
+Áp dụng Bổ đề~\thelemma\ với $(a,b,c)$ và $(a(b+c), b(c+a), c(a+b))$:
+\[
+\sum_{\mathrm{cyc}} \frac{a}{b+c} \ge \frac{(a+b+c)^2}{2(ab+bc+ca)} \ge \frac{3}{2}.\score{7.0}
+\]
+\end{solution}
+\end{problem}
+
+\begin{problem}[diem=7, dokho=3, chuyende={Số học}, nguon={Showcase}]
+Tìm tất cả các số nguyên dương $n$ sao cho $2^n + 1$ chia hết cho $3$.
+\begin{hint}
+Xét $2^n \equiv (-1)^n \pmod{3}$.
+\end{hint}
+\begin{solution}
+Ta có $2^n + 1 \equiv (-1)^n + 1 \pmod{3}$. Do đó $3 \mid (2^n + 1)$ khi và chỉ khi $n$ là số nguyên dương lẻ.\score{7.0}
+\end{solution}
+\end{problem}
+
+\end{examset}
+
+\begin{examset}[nam=2025, kythi={Đề minh họa số 2}, thoigian={180 phút}, tongdiem={14 điểm},
+  nguon={Showcase}, mota={Hai bài toán hình học và tổ hợp rèn luyện tư duy Olympic.}]%
+  {Đề thi chọn đội tuyển -- Ngày thứ hai}
+
+\begin{problem}[diem=7, dokho=2, chuyende={Hình học}, nguon={Showcase}]
+Cho tam giác nhọn $ABC$ nội tiếp đường tròn $(O)$ có trực tâm $H$. Chứng minh rằng $\overrightarrow{OH} = \overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC}$.
+\begin{hint}
+Gọi $D$ là điểm đối xứng của $A$ qua $O$, chứng minh $BHCD$ là hình bình hành.
+\end{hint}
+\begin{solution}
+Kẻ đường kính $AD$ của $(O)$. Vì $BD \perp AB$ và $CH \perp AB$ nên $BD \parallel CH$. Tương tự $CD \parallel BH$, suy ra $BHCD$ là hình bình hành. Khi đó $\overrightarrow{HB} + \overrightarrow{HC} = \overrightarrow{HD} = 2\overrightarrow{HO}$, dẫn tới $\overrightarrow{OH} = \overrightarrow{OA} + \overrightarrow{OB} + \overrightarrow{OC}$.\score{7.0}
+\end{solution}
+\end{problem}
+
+\begin{problem}[diem=7, dokho=3, chuyende={Tổ hợp}, nguon={Showcase}]
+Trong một giải đấu có $n \ge 2$ đội thi đấu vòng tròn một lượt. Chứng minh rằng luôn tồn tại ít nhất hai đội có cùng số trận thắng.
+\begin{hint}
+Áp dụng nguyên lý Dirichlet cho tập các giá trị có thể của số trận thắng.
+\end{hint}
+\begin{solution}
+Mỗi đội có số trận thắng thuộc $\{0, 1, \dots, n-1\}$. Không thể đồng thời có một đội thắng $0$ trận và một đội thắng $n-1$ trận, nên chỉ có tối đa $n-1$ giá trị khả dĩ cho $n$ đội. Theo nguyên lý Dirichlet, có ít nhất hai đội cùng số trận thắng.\score{7.0}
+\end{solution}
+\end{problem}
+
+\end{examset}
+
+\OBifanswers{%
+\part{Hướng dẫn và Lời giải}
+\printallanswers
+}{}
+
+\backmatter
+\printexamstats
+\printtopicindex
+\end{document}

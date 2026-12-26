@@ -1,0 +1,23 @@
+% Sinh tu tests/gen_boxes.py -- khong sua tay
+\documentclass{ib-physics}
+\input{rhythm-body}
+\begin{document}
+\setcounter{page}{2}\thispagestyle{empty}
+\ibSetChapterColors{1}\setcounter{chapter}{1}
+\ibType{BODY}\ibRagged
+\noindent Units in text: \unit{\metre\per\second}, \unit{\kilogram\metre\per\second\squared},
+\unit{\joule\per\kilogram\per\kelvin}, \qty{19}{\newton\per\centi\metre},
+\qty{14}{\percent}, \qty{22}{\degreeCelsius}, \num{299792458}, \num{50000}, \num{1960},
+\qty{2.00}{\ampere} $\pm$ \qty{0.02}{\ampere}, \qty[uncertainty-mode=separate]{19(9)}{\newton}.\par
+\noindent Inline: $E=mc^2$, $v=u+at$, $\Delta Q=mc\Delta T$, $\theta$, $\lambda$, $\mu$, $\pi$,
+$\ibvec{A}_{\symup{H}}=\ibvec{A}\cos\theta$, $\sqrt{2gh}$, $\frac{1}{2}mv^2$.\par
+\ibEq{s=ut+\frac{1}{2}at^2}
+\ibEq{T=2\pi\sqrt{\frac{l}{g}}}
+\noindent Standard amsmath display:
+\[ \sum_{i=1}^{n} F_i = \frac{\Delta p}{\Delta t} \]
+\noindent after the display.\par
+\begin{ibQuestions}\item In a box: \qty{3.87}{\kilogram}, \qty{456}{\joule\per\kilogram\per\kelvin},
+$E=mc^2$, $\Delta T=\frac{Q}{mc}$, $\theta=$ \ang{31}, \num{170000}.\end{ibQuestions}
+\noindent Back in the body: $E=mc^2$, \qty{456}{\joule\per\kilogram\per\kelvin}.
+\null
+\end{document}

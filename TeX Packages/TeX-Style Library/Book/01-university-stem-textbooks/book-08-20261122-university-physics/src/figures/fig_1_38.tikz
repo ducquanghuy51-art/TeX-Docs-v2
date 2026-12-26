@@ -1,0 +1,13 @@
+% Figure 1.38 — crimson force vectors with a 70.0 deg angle to the horizontal. Width 54 mm.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \useasboundingbox (0,0) rectangle (54,40);
+  \draw[axis] (4,8) -- (50,8) node[right] {\PTSetSizeTikz $x$};
+  \draw[axis] (8,2) -- (8,38) node[above] {\PTSetSizeTikz $y$};
+  \draw[refdash] (8,8) -- (50,8);
+  \draw[vred] (8,8) -- ($(8,8)+(70:28mm)$);       % F1 at 70 deg
+  \draw[vred] (8,8) -- ($(8,8)+(0:22mm)$);        % F2 horizontal
+  \draw[angarc] ($(8,8)+(0:10mm)$) arc (0:70:10mm);
+  \node[labelsans] at ($(8,8)+(35:13mm)$) {\PTSetSizeTikz $70.0^\circ$};
+  \node[labelsans, anchor=west] at ($(8,8)+(70:29mm)$) {\PTSetSizeTikz $\vec F_1$};
+  \node[labelsans, anchor=north] at ($(8,8)+(0:23mm)$) {\PTSetSizeTikz $\vec F_2$};
+\end{tikzpicture}%

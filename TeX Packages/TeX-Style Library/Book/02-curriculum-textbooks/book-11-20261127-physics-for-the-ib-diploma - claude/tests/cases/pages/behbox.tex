@@ -1,0 +1,64 @@
+% Kiem HANH VI cac hop (Giai doan 5): co gian, bo dem, tham chieu, thut dong, ngat trang.
+\documentclass{ib-physics}
+\begin{document}
+\ibSetChapterColors{1}\setcounter{chapter}{1}\ibType{BODY}\ibRagged
+
+% ---- co gian: chieu cao hop tang dung (n-1) x leading ----
+\newsavebox\bx
+\newcommand\BxW{Hold the line here.}
+\newcommand\five{\BxW\newline\BxW\newline\BxW\newline\BxW\newline\BxW}
+\newcommand\measure[2]{\setbox\bx=\vbox{\hsize=\textwidth \linewidth=\textwidth #2}%
+  \typeout{HEIGHT #1 \the\dimexpr\ht\bx+\dp\bx\relax}}
+\measure{q1}{\begin{ibQuestions}\item \BxW\end{ibQuestions}}
+\measure{q5}{\begin{ibQuestions}\item \five\end{ibQuestions}}
+\measure{we1}{\begin{ibExample}\BxW\begin{ibSolution}\BxW\end{ibSolution}\end{ibExample}}
+\measure{we5}{\begin{ibExample}\BxW\begin{ibSolution}\five\end{ibSolution}\end{ibExample}}
+\measure{weq5}{\begin{ibExample}\five\end{ibExample}}
+\measure{weq1}{\begin{ibExample}\BxW\end{ibExample}}
+\measure{tok1}{\begin{ibToK}{T}\ibToKLead{L}\BxW\end{ibToK}}
+\measure{tok5}{\begin{ibToK}{T}\ibToKLead{L}\five\end{ibToK}}
+\measure{panel1}{\begin{ibPanel}{Label}{T}\BxW\end{ibPanel}}
+\measure{panel5}{\begin{ibPanel}{Label}{T}\five\end{ibPanel}}
+\measure{band1}{\begin{ibBandBox}\BxW\end{ibBandBox}}
+\measure{band5}{\begin{ibBandBox}\five\end{ibBandBox}}
+\typeout{LEADS \the\ibBoxLead\space\the\ibLead}
+\setcounter{ibq}{0}\setcounter{ibexample}{0}
+
+% ---- bo dem: noi tiep qua cac hop, dat lai theo chuong ----
+\begin{ibQuestions}\item MARKQA\label{q:a}\item MARKQB\end{ibQuestions}
+\begin{ibExample}MARKWA\label{we:a}\end{ibExample}
+Plain paragraph after a box.
+
+\begin{ibQuestions}\item MARKQC\label{q:c}\end{ibQuestions}
+\begin{ibPanel}{Label}{Title}\begin{ibpanelq}\item MARKPA\end{ibpanelq}\end{ibPanel}
+\begin{ibPanel}{Label}{Title}\begin{ibpanelq}\item MARKPB\label{p:b}\end{ibpanelq}\end{ibPanel}
+\noindent REFS q:a=\ref{q:a} q:c=\ref{q:c} we:a=\ref{we:a} p:b=\ref{p:b}
+
+\stepcounter{chapter}
+\begin{ibQuestions}\item MARKQD\label{q:d}\end{ibQuestions}
+\begin{ibExample}MARKWB\label{we:b}\end{ibExample}
+\noindent REFS q:d=\ref{q:d} we:b=\ref{we:b}
+
+% ---- nhan so rong: 8..11 phai canh phai ----
+\setcounter{ibq}{7}
+\begin{ibQuestions}\item WIDEA\item WIDEB\item WIDEC\item WIDED\end{ibQuestions}
+
+% ---- ngat trang: hop cau hoi va hop chuyen de dai ----
+\clearpage
+\newcount\k
+\newcommand\manyitems[2]{\k=0 \loop\ifnum\k<#2 \advance\k1
+  \item #1\the\k. \BxW\newline\BxW\newline\BxW\repeat}
+\begin{ibQuestions}\manyitems{LONGQ}{30}\end{ibQuestions}
+AFTERLONGQ
+
+\clearpage
+\newcommand\manypars[2]{\k=0 \loop\ifnum\k<#2 \advance\k1
+  #1\the\k. \BxW\newline\BxW\newline\BxW\par\repeat}
+\begin{ibPanel}{Label}{Long panel}\manypars{LONGP}{28}\end{ibPanel}
+AFTERLONGP
+
+% ---- hop KHONG ngat (WE) khong vua phan con lai thi sang trang ----
+\clearpage
+FILLSTART\par\vskip 0.8\textheight
+\begin{ibExample}MOVEDWE \five\newline\five\newline\five\newline\five\end{ibExample}
+\end{document}

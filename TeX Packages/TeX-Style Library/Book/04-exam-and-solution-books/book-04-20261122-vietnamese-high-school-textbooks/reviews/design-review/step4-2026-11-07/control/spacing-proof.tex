@@ -1,0 +1,31 @@
+% !TeX program = xelatex
+\documentclass[11pt,oneside]{book}
+\usepackage{vnthptbook}
+\SetBookTitle{Spacing proof}
+\vnthptomrfalse\vnthptscorecardfalse
+\begin{document}
+\guidance{G-BODY. The explanation belongs to the heading above.\par
+G-NEXT. Later paragraphs keep the chosen paragraph spacing.}
+\remarkbox{R-BODY. The explanation belongs to the heading above.}
+\pitfall{P-BODY. The explanation belongs to the heading above.}
+\casio{C-BODY. The explanation belongs to the heading above.}
+\noindent PAR-A. A single line of body text.\par
+\noindent PAR-B. A single line of body text.\par
+\noindent FORMULA-BEFORE. The displayed equation follows.
+\[x^2+y^2=1.\]
+\noindent FORMULA-AFTER. Body text resumes.
+\begin{examtest}[maso=804]{Spacing in solutions}
+\exampart[type=mcq]{I}{Questions}{}
+\begin{mcq}Choose one.\choices{\True 1}{2}{3}{4}
+\begin{solution}[flow]
+\noindent SOL-A. A single line of solution text.\par
+\noindent SOL-B. A single line of solution text.\par
+\vnthptsetup{density=relaxed}
+\noindent LIVE-A. A single line after changing density.\par
+\noindent LIVE-B. A single line after changing density.
+\end{solution}\end{mcq}
+\end{examtest}
+\printallsolutions
+\noindent OUTSIDE-A. A single line after leaving solutions.\par
+\noindent OUTSIDE-B. A single line after leaving solutions.
+\end{document}

@@ -1,0 +1,8 @@
+%! no-fastgeo
+%! expect-error: needs the packages
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo]{vnolympiad}
+\begin{document}
+\olympsection{geo=fastgeo khi thiếu fastgeo}
+Phải có lỗi rõ ràng ở bước nạp gói, không tràn lỗi Undefined control sequence.
+\end{document}

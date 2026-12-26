@@ -1,0 +1,288 @@
+% ibp-math.sty -- CMP-34 (cong thuc hien thi), TYP-MATH, TYP-MATH-BOX, don vi.
+% Moi so "em" doi tu px do tren anh trang goc (than: 1 em = 27.4 px; hop: 21.5 px).
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-math}[2026-11-28 v0.1 IB Physics: math and units]
+\RequirePackage{ibp-core}
+\RequirePackage{ibp-fonts}
+\RequirePackage{ibp-spacing}
+\RequirePackage{ibp-boxes}
+\RequirePackage{amsmath}               % fleqn dat trong .cls (goi khac nap truoc)
+\RequirePackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+\RequirePackage{siunitx}
+
+% ---------------- font ----------------
+% Garamond-Math dung khung EB Garamond: chu so va chu nghieng trung chu than.
+% Hop dung Lete Sans Math (lop humanist sans; ban goc la dang Frutiger) [HYPOTHESIS].
+% KHONG thay tung dai ky tu: unicode-math gan ky tu vao font TOAN CUC, nen
+% "range" trong mot math version lam hong version con lai.
+\setmathfont{Garamond-Math.otf}
+\setmathfont{LeteSansMath.otf}[version=ibsans, Scale=0.96]   % khop co chu so hop
+\setoperatorfont{\symup}          % cos, sin, tan dung glyph cua font toan
+
+% ---------------- doi math version theo token chu ----------------
+% tham so phan so: truc, baseline tu (tren), baseline mau (duoi), day vach,
+%                  cao/sau cua mot dong thuong
+\newcommand\ib@mathparamserif{%
+  \def\ib@axis{0.274}\def\ib@numup{0.584}\def\ib@dendn{0.547}\def\ib@frt{0.024}%
+  \def\ib@supr{0.29}}
+\newcommand\ib@mathparamsans{%
+  \def\ib@axis{0.209}\def\ib@numup{0.557}\def\ib@dendn{0.650}\def\ib@frt{0.034}%
+  \def\ib@supr{0.33}}
+\ib@mathparamserif
+% khoang quanh toan tu cua toan SERIF hep hon mac dinh (p11: Garamond-Math
+% rong hon ban goc \7% voi 5mu/4mu)
+\newcommand\ib@mathserif{\mathversion{normal}\ib@mathparamserif
+  \thickmuskip=3.4mu plus 1mu \medmuskip=2.6mu plus 1mu minus 1mu \relax}
+\newcommand\ib@mathsans{\mathversion{ibsans}\ib@mathparamsans
+  \thickmuskip=5mu plus 5mu \medmuskip=4mu plus 2mu minus 4mu \relax}
+\newcommand\ib@typeappend[2]{%
+  \expandafter\g@addto@macro\csname ib@typ@#1\endcsname{#2}}
+\@for\ib@t:=BOX,BOX-IT,TAB-BODY,TAB-HEAD,ESS-BODY,EXAM-BODY,EXAM-TAB,EXAM-TABH,CAP-DESC\do
+  {\expandafter\ib@typeappend\expandafter{\ib@t}{\ib@mathsans}}
+\@for\ib@t:=BODY,BODY-IT,ANS-BODY,REF-BODY\do
+  {\expandafter\ib@typeappend\expandafter{\ib@t}{\ib@mathserif}}
+
+% ---------------- phan so theo so do ----------------
+% vach manh 0.26 bp, truc va hai baseline dat theo trang goc (p11, 14, 16, 115, 116)
+\newsavebox\ib@numbox \newsavebox\ib@denbox
+\newdimen\ib@frw \newdimen\ib@frem \newdimen\ib@numpos \newdimen\ib@denpos
+\newcommand\ib@dfrac[2]{%
+  \mathchoice{\ib@dfracbox{#1}{#2}}{\ib@origfrac{#1}{#2}}%
+             {\ib@origfrac{#1}{#2}}{\ib@origfrac{#1}{#2}}}
+\newcommand\ib@dfracbox[2]{%
+  \mathinner{\hbox{%
+    \ib@frem=\f@size pt
+    \setbox\ib@numbox=\hbox{$\textstyle\let\frac\ib@origfrac #1$}%
+    \setbox\ib@denbox=\hbox{$\textstyle\let\frac\ib@origfrac #2$}%
+    \ib@frw=\wd\ib@numbox
+    \ifdim\wd\ib@denbox>\ib@frw \ib@frw=\wd\ib@denbox \fi
+    \advance\ib@frw\dimexpr 0.08\ib@frem\relax
+    \kern0.05\ib@frem
+    % vi tri do tu ban goc; tu/mau CAO BAT THUONG (phan so long, can...) duoc
+    % day ra de khong cham vach
+    \ib@numpos=\ib@numup\ib@frem
+    \dimen@=\dimexpr\ib@axis\ib@frem+\ib@frt\ib@frem/2+\dp\ib@numbox+0.03\ib@frem\relax
+    \ifdim\dimen@>\ib@numpos \ib@numpos=\dimen@ \fi
+    \ib@denpos=\ib@dendn\ib@frem
+    \dimen@=\dimexpr\ht\ib@denbox-\ib@axis\ib@frem+\ib@frt\ib@frem/2+0.03\ib@frem\relax
+    \ifdim\dimen@>\ib@denpos \ib@denpos=\dimen@ \fi
+    \rlap{\raise\ib@numpos\hbox to\ib@frw{\hss\copy\ib@numbox\hss}}%
+    \rlap{\raise-\ib@denpos\hbox to\ib@frw{\hss\copy\ib@denbox\hss}}%
+    \raise\dimexpr\ib@axis\ib@frem-\ib@frt\ib@frem/2\relax
+      \hbox{\vrule width\ib@frw height\ib@frt\ib@frem depth\z@}%
+    \kern0.05\ib@frem}}}
+\AtBeginDocument{\let\ib@origfrac\frac}
+\newcommand\ibfrac[2]{\ib@dfrac{#1}{#2}}
+
+% vecto: dam dung (TYP-MATH)
+\newcommand\ibvec[1]{\symbfup{#1}}
+
+% ---------------- hop mot dong cong thuc ----------------
+\newsavebox\ib@eqbox
+\newcommand\ib@seteq[1]{%
+  \sbox\ib@eqbox{\let\frac\ib@dfrac $\displaystyle #1$}}
+\newdimen\ib@eqht \newdimen\ib@eqdp \newdimen\ib@eqxt \newdimen\ib@eqxb
+% tran: phan cao/sau vuot nguong moi day dong ra (phan so thuong KHONG day, VR-33)
+\newcommand\ib@eqclamp[2]{% #1 nguong cao, #2 nguong sau (em)
+  \ib@frem=\f@size pt
+  \ib@eqht=\ht\ib@eqbox \ib@eqdp=\dp\ib@eqbox
+  \ib@eqxt=\dimexpr\ib@eqht-#1\ib@frem\relax
+  \ib@eqxb=\dimexpr\ib@eqdp-#2\ib@frem\relax
+  \ifdim\ib@eqxt<\z@ \ib@eqxt=\z@\fi
+  \ifdim\ib@eqxb<\z@ \ib@eqxb=\z@\fi
+  \ifdim\ib@eqht>0.66\baselineskip \ib@eqht=0.66\baselineskip\fi
+  \ifdim\ib@eqdp>0.25\baselineskip \ib@eqdp=0.25\baselineskip\fi
+  \ht\ib@eqbox=\dimexpr\ib@eqht+\ib@eqxt\relax
+  \dp\ib@eqbox=\dimexpr\ib@eqdp+\ib@eqxb\relax}
+% baseline = dong truoc + leading + \ib@eqxt (phan vuot tren); phan vuot duoi la
+% kern rieng. Neu dua phan vuot vao \ht, \dp thi leading TU TRIET TIEU no va
+% cong thuc cao se de len chu.
+\newcommand\ib@eqline[1]{% #1 thut le them
+  % kiem \prevdepth TRUOC \nointerlineskip (lenh nay dat no ve -1000pt)
+  \ifdim\prevdepth>-1000pt
+    \vskip\dimexpr\baselineskip-\prevdepth-\ib@eqht\relax
+  \fi
+  \nointerlineskip
+  \dimen@=\dp\ib@eqbox
+  \ifdim\dimen@>\ib@eqdp \advance\dimen@-\ib@eqdp \else \dimen@=\z@ \fi
+  \dp\ib@eqbox=\dimexpr\dp\ib@eqbox-\dimen@\relax
+  \edef\ib@eqtail{\the\dimen@}%
+  \edef\ib@eqprevd{\the\dp\ib@eqbox}%
+  \hbox to\hsize{\hskip\dimexpr\@totalleftmargin+\leftskip+#1\relax
+    \usebox\ib@eqbox\hss}%
+  \ifdim\ib@eqtail>\z@ \nobreak\kern\ib@eqtail \fi
+  \prevdepth=\ib@eqprevd\relax}
+
+% Class chi hieu chinh theo phan so (cao <= 1.29 em, sau <= 0.84 em tren cac trang
+% goc): tu so duoc lan len khoang trong cua dong tren. Cong thuc CAO HON (tich phan
+% co can, tong: 1.44..1.55 em) ma lan nhu vay thi de chu, nen duoc chua them cho.
+% [HYPOTHESIS] sach mau khong co tich phan nao de doi chieu
+\newcommand*\ib@tallht{1.38}  \newcommand*\ib@tallkeep{0.95}
+\newcommand*\ib@talldp{0.86}  \newcommand*\ib@deepkeep{0.65}
+\newcommand\ib@talladd{%
+  \ib@frem=\f@size pt
+  \ifdim\ib@eqrawht>\ib@tallht\ib@frem
+    \nobreak\vskip\dimexpr\ib@eqrawht-\ib@tallkeep\ib@frem\relax
+  \fi}
+\newcommand\ib@deepadd{%
+  \ib@frem=\f@size pt
+  \ifdim\ib@eqrawdp>\ib@talldp\ib@frem
+    \nobreak\kern\dimexpr\ib@eqrawdp-\ib@deepkeep\ib@frem\relax
+  \fi}
+
+% ---------------- CMP-34: than bai ----------------
+% \ibEq[thut]{toan}: dong cach dong truoc va sau leading + 9 bp (VR-33)
+% moc nhan biet "ngay sau mot cong thuc"; gia tri dau khong duoc trung \lastskip
+\newskip\ib@eqskip \ib@eqskip=-1000pt
+\newdimen\ib@eqgap \ib@eqgap=\ibbp{8.75} % do 53-55 px (dac ta 9 bp)
+\NewDocumentCommand\ibEq{O{\ibParIndent} m}{%
+  \par
+  \ifdim\lastskip=\ib@eqskip \ib@eqcontinuedtrue
+  \else \ib@eqcontinuedfalse \nobreak \vskip\ib@eqgap \fi
+  \global\ib@prevrawdp=\ib@eqrawdp
+  \ib@seteq{#2}\ib@eqclamp{1.45}{0.85}%
+  \ifib@eqcontinued
+    \dimen@=\dimexpr\ib@prevrawdp+\ib@eqrawht+0.15\ib@frem
+      -\baselineskip-\ib@eqgap-\ib@eqxt\relax
+    \ifdim\dimen@>\z@ \vskip\dimen@ \fi
+  \else
+    \ib@talladd
+  \fi
+  \ib@eqline{#1}%
+  \ib@deepadd
+  \global\ib@eqskip=\dimexpr\ib@eqgap+0.001pt\relax
+  \vskip\ib@eqskip
+  \ibNoIndentNext}
+
+\newif\ifib@eqattop
+% ---------------- cong thuc trong hop sans ----------------
+% truoc/sau them 7.5 px so voi leading hop; doan chu sau do cong them parskip
+% (34 px truoc, 48-49 px toi doan sau -- p6, p116)
+\newskip\ib@bxeqskip \ib@bxeqskip=-1000pt
+\newif\ifib@bxeqdeep
+\NewDocumentCommand\ibBoxEq{O{\ibpx{39}} m}{%
+  \par
+  % cong thuc la noi dung dau cua hop: tat co "dau minipage", neu khong doan
+  % chu SAU no mat \parskip
+  \@minipagefalse
+  \ib@seteq{#2}%
+  \ib@eqattopfalse
+  \ifdim\lastkern=\ib@boxtopkern
+    \ib@eqattoptrue
+    % dong dau hop: hop cao them dung phan tu so nho len
+    \ib@frem=\f@size pt
+    \ib@eqxt=\dimexpr\ht\ib@eqbox-0.75\ib@frem\relax
+    \ifdim\ib@eqxt>\z@ \kern\ib@eqxt \fi
+    \ib@eqclamp{1.45}{0.95}%
+  \else
+    \ifdim\lastskip=\ib@bxeqskip
+      % cong thuc noi tiep: sau phan so con them phan mau tha xuong
+      \ifib@qpart \vskip-\ibpx{\ib@qeqafter}\fi
+      \ifib@bxeqdeep \vskip\ibpx{15}\fi
+    \else
+      \vskip\ibpx{7.5}%
+      \ifib@qpart \vskip\ibpx{\ib@qeqbefore}\fi
+    \fi
+    \ib@eqclamp{1.45}{0.95}%
+  \fi
+  \ib@testdeep
+  % o dinh hop thi hop da tu cao them (nhanh tren)
+  \ifib@eqattop \else \ib@talladd \fi
+  \ib@eqline{#1}%
+  \ib@deepadd
+  \global\ib@bxeqskip=\dimexpr\ibpx{7.5}+0.001pt\relax
+  % phan DE cua hop vi du: khoang sau lon hon (trong loi giai khoang nay do
+  % parskip tao ra)
+  \ifib@qpart \global\advance\ib@bxeqskip\ibpx{\ib@qeqafter}\relax \fi
+  \vskip\ib@bxeqskip
+  \ibNoIndentNext}
+% [HYPOTHESIS] mot mau duy nhat (trang 4): them truoc va sau cong thuc o phan de
+\newcommand*\ib@qeqbefore{5}
+\newcommand*\ib@qeqafter{15}
+\newif\ifib@qpart
+\AddToHook{env/ibExample/begin}{\ib@qparttrue}
+% cong thuc la noi dung CUOI phan de: bo phan them truoc khi mo loi giai
+\AddToHook{env/ibSolution/before}{%
+  \par
+  \ifib@qpart\ifdim\lastskip=\ib@bxeqskip \vskip-\ibpx{\ib@qeqafter}\fi\fi}
+\AddToHook{env/ibSolution/begin}{\ib@qpartfalse}
+% "sau" = co mau so: do sau that (truoc khi chan) lon hon nua em
+\newcommand\ib@testdeep{%
+  \ib@frem=\f@size pt
+  \ifdim\ib@eqrawdp>0.5\ib@frem \global\ib@bxeqdeeptrue
+  \else \global\ib@bxeqdeepfalse \fi}
+\newdimen\ib@eqrawdp \newdimen\ib@eqrawht \newdimen\ib@prevrawdp
+\newif\ifib@eqcontinued
+\renewcommand\ib@seteq[1]{%
+  \sbox\ib@eqbox{\let\frac\ib@dfrac $\displaystyle #1$}%
+  \global\ib@eqrawdp=\dp\ib@eqbox \global\ib@eqrawht=\ht\ib@eqbox}
+
+% hop ket thuc ngay sau cong thuc: bo khoang "sau cong thuc" de dem day dung
+\let\ib@boxend@plain\ib@boxend
+% Dong CHU cuoi hop co phan so trong dong (sau hon \ib@deepline): chua them du
+% mau so + 3 px, cung quy tac voi dai cong thuc (trang 10)
+\newcommand*\ib@deepline{10}
+\renewcommand\ib@boxend[1]{%
+  \par
+  \ifdim\lastskip=\ib@bxeqskip
+    \vskip-\lastskip \ib@boxend@plain{#1}%
+    % mau so can it nhat 8 px toi day; phan dem #1 va kern sau cong thuc da co
+    \ib@frem=\f@size pt
+    \ifib@bxeqdeep
+      \dimen@=\dimexpr\ib@eqrawdp+\ibpx{8}-\ibpx{#1}\relax
+      \ifdim\ib@eqrawdp>\ib@talldp\ib@frem
+        \advance\dimen@-\dimexpr\ib@eqrawdp-\ib@deepkeep\ib@frem\relax
+      \fi
+      \ifdim\dimen@>\z@ \kern\dimen@ \fi
+    \fi
+  \else
+    \ifdim\prevdepth>\ibpx{\ib@deepline}%
+      \edef\ib@enddp{\the\prevdepth}%
+      \ib@boxend@plain{#1}\kern\dimexpr\ib@enddp+\ibpx{3}\relax
+    \else
+      \ib@boxend@plain{#1}%
+    \fi
+  \fi}
+
+% ---------------- cong thuc trong dai nhan (CMP-32) ----------------
+% dai CAO THEM theo tu va mau (p11: +15 px tren, +18 px duoi)
+\newcommand\ibBandEq[1]{%
+  \par\@minipagefalse
+  \ib@seteq{#1}%
+  \ib@frem=\f@size pt
+  \ib@eqxt=\dimexpr\ht\ib@eqbox-0.75\ib@frem\relax
+  \ifdim\ib@eqxt<\z@ \ib@eqxt=\z@\fi
+  \ib@eqxb=\z@
+  \ifdim\dp\ib@eqbox>0.4\ib@frem   % co phan so: theo do dich cua TU va MAU, khong theo
+    \ib@eqxt=\ib@numup\ib@frem      % chu cao hay duoi chu (p11: baseline = dinh+45..46)
+    \ib@eqxb=\dimexpr\ib@dendn\ib@frem+\ibpx{3}\relax
+  \fi
+  \kern\ib@eqxt
+  \ifdim\ht\ib@eqbox>0.66\baselineskip \ht\ib@eqbox=0.66\baselineskip\fi
+  \dp\ib@eqbox=\z@
+  \ib@eqht=\ht\ib@eqbox \ib@eqdp=\z@
+  \ib@eqline{0pt}%
+  \kern\ib@eqxb}
+
+% ---------------- \[ \] cua amsmath ----------------
+\AtBeginDocument{%
+  \setlength\mathindent{\ibParIndent}%
+  \abovedisplayskip=\ibbp{9}\belowdisplayskip=\ibbp{9}%
+  \abovedisplayshortskip=\ibbp{9}\belowdisplayshortskip=\ibbp{9}}
+
+% ---------------- don vi (MIC-15, 19..22) ----------------
+% so mu trong CHE DO CHU (don vi siunitx): day so mu cao hon baseline 0.29 em
+% trong than, 0.33 em trong hop (do p14, p116; mac dinh theo font toan cao \3 px).
+% So mu trong CONG THUC van theo thong so cua font toan.
+\DeclareRobustCommand\textsuperscript[1]{{%
+  \check@mathfonts
+  \raisebox{\ib@supr em}{\fontsize\sf@size\z@\selectfont #1}}}
+% che do "text": don vi dung font chu dang dung (serif trong than, sans trong hop)
+\sisetup{
+  mode=text, reset-text-family=false, reset-text-series=false,
+  reset-text-shape=true,
+  per-mode=power, inter-unit-product=\,, quantity-product=\,,
+  group-separator={\,}, group-minimum-digits=5,
+  uncertainty-mode=separate}
+\DeclareSIUnit[quantity-product={}]\percent{\%}
+\endinput

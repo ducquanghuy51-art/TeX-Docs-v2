@@ -1,0 +1,386 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modules/cp-core}[2026/11/05 Pearson CP1 Core]
+
+% ---------------------------------------------------------------------------
+% Package options (kvoptions, section 4.8).
+% Processed before the remaining packages so draft can be forwarded to graphicx
+% (pgf/tikz loads graphicx) and so a4 can select the page geometry.
+% ---------------------------------------------------------------------------
+\RequirePackage{kvoptions}
+\SetupKeyvalOptions{family=cp, prefix=cp@}
+\DeclareBoolOption[false]{a4}
+\DeclareBoolOption[false]{debug}
+\DeclareBoolOption[false]{draft}
+\DeclareBoolOption[false]{nocalc}
+\DeclareStringOption[cpStructure]{reviewcolor}
+\DeclareStringOption[]{chapterimage}
+\DeclareStringOption[11]{fontsize}
+\ProcessKeyvalOptions*
+
+% Deliberately no bare 10pt/11pt/12pt PACKAGE options: those global book
+% options must not accidentally override our default. The companion class
+% translates its size options to the explicit fontsize key.
+\ExplSyntaxOn
+\clist_if_in:nVTF {10,10.5,11,12} \cp@fontsize {} {
+  \PackageError{pearson-cp1}{Unsupported~fontsize~\cp@fontsize}
+    {Use~fontsize=10,~10.5,~11~or~12.~Falling~back~to~11.}
+  \cs_set:Npn \cp@fontsize {11}
+}
+\ExplSyntaxOff
+
+\ifcp@draft
+  \PassOptionsToPackage{draft}{graphicx}
+\fi
+
+% ---------------------------------------------------------------------------
+% Dependencies (section 1.2). Load order is significant:
+% xcolor options must be fixed before tikz/pgf, and amsmath must precede the
+% pdfTeX math fonts below.
+% ---------------------------------------------------------------------------
+\RequirePackage{geometry}
+\RequirePackage[table,dvipsnames]{xcolor}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{fancyhdr}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,positioning,shapes.misc,decorations.pathmorphing,tikzmark}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable,xparse,hooks}
+\RequirePackage{tasks}
+\RequirePackage{enumitem}
+\RequirePackage[explicit]{titlesec}
+\RequirePackage{environ}
+\RequirePackage{wrapfig}
+\RequirePackage{eso-pic}
+\RequirePackage{etoolbox,xparse,xfp}
+\RequirePackage{adjustbox,graphicx}
+\RequirePackage{pgfmath}
+\RequirePackage{needspace}
+\RequirePackage{zref-savepos}
+\RequirePackage{microtype}
+\RequirePackage{kvoptions}
+
+% ---------------------------------------------------------------------------
+% Font stack (section 1.3).
+% LuaTeX / XeTeX: OpenType text fonts, with a built-in fallback.
+% pdfTeX: Times-like text and math, Helvetica for sans (badges and headings).
+% ---------------------------------------------------------------------------
+\RequirePackage{ifluatex}
+\RequirePackage{ifxetex}
+
+\newcommand{\cp@setupunicodefonts}{%
+  \RequirePackage{fontspec}%
+  \IfFontExistsTF{TeX Gyre Termes}%
+    {\setmainfont{TeX Gyre Termes}}%
+    {\setmainfont{Latin Modern Roman}}%
+  \IfFontExistsTF{TeX Gyre Heros}%
+    {\setsansfont{TeX Gyre Heros}}%
+    {\setsansfont{Latin Modern Sans}}%
+  \RequirePackage{unicode-math}%
+  \IfFontExistsTF{TeX Gyre Termes Math}%
+    {\setmathfont{TeX Gyre Termes Math}}%
+    {\setmathfont{Latin Modern Math}}%
+}
+
+\ifluatex
+  \cp@setupunicodefonts
+\else
+  \ifxetex
+    \cp@setupunicodefonts
+  \else
+    \RequirePackage{newtxtext}
+    \RequirePackage{newtxmath}
+    \RequirePackage[scaled=0.92]{helvet}
+  \fi
+\fi
+
+% Text roles select family/weight only. Existing component sizes and leading
+% are configured independently below. Explicit rmfamily
+% remains available for documents that need Termes text. Mathematical glyphs
+% continue to come from Termes Math (or the existing engine fallback).
+\renewcommand{\familydefault}{\sfdefault}
+\newcommand{\cpBodyFont}{\sffamily}
+\newcommand{\cpHeadingFont}{\sffamily\bfseries}
+\newcommand{\cpLabelFont}{\sffamily\bfseries}
+% C2: label typography follows information priority, independently of body.
+\newcommand{\cpStructureLabelFont}{\cpLabelFont}
+\newcommand{\cpSecondaryLabelFont}{\cpLabelFont\footnotesize}
+\newcommand{\cpQuestionBadgeFont}{\cpLabelFont\footnotesize}
+\newcommand{\cpAnnotationFont}{\sffamily}
+\newcommand{\cpNavigationFont}{\sffamily}
+
+% Exact TeX-point sizes, matching the controlled B4 profiles. Capture the
+% ambient class's size commands to preserve its non-font list/display glue;
+% then set the same relative font sizes and leading for either entry point.
+% No test-only package is loaded by production code.
+\newcommand{\cpBodySize}{\cp@fontsize}
+\newcommand{\cp@ScaleSize}[3]{%
+  \csletcs{cp@original@#1}{#1}%
+  \expandafter\edef\csname #1\endcsname{%
+    \expandafter\noexpand\csname cp@original@#1\endcsname
+    \noexpand\fontsize{\fpeval{#2*\cp@fontsize/10}}%
+                     {\fpeval{#3*\cp@fontsize/10}}\noexpand\selectfont}%
+  \edef\cp@mathsizes{\noexpand\DeclareMathSizes
+    {\fpeval{#2*\cp@fontsize/10}}{\fpeval{#2*\cp@fontsize/10}}%
+    {\fpeval{0.7*#2*\cp@fontsize/10}}{\fpeval{0.5*#2*\cp@fontsize/10}}}%
+  \cp@mathsizes
+}
+% Apply after all preamble component styles have captured their original
+% dimensions. In particular, tasks' em-based indents must not change merely
+% because the size configuration was moved from the B4 driver into core.
+\newcommand{\cp@applyfontsize}{%
+\cp@ScaleSize{normalsize}{10}{12}
+\cp@ScaleSize{small}{9}{11}
+\cp@ScaleSize{footnotesize}{8}{9.5}
+\cp@ScaleSize{scriptsize}{7}{8}
+\cp@ScaleSize{tiny}{5}{6}
+\cp@ScaleSize{large}{12}{14}
+\cp@ScaleSize{Large}{14.4}{18}
+\cp@ScaleSize{LARGE}{17.28}{22}
+\cp@ScaleSize{huge}{20.74}{25}
+\cp@ScaleSize{Huge}{24.88}{30}
+\normalsize
+\PackageInfo{pearson-cp1}{Body size \cp@fontsize\space TeX pt;
+  leading \fpeval{1.2*\cp@fontsize}\space pt}
+}
+\AddToHook{begindocument/before}{\cp@applyfontsize}
+
+% ---------------------------------------------------------------------------
+% Colour palette (section 2.1). HTML values are RRGGBB without '#'.
+% Semantic colours describe a role, not a component's current appearance.
+% Component styles use these roles; legacy colour names remain available.
+% ---------------------------------------------------------------------------
+\definecolor{cpPaper}{HTML}{FFFFFF}           % page / neutral background
+\definecolor{cpText}{HTML}{1B2C32}            % primary text and mathematics
+\definecolor{cpTextMuted}{HTML}{34525C}       % secondary text and navigation
+\definecolor{cpStructure}{HTML}{006B80}       % structural headings and labels
+\definecolor{cpKnowledgeFill}{HTML}{EDF5F7}   % key knowledge and links background
+\definecolor{cpExplanationFill}{HTML}{FFF4DC} % explanation / annotation background
+\definecolor{cpExplanationText}{HTML}{60430D} % text on explanation background
+
+% Legacy public names retain their original values. Do not alias them
+% wholesale: cpOrange/cpCream currently serve several distinct semantic roles.
+% These definitions preserve colours explicitly requested by existing documents.
+\definecolor{cpBlue}{HTML}{0072BC}
+\definecolor{cpLightBlue}{HTML}{EDF6FC}
+\definecolor{cpOrange}{HTML}{F39200}
+\definecolor{cpCream}{HTML}{FFF7D6}
+\definecolor{cpPurple}{HTML}{7030A0}
+\definecolor{cpPurpleFill}{HTML}{F4EEF8}
+\definecolor{cpReviewOrange}{HTML}{E35205}
+
+% ---------------------------------------------------------------------------
+% Dimension tokens (section 2.2).
+% Lengths that depend on \textwidth / \paperheight are set here and refreshed
+% at begindocument/end, after geometry has applied the final page layout
+% (the sample, or the a4 option, may still change it in the preamble).
+% ---------------------------------------------------------------------------
+\newlength{\cpPageW}
+\newlength{\cpPageH}
+\newlength{\cpMarginIn}
+\newlength{\cpMarginOut}
+\newlength{\cpMarginTop}
+\newlength{\cpMarginBot}
+\newlength{\cpRuleThick}
+\newlength{\cpBoxPad}
+\newlength{\cpBoxSep}
+\newlength{\cpPillH}
+\newlength{\cpPillRad}
+\newlength{\cpRectBadgeH}
+\newlength{\cpCalloutW}
+\newlength{\cpExLeftW}
+\newlength{\cpExRightW}
+\newlength{\cpDotR}
+\newlength{\cpPEEIndent}
+\newlength{\cpTabW}
+\newlength{\cpTabH}
+\newlength{\cpOpenerSplit}
+
+\setlength{\cpPageW}{195mm}
+\setlength{\cpPageH}{265mm}
+\setlength{\cpMarginIn}{18mm}
+\setlength{\cpMarginOut}{15mm}
+\setlength{\cpMarginTop}{22mm}
+\setlength{\cpMarginBot}{24mm}
+\setlength{\cpRuleThick}{1pt}
+\setlength{\cpBoxPad}{4mm}
+\setlength{\cpBoxSep}{3mm}
+\setlength{\cpPillH}{5.5mm}
+\setlength{\cpPillRad}{2.75mm}
+\setlength{\cpRectBadgeH}{6.5mm}
+\setlength{\cpCalloutW}{0.42\textwidth}
+\setlength{\cpExLeftW}{0.60\textwidth}
+\setlength{\cpExRightW}{0.40\textwidth}
+\setlength{\cpDotR}{0.9mm}
+\setlength{\cpPEEIndent}{8mm}
+\setlength{\cpTabW}{12mm}
+\setlength{\cpTabH}{7mm}
+\setlength{\cpOpenerSplit}{0.5\paperheight}
+
+
+% B6: shared rhythm and component geometry. Values are physical dimensions;
+% they do not scale with body type. Zero glue and optical ex offsets stay local.
+\newlength{\cpRowSep}
+\setlength{\cpRowSep}{2pt}
+\newlength{\cpParagraphSep}
+\setlength{\cpParagraphSep}{4pt}
+\newlength{\cpListCompactSep}
+\setlength{\cpListCompactSep}{2pt}
+\newlength{\cpSummaryItemSep}
+\setlength{\cpSummaryItemSep}{3pt}
+\newlength{\cpObjectiveItemSep}
+\setlength{\cpObjectiveItemSep}{1pt}
+\newlength{\cpRuleFine}
+\setlength{\cpRuleFine}{0.5pt}
+\newlength{\cpRuleOutline}
+\setlength{\cpRuleOutline}{0.6pt}
+\newlength{\cpRuleConnector}
+\setlength{\cpRuleConnector}{0.65pt}
+\newlength{\cpRuleBadge}
+\setlength{\cpRuleBadge}{0.8pt}
+\newlength{\cpInsetTiny}
+\setlength{\cpInsetTiny}{1mm}
+\newlength{\cpInsetSmall}
+\setlength{\cpInsetSmall}{2mm}
+\newlength{\cpInsetMedium}
+\setlength{\cpInsetMedium}{3mm}
+\newlength{\cpInsetLabel}
+\setlength{\cpInsetLabel}{3.5mm}
+\newlength{\cpInsetLarge}
+\setlength{\cpInsetLarge}{5mm}
+\newlength{\cpGapSmall}
+\setlength{\cpGapSmall}{1.5mm}
+\newlength{\cpGapMedium}
+\setlength{\cpGapMedium}{2.5mm}
+\newlength{\cpCalloutTop}
+\setlength{\cpCalloutTop}{4.5mm}
+\newlength{\cpExampleTop}
+\setlength{\cpExampleTop}{8.5mm}
+\newlength{\cpSummaryTop}
+\setlength{\cpSummaryTop}{8mm}
+\newlength{\cpExampleReserve}
+\setlength{\cpExampleReserve}{32mm}
+\newlength{\cpExampleContinuationTop}
+\setlength{\cpExampleContinuationTop}{9mm}
+\newlength{\cpRadiusSmall}
+\setlength{\cpRadiusSmall}{1.2mm}
+\newlength{\cpRadiusCard}
+\setlength{\cpRadiusCard}{1.5mm}
+\newlength{\cpRadiusCallout}
+\setlength{\cpRadiusCallout}{2mm}
+\newlength{\cpSectionBefore}
+\setlength{\cpSectionBefore}{6mm}
+\newlength{\cpSectionAfter}
+\setlength{\cpSectionAfter}{3mm}
+\newlength{\cpSectionLabelGap}
+\setlength{\cpSectionLabelGap}{3mm}
+\newlength{\cpSubsectionBefore}
+\setlength{\cpSubsectionBefore}{4mm}
+\newlength{\cpQuestionIndent}
+\setlength{\cpQuestionIndent}{6.5mm}
+\newlength{\cpQuestionLabelW}
+\setlength{\cpQuestionLabelW}{5.5mm}
+\newlength{\cpQuestionBadgeGap}
+\setlength{\cpQuestionBadgeGap}{1.8mm}
+\newlength{\cpSummaryIndent}
+\setlength{\cpSummaryIndent}{7mm}
+\newlength{\cpColumnGap}
+\setlength{\cpColumnGap}{4mm}
+\newlength{\cpReviewColumnGap}
+\setlength{\cpReviewColumnGap}{10mm}
+\newlength{\cpHeadHeight}
+\setlength{\cpHeadHeight}{15pt}
+\newlength{\cpHeadSep}
+\setlength{\cpHeadSep}{6mm}
+\newlength{\cpFootSkip}
+\setlength{\cpFootSkip}{10mm}
+\newlength{\cpFooterOffset}
+\setlength{\cpFooterOffset}{10mm}
+\newlength{\cpMarginBadgeH}
+\setlength{\cpMarginBadgeH}{4.2mm}
+\newlength{\cpSecondaryLabelPad}
+\setlength{\cpSecondaryLabelPad}{2mm}
+\newlength{\cpCalloutIconSize}
+\setlength{\cpCalloutIconSize}{3.2mm}
+\newlength{\cpQuestionBadgeRadius}
+\setlength{\cpQuestionBadgeRadius}{0.7mm}
+\newlength{\cpMarginBadgePad}
+\setlength{\cpMarginBadgePad}{1.5pt}
+\newlength{\cpReviewHeight}
+\setlength{\cpReviewHeight}{30mm}
+\newlength{\cpReviewTileGap}
+\setlength{\cpReviewTileGap}{2mm}
+\newlength{\cpReviewTileTop}
+\setlength{\cpReviewTileTop}{13mm}
+\newlength{\cpReviewTileH}
+\setlength{\cpReviewTileH}{15mm}
+\newlength{\cpOpenerCardOffset}
+\setlength{\cpOpenerCardOffset}{18mm}
+\newlength{\cpOpenerNumberOffset}
+\setlength{\cpOpenerNumberOffset}{14mm}
+\newlength{\cpOpenerObjectivesOffset}
+\setlength{\cpOpenerObjectivesOffset}{36mm}
+
+% Fractions stay macros: evaluate against the CURRENT local line/page width.
+\newcommand{\cpSolutionLeftRatio}{0.58}
+\newcommand{\cpSolutionRightRatio}{0.38}
+\newcommand{\cpMethodPairRatio}{0.485}
+\newcommand{\cpSideContentRatio}{0.55}
+\newcommand{\cpObjectivesRatio}{0.78}
+\newcommand{\cpContextRatio}{0.41}
+\newcommand{\cpPriorRatio}{0.53}
+\newcommand{\cpOpenerTitleRatio}{0.65}
+\newcommand{\cpReviewTilesRatio}{0.72}
+
+% \ifcp@a4 cannot be written directly: TeX ends a control word at the digit.
+\newcommand{\cp@applypagegeometry}{%
+  \csname ifcp@a4\endcsname
+    \geometry{%
+      a4paper,
+      inner=\cpMarginIn,
+      outer=\cpMarginOut,
+      top=\cpMarginTop,
+      bottom=\cpMarginBot%
+    }%
+  \else
+    \geometry{%
+      paperwidth=\cpPageW,
+      paperheight=\cpPageH,
+      inner=\cpMarginIn,
+      outer=\cpMarginOut,
+      top=\cpMarginTop,
+      bottom=\cpMarginBot%
+    }%
+  \fi
+}
+\cp@applypagegeometry
+
+\AddToHook{begindocument/end}{%
+  \normalsize
+  \pagecolor{cpPaper}\color{cpText}%
+  \setlength{\cpCalloutW}{0.42\textwidth}%
+  \setlength{\cpExLeftW}{0.60\textwidth}%
+  \setlength{\cpExRightW}{0.40\textwidth}%
+  \setlength{\cpOpenerSplit}{0.5\paperheight}%
+}
+
+% ---------------------------------------------------------------------------
+% Counters (section 2.3).
+% chapter / section already exist (book class; \thesection is \thechapter.\arabic{section}).
+% cpexample resets each chapter.
+% cpexercise is a chapter letter: 1A, 1B, 1C, ...
+% cpquestion resets each exercise.
+% cpannot is the annotation id inside one example.
+% ---------------------------------------------------------------------------
+\newcounter{cpexample}[chapter]
+\newcounter{cpexercise}[chapter]
+\renewcommand{\thecpexercise}{\thechapter\Alph{cpexercise}}
+\newcounter{cpquestion}[cpexercise]
+\newcounter{cpannot}[cpexample]
+\newcounter{cpmethod}
+
+% ---------------------------------------------------------------------------
+% Style registry (section 2.4). Later components inherit cp/base.
+% ---------------------------------------------------------------------------
+\tcbset{cp/base/.style={coltext=cpText,enhanced, breakable, boxrule=0pt, frame hidden, sharp corners, left=0pt, right=0pt, parbox=false}}
+
+\endinput

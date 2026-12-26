@@ -1,0 +1,14 @@
+% Figure 1.37 — ochre vector pair A and B with the angle between them (120 deg). Width 54 mm.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \useasboundingbox (0,0) rectangle (54,40);
+  \begin{scope}[shift={(8,0)}]
+  \draw[axis] (4,6) -- (42,6) node[right] {\PTSetSizeTikz $x$};
+  \draw[axis] (8,2) -- (8,38) node[above] {\PTSetSizeTikz $y$};
+  \draw[vbase] (8,6) -- ($(8,6)+(0:28mm)$);       % A
+  \draw[vorange] (8,6) -- ($(8,6)+(120:24mm)$);   % B at 120 deg (tone: orange accent)
+  \draw[angarc] ($(8,6)+(0:11mm)$) arc (0:120:11mm);
+  \node[labelsans] at ($(8,6)+(60:14mm)$) {\PTSetSizeTikz $120^\circ$};
+  \node[labelsans, anchor=south] at ($(8,6)+(0:29mm)$) {\PTSetSizeTikz $\vec A$};
+  \node[labelsans, anchor=east] at ($(8,6)+(120:25mm)$) {\PTSetSizeTikz $\vec B$};
+ \end{scope}
+\end{tikzpicture}%

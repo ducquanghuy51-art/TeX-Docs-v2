@@ -1,0 +1,11 @@
+%% BUG-44: margin figures on two pages; slots are reused and every figure keeps its own content
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\marginfigure{\fbox{FIGONE}}\par First.
+\marginfigure[60]{\fbox{FIGTWO}}\par Second.
+\newpage
+\marginfigure{\fbox{FIGTHREE}}\par Third.
+\marginfigure[60]{\fbox{FIGFOUR}}\par Fourth.
+\makeatletter\typeout{FIGSLOTS \ifcsname calcet@fb@3\endcsname leaked\else reused\fi}\makeatother
+\end{document}

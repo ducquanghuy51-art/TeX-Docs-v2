@@ -1,0 +1,92 @@
+% =============================================================================
+%  pearson_physics_vectors.sty
+%  Phase 3 — Vector illustration pipeline (Steps 3.1 & 3.2)
+%  Shared TikZ arrow styles and helpers for every figure in figures/*.tikz.
+%  Each figure file is a single tikzpicture drawn in millimetres (x=1mm,
+%  y=1mm) with an explicit bounding box, so its width is exact.
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pearson_physics_vectors}[2026/11/27 v1.1 vector figure kit]
+
+% package options are handled by pearson_physics_tokens (see the list there)
+\DeclareOption*{%
+  \@ifpackageloaded{pearson_physics_tokens}%
+    {\PackageWarning{pearson_physics_vectors}{Option `\CurrentOption' ignored: pearson_physics_tokens is already loaded}}%
+    {\expandafter\PassOptionsToPackage\expandafter{\CurrentOption}{pearson_physics_tokens}}%
+}
+\ProcessOptions\relax
+
+\RequirePackage{pearson_physics_tokens}
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,shapes.geometric,shapes.misc}
+
+% Figure colours are defined with the other colour tokens in pearson_physics_tokens.sty
+
+% -----------------------------------------------------------------------------
+% Arrow styles. Shaft widths follow the plan: base/aux 1.8pt, results 2.1pt.
+% Stealth heads: filled, thin; shown in plan as "filled stealth head".
+% -----------------------------------------------------------------------------
+\tikzset{
+  vbase/.style={-{Stealth[length=\PTArrowLength,width=\PTArrowWidth]}, line width=\PTVecWidth, draw=PTVecBase, line cap=butt},
+  vsum/.style={vbase, draw=PTVecSummary},% result vector in summary figures (D11)
+  vaux/.style={-{Stealth[length=\PTArrowLength,width=\PTArrowWidth]}, line width=\PTVecWidth, draw=PTVecAux, line cap=butt},
+  vorange/.style={-{Stealth[length=\PTArrowLength,width=\PTArrowWidth]}, line width=\PTVecWidth, draw=PTVecOrange, line cap=butt},
+  vres/.style={-{Stealth[length=\PTArrowResultLength,width=\PTArrowResultWidth]}, line width=\PTVecResultWidth, draw=PTVecResult, line cap=butt},
+  vred/.style={-{Stealth[length=\PTArrowLength,width=\PTArrowWidth]}, line width=\PTVecWidth, draw=PTMagenta, line cap=butt},
+  vforce/.style={-{Stealth[length=\PTArrowLength,width=\PTArrowWidth]}, line width=\PTVecForceWidth, draw=PTVecAux, line cap=butt},
+  % annotation styles
+  leader/.style={line width=\PTStrokeHair, draw=PTInk},
+  axis/.style={line width=\PTStrokeHair, draw=PTInk},
+  refdash/.style={line width=\PTStrokeHair, draw=PTInk, dash pattern=on 3pt off 2pt},
+  angarc/.style={line width=\PTStrokeHair, draw=PTInk, -{Stealth[length=\PTArrowSmallLength,width=\PTArrowSmallWidth]}},
+  % round dots of 1pt with 2pt between them (D08:106)
+  dotcallout/.style={line width=\PTDotWidth, draw=PTVecAux, line cap=round, dash pattern=on 0.01pt off 2.99pt, -{Stealth[length=\PTArrowSmallLength,width=\PTArrowSmallWidth]}},
+  labelsans/.style={font=\PTSetSizeTikz\PTFontSans, text=PTInk},
+}
+
+% Helper to set a size inside tikz labels (7.8–8.5pt targets).
+% Nhãn trong hình: 8.5pt; chỉ số trên/dưới 6.5pt, 5.5pt (plan-002 Step 6.1).
+\newcommand{\PTSetSizeTikz}{\fontsize{\PTSizeFigLabel}{\PTLeadFigLabel}\selectfont}
+\AtBeginDocument{% read at begin document so that token overrides apply
+\ifPTMathSizes
+  \DeclareMathSizes{\PTSizeFigLabel}{\PTSizeFigLabel}{\PTSizeFigScript}{\PTSizeFigScriptScript}
+\fi
+}
+
+% \FigIn{tệp}: nhập hình; nếu rộng hơn dòng thì thu nhỏ vừa dòng (plan-002 Step 6.4).
+\newsavebox{\PTFigBox}
+\newcommand{\FigIn}[1]{%
+  \sbox{\PTFigBox}{\input{#1}}%
+  \ifdim\wd\PTFigBox>\dimexpr\linewidth+0.05pt\relax
+    % shrinking changes line widths and label sizes: say so
+    \PackageWarning{pearson_physics_vectors}{\string\FigIn: `#1' shrunk to fit}%
+    \resizebox{\linewidth}{!}{\usebox{\PTFigBox}}%
+  \else\usebox{\PTFigBox}\fi
+}
+
+% Figure caption (D04:86, D12 level 8): bold navy number, then the description
+% in regular sans 8.5pt. An empty number is automatic; \label works after it.
+% Usage: \PTFigCaption[prefix, e.g. Figure~]{number}{description}
+\NewDocumentCommand{\PTFigCaption}{O{} m +m}{%
+  \par
+  \ifdefined\PT@number
+    \PT@number{PTFigureNum}{#2}%
+  \else
+    \def\PT@num{#2}%
+  \fi
+  {\PTSetSize{\PTSizeCaption}{\PTLeadCaption}\PTFontSans\color{PTInk}\raggedright\noindent
+   {\bfseries\color{PTNavy}#1\PT@num}\hspace{5pt}#3\par}%
+}
+
+% Figure caption label: Bold navy number, e.g. \FigNumber{1.2}
+% Empty argument: automatic number (needs pearson_physics_components).
+\newcommand{\FigNumber}[1]{%
+  \ifdefined\PT@number
+    \PT@number{PTFigureNum}{#1}{\PTFontSans\bfseries\color{PTNavy}Figure \PT@num}%
+  \else
+    {\PTFontSans\bfseries\color{PTNavy}Figure #1}%
+  \fi
+}
+
+\endinput

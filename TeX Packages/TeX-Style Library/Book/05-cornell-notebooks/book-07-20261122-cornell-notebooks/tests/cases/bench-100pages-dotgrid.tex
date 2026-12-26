@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage[grid=dot]{cornellnote}
+\ifdefined\CornellGraphSketchPad\else
+  \let\CornellGraphSketchPad\GraphSketchPad
+\fi
+\newcount\BenchPage
+\begin{document}
+\CornellHeader{Kiểm thử hiệu năng}{100 trang lưới chấm và 50 khung vẽ}
+\loop
+  \advance\BenchPage by 1
+  \noindent Trang \the\BenchPage\par
+  \ifodd\BenchPage
+    \CornellGraphSketchPad[width=6.2cm,height=4.3cm]
+  \fi
+  \ifnum\BenchPage<100
+    \newpage
+\repeat
+\end{document}

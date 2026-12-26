@@ -1,0 +1,14 @@
+% Summary diagram 1 — commutativity: A + B = B + A (parallelogram). Transparent background.
+% Width 86 mm (summary right column). Units: mm.
+\begin{tikzpicture}[x=0.5mm,y=0.5mm]
+  % bbox tự nhiên (nhãn nằm trong khung): \useasboundingbox (0,0) rectangle (86,36);
+  \def\O{(4,4)}
+  % parallelogram sides (dashed reference)
+  \draw[refdash] (4,4) -- (40,12) -- (54,30) -- (18,22) -- cycle;
+  \draw[vbase] (4,4) -- (40,12);                  % A
+  \draw[vorange] (4,4) -- (18,22);                % B
+  \draw[vsum] (4,4) -- (54,30);                   % R = A + B
+  \node[labelsans, anchor=north] at (22,9.5) {\footnotesize $\vec A$};
+  \node[labelsans, anchor=east] at (9,16) {\footnotesize $\vec B$};
+  \node[labelsans, anchor=west] at (50,22) {\footnotesize $\vec R=\vec A+\vec B=\vec B+\vec A$};
+\end{tikzpicture}%

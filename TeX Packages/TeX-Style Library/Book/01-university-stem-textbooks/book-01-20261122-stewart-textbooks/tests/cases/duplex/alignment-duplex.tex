@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage[twoside,bindingoffset=4mm]{stewartvn}
+\begin{document}
+\stsection{1.1}{OddSectionTitle}
+OddBodyMarker.
+\begin{stexample}{OddExampleTitle}
+OddExampleBody.
+\end{stexample}
+\stexercises{1.1}
+\stexpart{PART I}{OddPartTitle}{OddPartInstructions.}
+\begin{stmcq}Odd question.\choices{\True A}{B}{C}{D}\loigiai{Answer.}\end{stmcq}
+\clearpage
+\stsection{1.2}{EvenSectionTitle}
+EvenBodyMarker.
+\begin{stexample}{EvenExampleTitle}
+EvenExampleBody.
+\end{stexample}
+\stexercises{1.2}
+\stexpart{PART I}{EvenPartTitle}{EvenPartInstructions.}
+\begin{stmcq}Even question.\choices{\True A}{B}{C}{D}\loigiai{Answer.}\end{stmcq}
+\clearpage
+\stexercises[full]{1.3}
+\stexpart{PART I}{FullOddPartTitle}{FullOddInstructions.}
+\begin{stmcq}Full odd question.\choices{\True A}{B}{C}{D}\end{stmcq}
+\clearpage
+\stexercises[full]{1.4}
+\stexpart{PART I}{FullEvenPartTitle}{FullEvenInstructions.}
+\begin{stmcq}Full even question.\choices{\True A}{B}{C}{D}\end{stmcq}
+\stprintsolutions
+\end{document}

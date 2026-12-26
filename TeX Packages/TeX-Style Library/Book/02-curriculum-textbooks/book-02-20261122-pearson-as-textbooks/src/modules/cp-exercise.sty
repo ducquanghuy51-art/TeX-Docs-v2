@@ -1,0 +1,132 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modules/cp-exercise}[2026/11/05 Pearson CP1 Exercises]
+
+\RequirePackage{modules/cp-badges}
+
+% ---------------------------------------------------------------------------
+% "No calculator" banner (section 3.6): a small calculator drawn in TikZ,
+% crossed out by a red circle and slash, followed by the instruction.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\cpNoCalc}{}{%
+  \tikz[baseline=-0.75ex]{%
+    % calculator body, 4 mm x 5.2 mm
+    \draw[cpText!70, line width=0.5pt, fill=cpPaper, rounded corners=0.5mm]
+      (-2mm,-2.6mm) rectangle (2mm,2.6mm);
+    % display
+    \fill[cpText!45] (-1.4mm,1.0mm) rectangle (1.4mm,2.0mm);
+    % 3 x 3 key grid
+    \foreach \cp@col in {0,1,2} {%
+      \foreach \cp@row in {0,1,2} {%
+        \fill[cpText!60]
+          ($(-1.4mm,-2.0mm)+(\cp@col*1.0mm,\cp@row*0.95mm)$)
+          rectangle ++(0.75mm,0.7mm);
+      }%
+    }%
+    % red prohibition sign
+    \draw[red, line width=0.7pt] (0,0) circle[radius=3.6mm];
+    \draw[red, line width=0.7pt] (135:3.6mm) -- (-45:3.6mm);
+  }%
+  \hspace{2mm}%
+  {\cpNavigationFont\itshape\small Do not use your calculator in this exercise.}%
+}
+
+% ---------------------------------------------------------------------------
+% \begin{ExerciseSet}[<options>][<label>] ... \end{ExerciseSet}
+% options: comma list; "nocalc" adds the no-calculator banner.
+% ---------------------------------------------------------------------------
+\ExplSyntaxOn
+\NewDocumentCommand{\cp@ifnocalc}{m +m}{
+  \clist_if_in:nnT {#1} {nocalc} {#2}
+}
+\ExplSyntaxOff
+
+\NewDocumentEnvironment{ExerciseSet}{O{} O{}}{%
+  \par\addvspace{\cpBoxSep}%
+  \needspace{6\baselineskip}%
+  \refstepcounter{cpexercise}%
+  \setcounter{cpquestion}{0}%
+  \ifstrempty{#2}{}{\label{#2}}%
+  \noindent\cpStructureLabel[cpStructure]{Exercise \thecpexercise}\par
+  \addvspace{\cpInsetSmall}%
+  \cp@ifnocalc{#1}{\noindent\cpNoCalc\par\addvspace{\cpGapSmall}}%
+}{%
+  \par\addvspace{\cpBoxSep}%
+}
+
+% ---------------------------------------------------------------------------
+% Questions.
+% \Q    plain question
+% \QP   problem-solving question (P badge in the left margin)
+% \QE   exam-style question (E badge)
+% \QEP  exam-style problem-solving question (E/P badge)
+% The label box starts at the left edge of the text block
+% (leftmargin - labelsep - labelwidth = 0), so the \llap'd badge sits in the
+% margin, level with the first line of the question.
+% \cpSetBadgeColor{<colour>} changes the badge colour (review exercises).
+% ---------------------------------------------------------------------------
+\newcommand{\cp@currentbadgecolor}{cpStructure}
+\NewDocumentCommand{\cpSetBadgeColor}{m}{\renewcommand{\cp@currentbadgecolor}{#1}}
+
+\newenvironment{cpQuestions}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{\cpQuestionIndent}%
+    \setlength{\labelwidth}{\cpQuestionLabelW}%
+    \setlength{\labelsep}{\cpInsetTiny}%
+    \setlength{\itemsep}{\cpParagraphSep}%
+    \setlength{\topsep}{\cpParagraphSep}%
+    \setlength{\parsep}{0pt}%
+    \renewcommand{\makelabel}[1]{##1}%
+  }%
+}{%
+  \end{list}%
+}
+
+\NewDocumentCommand{\Q}{}{%
+  \refstepcounter{cpquestion}%
+  \item[\cpLabelFont\thecpquestion\hfill]%
+}
+
+\newcommand{\cp@badgeitem}[1]{%
+  \refstepcounter{cpquestion}%
+  \item[\llap{\raisebox{-0.35ex}{\cpQuestionBadge[\cp@currentbadgecolor]{#1}}\hspace{\cpQuestionBadgeGap}}%
+        \cpLabelFont\thecpquestion\hfill]%
+}
+
+\NewDocumentCommand{\QP}{}{\cp@badgeitem{P}}
+\NewDocumentCommand{\QE}{}{\cp@badgeitem{E}}
+\NewDocumentCommand{\QEP}{}{\cp@badgeitem{E/P}}
+
+% ---------------------------------------------------------------------------
+% \cpMarks{<N>}: "(N marks)" flush right on the last line of the question,
+% or on a new line if it does not fit (TeXbook right-flush pattern).
+% Not called \marks: that name is the e-TeX \marks primitive used by the
+% LaTeX mark mechanism behind the running headers.
+% With \cp@shortmarkstrue (review exercises) the short form "(N)" is printed.
+% ---------------------------------------------------------------------------
+\newif\ifcp@shortmarks
+\NewDocumentCommand{\cpMarks}{m}{%
+  \unskip\nobreak\hfill\penalty50\hspace*{1em}\null\nobreak\hfill
+  \ifcp@shortmarks
+    \mbox{\cpLabelFont\footnotesize(#1)}%
+  \else
+    \mbox{\cpNavigationFont\footnotesize\color{cpTextMuted}(#1~\ifnum#1=1 mark\else marks\fi)}%
+  \fi
+}
+
+% ---------------------------------------------------------------------------
+% Sub-items in columns: \cpTasks[<columns>]{\task ... \task ...}
+% ---------------------------------------------------------------------------
+\settasks{%
+  label=\alph*,
+  label-format=\cpLabelFont,
+  label-width=1.3em,
+  label-offset=0.3em,
+  item-indent=1.6em,
+  column-sep=\cpColumnGap%
+}
+
+\NewDocumentCommand{\cpTasks}{O{3} +m}{%
+  \begin{tasks}(#1)#2\end{tasks}%
+}
+
+\endinput

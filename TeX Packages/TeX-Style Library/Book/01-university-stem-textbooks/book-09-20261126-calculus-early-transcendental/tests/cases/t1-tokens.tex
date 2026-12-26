@@ -1,0 +1,24 @@
+\documentclass{calcet}
+\begin{document}
+\chapter*{M1 -- token test}
+\newcommand\sw[2]{\par\noindent\colorbox{calcet-#2}{\rule{0pt}{12bp}\hspace{40bp}}\quad
+  \texttt{#1}~calcet-#2~\texttt{\calcettok{#1/cmyk}\calcettok{#1/gray}}~(\calcetstatus{#1/name})}
+\sw{COL-01}{red}\sw{COL-02}{blue}\sw{COL-03}{teal}\sw{COL-04}{black}\sw{COL-06}{white}
+\sw{COL-07}{tealgreen}\sw{COL-08}{paleyellow}\sw{COL-09}{gray30}\sw{COL-10}{curve}
+\sw{COL-11}{secant}\sw{COL-12}{guide}\sw{COL-13}{area}\sw{COL-14}{tablehead}
+\sw{COL-15}{techyellow}\sw{COL-16}{lightgreen}\sw{COL-17}{k40}\sw{COL-18}{k50}
+\sw{COL-19}{lightteal}\sw{COL-20}{iconyellow}\sw{COL-21}{iconblue}\sw{COL-22}{orange}
+\sw{COL-23}{lightred}\par
+\noindent\colorbox{calcet-gray0}{\rule{0pt}{12bp}\hspace{40bp}}\quad COL-05 = alias of COL-04\par
+\bigskip
+\calcettokcheck{COL-23/cmyk}\calcettokcheck{TYP-OPEN/size}\calcettokcheck{GR-22/body}
+\makeatletter
+\typeout{calcet-check: size=\f@size, baselineskip=\the\baselineskip}
+\ifdim\baselineskip=12pt \typeout{calcet-check: body 10/12 PASS}\else \typeout{calcet-check: body FAIL}\fi
+\makeatother
+\blockaccent{blue}\textcolor{calcet-accent}{accent=\calcetaccentname}\quad
+\blockaccent{teal}\textcolor{calcet-accent}{accent=\calcetaccentname}\quad
+\blockaccent{orange}\textcolor{calcet-accent}{accent=\calcetaccentname}\blockaccent{red}
+%% user override (calcetsetup)
+\calcetsetup{FONT/cal-tol=5}\typeout{calcet-check: override tol=\calcettok{FONT/cal-tol} (\calcetstatus{FONT/cal-tol})}
+\end{document}

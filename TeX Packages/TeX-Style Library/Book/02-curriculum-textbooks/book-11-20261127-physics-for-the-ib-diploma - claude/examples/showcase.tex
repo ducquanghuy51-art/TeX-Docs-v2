@@ -1,0 +1,68 @@
+% !TEX program = lualatex
+\documentclass{ib-physics}
+
+\begin{document}
+\pagenumbering{roman}
+\tableofcontents
+
+\ibfmtitle{Lời nói đầu}
+\ibtocentry{Lời nói đầu}
+Tài liệu minh họa đầy đủ các thành phần sư phạm của lớp \texttt{ib-physics} bằng tiếng Việt chuẩn Unicode.
+
+\mainmatter
+\pagenumbering{arabic}
+
+% ===========================================================================
+% CHƯƠNG 1: ĐO LƯỜNG VÀ SAI SỐ
+% ===========================================================================
+\ibchapter{Đo lường và Sai số}
+\begin{ibessential}
+  \item Vật lý là khoa học thực nghiệm dựa trên phép đo định lượng chính xác.
+  \item Mọi phép đo vật lý đều đi kèm một độ bất định (sai số) nhất định.
+\end{ibessential}
+
+\ibsection{1.1}{Phép đo trong Vật lý}
+\ibhand Sai số hệ thống và sai số ngẫu nhiên ảnh hưởng khác nhau đến độ chính xác và độ chụm của kết quả đo.
+
+\begin{ibNoS}{nos-ch1}
+  Hệ đơn vị quốc tế (SI) chuẩn hóa bảy đại lượng cơ bản giúp các nhà khoa học trên toàn thế giới trao đổi kết quả nhất quán.
+\end{ibNoS}
+
+\begin{ibQuestions}
+  \item Nêu tên và ký hiệu đơn vị chuẩn SI của khối lượng, độ dài và thời gian.
+  \item Phân biệt sai số hệ thống và sai số ngẫu nhiên bằng một ví dụ thực nghiệm.
+\end{ibQuestions}
+
+% ===========================================================================
+% CHƯƠNG 2: CƠ HỌC
+% ===========================================================================
+\ibchapter[Cơ học]{Cơ học và Chuyển động}
+\begin{ibessential}
+  \item Định luật II Newton liên hệ trực tiếp hợp lực tác dụng với gia tốc của vật.
+\end{ibessential}
+
+\ibsection{2.1}{Động học và Động lực học}
+\begin{ibExample}
+  Một vật khối lượng $m = 2{,}0\text{ kg}$ chịu tác dụng của hợp lực không đổi $F = 10\text{ N}$. Tính gia tốc của vật.
+  \begin{ibSolution}
+    \ibBoxEq{a = \ibfrac{F}{m} = \ibfrac{10}{2{,}0} = 5{,}0\text{ m\,s}^{-2}}
+  \end{ibSolution}
+\end{ibExample}
+
+\begin{ibExamSection}
+  \ibexampaper{Phần 1}
+  \item Một vật chuyển động thẳng nhanh dần đều từ trạng thái nghỉ đạt vận tốc $12\text{ m\,s}^{-1}$ sau $4{,}0\text{ s}$. Tính quãng đường vật đi được.
+  \ibcredit{Đề minh họa Vật lý IB}
+\end{ibExamSection}
+
+\backmatter
+\ibbackmattertitle{Đáp án}
+\begin{ibBackColumns}{3}
+  \ibanschapter{1}{Đo lường và Sai số}
+  \ibpaper{Phần 1}
+  \ans{1}{a}{$\mathrm{kg}$, $\mathrm{m}$, $\mathrm{s}$}
+  \ibanschapter{2}{Cơ học}
+  \ibpaper{Phần 1}
+  \ans{1}{a}{$24\text{ m}$}
+\end{ibBackColumns}
+\end{document}

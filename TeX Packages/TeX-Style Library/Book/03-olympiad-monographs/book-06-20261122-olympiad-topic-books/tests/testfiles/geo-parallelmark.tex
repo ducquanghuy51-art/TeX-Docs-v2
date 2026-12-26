@@ -1,0 +1,16 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo]{vnolympiad}
+\begin{document}
+\olympsection{Dấu song song}
+\begin{tikzpicture}[olympscale=1cm]
+  \coordinate (A) at (0,0);\coordinate (B) at (6,0);\coordinate (C) at (2,3);\coordinate (D) at (8,3);
+  \draw[olympline] (A)--(B)--(D)--(C)--cycle;
+  \olympparallelmark{A}{B}\olympparallelmark{C}{D}
+  \olympparallelmark[2]{A}{C}\olympparallelmark[2]{B}{D}
+  % đoạn nghiêng, đơn vị nhỏ và có xoay
+  \begin{scope}[xshift=9cm]
+    \coordinate (P) at (0,0);\coordinate (Q) at (3,2);
+    \draw[olympline] (P)--(Q);\olympparallelmark[3]{P}{Q}
+  \end{scope}
+\end{tikzpicture}
+\end{document}

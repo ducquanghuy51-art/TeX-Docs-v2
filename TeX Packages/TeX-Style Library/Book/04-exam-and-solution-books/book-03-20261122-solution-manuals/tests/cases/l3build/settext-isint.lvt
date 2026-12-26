@@ -1,0 +1,18 @@
+% \smsettext doi nhan co dinh; \sm@isint kiem tra chuoi chi gom chu so
+\documentclass{article}
+\input{regression-test}
+\usepackage{vnsolmanual}
+\makeatletter
+\begin{document}
+\START
+\TEST{smsettext}{%
+  \TYPE{truoc: \smtxt@trap}%
+  \smsettext{trap}{BAY}%
+  \TYPE{sau: \smtxt@trap}%
+}
+\TEST{isint}{%
+  \sm@isint{123}{\TYPE{123: so}}{\TYPE{123: khong}}%
+  \sm@isint{12a}{\TYPE{12a: so}}{\TYPE{12a: khong}}%
+  \sm@isint{}{\TYPE{rong: so}}{\TYPE{rong: khong}}%
+}
+\END

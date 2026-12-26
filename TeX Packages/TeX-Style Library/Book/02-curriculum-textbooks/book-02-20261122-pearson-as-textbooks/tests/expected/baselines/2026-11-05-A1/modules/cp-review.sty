@@ -1,0 +1,155 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modules/cp-review}[2026/11/05 Pearson CP1 Review & Mixed Exercises]
+
+\RequirePackage{modules/cp-exercise}
+\RequirePackage{multicol}
+
+% \cpSetQuestion{<n>}: the next \Q/\QP/\QE/\QEP is numbered <n>
+% (used when only some questions of an exercise are reproduced).
+\NewDocumentCommand{\cpSetQuestion}{m}{%
+  \setcounter{cpquestion}{\numexpr#1-1\relax}%
+}
+
+% ---------------------------------------------------------------------------
+% \begin{MixedExercise}[<options>] ... \end{MixedExercise}
+% End-of-chapter exercise; options as for ExerciseSet ("nocalc").
+% The question list is opened automatically: type \Q, \QP, \QE, \QEP directly.
+% ---------------------------------------------------------------------------
+\NewDocumentEnvironment{MixedExercise}{O{}}{%
+  \par\addvspace{\cpBoxSep}%
+  \needspace{6\baselineskip}%
+  \setcounter{cpquestion}{0}%
+  \noindent\cpRectBadge[cpBlue]{Mixed exercise \thechapter}\par
+  \addvspace{2mm}%
+  \cp@ifnocalc{#1}{\noindent\cpNoCalc\par\addvspace{1.5mm}}%
+  \begin{cpQuestions}%
+}{%
+  \end{cpQuestions}%
+  \par\addvspace{\cpBoxSep}%
+}
+
+% ---------------------------------------------------------------------------
+% \begin{ReviewExercise}{<number>} ... \end{ReviewExercise}
+% Starts a new page: "Review exercise" heading with a strip of four
+% decorative tiles, a huge review number on the right, then two columns of
+% questions with cpReviewOrange margin badges and short "(N)" marks.
+% \cpSecRef{<section>} ends a question with a right-aligned back-reference.
+% ---------------------------------------------------------------------------
+\newlength{\cp@rv@tilew}
+
+\NewDocumentEnvironment{ReviewExercise}{m}{%
+  \clearpage
+  \thispagestyle{plain}%
+  \setcounter{cpquestion}{0}%
+  \cpSetBadgeColor{cpReviewOrange}%
+  \cp@shortmarkstrue
+  \setlength{\cp@rv@tilew}{\dimexpr(0.72\textwidth-6mm)/4\relax}%
+  \noindent
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\textwidth,-30mm);
+    \node[
+      anchor=north west,
+      inner sep=0pt,
+      text=cpReviewOrange,
+      font=\fontsize{24}{28}\selectfont\sffamily
+    ] at (0,0) {Review exercise};
+    \foreach \cp@rv@from/\cp@rv@to [count=\cp@rv@i from 0] in
+        {cpBlue!80!black/cpLightBlue, black!85/cpBlue!45,
+         cpBlue!25/white, cpPurple!70!black/cpLightBlue} {%
+      \shade[left color=\cp@rv@from, right color=\cp@rv@to, rounded corners=1mm]
+        (\cp@rv@i*\cp@rv@tilew+\cp@rv@i*2mm, -13mm)
+        rectangle ++(\cp@rv@tilew, -15mm);
+    }%
+    \node[
+      anchor=north east,
+      inner sep=0pt,
+      text=cpReviewOrange,
+      font=\fontsize{65}{65}\selectfont\sffamily\bfseries
+    ] at (\textwidth,1mm) {#1};
+  \end{tikzpicture}\par
+  \addvspace{4mm}%
+  \setlength{\columnsep}{10mm}%
+  \begin{multicols}{2}%
+  \begin{cpQuestions}%
+}{%
+  \end{cpQuestions}%
+  \end{multicols}%
+}
+
+\NewDocumentCommand{\cpSecRef}{m}{%
+  \par\nopagebreak\hfill\mbox{\sffamily\footnotesize\color{cpBlue}$\leftarrow$~#1}\par
+}
+
+% ---------------------------------------------------------------------------
+% \begin{ChapterSummary} \item ... \end{ChapterSummary}
+% "Summary of key points" box: light-blue fill, blue rules on the top and
+% bottom edges, badge flush on the top-left corner, bold blue numbers.
+% ---------------------------------------------------------------------------
+% Measure once, using the box already typeset by tcolorbox. Short summaries
+% move intact; summaries taller than a page retain normal breakable behaviour.
+\newlength{\cp@summary@height}
+\newcommand{\cp@summary@reserve}{%
+  \par
+  \setlength{\cp@summary@height}{\dimexpr
+    \ht\tcb@upperbox+\dp\tcb@upperbox+
+    \kvtcb@top+\kvtcb@bottom+2\kvtcb@boxsep+
+    \kvtcb@top@rule@stand+\kvtcb@bottom@rule@stand\relax}%
+  \ifdim\cp@summary@height<\textheight
+    % tcolorbox checks this threshold AFTER accounting for the real page
+    % space and all padding. Thus a short summary cannot split at an edge case.
+    \edef\kvtcb@breakminlines{\fpeval{
+      (\ht\tcb@upperbox+\dp\tcb@upperbox)/\baselineskip}}%
+  \else
+    \Needspace{0.4\textheight}%
+  \fi
+  \addvspace{\cpBoxSep}%
+}
+\newcommand{\cp@summary@continued}{%
+  \node[anchor=north west,inner sep=0pt] at (frame.north west)
+    {\cpRectBadge[cpBlue]{Summary of key points -- continued}};%
+}
+
+\tcbset{
+  cp/summary/.style={%
+    enhanced,
+    breakable,
+    colback=cpLightBlue,
+    boxrule=0pt,
+    frame hidden,
+    sharp corners,
+    borderline north={1pt}{0pt}{cpBlue},
+    borderline south={1pt}{0pt}{cpBlue},
+    left=\cpBoxPad,
+    right=\cpBoxPad,
+    top=8mm,
+    bottom=3mm,
+    before={\cp@summary@reserve},
+    lines before break=5,
+    overlay middle={\cp@summary@continued},
+    overlay last={\cp@summary@continued},
+    after skip=\cpBoxSep,
+    overlay unbroken and first={%
+      \node[anchor=north west, inner sep=0pt]
+        at (frame.north west) {\cpRectBadge[cpBlue]{Summary of key points}};
+    }%
+  },
+}
+
+\NewDocumentEnvironment{ChapterSummary}{}{%
+  \markright{Summary of key points}%
+  \begin{tcolorbox}[cp/summary]%
+  \clubpenalty=10000 \widowpenalty=10000
+  \begin{enumerate}[
+    label=\textcolor{cpBlue}{\sffamily\bfseries\arabic*},
+    leftmargin=7mm,
+    labelsep=3mm,
+    itemsep=3pt,
+    topsep=0pt,
+    parsep=2pt
+  ]%
+}{%
+  \end{enumerate}%
+  \end{tcolorbox}%
+}
+
+\endinput

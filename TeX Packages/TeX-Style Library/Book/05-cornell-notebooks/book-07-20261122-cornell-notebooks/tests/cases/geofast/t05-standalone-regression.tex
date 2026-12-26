@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{cornellnote}
+
+\begin{document}
+
+\CornellHeader{Kiểm thử Độc lập}{GeoPad \& GeoSplit không nạp fastgeo}
+
+\CornellGeoPad[width=6cm, height=4.5cm, grid=dot, label={Standalone TikZ}]{
+  \draw[cnPrimary, line width=0.8pt] (-1.5,-1) -- (1.5,-1) -- (0,1.2) -- cycle;
+  \fill[cnAccent] (0,0) circle (2pt);
+}
+
+\vspace{10pt}
+
+\CornellGeoSplit[grid=none, label={Standalone Split}, teacher-overlay={\node at (0,0) {T};}]{
+  \draw[cnPrimary, thick] (0,0) circle (1.2cm);
+}{
+  \textbf{Chứng minh độc lập:}\par
+  Không nạp \texttt{fastgeo} hay \texttt{fastgeo-draw}; mọi khung vẽ TikZ thuần túy chạy bình thường, không phát sinh cảnh báo.
+}
+
+\end{document}

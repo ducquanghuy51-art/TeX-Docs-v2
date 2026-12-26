@@ -1,0 +1,98 @@
+{
+  "forms": [
+    {
+      "case": "omr-long",
+      "form_pages": 3,
+      "page_identifiers": [
+        {
+          "pdf_page": 14,
+          "name_and_code": true,
+          "continued": false,
+          "more_pages_notice": true
+        },
+        {
+          "pdf_page": 15,
+          "name_and_code": true,
+          "continued": true,
+          "more_pages_notice": true
+        },
+        {
+          "pdf_page": 16,
+          "name_and_code": true,
+          "continued": true,
+          "more_pages_notice": false
+        }
+      ],
+      "circle_count": 576,
+      "filled_marks": 0,
+      "mean_circle_diameter_mm": 3.866109256391172,
+      "writing_groups": 12,
+      "mean_cell_width_mm": 6.000060837357132,
+      "mean_cell_height_mm": 6.000042894151475,
+      "all_shapes_within_page": true
+    },
+    {
+      "case": "omr-long-a4",
+      "form_pages": 3,
+      "page_identifiers": [
+        {
+          "pdf_page": 12,
+          "name_and_code": true,
+          "continued": false,
+          "more_pages_notice": true
+        },
+        {
+          "pdf_page": 13,
+          "name_and_code": true,
+          "continued": true,
+          "more_pages_notice": true
+        },
+        {
+          "pdf_page": 14,
+          "name_and_code": true,
+          "continued": true,
+          "more_pages_notice": false
+        }
+      ],
+      "circle_count": 576,
+      "filled_marks": 0,
+      "mean_circle_diameter_mm": 3.8661082844675323,
+      "writing_groups": 12,
+      "mean_cell_width_mm": 6.0000606130670615,
+      "mean_cell_height_mm": 6.000042894151475,
+      "all_shapes_within_page": true
+    },
+    {
+      "case": "omr-long-teacher",
+      "form_pages": 3,
+      "page_identifiers": [
+        {
+          "pdf_page": 14,
+          "name_and_code": true,
+          "continued": false,
+          "more_pages_notice": true
+        },
+        {
+          "pdf_page": 15,
+          "name_and_code": true,
+          "continued": true,
+          "more_pages_notice": true
+        },
+        {
+          "pdf_page": 16,
+          "name_and_code": true,
+          "continued": true,
+          "more_pages_notice": false
+        }
+      ],
+      "circle_count": 576,
+      "filled_marks": 168,
+      "mean_circle_diameter_mm": 3.866109256391172,
+      "writing_groups": 12,
+      "mean_cell_width_mm": 6.000060837357132,
+      "mean_cell_height_mm": 6.000042894151475,
+      "all_shapes_within_page": true
+    }
+  ],
+  "physical_sizes_match_across_papers": true
+}

@@ -1,0 +1,38 @@
+\vnthptsolexambegin{1}
+\vnthptsolpart{1}{1}
+\vnthptsolentry{1}{1}{1}{\vnthptsolutiontext {auto}{Điều kiện $x>0$. Ta có $x=2^3=8$.}}
+\vnthptsolentry{1}{1}{2}{\vnthptsolutiontext {auto}{Lấy đạo hàm từng hạng tử: $f'(x)=3x^2-3$.\pitfall {Hằng số có đạo hàm bằng $0$; đạo hàm của $-3x$ là $-3$.}}}
+\vnthptsolentry{1}{1}{3}{\vnthptsolutiontext {auto}{$u_{10}=2+9\cdot 3=29$ nên $S_{10}=10(2+29)/2=155$.}}
+\vnthptsolentry{1}{1}{4}{\vnthptsolutiontext {auto}{$|z|=\sqrt {3^2+4^2}=5$.}}
+\vnthptsolentry{1}{1}{5}{\vnthptsolutiontext {auto}{$\int _0^2x\,dx=[x^2/2]_0^2=2$.\casio {Có thể dùng chức năng tích phân xác định để kiểm tra lại giá trị vừa tính.}}}
+\vnthptsolentry{1}{1}{6}{\vnthptsolutiontext {auto}{Các hệ số của $x,y,z$ tạo thành một vectơ pháp tuyến: $\vec n=(2,-1,3)$.}}
+\vnthptsolentry{1}{1}{7}{\vnthptsolutiontext {auto}{Có ba kết quả thuận lợi là $2,4,6$ trong sáu kết quả đồng khả năng; xác suất bằng $3/6=1/2$.}}
+\vnthptsolentry{1}{1}{8}{\vnthptsolutiontext {auto}{$V=\frac 43\pi r^3=\frac 43\pi \cdot 27=36\pi $.}}
+\vnthptsolentry{1}{1}{9}{\vnthptsolutiontext {auto}{$f(x)=5-(x-2)^2\le 5$; dấu bằng tại $x=2$.}}
+\vnthptsolentry{1}{1}{10}{\vnthptsolutiontext {auto}{Vì $9=3^2$ nên $x-1=2$, suy ra $x=3$.}}
+\vnthptsolentry{1}{1}{11}{\vnthptsolutiontext {auto}{$d=|3\cdot 1+4\cdot 2-1|/\sqrt {3^2+4^2}=10/5=2$.}}
+\vnthptsolentry{1}{1}{12}{\vnthptsolutiontext {auto}{Theo nhị thức Newton, hệ số cần tìm là $\binom 52=10$.}}
+\vnthptsolpart{1}{2}
+\vnthptsolentry{1}{2}{1}{\vnthptsolutiontext {auto}{\begin {tfsol} \tfitem {Đạo hàm của đa thức là $f'(x)=2x-2$.} \tfitem {Với $x<1$ thì $f'(x)<0$, nên $f$ nghịch biến.} \tfitem {Ta có $f(x)=(x-1)^2+2\ge 2$; dấu bằng khi $x=1$.} \tfitem {Do $f(x)\ge 2>0$, phương trình không có nghiệm thực.} \end {tfsol}}}
+\vnthptsolentry{1}{2}{2}{\vnthptsolutiontext {auto}{\begin {tfsol} \tfitem {a}{D}{$u_2=u_1q=6$.} \tfitem {b}{D}{$u_3=u_1q^2=18$.} \tfitem {c}{S}{$u_4=u_1q^3=54$, khác $36$.} \tfitem {d}{D}{$2+6+18=26$.} \end {tfsol}}}
+\vnthptsolentry{1}{2}{3}{\vnthptsolutiontext {auto}{\begin {tfsol} \tfitem {Đổi dấu phần ảo được $\overline z=1-i$.} \tfitem {$|z|=\sqrt {1^2+1^2}=\sqrt 2$.} \tfitem {$z^2=1+2i+i^2=2i$, khác $2$.} \tfitem {$z\overline z=|z|^2=2$.} \end {tfsol}}}
+\vnthptsolentry{1}{2}{4}{\vnthptsolutiontext {auto}{\begin {tfsol} \tfitem {Lấy tọa độ điểm cuối trừ tọa độ điểm đầu.} \tfitem {$AB=\sqrt {1+4+4}=3$.} \tfitem {Trung điểm đúng là $(1/2,1,1)$.} \tfitem {Vì $AB=3$, điểm $B$ nằm trên mặt cầu đã cho.} \end {tfsol}}}
+\vnthptsolpart{1}{3}
+\vnthptsolentry{1}{3}{1}{\vnthptsolutiontext {auto}{$3\cdot 4=12$.}}
+\vnthptsolentry{1}{3}{2}{\vnthptsolutiontext {auto}{$-3/2=-1{,}5$.}}
+\vnthptsolentry{1}{3}{3}{\vnthptsolutiontext {auto}{$3/4=0{,}75$.}}
+\vnthptsolentry{1}{3}{4}{\vnthptsolutiontext {auto}{$S=2026$.}}
+\vnthptsolentry{1}{3}{5}{\vnthptsolutiontext {auto}{$2^3=8$.}}
+\vnthptsolentry{1}{3}{6}{\vnthptsolutiontext {auto}{Trung bình là $(1+2+3+4)/4=2{,}5$.}}
+\vnthptsolexamend{1}
+\vnthptsolexambegin{2}
+\vnthptsolpart{2}{1}
+\vnthptsolentry{2}{1}{1}{\vnthptsolutiontext {auto}{$i^2=-1$ nên $i^4=(-1)^2=1$.}}
+\vnthptsolentry{2}{1}{2}{\vnthptsolutiontext {flow}{Vì $f(-x)=f(x)$ với mọi $x\in \R $, đồ thị đối xứng qua trục tung. Một hệ thức liên quan được trình bày toàn chiều ngang: \wideformula {\vnparen *{\frac {x+y}{2}}^2+\vnparen *{\frac {x-y}{2}}^2 =\frac {x^2+2xy+y^2+x^2-2xy+y^2}{4}=\frac {x^2+y^2}{2}.} Sau công thức rộng, mạch lập luận tiếp tục trước khi chuyển sang câu kế tiếp.}}
+\vnthptsolentry{2}{1}{3}{\vnthptsolutiontext {auto}{Lôgarit biến tích các số dương thành tổng các lôgarit.\pitfall {Tránh tách $\ln (a+b)$ thành tổng hai lôgarit. Quy tắc trên áp dụng cho tích.}}}
+\vnthptsolentry{2}{1}{4}{\vnthptsolutiontext {auto}{$S=\int _0^2x^2\vndiff x=[x^3/3]_0^2=8/3$.\casio {Nhập hàm và hai cận để kiểm tra giá trị tích phân. Khi trình bày, vẫn ghi nguyên hàm và bước thay cận.}}}
+\vnthptsolpart{2}{2}
+\vnthptsolentry{2}{2}{5}{\vnthptsolutiontext {short}{\begin {argumentblock} Cộng hai phương trình được $2x=4$, suy ra $x=2$.\scoring {0,5 điểm} \par Thay vào $x+y=3$ được $y=1$.\scoring {0,5 điểm} \conclusion {Vậy nghiệm của hệ là $(2,1)$.} \end {argumentblock}}}
+\vnthptsolentry{2}{2}{6}{\vnthptsolhintbox {Thử dùng bất đẳng thức Cauchy--Schwarz. Tính tổng ba mẫu số trước.}}
+\vnthptsolentry{2}{2}{6}{\vnthptsolutiontext {auto}{\begin {argumentblock}Theo Cauchy--Schwarz, \[\begin {aligned} &\left (\frac 1{1+a}+\frac 1{1+b}+\frac 1{1+c}\right )\\ &\qquad {}\cdot (3+a+b+c)\ge 9. \end {aligned}\] \conclusion {Do $a+b+c=3$, suy ra tổng không nhỏ hơn $9/6=3/2$. Dấu bằng khi $a=b=c=1$.}\end {argumentblock} \remarkbox {Dạng tổng quát: với $x_i>0$, ta có $\sum _{i=1}^n1/x_i\ge n^2/(\sum _{i=1}^nx_i)$.}}}
+\vnthptsolexamend{2}

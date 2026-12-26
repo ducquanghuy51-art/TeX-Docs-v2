@@ -1,0 +1,90 @@
+%% test-m3-investigation.tex -- M3-C. All text is made up.
+%% Lines that are measured start with a unique key (letters-digits).
+\documentclass{igcsebook}
+\newtcolorbox{testbox}{igm block,colback=white,colframe=red,boxrule=3bp,arc=0mm,title=Test,width=312bp}
+\newcount\fillcount
+\newcommand\fillparas[2]{\fillcount=1
+  \loop\par #1-\the\fillcount\ filler paragraph.\ifnum\fillcount<#2\relax\advance\fillcount1\repeat\par}
+\begin{document}
+\expandafter\newwrite\csname tf@toc\endcsname
+\immediate\openout\csname tf@toc\endcsname=\jobname.toc
+\mainmatter
+\topic{Numbers}
+% ================ page 1 (recto): an ordinary chapter, with its rule
+\chapter{Number and language}
+\section{ha-1 A section}
+ra-1 text of the chapter.
+% ================ page 2 (verso): investigation of topic 1, starting with text
+\investigation
+ta-1 an investigation that opens with text.
+
+ta-2 more text before the questions.
+\begin{invquestions}
+\item qa-1 first question.
+\item qa-2 second question, long enough to run on to a second line of the column so that the
+leading inside one question is also measured here.\\qa-3 forced line.
+\item qa-4 third question.
+\end{invquestions}
+ta-3 text after the questions.
+\investigationstep{1/2.}{sa-1 Try simple cases:}
+ta-4 text after the first step.
+
+ta-5 another paragraph.
+\investigationstep{3.}{sb-1 Enter the results:}
+ta-6 text after the second step.
+\clearpage
+% ================ page 3 (recto): no section here; the head shows the name of the section
+\investigationstep{4/5.}{sc-1 Look for a pattern in the results and describe what changes from one
+case to the next:}
+tb-1 text after a two-line step at the top of a page.
+
+\begin{extended}
+tb-2 extended material inside an investigation.
+\end{extended}
+\begin{testbox}
+tb-3 a box that declares itself to the margin rule.
+\end{testbox}
+\clearpage
+% ================ page 4 (verso): a section, questions with parts and two-digit numbers
+\section{sd-1 Primes and squares}
+tc-1 text under the section.
+\begin{invquestions}[start=9]
+\item qb-1 question nine.
+\begin{invquestions}
+\item pa-1 first part.
+\item pa-2 second part.
+\end{invquestions}
+\item qb-2 question ten.
+\end{invquestions}
+\clearpage
+% ================ page 5 (recto): head follows the last section
+\section{se-1 ICT activity 1}
+td-1 text.
+\investigationstep{6.}{sf-1 A step straight before a section:}
+\section{sg-1 ICT activity 2}
+td-2 text.
+\clearpage
+% ================ a long investigation: a plain middle page keeps no rule
+\fillparas{fa}{8}
+% ================ page 7 (recto or verso as it falls): the next chapter gets its rule back
+\chapter{Accuracy}
+\section{hb-1 Approximation}
+rb-1 last line of this chapter.
+% ================ one filler page, so that the topic 9 opener falls on a recto
+\clearpage
+gp-1 a second page of the chapter.
+% ================ topic 9: a recto opener that starts with a heading, spaced questions
+\setcounter{igmtopic}{8}
+\topic{Statistics}
+\investigation
+\section{sh-1 Heights and percentiles}
+te-1 text.
+\begin{invquestions}[spaced]
+\item qc-1 spaced question one.
+\item qc-2 spaced question two.
+\item qc-3 spaced question three.
+\end{invquestions}
+\investigationstep{7.}{si-1 Test the rule:}
+\investigationstep{8.}{sj-1 Check the answer:}
+te-2 text after two steps in a row.
+\end{document}

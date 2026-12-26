@@ -1,0 +1,77 @@
+% vnthptbook 3.1 — config
+\pgfkeys{/vnthpt/layout/.is family,/vnthpt/layout,
+ unit/.code={\setlength\vnthpt@unit{#1}\vnthpt@applyspacing},
+ hairline/.code={\setlength\vnthpt@hairline{#1}},
+ rule/.code={\setlength\vnthpt@rule{#1}},
+ emphasis/.code={\setlength\vnthpt@emphasis{#1}},
+ scorecard-notes/.is if=vnthpt@scnotes,
+ tf-label-style/.is choice,
+ tf-label-style/plain/.code={\def\vnthpt@tflabelstyle{plain}},
+ tf-label-style/softbadge/.code={\def\vnthpt@tflabelstyle{softbadge}},
+ solution-sections/.is choice,
+ solution-sections/flow/.code={\vnthpt@flowsectionstrue},
+ solution-sections/fullwidth/.code={\vnthpt@flowsectionsfalse},
+ solution-openings/.is choice,
+ solution-openings/adaptive/.code={\def\vnthpt@solutionopenings{adaptive}},
+ solution-openings/page/.code={\def\vnthpt@solutionopenings{page}},
+ essay-solution-columns/.is choice,
+ essay-solution-columns/1/.code={\def\vnthpt@essaysolcols{1}},
+ essay-solution-columns/2/.code={\def\vnthpt@essaysolcols{2}},
+ essay-solution-columns/inherit/.code={\def\vnthpt@essaysolcols{inherit}},
+ density/.is choice,
+ density/balanced/.code={\def\vnthpt@density{balanced}\def\vnthpt@qspace{2\vnthpt@unit}\def\vnthpt@solspace{\vnthpt@unit}\def\vnthpt@parspace{.75\vnthpt@unit plus .25\vnthpt@unit minus .125\vnthpt@unit}\def\vnthpt@solparspace{.5\vnthpt@unit plus .125\vnthpt@unit minus .125\vnthpt@unit}\vnthpt@applyspacing},
+ density/compact/.code={\def\vnthpt@density{compact}\def\vnthpt@qspace{1.5\vnthpt@unit}\def\vnthpt@solspace{.75\vnthpt@unit}\def\vnthpt@parspace{.5\vnthpt@unit plus .25\vnthpt@unit minus .125\vnthpt@unit}\def\vnthpt@solparspace{.375\vnthpt@unit plus .125\vnthpt@unit minus .125\vnthpt@unit}\vnthpt@applyspacing},
+ density/relaxed/.code={\def\vnthpt@density{relaxed}\def\vnthpt@qspace{2.5\vnthpt@unit}\def\vnthpt@solspace{1.5\vnthpt@unit}\def\vnthpt@parspace{1\vnthpt@unit plus .25\vnthpt@unit minus .125\vnthpt@unit}\def\vnthpt@solparspace{.75\vnthpt@unit plus .125\vnthpt@unit minus .125\vnthpt@unit}\vnthpt@applyspacing}}
+
+\pgfkeys{/vnthpt/layout/column-gap/.code={\setlength\vnthpt@colgap{#1}},
+ /vnthpt/layout/short-solution-lines/.store in=\vnthpt@shortlines}
+\pgfkeys{/vnthpt/layout/omr-cell-size/.code={\setlength\vnthpt@omr@cell{#1}},
+ /vnthpt/layout/omr-mark-size/.code={\setlength\vnthpt@omr@marksize{#1}}}
+\ifvnthpt@print
+ \def\vnthpt@choiceoutline{black!85}\def\vnthpt@tfoutline{black!85}\def\vnthpt@omroutline{black!85}\def\vnthpt@writingdivider{black!70}\def\vnthpt@keyoutline{black!50}
+\else
+ \def\vnthpt@choiceoutline{maincolor!45}\def\vnthpt@tfoutline{black!40}\def\vnthpt@omroutline{maincolor!55}\def\vnthpt@writingdivider{maincolor!35}\def\vnthpt@keyoutline{maincolor!25}
+\fi
+
+\def\vnthpt@metapt{9}\def\vnthpt@metaleading{12}
+\newcommand\vnthpt@fontmeta{\sffamily\fontsize{\vnthpt@metapt}{\vnthpt@metaleading}\selectfont}
+\def\vnthpt@labelpt{11}\def\vnthpt@labelleading{14}
+\newcommand\vnthpt@fontlabel{\sffamily\bfseries\fontsize{\vnthpt@labelpt}{\vnthpt@labelleading}\selectfont}
+\def\vnthpt@sectionpt{13}\def\vnthpt@sectionleading{17}
+\newcommand\vnthpt@fontsection{\sffamily\bfseries\fontsize{\vnthpt@sectionpt}{\vnthpt@sectionleading}\selectfont}
+\def\vnthpt@titlept{24}\def\vnthpt@titleleading{29}
+\newcommand\vnthpt@fonttitle{\sffamily\bfseries\fontsize{\vnthpt@titlept}{\vnthpt@titleleading}\selectfont}
+\def\vnthpt@partpt{32}\def\vnthpt@partleading{39}
+\newcommand\vnthpt@fontpart{\sffamily\bfseries\fontsize{\vnthpt@partpt}{\vnthpt@partleading}\selectfont}
+\pgfkeys{/vnthpt/layout,
+ theme/.code={\vnthptsettheme{#1}},
+ title-size/.store in=\vnthpt@titlept,title-leading/.store in=\vnthpt@titleleading,
+ section-size/.store in=\vnthpt@sectionpt,section-leading/.store in=\vnthpt@sectionleading,
+ label-size/.store in=\vnthpt@labelpt,label-leading/.store in=\vnthpt@labelleading,
+ meta-size/.store in=\vnthpt@metapt,meta-leading/.store in=\vnthpt@metaleading,
+ solution-columns/.code={\IfEqCase{#1}{{1}{\def\vnthptsolcols{1}}{2}{\def\vnthptsolcols{2}}}[\PackageError{vnthptbook}{Invalid solution-columns}{Use 1 or 2.}]},
+ choice-columns/.is choice,
+ choice-columns/auto/.code={\def\vnthptchoicesforce{auto}},
+ choice-columns/1/.code={\def\vnthptchoicesforce{1}},
+ choice-columns/2/.code={\def\vnthptchoicesforce{2}},
+ choice-columns/4/.code={\def\vnthptchoicesforce{4}},
+ accessibility/.code={\ifvnthpt@documentstarted\PackageError{vnthptbook}{Accessibility policy is preamble-only}{Set it before begin document.}\else
+  \IfEqCase{#1}{{standard}{\vnthpt@accessiblefalse}{enhanced}{\vnthpt@accessibletrue}}[\PackageError{vnthptbook}{Invalid accessibility policy}{Use standard or enhanced.}]\fi}}
+
+\newcommand\vnthpt@validatefont[1]{%
+ \@tempdima=\csuse{vnthpt@#1pt}pt\relax
+ \@tempdimb=\csuse{vnthpt@#1leading}pt\relax
+ \ifdim\@tempdima<8pt\PackageError{vnthptbook}{Type size is below 8pt}{Use numeric point sizes of at least 8.}\fi
+ \ifdim\@tempdima>96pt\PackageError{vnthptbook}{Type size exceeds 96pt}{Use numeric point sizes up to 96.}\fi
+ \ifdim\@tempdimb<\@tempdima\PackageError{vnthptbook}{Leading is smaller than type size}{Set the corresponding leading key in the same configuration.}\fi}
+\newcommand\vnthpt@validateconfig{\forcsvlist{\vnthpt@validatefont}{meta,label,section,title,part}}
+
+\newcommand\SetExamSolutionColumns[2]{%
+ \IfEqCase{#2}{{1}{\csgdef{vnthpt@design@solcols@#1}{1}}{2}{\csgdef{vnthpt@design@solcols@#1}{2}}}%
+ [\PackageError{vnthptbook}{Invalid per-exam solution columns}{Use 1 or 2.}]}
+\newcommand\SetPartSolutionColumns[3]{%
+ \IfEqCase{#3}{{1}{\csgdef{vnthpt@design@partcols@#1@#2}{1}}{2}{\csgdef{vnthpt@design@partcols@#1@#2}{2}}}%
+ [\PackageError{vnthptbook}{Invalid per-part solution columns}{Use 1 or 2.}]}
+\newcommand\SetQuestionSolutionColumns[4]{%
+ \IfEqCase{#4}{{1}{\csgdef{vnthpt@design@qcols@#1@#2@#3}{1}}{2}{\csgdef{vnthpt@design@qcols@#1@#2@#3}{2}}}%
+ [\PackageError{vnthptbook}{Invalid per-question solution columns}{Use 1 or 2.}]}

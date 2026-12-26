@@ -1,0 +1,52 @@
+%% replica-openers.tex -- the topic spreads at folios 2-3, 248-249 and 438-439 (M7).
+%% Text and pictures are made up (ADR-23); only page numbers, topic numbers and the values
+%% the book sets by hand on each page (panel size, card position) follow the sample.
+%% Adjustments made by hand live here, never in a module (ADR-04).
+\documentclass{igcsebook}
+\newcommand\at[1]{\IgmEndChapter\clearpage\setcounter{page}{#1}}
+\newcommand\aim[1]{#1 a made up aim of this part of the course, long enough to run on to a
+  second line of its column.}
+\begin{document}
+\mainmatter
+\at{2}
+\begin{topicopener}[photo=assets/photo-spread.png, width=342.19bp, height=372.36bp]{Counting}
+  \panelchapter[A first chapter]{E1.1}\panelchapter[A second chapter]{E1.2}
+  \begin{syllabus}[open=bottom]
+    \sylentry{E1.1}{\aim{a}}\sylentry{E1.2}{\aim{b}}\sylcolumnbreak\sylentry{E1.3}{\aim{c}}
+  \end{syllabus}
+  \begin{syllabus}[open=top]
+    \sylentry{E1.4}{\aim{d}}\sylentry{E1.5}{\aim{e}}\sylcolumnbreak\sylentry{E1.6}{\aim{f}}
+  \end{syllabus}
+  \begin{historycard}[bottom=637.16bp]{Made up thinkers}
+    \portrait{assets/portrait.png}{a made up portrait\\(1000--1050)}
+    A made up paragraph of the story, long enough to need several lines beside the picture.
+  \end{historycard}
+\end{topicopener}
+
+\at{248}\setcounter{igmtopic}{2}
+\begin{topicopener}[photo=assets/photo-spread.png, photo-y=-9.6bp, width=390.96bp,
+    height=220.43bp, rule-right=18.96bp]{Points on a grid}
+  \panelchapter[Lines]{E3.1}
+  \begin{syllabus}
+    \sylentry{E3.1}{\aim{g}}\sylcolumnbreak\sylentry{E3.2}{\aim{h}}
+  \end{syllabus}
+  \begin{historycard}[bottom=645.02bp]{The made up school}
+    \portrait[width=101bp, height=127.39bp, right=5.58bp, top=7.52bp]{assets/portrait.png}
+      {a made up portrait\\(1100--1150)}
+    A made up paragraph of the story, long enough to need several lines beside the picture.
+  \end{historycard}
+\end{topicopener}
+
+\at{438}\setcounter{igmtopic}{6}
+\begin{topicopener}[photo=assets/photo-spread.png, width=390.96bp, height=266.49bp,
+    rule-right=18.96bp]{A topic name set \\ on two lines}
+  \panelchapter[Arrows]{E7.1}\panelchapter[Moves]{E7.2}
+  \begin{syllabus}
+    \sylentry{E7.1}{\aim{i}}\sylentry{E7.2}{\aim{j}}\sylcolumnbreak\sylentry{E7.3}{\aim{k}}
+  \end{syllabus}
+  \begin{historycard}[bottom=645.25bp]{A made up pair}
+    \portrait{assets/portrait.png}{a made up portrait\\(1200--1250)}
+    A made up paragraph of the story, long enough to need several lines beside the picture.
+  \end{historycard}
+\end{topicopener}
+\end{document}

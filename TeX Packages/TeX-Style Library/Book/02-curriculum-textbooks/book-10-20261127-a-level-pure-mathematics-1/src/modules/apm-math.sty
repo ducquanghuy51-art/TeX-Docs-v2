@@ -1,0 +1,190 @@
+% apm-math.sty -- font toán, mũ, khoảng toán tử, phân số, công thức hiển thị,
+% thuật ngữ, mũi tên minh hoạ (M4). Không định nghĩa hộp.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apm-math}[2026/11/27 v0.2 APM mathematics (M4)]
+
+\apm@require{MATHmedmu}      \apm@require{MATHthickmu}
+\apm@require{MATHsurround}
+\apm@require{TYPsupratio}    \apm@require{TYPsupsupratio}
+\apm@require{TYPsupraiseem}  \apm@require{STRtwelvefrac}
+\apm@require{MATHfracnumem}  \apm@require{MATHfracdenem}
+\apm@require{MATHfracpad}    \apm@require{GEOtwelveindent}
+\apm@require{MATHdisplaypitch} \apm@require{MATHdisplayabove}
+\apm@require{MATHdisplaybelow} \apm@require{MATHarrowW}
+\apm@require{MATHarrowH}     \apm@require{MATHarrowrule}
+\apm@require{MDregsize}      \apm@require{MDregraise}
+\apm@require{TYPterm}        \apm@require{COL08} \apm@require{COL13}
+
+%=============================================================================
+% 1. FONT TOÁN (TYP-MATH-I, TYP-MATH-OP, GR-13)
+%=============================================================================
+% Biến, chữ số, ngoặc, dấu câu: metric Times không co giãn (đúng bản mẫu:
+% chữ số 5,0 bp; ngoặc 3,33 bp).
+% Toán tử: bản mẫu dùng Symbol (rộng 5,49 bp). free dùng glyph của TeX Gyre
+% Termes Regular (5,64 bp); STIX (7,2 bp) và Termes Math (6,6 bp) quá rộng.
+\def\apm@mathops{"002B,"2212,"003D,"00B1,"00F7,"00D7,"003C,"003E,
+  "2264,"2265,"2260}
+% Tắt ssty: bản mẫu thu nhỏ đúng glyph cỡ chữ (mũ "2" 7 bp rộng 3,5 bp).
+\setmathfont{texgyretermes-math.otf}[ScriptFeatures={Style=},
+  ScriptScriptFeatures={Style=}]
+\ifx\apm@fontset\apm@fontoriginal
+  \setmathfont{Symbol}[range=\apm@mathops]
+\else
+  \expanded{\noexpand\setmathfont{texgyretermes-regular.otf}%
+    [range={\unexpanded\expandafter{\apm@mathops}}]}
+\fi
+
+%=============================================================================
+% 2. CỠ CHỈ SỐ (TYP-SUP): 0,7x; mũ của mũ 0,5x
+%=============================================================================
+% TeX chỉ có hai cấp chỉ số: cấp 3 trở đi giữ cỡ cấp 2 (5 bp ở cỡ 10).
+\newcommand\apm@mathsize[1]{% #1: cỡ chữ, bp
+  \edef\apm@tmp{\noexpand\DeclareMathSizes
+    {\strip@pt\dimexpr#1bp\relax}{\strip@pt\dimexpr#1bp\relax}%
+    {\strip@pt\dimexpr\fpeval{\apmTYPsupratio*#1}bp\relax}%
+    {\strip@pt\dimexpr\fpeval{\apmTYPsupsupratio*#1}bp\relax}}%
+  \apm@tmp}
+\@for\apm@s:=8,9,10,11,13,14\do{\apm@mathsize{\apm@s}}
+
+%=============================================================================
+% 3. KHOẢNG TOÁN TỬ (ADR-14, AUD-02)
+%=============================================================================
+% Thay bản tạm của apm-text: giá trị đã hiệu chỉnh, vẫn không co giãn.
+\renewcommand\apm@rigidmath{%
+  \medmuskip=\apmMATHmedmu mu\relax
+  \thickmuskip=\apmMATHthickmu mu\relax}
+\apm@rigidmath
+% Chữ <-> toán inline (MD-03). Công thức hiển thị dùng \m@th nên không bị thêm.
+\mathsurround=\apmMATHsurround
+
+%=============================================================================
+% 4. THAM SỐ MŨ VÀ PHÂN SỐ (TYP-SUP, STR-12)
+%=============================================================================
+\newdimen\apm@mathem
+% Đặt ở đầu mỗi công thức: LuaTeX lấy lại tham số từ bảng MATH khi đổi cỡ.
+\newcommand\apm@mathparams{%
+  \apm@mathem=\f@size pt
+  \def\apm@do##1{%
+    \Umathsupshiftup##1=\apmTYPsupraiseem\apm@mathem}%
+  \apm@do\displaystyle \apm@do\crampeddisplaystyle
+  \apm@do\textstyle \apm@do\crampedtextstyle
+  \def\apm@do##1{%
+    \Umathfractionrule##1=\apmSTRtwelvefrac}%
+  \apm@do\displaystyle \apm@do\crampeddisplaystyle
+  \apm@do\textstyle \apm@do\crampedtextstyle
+  \def\apm@do##1{%
+    \Umathfractionnumup##1=\apmMATHfracnumem\apm@mathem
+    \Umathfractiondenomdown##1=\apmMATHfracdenem\apm@mathem}%
+  \apm@do\displaystyle \apm@do\crampeddisplaystyle}
+\AddToHook{begindocument}{%
+  \everymath\expandafter{\the\everymath\apm@mathparams}%
+  \everydisplay\expandafter{\the\everydisplay\apm@mathparams}}
+
+% \apmfrac{tử}{mẫu}: phân số cỡ đầy đủ, thanh 0,5 bp.
+% \apmfrac*: không làm đổi nhịp dòng (Checklist, HR-17).
+\newcommand\apm@fracbody[2]{%
+  \begingroup\nulldelimiterspace=0bp
+  \genfrac{}{}{\apmSTRtwelvefrac}{0}%
+    {\kern\apmMATHfracpad #1\kern\apmMATHfracpad}%
+    {\kern\apmMATHfracpad #2\kern\apmMATHfracpad}%
+  \endgroup}
+\NewDocumentCommand\apmfrac{s m m}{%
+  \ensuremath{\IfBooleanTF{#1}%
+    {\smash{\apm@fracbody{#2}{#3}}}%
+    {\apm@fracbody{#2}{#3}}}}
+
+%=============================================================================
+% 5. CÔNG THỨC HIỂN THỊ (CMP-19, GEO-12, GR-13, WL-09')
+%=============================================================================
+% fleqn (truyền cho amsmath ở class), thụt 13,0 bp, căn theo "=" bằng aligned.
+\newlength\apm@abovedisplay
+\newlength\apm@belowdisplay
+\newcommand\apm@displayskips{%
+  \abovedisplayskip=\apm@abovedisplay
+  \abovedisplayshortskip=\apm@abovedisplay
+  \belowdisplayskip=\apm@belowdisplay
+  \belowdisplayshortskip=\apm@belowdisplay}
+\g@addto@macro\normalsize{\apm@displayskips}
+% Khoảng baseline->baseline = leading thân + skip + phần amsmath cộng thêm.
+% Phía trên: trừ \jot mà aligned chèn trước dòng đầu.
+% Phía dưới: văn bản sau công thức là đoạn mới nên có thêm \parskip.
+\AddToHook{begindocument/before}{%
+  \setlength\mathindent{\apmGEOtwelveindent}%
+  \setlength\jot{\dimexpr\apmMATHdisplaypitch-\apmLEADbodyc\relax}%
+  \setlength\apm@abovedisplay{\dimexpr\apmMATHdisplayabove
+    -\apmLEADbodyc\relax}%
+  \setlength\apm@belowdisplay{\dimexpr\apmMATHdisplaybelow
+    -\apmLEADbodyc\relax}%
+  \normalsize}
+
+% Không đánh số công thức (GR-13): bỏ phần in nhãn; \tag bị bỏ qua có cảnh báo.
+\AddToHook{begindocument}{%
+  \def\tagform@#1{\apm@warn{W13}{Displayed formulas are not numbered;
+    the tag was dropped}}%
+  \let\equation\relax \let\endequation\relax
+  \expandafter\let\expandafter\equation\csname equation*\endcsname
+  \expandafter\let\expandafter\endequation\csname endequation*\endcsname}
+
+% \apmdisplay{dòng 1 &= ... \ dòng 2 &= ...}: khối căn theo "&".
+% Tự đặt theo BASELINE: dòng trước -> dòng công thức đầu = 20,6; giữa hai dòng
+% 16,6; dòng công thức cuối -> dòng văn bản sau = 20,2. (\[...\] của amsmath cho
+% khối cao dùng \lineskip nên khoảng cách phụ thuộc nét chữ lân cận.)
+% Văn bản sau khối bắt đầu một đoạn mới. Quá rộng: APM-W09, không tự ngắt.
+\newsavebox\apm@displaybox
+\newsavebox\apm@displaytop
+\newcommand\apmdisplay[1]{%
+  \par
+  \begingroup
+  \sbox\apm@displaytop{$\m@th\displaystyle
+    \begin{aligned}[t]#1\end{aligned}$}%
+  \sbox\apm@displaybox{$\m@th\displaystyle
+    \begin{aligned}[b]#1\end{aligned}$}%
+  \ifdim\wd\apm@displaybox>\dimexpr\linewidth-\mathindent\relax
+    \apm@warn{W09}{Displayed formula is too wide
+      (\the\wd\apm@displaybox)}%
+    \hfuzz=\maxdimen
+  \fi
+  \penalty\predisplaypenalty
+  \ifdim\prevdepth>-1000pt
+    \vskip\dimexpr\apmMATHdisplayabove-\prevdepth-\ht\apm@displaytop\relax
+  \fi
+  \nointerlineskip
+  \hbox to\linewidth{\kern\mathindent\usebox\apm@displaybox\hss}%
+  \penalty\postdisplaypenalty
+  \vskip\dimexpr\apmMATHdisplaybelow-\apmLEADbodyc-\parskip\relax
+  \xdef\apm@displaydepth{\the\dp\apm@displaybox}%
+  \endgroup
+  \prevdepth=\apm@displaydepth\relax
+  \ignorespaces}
+
+%=============================================================================
+% 6. THUẬT NGỮ, KÝ HIỆU, MŨI TÊN (CMP-19b, CMP-20, MD-05/06)
+%=============================================================================
+% \apmterm{...}: đậm COL-13, giữ cỡ và leading của chỗ đặt.
+\DeclareRobustCommand\apmterm[1]{\textcolor{\apmblockcolor{keypoint}}%
+  {\bfseries #1}}
+% ® cỡ 7 nâng 3,7. Đơn vị: dùng \, (khoảng mảnh ~1,5 bp).
+\DeclareRobustCommand\apmreg{\raisebox{\apmMDregraise}{%
+  \fontsize{\apmMDregsize}{\apmMDregsize}\selectfont\textregistered}}
+% \apmarrows: hai mũi tên chéo COL-08, rộng 20,2 bp.
+\DeclareRobustCommand\apmarrows{%
+  \begin{tikzpicture}[baseline=0bp, x=1bp, y=1bp,
+      line width=\apmMATHarrowrule, color=COL08,
+      >={Stealth[length=\the\apmMATHarrowtipL,
+        width=\the\apmMATHarrowtipW]}]
+    \useasboundingbox (0bp,0bp) rectangle (\apmMATHarrowW,\apmMATHarrowH);
+    \draw[->] (.4\apmMATHarrowW,\apmMATHarrowH) -- (0bp,0bp);
+    \draw[->] (.6\apmMATHarrowW,\apmMATHarrowH) -- (\apmMATHarrowW,0bp);
+  \end{tikzpicture}}
+
+% \apmmathsetup{medmu=..., thickmu=...}: hiệu chỉnh khi đo lại (fonts khác).
+\ExplSyntaxOn
+\keys_define:nn { apm/math }
+  {
+    medmu .code:n = { \cs_set:Npn \apmMATHmedmu {#1} \use:c { apm@rigidmath } } ,
+    thickmu .code:n =
+      { \cs_set:Npn \apmMATHthickmu {#1} \use:c { apm@rigidmath } } ,
+  }
+\NewDocumentCommand \apmmathsetup { m } { \keys_set:nn { apm/math } {#1} }
+\ExplSyntaxOff
+\endinput

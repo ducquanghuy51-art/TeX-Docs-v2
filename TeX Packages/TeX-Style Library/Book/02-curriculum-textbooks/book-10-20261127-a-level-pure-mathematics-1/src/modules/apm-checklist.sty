@@ -1,0 +1,174 @@
+% apm-checklist.sty -- trang Checklist of learning and understanding (M6b).
+% Nền toàn trang, panel gương theo chẵn/lẻ, bullet tròn, bảng (CMP-21).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apm-checklist}[2026/11/27 v0.2 APM checklist (M6)]
+
+\apm@require{GEOfifteenW}    \apm@require{GEOfifteeninset} \apm@require{GEOsixteentop}
+\apm@require{SPCeleventop}   \apm@require{SPCeleventable}  \apm@require{SPCelevenbottom}
+\apm@require{LEADck}         \apm@require{SPCtengroup}     \apm@require{SPCtenfirst}
+\apm@require{SPCtenpara}
+\apm@require{STRthirteendot} \apm@require{STRthirteenrise} \apm@require{STRthirteenhang}
+\apm@require{STRfourteengrid}\apm@require{STRfourteencolA} \apm@require{STRfourteencolB}
+\apm@require{STRfourteencolC}\apm@require{STRfourteenheadH}\apm@require{STRfourteenrowH}
+\apm@require{STRfourteenindent} \apm@require{STRfourteenpad}
+\apm@require{STRfourteenrowbase} \apm@require{STRfourteenheadbase}
+\apm@require{CKtitlebase}    \apm@require{CKpaneltop}
+\apm@require{TYPck} \apm@require{TYPckt} \apm@require{TYPans} \apm@require{TYPbi}
+
+% Nền tô COL19 từ đáy header tới đáy bleed (GEO-16); header và tab vẽ đè.
+\g@addto@macro\apm@page@underlay{%
+  \ifapm@checklistpage
+    \apm@rect{\apm@xmin}{\apmGEOsixteentop}{\apm@xmax}%
+      {\apmGEOonetrimH+\apmbleed}{COL19}%
+  \fi}
+
+\newcommand\apm@cktitle{Checklist of learning and understanding}
+\newsavebox\apm@ckbox
+\newif\ifapm@ckfirst
+\newif\ifapm@ckaftergroup
+\newlength\apm@ckskip
+\newif\ifapm@cktablelast
+
+% Đơn vị trong panel: một đoạn văn; pitch cố định 17,7 nhờ \lineskiplimit.
+% #1 khoảng baseline mong muốn tính từ dòng trước.
+\newcommand\apm@ckline[1]{%
+  \par
+  \ifapm@ckfirst
+    \global\apm@ckfirstfalse
+  \else
+    \vskip\dimexpr#1-\apmLEADck+\apm@ckskip\relax
+  \fi
+  \global\apm@ckskip=0bp
+  \global\apm@cktablelastfalse
+  \noindent\vrule width0bp height\apm@ckstrut depth0bp}
+\newlength\apm@ckstrut
+% \apmckskip{độ dài}: chừa thêm trước dòng kế (bản mẫu dàn tay sau phân số).
+\newcommand\apmckskip[1]{\global\apm@ckskip=#1\relax}
+
+% Tiêu đề nhóm (TYP-ANS); biến đậm nghiêng dùng \apmckvar{...}.
+\newcommand\apmckgroup[1]{%
+  \ifapm@ckfirst \apm@ckline{0bp}\else \apm@ckline{\apmSPCtengroup}\fi
+  {\apmTYPans\fontsize{\apmTYPsizeans}{\apmLEADck}\selectfont#1}%
+  \global\apm@ckaftergrouptrue \par}
+\DeclareRobustCommand\apmckvar[1]{{\apmTYPbi
+  \fontsize{\apmTYPsizebi}{\apmLEADck}\selectfont#1}}
+% Bullet tròn STR-13: đĩa 5,12, tâm cao hơn baseline 2,44, chữ cách 14,2.
+\newcommand\apm@ckbullet{%
+  \makebox[\apmSTRthirteenhang][l]{\kern\apmCKbulletoffset\apm@dotbullet}}
+\newcommand\apmckitem[1]{%
+  \ifapm@ckaftergroup \apm@ckline{\apmSPCtenfirst}%
+  \else \apm@ckline{\apmLEADck}\fi
+  \global\apm@ckaftergroupfalse
+  \hangindent=\apmSTRthirteenhang \hangafter=1
+  \apm@ckbullet#1\par}
+% Đoạn văn không bullet.
+\newcommand\apmckpara[1]{%
+  \ifapm@ckaftergroup \apm@ckline{\apmSPCtenpara}%
+  \else \apm@ckline{\apmLEADck}\fi
+  \global\apm@ckaftergroupfalse #1\par}
+
+% --- Bảng (STR-14) -------------------------------------------------------------
+\newcommand\apm@ckrows{}
+% \apm@ckcell{cao tới baseline}{sâu dưới baseline}{nội dung}
+\newcommand\apm@ckcell[3]{%
+  \apmTYPck\fontsize{\apmTYPsizeck}{\apmCKtableleading}\selectfont
+  \frenchspacing\apm@rigidmath
+  \leavevmode\vrule width0bp height\dimexpr#1-.5\apmSTRfourteengrid\relax
+    depth\dimexpr#2-.5\apmSTRfourteengrid\relax
+  #3}
+\newcommand\apm@cktd[1]{%
+  \apm@ckcell{\apmSTRfourteenrowbase}%
+    {\dimexpr\apmSTRfourteenrowH-\apmSTRfourteenrowbase\relax}{#1}}
+\newcommand\apm@ckth[1]{%
+  \apm@ckcell{\apmSTRfourteenheadbase}%
+    {\dimexpr\apmSTRfourteenheadH-\apmSTRfourteenheadbase\relax}%
+    {\bfseries#1}}
+\newcommand\apmckrow[3]{%
+  \g@addto@macro\apm@ckrows{\apm@cktd{#1}&\apm@cktd{#2}&\apm@cktd{#3}\\}}
+% \apmchecktable{tiêu đề 1}{tiêu đề 2}{tiêu đề 3}{\apmckrow{..}{..}{..} ...}
+\newcommand\apmchecktable[4]{%
+  \gdef\apm@ckrows{\apm@ckth{#1}&\apm@ckth{#2}&\apm@ckth{#3}\\}%
+  #4%
+  \par
+  % Đỉnh bảng cách baseline dòng cuối 15,1 (tới tâm nét trên).
+  \vskip\dimexpr\apmSPCeleventable-.5\apmSTRfourteengrid-\prevdepth\relax
+  \nointerlineskip
+  \hbox{\kern\dimexpr\apmSTRfourteenindent-\apmGEOfifteeninset
+      -.5\apmSTRfourteengrid\relax
+    \begin{tblr}[expand=\apm@ckrows]{
+        colspec={
+          Q[c,t,wd=\dimexpr\apmSTRfourteencolA-\apmSTRfourteengrid
+            -2\dimexpr\apmSTRfourteenpad-.5\apmSTRfourteengrid\relax\relax]
+          Q[l,t,wd=\dimexpr\apmSTRfourteencolB-\apmSTRfourteengrid
+            -2\dimexpr\apmSTRfourteenpad-.5\apmSTRfourteengrid\relax\relax]
+          Q[l,t,wd=\dimexpr\apmSTRfourteencolC-\apmSTRfourteengrid
+            -2\dimexpr\apmSTRfourteenpad-.5\apmSTRfourteengrid\relax\relax]},
+        colsep=\dimexpr\apmSTRfourteenpad-.5\apmSTRfourteengrid\relax,
+        rowsep=0bp, stretch=0, baseline=T,
+        hlines={\apmSTRfourteengrid, COL04}, vlines={\apmSTRfourteengrid, COL04},
+        cells={bg=COL03}, row{1}={bg=COL19}}
+      \apm@ckrows
+    \end{tblr}}%
+  \prevdepth=0pt
+  \global\apm@cktablelasttrue}
+
+% --- Trang ---------------------------------------------------------------------
+\newlength\apm@ckpanelH
+\NewDocumentEnvironment{apmchecklist}{O{\apm@cktitle}}{%
+  \clearpage
+  \global\apm@checklistpagetrue
+  \def\apm@ckheading{#1}%
+  \global\apm@ckfirsttrue \global\apm@ckaftergroupfalse
+  \global\apm@ckskip=0bp \global\apm@cktablelastfalse
+  \global\setbox\apm@ckbox\vbox\bgroup
+    \hsize=\dimexpr\apmGEOfifteenW-\apmGEOfifteeninset
+      -\apmGEOfifteeninset\relax
+    \linewidth\hsize \columnwidth\hsize
+    \normalfont\apmTYPck\frenchspacing\raggedright\apm@nohyphens
+    \apm@rigidmath
+    \parindent=0bp \parskip=0bp
+    \lineskiplimit=-\maxdimen \lineskip=0bp
+    % Dòng đầu: baseline cách đỉnh panel 14,9.
+    \apm@ckstrut=0bp
+    \kern\dimexpr\apmSPCeleventop-\apmCKstrut\relax
+    \apm@ckstrut=\apmCKstrut
+    \apm@ckfirststrut
+}{%
+    \par
+    \ifapm@cktablelast\else
+      % Kết thúc bằng chữ: đáy nội dung = baseline cuối.
+      \vskip-\prevdepth
+    \fi
+  \egroup
+  % Panel cao = nội dung + 36,0 đệm đáy (ADR-12). Không hỗ trợ quá một trang.
+  \setlength\apm@ckpanelH{\dimexpr\ht\apm@ckbox+\dp\apm@ckbox
+    +\apmSPCelevenbottom\relax}%
+  \ifapm@cktablelast
+    \addtolength\apm@ckpanelH{-.5\apmSTRfourteengrid}%
+  \fi
+  \ifdim\dimexpr\apm@ckpanelH+\apmCKpaneltop\relax>\textheight
+    \apm@err{E06}{Checklist does not fit on one page
+      (panel \the\apm@ckpanelH)}%
+      {Shorten the checklist; multi-page checklists are not supported.}%
+  \fi
+  \hbox{\vrule width0bp height\apmCKtitlebase depth0bp
+    % \smash: nét xuống của tiêu đề không được cộng vào khoảng tới panel.
+    \smash{\apmTYPckt\frenchspacing\apm@ckheading}}%
+  \nointerlineskip
+  \kern\dimexpr\apmCKpaneltop-\apmCKtitlebase\relax
+  % Panel: cả vùng chữ 518,7; tự gương theo chẵn/lẻ vì bám mép trái vùng chữ.
+  % Tính trước khi \box làm rỗng hộp.
+  \edef\apm@cktail{\the\dimexpr\apm@ckpanelH-\ht\apm@ckbox\relax}%
+  \hbox{\rlap{\color{COL20}\vrule width\apmGEOfifteenW height0bp
+      depth\apm@ckpanelH}%
+    \kern\apmGEOfifteeninset
+    \vtop{\kern0bp \box\apm@ckbox \kern\apm@cktail}}%
+  \ifapm@draft
+    \ifodd\value{page}%
+      \typeout{[HYPOTHESIS] GEO-15: odd-page checklist panel is mirrored}%
+    \fi
+  \fi
+  \clearpage
+  \global\apm@checklistpagefalse}
+\newcommand\apm@ckfirststrut{}
+\endinput

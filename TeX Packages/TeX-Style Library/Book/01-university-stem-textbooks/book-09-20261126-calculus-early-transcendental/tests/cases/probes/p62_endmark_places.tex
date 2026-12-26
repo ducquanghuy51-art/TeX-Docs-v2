@@ -1,0 +1,42 @@
+%% BUG-26: where the end mark of an example that ends with a display goes.  TAKEx must carry it, SKIPx must not.
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\clearpage\noindent CASEA\par
+\begin{example}Question A.\solution We get \[a=b.\]\exampledisplayend\end{example}
+A plain paragraph that follows, TAKEA\par
+SKIPA second paragraph.\par
+\clearpage\noindent CASEB\par
+\begin{example}Question B.\solution We get \[a=b.\]\exampledisplayend\end{example}
+\begin{itemize}\item first item TAKEB\item second item SKIPB\end{itemize}
+\clearpage\noindent CASEC\par
+\begin{example}Question C.\solution We get \[a=b.\]\exampledisplayend\end{example}
+\marginbox{SKIPC a margin note.}
+\marginphoto{SKIPCCREDIT}{SKIPC photo caption.}
+The paragraph after the margin items, TAKEC\par
+\clearpage\noindent CASED\par
+\begin{example}Question D.\solution We get \[a=b.\]\exampledisplayend\end{example}
+\calcetfigure{\rule{60bp}{20bp}}{SKIPD figure caption}
+The paragraph after the figure with a note\footnote{SKIPD the footnote text.} TAKED\par
+\clearpage\noindent CASEE\par
+\begin{example}Question E.\solution We get \[a=b.\]\exampledisplayend\end{example}
+\begin{definition}SKIPNOT a definition takes it TAKEE\end{definition}
+SKIPE after the box.\par
+\clearpage\noindent CASEF\par
+\begin{example}Question F.\solution We get \[a=b.\]\exampledisplayend\end{example}
+\section{SKIPF a heading comes first}
+SKIPF text under the heading.\par
+\clearpage\noindent CASEG\par
+\begin{example}Question G.\solution We get \[a=b.\]\exampledisplayend\end{example}
+\begin{example}SKIPG the next example.\end{example}
+\clearpage\noindent CASEH\par
+\begin{example}Question H.\begin{center}\[c=d.\]\end{center}\exampledisplayend\end{example}
+The paragraph after, TAKEH\par
+\clearpage\noindent CASEI\par
+\begin{example}Question I.\solution We get \[a=b.\]\exampledisplayend\end{example}
+Text with its own display \[e=f.\] and the paragraph ends here TAKEI\par
+\clearpage\noindent CASEJ\par
+\begin{example}SKIPJ ordinary example with a text ending TAKEJ\end{example}
+\clearpage\noindent CASEK\par
+\begin{example}Question K.\solution We get \[a=b.\]\exampledisplayend\end{example}
+\end{document}

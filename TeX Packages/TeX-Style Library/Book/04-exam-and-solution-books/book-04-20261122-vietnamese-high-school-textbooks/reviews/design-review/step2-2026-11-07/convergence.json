@@ -1,0 +1,22 @@
+[
+  {
+    "case": "main",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "print",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "reading",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  },
+  {
+    "case": "pageflow-regression",
+    "aux_unchanged": true,
+    "all_pages_pixel_unchanged": true
+  }
+]

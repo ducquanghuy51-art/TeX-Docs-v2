@@ -1,0 +1,73 @@
+{
+  "step": "A1",
+  "created_at": "2026-11-05T14:03:54+07:00",
+  "source_root": "D:\\1. TexLive Wrapper\\Style_Sources\\Book\\Books_Pearson_AS",
+  "pdf_pages": 9,
+  "pdf_page_size_pt": [
+    552.756,
+    751.181
+  ],
+  "state": "Before visual redesign; Example/Summary fixes retained; C1 not applied.",
+  "files": [
+    {
+      "path": "pearson-cp1.sty",
+      "bytes": 46211,
+      "sha256": "4007bf1e3291f309baf8fd69a630960ad50e35b487d6314a7f97143b5f39e71b"
+    },
+    {
+      "path": "pearson-cp1.cls",
+      "bytes": 271,
+      "sha256": "ff4eb0dd0522956c32ca46609c83035cf40ac29bd77a2065925c71e2d5954b4f"
+    },
+    {
+      "path": "sample.tex",
+      "bytes": 28070,
+      "sha256": "32b7eef5e0bae80870d62804a6b073707537e7212f2e1f818a227ab94f5c3cdb"
+    },
+    {
+      "path": "sample.pdf",
+      "bytes": 94220,
+      "sha256": "5d719e027911ffb0f747e272a820eb4a9c858c4a523991659d15a84a21b42896"
+    },
+    {
+      "path": "modules/cp-badges.sty",
+      "bytes": 2662,
+      "sha256": "86ffa0a83ed1daacd2a09b58077259df32be2ed6e4c7fea26a63995db51db18e"
+    },
+    {
+      "path": "modules/cp-boxes.sty",
+      "bytes": 5371,
+      "sha256": "287460fb185b70bba0ab8f6114ed5e0b15c3d3077a3137a2079770f81d06c4ac"
+    },
+    {
+      "path": "modules/cp-chapter.sty",
+      "bytes": 8206,
+      "sha256": "260b2a269c2f8eabc5bc7bdee39395230905c4859946679a2e947aea73767afa"
+    },
+    {
+      "path": "modules/cp-core.sty",
+      "bytes": 6553,
+      "sha256": "d77a5d3a8a245ff0d6d3ca606b1d49ab82c6f460e0d17cb219861b3a8e3acec4"
+    },
+    {
+      "path": "modules/cp-example.sty",
+      "bytes": 8153,
+      "sha256": "8cfcfb712de885395f0621fa32d871034b9006b836ea79ce5b749ee390251ab9"
+    },
+    {
+      "path": "modules/cp-exercise.sty",
+      "bytes": 4739,
+      "sha256": "0614c15d30bba514f25884a10dd74b8f2b864cc3df064cbeaa2219a518e5a935"
+    },
+    {
+      "path": "modules/cp-pagestyle.sty",
+      "bytes": 2789,
+      "sha256": "33735d4ece44992e91e80011a77f4dba9fc7637dc66c56ddebbf8a474deaf52e"
+    },
+    {
+      "path": "modules/cp-review.sty",
+      "bytes": 5443,
+      "sha256": "7ab8fb5a9bf95fe530a152860a744c02310959e81818b77a2dd73b319c77636d"
+    }
+  ]
+}

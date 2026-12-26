@@ -1,0 +1,13 @@
+%EXPECT: QNUM
+%% So cau `x' khong phai so: [QNUM] duoc bao truoc loi \numexpr (khong gan co noerror)
+\documentclass{article}
+\usepackage[strict=false]{vnsolmanual}
+\begin{document}
+\smheader{101}{Test}{Test}{}
+\begin{smsolution}[mucdo=NB, phan=1]{5}{De bai}
+  \smfinalmcq{A}{Giai thich}
+\end{smsolution}
+\begin{smsolution}[mucdo=NB, phan=1]{x}{De bai}
+  \smfinalmcq{A}{Giai thich}
+\end{smsolution}
+\end{document}

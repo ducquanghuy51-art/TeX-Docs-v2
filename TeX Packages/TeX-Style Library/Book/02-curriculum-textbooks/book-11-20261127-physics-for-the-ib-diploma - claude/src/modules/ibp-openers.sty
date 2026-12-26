@@ -1,0 +1,163 @@
+% ibp-openers.sty -- CMP-01 (khoi mo), CMP-02 (tieu de mo FM), CMP-22 (tieu de
+% chuong), CMP-23 (hop ESSENTIAL IDEAS). Moi kich thuoc "px" do tren anh goc.
+%
+%   \ibchapter[ten ngan]{ten chuong}        (\chapter cung goi lenh nay)
+%   \ibfmtitle[ten o header]{Contents}      (\chapter* cung goi lenh nay)
+%   \begin{ibessential} \item ... \end{ibessential}
+%
+% Khoi mau ve o lop nen cua TRANG KE TIEP (toa do trang, mot luot bien dich).
+% Tieu de va Essential Ideas nam trong dong chay nen noi dung sau tu noi tiep.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-openers}[2026-11-29 v0.1 IB Physics: openers]
+\RequirePackage{ibp-core}
+\RequirePackage{ibp-colors}
+\RequirePackage{ibp-fonts}
+\RequirePackage{ibp-geometry}
+\RequirePackage{ibp-spacing}
+\RequirePackage{ibp-pagestyle}
+\RequirePackage{ibp-headings}
+\RequirePackage{ibp-margin}
+
+\colorlet{ibEssential}{ibC8}               % COL-10, co dinh moi chuong (R-42)
+
+% ---- CMP-01: [rong, cao] px ----
+\newcommand*\ib@blkchw{236}  \newcommand*\ib@blkchh{244}    % mo chuong
+\newcommand*\ib@blkfmw{231}  \newcommand*\ib@blkfmh{244.5}  % mo FM
+\newcommand*\ib@chbase{213}                % baseline so va ten chuong
+\newcommand*\ib@fmbase{227}                % baseline tieu de FM
+\newcommand*\ib@fmafter{68}                % VR-15: -> baseline than dau
+% so chuong: truc canh tinh tu mep trai khoi. "1" lech trong o chu nen co truc
+% rieng (hieu chuan theo trang 1); cac so khac canh giua khoi [HYPOTHESIS]
+\newcommand*\ib@numaxisone{127}
+\newcommand*\ib@numaxis{118}
+% L0 theo parity cua trang #1 (px)
+\newcommand\ib@lzeropx[1]{\ifodd#1 \ib@Lzerorectopx\else\ib@Lzeroversopx\fi}
+
+% \ib@bgblock{x px}{rong}{cao}{mau}{noi dung tikz}: ve len nen trang ke tiep
+\newcommand\ib@bgblock[5]{%
+  \AddToHookNext{shipout/background}{%
+    \put(0,0){\ib@draw{%
+      \fill[#4] (#1,0) rectangle ++(#2,#3);
+      #5}}}}
+
+% Dua dong chay toi dung baseline y = #1 px roi dat tieu de #2: DONG DAU tai y.
+% Tieu de qua rong thi tu xuong dong [HYPOTHESIS, WL-28: chua co mau]; vi tri
+% dong chay sau lenh nay = baseline DONG CUOI.
+\newsavebox\ib@titlebox
+\newcommand*\ib@titlelead{28.5}          % leading cua TYP-CH, TOC-TITLE (bp)
+\newcommand\ib@titleat[2]{%
+  \hbox{}\nointerlineskip
+  \kern\dimexpr\ibpx{#1}-\ibTopMargin-\topskip-\ibbp{\ib@titlelead}\relax
+  % hop moc rong: baseline dong dau = moc + leading, khong phu thuoc chieu cao
+  % chu hay vi tri whatsit mau. \color@begingroup bao TOAN BO noi dung, neu khong
+  % lenh tra mau roi ra ngoai hop va chu phia sau bi nhiem mau
+  \setbox\ib@titlebox=\vtop{\color@begingroup
+    \hsize=\linewidth \parindent\z@ \parskip\z@ \raggedright
+    \hyphenpenalty\@M \exhyphenpenalty\@M
+    \hbox{}%
+    \noindent #2\par \xdef\ib@titledp{\the\prevdepth}%
+    \color@endgroup}%
+  \nointerlineskip\box\ib@titlebox
+  \nobreak\kern-\ib@titledp\relax
+  \prevdepth=\z@}
+
+% ---- CMP-02: mo FM ----
+\newcommand\ib@fmx{0}
+\NewDocumentCommand\ibfmtitle{o +m}{%
+  \clearpage
+  \ibSetNeutralColors
+  \thispagestyle{empty}%
+  \IfValueTF{#1}{\markboth{}{#1}}{\markboth{}{#2}}%
+  \pagestyle{ibfm}%
+  % CF-02: ban goc hoan doi parity cua khoi FM; opener-parity=grid thi dat dung le
+  \IfIbOpenerSourceTF
+    {\edef\ib@fmx{\ifodd\value{page} \ib@Lzeroversopx\else\ib@Lzerorectopx\fi}}%
+    {\edef\ib@fmx{\ib@lzeropx{\value{page}}}}%
+  \edef\ib@tmp{\noexpand\ib@bgblock{\ib@fmx}{\ib@blkfmw}{\ib@blkfmh}{ibGray}{}}%
+  \ib@tmp
+  % chu nam TREN khoi (ban goc trang vii de 6 px len chu "I")
+  \ib@titleat{\ib@fmbase}{\ibType{TOC-TITLE}#2}%
+  \nobreak\vskip\dimexpr\ibpx{\ib@fmafter}-\ibLead\relax
+  \ibNoIndentNext}
+
+% ---- CMP-22: mo chuong ----
+\NewDocumentCommand\ibchapter{o +m}{%
+  \clearpage
+  \refstepcounter{chapter}%
+  \IfValueTF{#1}{\def\ib@chshort{#1}}{\def\ib@chshort{#2}}%
+  \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}\ib@chshort}%
+  \expandafter\ibChapterHeads\expandafter{\the\value{chapter}}{\ib@chshort}%
+  \thispagestyle{empty}%
+  \edef\ib@bx{\ib@lzeropx{\value{page}}}%
+  \edef\ib@num{\thechapter}%
+  \edef\ib@axis{\ifnum\value{chapter}=1 \ib@numaxisone\else\ib@numaxis\fi}%
+  % ten mau cua chuong duoc giu lai, vi nen ve luc xuat trang
+  \edef\ib@col{\ibCycle{\value{chapter}}}%
+  \edef\ib@tmp{\noexpand\ib@bgblock{\ib@bx}{\ib@blkchw}{\ib@blkchh}{\ib@col}%
+    {\noexpand\node[anchor=base, inner sep=0pt]
+       at (\ib@bx+\ib@axis,\ib@chbase)
+       {\noexpand\ibType{CH-NUM}\ib@num};}}%
+  \ib@tmp
+  \ib@titleat{\ib@chbase}{\ibType{CH}#2}%
+  \ibType{BODY}\ibRagged
+  \ibNoIndentNext}
+
+% \chapter va \chapter* cua LaTeX
+\RenewDocumentCommand\chapter{s o +m}{%
+  \IfBooleanTF{#1}{\ibfmtitle{#3}}%
+    {\IfValueTF{#2}{\ibchapter[#2]{#3}}{\ibchapter{#3}}}}
+
+% ---- CMP-23: ESSENTIAL IDEAS ----
+\newcommand*\ib@essgap{69}        % VR-24: baseline ten chuong -> dinh tab
+\newcommand*\ib@essheadh{54.4}    % tab + thanh: 282 -> 336.4
+\newcommand*\ib@essfirst{30.6}    % VR-25: day thanh -> baseline bullet dau
+\newcommand*\ib@essrulegap{10}    % VR-27: baseline cuoi -> dinh rule
+\newcommand*\ib@essruleh{5.2}     % GEO-09
+\newcommand*\ib@esssec{88}        % VR-28: day rule -> baseline tieu de muc
+\newcommand*\ib@esswidth{1013}
+
+% toa do: goc = (mep trai cot, day thanh), y huong xuong
+\newcommand\ib@esshead{%
+  \hbox{\ib@draw{%
+    \fill[ibEssential] (-1,0) -- (-1,-28.4)
+      .. controls (-1,-42.76) and (10.64,-54.4) .. (25,-54.4)
+      -- (373,-54.4)
+      .. controls (387.36,-54.4) and (399,-42.76) .. (399,-28.4)
+      -- (399,-23.4) -- (\ib@esswidth-1,-23.4) -- (\ib@esswidth-1,0) -- cycle;
+    \node[anchor=base west, inner sep=0pt] at (27,-13.4)
+      {\ibType{ESS-LABEL}ESSENTIAL IDEAS};}}}
+% \nobreak giua cac y: ca hop khong ngat trang (CMP-23)
+\newcommand\ib@essitem{%
+  \par\nobreak\noindent
+  \llap{\makebox[\ibpx{30}][l]{\textcolor{ibEssential}{%
+    \rule{\ibpx{13}}{\ibpx{13}}}}}\ignorespaces}
+
+\newenvironment{ibessential}
+  {\par
+   \ifdim\prevdepth>-1000pt \kern\dimexpr\ibpx{\ib@essgap}-\prevdepth\relax\fi
+   \begingroup
+   \interlinepenalty\@M
+   \parindent\z@ \parskip\z@
+   \nobreak\nointerlineskip
+   % \ibType dat TRUOC dau hop: whatsit mau nam giua \nobreak va khoang cach se
+   % tao diem ngat, lam dau hop o lai cuoi trang
+   \ibType{ESS-BODY}%
+   % hop cao dung bang tab + thanh, day thanh = baseline cua hop
+   \hbox to\linewidth{\vrule width\z@ height\ibpx{\ib@essheadh}depth\z@
+     \ib@esshead\hss}%
+   \nobreak
+   \raggedright \hyphenpenalty\@M \exhyphenpenalty\@M
+   \leftskip=\ibpx{30}%
+   \prevdepth=\z@
+   \vskip\dimexpr\ibpx{\ib@essfirst}-\baselineskip\relax
+   \let\item\ib@essitem}
+  {\par
+   \nobreak\kern\dimexpr\ibpx{\ib@essrulegap}-\prevdepth\relax
+   {\color{ibEssential}\hrule height\ibpx{\ib@essruleh}depth\z@}%
+   \endgroup
+   \prevdepth=\z@
+   \global\ib@afteresstrue
+   % doan van dau tien sau hop (ke ca chinh tieu de muc) xoa co nay
+   \AddToHookNext{para/begin}{\global\ib@afteressfalse}%
+   \ibNoIndentNext}
+\endinput

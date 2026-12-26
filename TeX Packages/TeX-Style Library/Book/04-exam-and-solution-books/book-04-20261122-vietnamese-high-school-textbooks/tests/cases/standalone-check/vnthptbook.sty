@@ -1,0 +1,2129 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{vnthptbook}[2026/11/03 v3.1 Accessible Reading and Modular Core Package soan sach]
+\RequirePackage{iftex}
+\RequirePackage{etoolbox}
+\RequirePackage{xstring}
+\RequirePackage{kvoptions}
+% Canonical modules: data never depends on drawing or font commands.
+
+% --- vnthptbook-options.code.tex ---
+% vnthptbook 3.1 — options
+\SetupKeyvalOptions{family=vnthpt, prefix=vnthpt@}
+\DeclareStringOption[ocean]{theme}
+\DeclareStringOption[student]{mode}
+\DeclareStringOption[19x27]{paper}
+\DeclareStringOption[auto]{bindingoffset}
+\DeclareStringOption[screen]{output}
+\DeclareStringOption[auto]{sides}
+\DeclareStringOption[auto]{openings}
+\DeclareStringOption[standard]{accessibility}
+\DeclareBoolOption{print}
+% Inline mathematics should follow the surrounding text size.
+\DeclareBoolOption[false]{dispmath}
+\DeclareBoolOption[true]{legacyvec}
+\DeclareBoolOption[true]{autofont}
+\DeclareStringOption[auto]{mathfont}
+\ProcessKeyvalOptions*
+% Legacy print is an alias for output=print. Profiles own page geometry.
+\ifvnthpt@print\def\vnthpt@output{print}\fi
+\IfEqCase{\vnthpt@output}{{screen}{\vnthpt@printfalse}{print}{\vnthpt@printtrue}}[\PackageError{vnthptbook}{Invalid output}{Use screen or print.}]
+\ifdefstring{\vnthpt@bindingoffset}{auto}{\ifvnthpt@print\def\vnthpt@bindingoffset{8mm}\else\def\vnthpt@bindingoffset{0mm}\fi}{}
+\ifdefstring{\vnthpt@sides}{auto}{\ifvnthpt@print\def\vnthpt@sides{two}\else\def\vnthpt@sides{one}\fi}{}
+\IfEqCase{\vnthpt@sides}{{one}{\@twosidefalse\@mparswitchfalse}{two}{\@twosidetrue\@mparswitchtrue}}[\PackageError{vnthptbook}{Invalid sides}{Use auto, one or two.}]
+\newif\ifvnthpt@recto
+\ifdefstring{\vnthpt@openings}{auto}{\ifvnthpt@print\if@twoside\def\vnthpt@openings{recto}\else\def\vnthpt@openings{any}\fi\else\def\vnthpt@openings{any}\fi}{}
+\IfEqCase{\vnthpt@openings}{{recto}{\vnthpt@rectotrue}{any}{\vnthpt@rectofalse}}[\PackageError{vnthptbook}{Invalid openings}{Use auto, recto or any.}]
+\ifvnthpt@recto\if@twoside\else\PackageError{vnthptbook}{Recto openings require sides=two}{Use openings=any for single-sided output.}\fi\fi
+\@ifundefined{if@openright}{}{\ifvnthpt@recto\@openrighttrue\else\@openrightfalse\fi}
+
+
+
+% --- vnthptbook-foundation.code.tex ---
+% vnthptbook 3.1 — foundation
+\IfEqCase{\vnthpt@mathfont}{{auto}{}{legacy}{}}[\PackageError{vnthptbook}{Invalid mathfont option}{Use mathfont=auto or mathfont=legacy.}]
+\newif\ifvnthpt@student
+\newif\ifvnthpt@teacher
+\newif\ifvnthpt@keyonly
+\IfEqCase{\vnthpt@mode}{%
+  {student}{\vnthpt@studenttrue}%
+  {teacher}{\vnthpt@teachertrue}%
+  {keyonly}{\vnthpt@keyonlytrue}%
+}[\PackageError{vnthptbook}%
+   {Giá trị mode=\vnthpt@mode\space không hợp lệ}%
+   {Chỉ chấp nhận mode=student, mode=teacher hoặc mode=keyonly.}]
+\ifPDFTeX
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage[T5]{fontenc}
+  \RequirePackage{lmodern}
+\else
+  \RequirePackage{fontspec}
+  \ifvnthpt@autofont
+    \IfFontExistsTF{Latin Modern Roman}{\setmainfont{Latin Modern Roman}}{}
+    \IfFontExistsTF{Latin Modern Sans}{\setsansfont{Latin Modern Sans}}{}
+    \IfFontExistsTF{Latin Modern Mono}{\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}{}
+  \fi
+\fi
+\RequirePackage{fix-cm}
+\RequirePackage{amsmath,amssymb,mathtools}
+\ExplSyntaxOn
+\cs_new_protected:Npn \vnthptUMCompatibilityInfo
+ {
+  \msg_redirect_name:nnn {unicode-math}{mathtools-colon}{info}
+  \msg_redirect_name:nnn {unicode-math}{mathtools-overbracket}{info}
+ }
+\ExplSyntaxOff
+% 2.5: mathematical typography and explicit semantic break controls.
+\ifPDFTeX\else
+ \ifdefstring{\vnthpt@mathfont}{auto}{%
+  \IfFontExistsTF{Latin Modern Math}{%
+   % Explicit compatibility policy: keep the mathtools colon and bracket family.
+   \let\vnthpt@dblcolon\dblcolon\let\vnthpt@coloneqq\coloneqq
+   \let\vnthpt@Coloneqq\Coloneqq\let\vnthpt@eqqcolon\eqqcolon
+   \vnthptUMCompatibilityInfo
+   \RequirePackage[math-style=TeX,bold-style=TeX]{unicode-math}%
+   \AtBeginDocument{\let\dblcolon\vnthpt@dblcolon\let\coloneqq\vnthpt@coloneqq
+    \let\Coloneqq\vnthpt@Coloneqq\let\eqqcolon\vnthpt@eqqcolon}%
+   \setmathfont{Latin Modern Math}%
+  }{\PackageWarning{vnthptbook}{Latin Modern Math unavailable; keeping legacy math fonts}}%
+ }{}%
+\fi
+\DeclarePairedDelimiter\vnabs{\lvert}{\rvert}
+\DeclarePairedDelimiter\vnnorm{\lVert}{\rVert}
+\DeclarePairedDelimiter\vnparen{(}{)}
+\DeclarePairedDelimiter\vnbracket{[}{]}
+\newcommand\vninlinefrac[2]{\tfrac{#1}{#2}}
+\newcommand\vndiff{\mathop{}\!\mathrm{d}}
+\newcommand\vnmathconditions[1]{\quad\text{#1}}
+% Short argument blocks are author-marked; no measuring / replaying their content.
+\newenvironment{argumentblock}{\par\begin{samepage}%
+ \predisplaypenalty=10000\postdisplaypenalty=10000\relax
+}{\par\end{samepage}}
+\NewDocumentCommand\conclusion{+m}{%
+ \par\nopagebreak[4]\begingroup\interlinepenalty=10000\noindent#1\par\endgroup}
+\newcommand\vnthpt@semanticparagraphs{%
+ \clubpenalties 3 10000 10000 0\relax
+ \widowpenalties 3 10000 10000 0\relax
+ \displaywidowpenalty=10000\relax
+ \predisplaypenalty=10000\relax
+ \postdisplaypenalty=6000\relax}
+\thinmuskip=3mu plus .5mu minus .5mu
+\medmuskip=4mu plus 1mu minus 1mu
+\thickmuskip=5mu plus 1.5mu minus 1mu
+\mathsurround=0pt
+
+\RequirePackage{graphicx}
+\RequirePackage{tabularx,booktabs}
+\PassOptionsToPackage{dvipsnames,svgnames,table}{xcolor}
+\RequirePackage{xcolor}
+\ifvnthpt@print\selectcolormodel{gray}\fi
+\IfEqCase{\vnthpt@paper}{%
+  {19x27}{%
+    \edef\vnthpt@geomopts{paperwidth=19cm,paperheight=27cm,%
+      inner=2.0cm,outer=1.8cm,top=2.5cm,bottom=2.6cm,%
+      bindingoffset=\vnthpt@bindingoffset,%
+      headheight=18pt,headsep=0.6cm,footskip=1.1cm,heightrounded}}%
+  {a4}{%
+    \edef\vnthpt@geomopts{a4paper,%
+      inner=2.3cm,outer=2.0cm,top=2.7cm,bottom=2.8cm,%
+      bindingoffset=\vnthpt@bindingoffset,%
+      headheight=18pt,headsep=0.7cm,footskip=1.2cm,heightrounded}}%
+}[\PackageError{vnthptbook}%
+   {Giá trị paper=\vnthpt@paper\space không hợp lệ}%
+   {Chỉ chấp nhận paper=19x27 hoặc paper=a4.}]
+\ifvnthpt@print\else
+ \ifdefstring{\vnthpt@paper}{a4}{\edef\vnthpt@geomopts{a4paper,inner=22mm,outer=22mm,top=25mm,bottom=25mm,bindingoffset=\vnthpt@bindingoffset,headheight=18pt,headsep=6mm,footskip=11mm,heightrounded}}%
+ {\edef\vnthpt@geomopts{paperwidth=19cm,paperheight=27cm,inner=20mm,outer=20mm,top=23mm,bottom=23mm,bindingoffset=\vnthpt@bindingoffset,headheight=18pt,headsep=6mm,footskip=11mm,heightrounded}}
+\fi
+\ifdefstring{\vnthpt@sides}{one}{\edef\vnthpt@geomopts{\vnthpt@geomopts,twoside=false}}{\edef\vnthpt@geomopts{\vnthpt@geomopts,twoside=true}}
+\expandafter\RequirePackage\expandafter[\vnthpt@geomopts]{geometry}
+\linespread{1.075}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\jot}{4pt}
+% Multiline displays break only at an explicit author-selected \displaybreak.
+\interdisplaylinepenalty=10000
+\AtBeginDocument{%
+  \g@addto@macro\normalsize{%
+    \abovedisplayskip=8pt plus 2pt minus 2pt\relax
+    \belowdisplayskip=8pt plus 2pt minus 2pt\relax
+    \abovedisplayshortskip=4pt plus 1pt\relax
+    \belowdisplayshortskip=6pt plus 2pt minus 1pt\relax}%
+  \normalsize}
+\ifvnthpt@dispmath
+  \everymath\expandafter{\the\everymath\displaystyle}
+\fi
+\RequirePackage{tikz}
+\usetikzlibrary{calc,positioning,shapes.geometric,arrows.meta,backgrounds}
+\RequirePackage[skins,breakable]{tcolorbox}
+\RequirePackage{needspace}
+\RequirePackage{microtype}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{environ}
+\renewcommand{\partname}{PHẦN}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\thepart}{\partname~\arabic{part}}
+% 2.4: shared typographic roles, spacing scale and stroke weights.
+\newlength\vnthpt@unit
+\newlength\vnthpt@hairline
+\newlength\vnthpt@rule
+\newlength\vnthpt@emphasis
+\setlength\vnthpt@unit{4pt}
+\setlength\vnthpt@hairline{.3pt}
+\setlength\vnthpt@rule{.45pt}
+\setlength\vnthpt@emphasis{2pt}
+
+
+
+
+
+\newcommand\vnthpt@density{balanced}
+\newcommand\vnthpt@qspace{2\vnthpt@unit}
+\newcommand\vnthpt@solspace{\vnthpt@unit}
+\newif\ifvnthpt@flowsections\vnthpt@flowsectionsfalse
+\newif\ifvnthpt@scnotes
+\vnthpt@scnotestrue
+\newcommand\vnthptsetup[1]{\pgfqkeys{/vnthpt/layout}{#1}\vnthpt@validateconfig}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+
+\newcommand{\vnthpt@deftheme}[4]{%
+  \definecolor{maincolor}{HTML}{#1}%
+  \definecolor{subcolor}{HTML}{#2}%
+  \definecolor{bglight}{HTML}{#3}%
+  \definecolor{accentcolor}{HTML}{#4}}
+\newcommand{\vnthptsettheme}[1]{%
+  \IfEqCase{#1}{%
+    {ocean}{\vnthpt@deftheme{183D50}{456B79}{F3F6F7}{AA793E}}%
+    {crimson}{\vnthpt@deftheme{7F1D2D}{B34A5C}{FAECEE}{C9A227}}%
+    {forest}{\vnthpt@deftheme{1B5E3B}{4E9F6E}{E8F4EC}{D9962B}}%
+    {monochrome}{\vnthpt@deftheme{1A1A1A}{5C5C5C}{EFEFEF}{8C8C8C}}%
+  }[\PackageError{vnthptbook}{Theme `#1' không hợp lệ}%
+    {Chỉ chấp nhận ocean, crimson, forest hoặc monochrome.}]%
+  \ifvnthpt@print\vnthpt@deftheme{101010}{333333}{FFFFFF}{333333}\fi}
+\vnthptsettheme{\vnthpt@theme}
+\newcommand{\vnthpt@booktitle}{Tuyển tập Đề thi THPT Quốc gia Việt Nam}
+\newcommand{\vnthpt@booksubtitle}{}
+\newcommand{\vnthpt@bookyear}{}
+\newcommand{\SetBookTitle}[1]{\renewcommand{\vnthpt@booktitle}{#1}\hypersetup{pdftitle={#1}}}
+\newcommand{\SetBookSubtitle}[1]{\renewcommand{\vnthpt@booksubtitle}{#1}}
+\newcommand{\SetBookYear}[1]{\renewcommand{\vnthpt@bookyear}{#1}}
+\newcommand{\vnthptbooktitle}{\vnthpt@booktitle}
+\newcommand{\vnthptbooksubtitle}{\vnthpt@booksubtitle}
+\newcommand{\vnthptbookyear}{\vnthpt@bookyear}
+\newcommand{\vnthptimminiratio}{0.36}
+\newlength{\vnthptimminigap}
+\setlength{\vnthptimminigap}{1.2em}
+\newlength{\vnthpt@wfig}
+\newlength{\vnthpt@wtxt}
+\newsavebox{\vnthpt@figbox}
+\newcommand{\immini}[3][\vnthptimminiratio]{%
+\ifvnthpt@accessible\par #2\par\noindent #3\par\else 
+  \par\nobreak\addvspace{3pt}%
+  \begingroup
+    \setlength{\vnthpt@wfig}{#1\linewidth}%
+    \setlength{\vnthpt@wtxt}{\dimexpr\linewidth-\vnthpt@wfig-\vnthptimminigap\relax}%
+    \savebox{\vnthpt@figbox}{#3}%
+    \ifdim\wd\vnthpt@figbox>\vnthpt@wfig
+      \savebox{\vnthpt@figbox}{%
+        \resizebox{\vnthpt@wfig}{!}{\usebox{\vnthpt@figbox}}}%
+    \fi
+    \noindent
+    \begin{minipage}[t]{\vnthpt@wtxt}
+      \setlength{\parindent}{0pt}%
+      #2\par
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{\vnthpt@wfig}
+      \centering
+      \raisebox{\dimexpr\ht\strutbox-\height\relax}{\usebox{\vnthpt@figbox}}%
+    \end{minipage}%
+    \par
+  \endgroup
+  \addvspace{3pt}\fi}
+\newcommand{\vnthpt@partdesc}{}
+\newcommand{\partdescription}[1]{\gdef\vnthpt@partdesc{#1}}
+\newlength{\vnthpt@partw}
+\newcommand{\vnthpt@partlabel}[1]{\ifblank{#1}{}{\partname~#1}}
+
+\newcommand{\vnthpt@partpage@num}[1]{%
+  \edef\vnthpt@tmpnum{\two@digits{\value{part}}}%
+  \expandafter\vnthpt@partpage\expandafter{\vnthpt@tmpnum}{#1}}
+\newcommand{\vnthpt@partpage@star}[1]{\vnthpt@partpage{}{#1}}
+\titleformat{\part}[block]{\normalfont}{}{0pt}{\vnthpt@partpage@num}
+\titleformat{name=\part,numberless}[block]{\normalfont}{}{0pt}{\vnthpt@partpage@star}
+\titlespacing*{\part}{0pt}{0pt}{0pt}
+\providecommand{\partmark}[1]{\markboth{#1}{}}
+
+\newcommand{\vnthpt@hdfont}{\vnthpt@fontmeta}
+
+\newcommand{\vnthptsetexam}[2]{\markright{\vnthpt@exammark{#1}{#2}}}
+\newcommand{\vnthptclearexam}{\markright{}}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand\headrule{\ifdim\headrulewidth>0pt\ifvnthpt@print {\color{black!50}\hrule height\vnthpt@hairline width\headwidth\vskip-\vnthpt@hairline}\else {\color{maincolor!25}\hrule height \vnthpt@hairline width\headwidth\vskip-.35pt}\fi\fi}
+
+
+\AtBeginDocument{\pagestyle{vnthpt}}
+\newcommand{\vnthptmarkexamprob}[1]{\phantomsection\label{exam:prob:#1}}
+\newcommand{\vnthptmarkexamsol}[1]{\phantomsection\label{exam:sol:#1}}
+\newcommand{\vnthpt@sollabel}{\ifvnthpt@keyonly Đáp án\else Giải\fi}
+
+\newlength{\vnthpt@tocbw}
+\setlength{\vnthpt@tocbw}{5.6cm}
+
+\providecommand*{\toclevel@vnthptexam}{0}
+\providecommand*{\ttll@vnthptexam}{0}
+
+\titlecontents{part}[0pt]
+  {\addvspace{16pt}\sffamily\bfseries\large\color{maincolor}}
+  {\thecontentslabel\quad}{}
+  {\hfill\contentspage}
+  [{\color{accentcolor}\titlerule[0.8pt]}\addvspace{3pt}]
+\titlecontents{vnthptexam}[0pt]
+  {\addvspace{4pt}}
+  {}{}{}
+\renewcommand\tableofcontents{%
+  \cleardoublepage\SetBookNavigation{\contentsname}
+  \phantomsection
+  \pdfbookmark[-1]{\contentsname}{vnthpt.toc}\vnthpt@navtarget{vnthpt.toc}\thispagestyle{plain}%
+  \markboth{\contentsname}{\contentsname}%
+  {\noindent\sffamily\bfseries\fontsize{24}{28}\selectfont\color{maincolor}%
+   \contentsname\par\vspace{4pt}%
+   \noindent{\color{accentcolor}\rule{3cm}{2.5pt}}%
+   {\color{subcolor}\rule{\dimexpr\linewidth-3cm\relax}{0.5pt}}\par
+   \vspace{1.0cm}}%
+  \@starttoc{toc}}
+\RequirePackage[unicode,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
+\hypersetup{%
+  colorlinks=true,
+  linkcolor=maincolor,
+  urlcolor=subcolor,
+  citecolor=maincolor,
+  pdftitle={\vnthpt@booktitle},
+  pdfcreator={vnthptbook.sty}}
+\ifvnthpt@print
+  \hypersetup{hidelinks}
+\fi
+\newcommand\vnthptexamend{\vnthpt@omr@atend\vnthpt@sc@maybeprint}
+
+
+
+% --- vnthptbook-data.code.tex ---
+% vnthptbook 3.1 — data
+\newif\ifvnthpt@inexam
+\newcounter{examcount}
+\newcounter{partinexam}
+\newcounter{question}
+\newcommand{\vnthpt@anchorprefix}{P}
+\def\theHexamcount{\arabic{examcount}}
+\def\theHpartinexam{\theexamcount.\arabic{partinexam}}
+
+\newcommand{\vnthpt@defcont}{false}
+\newcommand{\vnthptcontinuous}[1]{\renewcommand{\vnthpt@defcont}{#1}}
+
+
+\newcommand{\vnthpt@padthree}[1]{\ifnum#1<100 0\fi\ifnum#1<10 0\fi\number#1}
+\newwrite\vnthpt@solout
+\newif\ifvnthpt@solopen
+\newcommand{\vnthpt@solfilename}{\jobname.vnsol}
+\AtBeginDocument{%
+  \immediate\openout\vnthpt@solout=\vnthpt@solfilename\relax
+  \vnthpt@solopentrue}
+\newcommand{\vnthptclosesolutions}{%
+  \ifvnthpt@solopen
+    \immediate\closeout\vnthpt@solout
+    \vnthpt@solopenfalse
+  \fi}
+\AtEndDocument{\vnthptclosesolutions\let\vnthpt@omr@auxitem\@gobblefour}
+\newcommand{\vnthpt@iwrite}[1]{%
+  \ifvnthpt@solopen\immediate\write\vnthpt@solout{#1}\fi}
+\newcommand{\vnthptwritesol}[4]{%
+  \ifvnthpt@solopen
+    \begingroup
+      \long\def\vnthpt@tmpbody{#4}%
+      \immediate\write\vnthpt@solout{%
+        \string\vnthptsolentry{#1}{#2}{#3}%
+        {\expandafter\unexpanded\expandafter{\vnthpt@tmpbody}}}%
+    \endgroup
+  \fi}
+\newcommand{\vnthptregistersol}[1]{%
+  \vnthptwritesol{\theexamcount}{\thepartinexam}{\thequestion}{#1}}
+\newcommand{\vnthpt@incr}[1]{%
+  \ifcsdef{#1}{}{\csgdef{#1}{0}}%
+  \csnumgdef{#1}{\csuse{#1}+1}}
+\newcommand\vnthpt@cachedkey[4]{\csgdef{vnthpt@cachekey@#1@#2@#3}{#4}}
+\newcommand{\vnthptgetkey}[3]{\csuse{vnthpt@key@#1@#2@#3}}
+\newcommand{\vnthptnkeys}[2]{\ifcsdef{vnthpt@nq@#1@#2}{\csuse{vnthpt@nq@#1@#2}}{0}}
+\newcommand{\vnthptexammeta}[2]{\csuse{vnthpt@em@#1@#2}}
+\newcommand{\vnthptpartmeta}[3]{\csuse{vnthpt@pm@#1@#2@#3}}
+\newcommand{\vnthptforeachkey}[3]{%
+  \ifcsdef{vnthpt@keylist@#1@#2}{\forlistcsloop{#3}{vnthpt@keylist@#1@#2}}{}}
+\newcommand{\vnthptanschar}[2]{\StrChar{#1}{#2}}
+\newcommand{\vnthptdisptf}[1]{%
+  \IfEqCase{#1}{{D}{Đ}{T}{Đ}{S}{S}{F}{S}}[?]}
+\pgfkeys{%
+  /vnthpt/exam/maso/.store in=\vnthpt@e@maso,
+  /vnthpt/exam/nam/.store in=\vnthpt@e@nam,
+  /vnthpt/exam/thoigian/.store in=\vnthpt@e@thoigian,
+  /vnthpt/exam/cachthuc/.store in=\vnthpt@e@cachthuc,
+  /vnthpt/exam/truong/.store in=\vnthpt@e@truong,
+  /vnthpt/exam/mon/.store in=\vnthpt@e@mon,
+  /vnthpt/exam/mota/.store in=\vnthpt@e@mota,
+  /vnthpt/exam/format/.store in=\vnthpt@e@format,
+  /vnthpt/exam/lientuc/.store in=\vnthpt@e@lientuc,
+}
+\newcommand{\vnthpt@e@init}{%
+  \def\vnthpt@e@maso{}%
+  \edef\vnthpt@e@nam{\vnthpt@bookyear}%
+  \def\vnthpt@e@thoigian{90 phút}%
+  \def\vnthpt@e@cachthuc{}%
+  \def\vnthpt@e@truong{}%
+  \def\vnthpt@e@mon{Toán}%
+  \def\vnthpt@e@mota{}%
+  \def\vnthpt@e@format{new}%
+  \edef\vnthpt@e@lientuc{\vnthpt@defcont}}
+\newcommand{\vnthpt@tocdesc}{}
+\newcommand{\vnthpt@joinadd}[1]{%
+  \ifdefempty{#1}{}{%
+    \ifdefempty{\vnthpt@tocdesc}{}{\appto\vnthpt@tocdesc{\space·\space}}%
+    \expandafter\appto\expandafter\vnthpt@tocdesc\expandafter{#1}}}
+\newcommand{\vnthpt@storemeta}[2]{%
+  \csxdef{vnthpt@em@\theexamcount @#1}{\unexpanded\expandafter{#2}}}
+
+\newcommand\vnthptregisterkey[1]{%
+ \vnthpt@dataevent{\noexpand\VNAnswerData{\theexamcount}{\thepartinexam}{\thequestion}{#1}}
+  \ifcsdef{vnthpt@key@\theexamcount @\thepartinexam @\thequestion}%
+    {\PackageWarning{vnthptbook}%
+      {Trùng đáp án: đề \theexamcount, phần \thepartinexam, câu \thequestion}}%
+    {\csxdef{vnthpt@key@\theexamcount @\thepartinexam @\thequestion}{#1}%
+     \listcsxadd{vnthpt@keylist@\theexamcount @\thepartinexam}{\thequestion}%
+     \vnthpt@incr{vnthpt@nq@\theexamcount @\thepartinexam}%
+     \if@filesw\begingroup
+       \edef\vnthpt@cachevalue{#1}%
+       \immediate\write\@auxout{\string\vnthpt@cachedkey{\theexamcount}{\thepartinexam}{\thequestion}{\vnthpt@cachevalue}}%
+     \endgroup\fi}}
+
+\def\theHquestion{\vnthpt@anchorprefix.\arabic{examcount}.\arabic{partinexam}.\arabic{question}}
+
+\newcommand\vnthpt@setdeftype{%
+  \ifdefstring{\vnthpt@e@format}{old}{\def\vnthpt@p@type{mcq}}{%
+    \ifcase\value{partinexam}\def\vnthpt@p@type{mcq}\or\def\vnthpt@p@type{mcq}%
+    \or\def\vnthpt@p@type{tfq}\or\def\vnthpt@p@type{saq}%
+    \or\def\vnthpt@p@type{essayq}\else\def\vnthpt@p@type{mcq}\fi}}
+
+\newcommand\vnthpt@mx@init[1]{\forcsvlist{\vnthpt@mx@initone{#1}}{NB,TH,VD,VDC,NONE}}
+
+\newcommand\vnthpt@mx@initone[2]{\csxdef{vnthpt@mx@#1@#2}{0}}
+
+\newcommand\vnthpt@mx@get[2]{\ifcsdef{vnthpt@mx@#1@#2}{\csuse{vnthpt@mx@#1@#2}}{0}}
+
+\newcommand\vnthptmatrixcount[2]{\vnthpt@mx@get{#1}{#2}}
+
+\newcommand\vnthpt@mx@increase[2]{\ifcsdef{vnthpt@mx@#1@#2}{}{\csxdef{vnthpt@mx@#1@#2}{0}}\csxdef{vnthpt@mx@#1@#2}{\number\numexpr\csuse{vnthpt@mx@#1@#2}+1\relax}}
+
+\newcommand\vnthpt@mx@record{\ifnum\value{examcount}>0\relax
+ \ifboolexpr{test {\ifdefstring{\vnthpt@q@mucdo}{NB}} or test {\ifdefstring{\vnthpt@q@mucdo}{TH}} or test {\ifdefstring{\vnthpt@q@mucdo}{VD}} or test {\ifdefstring{\vnthpt@q@mucdo}{VDC}}}{\vnthpt@mx@increase{\arabic{examcount}}{\vnthpt@q@mucdo}}{\vnthpt@mx@increase{\arabic{examcount}}{NONE}}\fi}
+
+\newcommand\vnthptmatrixtotal[1]{\number\numexpr\vnthpt@mx@get{#1}{NB}+\vnthpt@mx@get{#1}{TH}+\vnthpt@mx@get{#1}{VD}+\vnthpt@mx@get{#1}{VDC}+\vnthpt@mx@get{#1}{NONE}\relax}
+
+\newcommand\vnthpt@omr@init[1]{\forcsvlist{\vnthpt@omr@initone{#1}}{mcq,tfq,saq}}
+
+\newcommand\vnthpt@omr@initone[2]{\csxdef{vnthpt@omr@live@#1@#2@n}{0}}
+
+\newcommand\vnthpt@omr@store[5]{%
+ \ifcsdef{vnthpt@omr@#1@#2@#3@n}{}{\csxdef{vnthpt@omr@#1@#2@#3@n}{0}}%
+ \edef\vnthpt@omr@next{\number\numexpr\csuse{vnthpt@omr@#1@#2@#3@n}+1\relax}%
+ \csxdef{vnthpt@omr@#1@#2@#3@n}{\vnthpt@omr@next}%
+ \csxdef{vnthpt@omr@#1@#2@#3@\vnthpt@omr@next @part}{#4}%
+ \csxdef{vnthpt@omr@#1@#2@#3@\vnthpt@omr@next @question}{#5}}
+
+\newcommand\vnthpt@omr@auxitem[4]{\vnthpt@omr@store{cache}{#1}{#2}{#3}{#4}}
+
+\newcommand\vnthpt@omr@record{%
+ \ifnum\value{examcount}>0\relax
+ \ifboolexpr{test {\ifdefstring{\vnthpt@qtype}{mcq}} or test {\ifdefstring{\vnthpt@qtype}{tfq}} or test {\ifdefstring{\vnthpt@qtype}{saq}}}{%
+  \vnthpt@omr@store{live}{\arabic{examcount}}{\vnthpt@qtype}{\arabic{partinexam}}{\arabic{question}}%
+  \if@filesw\immediate\write\@auxout{\string\vnthpt@omr@auxitem{\arabic{examcount}}{\vnthpt@qtype}{\arabic{partinexam}}{\arabic{question}}}\fi
+ }{}\fi}
+
+\newcommand\vnthpt@omr@getcount[2]{\ifcsdef{vnthpt@omr@\vnthpt@omr@source @#1@#2@n}{\csuse{vnthpt@omr@\vnthpt@omr@source @#1@#2@n}}{0}}
+
+\newcommand\vnthpt@omr@itempart[3]{\csuse{vnthpt@omr@\vnthpt@omr@source @#1@#2@#3@part}}
+
+\newcommand\vnthpt@omr@itemquestion[3]{\csuse{vnthpt@omr@\vnthpt@omr@source @#1@#2@#3@question}}
+
+\ExplSyntaxOn
+\int_new:N \l__vnmx_total_int
+\int_new:N \l__vnmx_count_int
+\int_new:N \l__vnmx_floor_int
+\int_new:N \l__vnmx_left_int
+\int_new:N \l__vnmx_best_int
+\tl_new:N \l__vnmx_best_tl
+\cs_new_protected:Npn \vnthptMatrixPrepare #1
+ {
+  \int_set:Nn \l__vnmx_total_int {\vnthptmatrixtotal{#1}}
+  \int_set:Nn \l__vnmx_left_int {1000}
+  \clist_map_inline:nn {NB,TH,VD,VDC,NONE}
+   {
+    \int_set:Nn \l__vnmx_count_int {\vnthpt@mx@get{#1}{##1}}
+    \int_zero:N \l__vnmx_floor_int
+    \int_compare:nNnT {\l__vnmx_total_int}>{0}
+     {\int_set:Nn \l__vnmx_floor_int {\int_div_truncate:nn {1000*\l__vnmx_count_int}{\l__vnmx_total_int}}}
+    \cs_set:cpx {vnthpt@mx@tenths@##1}{\int_use:N \l__vnmx_floor_int}
+    \cs_set:cpx {vnthpt@mx@remainder@##1}{\int_eval:n {1000*\l__vnmx_count_int-\l__vnmx_floor_int*\l__vnmx_total_int}}
+    \int_sub:Nn \l__vnmx_left_int {\l__vnmx_floor_int}
+   }
+  \int_compare:nNnT {\l__vnmx_total_int}>{0}
+   {
+    \int_step_inline:nn {\l__vnmx_left_int}
+     {
+      \int_set:Nn \l__vnmx_best_int {-1}\tl_clear:N \l__vnmx_best_tl
+      \clist_map_inline:nn {NB,TH,VD,VDC,NONE}
+       {
+        \int_compare:nNnT {\use:c{vnthpt@mx@remainder@####1}}>{\l__vnmx_best_int}
+         {\int_set:Nn \l__vnmx_best_int {\use:c{vnthpt@mx@remainder@####1}}\tl_set:Nn \l__vnmx_best_tl {####1}}
+       }
+      \cs_set:cpx {vnthpt@mx@tenths@\l__vnmx_best_tl}{\int_eval:n {\use:c{vnthpt@mx@tenths@\l__vnmx_best_tl}+1}}
+      \cs_set:cpn {vnthpt@mx@remainder@\l__vnmx_best_tl}{-1}
+     }
+   }
+ }
+\cs_new:Npn \vnthptMatrixNumber #1
+ {\int_eval:n {\int_div_truncate:nn{\use:c{vnthpt@mx@tenths@#1}}{10}},\int_mod:nn{\use:c{vnthpt@mx@tenths@#1}}{10}}
+\ExplSyntaxOff
+\pgfkeys{%
+  /vnthpt/part/type/.store in=\vnthpt@p@type,
+  /vnthpt/part/lientuc/.store in=\vnthpt@p@lientuc,
+}
+\pgfkeys{%
+  /vnthpt/q/mucdo/.store in=\vnthpt@q@mucdo,
+  /vnthpt/q/nguon/.store in=\vnthpt@q@nguon,
+  /vnthpt/q/diem/.store in=\vnthpt@q@diem,
+}
+\newcommand\vnthpt@databeginexam[2]{  \vnthpt@inexamtrue
+  \stepcounter{examcount}%
+  \setcounter{partinexam}{0}%
+  \setcounter{question}{0}%
+  \vnthpt@e@init
+  \pgfqkeys{/vnthpt/exam}{#1}%
+  \ifdefempty{\vnthpt@e@maso}%
+    {\edef\vnthpt@e@maso{\vnthpt@padthree{\value{examcount}}}}{}%
+  \def\vnthpt@curtype{mcq}%
+  \edef\vnthpt@solref{exam:sol:\theexamcount}%
+  \csgdef{vnthpt@em@\theexamcount @name}{#2}%
+  \vnthpt@storemeta{code}{\vnthpt@e@maso}%
+  \vnthpt@storemeta{school}{\vnthpt@e@truong}%
+  \vnthpt@storemeta{year}{\vnthpt@e@nam}%
+  \vnthpt@storemeta{time}{\vnthpt@e@thoigian}%
+  \vnthpt@storemeta{mode}{\vnthpt@e@cachthuc}%
+  \vnthpt@storemeta{subject}{\vnthpt@e@mon}%
+  \vnthpt@storemeta{format}{\vnthpt@e@format}%
+  \csgdef{vnthpt@em@\theexamcount @nparts}{0}%
+  \csgdef{vnthpt@pm@\theexamcount @0@type}{mcq}%
+  \def\vnthpt@tocdesc{}%
+  \ifdefempty{\vnthpt@e@mota}{%
+    \vnthpt@joinadd{\vnthpt@e@truong}%
+    \vnthpt@joinadd{\vnthpt@e@nam}%
+    \vnthpt@joinadd{\vnthpt@e@thoigian}%
+    \vnthpt@joinadd{\vnthpt@e@cachthuc}}%
+    {\let\vnthpt@tocdesc\vnthpt@e@mota}%
+  \csxdef{vnthpt@em@\theexamcount @desc}{\unexpanded\expandafter{\vnthpt@tocdesc}}%
+\vnthpt@dataevent{\noexpand\VNExamData{\theexamcount}{\unexpanded{#2}}{\vnthpt@e@maso}{\vnthpt@e@format}}
+\vnthpt@mx@init{\arabic{examcount}}\vnthpt@iwrite{\string\vnthptsolexambegin{\theexamcount}}}
+\newcommand\vnthpt@dataendexam{\vnthpt@iwrite{\string\vnthptsolexamend{\theexamcount}}}
+\newcommand\vnthpt@databeginpart[4]{%
+  \ifvnthpt@inexam\else
+    \PackageError{vnthptbook}{\string\exampart\space dùng ngoài môi trường examtest}%
+      {Hãy đặt \string\exampart\space bên trong \string\begin{examtest}...\string\end{examtest}.}%
+  \fi
+  \stepcounter{partinexam}%
+  \def\vnthpt@p@type{}%
+  \edef\vnthpt@p@lientuc{\vnthpt@e@lientuc}%
+  \pgfqkeys{/vnthpt/part}{#1}%
+  \ifdefempty{\vnthpt@p@type}{\vnthpt@setdeftype}{}%
+  \edef\vnthpt@curtype{\vnthpt@p@type}%
+  \ifdefstring{\vnthpt@p@lientuc}{true}{}{\setcounter{question}{0}}%
+  \csgdef{vnthpt@pm@\theexamcount @\thepartinexam @symbol}{#2}%
+  \csgdef{vnthpt@pm@\theexamcount @\thepartinexam @name}{#3}%
+  \csgdef{vnthpt@pm@\theexamcount @\thepartinexam @desc}{#4}%
+  \csxdef{vnthpt@pm@\theexamcount @\thepartinexam @type}{\vnthpt@curtype}%
+  \csxdef{vnthpt@em@\theexamcount @nparts}{\thepartinexam}%
+  \vnthpt@iwrite{\string\vnthptsolpart{\theexamcount}{\thepartinexam}}%
+}
+\newcommand\vnthpt@databeginquestion[2]{  \ifvnthpt@inexam\else
+    \PackageError{vnthptbook}{Question outside examtest}{Place questions inside the examtest environment.}%
+  \fi
+  \global\let\vnthpt@pending\relax
+  \def\vnthpt@qtype{#1}%
+  \def\vnthpt@q@mucdo{}\def\vnthpt@q@nguon{}\def\vnthpt@q@diem{}%
+  \pgfqkeys{/vnthpt/q}{#2}%
+\refstepcounter{question}
+\vnthpt@dataquestionfield{type}{\vnthpt@qtype}\vnthpt@dataquestionfield{level}{\vnthpt@q@mucdo}
+\vnthpt@dataquestionfield{source}{\vnthpt@q@nguon}\vnthpt@dataquestionfield{points}{\vnthpt@q@diem}
+\vnthpt@dataevent{\noexpand\VNQuestionData{\theexamcount}{\thepartinexam}{\thequestion}{\vnthpt@qtype}{\vnthpt@q@mucdo}{\vnthpt@q@diem}{\vnthpt@q@nguon}}
+\vnthpt@mx@record\vnthpt@omr@record}
+
+% Persistent semantic metadata and a text-only event stream for external tools.
+\newcommand\vnthptquestionmeta[4]{\csuse{vnthpt@qm@#1@#2@#3@#4}}
+\newcommand\vnthpt@dataquestionfield[2]{\csxdef{vnthpt@qm@\theexamcount @\thepartinexam @\thequestion @#1}{\unexpanded\expandafter{#2}}}
+\newwrite\vnthpt@dataout
+\AtBeginDocument{\immediate\openout\vnthpt@dataout=\jobname.vndata\relax}
+\AtEndDocument{\immediate\closeout\vnthpt@dataout}
+\newcommand\vnthpt@dataevent[1]{\begingroup\protected@edef\vnthpt@event{#1}\immediate\write\vnthpt@dataout{\unexpanded\expandafter{\vnthpt@event}}\endgroup}
+
+
+
+% --- vnthptbook-questions.code.tex ---
+% vnthptbook 3.1 — questions
+\newcommand{\vnthpt@examlabel}{ĐỀ SỐ \two@digits{\value{examcount}}}
+\newcommand{\vnthpt@solbuttontext}{%
+  \ifvnthpt@keyonly Xem Bảng đáp án tại trang~\else
+    Xem Bảng đáp án \& Lời giải tại trang~\fi
+  \pageref*{\vnthpt@solref}}
+\newcommand{\vnthpt@chip}[2]{%
+  \tcbox[on line,colback=white,colframe=subcolor!55,boxrule=\vnthpt@rule,arc=2.5pt,
+         left=5pt,right=5pt,top=2pt,bottom=2pt,boxsep=0pt]{%
+    \footnotesize\sffamily\textcolor{subcolor}{#1:}\ \textbf{#2}}}
+
+\newenvironment{examtest}[2][]{
+ \vnthptexamstart\vnthpt@databeginexam{#1}{#2}
+ \vnthptsetexam{#2}{\vnthpt@e@maso}\vnthptmarkexamprob{\theexamcount}
+ \addexamtotoc{\theexamcount}{#2}{\vnthpt@tocdesc}\vnthpt@exambanner{#2}
+}{\par\vnthpt@dataendexam\vnthptexamend}
+
+\newcommand\exampart[4][]{\par\vnthpt@databeginpart{#1}{#2}{#3}{#4}\vnthpt@partbar{#2}{#3}{#4}}
+\providecommand{\vnthptsolexambegin}[1]{}
+\providecommand{\vnthptsolexamend}[1]{}
+\providecommand{\vnthptsolpart}[2]{}
+\providecommand{\vnthptsolentry}[4]{}
+\newcommand{\vnthptinputsolutions}{%
+  \vnthptclosesolutions
+  \IfFileExists{\vnthpt@solfilename}%
+    {\begingroup\makeatletter\input{\vnthpt@solfilename}\endgroup}%
+    {\PackageWarning{vnthptbook}{Chưa có tệp lời giải \vnthpt@solfilename\space (biên dịch lần nữa)}}}
+\newif\ifvnthpt@hl
+\newif\ifvnthpt@seentrue
+\newbox\vnthpt@tmpbox
+\newcount\vnthpt@ntrue
+\newlength{\vnthpt@maxw}
+\newlength{\vnthpt@cellw}
+\newlength{\vnthpt@lblw}   \setlength{\vnthpt@lblw}{0.8cm}
+\newlength{\vnthpt@tfboxw} \setlength{\vnthpt@tfboxw}{1.25cm}
+\newcommand{\vnthptchoiceshort}{0.22}
+\newcommand{\vnthptchoicemid}{0.45}
+\newcommand{\vnthptchoicesforce}{auto}
+\newcommand{\vnthptqskip}{\vnthpt@qspace}
+\newcommand{\vnthpt@qtype}{mcq}
+\newcommand{\vnthpt@q@mucdo}{}
+\newcommand{\vnthpt@q@nguon}{}
+\newcommand{\vnthpt@q@diem}{}
+\newcommand{\vnthpt@pending}{}
+
+\tikzset{%
+  vnthpt choice badge/.style={circle,inner sep=0pt,minimum size=0.52cm,
+    line width=0.5pt,font=\sffamily\bfseries\small,
+    draw=vnthptbdraw,fill=vnthptbfill,text=vnthptbtext},
+  vnthpt tf box/.style={rectangle,inner sep=0pt,minimum size=0.5cm,
+    line width=0.5pt,font=\sffamily\bfseries\footnotesize},
+  vnthpt saq cell/.style={rectangle,inner sep=0pt,minimum size=0.62cm,
+    line width=0.6pt,draw=maincolor,fill=white,text=black,
+    font=\sffamily\bfseries\large},
+}
+\newcommand*{\True}{\global\vnthpt@seentruetrue}
+\newcommand{\vnthpt@measure}[2]{%
+  \expandafter\long\expandafter\def\csname vnthpt@o@#1\endcsname{#2}%
+  \global\vnthpt@seentruefalse
+  \setbox\vnthpt@tmpbox\hbox{#2}%
+  \expandafter\edef\csname vnthpt@w@#1\endcsname{\the\wd\vnthpt@tmpbox}%
+  \ifvnthpt@seentrue
+    \expandafter\def\csname vnthpt@t@#1\endcsname{1}%
+  \else
+    \expandafter\def\csname vnthpt@t@#1\endcsname{0}%
+  \fi}
+\newcommand{\vnthpt@upmax}[1]{%
+  \ifdim\csuse{vnthpt@w@#1}>\vnthpt@maxw
+    \setlength{\vnthpt@maxw}{\csuse{vnthpt@w@#1}}%
+  \fi}
+\newcommand{\vnthpt@leveltag}{%
+  \IfEqCase{\vnthpt@q@mucdo}{%
+    {NB}{\colorlet{vnthptlv}{green!45!black}}%
+    {TH}{\colorlet{vnthptlv}{blue!65!black}}%
+    {VD}{\colorlet{vnthptlv}{orange!85!black}}%
+    {VDC}{\colorlet{vnthptlv}{red!70!black}}%
+  }[\PackageWarning{vnthptbook}%
+      {mucdo=\vnthpt@q@mucdo\space không hợp lệ (chỉ NB, TH, VD, VDC)}%
+    \colorlet{vnthptlv}{gray}]%
+  \tcbox[on line,colback=vnthptlv!10,colframe=vnthptlv,colupper=vnthptlv,%
+         boxrule=0.3pt,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt,boxsep=0pt,%
+         fontupper=\sffamily\bfseries\scriptsize]{\vnthpt@q@mucdo}}
+\newcommand{\vnthpt@srctag}{%
+  \tcbox[on line,colback=bglight,colframe=subcolor!60,boxrule=0.3pt,arc=2pt,%
+         left=3pt,right=3pt,top=1pt,bottom=1pt,boxsep=0pt]%
+    {\sffamily\scriptsize\color{subcolor}\vnthpt@q@nguon}}
+\newcommand{\vnthpt@teachertags}{%
+  \ifdefempty{\vnthpt@q@mucdo}{}{\ \vnthpt@leveltag}%
+  \ifdefempty{\vnthpt@q@nguon}{}{\ \vnthpt@srctag}}
+
+\newcommand\vnthpt@qbegin[2]{\vnthpt@semanticparagraphs
+\par\addvspace{\vnthptqskip}\Needspace{4\baselineskip}\noindent
+\vnthpt@databeginquestion{#1}{#2}\vnthpt@qlabel\ }
+\newcommand{\vnthpt@qfinish}{\vnthpt@pending\par\addvspace{4pt}}
+\newenvironment{mcq}[1][]{\vnthpt@qbegin{mcq}{#1}}{\vnthpt@qfinish}
+\newcommand{\vnthpt@choicebadge}[1]{%
+  \tikz[baseline=(vnthptb.base)]\node[vnthpt choice badge] (vnthptb) {#1};}
+
+\newcommand{\vnthpt@pickkey}[1]{%
+  \ifnum\csuse{vnthpt@t@#1}=1 %
+    \advance\vnthpt@ntrue by 1 %
+    \ifdefempty{\vnthpt@mckey}{\def\vnthpt@mckey{#1}}{}%
+  \fi}
+\newcommand{\choices}[4]{%
+  \par\addvspace{2pt}%
+  \begingroup
+    \vnthpt@measure{A}{#1}\vnthpt@measure{B}{#2}%
+    \vnthpt@measure{C}{#3}\vnthpt@measure{D}{#4}%
+    \def\vnthpt@mckey{}\vnthpt@ntrue=0 %
+    \vnthpt@pickkey{A}\vnthpt@pickkey{B}\vnthpt@pickkey{C}\vnthpt@pickkey{D}%
+    \ifcase\vnthpt@ntrue
+      \PackageWarning{vnthptbook}%
+        {Đề \theexamcount, câu \thequestion: không phương án nào có \string\True}%
+      \def\vnthpt@mckey{?}%
+    \or
+    \else
+      \PackageWarning{vnthptbook}%
+        {Đề \theexamcount, câu \thequestion: có nhiều hơn một \string\True
+         (lấy phương án đầu tiên)}%
+    \fi
+    \vnthptregisterkey{\vnthpt@mckey}%
+    \setlength{\vnthpt@maxw}{0pt}%
+    \vnthpt@upmax{A}\vnthpt@upmax{B}\vnthpt@upmax{C}\vnthpt@upmax{D}%
+    \def\vnthpt@choicelayout{1}%
+    \ifdim\vnthpt@maxw<\dimexpr\vnthptchoiceshort\linewidth\relax
+      \ifdim\vnthpt@maxw<\dimexpr.248\linewidth-\vnthpt@lblw\relax
+        \def\vnthpt@choicelayout{4}%
+      \fi
+    \fi
+    \ifnum\vnthpt@choicelayout=1
+      \ifdim\vnthpt@maxw<\dimexpr\vnthptchoicemid\linewidth\relax
+        \ifdim\vnthpt@maxw<\dimexpr.495\linewidth-\vnthpt@lblw\relax
+          \def\vnthpt@choicelayout{2}%
+        \fi
+      \fi
+    \fi
+    \ifdefstring{\vnthptchoicesforce}{auto}{}%
+      {\edef\vnthpt@choicelayout{\vnthptchoicesforce}}%
+    \ifvnthpt@accessible\def\vnthpt@choicelayout{1}\fi
+    \noindent
+    \ifnum\vnthpt@choicelayout=4
+      \setlength{\vnthpt@cellw}{.248\linewidth}%
+      \vnthpt@choicecell{A}\hfill\vnthpt@choicecell{B}\hfill
+      \vnthpt@choicecell{C}\hfill\vnthpt@choicecell{D}\par
+    \else\ifnum\vnthpt@choicelayout=2
+      \setlength{\vnthpt@cellw}{.495\linewidth}%
+      \vnthpt@choicecell{A}\hfill\vnthpt@choicecell{B}\par\vskip3pt\noindent
+      \vnthpt@choicecell{C}\hfill\vnthpt@choicecell{D}\par
+    \else
+      \setlength{\vnthpt@cellw}{\linewidth}%
+      \vnthpt@choicecell{A}\par\vskip2pt\noindent
+      \vnthpt@choicecell{B}\par\vskip2pt\noindent
+      \vnthpt@choicecell{C}\par\vskip2pt\noindent
+      \vnthpt@choicecell{D}\par
+    \fi\fi
+  \endgroup}
+\newenvironment{tfq}[1][]{\vnthpt@qbegin{tfq}{#1}}{\vnthpt@qfinish}
+\newcommand{\vnthpt@tfc}[1]{\ifnum\csuse{vnthpt@t@#1}=1 D\else S\fi}
+
+\newcommand{\vnthpt@tfmarks}{%
+  \begin{tikzpicture}[baseline=(vnthptD.base)]
+    \node[vnthpt tf box,draw=vnthptDdraw,fill=vnthptDfill,text=vnthptDtext]
+      (vnthptD) {Đ};
+    \node[vnthpt tf box,draw=vnthptSdraw,fill=vnthptSfill,text=vnthptStext,
+          right=3pt of vnthptD] (vnthptS) {S};
+  \end{tikzpicture}}
+\newcommand{\vnthpt@tfrow}[2]{%
+  \begingroup
+    \vnthpt@tfstyle{D}{0}\vnthpt@tfstyle{S}{0}%
+    \ifvnthpt@teacher
+      \ifnum\csuse{vnthpt@t@#2}=1 \vnthpt@tfstyle{D}{1}\else\vnthpt@tfstyle{S}{1}\fi
+    \fi
+    \noindent\makebox[\vnthpt@lblw][l]{\sffamily\bfseries\color{maincolor}#1)}%
+    \begin{minipage}[t]{\dimexpr\linewidth-\vnthpt@lblw-\vnthpt@tfboxw-0.6em\relax}%
+      \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+      \csuse{vnthpt@o@#2}\strut\par
+    \end{minipage}\hfill
+    \vnthpt@tfmarks\par
+  \endgroup}
+\newcommand{\tfchoices}[4]{%
+  \par\addvspace{2pt}%
+  \begingroup
+    \vnthpt@measure{A}{#1}\vnthpt@measure{B}{#2}%
+    \vnthpt@measure{C}{#3}\vnthpt@measure{D}{#4}%
+    \edef\vnthpt@tfkey{\vnthpt@tfc{A}\vnthpt@tfc{B}\vnthpt@tfc{C}\vnthpt@tfc{D}}%
+    \vnthptregisterkey{\vnthpt@tfkey}%
+    \vnthpt@tfrow{a}{A}\par\vskip2pt
+    \vnthpt@tfrow{b}{B}\par\vskip2pt
+    \vnthpt@tfrow{c}{C}\par\vskip2pt
+    \vnthpt@tfrow{d}{D}\par
+  \endgroup}
+\newcommand{\vnthpt@tfitem}[3]{%
+  \StrChar{#1}{#2}[\vnthpt@tfch]#3)~\vnthptdisptf{\vnthpt@tfch}}
+\newcommand{\vnthptformattf}[1]{%
+  \vnthpt@tfitem{#1}{1}{a}\space--\space\vnthpt@tfitem{#1}{2}{b}\space--\space
+  \vnthpt@tfitem{#1}{3}{c}\space--\space\vnthpt@tfitem{#1}{4}{d}}
+\newcommand{\vnthpt@fmtch}[1]{\IfEqCase{#1}{{-}{\ensuremath{-}}}[#1]}
+\newcommand{\drawsaqbox}[1]{%
+  \begingroup
+    \def\vnthpt@saqstr{#1}%
+    \begin{tikzpicture}[baseline=-0.11cm]
+      \foreach \vnthpt@i in {1,2,3,4}{%
+        \StrChar{\vnthpt@saqstr}{\vnthpt@i}[\vnthpt@tmpch]%
+        \node[vnthpt saq cell] at ({0.62*(\vnthpt@i-1)},0)
+          {\vnthpt@fmtch{\vnthpt@tmpch}};}
+    \end{tikzpicture}%
+  \endgroup}
+\newcommand{\vnthpt@saqflush}{%
+  \global\let\vnthpt@pending\relax
+  \par\addvspace{4pt}\noindent
+  {\sffamily\bfseries\color{maincolor}Đáp số:}\hspace{0.8em}%
+  \ifvnthpt@teacher\drawsaqbox{\vnthpt@saq@ans}\else\drawsaqbox{}\fi
+  \par}
+\newenvironment{saq}[2][]{%
+  \vnthpt@qbegin{saq}{#1}%
+  \def\vnthpt@saq@ans{#2}%
+  \StrLen{#2}[\vnthpt@saqlen]%
+  \ifnum\vnthpt@saqlen>4
+    \PackageWarning{vnthptbook}%
+      {Đề \theexamcount, câu \thequestion: đáp số `#2' dài hơn 4 ký tự}%
+  \fi
+  \ifnum\vnthpt@saqlen<1
+    \PackageWarning{vnthptbook}%
+      {Đề \theexamcount, câu \thequestion: đáp số rỗng}%
+  \fi
+  \vnthptregisterkey{#2}%
+  \global\let\vnthpt@pending\vnthpt@saqflush
+}{\vnthpt@qfinish}
+\newenvironment{essayq}[1][]{\vnthpt@qbegin{essayq}{#1}}{\vnthpt@qfinish}
+\newcommand{\scoring}[1]{%
+  \leavevmode\unskip\nobreak\hfill\nobreak
+  \hbox{\setlength{\fboxsep}{2.2pt}%
+    \colorbox{accentcolor!85}{\sffamily\bfseries\scriptsize\textcolor{black}{#1}}}}
+\newcommand{\vnthpt@curkey}{%
+  \ifcsdef{vnthpt@key@\theexamcount @\thepartinexam @\thequestion}%
+    {\vnthptgetkey{\theexamcount}{\thepartinexam}{\thequestion}}{}}
+\newcommand{\vnthpt@teacheranswer}{%
+  \edef\vnthpt@tmpkey{\vnthpt@curkey}%
+  \ifdefempty{\vnthpt@tmpkey}{}{%
+    \IfEqCase{\vnthpt@qtype}{%
+      {mcq}{\ \ensuremath{\cdot}\ Đáp án: \textbf{\vnthpt@tmpkey}}%
+      {tfq}{\ \ensuremath{\cdot}\ Đáp án: \vnthptformattf{\vnthpt@tmpkey}}%
+      {saq}{\ \ensuremath{\cdot}\ Đáp số: \textbf{\vnthpt@tmpkey}}%
+    }[]}}
+
+
+\NewEnviron{solution}[1][auto]{%
+ \vnthpt@pending
+ \def\vnthpt@solutionmode{#1}%
+ \IfEqCase{#1}{{auto}{}{short}{}{flow}{}}[\PackageError{vnthptbook}{Invalid solution mode}{Use auto, short or flow.}]%
+ \edef\vnthpt@bodystring{\expandafter\detokenize\expandafter{\BODY}}%
+ \IfSubStr{\vnthpt@bodystring}{\detokenize{wideformula}}{\def\vnthpt@solutionmode{flow}}{}%
+ \IfSubStr{\vnthpt@bodystring}{\detokenize{footnote}}{\def\vnthpt@solutionmode{flow}}{}%
+ \IfSubStr{\vnthpt@bodystring}{\detokenize{newpage}}{\def\vnthpt@solutionmode{flow}}{}%
+ \IfSubStr{\vnthpt@bodystring}{\detokenize{clearpage}}{\def\vnthpt@solutionmode{flow}}{}%
+ \edef\vnthpt@recordbody{\noexpand\vnthptsolutiontext{\vnthpt@solutionmode}{\expandafter\unexpanded\expandafter{\BODY}}}%
+ \expandafter\vnthptregistersol\expandafter{\vnthpt@recordbody}%
+ \ifvnthpt@teacher
+  \begin{vnthptfeedback}{maincolor}{Lời giải\vnthpt@teacheranswer}\BODY\end{vnthptfeedback}%
+ \fi}
+\NewEnviron{hint}{%
+ \vnthpt@pending
+ \begingroup
+  \edef\vnthpt@tmphint{\noexpand\vnthptsolhintbox{\expandafter\unexpanded\expandafter{\BODY}}}%
+  \expandafter\vnthptregistersol\expandafter{\vnthpt@tmphint}%
+ \endgroup
+ \ifvnthpt@teacher\expandafter\vnthptsolhintbox\expandafter{\BODY}\fi}
+
+
+
+% --- vnthptbook-solutions.code.tex ---
+% vnthptbook 3.1 — solutions
+\RequirePackage{multicol}
+
+\newcount\vnthpt@kn
+\newcount\vnthpt@kc
+\newcount\vnthpt@kcolsn
+\newcount\vnthpt@kpi
+\newlength{\vnthpt@kcw}
+\newlength{\vnthpt@kiw}
+\newlength{\vnthpt@kiwm}
+\newsavebox{\vnthpt@kbox}
+\newif\ifvnthpt@kon
+\newif\ifvnthpt@solstarted
+\newif\ifvnthpt@solmc
+\newcommand{\vnthptkeycols}{6}
+\newcommand{\vnthpttfcols}{2}
+\newcommand{\vnthptsaqcols}{3}
+\newcommand{\vnthptsolcols}{1}
+
+\newcommand{\vnthpt@ke}{0}
+\newcommand{\vnthpt@kp}{0}
+\newcommand{\vnthpt@kans}{}
+\newcommand{\vnthpt@lastspid}{}
+\newcommand{\vnthpt@lastsid}{}
+\newcommand{\vnthpt@setcw}[1]{%
+  \setlength{\vnthpt@kcw}{\dimexpr\linewidth/#1\relax}%
+  \setlength{\vnthpt@kiw}{\dimexpr\vnthpt@kcw-6pt-1.2pt\relax}%
+  \setlength{\vnthpt@kiwm}{\dimexpr\vnthpt@kcw-1.2pt\relax}%
+  \vnthpt@kcolsn=#1\relax}
+\newcommand{\vnthpt@cellbeg}{%
+  \ifnum\vnthpt@kc=0 \noindent\fi
+  \advance\vnthpt@kc by 1 }
+\newcommand{\vnthpt@cellend}{%
+  \ifnum\vnthpt@kc<\vnthpt@kcolsn\else
+    \vnthpt@kc=0 \par\nointerlineskip\vskip3pt
+  \fi}
+\newcommand{\vnthpt@bgcell}[1]{%
+  \sbox{\vnthpt@kbox}{#1}%
+  \ifdim\wd\vnthpt@kbox>\vnthpt@kiw
+    \sbox{\vnthpt@kbox}{\resizebox{\vnthpt@kiw}{!}{\usebox{\vnthpt@kbox}}}%
+  \fi
+  \begingroup
+    \setlength{\fboxsep}{3pt}%
+    \ifodd\vnthpt@kn \colorlet{vnthptkbg}{bglight}\else\colorlet{vnthptkbg}{subcolor!14}\fi
+    \colorbox{vnthptkbg}{\makebox[\vnthpt@kiw][c]{\usebox{\vnthpt@kbox}}}%
+  \endgroup
+  \kern1.2pt }
+\newcommand\vnthpt@keyhead[2]{\vnthpt@navexam{ĐÁP ÁN}{#1}%
+  \par\addvspace{8pt}\noindent
+  {\sffamily\bfseries\small\color{subcolor}%
+   \ifnum#2>0
+     \vnthptpartmeta{#1}{#2}{symbol}\ \ensuremath{\cdot}\ \vnthptpartmeta{#1}{#2}{name}%
+   \else
+     Đáp án%
+   \fi\par}%
+  \nobreak\vspace{3pt}}
+
+\newcommand{\vnthpt@mcqh}[1]{%
+  \advance\vnthpt@kn by 1 %
+  \vnthpt@cellbeg
+  \edef\vnthpt@kans{\vnthptgetkey{\vnthpt@ke}{\vnthpt@kp}{#1}}%
+  \vnthpt@mcqcell{#1}{\vnthpt@kans}%
+  \vnthpt@cellend}
+
+\newcommand{\vnthpt@tfbadge}[3]{%
+  \StrChar{#1}{#2}[\vnthpt@kch]%
+  \IfEqCase{\vnthpt@kch}{{D}{\vnthpt@kontrue}{T}{\vnthpt@kontrue}}%
+    [\vnthpt@konfalse]%
+  \begingroup
+    \setlength{\fboxsep}{2pt}%
+    \ifvnthpt@kon
+      \colorbox{maincolor}{\sffamily\bfseries\scriptsize\color{white}#3)~Đ}%
+    \else
+      \colorbox{black!10}{\sffamily\bfseries\scriptsize\color{black!55}#3)~S}%
+    \fi
+  \endgroup}
+
+\newcommand{\vnthpt@tfh}[1]{%
+  \advance\vnthpt@kn by 1 %
+  \vnthpt@cellbeg
+  \edef\vnthpt@kans{\vnthptgetkey{\vnthpt@ke}{\vnthpt@kp}{#1}}%
+  \vnthpt@bgcell{\vnthpt@tfcontent{#1}{\vnthpt@kans}}%
+  \vnthpt@cellend}
+
+\newcommand{\vnthpt@keygrid}[2]{%
+  \begingroup
+    \edef\vnthpt@ke{#1}\edef\vnthpt@kp{#2}%
+    % The responsive card renderer reserves space for the complete small group.
+    \IfEqCase{\vnthptpartmeta{#1}{#2}{type}}{%
+      {mcq}{\vnthpt@gridmcq}%
+      {tfq}{\vnthpt@gridtf}%
+      {saq}{\vnthpt@gridsaq}%
+    }[]%
+  \endgroup}
+\newcommand{\vnthptprintkeys}[1]{%
+  \begingroup
+    \vnthpt@kpi=0 %
+    \@whilenum\vnthpt@kpi<\numexpr\vnthptexammeta{#1}{nparts}+1\relax\do{%
+      \edef\vnthpt@kp{\the\vnthpt@kpi}%
+      \ifnum\vnthptnkeys{#1}{\vnthpt@kp}>0 \vnthpt@keygrid{#1}{\vnthpt@kp}\fi
+      \advance\vnthpt@kpi by 1 }%
+  \endgroup}
+\newcommand{\vnthpt@getmeta}[3]{%
+  \expandafter\let\expandafter#1\csname vnthpt@em@#2@#3\endcsname}
+\newcommand{\vnthpt@solword}{\ifvnthpt@keyonly Bảng đáp án\else Đáp án \& Lời giải\fi}
+\newcommand{\vnthpt@solribbon}[1]{%
+  \ifvnthpt@keyonly BẢNG ĐÁP ÁN\else ĐÁP ÁN \& LỜI GIẢI\fi\ \ensuremath{\cdot}\ ĐỀ \two@digits{#1}}
+
+% 2.6: wider gutters, one-pass short-solution handling and full-width equations.
+\newlength\vnthpt@colgap
+\setlength\vnthpt@colgap{2.2em}
+\newcommand\vnthpt@shortlines{8}
+
+\newbox\vnthpt@solutionbox
+\newbox\vnthpt@widebox
+\long\def\vnthptsolutiontext#1#2{%
+ \ifvnthpt@solmc
+  \ifstrequal{#1}{flow}{#2}{%
+   \setbox\vnthpt@solutionbox=\vbox{%
+    \hsize=\linewidth\parindent=0pt\relax #2\par}%
+   \ifstrequal{#1}{short}{\box\vnthpt@solutionbox}{%
+    \ifdim\dimexpr\ht\vnthpt@solutionbox+\dp\vnthpt@solutionbox\relax<\vnthpt@shortlines\baselineskip
+     \box\vnthpt@solutionbox
+    \else\unvbox\vnthpt@solutionbox\fi}%
+  }%
+ \else #2\fi}
+% A command (not an environment): it can safely close and reopen multicols.
+\long\def\wideformula#1{%
+ \par
+ \ifvnthpt@solmc
+  \global\let\vnthpt@wide@label\@currentlabel
+  \global\let\vnthpt@wide@href\@currentHref
+  \global\vnthpt@solmcfalse\vnthpt@endmc
+  \setbox\vnthpt@widebox=\hbox{$\displaystyle #1$}%
+  \Needspace{\dimexpr\ht\vnthpt@widebox+\dp\vnthpt@widebox+5\baselineskip\relax}%
+  \par\addvspace{2\vnthpt@unit}%
+  \[\box\vnthpt@widebox\]
+  \par\addvspace{2\vnthpt@unit}%
+  \global\vnthpt@solmctrue\vnthpt@beginmc
+  \let\@currentlabel\vnthpt@wide@label\let\@currentHref\vnthpt@wide@href
+ \else\[#1\]\fi}
+
+\newcommand{\vnthpt@beginmc}{\setlength\columnsep{\vnthpt@colgap}\setlength\premulticols{\dimexpr\vnthpt@shortlines\baselineskip+2\baselineskip\relax}\begin{multicols}{\vnthptsolcols}\raggedcolumns}
+\newcommand{\vnthpt@endmc}{\end{multicols}}
+\newcommand\vnthpt@solsubhead{\vnthpt@navexam{LỜI GIẢI}{\arabic{examcount}}
+\phantomsection\label{exam:detail:\arabic{examcount}}\vnthpt@navtarget{vnthpt.nav.detail.\arabic{examcount}}
+\pdfbookmark[1]{Lời giải}{vnthpt.detail.\arabic{examcount}}%
+  \Needspace{8\baselineskip}%
+  \par\addvspace{3\vnthpt@unit}\noindent
+  {\vnthpt@fontsection\color{maincolor}HƯỚNG DẪN \& LỜI GIẢI CHI TIẾT\par}%
+  \nobreak\vspace{2pt}{\color{accentcolor}\hrule height 1.2pt}%
+  \nobreak\addvspace{4pt}}
+\newcommand{\vnthpt@dostart}{%
+  \global\vnthpt@solstartedtrue
+  \vnthpt@solsubhead
+  \ifnum\vnthptsolcols>1 \global\vnthpt@solmctrue\expandafter\vnthpt@beginmc\fi}
+\newcommand{\vnthpt@ensurestarted}{%
+  \ifvnthpt@solstarted\expandafter\@gobble\else\expandafter\@firstofone\fi
+  {\vnthpt@dostart}}
+\newcommand{\vnthpt@solanswer}[3]{%
+  \ifcsdef{vnthpt@key@#1@#2@#3}{%
+    \edef\vnthpt@kans{\vnthptgetkey{#1}{#2}{#3}}%
+    \IfEqCase{\vnthptpartmeta{#1}{#2}{type}}{%
+      {mcq}{\ \ensuremath{\cdot}\ Đáp án: \textbf{\vnthpt@kans}}%
+      {tfq}{\ \ensuremath{\cdot}\ Đáp án: \vnthptformattf{\vnthpt@kans}}%
+      {saq}{\ \ensuremath{\cdot}\ Đáp số: \textbf{\vnthpt@kans}}%
+    }[]}{}}
+
+\newcommand{\vnthpt@sol@exambegin}[1]{%
+  \ifcsdef{vnthpt@design@solcols@#1}{\edef\vnthptsolcols{\csuse{vnthpt@design@solcols@#1}}}{}%
+  \ifvnthpt@accessible\def\vnthptsolcols{1}\fi
+  \vnthpt@semanticparagraphs
+  \setlength\parskip{2pt plus .5pt minus .5pt}%
+  \vnthptsolstart
+  \setcounter{examcount}{#1}\setcounter{partinexam}{0}\setcounter{question}{0}%
+  \global\vnthpt@solstartedfalse\global\vnthpt@solmcfalse
+  \gdef\vnthpt@lastspid{}\gdef\vnthpt@lastsid{}%
+  \vnthpt@solbanner{#1}%
+  \vnthpt@readablekeys{#1}}
+\newcommand{\vnthpt@sol@part}[2]{\setcounter{partinexam}{#2}}
+
+\newcommand{\vnthpt@sol@examend}[1]{%
+  \par
+  \ifvnthpt@solmc\global\vnthpt@solmcfalse\expandafter\vnthpt@endmc\fi
+  \par}
+\newcommand{\printallsolutions}{%
+  \begingroup
+    \edef\vnthpt@savedexam{\the\value{examcount}}%
+    \renewcommand{\vnthpt@anchorprefix}{S}%
+    \let\vnthptsolexambegin\vnthpt@sol@exambegin
+    \let\vnthptsolexamend\vnthpt@sol@examend
+    \let\vnthptsolpart\vnthpt@sol@part
+    \let\vnthptsolentry\vnthpt@sol@entry
+    \vnthptinputsolutions
+    \setcounter{examcount}{\vnthpt@savedexam}%
+  \endgroup
+  \vnthptclearexam}
+\def\R{\ensuremath{\mathbb{R}}}
+\def\Z{\ensuremath{\mathbb{Z}}}
+\def\N{\ensuremath{\mathbb{N}}}
+\def\Q{\ensuremath{\mathbb{Q}}}
+\def\C{\ensuremath{\mathbb{C}}}
+\ifvnthpt@legacyvec\renewcommand{\vec}[1]{\overrightarrow{#1}}\fi
+\newcommand{\heva}[1]{\ensuremath{\left\{\begin{array}{@{}l@{}}#1\end{array}\right.}}
+\newcommand{\hebpt}[1]{\heva{#1}}
+\newcommand{\hoac}[1]{\ensuremath{\left[\begin{array}{@{}l@{}}#1\end{array}\right.}}
+\providecommand{\Oxy}{\ensuremath{Oxy}}
+\providecommand{\Oxyz}{\ensuremath{Oxyz}}
+% =============================================================
+
+
+\newcommand\vnthpt@pro@back[4]{\hyperlink{question.P.#1.#2.#3}{#4}}
+\newcommand\vnthpt@qlabel{{\vnthpt@fontlabel\color{maincolor}%
+  \ifdefstring{\vnthpt@anchorprefix}{P}{\vnthpt@pro@dest{\arabic{examcount}}{\arabic{partinexam}}{\arabic{question}}{Câu~\thequestion.}}{Câu~\thequestion.}}%
+  \ifdefempty{\vnthpt@q@diem}{}{\ {\sffamily\bfseries\small\color{subcolor}[\vnthpt@q@diem\ điểm]}}%
+  \ifvnthpt@teacher\vnthpt@teachertags\fi}
+
+\newcommand\vnthpt@mcqcell[2]{\begingroup
+  \setlength\fboxsep{0pt}\ifodd\vnthpt@kn\colorlet{vnthptktop}{maincolor}\colorlet{vnthptkbg}{bglight}\else\colorlet{vnthptktop}{subcolor}\colorlet{vnthptkbg}{subcolor!14}\fi
+  \vtop{\offinterlineskip\hbox{\colorbox{vnthptktop}{\makebox[\vnthpt@kiwm][c]{\rule[-.14cm]{0pt}{.46cm}\vnthpt@fontmeta\bfseries\color{white}\vnthpt@pro@keylink{#1}{\textcolor{white}{Câu~#1}}}}}%
+  \hbox{\colorbox{vnthptkbg}{\makebox[\vnthpt@kiwm][c]{\rule[-.2cm]{0pt}{.68cm}\vnthpt@fontlabel\color{maincolor}#2}}}}\endgroup\kern1.2pt}
+\newcommand\vnthpt@tfcontent[2]{{\sffamily\bfseries\small\color{maincolor}\vnthpt@pro@keylink{#1}{Câu~#1:}}\hspace{.5em}\vnthpt@tfbadge{#2}{1}{a}\,\vnthpt@tfbadge{#2}{2}{b}\,\vnthpt@tfbadge{#2}{3}{c}\,\vnthpt@tfbadge{#2}{4}{d}}
+\newcommand\vnthpt@saqh[1]{\advance\vnthpt@kn by 1 \vnthpt@cellbeg\edef\vnthpt@kans{\vnthptgetkey{\vnthpt@ke}{\vnthpt@kp}{#1}}\vnthpt@bgcell{{\sffamily\bfseries\small\color{maincolor}\vnthpt@pro@keylink{#1}{Câu~#1:}}\hspace{.5em}\drawsaqbox{\vnthpt@kans}}\vnthpt@cellend}
+\newcommand\vnthpt@solhead[3]{\par\addvspace{\vnthpt@solspace}\Needspace{4\baselineskip}\noindent\refstepcounter{question}%
+ {\vnthpt@fontlabel\color{maincolor}\vnthpt@pro@back{#1}{#2}{#3}{Câu~#3.}}{\sffamily\small\color{black!80}\vnthpt@solanswer{#1}{#2}{#3}}\par\nobreak\addvspace{2pt}\vnthpt@destwrite{question.S.#1.#2.#3}}
+\ExplSyntaxOn
+\cs_generate_variant:Nn \regex_match:nnTF {nV}
+\cs_new:Npn \vnthptKeyRows #1#2 {\int_div_truncate:nn {#1+#2-1}{#2}}
+\cs_new_protected:Npn \vnthptKeyText #1
+ {
+  \tl_set:No \l_tmpa_tl {#1}
+  \regex_match:nVTF {\A[0-9.,/\-+]+\Z} \l_tmpa_tl
+   {\tl_map_inline:Nn \l_tmpa_tl {##1\allowbreak}}
+   {#1}
+ }
+\ExplSyntaxOff
+% 2.7: consistent answer cards; no scaling of answer contents.
+\newlength\vnthpt@keygap
+\setlength\vnthpt@keygap{.7\vnthpt@unit}
+\newlength\vnthpt@keyminwidth
+\newlength\vnthpt@keymaxwidth
+\newcommand\vnthpt@keygroup{}
+\newcommand\vnthpt@keycontent[2]{%
+ \IfStrEq{#1}{tfq}{\vnthptformattf{#2}}{\vnthptKeyText{#2}}}
+\newcommand\vnthpt@keycard[1]{%
+ \edef\vnthpt@kans{\vnthptgetkey{\vnthpt@ke}{\vnthpt@kp}{#1}}%
+ \begin{minipage}[t]{\vnthpt@kcw}\vspace{0pt}\vnthpt@navtarget{vnthpt.key.\vnthpt@ke.\vnthpt@kp.#1}%
+  \begin{tcolorbox}[enhanced,colback=bglight!55!white,colframe=\vnthpt@keyoutline,
+   boxrule=\vnthpt@hairline,arc=1pt,boxsep=0pt,left=1.5\vnthpt@unit,right=1.5\vnthpt@unit,
+   top=.75\vnthpt@unit,bottom=.75\vnthpt@unit,before skip=0pt,after skip=0pt,
+   equal height group=\vnthpt@keygroup,minimum for current equal height group=1.15cm,
+   valign=top]
+   {\vnthpt@fontmeta\color{subcolor}\vnthpt@pro@keylink{#1}{Câu~#1}\par}%
+   \nobreak\vspace{1pt}%
+   {\vnthpt@fontlabel\color{maincolor}\raggedright
+    \vnthpt@keycontent{\vnthpt@keytype}{\vnthpt@kans}\par}%
+  \end{tcolorbox}%
+ \end{minipage}}
+\newcommand\vnthpt@keyitem[1]{%
+ \ifnum\vnthpt@kc>0\hspace{\vnthpt@keygap}\fi
+ \vnthpt@keycard{#1}%
+ \advance\vnthpt@kc by1\relax
+ \ifnum\vnthpt@kc=\vnthpt@kcolsn
+  \vnthpt@kc=0\par\vspace{\vnthpt@unit}\noindent
+ \fi}
+\newcommand\vnthpt@measurekey[1]{%
+ \edef\vnthpt@kans{\vnthptgetkey{\vnthpt@ke}{\vnthpt@kp}{#1}}%
+ \sbox\vnthpt@kbox{\vnthpt@fontlabel\vnthpt@keycontent{\vnthpt@keytype}{\vnthpt@kans}}%
+ \ifdim\wd\vnthpt@kbox>\vnthpt@keymaxwidth\vnthpt@keymaxwidth=\wd\vnthpt@kbox\fi}
+\newcommand\vnthpt@keycards[1]{\begingroup
+ \edef\vnthpt@keytype{#1}%
+ \IfStrEq{#1}{mcq}{\vnthpt@kcolsn=\vnthptkeycols\relax\vnthpt@keyminwidth=1.8cm}%
+  {\IfStrEq{#1}{tfq}{\vnthpt@kcolsn=\vnthpttfcols\relax\vnthpt@keyminwidth=6cm}%
+   {\vnthpt@kcolsn=\vnthptsaqcols\relax\vnthpt@keyminwidth=3.5cm}}%
+ \vnthpt@keymaxwidth=0pt\relax
+ \vnthptforeachkey{\vnthpt@ke}{\vnthpt@kp}{\vnthpt@measurekey}%
+ \advance\vnthpt@keymaxwidth by 3\vnthpt@unit
+ \ifdim\vnthpt@keymaxwidth>\vnthpt@keyminwidth\vnthpt@keyminwidth=\vnthpt@keymaxwidth\fi
+ \ifnum\vnthpt@kcolsn<1\vnthpt@kcolsn=1\fi
+ \setlength\vnthpt@kcw{\dimexpr(\linewidth+\vnthpt@keygap)/\vnthpt@kcolsn-\vnthpt@keygap\relax}%
+ \@whiledim\vnthpt@kcw<\vnthpt@keyminwidth\do{%
+  \ifnum\vnthpt@kcolsn>1
+   \advance\vnthpt@kcolsn by-1\relax
+   \setlength\vnthpt@kcw{\dimexpr(\linewidth+\vnthpt@keygap)/\vnthpt@kcolsn-\vnthpt@keygap\relax}%
+  \else\vnthpt@keyminwidth=0pt\fi}%
+ \edef\vnthpt@keygroup{vnkey.\vnthpt@ke.\vnthpt@kp.\the\vnthpt@kcolsn}%
+ \@tempcnta=\vnthptKeyRows{\vnthptnkeys{\vnthpt@ke}{\vnthpt@kp}}{\the\vnthpt@kcolsn}\relax
+ \@tempdima=1.15cm\relax
+ \ifcsdef{tcb@ehg@height@\vnthpt@keygroup}{\@tempdima=\csuse{tcb@ehg@height@\vnthpt@keygroup}\relax}{}%
+ \@tempdimb=\dimexpr\@tempcnta\@tempdima+\@tempcnta\vnthpt@unit+3\baselineskip\relax
+ \ifnum\@tempcnta<5\relax
+  \ifdim\@tempdimb<.7\textheight\Needspace{\@tempdimb}\fi
+ \fi
+ \vnthpt@keyhead{\vnthpt@ke}{\vnthpt@kp}%
+ \vnthpt@kc=0\relax\par\noindent
+ \vnthptforeachkey{\vnthpt@ke}{\vnthpt@kp}{\vnthpt@keyitem}%
+ \par\endgroup}
+\newcommand\vnthpt@gridmcq{\vnthpt@keycards{mcq}}
+\newcommand\vnthpt@gridtf{\vnthpt@keycards{tfq}}
+\newcommand\vnthpt@gridsaq{\vnthpt@keycards{saq}}
+
+% Preserve solution identities while allowing continuous column flow.
+\newcommand\vnthpt@sol@entry[4]{\ifvnthpt@keyonly\else
+ \ifvnthpt@solstarted\else\global\vnthpt@solstartedtrue\vnthpt@solsubhead\fi
+ \setcounter{examcount}{#1}\setcounter{partinexam}{#2}%
+ \edef\vnthpt@spid{#1.#2}%
+ \ifx\vnthpt@spid\vnthpt@lastspid\else
+  \global\let\vnthpt@lastspid\vnthpt@spid
+  \ifnum\vnthptsolcols>1\relax
+   \ifvnthpt@flowsections
+    \ifvnthpt@solmc\else\global\vnthpt@solmctrue\vnthpt@beginmc\fi
+   \else
+    \ifvnthpt@solmc\par\vnthpt@endmc\global\vnthpt@solmcfalse\fi
+   \fi
+  \fi
+  \ifnum#2>0\relax
+   \vnthpt@partbar{\vnthptpartmeta{#1}{#2}{symbol}}{\vnthptpartmeta{#1}{#2}{name}}{}%
+  \fi
+  \ifnum\vnthptsolcols>1\relax
+   \ifvnthpt@solmc\else\global\vnthpt@solmctrue\vnthpt@beginmc\fi
+  \fi
+ \fi
+ \edef\vnthpt@sid{#1.#2.#3}%
+ \ifx\vnthpt@sid\vnthpt@lastsid\else
+  \global\let\vnthpt@lastsid\vnthpt@sid
+  \setcounter{question}{\numexpr#3-1\relax}\vnthpt@solhead{#1}{#2}{#3}%
+ \fi
+ \par #4\par\fi}
+% =============================================================
+
+
+
+% --- vnthptbook-support.code.tex ---
+% vnthptbook 3.1 — support
+\colorlet{vnthptprotrue}{green!45!black}
+\colorlet{vnthptprofalse}{red!70!black}
+\colorlet{vnthptprowarn}{orange!85!black}
+\newcounter{vnthpttfsolitem}
+\newcommand\vnthpt@pro@tfkey{}
+\newcommand\vnthpt@pro@tfchar{}
+\newif\ifvnthpt@pro@truth
+\newcommand\vnthpt@pro@checktruth[1]{\vnthpt@pro@truthfalse\IfEqCase{#1}{{D}{\vnthpt@pro@truthtrue}{d}{\vnthpt@pro@truthtrue}{T}{\vnthpt@pro@truthtrue}{t}{\vnthpt@pro@truthtrue}{1}{\vnthpt@pro@truthtrue}}[]}
+\newcommand\vnthpt@pro@tfrow[3]{\par\begingroup\vnthpt@pro@checktruth{#2}%
+ \ifvnthpt@pro@truth\colorlet{vnthpt@pro@edge}{vnthptprotrue}\def\vnthpt@pro@word{ĐÚNG}\else\colorlet{vnthpt@pro@edge}{vnthptprofalse}\def\vnthpt@pro@word{SAI}\fi
+ \begin{tcolorbox}[enhanced,breakable,colback=vnthpt@pro@edge!3!white,colframe=vnthpt@pro@edge!25!white,boxrule=\vnthpt@hairline,arc=2pt,left=2\vnthpt@unit,right=2\vnthpt@unit,top=\vnthpt@unit,bottom=\vnthpt@unit,before skip=4pt,after skip=4pt,borderline west={\vnthpt@emphasis}{0pt}{vnthpt@pro@edge}]
+ \tcbox[on line,colback=vnthpt@pro@edge,colframe=vnthpt@pro@edge,colupper=white,boxrule=0pt,arc=2pt,left=5pt,right=5pt,top=2pt,bottom=2pt]{\sffamily\bfseries\scriptsize #1)~\vnthpt@pro@word}\par\nobreak\smallskip #3
+ \end{tcolorbox}\endgroup}
+\newenvironment{tfsol}{\par\begingroup\setcounter{vnthpttfsolitem}{0}%
+ \edef\vnthpt@pro@tfkey{\vnthptgetkey{\arabic{examcount}}{\arabic{partinexam}}{\arabic{question}}}%
+ }{\par\endgroup}
+\NewDocumentCommand\tfitem{m g g}{\IfNoValueTF{#2}{%
+ \stepcounter{vnthpttfsolitem}\StrChar{\vnthpt@pro@tfkey}{\arabic{vnthpttfsolitem}}[\vnthpt@pro@tfchar]%
+ \vnthpt@pro@tfrow{\alph{vnthpttfsolitem}}{\vnthpt@pro@tfchar}{#1}%
+ }{\IfNoValueTF{#3}{\PackageError{vnthptbook}{tfitem needs explanation}{Use \string\tfitem{a}{D}{explanation}}}{\stepcounter{vnthpttfsolitem}\vnthpt@pro@tfrow{#1}{#2}{#3}}}}
+\newcommand\vnthpt@pro@calcicon{\tikz[baseline=-.5ex,x=1pt,y=1pt]{\draw[rounded corners=1pt,line width=.8pt](0,0)rectangle(11,15);\draw(2,10)rectangle(9,13);\foreach \x in {3,5.5,8}{\foreach \y in {2,4.5,7}{\fill(\x,\y)circle[radius=.7pt];}}}}
+\newcommand\vnthpt@pro@callout[4]{\par\begin{tcolorbox}[enhanced,breakable,colback=#2,colframe=#1!35!white,boxrule=\vnthpt@rule,arc=2pt,left=2\vnthpt@unit,right=2\vnthpt@unit,top=1.5\vnthpt@unit,bottom=1.5\vnthpt@unit,before skip=\vnthpt@unit,after skip=\vnthpt@unit,borderline west={\vnthpt@emphasis}{0pt}{#1}]
+ {\vnthpt@fontlabel\color{#1}#3\par}\smallskip #4\end{tcolorbox}\par}
+
+% 2.6: four visual roles; feedback is an open typographic container.
+\newtcolorbox{vnthptfeedback}[2]{%
+ enhanced,breakable,lines before break=4,frame hidden,colback=white,boxrule=0pt,
+ boxsep=0pt,left=0pt,right=0pt,top=\vnthpt@unit,bottom=0pt,
+ before skip=2\vnthpt@unit,after skip=2\vnthpt@unit,
+ before upper={{\vnthpt@fontlabel\color{#1}#2\par}%
+  \nobreak\vspace{\vnthpt@unit}\nobreak\noindent}}
+\newcommand\vnthptsolhintbox[1]{%
+ \par\addvspace{2\vnthpt@unit}\noindent
+ {\vnthpt@fontmeta\bfseries\color{subcolor}\ensuremath{\rightarrow}\enspace HƯỚNG DẪN}\par\nobreak
+ \vspace{\vnthpt@unit}\noindent{\itshape #1\par}\addvspace{\vnthpt@unit}}
+\NewDocumentCommand\guidance{+m}{\vnthptsolhintbox{#1}}
+\newcommand\remarkbox[1]{%
+ \par\addvspace{2\vnthpt@unit}\noindent
+ {\vnthpt@fontmeta\bfseries\color{subcolor}NHẬN XÉT}\par\nobreak
+ \vspace{\vnthpt@unit}\noindent #1\par\addvspace{\vnthpt@unit}}
+\newcommand\pitfall[1]{%
+ \par\begin{tcolorbox}[enhanced,breakable,frame hidden,boxrule=0pt,
+ colback=vnthptprowarn!5!white,boxsep=0pt,arc=0pt,
+ left=2\vnthpt@unit,right=2\vnthpt@unit,top=1.5\vnthpt@unit,bottom=1.5\vnthpt@unit,
+ before skip=2\vnthpt@unit,after skip=\vnthpt@unit,
+ borderline west={\vnthpt@emphasis}{0pt}{vnthptprowarn}]
+ {\vnthpt@fontmeta\bfseries\color{vnthptprowarn}\ensuremath{\triangle}\enspace LƯU Ý}\par\nobreak
+ \vspace{\vnthpt@unit}#1\end{tcolorbox}\par}
+\newcommand\casio[1]{%
+ \par\begin{tcolorbox}[enhanced,breakable,frame hidden,boxrule=0pt,
+ colback=bglight,boxsep=0pt,arc=2pt,
+ left=2\vnthpt@unit,right=2\vnthpt@unit,top=1.5\vnthpt@unit,bottom=1.5\vnthpt@unit,
+ before skip=2\vnthpt@unit,after skip=\vnthpt@unit]
+ {\vnthpt@fontmeta\bfseries\color{maincolor}\vnthpt@pro@calcicon\enspace MẸO MÁY TÍNH}\par\nobreak
+ \vspace{\vnthpt@unit}#1\end{tcolorbox}\par}
+
+% =============================================================
+
+\colorlet{vnthptmxNB}{green!52!black}\colorlet{vnthptmxTH}{blue!65!black}\colorlet{vnthptmxVD}{orange!88!black}\colorlet{vnthptmxVDC}{red!73!black}
+\newcount\vnthpt@mx@tagged
+% 2.7: largest-remainder percentages in tenths; denominator includes NONE.
+
+\newcommand\vnthptmatrixpercent[2]{\begingroup\vnthptMatrixPrepare{#1}\vnthptMatrixNumber{#2}\endgroup}
+\newcommand\vnthpt@matrixrow[3]{%
+ \textbf{#2}& #3&\textbf{\vnthpt@mx@get{\vnthpt@matrixexam}{#1}}&\vnthptMatrixNumber{#1}\%\\}
+\newcommand\vnthptprintmatrix[1]{\begingroup
+ \def\vnthpt@matrixexam{#1}\vnthptMatrixPrepare{#1}%
+ \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=maincolor!25,
+  boxrule=\vnthpt@hairline,arc=2pt,boxsep=0pt,left=2\vnthpt@unit,right=2\vnthpt@unit,
+  top=2\vnthpt@unit,bottom=2\vnthpt@unit,before skip=\vnthpt@unit,after skip=2\vnthpt@unit]
+  {\vnthpt@fontlabel\color{maincolor}Ma trận mức độ\par}\nobreak\vspace{\vnthpt@unit}%
+  {\vnthpt@fontmeta\color{subcolor}\raggedright Mẫu số: toàn bộ \vnthptmatrixtotal{#1} câu, kể cả câu chưa phân loại.\par}%
+  \vspace{\vnthpt@unit}%
+  {\vnthpt@fontmeta\renewcommand\arraystretch{1.25}%
+   \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrr@{}}
+   \toprule
+   \textbf{Mã}&\textbf{Mức độ}&\textbf{Số câu}&\textbf{Tỷ lệ}\\\midrule
+   \vnthpt@matrixrow{NB}{NB}{Nhận biết}
+   \vnthpt@matrixrow{TH}{TH}{Thông hiểu}
+   \vnthpt@matrixrow{VD}{VD}{Vận dụng}
+   \vnthpt@matrixrow{VDC}{VDC}{Vận dụng cao}
+   \vnthpt@matrixrow{NONE}{CPL}{Chưa phân loại}
+   \midrule
+   \textbf{Tổng}&&\textbf{\vnthptmatrixtotal{#1}}&\ifnum\vnthptmatrixtotal{#1}>0 \textbf{100,0\%}\else\textbf{0,0\%}\fi\\
+   \bottomrule
+   \end{tabularx}\par}%
+  \vspace{\vnthpt@unit}%
+  {\vnthpt@fontmeta\color{subcolor}\raggedright\ifnum\vnthptmatrixtotal{#1}>0
+   Tỷ lệ làm tròn đến 0,1\%; phân bổ phần dư để tổng bằng 100,0\%.
+   \else Chưa có câu hỏi để tính tỷ lệ.\fi\par}%
+ \end{tcolorbox}\endgroup}
+
+% =============================================================
+\newif\ifvnthptscorecard\vnthptscorecardfalse
+\newcommand\vnthpt@sc@blank[1][1.12cm]{\fcolorbox{maincolor!40}{white}{\rule[-2pt]{0pt}{12pt}\makebox[#1]{}}}
+\newcommand\vnthpt@reflection[3]{%
+ \par\vspace{3\vnthpt@unit}%
+ {\vnthpt@fontlabel\color{maincolor}#1\quad #2}\par
+ {\vnthpt@fontmeta\color{subcolor}#3}\par
+ \foreach \i in {1,2}{\vspace{4\vnthpt@unit}\noindent{\color{maincolor!20}\rule{\linewidth}{\vnthpt@hairline}}\par}}
+\newcommand\vnthpt@compactscorecard{\par\ifvnthpt@scnotes\clearpage\else\Needspace{16\baselineskip}\fi\begin{tcolorbox}[enhanced,breakable,colback=white,colframe=maincolor!35,boxrule=\vnthpt@rule,arc=3pt,left=3\vnthpt@unit,right=3\vnthpt@unit,top=2\vnthpt@unit,bottom=2\vnthpt@unit,borderline north={\vnthpt@emphasis}{0pt}{accentcolor},before skip=9pt,after skip=9pt]
+ {\vnthpt@fontsection\color{maincolor}Kết quả và tự đánh giá}\par{\sffamily\scriptsize\color{black!60}Tự đối chiếu đáp án, tính điểm và ghi kết quả.}\smallskip\hrule\smallskip
+ {\sffamily\bfseries\footnotesize\color{maincolor}QUY TẮC TÍNH ĐIỂM}\par\smallskip
+ {\sffamily\footnotesize\textbf{Phần I:} 0,25 điểm mỗi câu đúng.\par\textbf{Phần II:} Mỗi câu gồm 4 ý Đúng/Sai; 0 ý = 0 điểm, 1 ý = 0,1 điểm, 2 ý = 0,25 điểm, 3 ý = 0,5 điểm, 4 ý = 1,0 điểm.\par\textbf{Phần III:} 0,5 điểm mỗi câu đúng.}\par\smallskip\hrule\smallskip
+ {\sffamily\bfseries\footnotesize\color{maincolor}TỰ CHẤM ĐIỂM}\par\smallskip
+ {\sffamily\footnotesize Điểm Phần I:\ \vnthpt@sc@blank\hfill +\hfill Điểm Phần II:\ \vnthpt@sc@blank}\par\smallskip
+ {\sffamily\footnotesize + Điểm Phần III:\ \vnthpt@sc@blank\hfill =\hfill\textbf{TỔNG ĐIỂM:}\ \vnthpt@sc@blank[1.5cm]\,/\,10}\par\smallskip
+ {\sffamily\footnotesize\textbf{Thời gian hoàn thành:}\ \vnthpt@sc@blank[1.5cm]\ phút}%
+ \ifvnthpt@scnotes
+  \par\vspace{3\vnthpt@unit}
+  {\vnthpt@fontsection\color{maincolor}Đọc lại cách mình làm}\par\vspace{\vnthpt@unit}
+  {\vnthpt@fontmeta\color{subcolor}Ghi ngắn gọn để chọn đúng nội dung cần ôn.}\par
+  \vnthpt@reflection{01}{Những câu cần làm lại}{Ghi số câu và lỗi sai quan trọng nhất.}
+  \vnthpt@reflection{02}{Điều cần nhớ}{Viết lại công thức, điều kiện hoặc một bước lập luận.}
+  \vnthpt@reflection{03}{Lần luyện tập tiếp theo}{Chọn một việc cụ thể và thời điểm thực hiện.}
+ \fi
+ \end{tcolorbox}\par}
+% 2.8: a complete learning page; the compact scorecard remains available.
+
+\newcommand\vnthpt@studystep[2]{%
+ \par\addvspace{2\vnthpt@unit}\noindent
+ {\vnthpt@fontsection\color{maincolor}\ifblank{#1}{}{#1\quad}#2\par}%
+ \nobreak\vspace{\vnthpt@unit}}
+\newcommand\vnthpt@studyrow{\rule{0pt}{.05\textheight}&&\\\hline}
+\newcommand\vnthpt@studyline[1]{%
+ {\vnthpt@fontmeta\color{subcolor}#1\par}\vspace{15pt}%
+ {\color{maincolor!30}\hrule height\vnthpt@hairline}\par}
+
+\newcommand\vnthpt@learningpage{%
+ \clearpage\begingroup\setlength\parskip{2pt}\thispagestyle{vnthptstudy}%
+ {\vnthpt@fontmeta\color{subcolor}PHIẾU TỰ ĐÁNH GIÁ\hfill Mã đề \vnthptexammeta{\arabic{examcount}}{code}\par}%
+ \vspace{2\vnthpt@unit}%
+ {\vnthpt@fonttitle\color{maincolor}Nhật ký sau bài làm\par}%
+ \vspace{\vnthpt@unit}%
+ {\vnthpt@fontmeta\color{subcolor}\vnthptexammeta{\arabic{examcount}}{name}\par}%
+ \vspace{2\vnthpt@unit}%
+ {\vnthpt@fontmeta Họ và tên:\ \rule{.40\linewidth}{\vnthpt@hairline}\hfill Ngày:\ \rule{.18\linewidth}{\vnthpt@hairline}\par}%
+ \vnthpt@studystep{}{Kết quả của lần làm này}%
+ {\vnthpt@fontmeta Điểm I:\ \vnthpt@sc@blank[.8cm]\hfill
+ Điểm II:\ \vnthpt@sc@blank[.8cm]\hfill Điểm III:\ \vnthpt@sc@blank[.8cm]\hfill
+ \textbf{Tổng:}\ \vnthpt@sc@blank[1cm]\,/\,10\par}%
+ \vspace{\vnthpt@unit}%
+ {\vnthpt@fontmeta Thời gian hoàn thành:\ \rule{1.4cm}{\vnthpt@hairline}\ phút\par}%
+ \vspace{\vnthpt@unit}%
+ {\vnthpt@fontmeta\color{subcolor}\raggedright
+ Thang điểm mẫu: I — 0,25 điểm/câu; III — 0,5 điểm/câu.
+ Phần II đúng 1/2/3/4 ý: 0,1/0,25/0,5/1 điểm.\par}%
+ \vnthpt@studystep{01}{Phân tích lỗi sai}%
+ {\vnthpt@fontmeta\color{subcolor}\raggedright
+ Ưu tiên lỗi cần sửa nhất. Nguyên nhân có thể là kiến thức, phương pháp, đọc đề, tính toán hoặc thời gian.\par}%
+ \vspace{\vnthpt@unit}%
+ {\vnthpt@fontmeta\renewcommand\arraystretch{1.1}%
+  \setlength\arrayrulewidth{\vnthpt@hairline}%
+  \begin{tabularx}{\linewidth}{@{}p{1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+  \toprule\textbf{Câu}&\textbf{Mình đã sai ở đâu?}&\textbf{Vì sao mắc lỗi?}\\\midrule
+  \vnthpt@studyrow\vnthpt@studyrow\vnthpt@studyrow
+  \end{tabularx}\par}%
+ \vnthpt@studystep{02}{Nội dung cần ôn}%
+ {\vnthpt@fontmeta\renewcommand\arraystretch{1.1}%
+  \setlength\arrayrulewidth{\vnthpt@hairline}%
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.21\linewidth}@{}}
+  \toprule\textbf{Chủ đề}&\textbf{Công thức / bước cần nhớ}&\textbf{Bài cần làm lại}\\\midrule
+  \vnthpt@studyrow\vnthpt@studyrow
+  \end{tabularx}\par}%
+ \vnthpt@studystep{03}{Kế hoạch cho lần luyện tập tới}%
+ \vnthpt@studyline{Một việc cụ thể mình sẽ làm:}%
+ \vspace{2\vnthpt@unit}%
+ {\vnthpt@fontmeta Ngày làm lại:\ \rule{2.4cm}{\vnthpt@hairline}\hfill
+ Dấu hiệu đã tiến bộ:\ \rule{.35\linewidth}{\vnthpt@hairline}\par}%
+ \vfill
+ {\vnthpt@fontmeta\color{subcolor}Làm lại câu sai trước khi xem lời giải; chỉ chọn ít nội dung để ôn thật kỹ.\par}\clearpage\endgroup}
+\newcommand\vnthptprintscorecard{\ifvnthpt@scnotes\vnthpt@learningpage\else\vnthpt@compactscorecard\fi}
+
+\newcommand\vnthpt@sc@maybeprint{\ifvnthptscorecard\ifvnthpt@keyonly\else
+ \edef\vnthpt@sc@fmt{\vnthptexammeta{\arabic{examcount}}{format}}%
+ \ifdefstring{\vnthpt@sc@fmt}{new}{\vnthptprintscorecard}{}\fi\fi}
+
+% =============================================================
+\newif\ifvnthptomr\vnthptomrfalse
+\newif\ifvnthpt@omr@active\vnthpt@omr@activefalse
+\newcommand\vnthpt@omr@position{end}
+\newcommand\vnthptomrposition[1]{\IfEqCase{#1}{{start}{\gdef\vnthpt@omr@position{start}}{end}{\gdef\vnthpt@omr@position{end}}}[\PackageWarning{vnthptbook}{Invalid OMR position #1}]}
+\newcommand\vnthptomrmcqcols{3}\newcommand\vnthptomrtfcols{1}\newcommand\vnthptomrsaqcols{3}
+
+\newcommand\vnthptomrcount[2]{\ifcsdef{vnthpt@omr@live@#1@#2@n}{\csuse{vnthpt@omr@live@#1@#2@n}}{0}}
+
+\newlength\vnthpt@omr@cell
+\setlength\vnthpt@omr@cell{6mm}
+\newlength\vnthpt@omr@marksize
+\setlength\vnthpt@omr@marksize{11pt}
+
+% Editorial answer sheet: fixed physical mark size and a responsive column grid.
+\newif\ifvnthpt@omr@marked
+\newcommand\vnthpt@omr@checkmcq[2]{%
+ \vnthpt@omr@markedfalse
+ \ifvnthpt@teacher
+  \edef\vnthpt@omr@aa{#1}\edef\vnthpt@omr@bb{#2}%
+  \ifdefequal{\vnthpt@omr@aa}{\vnthpt@omr@bb}{\vnthpt@omr@markedtrue}{}%
+ \fi}
+\newcommand\vnthpt@omr@checktf[2]{%
+ \vnthpt@omr@markedfalse
+ \ifvnthpt@teacher
+  \edef\vnthpt@omr@aa{#1}%
+  \IfEqCase{\vnthpt@omr@aa}{{T}{\def\vnthpt@omr@aa{D}}{1}{\def\vnthpt@omr@aa{D}}{F}{\def\vnthpt@omr@aa{S}}{0}{\def\vnthpt@omr@aa{S}}}[]%
+  \ifdefstring{\vnthpt@omr@aa}{#2}{\vnthpt@omr@markedtrue}{}%
+ \fi}
+\newcommand\vnthpt@omr@mark[2]{%
+ \ifvnthpt@omr@marked
+  \node[circle,minimum size=\vnthpt@omr@marksize,inner sep=0pt,fill=maincolor,draw=maincolor,
+    text=white,line width=\vnthpt@rule,font=\sffamily\bfseries\fontsize{7}{8}\selectfont] at (#1,0) {#2};%
+ \else
+  \node[circle,minimum size=\vnthpt@omr@marksize,inner sep=0pt,fill=white,draw=\vnthpt@omroutline,
+    text=maincolor!85,line width=\vnthpt@rule,font=\sffamily\fontsize{7}{8}\selectfont] at (#1,0) {#2};%
+ \fi}
+\newcommand\vnthpt@omr@mcqrow[2]{%
+ \begin{tikzpicture}[x=\linewidth,y=1cm,baseline=0pt]
+  \path[use as bounding box] (0,-.28) rectangle (1,.28);
+  \node[anchor=west,inner sep=0pt,font=\vnthpt@fontlabel,text=maincolor] at (0,0) {\two@digits{#1}};
+  \foreach \letter [count=\i from 0] in {A,B,C,D}{%
+   \pgfmathsetmacro\vnthpt@omr@x{.30+.19*\i}%
+   \vnthpt@omr@checkmcq{#2}{\letter}\vnthpt@omr@mark{\vnthpt@omr@x}{\letter}}%
+  \draw[maincolor!12,line width=\vnthpt@hairline] (0,-.28)--(1,-.28);
+ \end{tikzpicture}}
+\newcommand\vnthpt@omr@tfrow[2]{%
+ \begin{tikzpicture}[x=\linewidth,y=1cm,baseline=0pt]
+  \path[use as bounding box] (0,-.28) rectangle (1,.28);
+  \node[anchor=west,inner sep=0pt,font=\vnthpt@fontlabel,text=maincolor] at (0,0) {\two@digits{#1}};
+  \foreach \letter [count=\i from 1] in {a,b,c,d}{%
+   \StrChar{#2}{\i}[\vnthpt@omr@ch]%
+   \pgfmathsetmacro\vnthpt@omr@x{.14+.225*(\i-1)}%
+   \node[inner sep=0pt,font=\sffamily\scriptsize,text=subcolor] at (\vnthpt@omr@x,0) {\letter};
+   \pgfmathsetmacro\vnthpt@omr@xD{\vnthpt@omr@x+.055}%
+   \pgfmathsetmacro\vnthpt@omr@xS{\vnthpt@omr@x+.125}%
+   \vnthpt@omr@checktf{\vnthpt@omr@ch}{D}\vnthpt@omr@mark{\vnthpt@omr@xD}{Đ}%
+   \vnthpt@omr@checktf{\vnthpt@omr@ch}{S}\vnthpt@omr@mark{\vnthpt@omr@xS}{S}}%
+  \draw[maincolor!12,line width=\vnthpt@hairline] (0,-.28)--(1,-.28);
+ \end{tikzpicture}}
+\newcommand\vnthpt@omr@saqrow[2]{%
+ \pgfmathsetmacro\vnthpt@omr@c{\vnthpt@omr@cell/1mm}%
+ \begin{tikzpicture}[x=1mm,y=1mm,baseline=0pt]
+  \path[use as bounding box] (0,{-.5*\vnthpt@omr@c-.5}) rectangle ({9+4*\vnthpt@omr@c},{.5*\vnthpt@omr@c+.5});
+  \node[anchor=west,inner sep=0pt,font=\vnthpt@fontlabel,text=maincolor] at (0,0) {\two@digits{#1}};
+  \draw[\vnthpt@omroutline,line width=\vnthpt@rule,rounded corners=1pt]
+   (8,{-.5*\vnthpt@omr@c}) rectangle ({8+4*\vnthpt@omr@c},{.5*\vnthpt@omr@c});
+  \foreach \i in {1,2,3}{\draw[\vnthpt@writingdivider,line width=\vnthpt@hairline]
+   ({8+\vnthpt@omr@c*\i},{-.5*\vnthpt@omr@c})--({8+\vnthpt@omr@c*\i},{.5*\vnthpt@omr@c});}%
+  \ifvnthpt@teacher
+   \foreach \i in {1,2,3,4}{\StrChar{#2}{\i}[\vnthpt@omr@digit]%
+    \node[inner sep=0pt,font=\sffamily\bfseries\normalsize,text=maincolor]
+     at ({8+\vnthpt@omr@c*(\i-.5)},0) {\vnthpt@fmtch{\vnthpt@omr@digit}};}%
+  \fi
+ \end{tikzpicture}}
+\newcount\vnthpt@omr@index
+\newcount\vnthpt@omr@count
+\newcount\vnthpt@omr@cols
+\newcount\vnthpt@omr@rowcell
+\newlength\vnthpt@omr@slot
+\newlength\vnthpt@omr@minslot
+\newcommand\vnthpt@omr@grid[2]{\begingroup
+ \vnthpt@omr@count=\vnthpt@omr@getcount{#1}{#2}\relax
+ \IfStrEq{#2}{mcq}{\vnthpt@omr@cols=\vnthptomrmcqcols\relax\vnthpt@omr@minslot=3.6cm}%
+  {\IfStrEq{#2}{tfq}{\vnthpt@omr@cols=\vnthptomrtfcols\relax\vnthpt@omr@minslot=10cm}%
+    {\vnthpt@omr@cols=\vnthptomrsaqcols\relax\vnthpt@omr@minslot=\dimexpr4\vnthpt@omr@cell+10mm\relax}}%
+ \ifnum\vnthpt@omr@count=4\ifnum\vnthpt@omr@cols=3\vnthpt@omr@cols=2\fi\fi
+ \ifnum\vnthpt@omr@cols<1\vnthpt@omr@cols=1\fi
+ \ifnum\vnthpt@omr@cols>3\vnthpt@omr@cols=3\fi
+ \setlength\vnthpt@omr@slot{\dimexpr(\linewidth-\vnthpt@omr@cols\dimexpr.45cm\relax+.45cm)/\vnthpt@omr@cols-2sp\relax}%
+ \@whiledim\vnthpt@omr@slot<\vnthpt@omr@minslot\do{%
+  \ifnum\vnthpt@omr@cols>1
+   \advance\vnthpt@omr@cols by -1
+   \setlength\vnthpt@omr@slot{\dimexpr(\linewidth-\vnthpt@omr@cols\dimexpr.45cm\relax+.45cm)/\vnthpt@omr@cols-2sp\relax}%
+  \else\vnthpt@omr@minslot=0pt\relax\fi}%
+ \vnthpt@omr@index=1\vnthpt@omr@rowcell=0\relax
+ \par\noindent
+ \@whilenum\vnthpt@omr@index<\numexpr\vnthpt@omr@count+1\relax\do{%
+  \edef\vnthpt@omr@p{\vnthpt@omr@itempart{#1}{#2}{\the\vnthpt@omr@index}}%
+  \edef\vnthpt@omr@q{\vnthpt@omr@itemquestion{#1}{#2}{\the\vnthpt@omr@index}}%
+  \edef\vnthpt@omr@ans{\vnthptgetkey{#1}{\vnthpt@omr@p}{\vnthpt@omr@q}}%
+  \ifdefstring{\vnthpt@omr@source}{cache}{%
+   \ifcsdef{vnthpt@cachekey@#1@\vnthpt@omr@p @\vnthpt@omr@q}%
+    {\edef\vnthpt@omr@ans{\csuse{vnthpt@cachekey@#1@\vnthpt@omr@p @\vnthpt@omr@q}}}{}% 
+  }{}%
+  \begin{minipage}[t]{\vnthpt@omr@slot}\raggedright\setlength\parskip{0pt}\noindent
+   \IfStrEq{#2}{mcq}{\vnthpt@omr@mcqrow{\vnthpt@omr@q}{\vnthpt@omr@ans}}%
+    {\IfStrEq{#2}{tfq}{\vnthpt@omr@tfrow{\vnthpt@omr@q}{\vnthpt@omr@ans}}%
+      {\vnthpt@omr@saqrow{\vnthpt@omr@q}{\vnthpt@omr@ans}}}%
+  \end{minipage}%
+  \advance\vnthpt@omr@rowcell by 1
+  \ifnum\vnthpt@omr@rowcell=\vnthpt@omr@cols
+   \vnthpt@omr@rowcell=0\par\vspace{4pt}\noindent
+  \else\hspace{.45cm}\fi
+  \advance\vnthpt@omr@index by 1
+ }\par\endgroup}
+\newcommand\vnthpt@omr@heading[3]{%
+ \par\addvspace{3\vnthpt@unit}\noindent
+ {\sffamily\bfseries\small\color{subcolor}#1}\hspace{.7em}%
+ {\vnthpt@fontsection\color{maincolor}#2}\hfill
+ {\vnthpt@fontmeta\color{subcolor}#3 câu}\par
+ \nobreak\vspace{\vnthpt@unit}{\color{maincolor!25}\hrule height \vnthpt@rule}\nobreak\vspace{2\vnthpt@unit}}
+\newcommand\vnthptomrstart{\clearpage}
+\NewDocumentCommand\printanswersheet{o}{\begingroup
+ \IfNoValueTF{#1}{\edef\vnthpt@omr@exam{\arabic{examcount}}}{\edef\vnthpt@omr@exam{#1}}%
+ \def\vnthpt@omr@source{live}%
+ \ifdefstring{\vnthpt@omr@position}{start}{\ifvnthpt@omr@active\def\vnthpt@omr@source{cache}\fi}{}%
+ \edef\vnthpt@omr@nmcq{\vnthpt@omr@getcount{\vnthpt@omr@exam}{mcq}}%
+ \edef\vnthpt@omr@ntfq{\vnthpt@omr@getcount{\vnthpt@omr@exam}{tfq}}%
+ \edef\vnthpt@omr@nsaq{\vnthpt@omr@getcount{\vnthpt@omr@exam}{saq}}%
+ \ifnum\numexpr\vnthpt@omr@nmcq+\vnthpt@omr@ntfq+\vnthpt@omr@nsaq\relax>0\relax
+  \vnthptomrstart\thispagestyle{empty}%
+  \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=maincolor!28,
+   boxrule=\vnthpt@rule,arc=2pt,boxsep=0pt,left=3\vnthpt@unit,right=3\vnthpt@unit,top=4\vnthpt@unit,bottom=6mm,
+   before skip=0pt,after skip=0pt,lines before break=5,
+   title after break={Phiếu trả lời · Mã đề \vnthptexammeta{\vnthpt@omr@exam}{code} · tiếp theo\par
+    {\vnthpt@fontmeta\vnthptexammeta{\vnthpt@omr@exam}{name}}},
+   fonttitle=\vnthpt@fontlabel,coltitle=maincolor,colbacktitle=white,
+   toprule at break=\vnthpt@rule,bottomrule at break=\vnthpt@rule,
+   pad before break=3mm,pad after break=3mm,
+   overlay first and middle={\node[anchor=south east,inner sep=0pt,
+    font=\vnthpt@fontmeta,text=subcolor] at ([xshift=-3mm,yshift=2mm]frame.south east) {Còn tiếp ở trang sau};}]
+   \noindent\begin{minipage}[t]{.73\linewidth}\vspace{0pt}%
+    {\sffamily\bfseries\scriptsize\color{subcolor}\MakeUppercase{\vnthptexammeta{\vnthpt@omr@exam}{subject}}\quad/\quad LUYỆN TẬP\par}%
+    \vspace{5pt}{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{maincolor}Phiếu trả lời\par}%
+    \vspace{4pt}{\raggedright\sffamily\footnotesize\color{subcolor}\vnthptexammeta{\vnthpt@omr@exam}{name}\par}%
+   \end{minipage}\hfill
+   \begin{minipage}[t]{.23\linewidth}\vspace{0pt}\raggedleft
+    {\sffamily\scriptsize\color{subcolor}MÃ ĐỀ\par}%
+    \vspace{5pt}{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{maincolor}\vnthptexammeta{\vnthpt@omr@exam}{code}\par}%
+    \vspace{4pt}{\sffamily\scriptsize\color{subcolor}\ifvnthpt@teacher Bản đối chiếu\else Bài làm cá nhân\fi\par}%
+   \end{minipage}\par
+   \vspace{15pt}\noindent
+   {\sffamily\scriptsize\color{subcolor}\noindent
+    \makebox[.65\linewidth][l]{\strut HỌ VÀ TÊN}\hfill
+    \makebox[.29\linewidth][l]{\strut LỚP / SỐ BÁO DANH}\par}%
+   \vspace{14pt}\noindent
+   {\color{maincolor!40}\rule{.65\linewidth}{.4pt}\hfill\rule{.29\linewidth}{.4pt}}\par\vspace{2pt}%
+   \ifnum\vnthpt@omr@nmcq>0
+    \vnthpt@omr@heading{I}{Nhiều lựa chọn}{\vnthpt@omr@nmcq}%
+    \vnthpt@omr@grid{\vnthpt@omr@exam}{mcq}%
+   \fi
+   \ifnum\vnthpt@omr@ntfq>0
+    \vnthpt@omr@heading{II}{Đúng / Sai}{\vnthpt@omr@ntfq}%
+    \vnthpt@omr@grid{\vnthpt@omr@exam}{tfq}%
+   \fi
+   \ifnum\vnthpt@omr@nsaq>0
+    \vnthpt@omr@heading{III}{Trả lời ngắn}{\vnthpt@omr@nsaq}%
+    \vnthpt@omr@grid{\vnthpt@omr@exam}{saq}%
+   \fi
+   \par\vspace{13pt}{\color{maincolor!20}\hrule height \vnthpt@rule}\vspace{7pt}%
+   {\raggedright\sffamily\fontsize{8}{11}\selectfont\color{subcolor}%
+    \ifvnthpt@teacher Các ô đậm biểu thị đáp án đúng.\else
+     Tô kín một ô ở mỗi câu phần I; chọn Đ hoặc S cho từng ý phần II.\fi\par
+    Phần III: mỗi ô một ký tự, kể cả dấu âm và dấu phẩy.\par
+    \vspace{3pt}{\color{black!50}Phiếu luyện tập · Không dùng cho chấm máy chính thức.}\par}%
+  \end{tcolorbox}%
+ \else
+  \PackageWarning{vnthptbook}{OMR exam \vnthpt@omr@exam: no items (compile twice for start position)}%
+ \fi\endgroup}
+\newcommand\vnthpt@omr@atstart{\global\vnthpt@omr@activetrue\vnthpt@omr@init{\arabic{examcount}}\ifvnthptomr\ifvnthpt@keyonly\else\ifdefstring{\vnthpt@omr@position}{start}{\printanswersheet}{}\fi\fi}
+\newcommand\vnthpt@omr@atend{\ifvnthptomr\ifvnthpt@keyonly\else\ifdefstring{\vnthpt@omr@position}{end}{\printanswersheet}{}\fi\fi\global\vnthpt@omr@activefalse}
+
+% =============================================================
+
+
+% =============================================================
+% Safe links only when the corresponding destination was shipped in a run.
+
+
+
+% --- vnthptbook-editorial.code.tex ---
+% vnthptbook 3.1 — editorial
+\newcommand\vnthpt@safejump[2]{\ifcsname vnthpt@dest@#1\endcsname\hyperlink{#1}{#2}\else #2\fi}
+\newcommand\vnthpt@destrecord[1]{\expandafter\gdef\csname vnthpt@dest@#1\endcsname{1}}
+\newcommand\vnthpt@destwrite[1]{\if@filesw\protected@write\@auxout{}{\string\vnthpt@destrecord{#1}}\fi}
+
+
+\newcommand\vnthpt@badge[1]{{\sffamily\small\color{maincolor}\thepage}}
+
+\newcommand\SetBookRunningTitle[1]{\gdef\vnthpt@runningtitle{#1}}
+\newcommand\vnthpt@runningtitle{\vnthpt@booktitle}
+\newcommand\vnthpt@exammark[2]{\parbox[b]{.96\headwidth}{\raggedright\sffamily\footnotesize\color{subcolor}#1\hfill\mbox{Mã đề #2}}}
+
+\fancypagestyle{plain}{\fancyhf{}\renewcommand\headrulewidth{0pt}%
+ \if@twoside\fancyfoot[LE,RO]{\vnthpt@badge{}}\else\fancyfoot[R]{\vnthpt@badge{}}\fi}
+% Spacious typography instead of ribbons, bevels and floating buttons.
+\newcommand\vnthpt@editorialbanner[4]{%
+ \par\Needspace{10\baselineskip}\noindent
+ {\sffamily\bfseries\small\color{subcolor}#1\par}\nobreak\vspace{5pt}%
+ {\raggedright\vnthpt@fonttitle\color{maincolor}#2\par}%
+ \nobreak\vspace{7pt}{\sffamily\small\color{black!70}#3\par}%
+ \nobreak\vspace{8pt}{\color{maincolor!25}\hrule height \vnthpt@rule}%
+ \nobreak\vspace{5pt}{\sffamily\footnotesize\color{subcolor}#4\par}\nobreak\vspace{12pt}}
+\newcommand\vnthpt@exambanner[1]{\vnthpt@navexam{ĐỀ BÀI}{\arabic{examcount}}\vnthpt@navtarget{vnthpt.nav.problem.\arabic{examcount}}%
+ 
+ \vnthpt@editorialbanner{\vnthpt@examlabel\quad/\quad\vnthpt@e@nam}{#1}%
+ {\vnthpt@e@truong\quad\textbullet\quad\vnthpt@e@mon\quad\textbullet\quad\vnthpt@e@thoigian\quad\textbullet\quad Mã đề \vnthpt@e@maso}%
+ {\ifdefempty{\vnthpt@e@cachthuc}{}{\vnthpt@e@cachthuc\quad}%
+ \@ifundefined{r@\vnthpt@solref}{}{\hyperref[\vnthpt@solref]{Đáp án: trang~\pageref*{\vnthpt@solref}}}}%
+ \vnthpt@omr@atstart}
+
+\newcommand\vnthpt@partbar[3]{%
+ \par\addvspace{3\vnthpt@unit}\Needspace{6\baselineskip}%
+ \noindent{\vnthpt@fontsection\color{maincolor}#1\quad #2\par}%
+ \nobreak\vspace{\vnthpt@unit}{\color{maincolor!20}\hrule height \vnthpt@rule}%
+ \ifblank{#3}{}{\nobreak\vspace{\vnthpt@unit}{\raggedright\sffamily\footnotesize\color{black!65}#3\par}}%
+ \nobreak\vspace{2\vnthpt@unit}}
+\newcommand\vnthpt@partpage[2]{\ifvnthpt@print \thispagestyle{empty}\SetBookNavigation{#2}\vspace*{23mm}%
+  {\vnthpt@fontlabel\vnthpt@partlabel{#1}\par}\vspace{18mm}%
+  {\vnthpt@fontpart\raggedright#2\par}\vspace{9mm}{\rule{12mm}{1.5pt}}\par\vspace{9mm}%
+  {\sffamily\normalsize\raggedright\vnthpt@partdesc\par}\gdef\vnthpt@partdesc{}\else \SetBookNavigation{#2}%
+ \thispagestyle{empty}\markboth{#2}{}%
+ \begin{tikzpicture}[remember picture,overlay]
+ \fill[bglight] (current page.north west) rectangle (current page.south east);
+ \draw[maincolor!25,line width=.5pt] ([xshift=1.9cm,yshift=-2.4cm]current page.north west)--([xshift=-1.9cm,yshift=-2.4cm]current page.north east);
+ \node[anchor=north west,text=maincolor!13,inner sep=0pt,font=\sffamily\bfseries\fontsize{110}{110}\selectfont] at ([xshift=1.8cm,yshift=-3.6cm]current page.north west){#1};
+ \node[anchor=north west,text width=\dimexpr\paperwidth-4cm\relax,inner sep=0pt,align=left] at ([xshift=1.9cm,yshift=-10.4cm]current page.north west){%
+ {\sffamily\bfseries\small\color{subcolor}\vnthpt@partlabel{#1}\par}\vspace{12pt}%
+ {\vnthpt@fontpart\color{maincolor}#2\par}\vspace{16pt}%
+ {\color{accentcolor}\rule{1.3cm}{2pt}}\par\vspace{16pt}%
+ {\sffamily\normalsize\color{subcolor}\vnthpt@partdesc\par}};
+ \node[anchor=south west,text width=\dimexpr\paperwidth-4cm\relax,inner sep=0pt,font=\sffamily\footnotesize,text=subcolor] at ([xshift=1.9cm,yshift=2cm]current page.south west){\vnthpt@booktitle};
+ \end{tikzpicture}\gdef\vnthpt@partdesc{}\fi}
+% High-contrast correct-answer marks, including grayscale printing.
+\newcommand\vnthpt@choicecell[1]{%
+ \begin{minipage}[t]{\vnthpt@cellw}\setlength\parindent{0pt}\setlength\parskip{0pt}%
+ \vnthpt@hlfalse\ifvnthpt@teacher\ifnum\csuse{vnthpt@t@#1}=1 \vnthpt@hltrue\fi\fi
+ \ifvnthpt@hl\colorlet{vnthptbfill}{maincolor}\colorlet{vnthptbdraw}{maincolor}\colorlet{vnthptbtext}{white}%
+ \else\colorlet{vnthptbfill}{white}\colorlet{vnthptbdraw}{\vnthpt@choiceoutline}\colorlet{vnthptbtext}{maincolor}\fi
+ \noindent\makebox[\vnthpt@lblw][l]{\vnthpt@choicebadge{#1}}%
+ \begin{minipage}[t]{\dimexpr\vnthpt@cellw-\vnthpt@lblw\relax}\setlength\parindent{0pt}\setlength\parskip{0pt}\csuse{vnthpt@o@#1}\strut\par\end{minipage}\end{minipage}}
+\newcommand\vnthpt@tfstyle[2]{%
+ \ifnum#2=1 \colorlet{vnthpt#1fill}{maincolor}\colorlet{vnthpt#1draw}{maincolor}\colorlet{vnthpt#1text}{white}%
+ \else\colorlet{vnthpt#1fill}{white}\colorlet{vnthpt#1draw}{\vnthpt@tfoutline}\colorlet{vnthpt#1text}{black!65}\fi}
+\ifvnthpt@print
+ \colorlet{vnthptprotrue}{black!80}\colorlet{vnthptprofalse}{black!65}\colorlet{vnthptprowarn}{black!70}%
+ \colorlet{vnthptmxNB}{black!85}\colorlet{vnthptmxTH}{black!65}\colorlet{vnthptmxVD}{black!45}\colorlet{vnthptmxVDC}{black!25}%
+\fi
+\AtEndEnvironment{examtest}{\vnthpt@inexamfalse}
+
+% =============================================================
+% Metadata remains separate from the deliberately line-broken cover title.
+% =============================================================
+\newcommand\vnthpt@coverauthor{}
+\newcommand\vnthpt@coverseries{TỦ SÁCH TOÁN HỌC}
+\newcommand\vnthpt@coveredition{}
+\newcommand\vnthpt@coverimprint{}
+\newcommand\vnthpt@covertitle{\vnthpt@booktitle}
+\newcommand\vnthpt@coversize{48}
+\newcommand\SetBookAuthor[1]{\gdef\vnthpt@coverauthor{#1}\hypersetup{pdfauthor={#1}}}
+\newcommand\SetBookSeries[1]{\gdef\vnthpt@coverseries{#1}}
+\newcommand\SetBookEdition[1]{\gdef\vnthpt@coveredition{#1}}
+\newcommand\SetBookImprint[1]{\gdef\vnthpt@coverimprint{#1}}
+\NewDocumentCommand\SetBookCoverTitle{O{64} m}{\gdef\vnthpt@coversize{#1}\gdef\vnthpt@covertitle{#2}}
+
+
+% =============================================================
+% Separate page marks carry frozen exam identities through page shipping.
+% =============================================================
+\newmarks\vnthpt@navmarks
+\newcommand\vnthpt@navstate[4]{%
+ \begingroup\protected@edef\vnthpt@next{\endgroup
+  \noexpand\marks\vnthpt@navmarks{\noexpand\unexpanded{\noexpand\vnthpt@navdata{#1}{#2}{#3}{#4}}}}\vnthpt@next}
+\newcommand\vnthpt@navdata[4]{}
+\newcommand\vnthpt@navexam[2]{\vnthpt@navstate{#1}{#2}{\vnthptexammeta{#2}{name}}{\vnthptexammeta{#2}{code}}}
+\newcommand\vnthpt@navtarget[1]{%
+ \ifcsdef{vnthpt@live@#1}{}{\csgdef{vnthpt@live@#1}{1}%
+  \hypertarget{#1}{}\vnthpt@destwrite{#1}}}
+\newcommand\vnthpt@navheading[4]{%
+ \ifnum#2>0\relax
+  \makebox[\headwidth][l]{\textbf{#1}\enspace/\enspace Đề \two@digits{#2}\hfill Mã đề #4}%
+ \else\parbox[b]{.96\headwidth}{\raggedright#3}\fi}
+\newcommand\vnthpt@navlinks[4]{%
+ \vnthpt@safejump{vnthpt.toc}{Mục lục}%
+ \ifnum#2>0\relax
+  \quad\vnthpt@safejump{vnthpt.nav.problem.#2}{Đề bài}%
+  \quad\vnthpt@safejump{vnthpt.nav.key.#2}{Đáp án}%
+  \ifvnthpt@keyonly\else
+   \ifcsdef{vnthpt@dest@vnthpt.nav.detail.#2}{\quad\vnthpt@safejump{vnthpt.nav.detail.#2}{Lời giải}}{}%
+  \fi
+ \fi}
+\newcommand\vnthpt@navhead{{\vnthpt@fontmeta\color{subcolor}%
+ \def\vnthpt@firstrole{}\def\vnthpt@lastrole{}\def\vnthpt@lastid{0}\def\vnthpt@lastname{}\def\vnthpt@lastcode{}%
+ \def\vnthpt@navdata##1##2##3##4{\def\vnthpt@firstrole{##1}}\firstmarks\vnthpt@navmarks
+ \def\vnthpt@navdata##1##2##3##4{\def\vnthpt@lastrole{##1}\def\vnthpt@lastid{##2}\def\vnthpt@lastname{##3}\def\vnthpt@lastcode{##4}}\botmarks\vnthpt@navmarks
+ \ifdefstring{\vnthpt@firstrole}{ĐÁP ÁN}{\ifdefstring{\vnthpt@lastrole}{LỜI GIẢI}{\def\vnthpt@lastrole{ĐÁP ÁN · LỜI GIẢI}}{}}{}%
+ \vnthpt@navheading{\vnthpt@lastrole}{\vnthpt@lastid}{\vnthpt@lastname}{\vnthpt@lastcode}}}
+\newcommand\vnthpt@navfoot{\ifvnthpt@print\else {\sffamily\fontsize{8}{10}\selectfont\color{subcolor}%
+ \let\vnthpt@navdata\vnthpt@navlinks\botmarks\vnthpt@navmarks}\fi}
+\fancypagestyle{vnthpt}{\fancyhf{}\fancyhead[L]{\vnthpt@navhead}%
+ \if@twoside\fancyfoot[LE,RO]{\vnthpt@badge{}}\fancyfoot[RE,LO]{\vnthpt@navfoot}%
+ \else\fancyfoot[R]{\vnthpt@badge{}}\fancyfoot[L]{\vnthpt@navfoot}\fi}
+\fancypagestyle{vnthptstudy}{\fancyhf{}\renewcommand\headrule{}%
+ \if@twoside\fancyfoot[LE,RO]{\vnthpt@badge{}}\fancyfoot[RE,LO]{\vnthpt@navfoot}%
+ \else\fancyfoot[R]{\vnthpt@badge{}}\fancyfoot[L]{\vnthpt@navfoot}\fi}
+\newcommand\SetBookNavigation[1]{\vnthpt@navstate{}{0}{#1}{}}
+\AtBeginDocument{\SetBookNavigation{\vnthpt@runningtitle}}
+
+\newcommand\vnthpt@toclink[3]{\@ifundefined{r@#2}{}{\hyperref[#2]{#1~\pageref*{#2}}#3}}
+\newcommand\vnthpttocbadge[1]{{\vnthpt@fontmeta\color{subcolor}%
+ \vnthpt@toclink{Đề}{exam:prob:#1}{}%
+ \vnthpt@toclink{\quad Đáp án}{exam:key:#1}{}%
+ \ifvnthpt@keyonly\else\vnthpt@toclink{\quad Lời giải}{exam:detail:#1}{}\fi}}
+\newcommand\vnthpttocexam[4][prob]{\begingroup\parindent=0pt\leftskip=1.2em\rightskip=0pt
+ {\vnthpt@fontlabel\hyperref[exam:#1:#2]{Đề \two@digits{#2}\enspace/\enspace #3}\par}%
+ {\raggedright\leftskip=1.2em\vnthpt@fontmeta\color{subcolor}#4\par}%
+ \vnthpttocbadge{#2}\par\endgroup}
+\NewDocumentCommand\vnthpt@tocrow{O{prob} m m m}{\begingroup
+ \protected@edef\vnthpt@ta{#2}\protected@edef\vnthpt@tb{#3}\protected@edef\vnthpt@tc{#4}%
+ \edef\vnthpt@td{\noexpand\addtocontents{toc}{\noexpand\protect\noexpand\contentsline{vnthptexam}%
+ {\noexpand\protect\noexpand\vnthpttocexam[#1]{\unexpanded\expandafter{\vnthpt@ta}}{\unexpanded\expandafter{\vnthpt@tb}}{\unexpanded\expandafter{\vnthpt@tc}}}%
+ {\noexpand\thepage}{\@currentHref}}}\vnthpt@td\endgroup}
+\newcommand\addexamtotoc[3]{\vnthpt@tocrow{#1}{#2}{#3}%
+ \pdfbookmark[0]{Đề \two@digits{#1}: #2}{vnthpt.exam.#1}%
+ \pdfbookmark[1]{Đề bài}{vnthpt.problem.#1}}
+
+\newcommand\vnthpt@solbanner[1]{%
+ \vnthpt@getmeta\vnthpt@mn{#1}{name}\vnthpt@getmeta\vnthpt@mc{#1}{code}%
+ \vnthptmarkexamsol{#1}\label{exam:key:#1}%
+ \vnthpt@navexam{ĐÁP ÁN}{#1}\vnthpt@navtarget{vnthpt.nav.key.#1}%
+ \vnthpt@tocrow[key]{#1}{\vnthpt@mn}{Mã đề \vnthpt@mc\space · Đối chiếu kết quả và phương pháp}%
+ \pdfbookmark[0]{Đề \two@digits{#1}: \vnthpt@mn}{vnthpt.sol.#1}%
+ \pdfbookmark[1]{Đáp án}{vnthpt.key.#1}%
+ \vnthpt@editorialbanner{\vnthpt@solribbon{#1}}{\vnthpt@mn}%
+ {\vnthptexammeta{#1}{school}\quad\textbullet\quad Mã đề \vnthpt@mc}%
+ {\hyperref[exam:prob:#1]{Trở về đề: trang~\pageref*{exam:prob:#1}}%
+  \ifvnthpt@keyonly\else\vnthpt@toclink{\quad Lời giải: trang}{exam:detail:#1}{}\fi}%
+ \vnthptprintmatrix{#1}}
+
+
+% Key-only questions link to the corresponding key; keys always return to questions.
+\newcommand\vnthpt@pro@dest[4]{\ifvnthpt@keyonly
+ \vnthpt@safejump{vnthpt.key.#1.#2.#3}{#4}%
+ \else\ifcsdef{vnthpt@dest@question.S.#1.#2.#3}{\vnthpt@safejump{question.S.#1.#2.#3}{#4}}%
+ {\vnthpt@safejump{vnthpt.key.#1.#2.#3}{#4}}\fi}
+\newcommand\vnthpt@pro@keylink[2]{\hyperlink{question.P.\vnthpt@ke.\vnthpt@kp.#1}{#2}}
+
+
+% =============================================================
+% All panels share one coordinate system and the exact parabola/tangent motif.
+% =============================================================
+\newcommand\vnthpt@identitycolors{%
+ \definecolor{vnthptcoverpaper}{HTML}{F4F0E6}%
+ \colorlet{vnthptcoverink}{maincolor!82!black}%
+ \colorlet{vnthptcovergold}{accentcolor!78!vnthptcoverpaper}
+ \ifvnthpt@print
+  \colorlet{vnthptcoverpaper}{white}\colorlet{vnthptcoverink}{black}%
+  \colorlet{vnthptcovergold}{black!80}\colorlet{vnthptcoverbg}{white}\colorlet{vnthptcovertext}{black}%
+ \else\colorlet{vnthptcoverbg}{vnthptcoverink}\colorlet{vnthptcovertext}{vnthptcoverpaper}\fi}
+\newcommand\vnthpt@backtitle{Từ kết quả đúng\par đến lập luận vững.}
+\newcommand\vnthpt@backtext{Đọc kỹ giả thiết. Chọn phương pháp phù hợp. Kiểm tra từng bước lập luận. Một chu trình luyện tập giúp người học hiểu rõ hơn cách mình tư duy.}
+\newcommand\vnthpt@backfeatures{01\quad Luyện tập có hệ thống\par\medskip02\quad Đối chiếu đáp án và phương pháp\par\medskip03\quad Phân tích lỗi sai, lập kế hoạch ôn tập}
+\newcommand\SetBookBackCover[3]{\gdef\vnthpt@backtitle{#1}\gdef\vnthpt@backtext{#2}\gdef\vnthpt@backfeatures{#3}}
+\newcommand\vnthpt@pub@publisher{}
+\newcommand\vnthpt@pub@editor{}
+\newcommand\vnthpt@pub@design{}
+\newcommand\vnthpt@pub@isbn{}
+\newcommand\vnthpt@pub@rights{}
+\newcommand\vnthpt@pub@print{}
+\newcommand\vnthpt@pub@notice{Bản minh họa thiết kế và tính năng.}
+\pgfkeys{/vnthpt/publication/.is family,/vnthpt/publication,
+ publisher/.store in=\vnthpt@pub@publisher,editor/.store in=\vnthpt@pub@editor,
+ design/.store in=\vnthpt@pub@design,isbn/.store in=\vnthpt@pub@isbn,
+ rights/.store in=\vnthpt@pub@rights,print-info/.store in=\vnthpt@pub@print,
+ notice/.store in=\vnthpt@pub@notice}
+\newcommand\SetBookPublication[1]{\pgfqkeys{/vnthpt/publication}{#1}}
+\newlength\vnthpt@trimwidth\setlength\vnthpt@trimwidth{\paperwidth}
+\newlength\vnthpt@trimheight\setlength\vnthpt@trimheight{\paperheight}
+\newlength\vnthpt@spinewidth\setlength\vnthpt@spinewidth{12mm}
+\newlength\vnthpt@bleed\setlength\vnthpt@bleed{3mm}
+\newcommand\vnthpt@spinetitle{\vnthpt@runningtitle\ifdefempty{\vnthpt@volumeshort}{}{ · \vnthpt@volumeshort}}
+\newcommand\SetBookSpineTitle[1]{\gdef\vnthpt@spinetitle{#1}}
+\pgfkeys{/vnthpt/jacket/.is family,/vnthpt/jacket,
+ spine/.code={\setlength\vnthpt@spinewidth{#1}},bleed/.code={\setlength\vnthpt@bleed{#1}}}
+% Preamble only: a jacket is a separate document with a wide physical page.
+\newcommand\BookJacketLayout[1]{\pgfqkeys{/vnthpt/jacket}{#1}%
+ \ifdim\vnthpt@spinewidth<0pt\PackageError{vnthptbook}{Negative spine width}{Use a nonnegative physical width.}\fi
+ \ifdim\vnthpt@bleed<0pt\PackageError{vnthptbook}{Negative bleed}{Use a nonnegative bleed.}\fi
+ \geometry{paperwidth=\dimexpr2\vnthpt@trimwidth+\vnthpt@spinewidth+2\vnthpt@bleed\relax,
+ paperheight=\dimexpr\vnthpt@trimheight+2\vnthpt@bleed\relax,left=0pt,right=0pt,top=0pt,bottom=0pt,headheight=0pt,headsep=0pt,footskip=0pt}}
+\@onlypreamble\BookJacketLayout
+% Exact coordinates: O=(.52,.235), x unit=.14 W, y unit=.07 H.
+\newcommand\vnthpt@parabolamotif[2]{\vnthpt@graphicbegin %
+ \begin{scope}
+  \clip (.085,.17) rectangle (.94,.49);
+  \draw[#1,opacity=.25,line width=\vnthpt@hairline,->] (.22,.235)--(.86,.235);
+  \draw[#1,opacity=.25,line width=\vnthpt@hairline,->] (.52,.18)--(.52,.485);
+  \foreach \t in {-1.5,-1,-.5,0,.5,1.5}{%
+   \draw[#1,opacity=.16,line width=\vnthpt@hairline,domain=-1.9:1.9,samples=2]
+    plot ({.52+.14*\x},{.235+.07*(2*\t*\x-\t*\t)});}
+  \draw[#1,opacity=.85,line width=.9pt,domain=-1.8:1.8,samples=81]
+   plot ({.52+.14*\x},{.235+.07*\x*\x});
+  \draw[#2,line width=1.15pt,domain=-.3:1.8,samples=2]
+   plot ({.52+.14*\x},{.235+.07*(2*\x-1)});
+  \draw[#1,opacity=.35,densely dashed,line width=\vnthpt@hairline] (.66,.235)--(.66,.305);
+  \fill[#2] (.66,.305) circle[radius=2.3pt];
+  \node[anchor=south west,inner sep=3pt,text=#1,font=\small] at (.66,.305) {$T(1;1)$};
+  \node[anchor=west,text=#1,font=\small] at (.775,.45) {$y=x^2$};
+  \node[anchor=west,text=#2,font=\small] at (.73,.345) {$y=2x-1$};
+  \node[anchor=north east,inner sep=2pt,text=#1,font=\scriptsize] at (.52,.235) {$O$};
+  \node[anchor=north,inner sep=3pt,text=#1,font=\scriptsize] at (.66,.235) {$1$};
+  \node[anchor=west,text=#1,font=\scriptsize] at (.86,.235) {$x$};
+ \end{scope}\vnthpt@graphicend }
+
+\newcommand\vnthpt@backpanel{%
+ \fill[vnthptcoverpaper] (0,0) rectangle (1,1);
+ \node[anchor=west,inner sep=0pt,text=vnthptcoverink,font=\sffamily\bfseries\small] at (.10,.925) {\vnthpt@coverseries};
+ \draw[vnthptcoverink,opacity=.3,line width=\vnthpt@rule] (.10,.885)--(.90,.885);
+ \node[anchor=north west,inner sep=0pt,text width=.79\vnthpt@trimwidth,align=left,text=vnthptcoverink,font=\sffamily\bfseries\fontsize{26}{33}\selectfont]
+  (vnthptbackhead) at (.10,.815) {\vnthpt@backtitle};
+ \node[anchor=north west,inner sep=0pt,text width=.76\vnthpt@trimwidth,align=left,text=vnthptcoverink,font=\sffamily\fontsize{11}{17}\selectfont]
+  at ([yshift=-.7cm]vnthptbackhead.south west) {\vnthpt@backtext\par\vspace{18pt}{\bfseries\vnthpt@backfeatures}};
+ \vnthpt@parabolamotif{vnthptcoverink}{accentcolor}%
+ \draw[accentcolor,line width=2pt] (.10,.145)--(.18,.145);
+ \node[anchor=north west,inner sep=0pt,text width=.77\vnthpt@trimwidth,align=left,text=vnthptcoverink,font=\sffamily\footnotesize]
+  at (.10,.119) {\vnthpt@coverimprint\par\vnthpt@coveredition\par
+   \ifdefempty{\vnthpt@pub@isbn}{}{ISBN: \vnthpt@pub@isbn\par}};}
+\newcommand\makebookcover{\begin{titlepage}\thispagestyle{empty}\null
+ \pdfbookmark[-1]{Bìa trước}{vnthpt.cover}%
+ \begingroup\vnthpt@identitycolors\vnthpt@covergrid
+ \begin{tikzpicture}[remember picture,overlay,x=\vnthpt@trimwidth,y=\vnthpt@trimheight]
+ \begin{scope}[shift={(current page.south west)}]\vnthpt@frontpanel\end{scope}
+ \end{tikzpicture}\endgroup\end{titlepage}}
+\newcommand\makebookbackcover{\ifvnthpt@print\if@twoside\clearpage\ifodd\c@page\hbox{}\thispagestyle{empty}\newpage\fi\fi\fi\clearpage\thispagestyle{empty}\null
+ \pdfbookmark[-1]{Bìa sau}{vnthpt.backcover}%
+ \begingroup\vnthpt@identitycolors\vnthpt@covergrid
+ \begin{tikzpicture}[remember picture,overlay,x=\vnthpt@trimwidth,y=\vnthpt@trimheight]
+ \begin{scope}[shift={(current page.south west)}]\vnthpt@backpanel\end{scope}
+ \end{tikzpicture}\endgroup\clearpage}
+
+\newcommand\vnthpt@pubrow[2]{\ifdefempty{#2}{}{\textbf{#1}\quad #2\par\medskip}}
+\newcommand\makebookpublicationpage{\clearpage\thispagestyle{empty}
+ \pdfbookmark[-1]{Thông tin xuất bản}{vnthpt.publication}%
+ {\vnthpt@fontlabel\color{maincolor}\vnthpt@booktitle\par}\medskip
+ {\vnthpt@fontmeta\vnthpt@coverauthor\par\vnthpt@coveredition\par}
+ \vspace{1cm}{\color{maincolor!25}\hrule height\vnthpt@hairline}\vspace{.6cm}
+ {\sffamily\small\raggedright
+ \vnthpt@pubrow{Đơn vị xuất bản}{\vnthpt@pub@publisher}%
+ \vnthpt@pubrow{Biên tập}{\vnthpt@pub@editor}%
+ \vnthpt@pubrow{Thiết kế và dàn trang}{\vnthpt@pub@design}%
+ \vnthpt@pubrow{ISBN}{\vnthpt@pub@isbn}%
+ \vnthpt@pubrow{Thông tin in}{\vnthpt@pub@print}%
+ \vspace{.6cm}\vnthpt@pub@rights\par\vfill
+ {\color{subcolor}\textbf{Hình học của bộ bìa}\par\medskip
+ Đồ thị $f(x)=x^2$ và họ tiếp tuyến $y=2tx-t^2$. Đường nhấn ứng với $t=1$, tiếp xúc tại $T(1;1)$, có hệ số góc $f'(1)=2$.\par\medskip
+ \vnthpt@pub@notice\par}}\clearpage}
+\newcommand\makebookjacket{\thispagestyle{empty}\null\begingroup\vnthpt@identitycolors\vnthpt@covergrid\vnthpt@prepspine
+ % PDF page boxes use big points, including bleed around the complete wrap.
+ \edef\vnthpt@bpbleed{\fpeval{\strip@pt\vnthpt@bleed*7200/7227}}%
+ \edef\vnthpt@bpright{\fpeval{(\strip@pt\paperwidth-\strip@pt\vnthpt@bleed)*7200/7227}}%
+ \edef\vnthpt@bptop{\fpeval{(\strip@pt\paperheight-\strip@pt\vnthpt@bleed)*7200/7227}}%
+ \special{pdf:put @thispage << /TrimBox [\vnthpt@bpbleed\space\vnthpt@bpbleed\space\vnthpt@bpright\space\vnthpt@bptop] >>}%
+ \begin{tikzpicture}[remember picture,overlay,x=\vnthpt@trimwidth,y=\vnthpt@trimheight]
+  \fill[vnthptcoverbg] (current page.south west) rectangle (current page.north east);
+  \fill[vnthptcoverpaper] (current page.south west) rectangle
+   ([xshift=\dimexpr\vnthpt@bleed+\vnthpt@trimwidth\relax]current page.north west);
+  \coordinate (vnthptjacketorigin) at ([xshift=\vnthpt@bleed,yshift=\vnthpt@bleed]current page.south west);
+  \begin{scope}[shift={(vnthptjacketorigin)}]\vnthpt@backpanel\end{scope}
+  \begin{scope}[shift={([xshift=\dimexpr\vnthpt@trimwidth+\vnthpt@spinewidth\relax]vnthptjacketorigin)}]\vnthpt@frontpanel\end{scope}
+  % Spine titles require enough physical width; never squeeze text to fit.
+  \ifdim\vnthpt@spinewidth>7mm
+   \node[rotate=90,text=vnthptcovertext,font=\sffamily\bfseries\small,inner sep=0pt]
+    at ([xshift=\dimexpr\vnthpt@trimwidth+\vnthpt@spinewidth/2\relax,yshift=.52\vnthpt@trimheight]vnthptjacketorigin) {\copy\vnthpt@spinebox};
+   \node[rotate=90,text=vnthptcovergold,font=\sffamily\footnotesize,inner sep=0pt]
+    at ([xshift=\dimexpr\vnthpt@trimwidth+\vnthpt@spinewidth/2\relax,yshift=.10\vnthpt@trimheight]vnthptjacketorigin) {\vnthpt@bookyear};
+  \fi
+ \end{tikzpicture}\endgroup\clearpage}
+
+
+% =============================================================
+% Metadata is text-only. Fitting changes font size, never glyph aspect ratio.
+% =============================================================
+\newcommand\vnthpt@volume{}
+\newcommand\vnthpt@volumeshort{}
+\newcommand\SetBookVolume[3]{\gdef\vnthpt@volumeshort{TẬP #1}\gdef\vnthpt@volume{TẬP #1\ifblank{#2}{}{ / #2}\ifblank{#3}{}{\enspace·\enspace #3}}}
+\ExplSyntaxOn
+\seq_new:N \g_vnthpt_authors_seq
+\NewDocumentCommand\SetBookAuthors{m}{
+ \seq_gset_split:Nnn \g_vnthpt_authors_seq {;} {#1}
+ \cs_gset:Npn \vnthpt@authorlist {\seq_use:Nn \g_vnthpt_authors_seq {\enspace\textbullet\enspace}}
+ \cs_gset:Npn \vnthpt@coverauthor {\vnthpt@authorlist}
+ \hypersetup{pdfauthor={#1}}
+}
+\ExplSyntaxOff
+\newbox\vnthpt@fitbox
+\newbox\vnthpt@titlebox
+\newbox\vnthpt@subtitlebox
+\newbox\vnthpt@authorbox
+\newbox\vnthpt@volumebox
+\newlength\vnthpt@cmargin
+\newlength\vnthpt@cwidth
+\newlength\vnthpt@ctop
+\newlength\vnthpt@ctitleheight
+\newlength\vnthpt@csubtitleheight
+\newlength\vnthpt@cauthorheight
+\newlength\vnthpt@cauthortop
+\newlength\vnthpt@ctextend
+\newlength\vnthpt@cgraphtop
+\newlength\vnthpt@cgraphheight
+\newlength\vnthpt@cgraphwidth
+\newlength\vnthpt@cgx
+\newlength\vnthpt@cgy
+\newlength\vnthpt@cfitheight
+\newcount\vnthpt@fitsize
+\newcommand\vnthpt@fittext[7]{%
+ % box, width, maximum height, max pt, minimum pt, font switches, content
+ \vnthpt@fitsize=#4\relax\setlength\vnthpt@cfitheight{#3}%
+ \loop
+  \setbox#1=\vbox{\hsize=#2\relax\parindent=0pt\parskip=0pt\raggedright
+   #6\fontsize{\the\vnthpt@fitsize}{\fpeval{\the\vnthpt@fitsize*1.18}}\selectfont #7\par}%
+  \ifdim\dimexpr\ht#1+\dp#1\relax>\vnthpt@cfitheight
+   \ifnum\vnthpt@fitsize>#5\advance\vnthpt@fitsize by-1
+   \else\PackageError{vnthptbook}{Cover metadata exceeds its text area}{Shorten the cover text or use SetBookCoverTitle for a concise title; the full SetBookTitle remains in PDF metadata.}\setlength\vnthpt@cfitheight{\dimexpr\ht#1+\dp#1\relax}\fi
+  \fi
+ \ifdim\dimexpr\ht#1+\dp#1\relax>\vnthpt@cfitheight\repeat}
+\newcommand\vnthpt@covergrid{%
+ \ifdefstring{\vnthpt@paper}{a4}{%
+  \setlength\vnthpt@cmargin{22mm}\setlength\vnthpt@ctop{52mm}%
+  \setlength\vnthpt@ctitleheight{104mm}\setlength\vnthpt@csubtitleheight{36mm}%
+  \setlength\vnthpt@cauthorheight{32mm}%
+ }{\setlength\vnthpt@cmargin{18mm}\setlength\vnthpt@ctop{47mm}%
+  \setlength\vnthpt@ctitleheight{91mm}\setlength\vnthpt@csubtitleheight{32mm}%
+  \setlength\vnthpt@cauthorheight{28mm}}%
+ \setlength\vnthpt@cwidth{\dimexpr\vnthpt@trimwidth-2\vnthpt@cmargin\relax}%
+ \vnthpt@fittext\vnthpt@titlebox{\vnthpt@cwidth}{\vnthpt@ctitleheight}{\vnthpt@coversize}{25}{\sffamily\bfseries}{\vnthpt@covertitle}%
+ \edef\vnthpt@titlefitted{\the\vnthpt@fitsize}%
+ \vnthpt@fittext\vnthpt@subtitlebox{\vnthpt@cwidth}{\vnthpt@csubtitleheight}{16}{12}{\sffamily}{\vnthpt@booksubtitle}%
+ \edef\vnthpt@subtitlefitted{\the\vnthpt@fitsize}%
+ \vnthpt@fittext\vnthpt@authorbox{\vnthpt@cwidth}{\vnthpt@cauthorheight}{11}{9}{\sffamily}{\vnthpt@coverauthor\ifdefempty{\vnthpt@coverauthor}{}{\par\vspace{3mm}}\vnthpt@coveredition}%
+ \edef\vnthpt@authorfitted{\the\vnthpt@fitsize}%
+ \vnthpt@fittext\vnthpt@volumebox{\vnthpt@cwidth}{12mm}{11}{9}{\sffamily\bfseries}{\vnthpt@volume}%
+ \setlength\vnthpt@cauthortop{\dimexpr\vnthpt@trimheight-23mm-\ht\vnthpt@authorbox-\dp\vnthpt@authorbox\relax}%
+ \setlength\vnthpt@ctextend{\dimexpr\vnthpt@ctop+\ht\vnthpt@titlebox+\dp\vnthpt@titlebox+7mm+\ht\vnthpt@subtitlebox+\dp\vnthpt@subtitlebox\relax}%
+ \setlength\vnthpt@cgraphtop{\dimexpr\vnthpt@ctextend+10mm\relax}%
+ \setlength\vnthpt@cgraphheight{\dimexpr\vnthpt@cauthortop-\vnthpt@cgraphtop-8mm\relax}%
+ \ifdim\vnthpt@cgraphheight>66mm\setlength\vnthpt@cgraphheight{66mm}\fi
+ \ifdim\vnthpt@cgraphheight<0pt\PackageError{vnthptbook}{Cover text blocks overlap}{Shorten the subtitle or author credit.}\fi
+ \typeout{COVER-FIT: title=\vnthpt@titlefitted; subtitle=\vnthpt@subtitlefitted; authors=\vnthpt@authorfitted; graph-height=\the\vnthpt@cgraphheight}%
+}
+\newcommand\vnthpt@physicalgraph{\vnthpt@graphicbegin %
+ \setlength\vnthpt@cgraphwidth{.78\vnthpt@cwidth}%
+ \setlength\vnthpt@cgx{\dimexpr\vnthpt@cgraphwidth/4\relax}%
+ \setlength\vnthpt@cgy{\dimexpr\vnthpt@cgraphheight/5\relax}%
+ \begin{scope}[shift={([xshift=.50\vnthpt@trimwidth,yshift=-\dimexpr\vnthpt@cgraphtop+.80\vnthpt@cgraphheight\relax]vnthptfrontNW)},x=\vnthpt@cgx,y=\vnthpt@cgy]
+  \clip (-2.15,-.7) rectangle (2.2,4.2);
+  \draw[vnthptcovertext,opacity=.45,line width=.45pt,->] (-2,0)--(2.05,0);
+  \draw[vnthptcovertext,opacity=.45,line width=.45pt,->] (0,-.5)--(0,4.1);
+  \foreach \t in {-1,0,.5}{\draw[vnthptcovertext,opacity=.22,line width=.45pt,domain=-1.8:1.8,samples=2] plot (\x,{2*\t*\x-\t*\t});}
+  \draw[vnthptcovertext,line width=.85pt,domain=-1.8:1.8,samples=65] plot (\x,{\x*\x});
+  \draw[vnthptcovergold,line width=1.15pt] (.25,-.5)--(1.8,2.6);
+  \fill[vnthptcovergold] (1,1) circle[radius=2pt];
+  \node[anchor=west,text=vnthptcovertext,font=\fontsize{8}{10}\selectfont] at (1.25,3.5) {$y=x^2$};
+  \node[anchor=south west,text=vnthptcovergold,font=\fontsize{8}{10}\selectfont] at (1.05,1) {$T(1;1)$};
+ \end{scope}\vnthpt@graphicend }
+\newcommand\vnthpt@frontpanel{%
+ \coordinate (vnthptfrontNW) at (0,1);
+ \fill[vnthptcoverbg] (0,0) rectangle (1,1);
+ \node[anchor=north west,inner sep=0pt,text=vnthptcovertext,text width=\dimexpr\vnthpt@cwidth-18mm\relax,font=\sffamily\bfseries\fontsize{9}{12}\selectfont]
+  at ([xshift=\vnthpt@cmargin,yshift=-18mm]vnthptfrontNW) {\vnthpt@coverseries};
+ \node[anchor=north east,inner sep=0pt,text=vnthptcovertext,font=\sffamily\fontsize{9}{12}\selectfont]
+  at ([xshift=-\vnthpt@cmargin,yshift=-18mm]1,1) {\vnthpt@bookyear};
+ \draw[vnthptcovertext,opacity=.45,line width=.45pt] ([xshift=\vnthpt@cmargin,yshift=-27mm]vnthptfrontNW)--([xshift=-\vnthpt@cmargin,yshift=-27mm]1,1);
+ \node[anchor=north west,inner sep=0pt,text=vnthptcovergold] at ([xshift=\vnthpt@cmargin,yshift=-32mm]vnthptfrontNW) {\copy\vnthpt@volumebox};
+ \node[anchor=north west,inner sep=0pt,text=vnthptcovertext] (vnthptfronttitle) at ([xshift=\vnthpt@cmargin,yshift=-\vnthpt@ctop]vnthptfrontNW) {\copy\vnthpt@titlebox};
+ \node[anchor=north west,inner sep=0pt,text=vnthptcovertext] at ([yshift=-7mm]vnthptfronttitle.south west) {\copy\vnthpt@subtitlebox};
+ \ifdim\vnthpt@cgraphheight>36mm\vnthpt@physicalgraph
+ \else\node[anchor=north west,inner sep=0pt,text=vnthptcovergold,font=\small] at ([xshift=\vnthpt@cmargin,yshift=-\vnthpt@cgraphtop]vnthptfrontNW) {$f(x)=x^2\qquad f'(1)=2$};\fi
+ \draw[vnthptcovergold,line width=1.5pt] ([xshift=\vnthpt@cmargin,yshift=-\dimexpr\vnthpt@cauthortop-5mm\relax]vnthptfrontNW)--++(12mm,0);
+ \node[anchor=north west,inner sep=0pt,text=vnthptcovertext] at ([xshift=\vnthpt@cmargin,yshift=-\vnthpt@cauthortop]vnthptfrontNW) {\copy\vnthpt@authorbox};
+ \node[anchor=south west,inner sep=0pt,text width=\vnthpt@cwidth,align=left,text=vnthptcovertext,font=\sffamily\bfseries\fontsize{9}{12}\selectfont]
+  at ([xshift=\vnthpt@cmargin,yshift=12mm]0,0) {\vnthpt@coverimprint};}
+% Title pages use the same fitted text boxes, then flow normally on the page.
+\newcommand\makebooktitlepage{\ifvnthpt@recto\cleardoublepage\else\clearpage\fi\thispagestyle{empty}
+ \pdfbookmark[-1]{Trang tên sách}{vnthpt.titlepage}\begingroup\vnthpt@covergrid
+ {\vnthpt@fontmeta\color{subcolor}\vnthpt@coverseries\par}\vspace{12mm}
+ {\vnthpt@fontlabel\color{subcolor}\vnthpt@volume\par}\vspace{8mm}
+ \copy\vnthpt@titlebox\par\vspace{7mm}\copy\vnthpt@subtitlebox\par\vspace{9mm}
+ {\color{accentcolor}\rule{12mm}{1.5pt}}\par\vspace{8mm}\copy\vnthpt@authorbox\par
+ \vfill{\vnthpt@fontmeta\vnthpt@coverimprint\par\vnthpt@bookyear\par}\clearpage\endgroup}
+% =============================================================
+
+
+\ifvnthpt@print
+ \vnthpt@deftheme{101010}{333333}{FFFFFF}{333333}%
+ \setlength\vnthpt@hairline{.45pt}\setlength\vnthpt@rule{.6pt}\setlength\vnthpt@emphasis{1.5pt}%
+ %
+ \hypersetup{hidelinks,pdfpagelayout=TwoPageRight}%
+ 
+ %
+\else
+ \definecolor{vnthptlink}{HTML}{164F78}%
+ \hypersetup{linkcolor=vnthptlink,urlcolor=vnthptlink,pdfpagelayout=OneColumn}%
+\fi
+\newcommand\vnthptexamstart{\ifvnthpt@recto\cleardoublepage\else\clearpage\fi}
+\newcommand\vnthptsolstart{\ifvnthpt@recto\cleardoublepage\else\clearpage\fi}
+% Empty verso pages contain neither running heads nor page numbers.
+\renewcommand\cleardoublepage{\clearpage\if@twoside\ifodd\c@page\else\hbox{}\thispagestyle{empty}\newpage\fi\fi}
+% Print wrap and spine share the low-ink foreground/background policy.
+
+% Spine text uses an independent physical length budget, with a legible floor.
+\newbox\vnthpt@spinebox
+\newlength\vnthpt@spinelength
+\newcommand\vnthpt@prepspine{%
+ \ifdim\vnthpt@spinewidth>7mm
+  \setlength\vnthpt@spinelength{.72\vnthpt@trimheight}\vnthpt@fitsize=11
+  \loop
+   \setbox\vnthpt@spinebox=\hbox{\sffamily\bfseries\fontsize{\the\vnthpt@fitsize}{13}\selectfont\vnthpt@spinetitle}%
+   \ifdim\wd\vnthpt@spinebox>\vnthpt@spinelength
+    \ifnum\vnthpt@fitsize>8\advance\vnthpt@fitsize by-1
+    \else\PackageError{vnthptbook}{Spine title is too long}{Use SetBookSpineTitle with a concise title; minimum spine type is 8pt.}\setlength\vnthpt@spinelength{\wd\vnthpt@spinebox}\fi
+   \fi
+  \ifdim\wd\vnthpt@spinebox>\vnthpt@spinelength\repeat
+ \fi}
+
+% Set the contents page mark after its page break, avoiding a mark-only page.
+
+
+% A duplex reading copy ends with its back cover on a verso.
+
+
+\ifvnthpt@print\if@twoside\else\hypersetup{pdfpagelayout=OneColumn}\fi\fi
+
+% Photocopy contrast: semantic outlines stay dark; decorative backgrounds stay white.
+\ifvnthpt@print
+
+\fi
+
+
+
+% --- vnthptbook-config.code.tex ---
+% vnthptbook 3.1 — config
+\pgfkeys{/vnthpt/layout/.is family,/vnthpt/layout,
+ unit/.code={\setlength\vnthpt@unit{#1}},
+ hairline/.code={\setlength\vnthpt@hairline{#1}},
+ rule/.code={\setlength\vnthpt@rule{#1}},
+ emphasis/.code={\setlength\vnthpt@emphasis{#1}},
+ scorecard-notes/.is if=vnthpt@scnotes,
+ solution-sections/.is choice,
+ solution-sections/flow/.code={\vnthpt@flowsectionstrue},
+ solution-sections/fullwidth/.code={\vnthpt@flowsectionsfalse},
+ density/.is choice,
+ density/balanced/.code={\def\vnthpt@density{balanced}\def\vnthpt@qspace{2\vnthpt@unit}\def\vnthpt@solspace{\vnthpt@unit}\setlength\parskip{3pt plus 1pt minus .5pt}},
+ density/compact/.code={\def\vnthpt@density{compact}\def\vnthpt@qspace{1.5\vnthpt@unit}\def\vnthpt@solspace{.75\vnthpt@unit}\setlength\parskip{2pt plus 1pt minus .5pt}},
+ density/relaxed/.code={\def\vnthpt@density{relaxed}\def\vnthpt@qspace{2.5\vnthpt@unit}\def\vnthpt@solspace{1.5\vnthpt@unit}\setlength\parskip{4pt plus 1pt minus .5pt}}}
+
+\pgfkeys{/vnthpt/layout/column-gap/.code={\setlength\vnthpt@colgap{#1}},
+ /vnthpt/layout/short-solution-lines/.store in=\vnthpt@shortlines}
+\pgfkeys{/vnthpt/layout/omr-cell-size/.code={\setlength\vnthpt@omr@cell{#1}},
+ /vnthpt/layout/omr-mark-size/.code={\setlength\vnthpt@omr@marksize{#1}}}
+\ifvnthpt@print
+ \def\vnthpt@choiceoutline{black!85}\def\vnthpt@tfoutline{black!85}\def\vnthpt@omroutline{black!85}\def\vnthpt@writingdivider{black!70}\def\vnthpt@keyoutline{black!50}
+\else
+ \def\vnthpt@choiceoutline{maincolor!45}\def\vnthpt@tfoutline{black!40}\def\vnthpt@omroutline{maincolor!55}\def\vnthpt@writingdivider{maincolor!35}\def\vnthpt@keyoutline{maincolor!25}
+\fi
+
+\def\vnthpt@metapt{9}\def\vnthpt@metaleading{12}
+\newcommand\vnthpt@fontmeta{\sffamily\fontsize{\vnthpt@metapt}{\vnthpt@metaleading}\selectfont}
+\def\vnthpt@labelpt{11}\def\vnthpt@labelleading{14}
+\newcommand\vnthpt@fontlabel{\sffamily\bfseries\fontsize{\vnthpt@labelpt}{\vnthpt@labelleading}\selectfont}
+\def\vnthpt@sectionpt{13}\def\vnthpt@sectionleading{17}
+\newcommand\vnthpt@fontsection{\sffamily\bfseries\fontsize{\vnthpt@sectionpt}{\vnthpt@sectionleading}\selectfont}
+\def\vnthpt@titlept{24}\def\vnthpt@titleleading{29}
+\newcommand\vnthpt@fonttitle{\sffamily\bfseries\fontsize{\vnthpt@titlept}{\vnthpt@titleleading}\selectfont}
+\def\vnthpt@partpt{32}\def\vnthpt@partleading{39}
+\newcommand\vnthpt@fontpart{\sffamily\bfseries\fontsize{\vnthpt@partpt}{\vnthpt@partleading}\selectfont}
+\pgfkeys{/vnthpt/layout,
+ theme/.code={\vnthptsettheme{#1}},
+ title-size/.store in=\vnthpt@titlept,title-leading/.store in=\vnthpt@titleleading,
+ section-size/.store in=\vnthpt@sectionpt,section-leading/.store in=\vnthpt@sectionleading,
+ label-size/.store in=\vnthpt@labelpt,label-leading/.store in=\vnthpt@labelleading,
+ meta-size/.store in=\vnthpt@metapt,meta-leading/.store in=\vnthpt@metaleading,
+ solution-columns/.code={\IfEqCase{#1}{{1}{\def\vnthptsolcols{1}}{2}{\def\vnthptsolcols{2}}}[\PackageError{vnthptbook}{Invalid solution-columns}{Use 1 or 2.}]},
+ choice-columns/.is choice,
+ choice-columns/auto/.code={\def\vnthptchoicesforce{auto}},
+ choice-columns/1/.code={\def\vnthptchoicesforce{1}},
+ choice-columns/2/.code={\def\vnthptchoicesforce{2}},
+ choice-columns/4/.code={\def\vnthptchoicesforce{4}},
+ accessibility/.code={\ifvnthpt@documentstarted\PackageError{vnthptbook}{Accessibility policy is preamble-only}{Set it before begin document.}\else
+  \IfEqCase{#1}{{standard}{\vnthpt@accessiblefalse}{enhanced}{\vnthpt@accessibletrue}}[\PackageError{vnthptbook}{Invalid accessibility policy}{Use standard or enhanced.}]\fi}}
+
+\newcommand\vnthpt@validatefont[1]{%
+ \@tempdima=\csuse{vnthpt@#1pt}pt\relax
+ \@tempdimb=\csuse{vnthpt@#1leading}pt\relax
+ \ifdim\@tempdima<8pt\PackageError{vnthptbook}{Type size is below 8pt}{Use numeric point sizes of at least 8.}\fi
+ \ifdim\@tempdima>96pt\PackageError{vnthptbook}{Type size exceeds 96pt}{Use numeric point sizes up to 96.}\fi
+ \ifdim\@tempdimb<\@tempdima\PackageError{vnthptbook}{Leading is smaller than type size}{Set the corresponding leading key in the same configuration.}\fi}
+\newcommand\vnthpt@validateconfig{\forcsvlist{\vnthpt@validatefont}{meta,label,section,title,part}}
+
+\newcommand\SetExamSolutionColumns[2]{%
+ \IfEqCase{#2}{{1}{\csgdef{vnthpt@design@solcols@#1}{1}}{2}{\csgdef{vnthpt@design@solcols@#1}{2}}}%
+ [\PackageError{vnthptbook}{Invalid per-exam solution columns}{Use 1 or 2.}]}
+
+
+
+% --- vnthptbook-accessibility.code.tex ---
+% vnthptbook 3.1 — text alternatives and linear reading policy, not PDF/UA certification.
+\RequirePackage{accsupp}
+\hypersetup{pdflang={vi-VN},pdfdisplaydoctitle=true}
+\ifXeTeX\ifdefined\XeTeXgenerateactualtext\XeTeXgenerateactualtext=1\relax\fi\fi
+\newif\ifvnthpt@accessible
+\IfEqCase{\vnthpt@accessibility}{{standard}{\vnthpt@accessiblefalse}{enhanced}{\vnthpt@accessibletrue}}%
+ [\PackageError{vnthptbook}{Invalid accessibility policy}{Use standard or enhanced.}]
+\newif\ifvnthpt@documentstarted
+\AtBeginDocument{\vnthpt@documentstartedtrue}
+\NewDocumentCommand\VNActualText{m +m}{\leavevmode\mbox{\ifXeTeX\ifdefined\XeTeXgenerateactualtext\XeTeXgenerateactualtext=0\relax\fi\fi\BeginAccSupp{method=pdfstringdef,unicode,ActualText={\detokenize{#1}}}#2\EndAccSupp{}}}
+\NewDocumentCommand\VNMathText{m m}{\VNActualText{#1}{\ensuremath{#2}}}
+\newcommand\vnthpt@artifactbegin{\ifXeTeX\special{pdf:content /Artifact BMC}\else\ifLuaTeX\pdfextension literal direct {/Artifact BMC}\fi\fi}
+\newcommand\vnthpt@artifactend{\ifXeTeX\special{pdf:content EMC}\else\ifLuaTeX\pdfextension literal direct {EMC}\fi\fi}
+\NewDocumentCommand\VNDecorative{+m}{\vnthpt@artifactbegin #1\vnthpt@artifactend}
+\newcounter{vnthptfigure}
+\newbox\vnthpt@accessiblefigure
+\NewDocumentCommand\VNFigure{m m +m}{%
+ \par\begingroup\sbox\vnthpt@accessiblefigure{#3}%
+ \ifdim\dimexpr\ht\vnthpt@accessiblefigure+\dp\vnthpt@accessiblefigure\relax>.75\textheight
+  \PackageError{vnthptbook}{Accessible figure is too tall}{Keep the figure and its description on one page; reduce its size explicitly.}\fi
+ \Needspace{\dimexpr\ht\vnthpt@accessiblefigure+\dp\vnthpt@accessiblefigure+7\baselineskip\relax}%
+ \refstepcounter{vnthptfigure}%
+ \begin{center}\BeginAccSupp{method=pdfstringdef,unicode,Alt={\detokenize{#2}},ActualText={}}\usebox\vnthpt@accessiblefigure\EndAccSupp{}\end{center}%
+ {\vnthpt@fontmeta\textbf{Hình \thevnthptfigure.}\enspace #1\par}%
+ {\vnthpt@fontmeta\textbf{Mô tả hình.}\enspace #2\par}\endgroup\par}
+\newcount\vnthpt@answerpart
+\NewDocumentCommand\printanswertext{m}{\par\begingroup
+ \edef\vnthpt@ae{#1}\vnthpt@answerpart=0\relax
+ \@whilenum\vnthpt@answerpart<\numexpr\vnthptexammeta{#1}{nparts}+1\relax\do{%
+  \edef\vnthpt@ap{\the\vnthpt@answerpart}%
+  \ifnum\vnthptnkeys{#1}{\vnthpt@ap}>0
+   \par{\vnthpt@fontlabel Phần \vnthptpartmeta{#1}{\vnthpt@ap}{symbol}\par}%
+   \vnthptforeachkey{#1}{\vnthpt@ap}{\vnthpt@answertextitem}%
+  \fi\advance\vnthpt@answerpart by1}\endgroup\par}
+\newcommand\vnthpt@answertextitem[1]{\par\noindent\vnthpt@navtarget{vnthpt.key.\vnthpt@ae.\vnthpt@ap.#1}
+ \hyperlink{question.P.\vnthpt@ae.\vnthpt@ap.#1}{Câu #1}:\enspace
+ \edef\vnthpt@ak{\vnthptgetkey{\vnthpt@ae}{\vnthpt@ap}{#1}}%
+ \IfStrEq{\vnthptpartmeta{\vnthpt@ae}{\vnthpt@ap}{type}}{tfq}{\vnthptformattf{\vnthpt@ak}}{\vnthpt@ak}\par}
+\newcommand\vnthpt@readablekeys[1]{\ifvnthpt@accessible\printanswertext{#1}\else\vnthptprintkeys{#1}\fi}
+\newcommand\vnthpt@graphicbegin{\vnthpt@artifactbegin}
+\newcommand\vnthpt@graphicend{\vnthpt@artifactend}
+% Adapter for an existing unbreakable graphic, preserving its visible geometry.
+\NewDocumentCommand\VNGraphic{m +m}{\leavevmode\mbox{%
+ \ifXeTeX\ifdefined\XeTeXgenerateactualtext\XeTeXgenerateactualtext=0\relax\fi\fi
+ \BeginAccSupp{method=pdfstringdef,unicode,Alt={\detokenize{#1}},ActualText={\detokenize{#1}}}#2\EndAccSupp{}}}
+
+
+\endinput

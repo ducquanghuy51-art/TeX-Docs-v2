@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[twoside]{stewartvn}
+\geometry{top=2.4cm,bottom=13cm}
+\begin{document}
+\stsection{1.1}{Adaptive solution layouts}
+\begin{stexample}{Adaptive layout test}
+\begin{stsolution}
+\stexplain{x=1}{ShortReasonMarker. A short explanation.}
+\stexplain{x_1+x_2+x_3+x_4+x_5+x_6+x_7+x_8+x_9+x_{10}+x_{11}+x_{12}=78}{WideFormulaReasonMarker. This explanation belongs below the formula.}
+\sttwocolsol[Short analysis]{ShortWorkingMarker. A short calculation.}{ShortAnalysisMarker. Brief analysis.}
+\sttwocolsol[Long analysis]{LongWorkingMarker. The working is presented first.}{AnalysisParagraph1. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph2. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph3. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph4. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph5. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph6. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph7. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph8. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph9. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph10. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph11. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph12. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph13. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph14. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph15. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph16. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph17. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph18. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par
+AnalysisParagraph19. A longer explanation of the mathematical reasoning, including the assumptions and how to check the resulting answer.\par}
+\sttwocolsol[Manual title][layout=stacked]{ManualWorkingMarker.}{ManualAnalysisMarker.}
+\sttwocolsol[Forced columns][layout=columns]{ForcedWorkMarker.}{ForcedAnalysisMarker.}
+\sttwocolsol[Wide working]{\[x_1+x_2+x_3+x_4+x_5+x_6+x_7+x_8+x_9+x_{10}+x_{11}+x_{12}=78\]}{WideWorkingReasonMarker.}
+\sttwocolsol[Numbered calculation]{%
+\begin{equation}\label{eqadaptive}u=1\end{equation}}{NumberedReasonMarker.}
+\begin{equation}\label{eqnext}v=2\end{equation}
+\end{stsolution}
+\end{stexample}
+\end{document}

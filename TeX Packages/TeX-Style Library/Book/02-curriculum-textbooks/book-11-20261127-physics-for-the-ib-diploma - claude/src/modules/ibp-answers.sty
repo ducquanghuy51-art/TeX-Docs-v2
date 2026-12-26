@@ -1,0 +1,171 @@
+% ibp-answers.sty -- CMP-43..48: dap an (PAGE-06 ba cot, PAGE-07 hai cot).
+% Dung BEN TRONG ibBackColumns. Nhan la TUONG MINH (nguon bo so khong co dap an).
+%
+%   \ibanschapter[khoang truoc px]{1}{Ten chuong}
+%   \ibpaper{1}
+%   \ibkeygrid{B,B,C,A,C,...}          [per=5, start=1]
+%   \ans{so}{y}{noi dung}              (so, y co the rong)
+%   \ansi{so}{y}{y con}{noi dung}
+%   \anstwo[tab px]{so}{a}{noi dung}{c}{noi dung}
+%   \ansbullet{noi dung}               cham tron trong mot dap an (CMP-48)
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-answers}[2026-11-29 v0.1 IB Physics: answers]
+\RequirePackage{ibp-refmatter}
+
+% ---- nhip (px) ----
+\newcommand*\ib@ansgap{31}       % VR-45: giua muc / y
+\newcommand*\ib@anschlead{47}    % VR-46a
+% VR-46f: nguon dan cot tay (63..84). Ba cot (trang 548) dung 72; hai cot (dap an
+% bai thi, trang 561..563) phan lon la 82..84 -> 83. Hieu chinh tren chinh cac
+% trang nay
+\newcommand*\ib@anschbefore{72}
+\newcommand*\ib@anschbeforetwo{83}
+\newcommand*\ib@anspapertop{35}  % "Paper" o dau cot: baseline thap hon 8 px (tr. 562)
+\newcommand*\ib@anschfirst{44}   % VR-46b
+\newcommand*\ib@ansch@paper{58}  % VR-46c
+\newcommand*\ib@anspaperbefore{60} % VR-46d
+\newcommand*\ib@anspaperafter{44}  % VR-46e
+\newcommand*\ib@anschtop{41}     % chieu cao tieu de o dau cot (dinh chu ngang chu)
+
+% goc noi dung theo luoi: [so cot] -> A B C (px tu goc cot)
+\newcommand\ib@anstabs{%
+  \ifnum\ib@ncols=3 \def\ib@aA{36}\def\ib@aB{74}\def\ib@aC{111}%
+  \else \def\ib@aA{37}\def\ib@aB{75}\def\ib@aC{118}\fi}
+
+% trang thai: 0 sau mot muc, 1 sau tieu de chuong, 2 sau "Paper"
+% CF-26: canh so cau. right: mep phai so tai be rong hai chu so
+\newif\ifib@ansright
+\newcommand\ibansnumalign[1]{%
+  \def\ib@a{#1}\def\ib@b{right}%
+  \ifx\ib@a\ib@b\ib@ansrighttrue\else\ib@ansrightfalse\fi}
+\newcommand*\ib@ansnumw{25}      % hai chu so rong ~24 px
+% so rong hon khung (ba chu so) thi canh trai, khong loi ra ngoai mep cot
+\newsavebox\ib@ansnumbox
+\newcommand\ib@ansnum[1]{%
+  \sbox\ib@ansnumbox{#1}%
+  \ifib@ansright
+    \ifdim\wd\ib@ansnumbox<\ibpx{\ib@ansnumw}%
+      \rlap{\hbox to\ibpx{\ib@ansnumw}{\hss\usebox\ib@ansnumbox}}%
+    \else\rlap{\usebox\ib@ansnumbox}\fi
+  \else\rlap{\usebox\ib@ansnumbox}\fi}
+\def\ib@ansstate{0}
+\newcommand\ib@ansnext{% khoang truoc dong ke tiep theo trang thai
+  \ifcase\ib@ansstate\relax \ib@bline{\ib@ansgap}%
+  \or \ib@bline{\ib@anschfirst}%
+  \or \ib@bline{\ib@anspaperafter}\fi
+  \gdef\ib@ansstate{0}}
+
+% CMP-43
+\NewDocumentCommand\ibanschapter{O{} m +m}{%
+  \par\penalty-300
+  \def\ib@chb{#1}%
+  \ifx\ib@chb\@empty
+    \ifnum\ib@ncols=3 \let\ib@chb\ib@anschbefore
+    \else\let\ib@chb\ib@anschbeforetwo\fi
+  \fi
+  % leading cua tieu de phai dat TRUOC \ib@bline: khoang truoc tinh theo no
+  % THU TU BAT BUOC: khoang cach -> \noindent -> lenh mau. Whatsit mau nam giua
+  % \nobreak va khoang cach se tao diem ngat, bo tieu de o day cot
+  {\ib@setlead{\ib@anschlead}\ib@bline{\ib@chb}\noindent\ibType{ANS-CH}%
+   \ib@setlead{\ib@anschlead}%
+   % o dau cot, cot chong cao nay dat baseline thap hon dong chu 14 px
+   \vrule width\z@ height\ibpx{\ib@anschtop}depth\z@ #2 #3\par}%
+  \nobreak\gdef\ib@ansstate{1}}
+% CMP-44
+\NewDocumentCommand\ibpaper{O{} m}{%
+  \par\penalty-200
+  {\ib@setlead{\ib@anschlead}%
+   \ifnum\ib@ansstate=1 \ib@bline{\ib@ansch@paper}%
+   \else \ib@bline{\ib@anspaperbefore}\fi
+   \noindent\ibType{ANS-PAPER}\ib@setlead{\ib@anschlead}%
+   \vrule width\z@ height\ibpx{\ib@anspapertop}depth\z@ Paper #2\par}%
+  \nobreak\gdef\ib@ansstate{2}}
+
+% \ib@ansprep KHONG doi mau (dung truoc khoang cach); \ib@ansfont dung sau
+% \noindent
+\newcommand\ib@ansprep{\ib@setlead{\ib@reflead}\ib@anstabs}
+\newcommand\ib@ansfont{\ibType{ANS-BODY}\ib@setlead{\ib@reflead}}
+% \ib@ansbox{x}{noi dung}: dat noi dung tai goc x (px) tinh tu goc cot
+\newcommand\ib@anslab[2]{\rlap{\kern\ibpx{#1}#2}}
+
+% #1 so, #2 y, #3 y con, #4 noi dung
+\long\def\ib@ansentry#1#2#3#4{%
+  \ib@ansprep\ib@ansnext
+  \def\ib@p{#2}\def\ib@r{#3}%
+  \ifx\ib@r\@empty
+    \ifx\ib@p\@empty\edef\ib@hang{\ib@aA}\else\edef\ib@hang{\ib@aB}\fi
+  \else\edef\ib@hang{\ib@aC}\fi
+  \def\ib@runin{0}%
+  \ifx\ib@r\@empty\ifx\ib@p\@empty\else
+    % nhan y dai ("a, c"): noi dung chay lien sau nhan, dong noi ve goc A
+    \setbox\z@=\hbox{#2}%
+    \ifdim\wd\z@>\dimexpr\ibpx{\ib@aB}-\ibpx{\ib@aA}-\ibpx{8}\relax
+      \def\ib@runin{1}\edef\ib@hang{\ib@aA}\fi
+  \fi\fi
+  {\hangindent=\ibpx{\ib@hang}\hangafter=1
+   \noindent\ib@ansfont\ib@ansnum{#1}%
+   \if1\ib@runin
+     \kern\ibpx{\ib@aA}#2\hskip\ibpx{18}%
+   \else
+     \ifx\ib@r\@empty
+       \ifx\ib@p\@empty\else\ib@anslab{\ib@aA}{#2}\fi
+     \else
+       \ib@anslab{\ib@aA}{#2}\ib@anslab{\ib@aB}{#3}%
+     \fi
+     \kern\ibpx{\ib@hang}%
+   \fi
+   #4\par}}
+\newcommand\ans[3]{\ib@ansentry{#1}{#2}{}{#3}}
+\newcommand\ansi[4]{\ib@ansentry{#1}{#2}{#3}{#4}}
+% dong rieng trong mot dap an, tai goc cua cap #1 (A, B, C)
+\newcommand\ansline[2][B]{%
+  \par{\ib@ansprep\leftskip=\ibpx{\csname ib@a#1\endcsname}%
+    \noindent\ib@ansfont#2\par}}
+% CMP-48, do tren trang 562: cham dat tai goc cap y, chu va dong noi thut treo
+% 23 px sau cham. \ansdot dung o DAU noi dung cua \ans (cham cung dong so cau);
+% \ansbullet la mot y liet ke rieng, cach y truoc nhu mot muc
+\newcommand*\ib@ansdotw{23}
+\newcommand\ib@ansdotbox{\hbox to\ibpx{\ib@ansdotw}{\textbullet\hss}}
+\newcommand\ansdot{%
+  \hangindent=\ibpx{\fpeval{\ib@aB+\ib@ansdotw}}\ib@ansdotbox\ignorespaces}
+\newcommand\ansbullet[2][B]{%
+  \ib@ansprep\ib@ansnext
+  {\leftskip=\ibpx{\csname ib@a#1\endcsname}%
+   \hangindent=\ibpx{\ib@ansdotw}\hangafter=1
+   \noindent\ib@ansfont\ib@ansdotbox#2\par}}
+% CMP-47
+\NewDocumentCommand\anstwo{O{200} m m +m m +m}{%
+  \ib@ansprep\ib@ansnext
+  {\noindent\ib@ansfont\ib@anslab{0}{#2}\ib@anslab{\ib@aA}{#3}%
+   \ib@anslab{\ib@aB}{#4}%
+   \ib@anslab{#1}{#5}\kern\ibpx{\fpeval{#1+\ib@aA}}#6\par}}
+
+% CMP-45: so tai 0, 100, 199, 299, 394; chu cai cach so 35 px (+8 neu so 2 chu so)
+\def\ib@keyx#1{\ifcase#1 0\or 100\or 199\or 299\or 394\else
+  \fpeval{394+(#1-4)*98}\fi}
+\define@key{ibkey}{per}{\def\ib@keyper{#1}}
+\define@key{ibkey}{start}{\def\ib@keystart{#1}}
+\newcount\ib@keyn \newcount\ib@keyc
+\NewDocumentCommand\ibkeygrid{O{} m}{%
+  \par\begingroup
+  \def\ib@keyper{5}\def\ib@keystart{1}\setkeys{ibkey}{#1}%
+  \ib@ansprep
+  \ib@keyn=\ib@keystart\relax \ib@keyc=\z@
+  \def\ib@row{}%
+  \@for\ib@letter:=#2\do{%
+    \edef\ib@cell{\noexpand\ib@keycell{\the\ib@keyc}{\the\ib@keyn}{\ib@letter}}%
+    \expandafter\g@addto@macro\expandafter\ib@row\expandafter{\ib@cell}%
+    \advance\ib@keyn\@ne \advance\ib@keyc\@ne
+    \ifnum\ib@keyc=\ib@keyper\relax
+      \ib@keyflush
+    \fi}%
+  \ifnum\ib@keyc>\z@ \ib@keyflush \fi
+  \endgroup}
+\newcommand\ib@keyflush{%
+  \ib@ansnext
+  {\noindent\ib@ansfont\ib@row\hfil\par}%
+  \gdef\ib@row{}\global\ib@keyc=\z@}
+\newcommand\ib@keycell[3]{%
+  \ib@anslab{\ib@keyx{#1}}{#2}%
+  \ib@anslab{\fpeval{\ib@keyx{#1}+35\ifnum#2>9 +8\fi}}{#3}}
+\endinput

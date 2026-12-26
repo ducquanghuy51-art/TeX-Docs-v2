@@ -1,0 +1,116 @@
+%% test-fix01-lines-anchor.tex -- two defects found while writing the first example:
+%%  A. in a paragraph with a special shape (\parshape, \hangindent) a line could be broken
+%%     long before it was full: history card, parts cells, panel chapter lines;
+%%  B. \calloutanchor written at the start of a paragraph marked the space above it.
+%% All text is made up. A fixed seed gives the same made-up sentences on every run.
+\documentclass{igcsebook}
+\ExplSyntaxOn
+\sys_gset_rand_seed:n { 20261128 }
+\seq_new:N \g_test_words_seq
+\seq_gset_from_clist:Nn \g_test_words_seq
+  { a , of , the , in , he , it , so , and , was , born , one , two , number , prime , factor ,
+    distance , between , shadows , measured , remembered , Alexandria , mathematics , geography ,
+    astronomy , probability , horizon , mountain , published , starting , calculated }
+%% \testwords{n}: n words picked by the fixed seed
+\NewExpandableDocumentCommand \testwords { m }
+  { \prg_replicate:nn {#1} { \seq_rand_item:N \g_test_words_seq \c_space_tl } }
+\ExplSyntaxOff
+\newcommand\cardtext{%
+  Eratosthenes was born in Cyrene, in North Africa, in about 276\,BCE. He became the head
+  of the great library at Alexandria, and he wrote about geography, poetry and mathematics.
+
+  He also estimated the distance round the Earth. He used the angle of the noon shadows in
+  two cities and the distance between them.
+
+  Andrey Kolmogorov was born in Russia in 1903. He became one of the most widely read
+  mathematicians of his century, with work that reached from probability to moving fluids.
+
+  \testwords{34}
+
+  \testwords{41}
+
+  \testwords{27}}
+
+\newcommand\filler{\par a line between the cases.\par a second line between them.\par}
+
+\begin{document}
+\mainmatter
+% ------------------------------------------------------------ A1: history cards
+\begin{topicopener}{Cards}
+  \panelchapter[One]{E1.1}
+  \begin{historycard}[bottom=645bp]{A card with a picture}
+    \portrait{assets/portrait.png}{a picture\\(of nobody)}
+    \cardtext
+  \end{historycard}
+\end{topicopener}
+\begin{topicopener}{More cards}
+  \panelchapter[Two]{E2.1}
+  \begin{historycard}[bottom=645bp]{Another card}
+    \portrait[width=101bp, height=127bp, right=5.58bp, top=7.52bp]{assets/portrait.png}
+      {a picture\\(of nobody)}
+    \testwords{29}
+
+    \testwords{38}
+
+    \testwords{33}
+
+    \testwords{45}
+
+    \testwords{31}
+
+    \testwords{26}
+  \end{historycard}
+\end{topicopener}
+% ------------------------------------------------------------ A2: panel chapter lines
+\begin{topicopener}[width=342.19bp]{Panel}
+  \panelchapter[Numbers, the way we name them and the sets that numbers of each kind belong to]{E3.1}
+  \panelchapter[A study of lines, angles, shapes and the many ways in which they can be measured]{E3.2, E3.3}
+  \panelchapter[Probability of single events and of events that follow one after another]{E3.4}
+  \panelchapter[Powers and roots and how to write very large and very small numbers]{E3.5}
+  \panelchapter[Gathering, showing and reading data from tables, charts and from diagrams]{E3.6}
+\end{topicopener}
+% ------------------------------------------------------------ A3: parts cells
+\chapter{Cells}
+\begin{exercise}
+  \question cq-1 Cells of two columns.
+  \begin{parts}{2}
+    \task \testwords{16} \task \testwords{19} \task \testwords{14} \task \testwords{23}
+    \task \testwords{12} \task \testwords{21} \task \testwords{17} \task \testwords{25}
+  \end{parts}
+  \question cq-2 Cells of three columns.
+  \begin{parts}{3}
+    \task \testwords{11} \task \testwords{13} \task \testwords{9}
+    \task \testwords{15} \task \testwords{10} \task \testwords{12}
+  \end{parts}
+\end{exercise}
+% ------------------------------------------------------------ B: anchors at the start of text
+\clearpage
+\section{Anchors}
+ba-0 a paragraph before the first anchor.
+
+\calloutanchor{ba}ba-1 the anchor stands before the first word of this paragraph, written while
+TeX is still between two paragraphs.\callout[to=ba]{xa one}
+
+\filler
+
+bb-0 another paragraph.
+
+\calloutanchor{bb}%
+bb-1 the anchor is on a line of its own in the source.\callout[to=bb]{xb two}
+
+\filler
+
+\begin{workedexample}
+\calloutanchor{bc}bc-1 the anchor opens a worked example.\callout[to=bc]{xc three}
+\end{workedexample}
+
+\filler
+
+\calloutanchor{bd}
+\callout[to=bd]{xd four}
+bd-1 here both the anchor and the callout stand before the paragraph.
+
+\filler
+
+be-1 an anchor inside a line \calloutanchor{be}still works as before.\callout[to=be]{xe five}
+\end{document}

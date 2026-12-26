@@ -1,0 +1,49 @@
+{
+  "source": "design/design_09 (CHECKPOINT v6), tables 1.4 and 1.5",
+  "calibration_tolerance_percent": 1.0,
+  "calibration": {
+    "ch-contents": 106.51, "ch-index": 63.07, "ch-number": 265.60, "ttitle": 124.97, "sec": 220.20,
+    "idxletter": 54.01, "idxentry": 97.72, "tlabel": 49.32, "clabel": 54.48, "op-topic": 126.83,
+    "op-coord": 344.62, "op-contents": 73.06, "satitle": 140.13, "runhead": 50.20, "rhv": 116.63,
+    "wetitle": 112.40, "exlabel": 59.35, "ctitle-a": 204.62, "ctitle-b": 164.25, "body-a": 194.88,
+    "body-b": 205.34, "sylbody": 148.98, "hisbody": 113.56
+  },
+  "calibration_known_failures": {
+    "ch-index": "one factor per role; the two long strings of the role are within 0.4 percent",
+    "op-topic": "two strings of the role pull in opposite directions",
+    "op-coord": "two strings of the role pull in opposite directions"
+  },
+  "calibration_known_failure_ceiling_percent": 4.5,
+  "word_space_em": { "space-off": [0.296, 11], "space-body": [0.25, 10] },
+  "word_space_tolerance_bp": 0.05,
+  "dots": {
+    "str01": { "count": 106, "pitch": 3.981, "colour": [0.434, 0.441, 0.438], "width": 2 },
+    "str02": { "count": 41, "pitch": 7.911, "colour": [0, 0, 0], "width": 4 },
+    "str03": { "count": 207, "pitch": 1.995, "colour": [0.933, 0.387, 0], "width": 1 },
+    "str05": { "count": 72, "pitch": 7.986, "colour": [0, 0.544, 0.82], "width": 4 },
+    "str12": { "count": 137, "pitch": 3.992, "colour": [0.434, 0.441, 0.438], "width": 2 },
+    "cell": { "count": 8, "pitch": 2.062, "colour": [0, 0.63, 0.897], "width": 1 }
+  },
+  "dot_pitch_tolerance": 0.002,
+  "geometry_tolerance_bp": 0.3,
+  "panel_vertices": [[0, 10], [342.19, 10], [342.19, 359.683], [319.512, 382.36], [0, 382.36]],
+  "shadows": {
+    "panel": { "right": 240, "bottom": 140, "probe_x": 140, "probe_y": 90, "dx": 5.7, "dy": 5.65, "opacity": 0.40, "blur": 6.72 },
+    "card": { "right": 240, "bottom": 300, "probe_x": 140, "probe_y": 250, "dx": 1.9, "dy": 2.2, "opacity": 0.46, "blur": 6.72 },
+    "chap": { "right": 240, "bottom": 460, "probe_x": 140, "probe_y": 410, "dx": 4.0, "dy": 4.0, "opacity": 0.40, "blur": 6.72 },
+    "idx-verso": { "right": 140, "bottom": 570, "probe_x": 90, "probe_y": 545, "dx": 1.4, "dy": 1.4, "opacity": 0.40, "blur": 2.16 },
+    "idx-recto": { "right": 300, "bottom": 570, "probe_x": 250, "probe_y": 545, "dx": -1.4, "dy": 1.4, "opacity": 0.40, "blur": 2.16 }
+  },
+  "shadow_blur_tolerance_bp": 1.0,
+  "shadow_edge_tolerance_bp": 0.5,
+  "gradient": {
+    "x0": 20, "x1": 327, "y": 20.5,
+    "stops": ["E7000E", "E82511", "EA3E15", "EC511A", "EE6320", "F07729", "F28731", "F5963A", "F7A544", "F9B550", "FCC45A"],
+    "channel_tolerance": 4,
+    "ring_probe_y": 57, "ring_left_x": 14, "ring_right_x": 333, "hole_probe": [170, 100]
+  },
+  "log_allow": [
+    "unicode-math Warning: I'm going to overwrite the following commands",
+    "unicode-math Warning: Using \\\\overbracket and \\\\underbracket from"
+  ]
+}

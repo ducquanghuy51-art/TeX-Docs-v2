@@ -1,0 +1,12 @@
+%! expect-warning: cannot be changed
+\documentclass[11pt,a4paper]{article}
+\usepackage{vnolympiad}
+\olympsetup{mode=hintsonly, theme=aops}
+\begin{document}
+\olympsection{Cài đặt sau khi nạp}
+\olympexercises
+\begin{olympex}[level=1] Đề. \olymphint{Gợi ý hiển thị.} \olympsol{Lời giải bị ẩn (hintsonly).} \end{olympex}
+\olympsetup{mode=full}
+\begin{olympex}[level=1] Đề hai. \olympsol{Lời giải hiện (mode=full).} \end{olympex}
+\printolympguide
+\end{document}

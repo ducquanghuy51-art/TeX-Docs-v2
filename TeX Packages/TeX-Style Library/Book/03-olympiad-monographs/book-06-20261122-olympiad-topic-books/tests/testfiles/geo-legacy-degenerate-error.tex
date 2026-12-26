@@ -1,0 +1,10 @@
+%! expect-error: Degenerate construction
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo]{vnolympiad}
+\begin{document}
+\olympsection{Macro cũ với ba điểm thẳng hàng: lỗi}
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);\coordinate (B) at (1,1);\coordinate (C) at (3,3);
+  \olympcircumcenter{O}{A}{B}{C}
+\end{tikzpicture}
+\end{document}

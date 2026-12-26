@@ -1,0 +1,35 @@
+\documentclass{article}
+\providecommand\CornellLayoutOptions{paper=a4}
+\edef\LoadCornell{\noexpand\usepackage[\CornellLayoutOptions,total-chapters=3]{cornellnote}}
+\LoadCornell
+% Exercise preamble changes separately from loading package options.
+\ifdefined\CornellLayoutOverride
+  \expandafter\CornellSetup\expandafter{\CornellLayoutOverride}
+\fi
+\begin{document}
+\CornellCover{style=blueprint,title={Bìa thử bố cục},subject={Hình học}}
+\CornellIndexPage{Mục lục đa khổ}{Cornell Note}
+\begin{CornellIndexTable}
+  \CornellIndexRow{GT-01}{Tiêu đề chuyên đề dài để kiểm tra xuống dòng ở cột mục lục trên các khổ giấy}{4}
+  \CornellIndexRow{CS-01}{Bảng tra cứu nhanh}{6}
+\end{CornellIndexTable}
+\CornellChapterDivider{number=1,short-title={Hình học},title={Đường thẳng và mặt phẳng},topics={Véc-tơ,Đường thẳng},goals={Vẽ hình,Chứng minh}}
+\CornellHeader{Hình học}{Cột Cue và phần ghi chép}
+\noindent\CornellCueTag{First cue}First notes page.\par
+\newpage
+\noindent\CornellCueQuestion{Second cue}Second notes page.\par
+\CornellGraphSketchPad[width=14cm,height=3cm]
+\begin{CornellCheatSheet}[cols=3,title={Tra cứu nhanh},card=01]
+  \begin{CornellCSBlock}{01}{Hình học}
+    \CornellCSVisualPair{\CornellCSCubicCurve{+}{+}}{Đồ thị minh họa.}
+    \CornellCSItem{Công thức}{x^2+y^2=r^2}
+  \end{CornellCSBlock}
+\end{CornellCheatSheet}
+\begin{CornellQuickCheck}[cols=2,title={Kiểm tra nhanh}]
+  \CornellQCChoice{Chọn đáp án.}{Một}{Hai}{Ba}{Bốn}[A]
+  \CornellQCSetNumber{7}
+  \CornellQCShortAnswer{Nhập số.}[2]
+\end{CornellQuickCheck}
+\CornellPrintAnswerKey[cols=1]
+\end{document}
+

@@ -1,0 +1,10 @@
+% Ca âm tính: cột mục lục quá dài và tiêu đề lớn quá rộng PHẢI sinh cảnh báo của class.
+\documentclass{mcs}
+\newcount\n
+\begin{document}
+\mcsHero{An extremely long heading that cannot fit}
+\mcsTocPage[205]{%
+  \n=0
+  \loop \mcsTocBack{HHH}{1}\advance\n1 \ifnum\n<60 \repeat
+}{\mcsTocBack{HHH}{2}}
+\end{document}

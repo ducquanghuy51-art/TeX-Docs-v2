@@ -1,0 +1,53 @@
+\documentclass{article}
+\usepackage[
+  grid=squared, mode=teacher, header=true, summary=false, tabs=false,
+  total-chapters=8, active-chapter=2, tab-label={Chương hai},
+  datelabel={Ngày}, pagelabel={Trang số}, level1={Ôn lại}, level2={Hiểu}, level3={Vững},
+  kicker={Toán, khoa học}, summarytitle={Ghi nhớ}, handwritinglabel={Viết tay},
+  indexkicker={MỤC LỤC}, namelabel={Họ tên}, schoollabel={Lớp}, goallabel={Mục tiêu},
+  flashlabel={Ôn tập}, fontsetup=auto, shortnames=false
+]{cornellnote}
+\ExplSyntaxOn
+\cs_new_protected:Npn \__cornell_test_option:nn #1#2
+  {
+    \str_if_eq:eeF {#1} {#2}
+      { \PackageError{cornellnote-test}{Unexpected~option~value:~#1}{} }
+  }
+\__cornell_test_option:nn { \g__cornell_grid_str } { squared }
+\__cornell_test_option:nn { \g__cornell_mode_str } { teacher }
+\__cornell_test_option:nn { \bool_if:NTF \g__cornell_tabs_bool {true}{false} } { false }
+\__cornell_test_option:nn { \int_use:N \g__cornell_total_chapters_int } { 8 }
+\__cornell_test_option:nn { \g__cornell_index_kicker_tl } { MỤC~LỤC }
+\__cornell_test_option:nn { \bool_if:NTF \g__cornell_showheader_bool {true}{false} } { true }
+\__cornell_test_option:nn { \bool_if:NTF \g__cornell_showsummary_bool {true}{false} } { false }
+\__cornell_test_option:nn { \int_use:N \g__cornell_active_chapter_int } { 2 }
+\__cornell_test_option:nn { \g__cornell_tab_label_tl } { Chương~hai }
+\__cornell_test_option:nn { \g__cornell_date_label_tl } { Ngày }
+\__cornell_test_option:nn { \g__cornell_page_label_tl } { Trang~số }
+\__cornell_test_option:nn { \g__cornell_level_a_tl } { Ôn~lại }
+\__cornell_test_option:nn { \g__cornell_level_b_tl } { Hiểu }
+\__cornell_test_option:nn { \g__cornell_level_c_tl } { Vững }
+\__cornell_test_option:nn { \g__cornell_kicker_tl } { Toán,~khoa~học }
+\__cornell_test_option:nn { \g__cornell_summary_title_tl } { Ghi~nhớ }
+\__cornell_test_option:nn { \g__cornell_hw_label_tl } { Viết~tay }
+\__cornell_test_option:nn { \g__cornell_name_label_tl } { Họ~tên }
+\__cornell_test_option:nn { \g__cornell_school_label_tl } { Lớp }
+\__cornell_test_option:nn { \g__cornell_goal_label_tl } { Mục~tiêu }
+\__cornell_test_option:nn { \g__cornell_flash_label_tl } { Ôn~tập }
+\__cornell_test_option:nn { \g__cornell_fontsetup_str } { auto }
+\__cornell_test_option:nn { \bool_if:NTF \g__cornell_shortnames_bool {true}{false} } { false }
+\ExplSyntaxOff
+\CornellSetup{header=false, shortnames=true, flashlabel={Thẻ, nhớ}}
+\ExplSyntaxOn
+\__cornell_test_option:nn { \bool_if:NTF \g__cornell_showheader_bool {true}{false} } { false }
+\__cornell_test_option:nn { \bool_if:NTF \g__cornell_shortnames_bool {true}{false} } { true }
+\__cornell_test_option:nn { \g__cornell_flash_label_tl } { Thẻ,~nhớ }
+\ExplSyntaxOff
+\begin{document}
+\CornellIndexPage{Mục lục}{Kiểm thử tùy chọn gói}
+\begin{CornellIndexTable}
+  \IndexRow{01}{Ghi chép}{2}
+\end{CornellIndexTable}
+\CornellHeader{Toán}{Kiểm thử lưới ô vuông}
+Nội dung ghi chép.
+\end{document}

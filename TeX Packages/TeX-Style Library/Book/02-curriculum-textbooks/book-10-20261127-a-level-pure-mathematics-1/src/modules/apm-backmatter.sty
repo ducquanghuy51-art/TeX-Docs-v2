@@ -1,0 +1,22 @@
+% apm-backmatter.sty -- khung hậu truyện và trang tiền truyện rỗng (M7a, ADR-19).
+% Mẫu không có trang Answers, Glossary, Index... nên KHÔNG dựng bố cục cho chúng
+% (WL-14', WL-24'', WL-27). Chỉ có khung để tác giả điền sau.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apm-backmatter}[2026/11/27 v0.2 APM back matter stubs (M7)]
+
+% \frontmatter / \mainmatter / \backmatter: định nghĩa ở apm-page (GR-21).
+% Trong hậu truyện, mục không đánh số.
+\newcounter{apm@secnumdepth}
+\AddToHook{cmd/backmatter/after}{%
+  \setcounter{apm@secnumdepth}{\value{secnumdepth}}%
+  \setcounter{secnumdepth}{-1}}
+\AddToHook{cmd/mainmatter/after}{\setcounter{secnumdepth}{1}}
+
+% \apmstubpage[trang giả]{Tên}: một trang rỗng có running head, có mục lục.
+\NewDocumentCommand\apmstubpage{m}{%
+  \clearpage
+  \gdef\apm@runninghead{#1}%
+  \apmaddtoc{front}{#1}%
+  \null
+  \clearpage}
+\endinput

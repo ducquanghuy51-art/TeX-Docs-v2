@@ -1,0 +1,52 @@
+{
+  "_doc": "Anh xa gia tri literal -> token thiet ke (P2, ke hoach 02). tests/tokenize.py doc tep nay. Moi gia tri literal duoc thay bang \\smtk{<token>}{<gia tri cu>}: look=modern dung token, look=classic giu GIA TRI CU (dien mao v1.2 khong doi tung diem anh). rules: [{max: <=so, token}] theo thu tu; token=null: giu nguyen (ngoai le co chu y). Gia tri token (look modern) dat o vnsolmanual.sty muc 0e.",
+  "tokens": {
+    "R@s": "3pt", "R@m": "6pt",
+    "B@hair": "0.5pt", "B@base": "1pt", "B@strong": "1.5pt",
+    "S@1": "3pt", "S@2": "6pt", "S@3": "9pt", "S@4": "12pt",
+    "T@1": "6", "T@2": "12", "T@3": "20",
+    "F@caption": "7.5", "F@label": "8.5"
+  },
+  "categories": {
+    "radius": {
+      "regex": "(?<![\\w@])rounded corners=([\\d.]+)pt",
+      "repl": "rounded corners=\\smtk{{{token}}}{{{old}}}",
+      "rules": [{"max": 4.0, "token": "R@s"}, {"max": 7.0, "token": "R@m"}]
+    },
+    "arc": {
+      "regex": "(?<![\\w@])arc=([\\d.]+)pt",
+      "repl": "arc=\\smtk{{{token}}}{{{old}}}",
+      "rules": [{"max": 4.0, "token": "R@s"}, {"max": 5.0, "token": "R@m"}]
+    },
+    "boxrule": {
+      "regex": "boxrule=([\\d.]+)pt",
+      "repl": "boxrule=\\smtk{{{token}}}{{{old}}}",
+      "rules": [{"max": 0.0, "token": null}, {"max": 0.6, "token": "B@hair"}, {"max": 1.0, "token": "B@base"}, {"max": 1.6, "token": "B@strong"}, {"max": 99, "token": null}]
+    },
+    "pad_lr": {
+      "regex": "(?<![\\w@])((?:left|right)=)([\\d.]+)pt",
+      "repl": "{key}\\smtk{{{token}}}{{{old}}}",
+      "rules": [{"max": 7.9, "token": null}, {"max": 10.2, "token": "S@3"}, {"max": 12.0, "token": "S@4"}, {"max": 99, "token": null}]
+    },
+    "pad_tb_sp": {
+      "regex": "((?:top|bottom|toptitle|bottomtitle|before skip|after skip)=\\\\sm@sp\\{)([\\d.]+)pt\\}",
+      "repl": "{key}\\smtk{{{token}}}{{{old}}}}}",
+      "rules": [{"max": 1.0, "token": null}, {"max": 4.2, "token": "S@1"}, {"max": 7.4, "token": "S@2"}, {"max": 10.4, "token": "S@3"}, {"max": 13.0, "token": "S@4"}, {"max": 99, "token": null}]
+    },
+    "vspace": {
+      "regex": "(\\\\vspace\\{|\\\\vskip)([\\d.]+)pt",
+      "repl": "{key}\\smtk{{{token}}}{{{old}}}",
+      "rules": [{"max": 1.0, "token": null}, {"max": 4.2, "token": "S@1"}, {"max": 7.4, "token": "S@2"}, {"max": 10.4, "token": "S@3"}, {"max": 99, "token": null}]
+    },
+    "tint": {
+      "regex": "((?:colback|colbacktitle|fill)=sm\\w+!|\\\\colorbox\\{sm\\w+!|\\\\fill\\[sm\\w+!)(\\d+)(?![\\d!])",
+      "repl": "{key}\\smtk{{{token}}}{{{old}}}",
+      "rules": [{"max": 8, "token": "T@1"}, {"max": 13, "token": "T@2"}, {"max": 99, "token": "T@3"}]
+    },
+    "font": {
+      "regex": "(\\\\sm@fs\\{)([\\d.]+)\\}",
+      "repl": "{key}\\smtk{{{token}}}{{{old}}}}}",
+      "rules": [{"max": 8.0, "token": "F@caption"}, {"max": 9.0, "token": "F@label"}, {"max": 99, "token": null}]
+    }
+  }
+}

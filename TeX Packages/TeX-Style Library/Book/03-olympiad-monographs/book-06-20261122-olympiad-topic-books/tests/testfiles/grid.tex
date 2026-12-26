@@ -1,0 +1,15 @@
+\ifdefined\olopts\else\def\olopts{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[\olopts]{vnolympiad}
+\input{assert.tex}
+\begin{document}
+\olympsection{Lưới}
+\begin{tikzpicture}
+\olympgrid[chess,cell=6mm]{6}{6}{1/1/olCrimson!25/A,2/3/-/5,{3/4/-/{x,y}}}
+\olympbrick{1}{1}{1}{2}
+\end{tikzpicture}
+\hspace{1cm}
+\begin{tikzpicture}\olympgridmod[cell=7mm]{4}{4}{3}\end{tikzpicture}
+\hspace{1cm}
+\begin{tikzpicture}\olympngon{6}{1.2}{v}\draw[gedge] (v1)--(v3)--(v5)--cycle;\end{tikzpicture}
+\end{document}

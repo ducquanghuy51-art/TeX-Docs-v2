@@ -1,0 +1,64 @@
+% Hành vi các thành phần nội dung chương, dùng nội dung tự viết.
+% Kiểm tự động bằng tests/scripts/verify_chapter.py. Trang 1 lẻ (lề 84), trang 2 chẵn (lề 101).
+\documentclass{mcs}
+\begin{document}
+\mcsTheme{ch1}
+\mcsRunningChapter{3}{Sample}
+\setcounter{page}{9}\pagestyle{mcs-chapter}
+\mcsColumns{%
+  \mcsSection{HHH}                                   % baseline 116
+  HHH                                                % 146
+  \mcsAdjust{40}
+  \begin{mcsexercise}                                 % đỉnh khối: đo trên ảnh
+    \mcsq{HHH}                                        % đỉnh + 63
+    \begin{mcsparts}{51/85,267/298}
+      \mcsp{HHH}\mcsp{HHH}\mcsp{HHH}
+    \end{mcsparts}
+    \mcsq{HHH}
+    \mcsq[extend]{HHH}
+    \mcsq[challenge]{HHH}
+  \end{mcsexercise}
+}{%
+  \mcsSection{HHHH HHHH HHHH HHHH HHHH HHHH}          % hai dòng
+  HHH
+  \mcsAdjust{20}
+  \begin{mcsexercise}
+    \mcsq{}
+    \begin{mcsparts}[inline]{51/85}
+      \mcsp{HHH}\mcsp{HHH}
+    \end{mcsparts}
+  \end{mcsexercise}
+  \mcsAdjust{20}
+  \begin{mcsexample}
+    HHH
+    \mcsSolution
+    HHH
+  \end{mcsexample}
+  \mcsAdjust{20}
+  \begin{mcsdots}
+    \item HHH
+    \item HHH
+  \end{mcsdots}
+}
+\clearpage
+\mcsColumns{%
+  \begin{mcsexercise}[continued]                      % không tiêu đề, số câu tiếp tục
+    \mcsq{HHH}
+  \end{mcsexercise}
+  \mcsAdjust{20}
+  \begin{mcsexample} HHH \end{mcsexample}
+  \mcsAdjust{20}
+  \hbox{\mcsType{body}HHH \ng5 HHH \mcsBlank{} HHH $a + \ng 2 = \mcsBlank$}
+}{%
+  \begin{mcsdatatable}{Q[c,wd=100\mcsU]Q[c,wd=100\mcsU]}{29}
+    HH & HH \\ HH & HH
+  \end{mcsdatatable}
+}
+\mcsRunningChapter{4}{Sample}
+\setcounter{page}{11}
+\mcsColumns{%
+  \begin{mcsexercise}\mcsq{HHH}\end{mcsexercise}
+}{%
+  \begin{mcsexample} HHH \end{mcsexample}
+}
+\end{document}

@@ -1,0 +1,208 @@
+%% igm-toc.sty -- the table of contents (CMP-01..06, GEO-03, 04, RHY-01, MIC-04, 06,
+%% HR-05..07, GR-08, 17, ADR-24).
+%% The .toc records are those fixed by M3-B (see igm-chapter.sty); only their printing is
+%% defined here. All entries are collected first, then set page by page at measured
+%% baselines: nothing depends on TeX's page breaker.
+%% No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-toc}{2026-11-28}{0.1-m6a}{Contents}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-fonts}
+\RequirePackage{igm-layout}
+\RequirePackage{igm-furniture}
+\RequirePackage{igm-chapter}
+
+\msg_new:nnn { igm-toc } { long-entry }
+  { The~contents~entry~'#1'~takes~#2~lines.~No~entry~of~the~sample~turns~(ADR-24):~
+    unverified~layout. }
+\msg_new:nnn { igm-toc } { long-block }
+  { The~entries~of~one~topic~do~not~fit~on~one~page:~they~are~split~before~'#1'. }
+
+%% ================================================================ front and back entries
+%% \tocfront{title}{page}, \tocback{title}{page}. The page is printed as given (the sample
+%% numbers its front matter in roman figures); an empty page means the current page.
+\cs_new_protected:Npn \__igm_toc_matter:nnnn #1#2#3#4   %% type, title, page, colour
+  {
+    \tl_if_blank:nTF {#3}
+      { \cs_if_exist_use:N \phantomsection \IgmTocLine {#1} { } {#2} {#4} }
+      {
+        %% no percent sign here: the line passes through the .aux file, where it would
+        %% comment out the closing brace
+        \addtocontents { toc }
+          { \protect \contentsline {#1} { \protect \IgmTocText { } { \exp_not:n {#2} } {#4} }
+              {#3} { } }
+      }
+  }
+\NewDocumentCommand \tocfront { m m } { \__igm_toc_matter:nnnn { igmfront } {#1} {#2} { igmNeutral } }
+\NewDocumentCommand \tocback { m m } { \__igm_toc_matter:nnnn { igmback } {#1} {#2} { igmNeutral } }
+
+%% ================================================================ collecting the records
+\seq_new:N \g__igm_toc_seq
+\cs_new_protected:Npn \__igm_toc_keep:nnnn #1#2#3#4
+  { \seq_gput_right:Nn \g__igm_toc_seq { {#1} {#2} {#3} {#4} } }
+
+%% ================================================================ one entry, one box
+%% Each box has its reference point on the entry's first baseline, at L, and takes no room.
+\int_new:N \g__igm_toc_count_int        %% entries that are printed
+\tl_new:N \l__igm_te_label_tl
+\tl_new:N \l__igm_te_title_tl
+\tl_new:N \l__igm_te_colour_tl
+\tl_new:N \l__igm_te_type_tl
+\tl_new:N \l__igm_te_page_tl
+\tl_new:N \l__igm_te_dest_tl
+\tl_new:N \l__igm_te_accent_tl          %% colour of the topic whose block is running
+\bool_new:N \l__igm_te_found_bool
+\box_new:N \l__igm_te_number_box
+\box_new:N \l__igm_te_label_box
+\box_new:N \l__igm_te_title_box
+\box_new:N \l__igm_te_line_box
+\dim_new:N \l__igm_te_x_dim
+\dim_new:N \l__igm_te_extra_dim         %% from the first to the last baseline
+\dim_new:N \g__igm_te_lastdepth_dim
+\int_new:N \g__igm_te_lines_int
+
+%% with hyperref, the title and the page number lead to the entry
+\cs_new_protected:Npn \__igm_toc_link:n #1
+  {
+    \bool_lazy_and:nnTF
+      { \cs_if_exist_p:N \hyperlink } { ! \tl_if_empty_p:N \l__igm_te_dest_tl }
+      { \exp_args:NV \hyperlink \l__igm_te_dest_tl {#1} }
+      {#1}
+  }
+
+%% #1 role of the title, #2 role of the number, #3 role of the label
+\cs_new_protected:Npn \__igm_toc_set_line:nnn #1#2#3
+  {
+    \hbox_set:Nn \l__igm_te_number_box
+      { \IgmStyle {#2} \__igm_toc_link:n { \l__igm_te_page_tl } }
+    \vbox_set_top:Nn \l__igm_te_title_box
+      {
+        %% ADR-24: further lines hang at the column of the title; the number keeps its room
+        \dim_set:Nn \hsize
+          { \IgmDim { toc/page-right } - \l__igm_te_x_dim - \box_wd:N \l__igm_te_number_box
+            - \IgmDim { toc/num-gap } }
+        \IgmFont {#1}
+        \dim_set:Nn \baselineskip { \IgmDim { toc/lead } }
+        \skip_zero:N \leftskip \skip_zero:N \parskip \dim_zero:N \parindent
+        \skip_set:Nn \rightskip { \c_zero_dim plus 1fil }
+        \skip_set:Nn \parfillskip { \c_zero_dim plus 1fil }
+        \int_set:Nn \hyphenpenalty { \IgmNum { text/hyphen-penalty } }
+        \noindent \color { \IgmRoleColour {#1} }
+        \__igm_toc_link:n { \l__igm_te_title_tl } \par
+        \dim_gset:Nn \g__igm_te_lastdepth_dim { \prevdepth }
+        \int_gset:Nn \g__igm_te_lines_int { \prevgraf }
+      }
+    \dim_set:Nn \l__igm_te_extra_dim
+      { \box_dp:N \l__igm_te_title_box - \g__igm_te_lastdepth_dim }
+    \int_compare:nNnT { \g__igm_te_lines_int } > { 1 }
+      { \msg_warning:nnxx { igm-toc } { long-entry } { \tl_to_str:N \l__igm_te_title_tl }
+          { \int_use:N \g__igm_te_lines_int } }
+    \hbox_set:Nn \l__igm_te_line_box
+      {
+        \tl_if_empty:NF \l__igm_te_label_tl { \__igm_toc_label:n {#3} }
+        \hbox_overlap_right:n
+          { \skip_horizontal:N \l__igm_te_x_dim \box_use:N \l__igm_te_title_box }
+        \hbox_overlap_right:n
+          {
+            \skip_horizontal:n { \IgmDim { toc/page-right } - \box_wd:N \l__igm_te_number_box }
+            \box_move_down:nn { \l__igm_te_extra_dim } { \box_use:N \l__igm_te_number_box }
+          }
+      }
+  }
+%% the label: 'TOPIC n' ends at its column, the others start at the contents column
+\cs_new_protected:Npn \__igm_toc_label:n #1
+  {
+    \hbox_set:Nn \l__igm_te_label_box
+      { \IgmFont {#1} \color { \l__igm_te_colour_tl } \l__igm_te_label_tl }
+    \str_if_eq:VnTF \l__igm_te_type_tl { igmtopic }
+      {
+        \hbox_overlap_right:n
+          { \skip_horizontal:n { \IgmDim { toc/tlabel-right } - \box_wd:N \l__igm_te_label_box }
+            \box_use:N \l__igm_te_label_box }
+      }
+      {
+        \hbox_overlap_right:n
+          { \skip_horizontal:n { \IgmDim { toc/c-x } } \box_use:N \l__igm_te_label_box }
+      }
+  }
+
+\cs_new_protected:Npn \__igm_toc_prepare:nnnn #1#2#3#4    %% type, text, page, anchor
+  {
+    \bool_set_false:N \l__igm_te_found_bool
+    \clist_if_in:nnT { igmtopic , chapter , igminvestigation , igmfront , igmback } {#1}
+      {
+        \tl_set:Nn \l__igm_te_type_tl {#1}
+        \tl_set:Nn \l__igm_te_page_tl {#3}
+        \tl_set:Nn \l__igm_te_dest_tl {#4}
+        \tl_if_head_eq_meaning:nNT {#2} \IgmTocText { \__igm_toc_read:Nnnn #2 }
+      }
+    \bool_if:NT \l__igm_te_found_bool { \__igm_toc_make: }
+  }
+\cs_new_protected:Npn \__igm_toc_read:Nnnn #1#2#3#4
+  {
+    \bool_set_true:N \l__igm_te_found_bool
+    \tl_set:Nn \l__igm_te_label_tl {#2}
+    \tl_set:Nn \l__igm_te_title_tl {#3}
+    \tl_set:Nn \l__igm_te_colour_tl {#4}
+  }
+\cs_new_protected:Npn \__igm_toc_make:
+  {
+    %% chapter records carry the running colour 'igmTopic': here that is the colour of the
+    %% topic line above them
+    \str_if_eq:VnT \l__igm_te_type_tl { igmtopic }
+      { \tl_set_eq:NN \l__igm_te_accent_tl \l__igm_te_colour_tl }
+    \tl_if_empty:NF \l__igm_te_accent_tl
+      { \exp_args:NnV \colorlet { igmTopic } \l__igm_te_accent_tl }
+    \str_case:Vn \l__igm_te_type_tl
+      {
+        { igmtopic }
+          {
+            \tl_put_left:Nn \l__igm_te_label_tl { \c_igm_string_topic_tl \c_space_tl }
+            \dim_set:Nn \l__igm_te_x_dim { \IgmDim { toc/ttitle-x } }
+            \__igm_toc_build:nnn { toc-ttitle } { toc-ttitle } { toc-tlabel }
+          }
+        { chapter }
+          {
+            \tl_put_left:Nn \l__igm_te_label_tl { \c_igm_string_chapter_tl \c_space_tl }
+            \dim_set:Nn \l__igm_te_x_dim { \IgmDim { toc/ctitle-x } }
+            \__igm_toc_build:nnn { toc-ctitle } { toc-ctitle } { toc-clabel }
+          }
+        { igminvestigation }
+          {
+            \dim_set:Nn \l__igm_te_x_dim { \IgmDim { toc/ctitle-x } }
+            \__igm_toc_build:nnn { toc-ctitle } { toc-ctitle } { toc-clabel }
+          }
+        { igmfront }
+          {
+            \dim_set:Nn \l__igm_te_x_dim { \IgmDim { toc/c-x } }
+            \__igm_toc_build:nnn { toc-front } { toc-front } { toc-clabel }
+          }
+        { igmback }
+          {
+            %% HR-06: grey bold word, plain black number
+            \dim_set:Nn \l__igm_te_x_dim { \IgmDim { toc/c-x } }
+            \__igm_toc_build:nnn { toc-front } { toc-ctitle } { toc-clabel }
+          }
+      }
+  }
+\cs_new_protected:Npn \__igm_toc_build:nnn #1#2#3
+  {
+    \__igm_toc_set_line:nnn {#1} {#2} {#3}
+    \int_gincr:N \g__igm_toc_count_int
+    \__igm_toc_store:n { \int_use:N \g__igm_toc_count_int }
+  }
+\cs_new_protected:Npn \__igm_toc_store:n #1
+  {
+    \box_if_exist:cF { g__igm_toc_ #1 _box } { \box_new:c { g__igm_toc_ #1 _box } }
+    \box_set_wd:Nn \l__igm_te_line_box { \c_zero_dim }
+    \box_set_ht:Nn \l__igm_te_line_box { \c_zero_dim }
+    \box_set_dp:Nn \l__igm_te_line_box { \c_zero_dim }
+    \box_gset_eq:cN { g__igm_toc_ #1 _box } \l__igm_te_line_box
+    \tl_gclear_new:c { g__igm_toc_ #1 _type_tl }
+    \tl_gset_eq:cN { g__igm_toc_ #1 _type_tl } \l__igm_te_type_tl
+    \tl_gclear_new:c { g__igm_toc_ #1 _extra_tl }
+    \tl_gset:cx { g__igm_toc_ #1 _extra_tl } { \dim_use:N \l__igm_te_extra_dim }
+    \tl_gclear_new:c { g__igm_toc_ #1 _name_tl }
+    \tl_gset_eq:cN { g__igm_toc_ #1 _name_tl } \l__igm_te_title_tl
+  }
+
+\RequirePackage{igm-toc-page}

@@ -1,0 +1,92 @@
+{
+  "components": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "components.aux": "c5fd8901814a03c156ef6422becedb556c375585ab714c8dd3ec19cf071fc72e"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "components.aux": "2af6a5f18179db340ce19da2749ec42361a052ed2404e475395ff344eef6f13c"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 3,
+        "exit_code": 0,
+        "reference_hashes": {
+          "components.aux": "2af6a5f18179db340ce19da2749ec42361a052ed2404e475395ff344eef6f13c"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands"
+    ]
+  },
+  "pagination": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "pagination.aux": "dc4bb83485ae8a611f767fdd3f6fc2e96a18e0f2ca52033a44f7b46100df022c"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "pagination.aux": "8e31f27fbf2759f0305f2f331cdcee4572addf4bc4311a2a869fbcd0564ac695"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 3,
+        "exit_code": 0,
+        "reference_hashes": {
+          "pagination.aux": "8e31f27fbf2759f0305f2f331cdcee4572addf4bc4311a2a869fbcd0564ac695"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands"
+    ]
+  },
+  "input_sha256": {
+    "pearson-cp1.sty": "4a756b3e0f1b647f036c8c3ca76b057a9e365b4e3e2a8ae6829689ca0da1af3d",
+    "pearson-cp1.cls": "ff4eb0dd0522956c32ca46609c83035cf40ac29bd77a2065925c71e2d5954b4f",
+    "sample.tex": "32b7eef5e0bae80870d62804a6b073707537e7212f2e1f818a227ab94f5c3cdb",
+    "sample.pdf": "5d719e027911ffb0f747e272a820eb4a9c858c4a523991659d15a84a21b42896",
+    "modules/cp-badges.sty": "0d2cbe6bfb06b7e6d46702d6bde0ba8a69d0a7d82f9b23d441e90cb1a228a1c7",
+    "modules/cp-boxes.sty": "722cb336873154ce973c9a40963147d5a1a62a51c60e58c0960017f5e0af948c",
+    "modules/cp-chapter.sty": "69de68e7702ed502727d32f1bc3d076b3147c7e6ef410678fa89a44c1c2ac3ee",
+    "modules/cp-core.sty": "ae95172c8f2999552e6b661d3af2ee5dc39dabf5fd095dee75fe0f204f9ddf93",
+    "modules/cp-example.sty": "decb951fe3984aee68ff1091b82275f1b788581aa9105832e4380ae198760a82",
+    "modules/cp-exercise.sty": "9ae27fa57feccc9a60347cbf8aa35de9de3407b9ff83cfbfa35373e16c3578e0",
+    "modules/cp-pagestyle.sty": "1416d2e1df82d9c13bcb2fb80ec5c9cc745243f8f9f5b248c95301a1685aa9b7",
+    "modules/cp-review.sty": "6b8b67215b1d0f09f5eb13795edf87ae2aba7162bcf97fa6e9c6fecb36d3567f",
+    "tests/visual/components.tex": "d83f540e38b8bf03571ed1a24ab48a7df9a25e0896f40d2493be17170d355bc0",
+    "tests/visual/fixtures/sample-body.tex": "450747b37a61f0a96cd7cfe6d541e3cb04ce1adf39b2fa10903118c7444aaa99",
+    "tests/visual/fixtures/shared-content.tex": "e502844005fb3ad73e70bde9615dd629270d86453b4f6645f3c0c88f84d24a92",
+    "tests/visual/pagination.tex": "726f4f6a679f4189ff506646b91c814facb27a0168f74c21add5e4623f248130"
+  }
+}

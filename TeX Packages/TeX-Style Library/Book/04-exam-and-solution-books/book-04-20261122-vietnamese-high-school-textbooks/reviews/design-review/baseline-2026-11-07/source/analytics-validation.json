@@ -1,0 +1,85 @@
+{
+  "rounding_cases": [
+    {
+      "case": 41,
+      "tenths_percent": [
+        334,
+        333,
+        333,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 42,
+      "tenths_percent": [
+        0,
+        0,
+        0,
+        0,
+        1000
+      ]
+    },
+    {
+      "case": 43,
+      "tenths_percent": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 44,
+      "tenths_percent": [
+        167,
+        167,
+        333,
+        167,
+        166
+      ]
+    },
+    {
+      "case": 45,
+      "tenths_percent": [
+        990,
+        10,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 46,
+      "tenths_percent": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ]
+    },
+    {
+      "case": 47,
+      "tenths_percent": [
+        439,
+        347,
+        182,
+        21,
+        11
+      ]
+    },
+    {
+      "case": 48,
+      "tenths_percent": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ]
+    }
+  ],
+  "passed": true
+}

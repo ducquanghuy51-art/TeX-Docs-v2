@@ -1,0 +1,70 @@
+% Figure 1.13 - five constructions for the vector sum A + B + C (full text width, 174 mm).
+% plan-002 Step 6.2: vectors enlarged x1.4 (longest R = 33 mm of a 34.8 mm cell, ~94%); box height 44 -> 40 mm; labels 8.5pt.
+% Vectors (unit coords):  A=(12,0)  B=(4,8)  C=(2,7)  R=A+B+C=(18,15). Cell width = 174/5 = 34.8 mm.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \useasboundingbox (0,0) rectangle (174,40);
+  \node[labelsans, anchor=north west] at (0,40) {\PTSetSizeTikz\textbf{1.13} Several constructions for finding the vector sum $\vec{A}+\vec{B}+\vec{C}$};
+  \foreach \k in {1,2,3,4} { \draw[line width=0.5pt, draw=PTRuleLight] (\k*34.8,1) -- (\k*34.8,33); }
+  % ---------- (a) ----------
+  \node[labelsans] at (3.5,32) {\PTSetSizeTikz\textbf{(a)}};
+  \begin{scope}[shift={(4.0,7)}, scale=1.4]
+    \draw[vbase] (0,0) -- (12,0);
+    \draw[vbase] (0,0) -- (4,8);
+    \draw[vbase] (0,0) -- (2,7);
+    \node[labelsans, anchor=north] at (6,-0.8) {\PTSetSizeTikz $\vec A$};
+    \node[labelsans, anchor=west] at (4.4,7.2) {\PTSetSizeTikz $\vec B$};
+    \node[labelsans, anchor=south east] at (1.8,7.2) {\PTSetSizeTikz $\vec C$};
+  \end{scope}
+  % ---------- (b) ----------
+  \node[labelsans] at (38.3,32) {\PTSetSizeTikz\textbf{(b)}};
+  \begin{scope}[shift={(38.8,7)}, scale=1.4]
+    \draw[vbase] (0,0) -- (12,0);
+    \draw[vbase] (12,0) -- (16,8);
+    \draw[vaux] (0,0) -- (16,8);
+    \draw[vbase] (16,8) -- (18,15);
+    \draw[vres] (0,0) -- (18,15);
+    \node[labelsans, anchor=north] at (6,-0.8) {\PTSetSizeTikz $\vec A$};
+    \node[labelsans, anchor=south west, inner sep=0.5pt] at (11.3,6.8) {\PTSetSizeTikz $\vec D$};
+    \node[labelsans, anchor=west] at (14.4,3.6) {\PTSetSizeTikz $\vec B$};
+    \node[labelsans, anchor=west] at (17.6,11) {\PTSetSizeTikz $\vec C$};
+    \node[labelsans, anchor=south east] at (10.4,9) {\PTSetSizeTikz $\vec R$};
+  \end{scope}
+  % ---------- (c) ----------
+  \node[labelsans] at (73.1,32) {\PTSetSizeTikz\textbf{(c)}};
+  \begin{scope}[shift={(73.6,7)}, scale=1.4]
+    \draw[vbase] (0,0) -- (4,8);
+    \draw[vbase] (4,8) -- (6,15);
+    \draw[vaux] (0,0) -- (6,15);
+    \draw[vbase] (6,15) -- (18,15);
+    \draw[vres] (0,0) -- (18,15);
+    \node[labelsans, anchor=west, inner sep=0.5pt] at (3.7,6.2) {\PTSetSizeTikz $\vec B$};
+    \node[labelsans, anchor=east] at (3.8,12) {\PTSetSizeTikz $\vec E$};
+    \node[labelsans, anchor=west] at (5.6,11.6) {\PTSetSizeTikz $\vec C$};
+    \node[labelsans, anchor=south] at (12,15.5) {\PTSetSizeTikz $\vec A$};
+    \node[labelsans, anchor=north west] at (11,9) {\PTSetSizeTikz $\vec R$};
+  \end{scope}
+  % ---------- (d) ----------
+  \node[labelsans] at (107.9,32) {\PTSetSizeTikz\textbf{(d)}};
+  \begin{scope}[shift={(108.4,7)}, scale=1.4]
+    \draw[vbase] (0,0) -- (12,0);
+    \draw[vbase] (12,0) -- (16,8);
+    \draw[vbase] (16,8) -- (18,15);
+    \draw[vres] (0,0) -- (18,15);
+    \node[labelsans, anchor=north] at (6,-0.8) {\PTSetSizeTikz $\vec A$};
+    \node[labelsans, anchor=west] at (14.4,3.6) {\PTSetSizeTikz $\vec B$};
+    \node[labelsans, anchor=west] at (17.6,11) {\PTSetSizeTikz $\vec C$};
+    \node[labelsans, anchor=south east] at (10.4,9) {\PTSetSizeTikz $\vec R$};
+  \end{scope}
+  % ---------- (e) ----------
+  \node[labelsans] at (142.7,32) {\PTSetSizeTikz\textbf{(e)}};
+  \begin{scope}[shift={(143.2,7)}, scale=1.4]
+    \draw[vbase] (0,0) -- (2,7);
+    \draw[vbase] (2,7) -- (14,7);
+    \draw[vbase] (14,7) -- (18,15);
+    \draw[vres] (0,0) -- (18,15);
+    \node[labelsans, anchor=north] at (8,6.2) {\PTSetSizeTikz $\vec A$};
+    \node[labelsans, anchor=east] at (1,4) {\PTSetSizeTikz $\vec C$};
+    \node[labelsans, anchor=west] at (17,12) {\PTSetSizeTikz $\vec B$};
+    \node[labelsans, anchor=south east] at (12.4,10.4) {\PTSetSizeTikz $\vec R$};
+  \end{scope}
+\end{tikzpicture}%

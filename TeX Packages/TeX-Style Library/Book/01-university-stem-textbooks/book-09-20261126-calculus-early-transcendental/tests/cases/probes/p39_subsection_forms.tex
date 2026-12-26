@@ -1,0 +1,14 @@
+%% BUG-08, BUG-40: the three forms of subsection, references and contents
+\documentclass{calcet}
+\begin{document}
+\tableofcontents
+\mainmatter\chapter{Probe}\section{Alpha}
+\subsection[ShortOne]{LongOne heading}\label{s1}
+Body one.
+\subsection{PlainTwo heading}
+Body two.
+\subsection*{StarThree heading}
+Body three.
+\newpage
+REFLINE \ref{s1}; \nameref{s1}.
+\end{document}

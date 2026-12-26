@@ -1,0 +1,741 @@
+{
+  "cases": {
+    "main": {
+      "pages": 26,
+      "links_checked": 156,
+      "warnings": []
+    },
+    "print": {
+      "pages": 34,
+      "links_checked": 103,
+      "warnings": []
+    },
+    "reading": {
+      "pages": 25,
+      "links_checked": 156,
+      "warnings": []
+    },
+    "a4": {
+      "pages": 26,
+      "links_checked": 156,
+      "warnings": []
+    },
+    "print-a4": {
+      "pages": 32,
+      "links_checked": 103,
+      "warnings": []
+    },
+    "reading-a4": {
+      "pages": 25,
+      "links_checked": 156,
+      "warnings": []
+    },
+    "teacher": {
+      "pages": 30,
+      "links_checked": 172,
+      "warnings": []
+    },
+    "keyonly": {
+      "pages": 21,
+      "links_checked": 100,
+      "warnings": []
+    },
+    "accessibility-test": {
+      "pages": 4,
+      "links_checked": 21,
+      "warnings": []
+    },
+    "columns-test": {
+      "pages": 4,
+      "links_checked": 31,
+      "warnings": []
+    },
+    "semantic-test": {
+      "pages": 6,
+      "links_checked": 24,
+      "warnings": []
+    },
+    "pageflow-regression": {
+      "pages": 10,
+      "links_checked": 42,
+      "warnings": []
+    },
+    "column-transitions": {
+      "pages": 6,
+      "links_checked": 46,
+      "warnings": []
+    },
+    "column-transitions-flow": {
+      "pages": 6,
+      "links_checked": 46,
+      "warnings": []
+    },
+    "column-transitions-reading": {
+      "pages": 6,
+      "links_checked": 46,
+      "warnings": []
+    },
+    "column-transitions-inherit": {
+      "pages": 6,
+      "links_checked": 46,
+      "warnings": []
+    },
+    "compact": {
+      "pages": 26,
+      "links_checked": 156,
+      "warnings": []
+    },
+    "relaxed": {
+      "pages": 26,
+      "links_checked": 157,
+      "warnings": []
+    },
+    "spacing-proof": {
+      "pages": 3,
+      "links_checked": 12,
+      "warnings": []
+    },
+    "spacing-proof-compact": {
+      "pages": 3,
+      "links_checked": 12,
+      "warnings": []
+    },
+    "spacing-proof-relaxed": {
+      "pages": 3,
+      "links_checked": 12,
+      "warnings": []
+    },
+    "spacing-proof-unit5": {
+      "pages": 3,
+      "links_checked": 12,
+      "warnings": []
+    },
+    "spacing-proof-custom": {
+      "pages": 3,
+      "links_checked": 12,
+      "warnings": []
+    },
+    "support-proof": {
+      "pages": 3,
+      "links_checked": 0,
+      "warnings": []
+    },
+    "support-proof-softbadge": {
+      "pages": 3,
+      "links_checked": 0,
+      "warnings": []
+    },
+    "support-proof-crimson": {
+      "pages": 3,
+      "links_checked": 0,
+      "warnings": []
+    },
+    "support-proof-forest": {
+      "pages": 3,
+      "links_checked": 0,
+      "warnings": []
+    },
+    "support-proof-print": {
+      "pages": 3,
+      "links_checked": 0,
+      "warnings": []
+    },
+    "support-proof-print-softbadge": {
+      "pages": 3,
+      "links_checked": 0,
+      "warnings": []
+    },
+    "main-softbadge": {
+      "pages": 26,
+      "links_checked": 156,
+      "warnings": []
+    }
+  },
+  "checks": {
+    "main": {
+      "before_pages": 26,
+      "after_pages": 26,
+      "identical_page_indices": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        21,
+        22,
+        26
+      ],
+      "blank_pages": [],
+      "data_and_question_key_destinations_unchanged": true,
+      "full_width_argument_page": 19
+    },
+    "print": {
+      "before_pages": 34,
+      "after_pages": 34,
+      "identical_page_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        24,
+        25,
+        27,
+        28,
+        29,
+        33,
+        34
+      ],
+      "blank_pages": [
+        2,
+        8,
+        14,
+        18,
+        24,
+        28,
+        33
+      ],
+      "data_and_question_key_destinations_unchanged": true,
+      "full_width_argument_page": 25
+    },
+    "reading": {
+      "before_pages": 26,
+      "after_pages": 25,
+      "identical_page_indices": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14
+      ],
+      "blank_pages": [],
+      "data_and_question_key_destinations_unchanged": true,
+      "full_width_argument_page": 18
+    },
+    "column-transitions": {
+      "column_probes": [
+        [
+          "E1-P1-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q1",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P1-Q2",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q3",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P2-Q1-HINT",
+          "1",
+          "410.79135"
+        ],
+        [
+          "E2-P2-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P2-Q2",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P3-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P3-Q2",
+          "2",
+          "201.3507"
+        ]
+      ],
+      "content_once": true,
+      "isolated_short_heading_same_column": true
+    },
+    "column-transitions-flow": {
+      "column_probes": [
+        [
+          "E1-P1-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q1",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P1-Q2",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q3",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P2-Q1-HINT",
+          "1",
+          "410.79135"
+        ],
+        [
+          "E2-P2-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P2-Q2",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P3-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P3-Q2",
+          "2",
+          "201.3507"
+        ]
+      ],
+      "content_once": true,
+      "isolated_short_heading_same_column": true
+    },
+    "column-transitions-reading": {
+      "column_probes": [
+        [
+          "E1-P1-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q2",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q3",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P2-Q1-HINT",
+          "1",
+          "410.79135"
+        ],
+        [
+          "E2-P2-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P2-Q2",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P3-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P3-Q2",
+          "1",
+          "426.79135"
+        ]
+      ],
+      "content_once": true,
+      "isolated_short_heading_same_column": true
+    },
+    "column-transitions-inherit": {
+      "column_probes": [
+        [
+          "E1-P1-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q1",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P1-Q2",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q3",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P2-Q1-HINT",
+          "2",
+          "185.3507"
+        ],
+        [
+          "E2-P2-Q1",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P2-Q2",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P3-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P3-Q2",
+          "2",
+          "201.3507"
+        ]
+      ],
+      "content_once": true,
+      "isolated_short_heading_same_column": true
+    },
+    "wide_formula_and_single_execution": true,
+    "semantic_boundaries": true,
+    "step2_long_content_regression": true,
+    "standalone_parity": true,
+    "step4_snapshot_intact": true,
+    "step1_baseline_intact": true,
+    "manual_parskip_preserved_and_restored": {
+      "PAR-A.": 21.53900146484375,
+      "OUTSIDE-A.": 21.53997802734375,
+      "G-BODY.": 21.539993286132812
+    },
+    "rendered_spacing": {
+      "spacing-proof": {
+        "after": {
+          "heading_body_glyph_gaps_pdf_pt": {
+            "HƯỚNG DẪN": 7.02178955078125,
+            "NHẬN XÉT": 7.021759033203125,
+            "LƯU Ý": 7.02178955078125,
+            "MẸO MÁY TÍNH": 7.0217742919921875
+          },
+          "paragraph_baseline_distances_pdf_pt": {
+            "PAR-A.": 17.553985595703125,
+            "SOL-A.": 16.5579833984375,
+            "LIVE-A.": 17.55401611328125,
+            "OUTSIDE-A.": 17.553955078125,
+            "G-BODY.": 17.55499267578125
+          }
+        }
+      },
+      "spacing-proof-compact": {
+        "after": {
+          "heading_body_glyph_gaps_pdf_pt": {
+            "HƯỚNG DẪN": 7.02178955078125,
+            "NHẬN XÉT": 7.021759033203125,
+            "LƯU Ý": 7.02178955078125,
+            "MẸO MÁY TÍNH": 7.0227813720703125
+          },
+          "paragraph_baseline_distances_pdf_pt": {
+            "PAR-A.": 16.5579833984375,
+            "SOL-A.": 16.0589599609375,
+            "LIVE-A.": 17.55401611328125,
+            "OUTSIDE-A.": 16.5570068359375,
+            "G-BODY.": 16.557998657226562
+          }
+        }
+      },
+      "spacing-proof-relaxed": {
+        "after": {
+          "heading_body_glyph_gaps_pdf_pt": {
+            "HƯỚNG DẪN": 7.02178955078125,
+            "NHẬN XÉT": 7.021759033203125,
+            "LƯU Ý": 7.022796630859375,
+            "MẸO MÁY TÍNH": 7.0217742919921875
+          },
+          "paragraph_baseline_distances_pdf_pt": {
+            "PAR-A.": 18.54998779296875,
+            "SOL-A.": 17.553955078125,
+            "LIVE-A.": 17.55401611328125,
+            "OUTSIDE-A.": 18.551025390625,
+            "G-BODY.": 18.550994873046875
+          }
+        }
+      },
+      "spacing-proof-unit5": {
+        "after": {
+          "heading_body_glyph_gaps_pdf_pt": {
+            "HƯỚNG DẪN": 7.768791198730469,
+            "NHẬN XÉT": 7.7687835693359375,
+            "LƯU Ý": 7.769775390625,
+            "MẸO MÁY TÍNH": 7.769805908203125
+          },
+          "paragraph_baseline_distances_pdf_pt": {
+            "PAR-A.": 18.300994873046875,
+            "SOL-A.": 17.0560302734375,
+            "LIVE-A.": 18.301025390625,
+            "OUTSIDE-A.": 18.30096435546875,
+            "G-BODY.": 18.302001953125
+          }
+        }
+      }
+    },
+    "support_alignment_contrast_and_monochrome": {
+      "support-proof": [
+        {
+          "page": 1,
+          "minimum_text_contrast": 6.712042853760263,
+          "body_origins": [
+            63.375999450683594,
+            64.66300201416016,
+            64.66300201416016,
+            64.66300201416016
+          ]
+        },
+        {
+          "page": 2,
+          "minimum_text_contrast": 6.809308082683312,
+          "body_origins": [
+            63.375999450683594,
+            64.66300201416016,
+            64.66300201416016,
+            64.66300201416016
+          ]
+        },
+        {
+          "page": 3,
+          "minimum_text_contrast": 6.712042853760263,
+          "body_origins": [
+            63.375999450683594,
+            64.66300201416016,
+            64.66300201416016,
+            64.66300201416016
+          ]
+        }
+      ],
+      "support-proof-softbadge": [
+        {
+          "page": 1,
+          "minimum_text_contrast": 6.712042853760263,
+          "body_origins": [
+            63.375999450683594,
+            64.66300201416016,
+            64.66300201416016,
+            64.66300201416016
+          ]
+        },
+        {
+          "page": 2,
+          "minimum_text_contrast": 7.004729208035935,
+          "body_origins": [
+            63.375999450683594,
+            64.66300201416016,
+            64.66300201416016,
+            64.66300201416016
+          ]
+        },
+        {
+          "page": 3,
+          "minimum_text_contrast": 6.712042853760263,
+          "body_origins": [
+            63.375999450683594,
+            64.66300201416016,
+            64.66300201416016,
+            64.66300201416016
+          ]
+        }
+      ],
+      "support-proof-crimson": [
+        {
+          "page": 1,
+          "minimum_text_contrast": 6.712042853760263,
+          "body_origins": [
+            63.375999450683594,
+            64.66300201416016,
+            64.66300201416016,
+            64.66300201416016
+          ]
+        },
+        {
+          "page": 2,
+          "minimum_text_contrast": 6.809308082683312,
+          "body_origins": [
+            63.375999450683594,
+            64.66300201416016,
+            64.66300201416016,
+            64.66300201416016
+          ]
+        },
+        {
+          "page": 3,
+          "minimum_text_contrast": 6.712042853760263,
+          "body_origins": [
+            63.375999450683594,
+            64.66300201416016,
+            64.66300201416016,
+            64.66300201416016
+          ]
+        }
+      ],
+      "support-proof-forest": [
+        {
+          "page": 1,
+          "minimum_text_contrast": 6.712042853760263,
+          "body_origins": [
+            63.375999450683594,
+            64.66300201416016,
+            64.66300201416016,
+            64.66300201416016
+          ]
+        },
+        {
+          "page": 2,
+          "minimum_text_contrast": 6.809308082683312,
+          "body_origins": [
+            63.375999450683594,
+            64.66300201416016,
+            64.66300201416016,
+            64.66300201416016
+          ]
+        },
+        {
+          "page": 3,
+          "minimum_text_contrast": 6.712042853760263,
+          "body_origins": [
+            63.375999450683594,
+            64.66300201416016,
+            64.66300201416016,
+            64.66300201416016
+          ]
+        }
+      ],
+      "support-proof-print": [
+        {
+          "page": 1,
+          "minimum_text_contrast": 6.809308082683312,
+          "body_origins": [
+            86.0530014038086,
+            87.34000396728516,
+            87.34000396728516,
+            87.34000396728516
+          ]
+        },
+        {
+          "page": 2,
+          "minimum_text_contrast": 6.809308082683312,
+          "body_origins": [
+            57.70600128173828,
+            58.99400329589844,
+            58.99400329589844,
+            58.99400329589844
+          ]
+        },
+        {
+          "page": 3,
+          "minimum_text_contrast": 6.809308082683312,
+          "body_origins": [
+            86.0530014038086,
+            87.34000396728516,
+            87.34000396728516,
+            87.34000396728516
+          ]
+        }
+      ],
+      "support-proof-print-softbadge": [
+        {
+          "page": 1,
+          "minimum_text_contrast": 7.004729208035935,
+          "body_origins": [
+            86.0530014038086,
+            87.34000396728516,
+            87.34000396728516,
+            87.34000396728516
+          ]
+        },
+        {
+          "page": 2,
+          "minimum_text_contrast": 7.004729208035935,
+          "body_origins": [
+            57.70600128173828,
+            58.99400329589844,
+            58.99400329589844,
+            58.99400329589844
+          ]
+        },
+        {
+          "page": 3,
+          "minimum_text_contrast": 7.004729208035935,
+          "body_origins": [
+            86.0530014038086,
+            87.34000396728516,
+            87.34000396728516,
+            87.34000396728516
+          ]
+        }
+      ]
+    },
+    "old_regular_body_origins": [
+      56.69300079345703,
+      64.66300201416016,
+      64.66300201416016
+    ]
+  },
+  "source_hashes": {
+    "vnthptbook.sty": "9f26d94d3d2e375c2589b3d7e2b754edc026b5119649e8a08726ad5037ba92ba",
+    "vnthptbook-options.code.tex": "c671bc55ec30abd2c655da93a613823daac9135f70e80c6c5cd6aa3deec458fa",
+    "vnthptbook-foundation.code.tex": "67574a96930a473000c5ae9e8075b6ed6a6d4958c49ab008a5e55f23d9f81751",
+    "vnthptbook-data.code.tex": "2264bc7445755066c9cd9aeb6d8074126873cb9cd7eac07fda51de7f4dd5af86",
+    "vnthptbook-questions.code.tex": "2232715e8ff893f09fea6a6f3d631a78ea16ec5492f678085946802695639045",
+    "vnthptbook-solutions.code.tex": "5bcf37bc3fe1b9d658707fbf2b1330cb52e00d960c2754ac2c579ed45fdf6519",
+    "vnthptbook-support.code.tex": "af00b4a4a3079992ba89b0505b6f6abe83bd8c0e9accdc302f92e66288d6a180",
+    "vnthptbook-editorial.code.tex": "be8865b5746f7d1565d1d3f1048b2cd3d97ac4f026ab605133fee6128297ede9",
+    "vnthptbook-config.code.tex": "ca945e5973706f1c2124558359a950c0648937510bafe001080dafd15b79a33f",
+    "vnthptbook-accessibility.code.tex": "3a810b75680aba2dc2970dbd1446e7633ac6c42bc5d2c96dcfd741b253c331d7"
+  },
+  "passed": true
+}

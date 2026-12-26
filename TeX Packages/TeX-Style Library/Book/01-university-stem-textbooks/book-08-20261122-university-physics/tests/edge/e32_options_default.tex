@@ -1,0 +1,11 @@
+% BUG-48/49: without options the defaults are applied; no column type leaks out of the table.
+\documentclass{article}
+\usepackage{pearson_physics_pages}
+\makeatletter
+\AtBeginDocument{\typeout{PROBE parindent=\the\parindent}\typeout{PROBE color=\current@color}%
+  \typeout{PROBE pagestyle-head=\ifx\@oddhead\@empty empty\else set\fi}%
+  \typeout{PROBE mathsizes=\ifcsname S@8.5\endcsname declared\else default\fi}}
+\AtEndDocument{\typeout{PROBE columnZ=\ifcsname NC@find@Z\endcsname leaked\else local\fi}}
+\begin{document}
+PLAINBODY text. \PGRow{main}{side}\begin{AcademicZebraTable}{A}{B}\ZebraRow{a}{b}\end{AcademicZebraTable}\input{figures/fig_1_35.tikz}
+\end{document}

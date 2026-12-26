@@ -1,0 +1,60 @@
+% ibp-compat.sty -- CHI chua phan tai tao loi hinh hoc cua ban goc (GR-14).
+% Loi chu va du lieu (CF-04, 15, 16, 27; so trang sai CF-01) nam trong DU LIEU,
+% khong bao gio duoc class tu sua hay tu them.
+%
+% Tuy chon class compat-source bat tat ca; tung muc doi bang
+%   \ibcompat{toc-double-head=false, blank-page-head=true, answer-right=false}
+%
+%   R-08  toc-double-head  trang muc luc thu hai in HAI bo header (trang v)
+%   R-09  khoi mo dau sach lech mat giay: KHONG o day, dung tuy chon class
+%         opener-parity=source|grid (R-03: doc lap voi compat-source)
+%   R-11  blank-page-head  trang trong o phan dau sach mang header "Contents"
+%   R-14  answer-right     so cau trong dap an canh phai (CF-26; nguon dung ca
+%         hai kieu: doi theo chuong bang \ibansnumalign{left|right})
+% R-10, R-12, R-13 la du lieu tung cho: \ibtocentrypage, \ibNoS[..][227] +
+% \ibNoSStem, \ibglobe[x].
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-compat}[2026-11-29 v0.1 IB Physics: source anomalies]
+\RequirePackage{ibp-core}
+\RequirePackage{ibp-pagestyle}
+\RequirePackage{ibp-toc}
+\RequirePackage{ibp-answers}
+\RequirePackage{keyval}
+
+\newif\ifib@ctocdouble
+\newif\ifib@cblankhead
+\newif\ifib@canswerright
+\IfIbCompatTF{\ib@ctocdoubletrue\ib@cblankheadtrue\ib@canswerrighttrue}{}
+
+\def\ib@boolkey#1#2{%
+  \def\ib@val{#2}\def\ib@t{true}\def\ib@f{false}%
+  \ifx\ib@val\ib@t\csname ib@#1true\endcsname
+  \else\ifx\ib@val\ib@f\csname ib@#1false\endcsname
+  \else\PackageError{ibp-compat}{Gia tri phai la true hoac false: #2}{}\fi\fi}
+\define@key{ibcompat}{toc-double-head}[true]{\ib@boolkey{ctocdouble}{#1}}
+\define@key{ibcompat}{blank-page-head}[true]{\ib@boolkey{cblankhead}{#1}}
+\define@key{ibcompat}{answer-right}[true]{\ib@boolkey{canswerright}{#1}%
+  \ifib@canswerright\ibansnumalign{right}\else\ibansnumalign{left}\fi}
+\newcommand\ibcompat[1]{\setkeys{ibcompat}{#1}}
+
+\ifib@canswerright\ibansnumalign{right}\fi
+
+% R-08: chi trang tiep theo DAU TIEN cua muc luc (trang v cua ban goc)
+\newif\ifib@tocdoubled
+\renewcommand\ib@toccontinuation{%
+  \ifib@ctocdouble
+    \ifib@tocdoubled\else
+      \global\ib@tocdoubledtrue
+      \thispagestyle{ibfmdouble}%
+    \fi
+  \fi}
+
+% R-11: trang trong. Khong doi mark nen cac trang sau khong bi anh huong
+\newcommand\ps@ibcompatblank{%
+  \ps@ibfm
+  \def\@oddhead{\ib@headrecto{Contents}}}
+\newcommand\ibblankpage{%
+  \clearpage
+  \ifib@cblankhead\thispagestyle{ibcompatblank}\fi
+  \null\newpage}
+\endinput

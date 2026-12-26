@@ -1,0 +1,12 @@
+%% guard: margin box stays with anchor
+\documentclass{calcet}
+\usepackage{lipsum}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\lipsum[1-6]
+
+\lipsum[7][1-3]
+
+\marginbox{MARGINPROBE note anchored to the next paragraph.}
+ANCHORPARA \lipsum[8-9]
+\end{document}

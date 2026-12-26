@@ -1,0 +1,60 @@
+% Kiem HANH VI cac khoi mo trang (Giai doan 8). Moi trang mot tinh huong.
+\documentclass{ib-physics}
+\newcommand\Body[1]{\foreach\ibi in {1,...,#1}{\noindent Body line of dummy text.\par}}
+\newcommand\Ideas[1]{\begin{ibessential}\foreach\ibi in {1,...,#1}{\item Dummy idea
+number \ibi.\newline Its second line.}\end{ibessential}}
+\begin{document}
+\pagenumbering{roman}
+% trang 1 (le), 2 (chan): mo FM tren hai mat, qua \chapter*
+\chapter*{Contents}
+\Body{3}
+\newpage \Body{1}\newpage
+\null\newpage
+% trang 4 (chan): mo FM tren mat chan
+\ibfmtitle[Header form]{Introduction}
+\Body{2}
+\clearpage
+\pagenumbering{arabic}
+% trang 1: mo chuong 1 qua \chapter cua LaTeX, mat le
+\chapter{First dummy chapter}
+\Ideas{1}
+\ibsection{First section}{idea one}
+\begin{figure}[h]\end{figure}
+\ibfigure{A figure}{\ibPlaceholder{300}{60}}\label{f1}
+\begin{ibQuestions}\item\label{q1} A question.\end{ibQuestions}
+\newpage
+\Body{3}
+\newpage
+\Body{3}
+\newpage
+% trang 4: mo chuong 2 tren mat CHAN
+\ibchapter[Short two]{Second dummy chapter}
+\Ideas{6}
+Text between the ideas box and the section clears the special spacing.\par
+\ibsection{Section after text}{idea}
+\ibfigure{A figure}{\ibPlaceholder{300}{60}}\label{f2}
+\begin{ibQuestions}\item\label{q2} A question.\end{ibQuestions}
+\newpage
+\Body{2}
+% trang 6: so chuong HAI chu so, ten dai phai xuong dong
+\setcounter{chapter}{11}
+\ibchapter{A very long dummy chapter title that cannot possibly fit on a single line}
+\Ideas{2}
+\ibsection[\ibbp{40}]{Explicit spacing}{idea}
+\Body{2}
+\newpage
+\Body{2}
+% hop Essential Ideas o cuoi trang phai chuyen NGUYEN sang trang sau
+\newpage
+\Body{49}
+\Ideas{4}
+\Body{2}
+% chu mau quanh chu thich: chu thich khong duoc lam ro mau
+\newpage
+{\color[RGB]{220,0,0}\noindent Red line before the caption.\par
+\ibfigure{A caption between coloured lines}{\ibPlaceholder{300}{60}}
+\noindent Red line after the caption.\par}
+\noindent Black line after the group.\par
+\clearpage
+\noindent REFS \ref{f1} \ref{q1} \ref{f2} \ref{q2} ENDREFS\par
+\end{document}

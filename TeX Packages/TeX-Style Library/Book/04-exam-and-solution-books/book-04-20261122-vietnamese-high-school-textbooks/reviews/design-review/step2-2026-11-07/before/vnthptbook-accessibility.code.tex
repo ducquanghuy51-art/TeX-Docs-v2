@@ -1,0 +1,45 @@
+% vnthptbook 3.1 — text alternatives and linear reading policy, not PDF/UA certification.
+\RequirePackage{accsupp}
+\hypersetup{pdflang={vi-VN},pdfdisplaydoctitle=true}
+\ifXeTeX\ifdefined\XeTeXgenerateactualtext\XeTeXgenerateactualtext=1\relax\fi\fi
+\newif\ifvnthpt@accessible
+\IfEqCase{\vnthpt@accessibility}{{standard}{\vnthpt@accessiblefalse}{enhanced}{\vnthpt@accessibletrue}}%
+ [\PackageError{vnthptbook}{Invalid accessibility policy}{Use standard or enhanced.}]
+\newif\ifvnthpt@documentstarted
+\AtBeginDocument{\vnthpt@documentstartedtrue}
+\NewDocumentCommand\VNActualText{m +m}{\leavevmode\mbox{\ifXeTeX\ifdefined\XeTeXgenerateactualtext\XeTeXgenerateactualtext=0\relax\fi\fi\BeginAccSupp{method=pdfstringdef,unicode,ActualText={\detokenize{#1}}}#2\EndAccSupp{}}}
+\NewDocumentCommand\VNMathText{m m}{\VNActualText{#1}{\ensuremath{#2}}}
+\newcommand\vnthpt@artifactbegin{\ifXeTeX\special{pdf:content /Artifact BMC}\else\ifLuaTeX\pdfextension literal direct {/Artifact BMC}\fi\fi}
+\newcommand\vnthpt@artifactend{\ifXeTeX\special{pdf:content EMC}\else\ifLuaTeX\pdfextension literal direct {EMC}\fi\fi}
+\NewDocumentCommand\VNDecorative{+m}{\vnthpt@artifactbegin #1\vnthpt@artifactend}
+\newcounter{vnthptfigure}
+\newbox\vnthpt@accessiblefigure
+\NewDocumentCommand\VNFigure{m m +m}{%
+ \par\begingroup\sbox\vnthpt@accessiblefigure{#3}%
+ \ifdim\dimexpr\ht\vnthpt@accessiblefigure+\dp\vnthpt@accessiblefigure\relax>.75\textheight
+  \PackageError{vnthptbook}{Accessible figure is too tall}{Keep the figure and its description on one page; reduce its size explicitly.}\fi
+ \Needspace{\dimexpr\ht\vnthpt@accessiblefigure+\dp\vnthpt@accessiblefigure+7\baselineskip\relax}%
+ \refstepcounter{vnthptfigure}%
+ \begin{center}\BeginAccSupp{method=pdfstringdef,unicode,Alt={\detokenize{#2}},ActualText={}}\usebox\vnthpt@accessiblefigure\EndAccSupp{}\end{center}%
+ {\vnthpt@fontmeta\textbf{Hình \thevnthptfigure.}\enspace #1\par}%
+ {\vnthpt@fontmeta\textbf{Mô tả hình.}\enspace #2\par}\endgroup\par}
+\newcount\vnthpt@answerpart
+\NewDocumentCommand\printanswertext{m}{\par\begingroup
+ \edef\vnthpt@ae{#1}\vnthpt@answerpart=0\relax
+ \@whilenum\vnthpt@answerpart<\numexpr\vnthptexammeta{#1}{nparts}+1\relax\do{%
+  \edef\vnthpt@ap{\the\vnthpt@answerpart}%
+  \ifnum\vnthptnkeys{#1}{\vnthpt@ap}>0
+   \par{\vnthpt@fontlabel Phần \vnthptpartmeta{#1}{\vnthpt@ap}{symbol}\par}%
+   \vnthptforeachkey{#1}{\vnthpt@ap}{\vnthpt@answertextitem}%
+  \fi\advance\vnthpt@answerpart by1}\endgroup\par}
+\newcommand\vnthpt@answertextitem[1]{\par\noindent\vnthpt@navtarget{vnthpt.key.\vnthpt@ae.\vnthpt@ap.#1}
+ \hyperlink{question.P.\vnthpt@ae.\vnthpt@ap.#1}{Câu #1}:\enspace
+ \edef\vnthpt@ak{\vnthptgetkey{\vnthpt@ae}{\vnthpt@ap}{#1}}%
+ \IfStrEq{\vnthptpartmeta{\vnthpt@ae}{\vnthpt@ap}{type}}{tfq}{\vnthptformattf{\vnthpt@ak}}{\vnthpt@ak}\par}
+\newcommand\vnthpt@readablekeys[1]{\ifvnthpt@accessible\printanswertext{#1}\else\vnthptprintkeys{#1}\fi}
+\newcommand\vnthpt@graphicbegin{\vnthpt@artifactbegin}
+\newcommand\vnthpt@graphicend{\vnthpt@artifactend}
+% Adapter for an existing unbreakable graphic, preserving its visible geometry.
+\NewDocumentCommand\VNGraphic{m +m}{\leavevmode\mbox{%
+ \ifXeTeX\ifdefined\XeTeXgenerateactualtext\XeTeXgenerateactualtext=0\relax\fi\fi
+ \BeginAccSupp{method=pdfstringdef,unicode,Alt={\detokenize{#1}},ActualText={\detokenize{#1}}}#2\EndAccSupp{}}}

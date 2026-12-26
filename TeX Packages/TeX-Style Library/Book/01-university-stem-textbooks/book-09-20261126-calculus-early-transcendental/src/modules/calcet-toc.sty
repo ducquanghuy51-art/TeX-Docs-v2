@@ -1,0 +1,101 @@
+%% calcet-toc.sty -- L2 table of contents: CMP-12..16, GR-12/13.  Own \l@<level> macros (ADR-27: titletoc not used,
+%% because titles must be upper-cased and the section hang follows the number width).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-toc}[2026/11/26 v0.1.0 calcet toc (M4)]
+\RequirePackage{needspace}
+\makeatletter
+\newif\ifcalcet@tocfirst \newif\ifcalcet@tocafterchap \newif\ifcalcet@tocafterapp
+\newif\ifcalcet@tocafterapphead \newif\ifcalcet@tocafterback \newif\ifcalcet@tocafterdesc
+%% the gap above an item row: after the "Appendices" head and after a web description it is not the normal one
+\newcommand\calcet@tocappgap{\vskip
+  \ifcalcet@tocafterapphead\calcettok{TOC/apphead-gap}\else\ifcalcet@tocafterdesc\calcettok{TOC/desc-after-gap}\else
+  \calcettok{TOC/app-gap}\fi\fi\relax
+  \global\calcet@tocafterappheadfalse\global\calcet@tocafterdescfalse\global\calcet@tocafterbackfalse}
+\newcommand\calcet@toctop{\dimexpr1in+\voffset+\topmargin+\headheight+\headsep\relax}
+\setcounter{tocdepth}{1}
+
+%% ---- label capture:  \numberline{L}Title  ->  \calcet@lab = L ; title typeset by \calcet@strip
+\def\calcet@nlset#1{\gdef\calcet@lab{#1}}
+%% Reading the label must not make links; the destination is noted on the way.  Typesetting a title removes the
+%% link that came with it (upper-casing would also upper-case the destination name) and puts ONE link, to the noted
+%% destination, around the finished title.  A row without a destination (typed by hand) gets no link.
+\gdef\calcet@dest{}
+\def\calcet@notelink#1#2{\gdef\calcet@dest{#2}}
+\newcommand\calcet@getlab[1]{\begingroup\gdef\calcet@lab{}\gdef\calcet@dest{}\let\numberline\calcet@nlset
+  \let\hyper@linkstart\calcet@notelink\let\hyper@linkend\@empty\setbox\z@\hbox{#1}\endgroup}
+\newcommand\calcet@linked[1]{\ifx\calcet@dest\@empty#1\else\leavevmode\hyper@linkstart{link}{\calcet@dest}#1\hyper@linkend\fi}
+\newcommand\calcet@strip[1]{\calcet@linked{{\let\numberline\@gobble\let\hyper@linkstart\@gobbletwo\let\hyper@linkend\@empty #1}}}
+\newcommand\calcet@ucstrip[1]{\calcet@linked{{\let\numberline\@gobble\let\hyper@linkstart\@gobbletwo\let\hyper@linkend\@empty\MakeUppercase{#1}}}}
+\newcommand\calcet@tocpar{\raggedright\hyphenpenalty\@M\exhyphenpenalty\@M\parindent\z@}
+
+%% ---- start of a rule row: glue (GR-13) / first row on opening page / first row on a continued page
+\newcommand\calcet@tocrowstart{%
+  \par\dimen@=\prevdepth\nointerlineskip\global\calcet@tocafterappfalse
+  \ifcalcet@tocfirst\global\calcet@tocfirstfalse
+    \vskip\dimexpr\calcettok{TOC/first-rule-y}-\calcet@toctop-\pagetotal\relax
+  \else\ifdim\dimen@<\z@\else\vskip\glueexpr\calcettok{TOC/glue}-\dimen@\relax\fi\fi
+  \ifdim\pagetotal=\z@\def\calcet@dy{\calcetnum{TOC/top-rule-dy}}\else\def\calcet@dy{0}\fi}
+\newcommand\calcet@tocrule{\draw[line width=\calcettok{STR-05/thickness},calcet-black]
+  (-\calcetnum{STR-05/left-offset},0)--(\fpeval{\calcetnum{STR-05/length}-\calcetnum{STR-05/left-offset}},0);}
+\newcommand\calcet@tocsquare[1]{\fill[calcet-red](-\calcetnum{TOC/sq-dx},\calcetnum{TOC/sq-up})
+  rectangle++(\calcetnum{STR-03/size},-\calcetnum{STR-03/size});
+  \node[anchor=base,inner sep=0]at(\fpeval{-\calcetnum{TOC/sq-dx}+\calcetnum{STR-03/size}/2},-\calcetnum{TOC/num-dy}){\calcettyp{TOCCHNUM}#1};}
+\newcommand\calcet@tocicon[1]{\begin{scope}[shift={(-\calcetnum{TOC/sq-dx},\calcetnum{TOC/sq-up})}]\calcetiicon{#1}\end{scope}}
+%% \calcet@tochead{marker code}{typ}{text}{page}  -- rule + marker, title baseline R + 14.9
+\newcommand\calcet@tochead[4]{\calcet@tocrowstart
+  \calcet@zbox{\calcet@picture{\begin{scope}[yshift=\calcet@dy bp]\calcet@tocrule#1\end{scope}}}%
+  \vskip\dimexpr\calcettok{TOC/title-dy}-\calcet@dy bp-\calcettok{TOC/ch-lead}\relax
+  \noindent\begingroup\calcet@tocpar\calcettyp{#2}#3\ifx\relax#4\relax\else\nobreak\kern\calcettok{TOC/pg-gap-ch}%
+    {\calcettyp{TOCCHPG}#4}\fi\baselineskip=\calcettok{TOC/ch-lead}\par\endgroup\nobreak}
+
+%% ---- levels ----
+\def\l@chapter#1#2{\calcet@getlab{#1}\global\calcet@tocafterchaptrue
+  \calcet@tochead{\calcet@tocsquare{\calcet@lab}}{TOCCH}{\calcet@ucstrip{#1}}{#2}}
+\def\l@section#1#2{\calcet@getlab{#1}\par
+  \dimen@=\calcettok{TOC/sec-gap}\ifcalcet@tocafterchap\advance\dimen@\calcettok{TOC/first-sec-extra}\global\calcet@tocafterchapfalse\fi
+  \vskip\dimen@\noindent\begingroup\calcet@tocpar
+  \setbox\z@\hbox{\color@setgroup\calcettyp{TOCSECNUM}\calcet@lab\color@endgroup}\hangindent=\dimexpr\wd\z@+\calcettok{TOC/sec-num-gap}+\calcettok{TOC/sec-num-comp}\relax\hangafter=1
+  \box\z@\kern\dimexpr\calcettok{TOC/sec-num-gap}+\calcettok{TOC/sec-num-comp}\relax\calcettyp{TOCSEC}\calcet@strip{#1}\nobreak\kern\calcettok{TOC/sec-pg-gap}%
+  {\calcettyp{TOCSECPG}#2}\baselineskip=\calcettok{TOC/sec-lead}\par\endgroup}
+\let\l@subsection\@gobbletwo \let\l@subsubsection\@gobbletwo
+%% appendix block head (square with letter) and web block head (icon)
+\def\l@appxhead#1#2{\calcet@getlab{#1}\par\needspace{\calcettok{TOC/appendix-need}}%
+  \calcet@tochead{\calcet@tocsquare{\calcet@lab}}{TOCBLK}{\calcet@strip{#1}}{#2}%
+  \global\calcet@tocafterappheadtrue\global\calcet@tocafterbackfalse}
+\def\l@webhead#1#2{\calcet@getlab{#1}\par
+  \ifcalcet@tocafterback\vskip\calcettok{TOC/web-after-back}\global\calcet@tocafterbackfalse\fi
+  \calcet@tochead{\calcet@tocicon{\calcet@lab}}{TOCBLK}{\calcet@strip{#1}}{#2}}
+%% appendix / web appendix item: red letter, upper-case blue title at col0 + 18.0, page "A1"
+\def\l@appx#1#2{\calcet@getlab{#1}\par\global\calcet@tocafterapptrue
+  \calcet@tocappgap\noindent\begingroup\calcet@tocpar\hangindent=\calcettok{TOC/app-dx}\hangafter=1
+  \hbox to\calcettok{TOC/app-dx}{\calcettyp{TOCAPPLTR}\calcet@lab\hss}\calcettyp{TOCAPP}\calcet@ucstrip{#1}\nobreak
+  \kern\calcettok{TOC/app-pg-gap}{\calcettyp{TOCCHPG}#2}\baselineskip=\calcettok{TOC/app-lead}\par\endgroup}
+\let\l@webapp\l@appx
+\def\l@webproj#1#2{\par\calcet@tocappgap\noindent\begingroup\calcet@tocpar
+  \hangindent=\calcettok{TOC/app-dx}\hangafter=-1000 \calcettyp{TOCAPP}\calcet@ucstrip{#1}%
+  \baselineskip=\calcettok{TOC/app-lead}\par\endgroup}
+%% Answers / Index (CMP-15)
+\def\l@backitem#1#2{\par\dimen@=\calcettok{TOC/app-gap}%
+  \ifcalcet@tocafterapp\advance\dimen@\calcettok{TOC/back-extra}\global\calcet@tocafterappfalse\fi
+  \global\calcet@tocafterbacktrue\global\calcet@tocafterappheadfalse\global\calcet@tocafterdescfalse
+  \vskip\dimen@\noindent\begingroup\calcet@tocpar\calcettyp{TOCLT}\calcet@ucstrip{#1}\nobreak
+  \kern\calcettok{TOC/lt-pg-gap}{\calcettyp{TOCCHPG}#2}\baselineskip=\calcettok{TOC/app-lead}\par\endgroup}
+%% web description (CMP-16), 10/12, may overrun the right margin (18.5 bp allowed)
+\def\l@webdesc#1#2{\par\vskip\dimexpr\calcettok{TOC/desc-first}-\calcettok{TOC/desc-lead}\relax
+  \noindent\begingroup\raggedright\parindent\z@\hfuzz=\calcettok{TOC/desc-overrun}\relax\calcettyp{TOCDESC}#1\baselineskip=\calcettok{TOC/desc-lead}\par\endgroup
+  \global\calcet@tocafterdesctrue}
+
+%% ---- author API ----
+%% \calcettocentry{level}{label}{title}{page string}
+\newcommand\calcettocentry[4]{\addtocontents{toc}{\protect\contentsline{#1}{\protect\numberline{#2}#3}{#4}{}}}
+\newcommand\calcettocplain[3]{\addtocontents{toc}{\protect\contentsline{#1}{#2}{#3}{}}}
+\newcommand\calcettocappendix[3]{\calcettocentry{appx}{#1}{#2}{#3}}
+\newcommand\calcettocweb[3]{\calcettocentry{webhead}{#1}{#2}{}\calcettocplain{webdesc}{#3}{}}
+\newcommand\calcettocitem[4]{\calcettocentry{#1}{#2}{#3}{#4}}
+
+%% ---- \tableofcontents: front-matter opener, then the rows (first rule at 227.5) ----
+\renewcommand\tableofcontents{\if@openright\cleardoublepage\else\clearpage\fi
+  \global\calcet@tocfirsttrue\global\calcet@tocafterchapfalse
+  \chapter*{\contentsname}\begingroup\calcettyp{TOCSEC}\@starttoc{toc}\endgroup\par}
+\makeatother
+\endinput

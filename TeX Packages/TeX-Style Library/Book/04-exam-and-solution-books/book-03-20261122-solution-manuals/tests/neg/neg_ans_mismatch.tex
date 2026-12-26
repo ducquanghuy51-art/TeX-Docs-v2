@@ -1,0 +1,21 @@
+%EXPECT: ANS-MISMATCH
+%% Ma tran ghi A, loi giai ghi B (bat ca TN, D/S, TLN o cau khac nhau)
+\documentclass{article}
+\usepackage{vnsolmanual}
+\begin{document}
+\smheader{101}{Test}{Test}{}
+\begin{smquickkey}
+  \smkeymcq{1}{A}
+  \smkeytf{1}{Đ}{Đ}{S}{S}
+  \smkeysaq{1}{1,5}
+\end{smquickkey}
+\begin{smsolution}[mucdo=NB, phan=1]{1}{De bai}
+  \smfinalmcq{B}{Giai thich}
+\end{smsolution}
+\begin{smsolution}[mucdo=NB, phan=2]{1}{De bai}
+  \smfinaltf{Đ}{S}{S}{S}
+\end{smsolution}
+\begin{smsolution}[mucdo=NB, phan=3]{1}{De bai}
+  \smfinalsaq{1,6}
+\end{smsolution}
+\end{document}

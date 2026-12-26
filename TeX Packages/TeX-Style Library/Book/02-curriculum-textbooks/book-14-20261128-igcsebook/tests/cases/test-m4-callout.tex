@@ -1,0 +1,63 @@
+%% test-m4-callout.tex -- M4-C stress test (blueprint III-M4, 6). All text is made up.
+%% Lines that are measured start with a unique key (letters-digits).
+\documentclass{igcsebook}
+\newcommand\fillparas[2]{\count255=1
+  \loop\par #1-\the\count255\ filler paragraph.\ifnum\count255<#2\relax\advance\count255 1\repeat\par}
+\begin{document}
+\mainmatter
+\chapter{Callouts}
+\section{sa-1 Defaults}
+% ================ page 1 (recto): defaults T1 and T4, three lines, a target in text and in maths
+ca-1 the amount is quoted \calloutanchor{pa}p.a. in this line.%
+\callout[to=pa]{ta-1 first note.}
+
+\fillparas{ga}{6}
+cb-1 the second target sits \calloutanchor{pb}here.%
+\callout[to=pb]{tb-1 a note that runs on to a second line and then to a third one.}
+
+\fillparas{gb}{6}
+cc-1 an equation \calloutanchor{pc}$y = \pm\sqrt{h^2 - x^2}$ follows.%
+\callout[to=pc]{tc-1 mind the sign.}
+\clearpage
+% ================ page 2 (verso): shift, bend both ways, tail and tip given, text in the body column
+va-1 first \hspace{150bp}\calloutanchor{pd}target.%
+\callout[to=pd, shift=20bp, bend=18bp]{td-1 bowed downwards.}
+
+\fillparas{gc}{6}
+vb-1 second \hspace{150bp}\calloutanchor{pe}target.%
+\callout[to=pe, bend=-18bp]{te-1 bowed upwards.}
+
+\fillparas{gd}{6}
+vc-1 third \calloutanchor{pf}target.%
+\callout[to=pf, tail={50bp,420bp}, tip={130bp,400bp}]{tf-1 both ends by hand.}
+
+\fillparas{ge}{6}
+vd-1 a word near the right: \hspace{100bp}\calloutanchor{pg}per annum.%
+\callout[to=pg, at={300bp,600bp}, width=88bp]{tg-1 a note set in the body column below its word.}
+\clearpage
+% ================ page 3: three callouts close together
+ha-1 one \calloutanchor{ph}first.\callout[to=ph]{th-1 first of three.}\\
+hb-1 two \calloutanchor{pi}second.\callout[to=pi]{ti-1 second of three.}\\
+hc-1 three \calloutanchor{pj}third.\callout[to=pj]{tj-1 third of three.}
+
+\fillparas{gf}{4}
+% the same three, kept apart by hand
+hd-1 one \calloutanchor{pk}first.\callout[to=pk]{tk-1 apart.}\\
+he-1 two \calloutanchor{pl}second.\callout[to=pl, shift=14bp]{tl-1 apart.}\\
+hf-1 three \calloutanchor{pm}third.\callout[to=pm, shift=28bp]{tm-1 apart.}
+\clearpage
+% ================ page 4: the anchor is on another page
+na-1 a note whose target is elsewhere.\callout[to=far]{tn-1 target on the next page.}
+\clearpage
+nb-1 here is \calloutanchor{far}the target.
+
+% ================ page 5 (continued): inside an Extended stretch, a box and an exercise
+\begin{extended}
+ea-1 extended text with \calloutanchor{px}a target.\callout[to=px]{tx-1 in an extended part.}
+\end{extended}
+ea-2 core text after it.
+
+\begin{workedexample}
+wa-1 a worked line \calloutanchor{pw}$a = 10 - 9.8t$.\callout[to=pw]{tw-1 beside a box.}
+\end{workedexample}
+\end{document}

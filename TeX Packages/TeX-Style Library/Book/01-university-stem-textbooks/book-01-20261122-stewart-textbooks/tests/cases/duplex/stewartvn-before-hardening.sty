@@ -1,0 +1,2832 @@
+%% ============================================================================
+%%  stewartvn.sty  --  Stewart-Calculus-style layout for Vietnamese high-school
+%%                     mathematics (Chuong trinh Toan THPT 2025+)
+%%  Engine  : pdfLaTeX  (UTF-8 input, T5 Vietnamese font encoding)
+%%  Step 1  : Page grid with wide margin column, header/footer,
+%%            \stchapter (chapter opener), \stsection (+ stobjectives).
+%%  Step 2  : Marginalia (\stmarginnote, \stmarginfig, \stbiobox,
+%%            \stwarningmargin), \sttitlepage, \sttoc / \tableofcontents.
+%% ============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{stewartvn}[2026/11/04 v4.7 Stewart-style grid, chapter opener, marginalia, exercises, answer streaming, modes and themes for Vietnamese mathematics]
+
+%% ----------------------------------------------------------------------------
+%%  0. PACKAGE OPTIONS
+%%     \usepackage[mode=student|teacher|keyonly, theme=stewart|cambridge|oxford|monochrome,
+%%                 marginfix]{stewartvn}
+%%
+%%     mode=student  (default) hides every answer in the exercises; the answer matrix and
+%%                   the worked solutions appear only where \stprintsolutions is called.
+%%     mode=teacher  circles the correct choice in red, fills the correct (D)/(S) buttons,
+%%                   pre-fills the OMR boxes and prints the worked solution right under
+%%                   every question.
+%%     mode=keyonly  \stprintsolutions prints only the quick answer matrix (saves pages).
+%%
+%%     theme=stewart (default) crimson + blue | cambridge  emerald + gold
+%%           oxford  navy + wine red          | monochrome  high-contrast grayscale (K only)
+%% ----------------------------------------------------------------------------
+% Printing options: twoside / oneside (default: inherit document class),
+% openright / openany (default), inner=<length>, outer=<length>,
+% bindingoffset=<length>. Outer includes the 3.8 cm notes + 0.6 cm gap.
+\RequirePackage{kvoptions}
+\SetupKeyvalOptions{family=stprint,prefix=st@print@}
+\DeclareStringOption[2.0cm]{inner}
+\DeclareStringOption[5.2cm]{outer}
+\DeclareStringOption[0pt]{bindingoffset}
+\DeclareBoolOption[false]{openright}
+\DeclareVoidOption{openany}{\st@print@openrightfalse}
+\DeclareVoidOption{twoside}{\@twosidetrue\@mparswitchtrue}
+\DeclareVoidOption{oneside}{\@twosidefalse\@mparswitchfalse}
+\DeclareDefaultOption{}
+\ProcessKeyvalOptions*\relax
+\def\st@mode{student}
+\def\st@theme{stewart}
+\DeclareOption{mode=student}{\def\st@mode{student}}
+\DeclareOption{mode=teacher}{\def\st@mode{teacher}}
+\DeclareOption{mode=keyonly}{\def\st@mode{keyonly}}
+\DeclareOption{theme=stewart}{\def\st@theme{stewart}}
+\DeclareOption{theme=cambridge}{\def\st@theme{cambridge}}
+\DeclareOption{theme=oxford}{\def\st@theme{oxford}}
+\DeclareOption{theme=monochrome}{\def\st@theme{monochrome}}
+\DeclareOption{marginfix}{\AtEndOfPackage{\RequirePackage{marginfix}}}
+\DeclareOption*{%
+  \expandafter\st@printoption\CurrentOption=\@nil}
+\def\st@printoption#1=#2\@nil{%
+  \@ifundefined{KV@stprint@#1}{\PackageWarning{stewartvn}{Unknown option `\CurrentOption'}}{}}
+\ProcessOptions\relax
+
+%% ----------------------------------------------------------------------------
+%%  1. ENCODING, LANGUAGE, UTILITIES
+%% ----------------------------------------------------------------------------
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T5]{fontenc}
+\RequirePackage[vietnamese]{babel}
+\RequirePackage{etoolbox}
+\RequirePackage{xparse}
+\RequirePackage{graphicx}
+
+%% ----------------------------------------------------------------------------
+%%  2. TYPOGRAPHY  (serif for text + math, Helvetica for sharp sans labels)
+%% ----------------------------------------------------------------------------
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{mathptmx}                % Times text + Times-compatible math
+\RequirePackage[scaled=0.92]{helvet}     % sans-serif for labels / titles
+\RequirePackage[protrusion=false,expansion=true,tracking=true]{microtype}
+\renewcommand{\baselinestretch}{1.08}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000   % no widows / orphans
+% Reading roles: keep main text at the document class size (11 pt in demo).
+% Explicit leading for smaller roles avoids multiplying it by baselinestretch.
+\newcommand*{\stbodyfont}{\normalsize}
+\newcommand*{\stsupportfont}{\linespread{1}\fontsize{9.5}{12.5}\selectfont}
+\newcommand*{\stlabelfont}{\linespread{1}\fontsize{8}{10}\selectfont}
+\newcommand*{\stsetsupportfont}[2]{%
+  \renewcommand*{\stsupportfont}{\linespread{1}\fontsize{#1}{#2}\selectfont}}
+\newcommand*{\stsetlabelfont}[2]{%
+  \renewcommand*{\stlabelfont}{\linespread{1}\fontsize{#1}{#2}\selectfont}}
+\RequirePackage{enumitem}
+
+%% ----------------------------------------------------------------------------
+%%  3. STEWART SIGNATURE PALETTE
+%% ----------------------------------------------------------------------------
+\RequirePackage{xcolor}
+%  Roles:  stCrimson = titles, theorems, page box      stBlue = examples, methods, graphs
+%          stGold = definition frames, rules            stWarmBg = warm background of boxes
+%          stSlate = header / section bars              stNB = "Nhan biet" level
+%          stPastel = thinking column                   stOK / stNO = true / false, correct
+%          stMark = teacher's pen (circle round the correct choice)
+\ifdefstring{\st@theme}{cambridge}{%
+  \definecolor{stCrimson}{RGB}{0,112,82}%      emerald
+  \definecolor{stBlue}{RGB}{0,120,138}%        deep teal
+  \definecolor{stGold}{RGB}{201,153,17}%       gold
+  \definecolor{stWarmBg}{RGB}{250,249,238}%    ivory
+  \definecolor{stSlate}{RGB}{28,58,52}%
+  \definecolor{stNB}{RGB}{110,158,40}%
+  \definecolor{stPastel}{RGB}{228,244,240}%
+  \definecolor{stOK}{RGB}{0,110,70}%
+  \definecolor{stNO}{RGB}{176,48,40}%
+  \definecolor{stMark}{RGB}{204,32,32}%
+}{\ifdefstring{\st@theme}{oxford}{%
+  \definecolor{stCrimson}{RGB}{14,40,100}%     navy
+  \definecolor{stBlue}{RGB}{125,22,48}%        wine red
+  \definecolor{stGold}{RGB}{190,150,60}%       old gold
+  \definecolor{stWarmBg}{RGB}{249,248,244}%
+  \definecolor{stSlate}{RGB}{28,36,58}%
+  \definecolor{stNB}{RGB}{46,125,80}%
+  \definecolor{stPastel}{RGB}{232,236,246}%
+  \definecolor{stOK}{RGB}{22,110,60}%
+  \definecolor{stNO}{RGB}{170,25,45}%
+  \definecolor{stMark}{RGB}{204,32,32}%
+}{\ifdefstring{\st@theme}{monochrome}{%
+  \definecolor{stCrimson}{gray}{0.12}%         pure K: safe for one-colour offset
+  \definecolor{stBlue}{gray}{0.30}%
+  \definecolor{stGold}{gray}{0.55}%
+  \definecolor{stWarmBg}{gray}{0.96}%
+  \definecolor{stSlate}{gray}{0.18}%
+  \definecolor{stNB}{gray}{0.40}%
+  \definecolor{stPastel}{gray}{0.92}%
+  \definecolor{stOK}{gray}{0.08}%
+  \definecolor{stNO}{gray}{0.45}%
+  \definecolor{stMark}{gray}{0}%
+}{%                                            stewart (default)
+  \definecolor{stCrimson}{RGB}{165,28,48}%
+  \definecolor{stBlue}{RGB}{0,114,178}%
+  \definecolor{stGold}{RGB}{218,155,40}%
+  \definecolor{stWarmBg}{RGB}{252,249,242}%
+  \definecolor{stSlate}{RGB}{45,55,72}%
+  \definecolor{stNB}{RGB}{46,139,87}%
+  \definecolor{stPastel}{RGB}{236,245,251}%
+  \definecolor{stOK}{RGB}{26,115,60}%
+  \definecolor{stNO}{RGB}{196,40,40}%
+  \definecolor{stMark}{RGB}{214,32,39}%
+}}}
+
+%% ----------------------------------------------------------------------------
+%%  4. TIKZ AND TCOLORBOX
+%% ----------------------------------------------------------------------------
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing,positioning,backgrounds}
+\RequirePackage[most]{tcolorbox}
+
+%% ----------------------------------------------------------------------------
+%%  5. PAGE GRID  (asymmetric, wide margin column on the right)
+%% ----------------------------------------------------------------------------
+\RequirePackage{geometry}
+\geometry{a4paper,
+  inner=\st@print@inner, outer=\st@print@outer,
+  bindingoffset=\st@print@bindingoffset,
+  top=2.4cm,  bottom=2.4cm,
+  marginparwidth=3.8cm, marginparsep=0.6cm,
+  headheight=15pt, headsep=0.55cm, footskip=1.15cm}
+\setlength{\marginparpush}{6pt}
+\normalmarginpar % outer margin in twoside; right margin in oneside
+\RequirePackage[strict]{changepage}
+% Resolve the physical page after page breaking (requires repeated compilation).
+\newcommand*{\st@outershift}{%
+  \if@twoside\checkoddpage\ifoddpage\else
+    \hspace*{-\dimexpr\marginparsep+\marginparwidth\relax}%
+  \fi\fi}
+\newcommand{\st@widebox}[1]{\makebox[\textwidth][l]{\st@outershift#1}}
+% Reading headings stay on the body-text axis. Only their rules enter
+% the outer margin; overlay prevents a negative rule coordinate moving the text.
+\newlength{\st@ruleleft}
+\newlength{\st@ruleright}
+\newlength{\st@rulewidth}
+\newcommand*{\st@bodyrulebounds}{%
+  \setlength{\st@ruleleft}{0pt}\setlength{\st@ruleright}{\st@fw}%
+  \setlength{\st@rulewidth}{\textwidth}%
+  \if@twoside\checkoddpage\ifoddpage\else
+    \setlength{\st@ruleleft}{-\dimexpr\marginparsep+\marginparwidth\relax}%
+    \setlength{\st@ruleright}{\textwidth}%
+  \fi\fi}
+\newcommand{\st@bodywidebox}[1]{%
+  \makebox[\textwidth][l]{\st@bodyrulebounds #1}}
+\newcommand{\st@partwidebox}[1]{%
+  \ifst@exfull
+    \setlength{\st@ruleleft}{0pt}\setlength{\st@ruleright}{\st@fw}%
+    \setlength{\st@rulewidth}{\st@fw}%
+    \st@widebox{#1}%
+  \else\st@bodywidebox{#1}\fi}
+% Insert a completely blank verso when the next chapter must start on a recto.
+\newcommand*{\st@chapterclear}{%
+  \clearpage
+  \ifst@print@openright\if@twoside\ifodd\c@page\else
+    \hbox{}\thispagestyle{empty}\newpage
+  \fi\fi\fi}
+
+% Full width of text block + margin column (used by rules, bars, openers)
+\newlength{\st@fw}
+\newcommand*{\st@setfw}{%
+  \setlength{\st@fw}{\textwidth}%
+  \addtolength{\st@fw}{\marginparsep}%
+  \addtolength{\st@fw}{\marginparwidth}}
+\newlength{\st@mpw}
+
+%% ----------------------------------------------------------------------------
+%%  6. BOOK / CHAPTER / SECTION STATE (used by header and footer)
+%% ----------------------------------------------------------------------------
+\newif\ifst@frontmatter
+\newif\ifst@mainmatter
+\gdef\st@booktitle{Toán học THPT\ \textperiodcentered\ Chương trình 2025+}
+\gdef\st@chapnum{}
+\gdef\st@chaptitle{}
+\gdef\st@secnum{}
+\gdef\st@sectitle{}
+\newcommand*{\stsetbook}[1]{\gdef\st@booktitle{#1}}
+
+% Shared numbering policy. User labels remain semantic keys independent of order.
+\def\st@numbering{section}
+\def\st@thmpolicy{}% empty = inherit shared policy
+\newcounter{stanchor}
+\newcounter{stchapterid}
+\newcounter{stsectionid}
+\newcounter{stformula}
+\renewcommand*{\thestchapterid}{\st@chapnum}
+\renewcommand*{\thestsectionid}{\st@secnum}
+\def\st@numbersection{section}
+\def\st@numberchapter{chapter}
+\newcommand*{\st@numberprefix}{%
+  \ifx\st@numbering\st@numbersection
+    \ifx\st@secnum\@empty
+      \ifx\st@chapnum\@empty\else\st@chapnum.\fi
+    \else\st@secnum.\fi
+  \else\ifx\st@numbering\st@numberchapter
+    \ifx\st@chapnum\@empty\else\st@chapnum.\fi
+  \fi\fi}
+\renewcommand*{\theequation}{\st@numberprefix\arabic{equation}}
+\renewcommand*{\thestformula}{\theequation}
+\newcommand*{\stnumbering}[1]{%
+  \ifstrequal{#1}{section}{\gdef\st@numbering{section}}{%
+  \ifstrequal{#1}{chapter}{\gdef\st@numbering{chapter}}{%
+  \ifstrequal{#1}{continuous}{\gdef\st@numbering{continuous}}{%
+    \PackageError{stewartvn}{Unknown numbering policy #1}{Use section, chapter or continuous.}}}}}
+\newcommand*{\st@resetnumbers}[1]{%
+  \ifdefstring{\st@numbering}{#1}{\setcounter{stex}{0}\setcounter{stformula}{0}\setcounter{equation}{0}}{}%
+  \ifdefempty{\st@thmpolicy}{%
+    \ifdefstring{\st@numbering}{#1}{\setcounter{stthm}{0}}{}%
+  }{\ifdefstring{\st@thmpolicy}{#1}{\setcounter{stthm}{0}}{}}}
+\gdef\st@parttitle{}
+\newcommand*{\stqref}[1]{\hyperref[#1]{\nameref*{#1}}}
+
+% Letter-spaced text (microtype); degrades gracefully if tracking is missing
+\newcommand*{\st@ls}[2]{\textls[#1]{#2}}
+
+%% ----------------------------------------------------------------------------
+%%  7. HEADER AND FOOTER  (hairline across the margin column, crimson page box)
+%% ----------------------------------------------------------------------------
+\RequirePackage{fancyhdr}
+\RequirePackage{truncate}
+% Marks travel with the heading on the page; never read mutable title state
+% from the output routine. Each header has one bounded, single-line field.
+\DeclareRobustCommand{\st@headentry}[2]{%
+  \textcolor{stCrimson}{\bfseries #1}\hspace{0.9em}%
+  \textcolor{stSlate}{#2}}
+\newcommand*{\st@runninghead}[1]{%
+  \st@hdrfont\truncate{\headwidth}{\strut#1}}
+\newcommand*{\st@lessonhead}{%
+  \begingroup
+  \protected@edef\st@currentmark{\rightmark}%
+  \ifx\st@currentmark\@empty
+    \st@runninghead{\leftmark}%
+  \else
+    \st@runninghead{\rightmark}%
+  \fi
+  \endgroup}
+\newcommand*{\st@hdrfont}{\sffamily\stlabelfont}
+
+\newcommand*{\st@pagebox}{%
+  \begingroup\setlength{\fboxsep}{0pt}%
+  \colorbox{stCrimson}{\makebox[1.0cm][c]{%
+     \rule[-0.30cm]{0pt}{0.86cm}%
+     \sffamily\bfseries\fontsize{10}{12}\selectfont\color{white}\thepage}}%
+  \endgroup}
+
+\renewcommand{\headrule}{{\color{stSlate}\hrule width\headwidth height\headrulewidth}\vskip-\headrulewidth}
+\renewcommand{\footrule}{\vskip-\footruleskip\vskip-\footrulewidth
+  {\color{stSlate}\hrule width\headwidth height\footrulewidth}\vskip\footruleskip}
+
+\fancypagestyle{stewart}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0.4pt}%
+  \if@twoside
+    \fancyhead[LE]{\st@runninghead{\leftmark}}%
+    \fancyhead[RO]{\st@lessonhead}%
+  \else
+    \fancyhead[R]{\st@lessonhead}%
+  \fi
+  \fancyfoot[L]{\st@hdrfont\textcolor{stSlate!85}{\st@ls{100}{\MakeUppercase{\st@booktitle}}}}%
+  \fancyfoot[R]{\smash{\raisebox{-0.12cm}{\st@pagebox}}}%
+  \if@twoside
+    \fancyfoot[LE]{\smash{\raisebox{-0.12cm}{\st@pagebox}}}%
+    \fancyfoot[RE]{\st@hdrfont\textcolor{stSlate!85}{\st@ls{100}{\MakeUppercase{\st@booktitle}}}}%
+  \fi
+}
+
+% Chapter-opener page: no running header, same footer
+\fancypagestyle{stopener}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.4pt}%
+  \fancyfoot[L]{\st@hdrfont\textcolor{stSlate!85}{\st@ls{100}{\MakeUppercase{\st@booktitle}}}}%
+  \fancyfoot[R]{\smash{\raisebox{-0.12cm}{\st@pagebox}}}%
+  \if@twoside
+    \fancyfoot[LE]{\smash{\raisebox{-0.12cm}{\st@pagebox}}}%
+    \fancyfoot[RE]{\st@hdrfont\textcolor{stSlate!85}{\st@ls{100}{\MakeUppercase{\st@booktitle}}}}%
+  \fi
+}
+
+% Extend header and footer rules across the margin column
+\AtBeginDocument{%
+  \setlength{\st@mpw}{\marginparsep}%
+  \addtolength{\st@mpw}{\marginparwidth}%
+  \if@twoside
+    \fancyhfoffset[LE,RO]{\st@mpw}%
+  \else
+    \fancyhfoffset[R]{\st@mpw}%
+  \fi
+  \pagestyle{stewart}%
+}
+
+%% ----------------------------------------------------------------------------
+%%  8. MARGIN NOTES  (Ghi chu le / do thi nho / nhac lai kien thuc)
+%% ----------------------------------------------------------------------------
+%  \stmargin[Tieu de]{noi dung}
+\NewDocumentCommand{\stmargin}{o m}{%
+  \marginpar{%
+    \raggedright\stsupportfont\sffamily\color{stSlate}\parindent=0pt
+      {\color{stBlue}\rule{\marginparwidth}{0.9pt}}\par\nointerlineskip\vspace{4pt}%
+    \IfValueT{#1}{{\bfseries\color{stBlue}\st@ls{80}{\MakeUppercase{#1}}}\par\vspace{3pt}}%
+    #2\par}}
+
+%% ----------------------------------------------------------------------------
+%%  9. CHAPTER OPENER
+%%     \stchapter{Chapter no.}{Chapter title}{Real-world application}{TikZ code}
+%%     The TikZ code is drawn inside a framed picture, origin at the CENTRE of
+%%     the frame (frame = 8.9cm x 9.4cm, i.e. x in [-4.45,4.45], y in [-4.7,4.7]).
+%% ----------------------------------------------------------------------------
+\newcommand*{\stOpenerHeight}{12.3cm}   % height of the opener block in the flow
+\newcommand*{\stOpenerPanel}{15.0cm}    % warm panel height from the paper top
+\newcommand*{\stOpenerLeft}{8.5cm}      % left block width
+\newcommand*{\stOpenPicW}{8.9cm}        % picture frame width
+\newcommand*{\stOpenPicH}{9.4cm}        % picture frame height
+
+% Optional short title affects only running heads, not the opener or contents.
+\newcommand{\stchapter}[1][]{\def\st@shortchapter{#1}\st@chapter}
+\newcommand{\st@chapter}[4]{%
+  \st@chapterclear
+  \thispagestyle{stopener}%
+  \gdef\st@chapnum{#1}\gdef\st@chaptitle{#2}%
+  \st@resetnumbers{chapter}\gdef\st@parttitle{}%
+  \refstepcounter{stchapterid}\def\@currentlabelname{#2}%
+  \ifdefempty{\st@shortchapter}{\def\st@shortchapter{#2}}{}%
+  \markboth{\protect\st@headentry{CHƯƠNG #1}{\st@shortchapter}}{}%
+  \gdef\st@secnum{}\gdef\st@sectitle{}%
+  \addcontentsline{toc}{stchapter}{\protect\numberline{#1}#2}%
+  \st@setfw
+  \noindent\st@widebox{%
+  \vbox to \stOpenerHeight{%
+    % ---- full-bleed background: warm panel, crimson top stripe, gold rule ----
+    \hbox{\begin{tikzpicture}[remember picture,overlay]
+      \fill[stWarmBg] (current page.north west)
+         rectangle ($(current page.north east)+(0,-\stOpenerPanel)$);
+      \fill[stCrimson] (current page.north west)
+         rectangle ($(current page.north east)+(0,-0.5cm)$);
+      \fill[stSlate] ($(current page.north west)+(0,-0.5cm)$)
+         rectangle ($(current page.north east)+(0,-0.56cm)$);
+      \fill[stGold] ($(current page.north west)+(0,-\stOpenerPanel)$)
+         rectangle ($(current page.north east)+(0,-\stOpenerPanel-0.08cm)$);
+    \end{tikzpicture}}%
+    \nointerlineskip
+    \hbox to \st@fw{%
+      % ---------------- LEFT BLOCK: number, title, application -----------------
+      \parbox[t]{\stOpenerLeft}{\raggedright\parindent=0pt\sffamily
+        {\bfseries\fontsize{10}{12}\selectfont\color{stSlate}\st@ls{300}{CHƯƠNG}\par}%
+        \vspace{-4pt}%
+        {\fontsize{100}{84}\selectfont\bfseries\color{stCrimson}#1\par}%
+        \vspace{6pt}%
+        {\fontsize{24}{28}\selectfont\bfseries\color{stSlate}#2\par}%
+        \vspace{10pt}%
+        {\color{stGold}\rule{2.4cm}{2.4pt}}\par
+        \vspace{10pt}%
+        {\bfseries\stlabelfont\color{stBlue}\st@ls{200}{ỨNG DỤNG THỰC TẾ}\par}%
+        \vspace{3pt}%
+        {\rmfamily\fontsize{10}{13.6}\selectfont\color{black!88}#3\par}}%
+      \hfill
+      % ---------------- RIGHT BLOCK: framed TikZ illustration ------------------
+      \parbox[t]{\stOpenPicW}{%
+        \makebox[\stOpenPicW][l]{\begin{tikzpicture}[baseline=0pt]
+          \fill[stSlate!16] (0.14cm,-0.14cm) rectangle
+               ({\stOpenPicW+0.14cm},{-\stOpenPicH-0.14cm});
+          \fill[white] (0,0) rectangle (\stOpenPicW,-\stOpenPicH);
+          \begin{scope}
+            \clip (0,0) rectangle (\stOpenPicW,-\stOpenPicH);
+            \begin{scope}[shift={({0.5*\stOpenPicW},{-0.5*\stOpenPicH})}]
+              #4
+            \end{scope}
+          \end{scope}
+          \draw[stSlate!70,line width=0.5pt] (0,0) rectangle (\stOpenPicW,-\stOpenPicH);
+          \fill[stCrimson] (0,0) rectangle (\stOpenPicW,-0.09cm);
+        \end{tikzpicture}}}%
+    }%
+    \vss}}%
+  \par\nobreak\vspace{0.7cm}%
+  \noindent\ignorespaces}
+
+%% ----------------------------------------------------------------------------
+%% 10. SECTION (BAI HOC)  \stsection{1.1}{Ten bai hoc}
+%%     Crimson square code box joined to a long slate bar that runs through the
+%%     margin column.  Follow it with the stobjectives environment.
+%% ----------------------------------------------------------------------------
+\newcommand*{\st@sqW}{1.75cm}
+\newcommand*{\st@sqGap}{0.4cm}
+
+\newcommand{\stsection}[1][]{\def\st@shortsection{#1}\st@section}
+\newcommand{\st@section}[2]{%
+  \par\st@keepsection{#2}%
+  \par\vspace{1.7\baselineskip plus 0.5\baselineskip minus 0.2\baselineskip}%
+  \gdef\st@secnum{#1}\gdef\st@sectitle{#2}%
+  \st@resetnumbers{section}\gdef\st@parttitle{}%
+  \refstepcounter{stsectionid}\def\@currentlabelname{#2}%
+  \st@setfw
+  \noindent\st@bodywidebox{%
+    \begin{tikzpicture}[baseline=-0.07cm]
+      \path (0,0) rectangle (\textwidth,0);
+      \node[anchor=south west,inner sep=0pt,outer sep=0pt,
+            text width={\textwidth-\st@sqW-\st@sqGap},
+            align=left,font=\sffamily\bfseries\fontsize{17}{20}\selectfont,
+            text=stSlate,minimum height=1.2cm,anchor=south west]
+           (sttitle) at ({\st@sqW+\st@sqGap},0.14cm) {#2\strut};
+      \path let \p1=(sttitle.north) in
+            [fill=stCrimson] (0,0) rectangle (\st@sqW,{max(\y1+0.14cm,36pt)});
+      \path let \p1=(sttitle.north) in
+            node[white,font=\sffamily\bfseries\fontsize{16}{18}\selectfont]
+            at ({0.5*\st@sqW},{max(\y1+0.14cm,36pt)/2}) {#1};
+      \fill[stCrimson] (0,-0.07cm) rectangle (\st@sqW,0);
+      \begin{scope}[overlay]
+        \fill[stSlate] (\st@sqW,-0.07cm) rectangle (\st@ruleright,0);
+        \fill[stSlate] (\st@ruleleft,-0.07cm) rectangle (0,0);
+      \end{scope}
+    \end{tikzpicture}}%
+  \ifdefempty{\st@shortsection}{\def\st@shortsection{#2}}{}%
+  \markright{\protect\st@headentry{#1}{\st@shortsection}}%
+  \addcontentsline{toc}{stsec}{\protect\numberline{#1}#2}%
+  \par\nobreak\vspace{0.45cm}\noindent\ignorespaces}
+
+%% ----------------------------------------------------------------------------
+%% 11. LESSON OBJECTIVES  (Muc tieu bai hoc)
+%% ----------------------------------------------------------------------------
+\newenvironment{stobjectives}{%
+  \begin{tcolorbox}[enhanced,breakable,
+      colback=stWarmBg,colframe=stBlue,
+      boxrule=0pt,frame hidden,
+      borderline west={2.6pt}{0pt}{stBlue},
+      left=11pt,right=8pt,top=6pt,bottom=5pt,
+      before skip=2pt,after skip=12pt]
+  {\sffamily\bfseries\stlabelfont\color{stBlue}%
+   \st@ls{200}{MỤC TIÊU BÀI HỌC}\par}\vspace{3pt}%
+  \stbodyfont
+  \begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=0pt,parsep=0pt,partopsep=0pt,
+      label={\textcolor{stCrimson}{\rule[0.08ex]{0.42em}{0.42em}}}]%
+}{%
+  \end{itemize}
+  \end{tcolorbox}}
+
+%% ----------------------------------------------------------------------------
+%% 12. SUB-SECTION  \stsubsection{Ten muc nho}
+%% ----------------------------------------------------------------------------
+\newcommand{\stsubsection}[1]{%
+  \setbox\st@headingmeasure=\vbox{\hsize=\linewidth
+    \sffamily\bfseries\fontsize{12}{14}\selectfont #1\strut\par}%
+  \par\Needspace*{\dimexpr\ht\st@headingmeasure+\dp\st@headingmeasure+3\baselineskip\relax}%
+  \par\vspace{1.1\baselineskip plus 0.3\baselineskip}%
+  \phantomsection
+  \noindent{\color{stBlue}\rule[-0.1ex]{0.55em}{0.55em}}\hspace{0.5em}%
+  {\sffamily\bfseries\fontsize{12}{14}\selectfont\color{stBlue}#1}%
+  \addcontentsline{toc}{stsub}{#1}\par\nobreak\vspace{0.4\baselineskip}%
+  \noindent\ignorespaces}
+
+%% ============================================================================
+%%  STEP 2 -- MARGINALIA SYSTEM (cot le phu 3.8cm)
+%% ============================================================================
+
+% Common margin prose uses the support reading role.
+\newcommand*{\st@marginstart}[1]{%
+  \raggedright\stsupportfont\sffamily\color{stSlate}\parindent=0pt
+  {\color{#1}\rule{\marginparwidth}{0.9pt}}\par\nointerlineskip\vspace{4pt}}
+
+%% ---- 13. \stmarginnote{Tieu de nho}{Noi dung} -------------------------------
+\newcommand{\stmarginnote}[2]{%
+  \marginpar{%
+    \st@marginstart{stBlue}%
+    \ifblank{#1}{}{{\bfseries\color{stBlue}\st@ls{80}{\MakeUppercase{#1}}}\par\vspace{3pt}}%
+    #2\par}}
+
+%% ---- 14. \stmarginfig{Ma TikZ}{Chu thich hinh} ------------------------------
+%  The TikZ code is drawn in a frame as wide as the margin column; origin at the
+%  centre of the frame:  x in [-1.9,1.9] cm,  y in [-1.5,1.5] cm.
+\newcommand*{\stMarginFigH}{3.0cm}
+\newcommand{\stmarginfig}[2]{%
+  \marginpar{%
+    \st@marginstart{stBlue}%
+    \noindent\begin{tikzpicture}[baseline=0pt,font=\scriptsize\sffamily]
+      \fill[white] (0,0) rectangle (\marginparwidth,-\stMarginFigH);
+      \begin{scope}
+        \clip (0,0) rectangle (\marginparwidth,-\stMarginFigH);
+        \begin{scope}[shift={({0.5*\marginparwidth},{-0.5*\stMarginFigH})}]
+          #1
+        \end{scope}
+      \end{scope}
+      \draw[stBlue!55,line width=0.4pt] (0,0) rectangle (\marginparwidth,-\stMarginFigH);
+    \end{tikzpicture}\par\vspace{4pt}%
+    {\bfseries\color{stBlue}Hình.\ }#2\par}}
+
+%% ---- 15. \stbiobox{Ten}{Nam sinh - Nam mat}{Dong gop} -----------------------
+\newcommand{\stbiobox}[3]{%
+  \marginpar{%
+    \raggedright\stsupportfont\parindent=0pt
+    \begin{tcolorbox}[enhanced,width=\marginparwidth,
+        colback=stWarmBg,colframe=stGold,boxrule=0.9pt,arc=0pt,
+        left=6pt,right=6pt,top=5pt,bottom=6pt,before skip=0pt,after skip=0pt]
+      {\sffamily\bfseries\stlabelfont\color{stGold!70!black}%
+       \st@ls{160}{TIỂU SỬ}\par}\vspace{2pt}%
+      {\sffamily\bfseries\fontsize{10}{12}\selectfont\color{stCrimson}#1\par}%
+      {\sffamily\stlabelfont\color{stSlate!80}#2\par}\vspace{2pt}%
+      {\color{stGold}\rule{\dimexpr\linewidth\relax}{0.6pt}}\par\vspace{3pt}%
+      {\rmfamily\stsupportfont\color{black!88}#3\par}%
+    \end{tcolorbox}}}
+
+%% ---- 16. \stwarningmargin{Noi dung canh bao} --------------------------------
+\newcommand*{\st@warntri}{%
+  \begin{tikzpicture}[baseline=0.02cm,scale=1.2]
+    \draw[stGold,fill=stGold,line join=round,line width=1.4pt]
+      (0.02,0.02) -- (0.58,0.02) -- (0.30,0.52) -- cycle;
+    \node[white,font=\sffamily\bfseries\stlabelfont] at (0.30,0.21) {!};
+  \end{tikzpicture}}
+
+\newcommand{\stwarningmargin}[1]{%
+  \marginpar{%
+    \st@marginstart{stGold}%
+    \st@warntri\hspace{6pt}%
+    {\bfseries\stlabelfont\color{stCrimson}\st@ls{140}{CẢNH BÁO}}\par
+    \vspace{4pt}#1\par}}
+
+%% ============================================================================
+%%  STEP 2 -- TITLE PAGE
+%%  \sttitlepage{Ten sach}{Phu de}{Tac gia}{Nam xuat ban}
+%% ============================================================================
+\newcommand{\sttitlepage}[4]{%
+  \clearpage
+  \pagenumbering{roman}\global\st@frontmattertrue%
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \begin{scope}[shift={(current page.north west)}]
+      % ---- crimson band with fine vector graph paper -------------------------
+      \fill[stCrimson] (0,0) rectangle (21,-12.5);
+      \begin{scope}
+        \clip (0,0) rectangle (21,-12.5);
+        \begin{scope}[shift={(10.5,-6.25)}]
+          \foreach \i in {-11,...,11}{%
+            \draw[white,opacity=0.10,line width=0.35pt] (\i,-7) -- (\i,7);}
+          \foreach \j in {-7,...,7}{%
+            \draw[white,opacity=0.10,line width=0.35pt] (-11,\j) -- (11,\j);}
+          \foreach \i in {-10,-5,0,5,10}{%
+            \draw[white,opacity=0.18,line width=0.6pt] (\i,-7) -- (\i,7);}
+          \foreach \j in {-5,0,5}{%
+            \draw[white,opacity=0.18,line width=0.6pt] (-11,\j) -- (11,\j);}
+          % axes
+          \draw[-{Stealth[length=7pt]},white,opacity=0.55,line width=0.8pt] (-10.5,-1.5) -- (10.6,-1.5);
+          \draw[-{Stealth[length=7pt]},white,opacity=0.55,line width=0.8pt] (3,-6.2) -- (3,6.2);
+          % sine wave
+          \draw[white,opacity=0.65,line width=1pt,domain=-10.4:10.4,samples=140,smooth,variable=\x]
+                plot ({\x},{-1.5+1.6*sin(45*\x)});
+          % parabola (dashed)
+          \draw[white,opacity=0.55,dashed,line width=0.9pt,domain=-5.2:5.2,samples=60,smooth,variable=\x]
+                plot ({\x-4.5},{3.9-0.22*\x*\x});
+          % cubic with horizontal tangents (gold)
+          \draw[stGold,line width=2pt,domain=-2.25:2.25,samples=80,smooth,variable=\t]
+                plot ({3+1.25*\t},{-1.5+0.9*(\t^3-3*\t)/1.4});
+          \draw[stGold,dashed,line width=0.9pt] (-0.3,0.343) -- (5.2,0.343);
+          \draw[stGold,dashed,line width=0.9pt] (0.8,-3.343) -- (6.3,-3.343);
+          \fill[stGold,draw=white,line width=1pt] (1.75,0.343) circle (0.14);
+          \fill[stGold,draw=white,line width=1pt] (4.25,-3.343) circle (0.14);
+        \end{scope}
+        % translucent crimson veil under the title block (legibility)
+        \fill[stCrimson,opacity=0.84] (0,-7.0) rectangle (21,-12.5);
+      \end{scope}
+      \fill[stGold]  (0,-12.5) rectangle (21,-12.62);
+      % ---- typography hierarchy ----------------------------------------------
+      \node[anchor=west,white,font=\sffamily\bfseries\stlabelfont]
+            at (2.2,-2.1) {\st@ls{260}{\MakeUppercase{\st@booktitle}}};
+      \fill[stGold] (2.2,-2.65) rectangle (4.6,-2.72);
+      \node[anchor=south west,inner sep=0pt,text width=15.8cm,align=left,white,
+            font=\sffamily\bfseries\fontsize{38}{42}\selectfont]
+            at (2.2,-11.7) {#1};
+      \fill[stGold] (2.2,-13.5) rectangle (4.6,-13.62);
+      \node[anchor=north west,inner sep=0pt,text width=15.4cm,align=left,stSlate,
+            font=\sffamily\fontsize{15}{20}\selectfont]
+            at (2.2,-14.0) {#2};
+      % ---- author and year ---------------------------------------------------
+      \node[anchor=west,stCrimson,font=\sffamily\bfseries\stlabelfont]
+            at (2.2,-24.3) {\st@ls{240}{TÁC GIẢ}};
+      \node[anchor=north west,inner sep=0pt,text width=14cm,align=left,stSlate,
+            font=\sffamily\bfseries\fontsize{14}{18}\selectfont]
+            at (2.2,-24.7) {#3};
+      \fill[stSlate] (0,-28.5) rectangle (21,-29.7);
+      \fill[stCrimson] (0,-28.5) rectangle (2.2,-29.7);
+      \node[anchor=east,white,font=\sffamily\bfseries\fontsize{10}{12}\selectfont]
+            at (18.8,-29.1) {\st@ls{200}{#4}};
+    \end{scope}
+  \end{tikzpicture}%
+  \null\clearpage}
+
+%% ============================================================================
+%%  STEP 2 -- TABLE OF CONTENTS
+%%  Levels:  stchapter (crimson)  >  stsec (lesson)  >  stsub (topic)
+%% ============================================================================
+\newcommand*{\st@tocrmarg}{2.6em}
+
+\newcommand*{\l@stchapter}[2]{%
+  \par\addpenalty{-\@highpenalty}\addvspace{17pt plus 3pt}%
+  \begingroup
+    \parindent\z@ \rightskip\st@tocrmarg \parfillskip-\rightskip \leavevmode
+    \sffamily\bfseries\fontsize{12.5}{15}\selectfont
+    \@tempdima=6.6em
+    \renewcommand*{\numberline}[1]{\hb@xt@\@tempdima{\color{stCrimson}\st@ls{100}{CHƯƠNG}~##1\hfil}}%
+    \color{stSlate}#1\nobreak\hfil\nobreak
+    \hb@xt@\st@tocrmarg{\hss\color{stCrimson}#2}\par
+  \endgroup
+  \nobreak\vskip2pt{\color{stCrimson}\hrule height0.7pt}\vskip3pt\nobreak}
+
+\newcommand*{\l@stsec}[2]{%
+  \par\addpenalty{\@secpenalty}\addvspace{5pt plus 1pt}%
+  \begingroup
+    \parindent1.2em \leftskip1.2em \rightskip\st@tocrmarg \parfillskip-\rightskip
+    \@afterindenttrue \interlinepenalty\@M \leavevmode
+    \sffamily\fontsize{10.5}{13}\selectfont
+    \@tempdima=2.4em \advance\leftskip\@tempdima
+    \renewcommand*{\numberline}[1]{\hb@xt@\@tempdima{\color{stCrimson}\bfseries##1\hfil}}%
+    \null\nobreak\hskip-\leftskip {\color{stSlate}#1}\nobreak
+    \leaders\hbox to 0.7em{\hss\textcolor{stSlate!45}{.}\hss}\hfill\nobreak
+    \hb@xt@\st@tocrmarg{\hss\color{stSlate}#2}\par
+  \endgroup}
+
+\newcommand*{\l@stsub}[2]{%
+  \par\addpenalty{\@secpenalty}\addvspace{1pt}%
+  \begingroup
+    \parindent3.6em \leftskip3.6em \rightskip\st@tocrmarg \parfillskip-\rightskip
+    \@afterindenttrue \interlinepenalty\@M \leavevmode
+    \sffamily\fontsize{9}{11}\selectfont\color{stSlate!80}%
+    \null\nobreak\hskip-\leftskip {\color{stBlue}\rule[0.05ex]{0.38em}{0.38em}}\hspace{0.45em}#1\nobreak
+    \leaders\hbox to 0.7em{\hss\textcolor{stSlate!35}{.}\hss}\hfill\nobreak
+    \hb@xt@\st@tocrmarg{\hss#2}\par
+  \endgroup}
+
+\newcommand*{\stfrontmatter}{\clearpage\pagenumbering{roman}\global\st@frontmattertrue\global\st@mainmatterfalse}
+\newcommand{\sttoc}{%
+  \clearpage
+  \ifst@mainmatter\else\ifst@frontmatter\else
+    \pagenumbering{roman}\global\st@frontmattertrue
+  \fi\fi
+  \thispagestyle{stopener}%
+  \gdef\st@chapnum{}\gdef\st@chaptitle{}\gdef\st@secnum{}\gdef\st@sectitle{}%
+  \markboth{}{}% clear running heads on all contents pages
+  \st@bookmark{0}{Mục lục}%
+  \st@setfw
+  \noindent\st@bodywidebox{%
+    \begin{tikzpicture}[baseline=0pt]
+      \path (0,0) rectangle (\textwidth,0);
+      \node[anchor=south west,inner sep=0pt,text=stCrimson,
+            font=\sffamily\bfseries\stlabelfont]
+            at (0,1.45cm) {\st@ls{260}{NỘI DUNG SÁCH}};
+      \node[anchor=south west,inner sep=0pt,text=stSlate,
+            font=\sffamily\bfseries\fontsize{32}{36}\selectfont]
+            at (0,0.28cm) {Mục lục};
+      \fill[stCrimson] (0,0) rectangle (3.2cm,0.1cm);
+      \begin{scope}[overlay]
+        \fill[stSlate] (3.2cm,0) rectangle (\st@ruleright,0.1cm);
+        \fill[stSlate] (\st@ruleleft,0) rectangle (0,0.1cm);
+      \end{scope}
+    \end{tikzpicture}}%
+  \par\vspace{0.5cm}%
+  \@starttoc{toc}%
+  \clearpage}
+\renewcommand{\tableofcontents}{\sttoc}
+
+% Switch from front matter (roman) to main matter (arabic, restarts at 1)
+\newcommand{\stmainmatter}{%
+  \clearpage
+  \global\st@mainmattertrue\global\st@frontmatterfalse
+  % Keep printed page 1 on a physical recto, even with a multi-page contents.
+  \if@twoside\ifodd\c@page\else
+    \hbox{}\thispagestyle{empty}\newpage
+  \fi\fi
+  \pagenumbering{arabic}\setcounter{page}{1}}
+
+
+%% ============================================================================
+%%  STEP 3 -- WORKED EXAMPLES  (He thong Vi du mau)
+%%
+%%    \begin{stexample}[mucdo=NB|TH|VD|VDC, id=nhan]{Tieu de / Nguon de}
+%%       De bai ...
+%%       \begin{stsolution}
+%%          \stexplain{Buoc bien doi}{Binh luan tu duy ben phai}        (cach 1)
+%%          \sttwocolsol[Tieu de cot phai]{Loi giai}{Phan tich tu duy}   (cach 2)
+%%       \end{stsolution}
+%%       \stpractice{Bai tuong tu}{Dap so}
+%%    \end{stexample}
+%%
+%%    \stresetex  : dat lai bo dem Vi du (vi du o dau moi chuong).
+%%    \ref{nhan}  : tham chieu so Vi du.
+%% ============================================================================
+
+%% ---- 17. Difficulty colours (one per level) ---------------------------------
+% (stNB is defined with the theme palette in section 3)
+\colorlet{stTH}{stBlue}                  % Thong hieu    : blue
+\colorlet{stVD}{stGold!90!black}         % Van dung      : amber
+\colorlet{stVDC}{stCrimson}              % Van dung cao  : crimson
+
+% (stPastel is defined with the theme palette in section 3)
+\newcounter{stex}
+\renewcommand*{\thestex}{\st@numberprefix\arabic{stex}}
+\newcommand*{\stresetex}{\setcounter{stex}{0}}
+\newif\ifst@solended
+
+\pgfkeys{/stex/mucdo/.store in=\st@exlevel,
+         /stex/id/.store in=\st@exid}
+
+% \st@exsetlevel : defines \st@exn (stars), \st@exname and colour stExCol
+\newcommand*{\st@exsetlevel}{%
+  \ifdefstring{\st@exlevel}{NB}{%
+    \def\st@exn{1}\def\st@exname{NHẬN BIẾT}\colorlet{stExCol}{stNB}}{%
+  \ifdefstring{\st@exlevel}{TH}{%
+    \def\st@exn{2}\def\st@exname{THÔNG HIỂU}\colorlet{stExCol}{stTH}}{%
+  \ifdefstring{\st@exlevel}{VDC}{%
+    \def\st@exn{4}\def\st@exname{VẬN DỤNG CAO}\colorlet{stExCol}{stVDC}}{%
+    \def\st@exn{3}\def\st@exname{VẬN DỤNG}\colorlet{stExCol}{stVD}}}}}
+
+% \st@exstars{n} : n filled stars out of four
+\newcommand*{\st@exstars}[1]{%
+  \@tempcnta=\z@
+  \@whilenum\@tempcnta<4\do{%
+    \advance\@tempcnta\@ne
+    \ifnum\@tempcnta>#1\relax
+      \textcolor{stExCol!45}{$\star$}\else
+      \textcolor{stExCol}{$\bigstar$}\fi
+    \ifnum\@tempcnta<4\relax\,\fi}}
+
+% thin closing rule with a small triangle at the right (end of an example)
+\newcommand*{\st@excloserule}{%
+  \par\vspace{5pt}%
+  \noindent\makebox[\textwidth][l]{%
+    \begin{tikzpicture}[baseline=0pt]
+      \draw[stBlue,line width=0.4pt] (0,0) -- ({\textwidth-13pt},0);
+      \node[anchor=east,inner sep=0pt,text=stBlue] at (\textwidth,0)
+        {\scriptsize$\blacktriangle$};
+    \end{tikzpicture}}%
+  \par}
+
+%% ---- 18. The example environment --------------------------------------------
+\NewDocumentEnvironment{stexample}{O{} m}{%
+  \stbodyfont
+  \setbox\st@headingmeasure=\vbox{\hsize=\linewidth
+    \sffamily\bfseries\fontsize{11}{13.5}\selectfont #2\strut\par}%
+  \par\Needspace*{\dimexpr\ht\st@headingmeasure+\dp\st@headingmeasure+5\baselineskip\relax}%
+  \def\st@exlevel{VD}\def\st@exid{}%
+  \pgfkeys{/stex/.cd,#1}%
+  \st@exsetlevel
+  \stepcounter{stanchor}\refstepcounter{stex}%
+  \protected@edef\@currentlabelname{Ví dụ \thestex: \unexpanded{#2}}%
+  \ifdefempty{\st@exid}{}{\expandafter\label\expandafter{\st@exid}}%
+  \global\st@solendedfalse
+  \par\vspace{1.5\baselineskip plus 0.5\baselineskip minus 0.2\baselineskip}%
+  \st@setfw
+  \noindent\st@bodywidebox{%
+    \begin{tikzpicture}[baseline=0pt]
+      \path (0,0) rectangle (\textwidth,0);
+      \node[anchor=south west,inner xsep=9pt,inner ysep=4.5pt,fill=stBlue,
+            text=white,font=\sffamily\bfseries\fontsize{10}{12}\selectfont]
+            (lab) at (0,0) {\st@ls{120}{VÍ DỤ \thestex}};
+      \node[anchor=west,inner sep=0pt,font=\fontsize{10}{12}\selectfont]
+            (stars) at ([xshift=10pt]lab.east) {\st@exstars{\st@exn}};
+      \node[anchor=west,inner sep=0pt,text=stExCol,
+            font=\sffamily\bfseries\stlabelfont]
+            at ([xshift=7pt]stars.east) {\st@ls{160}{\st@exname}};
+      \begin{scope}[overlay]
+        \draw[stBlue,line width=1.3pt]
+          (\st@ruleleft,0) -- (\st@ruleright,0);
+      \end{scope}
+    \end{tikzpicture}}%
+  \par\nobreak
+  \ifblank{#2}{\vspace{7pt}}{%
+    \vspace{6pt}\noindent
+    {\sffamily\bfseries\fontsize{11}{13.5}\selectfont\color{stSlate}#2}\par
+    \nobreak\vspace{5pt}}%
+  \noindent\ignorespaces}{%
+  \ifst@solended\else\st@excloserule\fi
+  \par\vspace{1.1\baselineskip plus 0.4\baselineskip}}
+
+%% ---- 19. Solutions: split between paragraphs/steps, repeat continuation label.
+\tcbset{st solution flow/.style={enhanced,breakable,use color stack,blanker,
+  left=0pt,right=0pt,top=0pt,bottom=0pt,boxsep=0pt,
+  before skip=0pt,after skip=0pt,lines before break=3,
+  title after break={Lời giải tiếp},
+  fonttitle=\sffamily\bfseries\stlabelfont,coltitle=stBlue,
+  colbacktitle=white,toptitle=2pt,bottomtitle=5pt,
+  pad at break*=4pt}}
+\newenvironment{stsolution}{%
+  \stbodyfont
+  \par\addvspace{0.7\baselineskip}%
+  \begin{tcolorbox}[st solution flow]
+  \allowdisplaybreaks[1]% allow long align blocks to split at row boundaries
+  \noindent{\color{stBlue}\rule[-0.1ex]{0.55em}{0.55em}}\hspace{0.5em}%
+  {\sffamily\bfseries\fontsize{9.5}{12}\selectfont\color{stBlue}%
+   \st@ls{160}{LỜI GIẢI}}\par\nobreak\vspace{0.35\baselineskip}%
+  \ignorespaces}{%
+  \par\end{tcolorbox}\nopagebreak\st@excloserule\global\st@solendedtrue}
+
+% A step label belongs to its first argument/paragraph, not the prior page.
+\NewDocumentCommand{\stsolstep}{m}{%
+  \par\addvspace{3pt}\noindent\textbf{#1}\par\nobreak\vspace{2pt}%
+  \ignorespaces}
+
+% Attach a short conclusion to the preceding line/display. For a stronger
+% guarantee, stresult groups the final calculation AND conclusion as one unit.
+\NewDocumentCommand{\stconclusion}{+m}{%
+  \par\nobreak\begingroup\interlinepenalty=10000
+  \noindent\textbf{Kết luận: }#1\par\endgroup}
+\NewDocumentCommand{\stresult}{+m +m}{%
+  \par\begin{tcolorbox}[enhanced,blanker,left=0pt,right=0pt,
+    top=0pt,bottom=0pt,boxsep=0pt,before skip=3pt,after skip=3pt]
+    #1\par\nobreak\stconclusion{#2}%
+  \end{tcolorbox}}
+
+%% ---- 20--21. Adaptive solution layout --------------------------------------
+% Existing calls remain valid. Optional per-call options follow the old title:
+% \stexplain[layout=stacked]{math}{analysis}
+% \sttwocolsol[Analysis title][layout=stacked]{working}{analysis}
+\def\st@solutionlayout{auto}
+\pgfkeys{/stsol/layout/.is choice,
+  /stsol/layout/auto/.code={\def\st@layout{auto}},
+  /stsol/layout/columns/.code={\def\st@layout{columns}},
+  /stsol/layout/stacked/.code={\def\st@layout{stacked}}}
+\newcommand*{\stsetsolutionlayout}[1]{%
+  \begingroup\pgfkeys{/stsol/layout=#1}% validates the choice
+  \global\let\st@solutionlayout\st@layout\endgroup}
+\newsavebox{\st@workmeasure}
+\newsavebox{\st@thoughtmeasure}
+\newsavebox{\st@formulameasure}
+\newif\ifst@stacksolution
+\newlength{\st@workwidth}
+\newlength{\st@thoughtwidth}
+% Inspect natural line widths in the trial box (including display lines).
+\newif\ifst@trialwide
+\newbox\st@scanline
+\newbox\st@naturalwidth
+\newcommand*{\st@scanlines}{%
+  \let\st@scannext\relax
+  \ifnum\lastnodetype=11 \unskip\let\st@scannext\st@scanlines
+  \else\ifnum\lastnodetype=12 \unkern\let\st@scannext\st@scanlines
+  \else\ifnum\lastnodetype=13 \unpenalty\let\st@scannext\st@scanlines
+  \else\ifnum\lastnodetype=1
+    \setbox\st@scanline=\lastbox
+    \setbox\st@naturalwidth=\hbox{\unhcopy\st@scanline}%
+    \ifdim\wd\st@naturalwidth>\dimexpr\hsize+2pt\relax
+      \global\st@trialwidetrue\fi
+    \let\st@scannext\st@scanlines
+  \else\ifnum\lastnodetype=2
+    \setbox\st@scanline=\lastbox
+    \setbox\st@naturalwidth=\vbox{\unvbox\st@scanline\st@scanlines}%
+    \let\st@scannext\st@scanlines
+  \fi\fi\fi\fi\fi
+  \st@scannext}
+% Trial typesetting must not emit duplicate labels, destinations or counters.
+\newcommand{\st@trial}[3]{%
+  \begingroup
+  \def\st@restorecounters{}%
+  \def\@elt##1{\edef\st@restorecounters{\st@restorecounters
+    \noexpand\setcounter{##1}{\number\value{##1}}}}\cl@@ckpt
+  \let\label\@gobble\let\index\@gobble
+  \let\protected@write\@gobblethree
+  \let\hyper@anchorstart\@gobble\let\hyper@anchorend\@empty
+  \setbox#1=\vbox{\hsize=#2\linewidth=#2\relax
+    \parindent=0pt\raggedright\hfuzz=\maxdimen\hbadness=10000
+    #3\par}%
+  \global\st@trialwidefalse
+  \setbox\st@naturalwidth=\vbox{\hsize=#2\unvcopy#1\st@scanlines}%
+  \global\setbox#1=\copy#1%
+  \st@restorecounters
+  \endgroup}
+\newcommand*{\st@selectlayout}[1]{%
+  \let\st@layout\st@solutionlayout
+  \pgfkeys{/stsol/.cd,#1}%
+  \st@stacksolutionfalse
+  \ifdefstring{\st@layout}{stacked}{\st@stacksolutiontrue}{}%
+}
+% Stacked analysis stays in the main paragraph stream, so it can cross pages
+% even inside the enclosing breakable stsolution. Never nest a long boxed panel.
+\newcommand{\st@analysisflow}[2]{%
+  \par\addvspace{5pt}\begingroup
+  \parindent=0pt\leftskip=7pt\rightskip=6pt
+  \stsupportfont\color{stBlue!55!black}%
+  \noindent\hspace*{-7pt}%
+  {\setlength{\fboxsep}{4pt}\colorbox{stPastel}{%
+    \parbox{\dimexpr\linewidth-14pt\relax}{\sffamily\bfseries\stlabelfont
+      \color{stBlue}\st@ls{140}{\MakeUppercase{#1}}}}}\par\nobreak\vspace{3pt}%
+  #2\par\endgroup}
+\NewDocumentCommand{\stexplain}{O{} +m +m}{%
+  \par\addvspace{3pt}\begingroup
+  \st@selectlayout{#1}%
+  \setlength{\st@workwidth}{\dimexpr0.595\linewidth-1.2em\relax}%
+  \setlength{\st@thoughtwidth}{\dimexpr0.38\linewidth-7pt\relax}%
+  \ifdefstring{\st@layout}{auto}{%
+    \sbox{\st@formulameasure}{$\displaystyle #2$}%
+    \ifdim\wd\st@formulameasure>\st@workwidth\st@stacksolutiontrue\fi
+    \st@trial{\st@thoughtmeasure}{\st@thoughtwidth}{\sffamily\stsupportfont #3}%
+    \ifdim\dimexpr\ht\st@thoughtmeasure+\dp\st@thoughtmeasure\relax>100pt
+      \st@stacksolutiontrue\fi
+  }{}%
+  \ifst@stacksolution
+    \noindent $\displaystyle #2$\par\nobreak
+    \st@analysisflow{Tư duy}{#3}%
+  \else
+    \noindent
+    \parbox[c]{0.595\linewidth}{\raggedright\leftskip=1.2em $\displaystyle #2$}%
+    \hspace{0.025\linewidth}%
+    \parbox[c]{0.38\linewidth}{%
+      \begin{tcolorbox}[enhanced,blank,width=\linewidth,
+        borderline west={0.9pt}{0pt}{stBlue},
+        left=7pt,right=0pt,top=1pt,bottom=1pt,before skip=0pt,after skip=0pt]
+        \raggedright\sffamily\stsupportfont
+        \color{stBlue!85!black}\parindent=0pt #3\par
+      \end{tcolorbox}}\par
+  \fi
+  \endgroup\par\addvspace{3pt}}
+
+\NewDocumentCommand{\st@twocolumns}{m +m +m}{%
+  \par\vspace{5pt}%
+  \begin{tcolorbox}[skin=bicolor,sidebyside,sidebyside align=top,
+      lefthand ratio=0.68,sidebyside gap=10pt,
+      colback=white,colbacklower=stPastel,
+      frame hidden,boxrule=0pt,arc=0pt,
+      overlay={\draw[stBlue!45,line width=0.5pt]
+                 (frame.north west) -- (frame.north east)
+                 (frame.south west) -- (frame.south east);},
+      segmentation style={solid,draw=stBlue!45,line width=0.5pt},
+      left=0pt,right=6pt,top=5pt,bottom=5pt,
+      before skip=0pt,after skip=0pt,
+      before upper={\parindent=0pt\raggedright},
+      before lower={\parindent=0pt\raggedright\stsupportfont},
+      collower=stBlue!55!black]
+    #2
+  \tcblower
+    {\bfseries\sffamily\stlabelfont\color{stBlue}%
+     \st@ls{140}{\MakeUppercase{#1}}\par}%
+    \vspace{3pt}%
+    #3
+  \end{tcolorbox}%
+  \par\vspace{3pt}}
+
+
+\NewDocumentCommand{\sttwocolsol}{O{TƯ DUY} O{} +m +m}{%
+  \par\begingroup\st@selectlayout{#2}%
+  \ifdefstring{\st@layout}{auto}{%
+    \setlength{\st@workwidth}{\dimexpr0.68\linewidth-10pt\relax}%
+    \setlength{\st@thoughtwidth}{\dimexpr0.32\linewidth-16pt\relax}%
+    \st@trial{\st@workmeasure}{\st@workwidth}{#3}%
+    \ifst@trialwide\st@stacksolutiontrue\fi
+    \st@trial{\st@thoughtmeasure}{\st@thoughtwidth}{\stsupportfont #4}%
+    \ifst@trialwide\st@stacksolutiontrue\fi
+    \ifdim\dimexpr\ht\st@workmeasure+\dp\st@workmeasure\relax>0.32\textheight
+      \st@stacksolutiontrue\fi
+    \ifdim\dimexpr\ht\st@thoughtmeasure+\dp\st@thoughtmeasure\relax>112.5pt
+      \st@stacksolutiontrue\fi
+  }{}%
+  \ifst@stacksolution
+    \par\addvspace{5pt}\noindent{\color{stBlue!45}\rule{\linewidth}{0.5pt}}\par\nobreak
+    \begingroup\parindent=0pt\raggedright #3\par\endgroup
+    \st@analysisflow{#1}{#4}%
+    \noindent{\color{stBlue!45}\rule{\linewidth}{0.5pt}}\par
+  \else
+    \st@twocolumns{#1}{#3}{#4}%
+  \fi
+  \endgroup\par\addvspace{3pt}}
+
+%% ---- 22. \stpractice{Bai tuong tu}{Dap so} ----------------------------------
+\newcommand{\stpractice}[2]{%
+  \par\vspace{5pt}%
+  \begin{tcolorbox}[enhanced,breakable,colback=stWarmBg,frame hidden,
+      boxrule=0pt,arc=0pt,borderline west={2.4pt}{0pt}{stGold},
+      left=10pt,right=8pt,top=5pt,bottom=5pt,
+      before skip=2pt,after skip=0pt]
+    {\sffamily\bfseries\stlabelfont\color{stGold!75!black}%
+     \st@ls{200}{LUYỆN TẬP}\par}\vspace{2pt}%
+    \parindent=0pt #1\par\vspace{3pt}%
+    \noindent\hfill
+    \tcbox[on line,enhanced,colback=white,colframe=stBlue,boxrule=0.5pt,arc=3pt,
+           left=4pt,right=4pt,top=1.5pt,bottom=1.5pt,boxsep=0pt]{%
+      {\sffamily\bfseries\stlabelfont\color{stBlue}\st@ls{120}{ĐÁP SỐ}}%
+      \hspace{5pt}\stsupportfont #2}\par
+  \end{tcolorbox}%
+  \par\vspace{2pt}}
+
+
+%% ============================================================================
+%%  STEP 4 -- REAL-WORLD MODELING  &  APPLIED PROJECT
+%%
+%%    \begin{stmodeling}[linhvuc=Kinh tế|Vật lý|Sinh học|Kỹ thuật]{Ten bai toan}
+%%       De bai ...
+%%       \modelphase{1}{Thiet lap mo hinh toan hoc}  ...
+%%       \modelphase{2}{Giai bai toan giai tich}     ...
+%%       \modelphase{3}{Ket luan thuc tien}          ...
+%%    \end{stmodeling}
+%%
+%%    \begin{stproject}[Nhan nho]{Ten du an kham pha}
+%%       Van ban mo dau ...
+%%       \stprojfig[chieu cao]{ma TikZ, goc toa do o tam}{Chu thich}
+%%       \begin{stprojq} \item ... \end{stprojq}
+%%    \end{stproject}
+%% ============================================================================
+
+%% ---- 23. Field colours ------------------------------------------------------
+\colorlet{stFieldKT}{stGold!90!black}    % Kinh te
+\colorlet{stFieldVL}{stBlue}             % Vat ly
+\colorlet{stFieldSH}{stNB}               % Sinh hoc
+\colorlet{stFieldKY}{stSlate}            % Ky thuat
+
+\pgfkeys{/stmod/linhvuc/.store in=\st@modfield}
+
+% \st@modsetfield : defines colour stModCol and label \st@modlabel
+\newcommand*{\st@modsetfield}{%
+  \ifdefstring{\st@modfield}{Vật lý}{%
+    \colorlet{stModCol}{stFieldVL}\def\st@modlabel{VẬT LÝ HỌC}}{%
+  \ifdefstring{\st@modfield}{Sinh học}{%
+    \colorlet{stModCol}{stFieldSH}\def\st@modlabel{SINH HỌC}}{%
+  \ifdefstring{\st@modfield}{Kỹ thuật}{%
+    \colorlet{stModCol}{stFieldKY}\def\st@modlabel{KỸ THUẬT}}{%
+    \colorlet{stModCol}{stFieldKT}\def\st@modlabel{KINH TẾ HỌC}}}}}
+
+%% ---- 24. The modeling environment ------------------------------------------
+\NewDocumentEnvironment{stmodeling}{O{} m}{%
+  \def\st@modfield{Kinh tế}%
+  \pgfkeys{/stmod/.cd,#1}%
+  \st@modsetfield
+  \par\vspace{1.4\baselineskip plus 0.5\baselineskip minus 0.2\baselineskip}%
+  \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=stModCol!75!white,
+      boxrule=0.6pt,arc=3pt,
+      borderline west={3.2pt}{0pt}{stModCol},
+      left=12pt,right=10pt,top=8pt,bottom=8pt,
+      before skip=0pt,after skip=0pt]
+    \noindent
+    \tcbox[on line,enhanced,colback=stModCol,colframe=stModCol,boxrule=0pt,arc=2.5pt,
+           left=6pt,right=6pt,top=2.5pt,bottom=2.5pt,boxsep=0pt]{%
+      \sffamily\bfseries\stlabelfont\color{white}%
+      \st@ls{140}{MÔ HÌNH HÓA: \st@modlabel}}%
+    \par\vspace{5pt}\noindent
+    {\sffamily\bfseries\fontsize{12}{15}\selectfont\color{stSlate}#2\par}%
+    \vspace{3pt}{\color{stModCol!45}\hrule height0.5pt}\vspace{6pt}%
+    \noindent\ignorespaces}{%
+  \end{tcolorbox}%
+  \par\vspace{1.1\baselineskip plus 0.4\baselineskip}}
+
+%% ---- 25. \modelphase{n}{Tieu de giai doan} ----------------------------------
+\newcommand{\modelphase}[2]{%
+  \par\vspace{0.6\baselineskip plus 0.2\baselineskip}%
+  \noindent
+  \begin{tikzpicture}[baseline=-0.7ex]
+    \node[circle,fill=stModCol,text=white,inner sep=0pt,minimum size=15pt,
+          font=\sffamily\bfseries\fontsize{9}{10}\selectfont] {#1};
+  \end{tikzpicture}\hspace{6pt}%
+  {\sffamily\bfseries\stlabelfont\color{stModCol}%
+   \st@ls{160}{GIAI ĐOẠN #1}}\hspace{6pt}%
+  {\sffamily\bfseries\fontsize{10}{12}\selectfont\color{stSlate}#2}%
+  \hspace{6pt}{\color{stModCol!40}\leaders\hrule height0.4pt\hfill\kern0pt}\par
+  \nobreak\vspace{0.3\baselineskip}\noindent\ignorespaces}
+
+%% ---- 26. Applied project ----------------------------------------------------
+\newcommand*{\stProjFigH}{4.6cm}
+
+% \stprojfig[height]{tikz code, origin at the centre}{caption}
+\NewDocumentCommand{\stprojfig}{O{\stProjFigH} m +m}{%
+  \par\vspace{6pt}\noindent
+  \begin{tikzpicture}[baseline=0pt,font=\footnotesize\sffamily]
+    \fill[white] (0,0) rectangle (\linewidth,-#1);
+    \begin{scope}
+      \clip (0,0) rectangle (\linewidth,-#1);
+      \begin{scope}[shift={({0.5*\linewidth},{-0.5*#1})}]
+        #2
+      \end{scope}
+    \end{scope}
+    \draw[stSlate!60,line width=0.5pt] (0,0) rectangle (\linewidth,-#1);
+    \fill[stCrimson] (0,0) rectangle (\linewidth,-0.06cm);
+  \end{tikzpicture}\par\vspace{3pt}%
+  {\sffamily\stsupportfont\color{stSlate}{\bfseries\color{stCrimson}Hình.\ }#3\par}%
+  \vspace{4pt}}
+
+\newlist{stprojq}{enumerate}{1}
+\setlist[stprojq]{label={\textcolor{stCrimson}{\sffamily\bfseries\arabic*.}},
+  leftmargin=1.6em,itemsep=3pt,topsep=3pt,parsep=0pt,partopsep=0pt}
+
+\NewDocumentEnvironment{stproject}{O{DỰ ÁN ỨNG DỤNG} m}{%
+  \par\vspace{1.6\baselineskip plus 0.5\baselineskip}%
+  \phantomsection\addcontentsline{toc}{stsub}{#1: #2}%
+  \begin{tcolorbox}[enhanced,breakable,sharp corners,
+      colback=stWarmBg,colframe=stSlate,boxrule=0.6pt,
+      colbacktitle=stSlate,coltitle=white,
+      left=12pt,right=12pt,top=9pt,bottom=9pt,
+      toptitle=7pt,bottomtitle=7pt,lefttitle=12pt,righttitle=12pt,
+      before skip=0pt,after skip=0pt,
+      title={{\sffamily\bfseries\stlabelfont\color{stGold}%
+              \st@ls{220}{\MakeUppercase{#1}}}\par\vspace{2pt}%
+             {\sffamily\bfseries\fontsize{15}{18}\selectfont\color{white}#2}},
+      overlay unbroken={\fill[stGold] ([yshift=-0.5mm]title.south west)
+                         rectangle ([yshift=-1.3mm]title.south east);}]
+    \parindent=1.2em\noindent\ignorespaces}{%
+  \end{tcolorbox}%
+  \par\vspace{1.1\baselineskip plus 0.4\baselineskip}}
+
+
+%% ============================================================================
+%%  STEP 5 -- MODULE 2: HE THONG LY THUYET  (Definitions, Theorems, Proofs)
+%%
+%%    \begin{stdefinition}[Ten]   ... \end{stdefinition}   cream + gold frame
+%%    \begin{sttheorem}[Ten]      ... \end{sttheorem}      crimson, badge title
+%%    \begin{stcorollary}[Ten]    ... \end{stcorollary}    blue, light
+%%    \begin{stproperty}[Ten]     ... \end{stproperty}     blue, light
+%%    \stformula{so}{cong thuc}                            framed key formula
+%%    \begin{stproof}[Tieu de]    ... \end{stproof}        crimson rule + QED
+%%    \begin{stdiscovery}{Tieu de} ... \end{stdiscovery}   discovery box + icon
+%%
+%%  Definition / theorem / corollary / property SHARE one counter (stthm) that
+%%  restarts at every \stsection.  \label{..} may be used inside the box and
+%%  \ref{..} returns its number.  \stthmsectionnumbers switches the numbering
+%%  to the form 1.2.3 (section.number); \stthmplainnumbers restores 1, 2, 3.
+%%  Inside \begin{stproof}, \stqedhere (placed in a display formula) puts the
+%%  closing square at the end of that formula instead of on a line of its own.
+%%  After \label{..} on the same line as \begin{..} end the line with a % sign.
+%%  Do NOT put \stmarginfig / \stmarginnote inside these boxes: place them just
+%%  before the environment (a margin item cannot live inside a box).
+%% ============================================================================
+
+%% ---- 26b. Margin-overflow protection (OPT-IN) -------------------------------
+%  Theory pages carry many margin figures.  Plain LaTeX only pushes a crowded
+%  margin item DOWN, so near a page bottom it can run into the footer.
+%  Load the package with the option  [marginfix]  to shift such items UP:
+%       \usepackage[marginfix]{stewartvn}
+%  It is OFF by default so that pages written with Steps 1-4 stay unchanged.
+%  (the option [marginfix] is declared and processed in section 0 at the top)
+
+%% ---- 27. Counter, numbering style -------------------------------------------
+\newcounter{stthm}
+\newcommand*{\stthmsectionnumbers}{\gdef\st@thmpolicy{section}}
+\newcommand*{\stthmplainnumbers}{\gdef\st@thmpolicy{continuous}}
+\renewcommand{\thestthm}{%
+  \ifx\st@thmpolicy\@empty\st@numberprefix
+  \else\ifx\st@thmpolicy\st@numbersection
+    \ifx\st@secnum\@empty\else\st@secnum.\fi
+  \fi\fi\arabic{stthm}}
+\newcommand*{\stresethm}{\setcounter{stthm}{0}}
+
+% vertical rhythm shared by all theory boxes
+\newcommand*{\st@thmstart}{%
+  \par\vspace{1.2\baselineskip plus 0.4\baselineskip minus 0.2\baselineskip}}
+\newcommand*{\st@thmend}{%
+  \par\vspace{1.2\baselineskip plus 0.4\baselineskip minus 0.2\baselineskip}}
+
+% text settings inside a theory box
+\newcommand*{\st@thminside}{\stbodyfont\parindent=0pt\parskip=3pt plus 1pt\relax}
+
+%% ---- 28. Definition (cream background, thin gold frame) --------------------
+\NewDocumentEnvironment{stdefinition}{o}{%
+  \st@thmstart
+  \stepcounter{stanchor}\refstepcounter{stthm}%
+  \def\@currentlabelname{Định nghĩa}\IfValueT{#1}{\def\@currentlabelname{Định nghĩa: #1}}%
+  \begin{tcolorbox}[enhanced,breakable,lines before break=3,sharp corners,
+      colback=stWarmBg,colframe=stGold,boxrule=0.8pt,
+      left=12pt,right=12pt,top=9pt,bottom=8pt,
+      before skip=0pt,after skip=0pt,
+      overlay unbroken and first={%
+        \fill[stCrimson] ([xshift=12pt]frame.north west)
+          rectangle ++(1.5cm,-2.6pt);}]
+    \st@thminside
+    {\sffamily\bfseries\stlabelfont\color{stCrimson}%
+     \st@ls{160}{ĐỊNH NGHĨA \thestthm}}%
+    \IfValueT{#1}{%
+      \hspace{7pt}{\color{stGold}\rule[-0.4ex]{0.7pt}{1.35em}}\hspace{7pt}%
+      {\sffamily\bfseries\fontsize{10.5}{13}\selectfont\color{stSlate}#1}}%
+    \par\nobreak\vspace{3pt}{\color{stGold!55}\hrule height0.4pt}\nobreak\vspace{5pt}%
+    \noindent\ignorespaces}{%
+  \par
+  \end{tcolorbox}%
+  \st@thmend}
+
+%% ---- 29. Theorem (most prominent box: thick crimson left bar + frame) ------
+\NewDocumentEnvironment{sttheorem}{o}{%
+  \st@thmstart
+  \stepcounter{stanchor}\refstepcounter{stthm}%
+  \def\@currentlabelname{Định lý}\IfValueT{#1}{\def\@currentlabelname{Định lý: #1}}%
+  \begin{tcolorbox}[enhanced,breakable,lines before break=3,sharp corners,
+      colback=stCrimson!4!stWarmBg,colframe=stCrimson,boxrule=0.8pt,
+      borderline west={3.5pt}{0pt}{stCrimson},
+      left=15pt,right=12pt,top=9pt,bottom=8pt,
+      before skip=0pt,after skip=0pt]
+    \st@thminside
+    \tcbox[on line,enhanced,sharp corners,colback=stCrimson,colframe=stCrimson,
+           boxrule=0pt,left=6pt,right=6pt,top=2.8pt,bottom=2.8pt,boxsep=0pt]{%
+      \sffamily\bfseries\stlabelfont\color{white}%
+      \st@ls{160}{ĐỊNH LÝ \thestthm}}%
+    \IfValueT{#1}{%
+      \hspace{9pt}{\sffamily\bfseries\fontsize{10.5}{13}\selectfont\color{stCrimson}#1}}%
+    \par\nobreak\vspace{3pt}{\color{stCrimson!35}\hrule height0.4pt}\nobreak\vspace{5pt}%
+    \noindent\ignorespaces}{%
+  \par
+  \end{tcolorbox}%
+  \st@thmend}
+
+%% ---- 30. Corollary and property (lighter, blue) -----------------------------
+% \st@lightbox{LABEL}  -- shared by stcorollary and stproperty
+\NewDocumentEnvironment{stcorollary}{o}{%
+  \st@thmstart
+  \stepcounter{stanchor}\refstepcounter{stthm}%
+  \def\@currentlabelname{Hệ quả}\IfValueT{#1}{\def\@currentlabelname{Hệ quả: #1}}%
+  \begin{tcolorbox}[enhanced,breakable,lines before break=3,sharp corners,
+      colback=stBlue!4!white,colframe=stBlue!70,boxrule=0.5pt,
+      borderline west={2.2pt}{0pt}{stBlue},
+      left=13pt,right=11pt,top=7pt,bottom=7pt,
+      before skip=0pt,after skip=0pt]
+    \st@thminside
+    {\sffamily\bfseries\stlabelfont\color{stBlue}%
+     \st@ls{160}{HỆ QUẢ \thestthm}}%
+    \IfValueT{#1}{%
+      \hspace{7pt}{\color{stBlue!60}\rule[-0.4ex]{0.6pt}{1.3em}}\hspace{7pt}%
+      {\sffamily\bfseries\fontsize{10}{12.5}\selectfont\color{stSlate}#1}}%
+    \par\nobreak\vspace{2pt}\noindent\ignorespaces}{%
+  \par
+  \end{tcolorbox}%
+  \st@thmend}
+
+\NewDocumentEnvironment{stproperty}{o}{%
+  \st@thmstart
+  \stepcounter{stanchor}\refstepcounter{stthm}%
+  \def\@currentlabelname{Tính chất}\IfValueT{#1}{\def\@currentlabelname{Tính chất: #1}}%
+  \begin{tcolorbox}[enhanced,breakable,lines before break=3,sharp corners,
+      colback=stBlue!4!white,colframe=stBlue!70,boxrule=0.5pt,
+      borderline west={2.2pt}{0pt}{stBlue},
+      left=13pt,right=11pt,top=7pt,bottom=7pt,
+      before skip=0pt,after skip=0pt]
+    \st@thminside
+    {\sffamily\bfseries\stlabelfont\color{stBlue}%
+     \st@ls{160}{TÍNH CHẤT \thestthm}}%
+    \IfValueT{#1}{%
+      \hspace{7pt}{\color{stBlue!60}\rule[-0.4ex]{0.6pt}{1.3em}}\hspace{7pt}%
+      {\sffamily\bfseries\fontsize{10}{12.5}\selectfont\color{stSlate}#1}}%
+    \par\nobreak\vspace{2pt}\noindent\ignorespaces}{%
+  \par
+  \end{tcolorbox}%
+  \st@thmend}
+
+%% ---- 31. \stformula{number}{formula} ----------------------------------------
+%  Framed, centred display formula; crimson number flush with the right edge,
+%  separated from the formula by a hairline.
+\NewDocumentCommand{\stformula}{O{} m +m}{%
+  \par\Needspace*{4\baselineskip}%
+  \stepcounter{stanchor}\refstepcounter{equation}%
+  \ifstrequal{#2}{auto}{\edef\st@formulanumber{\thestformula}}{\def\st@formulanumber{#2}}%
+  \protected@edef\@currentlabel{\st@formulanumber}%
+  \def\@currentlabelname{Công thức \st@formulanumber}%
+  \ifblank{#1}{}{\label{#1}}%
+  \par\vspace{0.7\baselineskip plus 0.3\baselineskip minus 0.1\baselineskip}%
+  \noindent
+  \begin{tcolorbox}[enhanced,sharp corners,
+      colback=stWarmBg,colframe=stCrimson,boxrule=0.8pt,
+      left=1.7cm,right=1.7cm,top=8pt,bottom=8pt,
+      before skip=0pt,after skip=0pt,
+      overlay={%
+        \draw[stCrimson!45,line width=0.4pt]
+          ([xshift=-1.45cm,yshift=-4pt]frame.north east) --
+          ([xshift=-1.45cm,yshift=4pt]frame.south east);
+        \node[anchor=east,inner sep=0pt,text=stCrimson,
+              font=\sffamily\bfseries\fontsize{10}{12}\selectfont]
+          at ([xshift=-0.28cm]frame.east) {(\st@formulanumber)};}]
+    \parindent=0pt\centering
+    $\displaystyle #3$\par
+  \end{tcolorbox}%
+  \par\vspace{0.7\baselineskip plus 0.3\baselineskip minus 0.1\baselineskip}%
+  \noindent\ignorespaces}
+
+%% ---- 32. Proof ---------------------------------------------------------------
+\newif\ifst@qed
+\newcommand*{\st@qedsym}{{\color{stCrimson}$\blacksquare$}}
+% \stqedhere : use inside the last display formula of a proof
+\newcommand*{\stqedhere}{\tag*{\st@qedsym}\global\st@qedtrue}
+
+\NewDocumentEnvironment{stproof}{o}{%
+  \global\st@qedfalse
+  \par\vspace{0.7\baselineskip plus 0.3\baselineskip minus 0.1\baselineskip}%
+  \begin{tcolorbox}[enhanced,breakable,blank,
+      borderline west={0.9pt}{0pt}{stCrimson!50},
+      left=11pt,right=0pt,top=1pt,bottom=1pt,
+      before skip=0pt,after skip=0pt]
+    \st@thminside
+    {\sffamily\bfseries\stlabelfont\color{stCrimson}%
+     \st@ls{200}{CHỨNG MINH}}%
+    \IfValueT{#1}{%
+      \hspace{7pt}{\sffamily\fontsize{9}{11}\selectfont\color{stSlate}#1}}%
+    \par\vspace{2pt}\noindent\ignorespaces}{%
+  \ifst@qed\else
+    \ifhmode\unskip\nobreak\hfill\else\noindent\hfill\fi
+    \st@qedsym
+  \fi
+  \par
+  \end{tcolorbox}%
+  \par\vspace{0.9\baselineskip plus 0.3\baselineskip minus 0.1\baselineskip}}
+
+%% ---- 33. Discovery box -------------------------------------------------------
+\newcommand*{\st@discicon}{%
+  % magnifying glass in a gold disc, drawn around the origin (1 cm diameter)
+  \fill[stGold] (0,0) circle (0.5);
+  \draw[white,line width=1.5pt] (-0.07,0.07) circle (0.19);
+  \draw[white,line width=0.7pt,domain=-0.2:0.06,samples=14,smooth,variable=\t]
+    plot ({\t},{0.07+0.06*sin(\t*1400)});
+  \draw[white,line width=2.4pt,line cap=round] (0.075,-0.075) -- (0.27,-0.27);}
+
+\NewDocumentEnvironment{stdiscovery}{m}{%
+  \st@thmstart
+  \begin{tcolorbox}[enhanced,sharp corners,
+      colback=white,colframe=stSlate,boxrule=0.6pt,
+      colbacktitle=stSlate,coltitle=white,
+      left=12pt,right=12pt,top=9pt,bottom=9pt,
+      toptitle=7pt,bottomtitle=7pt,lefttitle=1.9cm,righttitle=12pt,
+      before skip=0pt,after skip=0pt,
+      title={{\sffamily\bfseries\stlabelfont\color{stGold}%
+              \st@ls{240}{KHÁM PHÁ}}\par\vspace{1pt}%
+             {\sffamily\bfseries\fontsize{12.5}{15}\selectfont\color{white}#1}},
+      overlay unbroken={%
+        \fill[stGold] ([yshift=-0.5mm]title.south west)
+          rectangle ([yshift=-1.3mm]title.south east);
+        \begin{scope}[shift={([xshift=0.95cm]title.west)}]
+          \st@discicon
+        \end{scope}}]
+    \st@thminside
+    \vspace{3pt}\noindent\ignorespaces}{%
+  \par
+  \end{tcolorbox}%
+  \st@thmend}
+
+%% ============================================================================
+%%  STEP 6 -- MODULE 3: CONG CU TRUC QUAN HOA  (Bang bien thien, \immini,
+%%            Phuong phap giai tung buoc, Sai lam thuong gap, Meo giai nhanh)
+%%
+%%    \stbbt[opt]{x1,x2,...}{dau1,dau2,...}{y1,y2,...}     bang bien thien tong quat
+%%    \stbbtquad / \stbbtcubic / \stbbtquartic             bang mau (a>0 hoac a<0)
+%%    \immini[opt]{Van ban ben trai}{Hinh ve ben phai}     hinh canh doan van
+%%    \begin{stgraph}[opt] ... \end{stgraph}               he truc toa do chuan
+%%    \begin{ststrategy}{Ten} ... \ststep{n}{Ten}{ND} ...  Problem-Solving Strategy
+%%    \begin{stpitfall}{Ten} \stcompare{sai}{dung} ...     doi chieu Sai / Dung
+%%    \begin{sttip}{Tieu de} \sttipitem{..}{..} ...        meo giai nhanh
+%%    \stkey{SHIFT}                                        phim may tinh Casio
+%% ============================================================================
+\RequirePackage{needspace}
+
+%% ---- 34. VARIATION TABLE (Bang bien thien) ----------------------------------
+%  \stbbt[options]{x-list}{sign-list}{y-list}      (star version = centred block)
+%     x-list    : n labels, e.g.  {$-\infty$,$-2$,$1$,$+\infty$}
+%     sign-list : n-1 signs of y' between the columns, e.g.  {+,-,+}
+%     y-list    : n values of y,  e.g.  {$-\infty$,$21$,$-6$,$+\infty$}
+%  Interior columns get y'=0 automatically.  The height of every y-value is
+%  worked out from the signs: ends and extrema sit high/low, the rest in the
+%  middle.  Arrows are stCrimson; extreme points (x, 0, y) are stBlue.
+%  Options (all optional):  colw=1.7 (cm, column step)   lw=1.15 (cm, label column)
+%                           xlabel={$x$}  dlabel={$y'$}  flabel={$y$}
+%                           a=+|-  (only for \stbbtquad / \stbbtcubic / \stbbtquartic)
+\pgfkeys{/stbbt/colw/.store in=\st@bbtcolw,
+         /stbbt/lw/.store in=\st@bbtlw,
+         /stbbt/xlabel/.store in=\st@bbtxl,
+         /stbbt/dlabel/.store in=\st@bbtdl,
+         /stbbt/flabel/.store in=\st@bbtfl,
+         /stbbt/a/.store in=\st@bbta}
+
+\newcommand*{\st@plus}{+}
+\newcommand*{\st@ifplus}[3]{\expandafter\ifx\csname st@bs#1\endcsname\st@plus #2\else #3\fi}
+\newcommand*{\st@setcol}[3]{%
+  \expandafter\gdef\csname st@bY#1\endcsname{#2}%
+  \expandafter\gdef\csname st@bE#1\endcsname{#3}}
+% \st@bbtsave{csname}{macro}: global definition  \csname <csname> \endcsname := content of <macro>
+\newcommand*{\st@bbtsave}[2]{%
+  \expandafter\gdef\csname #1\expandafter\endcsname\expandafter{#2}}
+
+\newcommand*{\st@bbtparse}[3]{%
+  \gdef\st@bbtn{0}%
+  \foreach \st@t [count=\st@i] in {#1}{\st@bbtsave{st@bx\st@i}{\st@t}\xdef\st@bbtn{\st@i}}%
+  \foreach \st@t [count=\st@i] in {#2}{\st@bbtsave{st@bs\st@i}{\st@t}}%
+  \foreach \st@t [count=\st@i] in {#3}{\st@bbtsave{st@by\st@i}{\st@t}}}
+
+% classify every column: y-coordinate of the value and "is an extremum" flag
+\newcommand*{\st@bbtprep}{%
+  \@tempcntb=\st@bbtn\relax \advance\@tempcntb\@ne
+  \@tempcnta=\@ne
+  \@whilenum\@tempcnta<\@tempcntb\do{%
+    \ifnum\@tempcnta=\@ne
+      \st@ifplus{1}{\st@setcol{1}{-3.6}{0}}{\st@setcol{1}{-2.0}{0}}%
+    \else
+      \ifnum\@tempcnta=\st@bbtn\relax
+        \st@ifplus{\the\numexpr\@tempcnta-1\relax}%
+          {\st@setcol{\the\@tempcnta}{-2.0}{0}}%
+          {\st@setcol{\the\@tempcnta}{-3.6}{0}}%
+      \else
+        \st@ifplus{\the\numexpr\@tempcnta-1\relax}{%
+          \st@ifplus{\the\@tempcnta}%
+            {\st@setcol{\the\@tempcnta}{-2.8}{0}}%
+            {\st@setcol{\the\@tempcnta}{-2.0}{1}}}{%
+          \st@ifplus{\the\@tempcnta}%
+            {\st@setcol{\the\@tempcnta}{-3.6}{1}}%
+            {\st@setcol{\the\@tempcnta}{-2.8}{0}}}%
+      \fi
+    \fi
+    \advance\@tempcnta\@ne}}
+
+\tikzset{
+  stbbt node/.style={inner sep=2pt,fill=white,text=stSlate},
+  stbbt ext/.style={inner sep=2.2pt,fill=white,text=stBlue,draw=stBlue!55,
+                    rounded corners=2pt,line width=0.5pt}}
+
+\newcommand*{\st@bbtbox}[4]{%
+  \begingroup
+  \def\st@bbtcolw{1.7}\def\st@bbtlw{1.15}%
+  \def\st@bbtxl{$x$}\def\st@bbtdl{$y'$}\def\st@bbtfl{$y$}%
+  \pgfkeys{/stbbt/.cd,#1}%
+  \st@bbtparse{#2}{#3}{#4}%
+  \st@bbtprep
+  \pgfmathtruncatemacro\st@bbtm{\st@bbtn-1}%
+  \pgfmathsetmacro\st@bbtR{\st@bbtlw+1.2+(\st@bbtn-1)*\st@bbtcolw}%
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small,line width=0.4pt,
+                      line cap=round,line join=round]
+    % backgrounds and grid of the table
+    \fill[stWarmBg] (0,0) rectangle (\st@bbtlw,-4);
+    \fill[stSlate!7] (\st@bbtlw,0) rectangle (\st@bbtR,-0.8);
+    \draw[stSlate] (0,-0.8) -- (\st@bbtR,-0.8) (0,-1.6) -- (\st@bbtR,-1.6)
+                   (\st@bbtlw,0) -- (\st@bbtlw,-4);
+    \draw[stSlate,line width=0.7pt] (0,0) rectangle (\st@bbtR,-4);
+    \node[text=stSlate] at ({\st@bbtlw/2},-0.4) {\st@bbtxl};
+    \node[text=stSlate] at ({\st@bbtlw/2},-1.2) {\st@bbtdl};
+    \node[text=stSlate] at ({\st@bbtlw/2},-2.8) {\st@bbtfl};
+    % columns
+    \foreach \i in {1,...,\st@bbtn}{%
+      \pgfmathsetmacro\px{\st@bbtlw+0.6+(\i-1)*\st@bbtcolw}%
+      \edef\py{\csname st@bY\i\endcsname}%
+      \ifnum\i>1 \ifnum\i<\st@bbtn
+        \draw[stSlate] (\px,-0.8) -- (\px,-4);
+      \fi\fi
+      \ifnum\csname st@bE\i\endcsname=1
+        \node[text=stBlue] at (\px,-0.4) {\csname st@bx\i\endcsname};
+        \node[text=stBlue,fill=white,inner sep=1.5pt] at (\px,-1.2) {$0$};
+        \node[stbbt ext] (stby\i) at (\px,\py) {\csname st@by\i\endcsname};
+      \else
+        \node[text=stSlate] at (\px,-0.4) {\csname st@bx\i\endcsname};
+        \ifnum\i>1 \ifnum\i<\st@bbtn
+          \node[text=stSlate,fill=white,inner sep=1.5pt] at (\px,-1.2) {$0$};
+        \fi\fi
+        \node[stbbt node] (stby\i) at (\px,\py) {\csname st@by\i\endcsname};
+      \fi}%
+    % signs of y'
+    \foreach \i in {1,...,\st@bbtm}{%
+      \pgfmathsetmacro\mx{\st@bbtlw+0.6+(\i-0.5)*\st@bbtcolw}%
+      \node[text=stSlate] at (\mx,-1.2) {\st@ifplus{\i}{$+$}{$-$}};}%
+    % monotonicity arrows (stCrimson)
+    \foreach \i in {1,...,\st@bbtm}{%
+      \pgfmathtruncatemacro\j{\i+1}%
+      \draw[-{Stealth[length=5.5pt,width=5pt]},stCrimson,line width=1pt,
+            shorten <=2pt,shorten >=2pt] (stby\i) -- (stby\j);}%
+  \end{tikzpicture}%
+  \endgroup}
+
+\newcommand*{\st@bbtdo}[5]{%
+  \IfBooleanTF{#1}%
+    {\par\vspace{0.7\baselineskip}\centerline{\st@bbtbox{#2}{#3}{#4}{#5}}%
+     \par\vspace{0.7\baselineskip}}%
+    {\st@bbtbox{#2}{#3}{#4}{#5}}}
+
+\NewDocumentCommand{\stbbt}{s O{} m m m}{\st@bbtdo{#1}{#2}{#3}{#4}{#5}}
+
+% a>0 (default) or a<0 :  y = ax^2+bx+c      \stbbtquad{x0}{y0}
+\NewDocumentCommand{\stbbtquad}{s O{} m m}{%
+  \begingroup\def\st@bbta{+}\pgfkeys{/stbbt/.cd,#2}%
+  \ifdefstring{\st@bbta}{-}%
+    {\st@bbtdo{#1}{#2}{$-\infty$,#3,$+\infty$}{+,-}{$-\infty$,#4,$-\infty$}}%
+    {\st@bbtdo{#1}{#2}{$-\infty$,#3,$+\infty$}{-,+}{$+\infty$,#4,$+\infty$}}%
+  \endgroup}
+
+% y = ax^3+bx^2+cx+d with two extrema      \stbbtcubic{x1}{x2}{y(x1)}{y(x2)}
+\NewDocumentCommand{\stbbtcubic}{s O{} m m m m}{%
+  \begingroup\def\st@bbta{+}\pgfkeys{/stbbt/.cd,#2}%
+  \ifdefstring{\st@bbta}{-}%
+    {\st@bbtdo{#1}{#2}{$-\infty$,#3,#4,$+\infty$}{-,+,-}{$+\infty$,#5,#6,$-\infty$}}%
+    {\st@bbtdo{#1}{#2}{$-\infty$,#3,#4,$+\infty$}{+,-,+}{$-\infty$,#5,#6,$+\infty$}}%
+  \endgroup}
+
+% y = ax^4+bx^2+c with three extrema   \stbbtquartic{x1}{x2}{x3}{y1}{y2}{y3}
+\NewDocumentCommand{\stbbtquartic}{s O{} m m m m m m}{%
+  \begingroup\def\st@bbta{+}\pgfkeys{/stbbt/.cd,#2}%
+  \ifdefstring{\st@bbta}{-}%
+    {\st@bbtdo{#1}{#2}{$-\infty$,#3,#4,#5,$+\infty$}{+,-,+,-}%
+       {$-\infty$,#6,#7,#8,$-\infty$}}%
+    {\st@bbtdo{#1}{#2}{$-\infty$,#3,#4,#5,$+\infty$}{-,+,-,+}%
+       {$+\infty$,#6,#7,#8,$+\infty$}}%
+  \endgroup}
+
+%% ---- 35. \immini : text on the left, figure on the right --------------------
+%  \immini[options]{text}{figure}      figure = tikzpicture, \includegraphics,
+%  \stbbt..., tabular ... (anything that typesets in a horizontal box).
+%  The figure keeps its natural width (shrunk to at most 55% of the line);
+%  the text takes the rest.  Height alignment (align=auto):
+%     figure taller than the text  -> text centred vertically beside the figure
+%     text taller than the figure  -> figure aligned with the top of the text
+%  Options: ratio=0.4 (figure width as a fraction of the line, 0 = natural)
+%           align=auto|t|c|b   gap=0.035 (fraction of the line)
+%  Do not place \stmarginnote / \stmarginfig inside the arguments.
+\pgfkeys{/stimm/ratio/.store in=\st@imratio,
+         /stimm/align/.store in=\st@imalign,
+         /stimm/gap/.store in=\st@imgap}
+\newsavebox{\st@imbl}\newsavebox{\st@imbr}\newsavebox{\st@imbt}
+\newlength{\st@imw}\newlength{\st@iml}\newlength{\st@imhl}\newlength{\st@imhr}
+\newlength{\st@imh}\newlength{\st@imoffl}\newlength{\st@imoffr}
+
+% \st@imoff{align}{box total height}{target}  -> sets \st@imoffcur
+\newlength{\st@imoffcur}
+\newcommand*{\st@imoff}[2]{%
+  \ifdefstring{#1}{c}{\setlength{\st@imoffcur}{0.5\dimexpr\st@imh-#2\relax}}{%
+  \ifdefstring{#1}{b}{\setlength{\st@imoffcur}{\dimexpr\st@imh-#2\relax}}{%
+    \setlength{\st@imoffcur}{0pt}}}}
+
+\NewDocumentCommand{\immini}{O{} +m +m}{%
+  \par\addvspace{0.5\baselineskip}%
+  \begingroup
+  \def\st@imratio{0}\def\st@imalign{auto}\def\st@imgap{0.035}%
+  \pgfkeys{/stimm/.cd,#1}%
+  \sbox{\st@imbr}{#3}%
+  \setlength{\st@imw}{\wd\st@imbr}%
+  \ifdim\st@imratio pt>0pt
+    \setlength{\st@imw}{\st@imratio\linewidth}%
+    \sbox{\st@imbt}{\resizebox{\st@imw}{!}{\usebox{\st@imbr}}}%
+    \sbox{\st@imbr}{\usebox{\st@imbt}}%
+  \else
+    \ifdim\st@imw>0.55\linewidth
+      \setlength{\st@imw}{0.55\linewidth}%
+      \sbox{\st@imbt}{\resizebox{\st@imw}{!}{\usebox{\st@imbr}}}%
+      \sbox{\st@imbr}{\usebox{\st@imbt}}%
+    \fi
+  \fi
+  \setlength{\st@iml}{\dimexpr\linewidth-\st@imw-\st@imgap\linewidth\relax}%
+  \sbox{\st@imbl}{\parbox[t]{\st@iml}{\parindent=0pt\parskip=3pt plus 1pt\relax
+                                      \ignorespaces #2\par}}%
+  \setlength{\st@imhl}{\dimexpr\ht\st@imbl+\dp\st@imbl\relax}%
+  \setlength{\st@imhr}{\dimexpr\ht\st@imbr+\dp\st@imbr\relax}%
+  \ifdim\st@imhl>\st@imhr \setlength{\st@imh}{\st@imhl}\else
+                          \setlength{\st@imh}{\st@imhr}\fi
+  \Needspace*{\dimexpr\st@imh+2\baselineskip\relax}%
+  % vertical placement
+  \ifdefstring{\st@imalign}{auto}{%
+    \ifdim\st@imhr>\st@imhl \def\st@imal{c}\def\st@imar{t}%
+    \else \def\st@imal{t}\def\st@imar{t}\fi}{%
+    \let\st@imal\st@imalign \let\st@imar\st@imalign}%
+  \st@imoff{\st@imal}{\st@imhl}\setlength{\st@imoffl}{\st@imoffcur}%
+  \st@imoff{\st@imar}{\st@imhr}\setlength{\st@imoffr}{\st@imoffcur}%
+  \noindent\hbox to \linewidth{%
+    \vtop to \st@imh{\hrule height0pt\nointerlineskip\kern\st@imoffl
+                     \nointerlineskip\box\st@imbl\vss}%
+    \hfil
+    \vtop to \st@imh{\hrule height0pt\nointerlineskip\kern\st@imoffr
+                     \nointerlineskip\box\st@imbr\vss}}%
+  \endgroup
+  \par\addvspace{0.5\baselineskip}\noindent\ignorespaces}
+
+%% ---- 36. stgraph : coordinate system in textbook style ----------------------
+%  \begin{stgraph}[xmin=-3,xmax=3,ymin=-3,ymax=3,unit=0.6]  ...tikz code...  \end{stgraph}
+%  Draws a light grid, the axes Ox / Oy with arrow heads, integer ticks and the
+%  origin O.  Units: x=y=unit cm.  Options: ticks=false hides the numbers.
+\pgfkeys{/stg/xmin/.store in=\st@gxmin, /stg/xmax/.store in=\st@gxmax,
+         /stg/ymin/.store in=\st@gymin, /stg/ymax/.store in=\st@gymax,
+         /stg/unit/.store in=\st@gunit,  /stg/ticks/.store in=\st@gticks}
+\NewDocumentEnvironment{stgraph}{O{}}{%
+  \def\st@gxmin{-3}\def\st@gxmax{3}\def\st@gymin{-3}\def\st@gymax{3}%
+  \def\st@gunit{0.6}\def\st@gticks{true}%
+  \pgfkeys{/stg/.cd,#1}%
+  \begin{tikzpicture}[x=\st@gunit cm,y=\st@gunit cm,font=\scriptsize\sffamily,
+                      line cap=round,line join=round]
+    \draw[step=1,stSlate!14,line width=0.3pt]
+      (\st@gxmin,\st@gymin) grid (\st@gxmax,\st@gymax);
+    \draw[-{Stealth[length=5pt]},stSlate,line width=0.7pt]
+      (\st@gxmin-0.35,0) -- (\st@gxmax+0.55,0) node[below left,inner sep=2pt] {$x$};
+    \draw[-{Stealth[length=5pt]},stSlate,line width=0.7pt]
+      (0,\st@gymin-0.35) -- (0,\st@gymax+0.55) node[below left,inner sep=2pt] {$y$};
+    \node[below left,inner sep=1.5pt,text=stSlate] at (0,0) {$O$};
+    \ifdefstring{\st@gticks}{false}{}{%
+      \foreach \t in {\st@gxmin,...,\st@gxmax}{%
+        \ifnum\t=0 \else
+          \draw[stSlate,line width=0.5pt] (\t,0.09) -- (\t,-0.09);
+          \node[below,inner sep=2pt,text=stSlate!80] at (\t,-0.09) {$\t$};
+        \fi}%
+      \foreach \t in {\st@gymin,...,\st@gymax}{%
+        \ifnum\t=0 \else
+          \draw[stSlate,line width=0.5pt] (0.09,\t) -- (-0.09,\t);
+          \node[left,inner sep=2pt,text=stSlate!80] at (-0.09,\t) {$\t$};
+        \fi}}%
+}{%
+  \end{tikzpicture}}
+
+%% ---- 37. ststrategy : Problem-Solving Strategy ------------------------------
+%  \begin{ststrategy}{Ten phuong phap / dang toan}
+%     (optional intro text)
+%     \ststep{1}{Ten buoc}{Noi dung thuc hien}
+%     \ststep{2}{Ten buoc}{Noi dung thuc hien}
+%  \end{ststrategy}
+%  Slate banner with a slanted end, gold stripe and crimson tab; each step is a
+%  crimson numbered circle, joined to the next one by an arrow.
+%  The steps are collected first so the last step gets no arrow.
+\newcount\st@nstp
+\newcount\st@ci
+\newlength{\st@stgap}\setlength{\st@stgap}{13pt}
+\newcommand{\st@collectstep}[3]{%
+  \global\advance\st@nstp\@ne
+  \expandafter\gdef\csname st@sp@\the\st@nstp\endcsname{{#1}{#2}{#3}}}
+
+\newcommand{\st@strathead}[1]{%
+  \noindent\makebox[\linewidth][l]{\hspace*{-12pt}%
+  \begin{tikzpicture}[line cap=butt]
+    \pgfmathsetlength{\dimen@}{\linewidth+24pt}%
+    \pgfmathsetmacro\st@sW{\dimen@/1cm}%
+    \node[anchor=south west,inner sep=0pt,text width={\st@sW cm-3.8cm},align=left]
+      (hd) at (0.75cm,0.16cm)
+      {{\sffamily\bfseries\stlabelfont\color{stGold}%
+        \st@ls{220}{PHƯƠNG PHÁP GIẢI TỪNG BƯỚC}}\par\vspace{1.5pt}%
+       {\sffamily\bfseries\fontsize{13}{15.5}\selectfont\color{white}#1\strut}};
+    \path let \p1=(hd.north) in \pgfextra{\xdef\st@hdrH{\the\dimexpr\y1+0.16cm\relax}};
+    \begin{pgfonlayer}{background}
+      \fill[stSlate] (0,0) -- (\st@sW cm-2.25cm,0) -- (\st@sW cm-2.7cm,\st@hdrH)
+        -- (0,\st@hdrH) -- cycle;
+      \fill[stGold] (\st@sW cm-2.13cm,0) -- (\st@sW cm-1.93cm,0)
+        -- (\st@sW cm-2.38cm,\st@hdrH) -- (\st@sW cm-2.58cm,\st@hdrH) -- cycle;
+      \fill[stGold!55] (\st@sW cm-1.81cm,0) -- (\st@sW cm-1.73cm,0)
+        -- (\st@sW cm-2.18cm,\st@hdrH) -- (\st@sW cm-2.26cm,\st@hdrH) -- cycle;
+      \fill[stCrimson] (0,0) rectangle (0.32cm,\st@hdrH);
+      \fill[stGold] (0,-0.055cm) rectangle (\st@sW cm,0);
+    \end{pgfonlayer}
+  \end{tikzpicture}}\par\nobreak\vspace{9pt}}
+
+\newcommand{\st@printstep}[3]{%
+  \begin{tcolorbox}[enhanced,blank,left=1.25cm,right=0pt,top=1pt,bottom=1pt,
+      before skip=0pt,after skip=0pt,
+      overlay={%
+        \node[circle,fill=stCrimson,text=white,inner sep=0pt,minimum size=0.66cm,
+              font=\sffamily\bfseries\fontsize{11}{12}\selectfont] (stc)
+          at ([xshift=0.45cm,yshift=-0.38cm]frame.north west) {#1};
+        \ifnum\st@ci<\st@nstp
+          \draw[stCrimson!60,line width=1.3pt,-{Stealth[length=5.5pt,width=6.5pt]}]
+            (stc.south) -- ([xshift=0.45cm,yshift=-\st@stgap]frame.south west);
+        \fi}]
+    \parindent=0pt\parskip=3pt plus 1pt\relax
+    {\sffamily\bfseries\fontsize{10.5}{13}\selectfont\color{stSlate}#2\par}%
+    \vspace{2pt}\ignorespaces #3\par
+  \end{tcolorbox}%
+  \par\ifnum\st@ci<\st@nstp\vspace{\st@stgap}\fi}
+
+\NewDocumentEnvironment{ststrategy}{m +b}{%
+  \st@thmstart
+  \Needspace*{5\baselineskip}%
+  \global\st@nstp=0\relax
+  \setbox\z@\vbox{\hsize=\dimexpr\linewidth-26pt\relax
+    \parindent=0pt\parskip=3pt plus 1pt\relax
+    \let\ststep\st@collectstep #2\par}%
+  \begin{tcolorbox}[enhanced,breakable,lines before break=3,sharp corners,
+      colback=stWarmBg,colframe=stSlate,boxrule=0.7pt,
+      left=12pt,right=12pt,top=0pt,bottom=9pt,
+      before skip=0pt,after skip=0pt]
+    \st@strathead{#1}%
+    \parindent=0pt\parskip=3pt plus 1pt\relax
+    \ifdim\ht\z@>\z@
+      \unvbox\z@\par\vspace{7pt}%
+    \fi
+    \st@ci=1\relax
+    \@whilenum\st@ci<\numexpr\st@nstp+1\relax\do{%
+      \expandafter\let\expandafter\st@cur\csname st@sp@\the\st@ci\endcsname
+      \expandafter\st@printstep\st@cur
+      \advance\st@ci\@ne}%
+  \end{tcolorbox}%
+  \st@thmend}{}
+
+%% ---- 38. Comparison primitives (shared by stpitfall) ------------------------
+\newcommand*{\st@xmark}{%
+  \tikz[baseline=-0.55ex]{\fill[stCrimson] (0,0) circle (0.46em);
+    \draw[white,line width=0.9pt,line cap=round]
+      (-0.17em,-0.17em) -- (0.17em,0.17em) (-0.17em,0.17em) -- (0.17em,-0.17em);}}
+\newcommand*{\st@vmark}{%
+  \tikz[baseline=-0.55ex]{\fill[stNB] (0,0) circle (0.46em);
+    \draw[white,line width=0.95pt,line cap=round,line join=round]
+      (-0.2em,0.0em) -- (-0.06em,-0.15em) -- (0.21em,0.17em);}}
+
+\tcbset{stcmp/.style={%
+  enhanced,skin=bicolor,sidebyside,sidebyside align=top,lefthand ratio=0.5,
+  sidebyside gap=0pt,frame hidden,boxrule=0pt,sharp corners,
+  segmentation style={solid,draw=stSlate!35,line width=0.5pt},
+  before skip=0pt,after skip=0pt}}
+
+\newcommand*{\st@cmphead}{%
+  \begin{tcolorbox}[stcmp,colback=stCrimson!14!white,colbacklower=stNB!16!white,
+      left=8pt,right=8pt,top=3.5pt,bottom=3.5pt,
+      before upper={\parindent=0pt\raggedright},
+      before lower={\parindent=0pt\raggedright}]
+    \st@xmark\hspace{6pt}{\sffamily\bfseries\stlabelfont
+      \color{stCrimson}\st@ls{140}{CÁCH HIỂU SAI}}%
+  \tcblower
+    \st@vmark\hspace{6pt}{\sffamily\bfseries\stlabelfont
+      \color{stNB!80!black}\st@ls{140}{CÁCH HIỂU ĐÚNG}}%
+  \end{tcolorbox}\par\nobreak\vspace{1.5pt}}
+
+%% ---- 39. stpitfall : Sai lam thuong gap -------------------------------------
+%  \begin{stpitfall}{Ten sai lam}
+%     \stcompare{Cach hieu sai}{Cach hieu dung}      (may be repeated)
+%     \stwhy{Giai thich ngan: vi sao sai}            (optional)
+%  \end{stpitfall}
+\NewDocumentCommand{\stcompare}{+m +m}{%
+  \par\vspace{2pt}%
+  \begin{tcolorbox}[stcmp,colback=stCrimson!5!white,colbacklower=stNB!7!white,
+      left=8pt,right=8pt,top=5pt,bottom=5pt,
+      before upper={\parindent=0pt\raggedright\leftskip=1.65em\relax\stbodyfont},
+      before lower={\parindent=0pt\raggedright\leftskip=1.65em\relax\stbodyfont}]
+    \noindent\llap{\st@xmark\kern0.55em}\ignorespaces #1%
+  \tcblower
+    \noindent\llap{\st@vmark\kern0.55em}\ignorespaces #2%
+  \end{tcolorbox}\par\vspace{1.5pt}}
+
+\NewDocumentCommand{\stwhy}{+m}{%
+  \par\vspace{4pt}\noindent
+  {\sffamily\bfseries\stlabelfont\color{stGold!70!black}%
+   \st@ls{160}{VÌ SAO?}}\hspace{6pt}{\stsupportfont #1}\par}
+
+\NewDocumentEnvironment{stpitfall}{m}{%
+  \st@thmstart
+  \Needspace*{5\baselineskip}%
+  \begin{tcolorbox}[enhanced,breakable,lines before break=3,sharp corners,
+      colback=white,colframe=stGold,boxrule=0.8pt,
+      colbacktitle=stGold!16!white,coltitle=stSlate,
+      left=10pt,right=10pt,top=7pt,bottom=7pt,
+      toptitle=6pt,bottomtitle=6pt,lefttitle=10pt,righttitle=10pt,
+      before skip=0pt,after skip=0pt,
+      title={\st@warntri\hspace{8pt}%
+             {\sffamily\bfseries\stlabelfont\color{stCrimson}%
+              \st@ls{220}{SAI LẦM THƯỜNG GẶP}}\par\vspace{1pt}%
+             {\sffamily\bfseries\fontsize{12}{15}\selectfont\color{stSlate}#1}},
+      overlay unbroken={%
+        \fill[stCrimson] ([yshift=-0.5mm]title.south west)
+          rectangle ([yshift=-1.3mm]title.south east);}]
+    \st@thminside
+    \vspace{2pt}\st@cmphead\noindent\ignorespaces}{%
+  \par
+  \end{tcolorbox}%
+  \st@thmend}
+
+%% ---- 40. sttip : Meo giai nhanh (trac nghiem / Casio) -----------------------
+%  \begin{sttip}{Tieu de}
+%     \sttipitem{Dieu kien / dang}{cong thuc (toan hoc)}   (may be repeated)
+%     \sttipcasio{\stkey{MODE}\stkey{2}...}{Ghi chu}
+%  \end{sttip}
+\newcommand*{\st@boltico}{%
+  \tikz[baseline=-0.7ex]{\fill[stGold] (0,0) circle (0.62em);
+    \fill[stSlate] (0.11em,0.45em) -- (-0.25em,-0.03em) -- (-0.03em,-0.03em)
+      -- (-0.11em,-0.45em) -- (0.25em,0.05em) -- (0.03em,0.05em) -- cycle;}}
+
+\NewDocumentCommand{\sttipitem}{+m +m}{%
+  \par\vspace{1pt}\noindent
+  \parbox[c]{0.34\linewidth}{\raggedright\parindent=0pt\sffamily\stsupportfont
+    \color{stSlate}#1}%
+  \hfill
+  \parbox[c]{0.63\linewidth}{\centering\stbodyfont $\displaystyle #2$}%
+  \par\vspace{2pt}{\color{stBlue!28}\hrule height0.4pt}\vspace{3pt}}
+
+\NewDocumentCommand{\stkey}{m}{%
+  \tikz[baseline=(stk.base)]\node[draw=stSlate,fill=stSlate!7,rounded corners=2pt,
+    line width=0.5pt,inner xsep=3.2pt,inner ysep=1.6pt,font=\sffamily\bfseries\scriptsize,
+    text=stSlate] (stk) {#1};}
+
+\NewDocumentCommand{\sttipcasio}{+m +m}{%
+  \par\vspace{3pt}\noindent
+  \begin{tcolorbox}[enhanced,blank,borderline west={2.2pt}{0pt}{stGold},
+      left=9pt,right=2pt,top=2pt,bottom=2pt,before skip=0pt,after skip=0pt]
+    \parindent=0pt
+    {\sffamily\bfseries\stlabelfont\color{stGold!75!black}%
+     \st@ls{160}{BẤM MÁY CASIO}}\par\vspace{3pt}
+    #1\par\vspace{3pt}{\stsupportfont #2}\par
+  \end{tcolorbox}%
+  \par\vspace{2pt}}
+
+\NewDocumentEnvironment{sttip}{m}{%
+  \st@thmstart
+  \Needspace*{5\baselineskip}%
+  \begin{tcolorbox}[enhanced,breakable,sharp corners,
+      colback=stBlue!4!white,colframe=stBlue,boxrule=0.8pt,
+      colbacktitle=stBlue,coltitle=white,
+      left=12pt,right=12pt,top=8pt,bottom=7pt,
+      toptitle=6pt,bottomtitle=6pt,lefttitle=12pt,righttitle=12pt,
+      before skip=0pt,after skip=0pt,
+      title={\st@boltico\hspace{8pt}%
+             {\sffamily\bfseries\stlabelfont\color{stGold}%
+              \st@ls{200}{MẸO GIẢI NHANH \textperiodcentered\ TRẮC NGHIỆM / CASIO}}\par
+             \vspace{1pt}%
+             {\sffamily\bfseries\fontsize{12}{15}\selectfont\color{white}#1}},
+      overlay unbroken and first={%
+        \fill[stGold] ([yshift=-0.5mm]title.south west)
+          rectangle ([yshift=-1.3mm]title.south east);}]
+    \st@thminside
+    \vspace{2pt}\noindent\ignorespaces}{%
+  \par
+  \end{tcolorbox}%
+  \st@thmend}
+
+%% ============================================================================
+%%  STEP 7 -- MODULE 4 (PHAN 1): HE THONG BAI TAP REN LUYEN
+%%
+%%    \stexercises[full]{1.1}        banner "BAI TAP 1.1" (luoi toa do trang tri);
+%%                                   [full] = vung bai tap tran toan trang
+%%    \stexfullon / \stexfulloff     bat / tat che do tran toan trang bat ky luc nao
+%%    \stexpart{PHAN I}{Ten}{Huong dan}   thanh phan phan, reset cau ve Cau 1
+%%
+%%    \begin{stmcq}[mucdo=NB|TH|VD|VDC, id=nhan]   trac nghiem 4 lua chon
+%%       De bai ...
+%%       \choices{\True Phuong an A}{B}{C}{D}      tu dong 1 / 2 / 4 hang
+%%    \end{stmcq}
+%%
+%%    \begin{sttfq}[mucdo=...]                     trac nghiem dung / sai 4 y
+%%       De bai ...
+%%       \tfchoices{\True y a}{y b}{\True y c}{y d}
+%%    \end{sttfq}
+%%
+%%    \True danh dau phuong an / y DUNG.  Mac dinh dap an bi AN (de hoc sinh to
+%%    truc tiep vao sach); \stshowanswers hien dap an, \sthideanswers an lai.
+%% ============================================================================
+
+%% ---- 41. Counters, switches -------------------------------------------------
+\newcounter{stbookmarkid}
+\newcommand*{\st@bookmark}[2]{%
+  \stepcounter{stbookmarkid}\pdfbookmark[#1]{#2}{stnav:\arabic{stbookmarkid}}}
+\newcounter{stq}
+\renewcommand{\thestq}{\arabic{stq}}
+\pretocmd{\stsection}{\setcounter{stq}{0}}{}{}   % each lesson restarts at Cau 1
+
+%% ---- single-source answer streaming: global registers -----------------------
+\newcount\st@sid        % id toan cuc cua cau hoi (1,2,3,...)
+\newcount\st@partserial
+\newcount\st@setid      % so thu tu cua nhom bai tap (\stexercises)
+\newcount\st@pfirst     \st@pfirst=1   % id dau tien chua in dap an
+\newcount\st@lc         % bo dem vong lap rieng (khong dung \@tempcnta)
+\newcount\st@col        % so the dang co trong hang hien tai
+\providecommand*{\st@curtype}{mcq}
+
+\newif\ifst@showans
+\newcommand*{\stshowanswers}{\global\st@showanstrue}
+\newcommand*{\sthideanswers}{\global\st@showansfalse}
+
+% package option mode=teacher|keyonly  (see section 0)
+\newif\ifst@teacher
+\newif\ifst@keyonly
+\ifdefstring{\st@mode}{teacher}{\st@teachertrue\stshowanswers}{}
+\ifdefstring{\st@mode}{keyonly}{\st@keyonlytrue}{}
+
+\newif\ifst@exfull
+\newcommand*{\stexfullon}{\global\st@exfulltrue}
+\newcommand*{\stexfulloff}{\global\st@exfullfalse}
+
+\newlength{\st@exw}
+\newcommand*{\st@setexw}{\st@setfw
+  \ifst@exfull\setlength{\st@exw}{\st@fw}\else\setlength{\st@exw}{\textwidth}\fi}
+
+% \True : marks the correct choice (no effect on the typeset text)
+\newcommand*{\True}{}
+\newif\ifst@tflag
+\newcommand*{\st@trueflag}{\global\st@tflagtrue}
+
+% round "chip" used for A B C D and (D) (S)
+\tikzset{st chip/.style={circle,inner sep=0pt,minimum size=0.46cm,
+  line width=0.5pt,font=\sffamily\bfseries\stlabelfont}}
+
+%% ---- 42. \stexercises : exercise banner -------------------------------------
+\pgfkeys{/stexb/full/.code={\global\st@exfulltrue}}
+
+\NewDocumentCommand{\stexercises}{O{} m}{%
+  \par\addvspace{1.6\baselineskip plus 0.5\baselineskip}%
+  \Needspace*{8\baselineskip}%
+  \global\st@exfullfalse
+  \pgfkeys{/stexb/.cd,#1}%
+  \setcounter{stq}{0}%
+  \global\advance\st@setid\@ne
+  \gdef\st@parttitle{}\global\advance\st@partserial\@ne\phantomsection
+  \expandafter\xdef\csname st@settl@\the\st@setid\endcsname{\unexpanded{#2}}%
+  \expandafter\protected@xdef\csname st@setchap@\the\st@setid\endcsname{\st@chapnum}%
+  \addcontentsline{toc}{stsub}{Bài tập #2}%
+  \st@setfw
+  \noindent\st@widebox{%
+    \begin{tikzpicture}[baseline=0pt,line cap=butt]
+      \fill[stCrimson] (0,0) rectangle (\st@fw,1.2cm);
+      \begin{scope}
+        \clip (0,0) rectangle (\st@fw,1.2cm);
+        % fine coordinate grid, stronger every 2 cm
+        \foreach \i in {0,0.4,...,19}{%
+          \draw[white,opacity=0.11,line width=0.3pt] (\i,0) -- (\i,1.2);}
+        \foreach \j in {0,0.4,...,1.2}{%
+          \draw[white,opacity=0.11,line width=0.3pt] (0,\j) -- (\st@fw,\j);}
+        \foreach \i in {2,4,...,18}{%
+          \draw[white,opacity=0.18,line width=0.5pt] (\i,0) -- (\i,1.2);}
+        % axes and a cubic with two turning points
+        \draw[-{Stealth[length=4pt]},white,opacity=0.55,line width=0.6pt] (6.7,0.6) -- (13.2,0.6);
+        \draw[-{Stealth[length=4pt]},white,opacity=0.55,line width=0.6pt] (9.75,0.05) -- (9.75,1.17);
+        \draw[white,opacity=0.85,line width=0.9pt,domain=-1.65:1.65,samples=60,smooth,
+              variable=\t] plot ({9.75+1.5*\t},{0.6+0.22*(\t^3-3*\t)});
+        \fill[stGold] (8.25,1.04) circle (0.07);
+        \fill[stGold] (11.25,0.16) circle (0.07);
+        % number block
+        \fill[stCrimson!62!black] (0,0) rectangle (2.2,1.2);
+      \end{scope}
+      \node[white,font=\sffamily\bfseries\fontsize{18}{20}\selectfont] at (1.1,0.6) {#2};
+      \node[anchor=west,white,font=\sffamily\bfseries\fontsize{16}{18}\selectfont]
+            at (2.55,0.6) {\st@ls{220}{BÀI TẬP}};
+      \node[anchor=east,font=\sffamily\bfseries\stlabelfont,
+            text=stGold!35!white] at ({\st@fw-0.35cm},0.6)
+            {\st@ls{200}{RÈN LUYỆN \textperiodcentered\ CẤU TRÚC ĐỀ 2025+}};
+      \fill[stGold] (0,-0.07cm) rectangle (\st@fw,0);
+    \end{tikzpicture}}%
+  \par\nobreak\vspace{0.45cm}\noindent\ignorespaces}
+
+%% ---- 43. \stexpart : part bar -----------------------------------------------
+\NewDocumentCommand{\stexpart}{m m +m}{%
+  \par\addvspace{1.3\baselineskip plus 0.4\baselineskip}%
+  \Needspace*{9\baselineskip}%
+  \gdef\st@parttitle{#1}\global\advance\st@partserial\@ne%
+  \st@bookmark{3}{#1: #2}%
+  \setcounter{stq}{0}%
+  \st@setfw\st@setexw
+  \noindent\st@partwidebox{%
+    \begin{tikzpicture}[baseline=0pt]
+      \path (0,0) rectangle (\st@rulewidth,0);
+      \node[anchor=south west,inner xsep=11pt,inner ysep=0pt,minimum height=0.78cm,
+            fill=stCrimson,text=white,font=\sffamily\bfseries\fontsize{9.5}{11}\selectfont]
+            (tab) at (0,0) {\st@ls{160}{#1}};
+      \begin{scope}[overlay]
+        \path let \p1=(tab.north east) in
+          [fill=stSlate] (tab.south east) rectangle (\st@ruleright,{\y1});
+        \path let \p1=(tab.north east) in
+          [fill=stSlate] (\st@ruleleft,0) rectangle (0,{\y1});
+        \fill[stGold] (\st@ruleleft,-0.05cm) rectangle (\st@ruleright,0);
+      \end{scope}
+      \node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{11}{13}\selectfont]
+            at ([xshift=12pt]tab.east) {#2};
+    \end{tikzpicture}}%
+  \par\nobreak\vspace{6pt}%
+  \noindent\makebox[\textwidth][l]{\ifst@exfull\st@outershift\fi\parbox{\st@exw}{%
+    {\color{stGold}\rule[0.1ex]{0.45em}{0.45em}}\hspace{0.5em}%
+    {\sffamily\itshape\stbodyfont\color{stSlate}#3}}}%
+  \par\nobreak\vspace{0.3cm}\noindent\ignorespaces}
+
+%% ---- 44. Question frame (shared by stmcq and sttfq) -------------------------
+\newlength{\st@qlabw}\setlength{\st@qlabw}{1.9cm}
+
+\newcommand*{\st@qlabel}{%
+  \setbox\z@\hbox{\parbox[t]{\st@qlabw}{\raggedright\sffamily\bfseries\color{stCrimson}%
+    \fontsize{10.5}{12}\selectfont\st@qnumtxt\par\vspace{1.5pt}%
+    \stlabelfont\st@exstars{\st@exn}\hspace{3pt}%
+    \textcolor{stExCol}{\st@exlevel}}}%
+  \ht\z@=\z@ \dp\z@=\z@ \box\z@}
+
+% "Cau n." : diem neo (\hypertarget) + lien ket nhay xuong loi giai cua dung cau nay
+\newcommand*{\st@qnumtxt}{%
+  \raisebox{0.95\baselineskip}[0pt][0pt]{\hypertarget{stq:\the\st@sid}{\strut}}%
+  \st@qlink{Câu~\thestq.}}
+\newcommand*{\st@qlink}[1]{%
+  \ifst@keyonly
+    \edef\st@tmpt{\st@d{typ}{\the\st@sid}}%
+    \ifdefstring{\st@tmpt}{essay}{#1}{\hyperlink{stsol:\the\st@sid}{#1}}%
+  \else\hyperlink{stsol:\the\st@sid}{#1}\fi}
+
+\newlength{\st@qtmp}
+
+% ghi lai loai cau, nhom bai tap, diem, muc do cua cau hien tai (id = \st@sid).
+% Moi ham ghi bang \xdef (toan cuc) nen idempotent: chay lai khi do va khi in van dung.
+\newcommand*{\st@recinit}{%
+  \expandafter\xdef\csname st@partgroup@\the\st@sid\endcsname{\the\st@partserial}%
+  \expandafter\protected@xdef\csname st@part@\the\st@sid\endcsname{\st@parttitle}%
+  \def\st@contextprefix{}\def\st@contextsuffix{}%
+  \ifdefempty{\st@chapnum}{}{\protected@edef\st@contextprefix{Chương \st@chapnum\space\textperiodcentered\space}}%
+  \ifdefempty{\st@parttitle}{}{\protected@edef\st@contextsuffix{\space\textperiodcentered\space\st@parttitle}}%
+  \expandafter\protected@xdef\csname st@context@\the\st@sid\endcsname{%
+    \st@contextprefix Bài tập \ifcsname st@settl@\the\st@setid\endcsname
+      \csname st@settl@\the\st@setid\endcsname\else\st@secnum\fi
+    \st@contextsuffix}%
+  \expandafter\xdef\csname st@typ@\the\st@sid\endcsname{\st@curtype}%
+  \expandafter\xdef\csname st@set@\the\st@sid\endcsname{\the\st@setid}%
+  \expandafter\xdef\csname st@pt@\the\st@sid\endcsname{\st@exdiem}%
+  \ifcsname st@sf@\the\st@setid\endcsname\else
+    \expandafter\xdef\csname st@sf@\the\st@setid\endcsname{\the\st@sid}\fi
+  \expandafter\xdef\csname st@sl@\the\st@setid\endcsname{\the\st@sid}}
+
+% \loigiai{...} : cat TOKEN (khong khai trien) vao macro toan cuc st@sol@<id>.
+% \unexpanded giu nguyen align, tikzpicture, bang bien thien, dau # ...
+\long\def\st@storesol#1{%
+  \expandafter\long\expandafter\xdef\csname st@sol@\the\st@sid\endcsname{\unexpanded{#1}}}
+\NewDocumentCommand{\loigiai}{+m}{\st@storesol{#1}}
+
+% #1 = options, #2 = body. Measure the question first: short questions stay
+% together; questions over 65% of a page reserve only opening lines and may
+% split at natural paragraph boundaries. Choices stay attached to the stem.
+\newcommand{\st@qrun}[2]{%   % \long: than cau (va \loigiai) duoc phep co dong trong / \par
+  \stbodyfont
+  \def\st@exlevel{VD}\def\st@exid{}%
+  \pgfkeys{/stex/.cd,#1}%
+  \st@exsetlevel
+  \global\advance\st@sid\@ne
+  \st@recinit
+  \par\vspace{0.9\baselineskip plus 0.3\baselineskip minus 0.2\baselineskip}%
+  \setlength{\st@qtmp}{\dimexpr\linewidth-\st@qlabw\relax}%
+  \ifst@exfull\addtolength{\st@qtmp}{\st@mpw}\fi
+  \setbox\z@\vbox{\hsize=\st@qtmp \linewidth=\st@qtmp \parindent=0pt\relax
+    \let\label\@gobble #2\par}%
+  \setlength{\st@qtmp}{\dimexpr\ht\z@+\dp\z@+1.5\baselineskip\relax}%
+  \setbox\z@\box\voidb@x
+  \ifdim\st@qtmp>0.65\textheight
+    \Needspace*{5\baselineskip}% keep opening lines, then allow paragraph breaks
+  \else
+    \Needspace*{\st@qtmp}% short questions remain together
+  \fi
+  \refstepcounter{stq}%
+  \expandafter\xdef\csname st@num@\the\st@sid\endcsname{\thestq}%
+  \protected@edef\@currentlabelname{\csname st@context@\the\st@sid\endcsname\space\textperiodcentered\space Câu \thestq}%
+  \label{stq:\the\st@sid}%
+  \ifdefempty{\st@exid}{}{\expandafter\label\expandafter{\st@exid}}%
+  \begingroup
+  \list{}{%
+    \setlength{\leftmargin}{\st@qlabw}\setlength{\labelwidth}{\st@qlabw}%
+    \setlength{\labelsep}{0pt}\setlength{\itemindent}{0pt}%
+    \setlength{\listparindent}{0pt}\setlength{\rightmargin}{0pt}%
+    \ifst@exfull
+      \checkoddpage
+      \if@twoside\ifoddpage
+        \setlength{\rightmargin}{-\st@mpw}%
+      \else
+        \addtolength{\leftmargin}{-\st@mpw}%
+      \fi\else\setlength{\rightmargin}{-\st@mpw}\fi
+    \fi
+    \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{2pt plus 1pt}\setlength{\itemsep}{0pt}%
+    \def\makelabel##1{##1\hfil}}%
+  \item[\st@qlabel]\parindent=0pt\relax\ignorespaces #2\par
+  \endlist
+  \endgroup
+  \ifst@teacher\st@teachersol\fi}
+
+%% ---- 45. Multiple-choice question and \choices ------------------------------
+\NewDocumentEnvironment{stmcq}{O{} +b}{\def\st@curtype{mcq}\st@qrun{#1}{#2}}{}
+
+\newlength{\st@chlab}\setlength{\st@chlab}{0.46cm}
+\newlength{\st@chgap}\setlength{\st@chgap}{0.22cm}
+\newlength{\st@chmax}\newlength{\st@chtmp}\newlength{\st@chcolw}
+
+\newcommand*{\st@chlabel}[2]{%   #1 = letter, #2 = 1 if correct
+  \tikzset{st cur/.style={draw=stBlue,text=stBlue}}%
+  \ifst@showans\ifnum#2=1
+    \ifst@teacher
+      \tikzset{st cur/.style={draw=stMark,fill=stMark!8,text=stMark,line width=1.5pt}}%
+    \else
+      \tikzset{st cur/.style={draw=stNB,fill=stNB,text=white}}%
+    \fi
+  \fi\fi
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[st chip,st cur] (char) {#1};
+  \end{tikzpicture}}
+
+% one cell: column width, letter, flag, content (parbox keeps long choices tidy)
+\newcommand*{\st@chcell}[4]{%
+  \hbox to #1{\st@chlabel{#2}{#3}\kern\st@chgap
+    \parbox[t]{\dimexpr#1-\st@chlab-\st@chgap-1em\relax}{%
+      \raggedright\parindent=0pt\ignorespaces #4\strut}\hss}}
+
+% measure one choice: sets \st@chmax and \st@chf<letter>
+\newcommand*{\st@chmeasure}[2]{%
+  \global\st@tflagfalse
+  \begingroup\let\True\st@trueflag\setbox\z@\hbox{#2}%
+    \xdef\st@chwtmp{\the\wd\z@}\endgroup
+  \setlength{\st@chtmp}{\st@chwtmp}%
+  \ifst@tflag\expandafter\def\csname st@chf#1\endcsname{1}%
+  \else\expandafter\def\csname st@chf#1\endcsname{0}\fi
+  \ifdim\st@chtmp>\st@chmax\setlength{\st@chmax}{\st@chtmp}\fi}
+
+% dap an trac nghiem = cac chu cai co \True (vd. "B")
+\newcommand*{\st@recmcq}{%
+  \edef\st@tmpa{\ifnum\st@chfA=1 A\fi\ifnum\st@chfB=1 B\fi
+                \ifnum\st@chfC=1 C\fi\ifnum\st@chfD=1 D\fi}%
+  \expandafter\xdef\csname st@ans@\the\st@sid\endcsname{\st@tmpa}}
+
+\NewDocumentCommand{\choices}{+m +m +m +m}{%
+  \par\nopagebreak\vspace{3pt}%
+  \setlength{\st@chmax}{0pt}%
+  \st@chmeasure{A}{#1}\st@chmeasure{B}{#2}\st@chmeasure{C}{#3}\st@chmeasure{D}{#4}%
+  \st@recmcq
+  % natural width of the widest cell, then 4 / 2 / 1 columns
+  \setlength{\st@chtmp}{\dimexpr\st@chmax+\st@chlab+\st@chgap+1.2em\relax}%
+  \ifdim\dimexpr4\st@chtmp\relax<\linewidth
+    \def\st@chn{4}%
+  \else\ifdim\dimexpr2\st@chtmp\relax<\linewidth
+    \def\st@chn{2}%
+  \else\def\st@chn{1}\fi\fi
+  \setlength{\st@chcolw}{\dimexpr\linewidth/\st@chn\relax}%
+  \noindent
+  \ifnum\st@chn=4
+    \hbox to \linewidth{%
+      \st@chcell{\st@chcolw}{A}{\st@chfA}{#1}\st@chcell{\st@chcolw}{B}{\st@chfB}{#2}%
+      \st@chcell{\st@chcolw}{C}{\st@chfC}{#3}\st@chcell{\st@chcolw}{D}{\st@chfD}{#4}}%
+  \fi
+  \ifnum\st@chn=2
+    \hbox to \linewidth{\st@chcell{\st@chcolw}{A}{\st@chfA}{#1}\st@chcell{\st@chcolw}{B}{\st@chfB}{#2}}%
+    \par\nopagebreak\vspace{4pt}\noindent
+    \hbox to \linewidth{\st@chcell{\st@chcolw}{C}{\st@chfC}{#3}\st@chcell{\st@chcolw}{D}{\st@chfD}{#4}}%
+  \fi
+  \ifnum\st@chn=1
+    \hbox to \linewidth{\st@chcell{\st@chcolw}{A}{\st@chfA}{#1}\hss}\par\nopagebreak\vspace{4pt}\noindent
+    \hbox to \linewidth{\st@chcell{\st@chcolw}{B}{\st@chfB}{#2}\hss}\par\nopagebreak\vspace{4pt}\noindent
+    \hbox to \linewidth{\st@chcell{\st@chcolw}{C}{\st@chfC}{#3}\hss}\par\nopagebreak\vspace{4pt}\noindent
+    \hbox to \linewidth{\st@chcell{\st@chcolw}{D}{\st@chfD}{#4}\hss}%
+  \fi
+  \par}
+
+%% ---- 46. True/false question and \tfchoices ---------------------------------
+\newlength{\st@tfpad}\setlength{\st@tfpad}{2.55cm}
+
+\NewDocumentEnvironment{sttfq}{O{} +b}{\def\st@curtype{tf}\st@qrun{#1}{#2}}{}
+
+\newcommand*{\st@tfbtns}{%
+  \tikzset{st curD/.style={draw=stNB!75,text=stNB},
+           st curS/.style={draw=stCrimson!75,text=stCrimson}}%
+  \ifst@showans
+    \ifnum\st@tfans=1 \tikzset{st curD/.style={draw=stNB,fill=stNB,text=white}}%
+    \else \tikzset{st curS/.style={draw=stCrimson,fill=stCrimson,text=white}}\fi
+  \fi
+  \node[st chip,st curD] at ([xshift=-1.75cm]frame.east) {Đ};
+  \node[st chip,st curS] at ([xshift=-0.8cm]frame.east) {S};}
+
+\newcommand*{\st@tfhead}{%
+  \begin{tcolorbox}[enhanced,sharp corners,frame hidden,boxrule=0pt,
+      colback=stSlate!9,left=8pt,right=\st@tfpad,top=2.6pt,bottom=2.6pt,
+      before skip=0pt,after skip=0pt,
+      borderline north={0.9pt}{0pt}{stCrimson},
+      overlay={%
+        \node[font=\sffamily\bfseries\stlabelfont,text=stNB!80!black]
+          at ([xshift=-1.75cm]frame.east) {ĐÚNG};
+        \node[font=\sffamily\bfseries\stlabelfont,text=stCrimson]
+          at ([xshift=-0.8cm]frame.east) {SAI};}]
+    {\sffamily\bfseries\stlabelfont\color{stSlate}%
+     \st@ls{160}{CHỌN ĐÚNG HOẶC SAI CHO MỖI Ý}}%
+  \end{tcolorbox}}
+
+% #1 letter, #2 background, #3 bottom rule (tcolorbox key), #4 statement
+\newcommand*{\st@tfrow}[4]{%
+  \global\st@tflagfalse
+  \setbox\z@\hbox{\let\True\st@trueflag #4}\setbox\z@\box\voidb@x
+  \ifst@tflag\def\st@tfans{1}\else\def\st@tfans{0}\fi
+  \expandafter\xdef\csname st@tf@\the\st@sid @#1\endcsname{\st@tfans}%
+  \begin{tcolorbox}[enhanced,sharp corners,frame hidden,boxrule=0pt,
+      colback=#2,left=8pt,right=\st@tfpad,top=4.5pt,bottom=4.5pt,
+      before skip=0pt,after skip=0pt,#3,
+      overlay={\st@tfbtns}]
+    \stbodyfont\parindent=0pt\raggedright\hangindent=1.5em\hangafter=1
+    \makebox[1.5em][l]{\sffamily\bfseries\color{stCrimson}#1)}\ignorespaces #4\par
+  \end{tcolorbox}}
+
+\NewDocumentCommand{\tfchoices}{+m +m +m +m}{%
+  \par\nopagebreak\vspace{4pt}%
+  \noindent\vbox{\hsize=\linewidth\relax%   one unbreakable block: header + 4 rows never split
+    \st@tfhead
+    \st@tfrow{a}{stWarmBg}{borderline south={0.4pt}{0pt}{stSlate!18}}{#1}%
+    \st@tfrow{b}{white}{borderline south={0.4pt}{0pt}{stSlate!18}}{#2}%
+    \st@tfrow{c}{stWarmBg}{borderline south={0.4pt}{0pt}{stSlate!18}}{#3}%
+    \st@tfrow{d}{white}{borderline south={0.9pt}{0pt}{stCrimson}}{#4}}%
+  \par}
+
+%% ============================================================================
+%%  STEP 7 (PHAN 2) -- TRA LOI NGAN OMR, TU LUAN + ICON STEWART, TONG KET CHUONG
+%%
+%%    \begin{stsaq}[mucdo=VDC]{-1,5}  De bai ...  \end{stsaq}
+%%        Tra loi ngan 4 ky tu; cuoi cau ve "PHIEU DIEN DAP SO" (TikZ) ben phai.
+%%        Dap an chi hien trong cac o khi bat \stshowanswers.
+%%
+%%    \begin{stessay}[mucdo=VDC, diem=1.0, icon=cas|graph|real]  De bai ... \end{stessay}
+%%        Tu luan; icon Stewart o le trai so cau; hien so cau, muc do, diem.
+%%
+%%    \begin{stchapterreview}[loi dan] ... \end{stchapterreview}
+%%        \stconcept{Khai niem / cau hoi}{Tra loi}     (Khoi 1: Concept Check)
+%%        \stcformula{Ten}{cong thuc}
+%%        \stmindmap{Trung tam}{T1}{N1}{T2}{N2}{T3}{N3}{T4}{N4}   (Khoi 2)
+%%        \stmmitem{y}   dong gach dau dong trong nhanh so do tu duy
+%%
+%%    Than cau (ke ca noi dung \loigiai) duoc phep chua dong trong / \par.
+%% ============================================================================
+
+\usetikzlibrary{shapes.geometric}   % node shape `ellipse' (mind-map centre)
+
+%% ---- 47. New keys for exercises ---------------------------------------------
+\pgfkeys{/stex/diem/.store in=\st@exdiem,
+         /stex/icon/.store in=\st@exicon}
+\providecommand*{\st@exdiem}{1.0}
+\providecommand*{\st@exicon}{}
+
+%% ---- 48. DANG 3: tra loi ngan 4 ky tu, phieu OMR -----------------------------
+\ExplSyntaxOn
+\cs_new:Npn \st@omrchar #1#2 { \str_item:nn {#1} {#2} }
+\ExplSyntaxOff
+
+\newcommand*{\st@omrcw}{0.74}     % do rong mot o (cm)
+
+\newcommand*{\st@omr}[1]{%
+  \expandafter\xdef\csname st@ans@\the\st@sid\endcsname{\unexpanded{#1}}%
+  \par\vspace{6pt}\nopagebreak\noindent\hfill
+  \begin{tikzpicture}[baseline=0pt,line cap=butt,line join=miter]
+    % --- nen: o nhan + 4 o + dai cham tron
+    \fill[white] (-2.05,-0.4) rectangle (4*\st@omrcw,\st@omrcw);
+    \fill[stCrimson!7] (-2.05,-0.4) rectangle (0,\st@omrcw);
+    \fill[stCrimson!5] (0,-0.4) rectangle (4*\st@omrcw,0);
+    % --- vach chia manh giua 4 o
+    \foreach \i in {1,2,3}{%
+      \draw[stCrimson!65,line width=0.35pt] ({\i*\st@omrcw},0) -- ({\i*\st@omrcw},\st@omrcw);}
+    % --- duong ngan cach o vuong / dai cham tron
+    \draw[stCrimson!65,line width=0.35pt] (0,0) -- (4*\st@omrcw,0);
+    % --- hang cham tron nho (nhu phieu OMR that)
+    \foreach \i in {1,...,4}{%
+      \foreach \k in {-2,...,2}{%
+        \draw[stCrimson!60,fill=white,line width=0.3pt]
+          ({(\i-0.5)*\st@omrcw+0.135*\k},-0.2) circle (0.043);}}
+    % --- nhan "DAP SO:" noi lien voi o
+    \node[text=stCrimson,font=\sffamily\bfseries\fontsize{9}{10}\selectfont]
+      at (-1.03,{0.5*\st@omrcw}) {\st@ls{120}{ĐÁP SỐ:}};
+    % --- dap an (chi khi bat \stshowanswers)
+    \ifst@showans
+      \foreach \i in {1,...,4}{%
+        \node[text=stNB!80!black,font=\sffamily\bfseries\large]
+          at ({(\i-0.5)*\st@omrcw},{0.5*\st@omrcw}) {\st@omrchar{#1}{\i}};}
+    \fi
+    % --- khung ngoai va vach noi nhan / o
+    \draw[stCrimson,line width=1pt] (-2.05,-0.4) rectangle (4*\st@omrcw,\st@omrcw);
+    \draw[stCrimson,line width=1pt] (0,-0.4) -- (0,\st@omrcw);
+  \end{tikzpicture}\par}
+
+\NewDocumentEnvironment{stsaq}{O{} m +b}{\def\st@curtype{saq}\st@qrun{#1}{#3\st@omr{#2}}}{}
+
+%% ---- 49. DANG 4: tu luan + he thong icon Stewart ------------------------------
+%  Icon ve bang TikZ trong o vuong bo goc 0.8 cm:  graph | cas | real
+\newcommand*{\st@iconpic}[1]{%
+  \edef\st@tmpicon{#1}%
+  \begin{tikzpicture}[baseline=-0.1cm,line cap=round,line join=round]
+    \ifdefstring{\st@tmpicon}{graph}{%
+      \fill[stBlue,rounded corners=3pt] (-0.4,-0.4) rectangle (0.4,0.4);
+      \draw[white!70!stBlue,line width=0.3pt] (-0.3,-0.3) grid[step=0.2] (0.3,0.3);
+      \draw[white,line width=0.7pt] (-0.31,0) -- (0.31,0) (0,-0.31) -- (0,0.31);
+      \draw[white,line width=1.2pt]
+        (-0.28,-0.2) .. controls (-0.1,0.5) and (0.1,-0.5) .. (0.28,0.2);
+      \fill[stGold,draw=white,line width=0.4pt]
+        (-0.1136,0.0628) circle (0.045) (0.1136,-0.0628) circle (0.045);
+    }{\ifdefstring{\st@tmpicon}{cas}{%
+      \fill[stSlate,rounded corners=3pt] (-0.4,-0.4) rectangle (0.4,0.4);
+      \fill[stWarmBg,rounded corners=1.2pt] (-0.27,0.1) rectangle (0.27,0.31);
+      \node[anchor=east,inner sep=0pt,text=stSlate,font=\sffamily\bfseries\fontsize{5.5}{6}\selectfont]
+        at (0.24,0.205) {0.347};
+      \foreach \cy in {-0.03,-0.16,-0.29}{%
+        \foreach \cx in {-0.2,-0.07,0.07,0.2}{%
+          \fill[white,rounded corners=0.8pt] (\cx-0.045,\cy-0.04) rectangle (\cx+0.045,\cy+0.04);}}
+      \fill[stCrimson,rounded corners=0.8pt] (0.155,-0.33) rectangle (0.245,-0.25);
+    }{\ifdefstring{\st@tmpicon}{real}{%
+      \fill[stNB,rounded corners=3pt] (-0.4,-0.4) rectangle (0.4,0.4);
+      \draw[white,line width=0.8pt] (0,0) circle (0.27);
+      \draw[white,line width=0.55pt] (0,0) ellipse (0.11 and 0.27);
+      \draw[white,line width=0.55pt] (-0.27,0) -- (0.27,0) (0,-0.27) -- (0,0.27);
+      \draw[white,line width=0.5pt] (-0.2366,0.13) -- (0.2366,0.13)
+                                    (-0.2366,-0.13) -- (0.2366,-0.13);
+      \fill[stGold,draw=white,line width=0.4pt] (0.15,0.12) circle (0.055);
+    }{}}}%
+  \end{tikzpicture}}
+
+% \sticon[scale]{graph|cas|real}  : icon dung trong dong chu
+\NewDocumentCommand{\sticon}{O{0.55} m}{%
+  \raisebox{-0.12cm}{\scalebox{#1}{\st@iconpic{#2}}}}
+
+% \sticonlegend : chu giai ba icon
+\newcommand*{\sticonlegend}{%
+  \par\noindent{\sffamily\stsupportfont\color{stSlate}%
+    \sticon{graph}\ Vẽ hoặc đọc đồ thị\quad
+    \sticon{cas}\ Dùng máy tính cầm tay\quad
+    \sticon{real}\ Ứng dụng thực tế}\par}
+
+% nhan cau tu luan: icon treo ra le trai, so cau, sao + muc do, diem
+\newcommand*{\st@essaylabel}{%
+  \setbox\z@\hbox{%
+    \ifdefempty{\st@exicon}{}{\llap{\st@iconpic{\st@exicon}\kern0.3cm}}%
+    \parbox[t]{\st@qlabw}{\raggedright\sffamily\bfseries\color{stCrimson}%
+    \fontsize{10.5}{12}\selectfont\st@qnumtxt\par\vspace{1.5pt}%
+    \stlabelfont\st@exstars{\st@exn}\hspace{3pt}%
+    \textcolor{stExCol}{\st@exlevel}\par\vspace{1.5pt}%
+    {\stlabelfont\color{stSlate}[\st@exdiem\ điểm]}}}%
+  \ht\z@=\z@ \dp\z@=\z@ \box\z@}
+
+\NewDocumentEnvironment{stessay}{O{} +b}{%
+  \def\st@curtype{essay}%
+  \def\st@exdiem{1.0}\def\st@exicon{}%
+  \let\st@qlabel\st@essaylabel
+  \st@qrun{#1}{#2}}{}
+
+%% ---- 50. KHUNG TONG KET CHUONG KIEU STEWART -----------------------------------
+% tieu de mot khoi:  #1 so khoi, #2 tieu de, #3 dong nho phia tren
+\newcommand*{\st@blockhead}[3]{%
+  \par\vspace{1.2\baselineskip plus 0.3\baselineskip}\Needspace*{7\baselineskip}%
+  \noindent\makebox[\textwidth][l]{%
+    \begin{tikzpicture}[baseline=0pt]
+      \node[circle,fill=stCrimson,text=white,minimum size=0.82cm,inner sep=0pt,
+            anchor=south west,font=\sffamily\bfseries\fontsize{13}{14}\selectfont]
+            at (0,0.08) {#1};
+      \node[anchor=south west,inner sep=0pt,text=stCrimson,
+            font=\sffamily\bfseries\stlabelfont] at (1.1,0.56) {\st@ls{200}{#3}};
+      \node[anchor=south west,inner sep=0pt,text=stSlate,
+            font=\sffamily\bfseries\fontsize{12}{14}\selectfont] at (1.1,0.08) {#2};
+      \fill[stGold] (0,-0.09) rectangle (\textwidth,-0.03);
+      \fill[stCrimson] (0,-0.09) rectangle (2.2,-0.03);
+    \end{tikzpicture}}%
+  \par\nobreak\vspace{0.3cm}\noindent\ignorespaces}
+
+% \stconcept{Khai niem hoac cau hoi}{Tra loi}
+\NewDocumentCommand{\stconcept}{+m +m}{%
+  \par\vspace{2pt}\noindent
+  \parbox[t]{0.27\linewidth}{\raggedright\sffamily\bfseries\stbodyfont\color{stCrimson}#1}%
+  \hfill
+  \parbox[t]{0.70\linewidth}{\stbodyfont\parindent=0pt #2}%
+  \par\vspace{3pt}{\color{stGold!55}\hrule height0.4pt}\vspace{2pt}}
+
+% \stcformula{Ten cong thuc}{cong thuc toan hoc}
+\NewDocumentCommand{\stcformula}{+m +m}{%
+  \par\vspace{2pt}\noindent
+  \parbox[c]{0.27\linewidth}{\raggedright\sffamily\bfseries\stbodyfont\color{stBlue}#1}%
+  \hfill
+  \colorbox{stWarmBg}{\parbox[c]{\dimexpr0.70\linewidth-2\fboxsep\relax}{%
+    \centering\vphantom{$\dfrac{A}{B}$}$\displaystyle #2$}}%
+  \par\vspace{3pt}{\color{stGold!55}\hrule height0.4pt}\vspace{2pt}}
+
+% dong gach dau dong trong nhanh so do tu duy
+\NewDocumentCommand{\stmmitem}{+m}{%
+  \par\noindent\hangindent=0.9em\hangafter=1\relax
+  \makebox[0.9em][l]{\textcolor{stCrimson}{\rule[0.2ex]{0.38em}{0.38em}}}#1}
+
+\newlength{\st@mmw}
+\newcommand*{\st@mmbranch}[3]{%   #1 mau, #2 tieu de, #3 noi dung
+  \begingroup\setlength{\fboxsep}{5pt}\setlength{\fboxrule}{0.8pt}%
+  \parbox[t]{\st@mmw}{\parindent=0pt\relax
+    \colorbox{#1}{\parbox[t]{\dimexpr\st@mmw-2\fboxsep\relax}{%
+      \raggedright\sffamily\bfseries\fontsize{9.5}{12}\selectfont\color{white}\strut#2\strut}}%
+    \par\nointerlineskip
+    \fcolorbox{#1}{stWarmBg}{\parbox[t]{\dimexpr\st@mmw-2\fboxsep-2\fboxrule\relax}{%
+      \raggedright\parindent=0pt\stsupportfont #3\strut}}}%
+  \endgroup}
+
+% \stmindmap{Trung tam}{T1}{N1}{T2}{N2}{T3}{N3}{T4}{N4}
+\NewDocumentCommand{\stmindmap}{m m +m m +m m +m m +m}{%
+  \par\Needspace*{14cm}%
+  \st@blockhead{2}{Sơ đồ tư duy tổng kết chương}{KHỐI 2 \textperiodcentered\ HỆ THỐNG HÓA KIẾN THỨC}%
+  \setlength{\st@mmw}{\dimexpr(\linewidth-0.4cm)/2\relax}%
+  \noindent\makebox[\linewidth][c]{%
+    \begin{tikzpicture}[baseline=0pt,line cap=round]
+      \node[anchor=south east,inner sep=0pt] (mb1) at (-0.2cm,1.25cm) {\st@mmbranch{stBlue}{#2}{#3}};
+      \node[anchor=south west,inner sep=0pt] (mb2) at (0.2cm,1.25cm)  {\st@mmbranch{stNB}{#4}{#5}};
+      \node[anchor=north east,inner sep=0pt] (mb3) at (-0.2cm,-1.25cm) {\st@mmbranch{stVD}{#6}{#7}};
+      \node[anchor=north west,inner sep=0pt] (mb4) at (0.2cm,-1.25cm)  {\st@mmbranch{stSlate}{#8}{#9}};
+      \node[ellipse,fill=stCrimson,draw=stGold,line width=1.4pt,minimum width=3.4cm,
+            minimum height=1.35cm,text width=2.8cm,align=center,text=white,inner sep=2pt,
+            font=\sffamily\bfseries\fontsize{10}{12}\selectfont] (mctr) at (0,0) {#1};
+      \begin{scope}[on background layer]
+        \draw[stBlue!75,line width=2.6pt]  (mctr.west) to[out=180,in=270] (mb1.south);
+        \draw[stNB!75,line width=2.6pt]    (mctr.east) to[out=0,in=270]   (mb2.south);
+        \draw[stVD!75,line width=2.6pt]    (mctr.west) to[out=180,in=90]  (mb3.north);
+        \draw[stSlate!75,line width=2.6pt] (mctr.east) to[out=0,in=90]    (mb4.north);
+      \end{scope}
+    \end{tikzpicture}}\par}
+
+\NewDocumentEnvironment{stchapterreview}{O{}}{%
+  \clearpage
+  \stsection{TK}{Tổng kết chương}%
+  \IfBlankTF{#1}%
+    {{\sffamily\itshape\stsupportfont\color{stSlate}Hãy tự trả lời mọi câu hỏi và hoàn thiện hai khối dưới đây
+      trước khi tra cứu đáp án.\par}}%
+    {{\sffamily\itshape\stsupportfont\color{stSlate}#1\par}}%
+  \st@blockhead{1}{Khái niệm \& Công thức cốt lõi (Concept Check)}{KHỐI 1 \textperiodcentered\ TỰ KIỂM TRA}%
+  }{%
+  \par\vspace{10pt}\noindent{\color{stGold}\rule{\linewidth}{1.2pt}}\par\vspace{2pt}%
+  {\sffamily\stsupportfont\itshape\color{stSlate}Hoàn thành hai khối trên rồi mới đối chiếu đáp án.\par}}
+
+%% ============================================================================
+%%  STEP 8 (GIAI DOAN CUOI, PHAN 1) -- SINGLE-SOURCE ANSWER STREAMING
+%%
+%%    \loigiai{Loi giai chi tiet}   dat NGAY TRONG moi cau (stmcq, sttfq, stsaq,
+%%                                  stessay).  Khong in gi tai cho; chi luu.
+%%    \stprintsolutions[Tieu de]    in 1) Bang dap an tra cuu nhanh (Phan I/II/III)
+%%                                     2) Huong dan giai chi tiet (Phan I..IV)
+%%
+%%  Dap an duoc lay tu chinh de bai:  \True (stmcq -> A/B/C/D, sttfq -> D-S-D-S)
+%%  va tham so dap an cua stsaq.  Moi cau co 2 lien ket hyperref:
+%%     "Cau n" (phan bai tap)  --->  "Cau n" (phan loi giai)
+%%     "Cau n" (phan loi giai) --->  "Cau n" (phan bai tap)
+%%  Du lieu duoc luu o dang macro toan cuc (\xdef + \unexpanded), nen cung chay
+%%  dung voi align, tikzpicture, bang bien thien... ben trong \loigiai.
+%% ============================================================================
+% (stOK / stNO are defined with the theme palette in section 3)
+
+% truy cap du lieu:  \st@d{truong}{id}  (typ, set, num, ans, pt, sol, settl, sf, sl)
+\newcommand*{\st@d}[2]{\csname st@#1@#2\endcsname}
+\newcommand*{\st@tfv}[2]{\csname st@tf@#1@#2\endcsname}
+
+% vong lap dai (chap nhan \par, khong dung \@tempcnta vi noi dung loi giai co the
+% dung no):  \st@forids{tu}{den}{ma}   -- trong ma co \st@cid
+\long\def\st@forids#1#2#3{%
+  \ifnum#1>#2\relax\expandafter\@gobblethree\else\expandafter\st@forids@do\fi{#1}{#2}{#3}}
+\long\def\st@forids@do#1#2#3{%
+  \def\st@cid{#1}#3%
+  \expandafter\st@forids\expandafter{\number\numexpr#1+1\relax}{#2}{#3}}
+
+\newcommand*{\st@iftype}[2]{%
+  \edef\st@tmpt{\st@d{typ}{#1}}%
+  \ifdefstring{\st@tmpt}{#2}{\@firstoftwo}{\@secondoftwo}}
+
+% dem so cau thuoc mot loai trong khoang id:  \st@count{loai}{tu}{den}  -> \st@cnt
+\newcommand*{\st@count}[3]{%
+  \gdef\st@cnt{0}%
+  \st@forids{#2}{#3}{\st@iftype{\st@cid}{#1}%
+    {\xdef\st@cnt{\the\numexpr\st@cnt+1\relax}}{}}}
+
+%% ---- 51. Hang the dap an (chia deu chieu rong dong) ---------------------------
+\newlength{\st@cellw}
+\gdef\st@rowbuf{}\gdef\st@ncols{1}
+\newcommand*{\st@cardsbegin}[1]{%
+  \gdef\st@ncols{#1}\global\st@col=\z@\gdef\st@rowbuf{}%
+  \setlength{\st@cellw}{\dimexpr\linewidth/#1\relax}}
+\newcommand*{\st@cardsflush}{%
+  \ifnum\st@col>\z@
+    \par\noindent\hbox to\linewidth{\st@rowbuf\hss}\par\vspace{5pt}%
+  \fi
+  \gdef\st@rowbuf{}\global\st@col=\z@}
+\newcommand*{\st@cardadd}[1]{%
+  \gappto\st@rowbuf{\hbox to \st@cellw{#1\hss}}%
+  \global\advance\st@col\@ne
+  \ifnum\st@col=\st@ncols\relax\st@cardsflush\fi}
+
+% the card links to the worked solution; with mode=keyonly it is the anchor itself
+\newcommand*{\st@cardlink}[2]{%
+  \ifst@keyonly\hypertarget{stsol:#1}{#2}\else\hyperlink{stsol:#1}{#2}\fi}
+
+% o so cau (nen stCrimson, chu trang)
+\newcommand*{\st@cardnum}[2]{%
+  \colorbox{stCrimson}{\makebox[#1][c]{\rule[-0.22cm]{0pt}{0.68cm}%
+    \sffamily\bfseries\color{white}\fontsize{10.5}{12}\selectfont #2}}}
+
+% PHAN I : the Split-Cell  [ so cau | A/B/C/D ]
+\newcommand*{\st@cardmcq}[3]{%   id, so cau, dap an
+  \st@cardlink{#1}{\begingroup\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.7pt}%
+    \fcolorbox{stCrimson}{stWarmBg}{\st@cardnum{1.0cm}{#2}%
+      \makebox[1.15cm][c]{\sffamily\bfseries\color{stCrimson}\fontsize{12}{14}\selectfont #3}}%
+  \endgroup}}
+
+% PHAN II : badge  a) Đ (xanh la dam, chu trang) / b) S (do, chu trang)
+\newcommand*{\st@tfbadge}[3]{%   co (1/0), chu cai, rong
+  \begingroup\setlength{\fboxsep}{0pt}%
+  \ifnum#1=1
+    \colorbox{stOK}{\makebox[#3][c]{\rule[-0.22cm]{0pt}{0.68cm}%
+      \sffamily\bfseries\color{white}\stlabelfont #2)~Đ}}%
+  \else
+    \colorbox{stNO}{\makebox[#3][c]{\rule[-0.22cm]{0pt}{0.68cm}%
+      \sffamily\bfseries\color{white}\stlabelfont #2)~S}}%
+  \fi
+  \endgroup}
+
+\newcommand*{\st@cardtf}[2]{%   id, so cau
+  \st@cardlink{#1}{\begingroup\setlength{\fboxsep}{0pt}%
+    \st@cardnum{1.0cm}{#2}\hspace{0.06cm}%
+    \st@tfbadge{\st@tfv{#1}{a}}{a}{1.08cm}\hspace{0.05cm}%
+    \st@tfbadge{\st@tfv{#1}{b}}{b}{1.08cm}\hspace{0.05cm}%
+    \st@tfbadge{\st@tfv{#1}{c}}{c}{1.08cm}\hspace{0.05cm}%
+    \st@tfbadge{\st@tfv{#1}{d}}{d}{1.08cm}%
+  \endgroup}}
+
+% PHAN III : so cau + 4 o vuong TikZ da dien san tung ky tu
+\newcommand*{\st@omrdisp}[2]{%
+  \ifstrequal{\st@omrchar{#1}{#2}}{-}{\textendash}{\st@omrchar{#1}{#2}}}
+
+\newcommand*{\st@cardsaq}[3]{%   id, so cau, dap so
+  \st@cardlink{#1}{\begin{tikzpicture}[baseline=-0.35cm,line cap=butt]
+    \node[anchor=west,fill=stCrimson,text=white,minimum width=0.95cm,minimum height=0.7cm,
+          inner sep=0pt,font=\sffamily\bfseries\fontsize{10.5}{12}\selectfont] at (0,0) {#2};
+    \foreach \i in {1,...,4}{%
+      \node[anchor=west,draw=stCrimson,fill=stWarmBg,line width=0.6pt,minimum size=0.7cm,
+            inner sep=0pt,text=stCrimson,font=\sffamily\bfseries\fontsize{12}{14}\selectfont]
+        at ({1.02+(\i-1)*0.72},0) {\vphantom{0}\st@omrdisp{#3}{\i}};}
+  \end{tikzpicture}}}
+
+% danh dau tung y trong loi giai:  \stdung  /  \stsai
+\newcommand*{\stdung}{\textcolor{stOK}{\bfseries Đúng.}}
+\newcommand*{\stsai}{\textcolor{stNO}{\bfseries Sai.}}
+
+%% ---- 52. Tieu de nho dung chung ---------------------------------------------
+\newcommand*{\st@qmhead}[2]{%   nhan phan, ten phan
+  \par\vspace{0.5\baselineskip plus 0.2\baselineskip}\Needspace*{9\baselineskip}%
+  \st@bookmark{3}{#1: #2}%
+  \noindent{\sffamily\bfseries\small\color{stCrimson}\st@ls{120}{#1}}\hspace{0.7em}%
+  {\sffamily\small\color{stSlate}#2}\par\nobreak\vspace{2pt}%
+  {\color{stGold!70}\hrule height0.5pt}\par\nobreak\vspace{5pt}}
+
+\newcommand*{\st@setmark}[1]{%
+  \par\vspace{0.8\baselineskip plus 0.2\baselineskip}\Needspace*{5\baselineskip}%
+  \noindent{\color{stBlue}\rule[-0.1ex]{0.55em}{0.55em}}\hspace{0.5em}%
+  \def\st@setchapterprefix{}%
+  \ifcsname st@setchap@\st@cset\endcsname
+    \edef\st@savedchapter{\st@d{setchap}{\st@cset}}%
+    \ifdefempty{\st@savedchapter}{}{\protected@edef\st@setchapterprefix{Chương \st@savedchapter\space\textperiodcentered\space}}%
+  \fi
+  \st@bookmark{2}{\st@setchapterprefix Bài tập #1}%
+  {\sffamily\bfseries\fontsize{11}{13}\selectfont\color{stBlue}\st@setchapterprefix BÀI TẬP~#1}%
+  \par\nobreak\vspace{4pt}}
+
+%% ---- 53. KHOI 1 : bang dap an tra cuu nhanh ----------------------------------
+\newcommand*{\st@matrixrange}[2]{%   id dau, id cuoi cua mot nhom bai tap
+  \st@count{mcq}{#1}{#2}%
+  \ifnum\st@cnt>\z@
+    \st@qmhead{\st@partname{PHẦN I}}{Trắc nghiệm nhiều phương án lựa chọn}%
+    \st@cardsbegin{5}%
+    \st@forids{#1}{#2}{\st@iftype{\st@cid}{mcq}{%
+      \edef\st@tmpc{\noexpand\st@cardmcq{\st@cid}{\st@d{num}{\st@cid}}{\st@d{ans}{\st@cid}}}%
+      \expandafter\st@cardadd\expandafter{\st@tmpc}}{}}%
+    \st@cardsflush
+  \fi
+  \st@count{tf}{#1}{#2}%
+  \ifnum\st@cnt>\z@
+    \st@qmhead{\st@partname{PHẦN II}}{Trắc nghiệm đúng sai \textperiodcentered\ ý đúng: xanh \textperiodcentered\ ý sai: đỏ}%
+    \st@cardsbegin{2}%
+    \st@forids{#1}{#2}{\st@iftype{\st@cid}{tf}{%
+      \edef\st@tmpc{\noexpand\st@cardtf{\st@cid}{\st@d{num}{\st@cid}}}%
+      \expandafter\st@cardadd\expandafter{\st@tmpc}}{}}%
+    \st@cardsflush
+  \fi
+  \st@count{saq}{#1}{#2}%
+  \ifnum\st@cnt>\z@
+    \st@qmhead{\st@partname{PHẦN III}}{Trắc nghiệm trả lời ngắn}%
+    \st@cardsbegin{3}%
+    \st@forids{#1}{#2}{\st@iftype{\st@cid}{saq}{%
+      \edef\st@tmpc{\noexpand\st@cardsaq{\st@cid}{\st@d{num}{\st@cid}}{\st@d{ans}{\st@cid}}}%
+      \expandafter\st@cardadd\expandafter{\st@tmpc}}{}}%
+    \st@cardsflush
+  \fi}
+
+%% ---- 54. KHOI 2 : huong dan giai chi tiet ------------------------------------
+\ExplSyntaxOn
+\cs_new_protected:Npn \st@showans@aux #1
+  { \str_map_inline:nn {#1} { \str_if_eq:nnTF {##1} {-} { \ensuremath{-} } {##1} } }
+\ExplSyntaxOff
+\ExplSyntaxOn
+\cs_new_protected:Npn \st@commafy@aux #1
+  { \str_map_inline:nn {#1} { \str_if_eq:nnTF {##1} {.} { , } {##1} } }
+\ExplSyntaxOff
+\newcommand*{\st@commafy}[1]{%
+  \edef\st@tmpa{#1}\expandafter\st@commafy@aux\expandafter{\st@tmpa}}
+\newcommand*{\st@showans}[1]{%
+  \edef\st@tmpa{#1}\expandafter\st@showans@aux\expandafter{\st@tmpa}}
+
+\newcommand*{\st@anschip}[1]{%
+  \begin{tikzpicture}[baseline=(c.base)]
+    \node[st chip,draw=stOK,fill=stOK,text=white,minimum size=0.5cm] (c) {#1};
+  \end{tikzpicture}}
+
+\newcommand*{\st@tfch}[2]{\ifnum\st@tfv{#1}{#2}=1\relax Đ\else S\fi}
+\newcommand*{\st@tfstr}[1]{%
+  \st@tfch{#1}{a}-\st@tfch{#1}{b}-\st@tfch{#1}{c}-\st@tfch{#1}{d}}
+
+% dong "Dap an" duoi so cau
+\newcommand*{\st@solans}[1]{%
+  \edef\st@tmpt{\st@d{typ}{#1}}%
+  \sffamily\bfseries\small\color{stSlate}%
+  \ifdefstring{\st@tmpt}{mcq}{%
+    Đáp án:\enspace\st@anschip{\st@d{ans}{#1}}}{%
+  \ifdefstring{\st@tmpt}{tf}{%
+    Đáp án:\enspace\st@tfstr{#1}\enspace
+    \st@tfbadge{\st@tfv{#1}{a}}{a}{1.0cm}\hspace{0.04cm}%
+    \st@tfbadge{\st@tfv{#1}{b}}{b}{1.0cm}\hspace{0.04cm}%
+    \st@tfbadge{\st@tfv{#1}{c}}{c}{1.0cm}\hspace{0.04cm}%
+    \st@tfbadge{\st@tfv{#1}{d}}{d}{1.0cm}}{%
+  \ifdefstring{\st@tmpt}{saq}{%
+    Đáp số:\enspace{\setlength{\fboxsep}{3pt}\fboxrule0.6pt
+      \fcolorbox{stCrimson}{stWarmBg}{\color{stCrimson}\st@showans{\st@d{ans}{#1}}}}}{%
+    Thang điểm:\enspace\st@commafy{\st@d{pt}{#1}}\ điểm}}}}
+
+% nhan ben trai: "Cau n" (nhay ve de bai) + "de: tr. N"; neo cua loi giai
+\newcommand*{\st@sollabel}[1]{%
+  \setbox\z@\hbox{\parbox[t]{\st@qlabw}{\raggedright\sffamily\bfseries\color{stCrimson}%
+    \fontsize{10.5}{12}\selectfont
+    \raisebox{0.95\baselineskip}[0pt][0pt]{\hypertarget{stsol:#1}{\strut}}%
+    \hyperlink{stq:#1}{Câu~\st@d{num}{#1}.}\par\vspace{1.5pt}%
+    \stlabelfont\color{stSlate}%
+    \hyperlink{stq:#1}{$\uparrow$\,đề: tr.~\pageref*{stq:#1}}}}%
+  \ht\z@=\z@ \dp\z@=\z@ \box\z@}
+
+\newcommand*{\st@solentry}[1]{%
+  \par\vspace{0.75\baselineskip plus 0.3\baselineskip minus 0.2\baselineskip}%
+  \Needspace*{4\baselineskip}%
+  \begingroup
+  \list{}{%
+    \setlength{\leftmargin}{\st@qlabw}\setlength{\labelwidth}{\st@qlabw}%
+    \setlength{\labelsep}{0pt}\setlength{\itemindent}{0pt}%
+    \setlength{\listparindent}{0pt}\setlength{\rightmargin}{0pt}%
+    \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{3pt plus 1pt}\setlength{\itemsep}{0pt}%
+    \def\makelabel##1{##1\hfil}}%
+  \item[\st@sollabel{#1}]\parindent=0pt\relax
+    {\sffamily\stsupportfont\color{stSlate}\st@d{context}{#1}\par}\nobreak
+    {\st@solans{#1}}\par\vspace{1pt}%
+    \begin{tcolorbox}[st solution flow,
+      title after break={Lời giải tiếp -- \st@d{context}{#1} -- Câu \st@d{num}{#1}}]
+    \allowdisplaybreaks[1]%
+    \ifcsname st@sol@#1\endcsname
+      \csname st@sol@#1\endcsname
+    \else
+      {\sffamily\itshape\stsupportfont\color{stSlate!70}Chưa có lời giải chi tiết.}%
+    \fi
+    \par\end{tcolorbox}
+  \endlist
+  \endgroup}
+
+\newcommand*{\st@dpart}[5]{%   loai, nhan phan, ten phan, id dau, id cuoi
+  \st@count{#1}{#4}{#5}%
+  \ifnum\st@cnt>\z@
+    \st@qmhead{\st@partname{#2}}{#3}%
+    \st@forids{#4}{#5}{\st@iftype{\st@cid}{#1}%
+      {\expandafter\st@solentry\expandafter{\st@cid}}{}}%
+  \fi}
+
+\newcommand*{\st@detailrange}[2]{%
+  \st@dpart{mcq}{PHẦN I}{Trắc nghiệm nhiều phương án lựa chọn}{#1}{#2}%
+  \st@dpart{tf}{PHẦN II}{Trắc nghiệm đúng sai}{#1}{#2}%
+  \st@dpart{saq}{PHẦN III}{Trắc nghiệm trả lời ngắn}{#1}{#2}%
+  \st@dpart{essay}{PHẦN IV}{Tự luận}{#1}{#2}}
+
+% Iterate contiguous source parts, preserving repeated question numbers.
+\newcount\st@runend
+\newif\ifst@runmore
+\newcommand*{\st@partname}[1]{\ifx\st@sourcepart\@empty #1\else\st@sourcepart\fi}
+\newcommand*{\st@partgroups}[3]{%
+  \ifnum#2>#3\relax\else
+    \begingroup
+    \protected@edef\st@sourcepart{\st@d{part}{#2}}%
+    \edef\st@sourcegroup{\st@d{partgroup}{#2}}%
+    \st@runend=#2\relax\st@runmoretrue
+    \loop\ifnum\st@runend<#3\relax
+      \edef\st@nextgroup{\st@d{partgroup}{\number\numexpr\st@runend+1\relax}}%
+      \ifx\st@sourcegroup\st@nextgroup\advance\st@runend\@ne
+      \else\st@runmorefalse\fi
+    \else\st@runmorefalse\fi
+    \ifst@runmore\repeat
+    \edef\st@nextpart{\noexpand\csname st@#1range\noexpand\endcsname{#2}{\the\st@runend}}%
+    \st@nextpart
+    \edef\st@nextpart{\endgroup\noexpand\st@partgroups{#1}{\number\numexpr\st@runend+1\relax}{#3}}%
+    \st@nextpart
+  \fi}
+\newcommand*{\st@matrixset}[2]{\st@partgroups{matrix}{#1}{#2}}
+\newcommand*{\st@detailset}[2]{\st@partgroups{detail}{#1}{#2}}
+
+%% ---- 54b. mode=teacher : hop loi giai ngay duoi moi cau ------------------------
+\newcommand*{\st@teachersol}{%
+  \ifcsname st@sol@\the\st@sid\endcsname
+    \begingroup
+    \par\vspace{5pt}%
+    \list{}{%
+      \setlength{\leftmargin}{\st@qlabw}\setlength{\labelwidth}{\st@qlabw}%
+      \setlength{\labelsep}{0pt}\setlength{\itemindent}{0pt}%
+      \setlength{\listparindent}{0pt}\setlength{\rightmargin}{0pt}%
+      \ifst@exfull
+      \checkoddpage
+      \if@twoside\ifoddpage
+        \setlength{\rightmargin}{-\st@mpw}%
+      \else
+        \addtolength{\leftmargin}{-\st@mpw}%
+      \fi\else\setlength{\rightmargin}{-\st@mpw}\fi
+    \fi
+      \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
+      \setlength{\parsep}{2pt plus 1pt}\setlength{\itemsep}{0pt}%
+      \def\makelabel##1{##1\hfil}}%
+    \item[]\parindent=0pt\relax
+    \begin{tcolorbox}[enhanced,breakable,sharp corners,frame hidden,boxrule=0pt,
+        colback=stPastel,left=9pt,right=8pt,top=5pt,bottom=5pt,
+        before skip=0pt,after skip=2pt,borderline west={2.4pt}{0pt}{stBlue},
+        lines before break=3,use color stack,title after break={Lời giải tiếp},
+        fonttitle=\sffamily\bfseries\stlabelfont,coltitle=stBlue,colbacktitle=stPastel]
+      {\sffamily\bfseries\stlabelfont\color{stBlue}%
+       \st@ls{200}{LỜI GIẢI CHI TIẾT \textperiodcentered\ BẢN GIÁO VIÊN}\par}\vspace{3pt}%
+      {\st@solans{\the\st@sid}}\par\vspace{1pt}%
+      \allowdisplaybreaks[1]%
+      \csname st@sol@\the\st@sid\endcsname\par
+    \end{tcolorbox}%
+    \endlist
+    \endgroup
+  \fi}
+
+%% ---- 55. \stprintsolutions ---------------------------------------------------
+\newcommand*{\st@doset}[1]{%   #1 = matrix | detail
+  \edef\st@rfirst{\st@d{sf}{\st@cset}}%
+  \edef\st@rlast{\st@d{sl}{\st@cset}}%
+  \ifnum\st@rfirst<\st@pfirst\relax\edef\st@rfirst{\the\st@pfirst}\fi
+  \ifcsname st@settl@\st@cset\endcsname\st@setmark{\st@d{settl}{\st@cset}}\fi
+  \csname st@#1set\endcsname{\st@rfirst}{\st@rlast}}
+
+\newcommand*{\st@forsets}[1]{%
+  \edef\st@slo{\st@d{set}{\the\st@pfirst}}%
+  \edef\st@shi{\st@d{set}{\st@plast}}%
+  \st@forids{\st@slo}{\st@shi}{%
+    \edef\st@cset{\st@cid}%
+    \ifcsname st@sf@\st@cset\endcsname\st@doset{#1}\fi}}
+
+\NewDocumentCommand{\stprintsolutions}{O{Đáp án \& Lời giải chi tiết}}{%
+  \clearpage
+  \stsection{ĐA}{#1}%
+  \xdef\st@plast{\the\st@sid}%
+  \ifnum\st@plast<\st@pfirst\relax
+    {\sffamily\itshape\color{stSlate}Chưa có câu hỏi nào để tổng hợp đáp án.\par}%
+  \else
+    \st@blockhead{1}{Bảng đáp án tra cứu nhanh}%
+      {KHỐI 1 \textperiodcentered\ QUICK ANSWER MATRIX}%
+    \st@forsets{matrix}%
+    \ifst@keyonly\else
+      \st@blockhead{2}{Hướng dẫn giải chi tiết}%
+        {KHỐI 2 \textperiodcentered\ LỜI GIẢI TỪNG CÂU}%
+      \st@forsets{detail}%
+    \fi
+    \global\st@pfirst=\numexpr\st@sid+1\relax
+  \fi}
+
+%% ---- 55b. Keep only heading + opening lines, never the whole example.
+\newsavebox{\st@headingmeasure}
+\newcommand{\st@keepsection}[1]{%
+  \setbox\st@headingmeasure=\vbox{\hsize=\dimexpr\textwidth-\st@sqW-\st@sqGap\relax
+    \raggedright\sffamily\bfseries\fontsize{17}{20}\selectfont #1\strut\par}%
+  \Needspace*{\dimexpr\ht\st@headingmeasure+\dp\st@headingmeasure+5\baselineskip\relax}}
+\AtBeginEnvironment{stmodeling}{\par\Needspace*{5\baselineskip}}
+\AtBeginEnvironment{stproject}{\par\Needspace*{5\baselineskip}}
+\AtBeginEnvironment{stdiscovery}{\par\Needspace*{5\baselineskip}}
+
+%% ---- 55c. CHEAT SHEET helpers --------------------------------------------------
+%  Dung de trinh bay trang tra cuu nhanh (xem cuoi demo.tex):
+%    \stcsgroup{Nhan}{Ten nhom}      thanh tieu de nhom lenh
+%    \stcsrow{Cu phap}{Mo ta}        mot dong: cu phap (trai) | mo ta (phai)
+%    \stcmd{ten}  \starg{doi so}  \stopt{tuy chon}   dinh dang cu phap
+%    \stcstheme{Ten}{o mau}  \stswatch{model}{gia tri}   o mau minh hoa chu de
+%    \stcurmode / \stcurtheme   in che do va chu de dang bat
+\newcommand*{\stcurmode}{\st@mode}
+\newcommand*{\stcurtheme}{\st@theme}
+\newcommand*{\stcmd}[1]{{\bfseries\color{stBlue}\textbackslash #1}}
+\newcommand*{\starg}[1]{\textrm{\{}\textit{#1}\textrm{\}}}
+\newcommand*{\stopt}[1]{\textrm{[}\textit{#1}\textrm{]}}
+
+\newcommand*{\stcsgroup}[2]{%
+  \par\vspace{0.9\baselineskip plus 0.3\baselineskip minus 0.2\baselineskip}%
+  \Needspace*{7\baselineskip}%
+  \noindent\begingroup\setlength{\fboxsep}{0pt}%
+  \colorbox{stCrimson}{\parbox[c][0.64cm][c]{1.5cm}{\centering\sffamily\bfseries
+    \color{white}\stlabelfont #1}}%
+  \colorbox{stSlate}{\parbox[c][0.64cm][c]{\dimexpr\linewidth-1.5cm\relax}{\hspace{9pt}%
+    \sffamily\bfseries\color{white}\fontsize{9.5}{11}\selectfont #2}}%
+  \endgroup\par\nobreak\vspace{3pt}\nointerlineskip}
+
+\newcommand*{\stcsrow}[2]{%
+  \par\Needspace*{3\baselineskip}\noindent
+  \parbox[t]{0.49\linewidth}{\raggedright\sffamily\bfseries\stsupportfont
+    \color{stBlue}#1}\hfill
+  \parbox[t]{0.48\linewidth}{\raggedright\sffamily\stsupportfont
+    \color{stSlate}#2}%
+  \par\vspace{1.5pt}{\color{stGold!45}\hrule height0.3pt}\vspace{2.5pt}}
+
+% o mau co dinh (khong phu thuoc chu de dang bat) de so sanh cac chu de
+\newcommand*{\stswatch}[2]{%
+  {\definecolor{stswtmp}{#1}{#2}\setlength{\fboxsep}{0pt}%
+   \colorbox{stswtmp}{\rule{0pt}{0.45cm}\rule{0.62cm}{0pt}}\hspace{2pt}}}
+\newcommand*{\stcstheme}[2]{%
+  \par\Needspace*{3\baselineskip}\noindent
+  \parbox[c]{0.49\linewidth}{\raggedright\sffamily\bfseries\stsupportfont
+    \color{stBlue}#1}\hfill
+  \parbox[c]{0.48\linewidth}{#2}%
+  \par\vspace{2pt}{\color{stGold!45}\hrule height0.3pt}\vspace{2.5pt}}
+
+\newtcolorbox{stcsbox}[1]{enhanced,breakable,colback=stWarmBg,colframe=stGold,
+  boxrule=0.5pt,sharp corners,left=9pt,right=9pt,top=6pt,bottom=6pt,
+  before skip=8pt,after skip=8pt,
+  title={#1},fonttitle=\sffamily\bfseries\small,coltitle=white,colbacktitle=stCrimson,
+  attach boxed title to top left={yshift=-2.5mm,xshift=8pt},
+  boxed title style={sharp corners,boxrule=0pt,top=2pt,bottom=2pt}}
+
+%% ---- 56. hyperref (tai cuoi cung; bo qua neu nguoi dung da tai) --------------
+%  hidelinks : khong ve khung/mau quanh lien ket (giu nguyen thiet ke Stewart)
+\@ifpackageloaded{hyperref}{}{%
+  \RequirePackage[hidelinks,unicode,pdfpagelabels,plainpages=false]{hyperref}}
+
+
+\providecommand*{\toclevel@stchapter}{0}
+\providecommand*{\toclevel@stsec}{1}
+\providecommand*{\toclevel@stsub}{2}
+\providecommand*{\theHstex}{}
+\renewcommand*{\theHstex}{\arabic{stanchor}}
+\providecommand*{\theHstthm}{}
+\renewcommand*{\theHstthm}{\arabic{stanchor}}
+\providecommand*{\theHstformula}{}
+\renewcommand*{\theHstformula}{\arabic{stanchor}}
+\providecommand*{\theHequation}{}
+\renewcommand*{\theHequation}{\arabic{stchapterid}.\arabic{stsectionid}.\arabic{equation}}
+\providecommand*{\theHstq}{}
+\renewcommand*{\theHstq}{\the\st@sid}
+\providecommand*{\stexautorefname}{Ví dụ}
+\providecommand*{\stthmautorefname}{Mục lý thuyết}
+\providecommand*{\stchapteridautorefname}{Chương}
+\providecommand*{\stsectionidautorefname}{Bài}
+\providecommand*{\stqautorefname}{Câu}
+\endinput

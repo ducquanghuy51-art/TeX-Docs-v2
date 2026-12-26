@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{cornellnote}
+\usepackage{fastgeo-draw}
+
+\begin{document}
+
+\CornellGeoSplit[
+  fit-objects={A,B,C,H},
+  label={Tam giác ABC},
+  setup={
+    \GeoPoint{id=A,pos={1.5,4}}\GeoPoint{id=B,pos={0,0}}\GeoPoint{id=C,pos={6,0}}
+    \GeoTriangle{id=T,points={A,B,C}}
+    \GeoLine{id=BC,through={B,C}}
+    \GeoPoint{id=H,type=proj,point=A,line=BC}
+  },
+  student-overlay={
+    \node[font=\tiny\sffamily,text=cnMuted] at (3,2.5) {Kẻ đường cao $AH$};
+  },
+  teacher-overlay={
+    \GeoDrawSegment[geo auxiliary]{A,H}
+    \GeoMarkRightAngle{B,H,A}
+    \GeoDrawPoint{H}
+    \GeoDrawLabel[pos=below]{H}
+  }
+]{
+  \GeoDrawPolygon{A,B,C}
+  \GeoDrawPoint{A,B,C}
+  \GeoDrawLabel{A,B,C}
+}{
+  \textbf{Bài toán:} Tính diện tích tam giác $ABC$.\par\vspace{4pt}
+  \textbf{Lời giải:} Diện tích $S = \CornellFillBlank[2.5cm]{\GeoPrint{T.area}}$.
+}
+
+\end{document}

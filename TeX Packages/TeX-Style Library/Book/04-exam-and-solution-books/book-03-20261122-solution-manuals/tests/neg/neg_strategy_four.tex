@@ -1,0 +1,12 @@
+%EXPECT: STRATEGY
+\documentclass{article}
+\usepackage{vnsolmanual}
+\begin{document}
+\smheader{101}{Test}{Test}{}
+\begin{smexamreport}[nb=6,th=6,vd=6,vdc=4,time=90]
+  \smstrategy{7.0+}{a}
+  \smstrategy{8.5+}{b}
+  \smstrategy{9.5+}{c}
+  \smstrategy{10}{d}
+\end{smexamreport}
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass{article}
+\providecommand\CornellThemeOptions{print=true}
+\edef\LoadCornell{\noexpand\usepackage[\CornellThemeOptions,mode=teacher,total-chapters=3]{cornellnote}}
+\LoadCornell
+\ExplSyntaxOn
+\cs_new_protected:Npn \CheckScreenTheme
+  {
+    \bool_if:NT \g__cornell_bw_bool
+      { \PackageError{cornellnote-test}{Expected~obsidian~theme}{} }
+  }
+\cs_new_protected:Npn \CheckPrintTheme
+  {
+    \bool_if:NF \g__cornell_bw_bool
+      { \PackageError{cornellnote-test}{Expected~classicbw~theme}{} }
+  }
+\cs_new_protected:Npn \CheckSelectedTheme
+  {
+    \str_if_eq:eeTF {\CornellThemeOptions} { theme=obsidian }
+      { \CheckScreenTheme } { \CheckPrintTheme }
+  }
+\ExplSyntaxOff
+\CheckSelectedTheme
+\CornellSetup{print=false}
+\CheckScreenTheme
+{\CornellSetup{theme=classicbw}}
+\CheckPrintTheme
+\makeatletter
+\edef\ActualModel{\XC@tgt@mod{natural}}\def\ExpectedModel{gray}
+\ifx\ActualModel\ExpectedModel\else
+  \PackageError{cornellnote-test}{Expected a document-wide grayscale model}{}%
+\fi
+\makeatother
+\CornellSetup{theme=obsidian}
+\CheckScreenTheme
+\edef\SetTheme{\noexpand\CornellSetup{\CornellThemeOptions}}
+\SetTheme
+\CheckSelectedTheme
+\begin{document}
+\CornellCover{style=obsidian,subject={Giải tích},title={Bìa Obsidian},subtitle={Bản thử tương phản},badge={CORNELL},edition={Ấn bản thử},author={Tác giả}}
+\CornellCover{style=blueprint,subject={Hình học},title={Bìa Blueprint},subtitle={Bản thử hình học},badge={CORNELL},edition={Ấn bản thử},author={Tác giả}}
+\CornellChapterDivider{number=1,short-title={Tương phản},title={Tương phản}}
+\CornellHeader{Hộp hỗ trợ}{Phím máy tính}
+\begin{CornellFormula}[title=Công thức] $a^2+b^2=c^2$.\end{CornellFormula}
+\begin{CornellFormulaCard}{Công thức thẻ} $2+2=4$.\end{CornellFormulaCard}
+\begin{CornellWarn}Chú ý.\end{CornellWarn}
+\begin{CornellWatchOutBox}Cẩn thận.\end{CornellWatchOutBox}
+\begin{CornellQuickTipBox}Mẹo nhanh.\end{CornellQuickTipBox}
+\CornellCSKey{MENU}\quad\CornellCSBadge{core}\quad\CornellCSBadge{vdc}
+\begin{CornellCheatSheet}[title={Tiêu đề Bento}]
+  \begin{CornellCSBlock}{01}{Mục tra cứu} Nội dung tra cứu.\end{CornellCSBlock}
+\end{CornellCheatSheet}
+\begin{CornellQuickCheck}[cols=1,title={Kiểm thử nhanh}]
+  \CornellQCChoice{Chọn đáp án.}{Một}{Hai}{Ba}{Bốn}[A]
+\end{CornellQuickCheck}
+\CornellPrintAnswerKey[cols=1]
+\end{document}

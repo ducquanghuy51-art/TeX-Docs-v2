@@ -1,0 +1,36 @@
+{
+  "source": "design/design_17 (CHECKPOINT v10): GEO-03, 04, RHY-01, CMP-01..08, MIC-04, 05, HR-05..07, GR-06, 08, 17; ADR-12, 24; baselines of the sample contents pages (raw/1, measured for M6-A)",
+  "tolerance_bp": 0.25,
+  "label_tolerance_bp": 0.6,
+  "colour_tolerance": 0.002,
+  "calibration_tolerance": 0.01,
+  "L": { "recto": 56.0, "verso": 59.75 },
+  "columns": { "tlabel_right": 90, "ttitle": 102, "c": 108, "ctitle": 168, "page_right": 420 },
+  "title": { "x": 0, "base": 57.73 },
+  "first_open": 100.73,
+  "first_cont": 85.63,
+  "max_base": 649.74,
+  "lead": 13,
+  "num_gap": 12,
+  "head": { "base": 44.3, "x": 1, "rule_y": 52.3, "dots": 106 },
+  "chapters_per_topic": [10, 10, 1, 4, 2, 3, 2, 2, 3],
+  "sample_page_1": [100.73, 113.73, 134.73, 150.73, 163.73, 176.73, 189.73, 202.73, 215.73, 228.73, 241.73, 254.73, 267.73, 280.73,
+                    301.73, 317.73, 330.73, 343.73, 356.73, 369.73, 382.73, 395.73, 408.73, 421.73, 434.73, 447.73,
+                    468.73, 484.73, 497.73, 518.73, 534.73, 547.73, 560.73, 573.73, 586.73, 607.73, 623.73, 636.73, 649.73],
+  "sample_page_2": [85.63, 101.63, 114.63, 127.63, 140.63, 161.63, 177.63, 190.63, 203.63, 224.63, 240.63, 253.63, 266.63,
+                    287.63, 303.63, 316.63, 329.63, 342.63, 361.63],
+  "calibration": [
+    { "text": "Contents", "width": 106.51 },
+    { "text": "TOPIC 1", "width": 49.32 },
+    { "text": "Chapter 10", "width": 54.48 },
+    { "text": "Mathematical investigations and ICT", "width": 164.25 }
+  ],
+  "toc_pages": 4,
+  "log_allow": [
+    "unicode-math Warning: I'm going to overwrite the following commands",
+    "unicode-math Warning: Using \\\\overbracket and \\\\underbracket from",
+    "igm-toc Warning: The contents entry 'A chapter with an extremely long",
+    "igm-toc Warning: The contents entry 'A name long enough to come very",
+    "igm-toc Warning: The entries of one topic do not fit on one page"
+  ]
+}

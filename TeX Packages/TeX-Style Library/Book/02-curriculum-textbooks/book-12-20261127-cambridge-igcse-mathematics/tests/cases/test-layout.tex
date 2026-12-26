@@ -1,0 +1,60 @@
+% test-layout.tex -- chong tai phat 5 loi dan trang thay khi soan chuong moi.
+% Chi dung lenh cua lop, khong chinh tay. Kiem boi audit_layout.py.
+\documentclass{igcsemath}
+\begin{document}
+% ---- trang 1: muc dai trong Key words va "In this chapter" ----
+\setcounter{chapter}{2}\setcounter{page}{41}\igcUnit{1}{Number}
+\chapter{Layout probe}
+\begin{chapteropener}
+\keywords{\item alpha\item a rather long key word entry that must wrap inside
+  the key words box}
+\learnbox{\item first objective which is much too long to fit on one single
+  line of the narrow frame\item second objective}
+\end{chapteropener}
+
+% ---- trang 2: hop le truoc vi du toan khung va truoc tieu de Exercise ----
+\clearpage\setcounter{page}{42}
+\igcSetPageContext{body}
+\newcommand\filler{Filler paragraph used to move the following material down
+  the page.\par}
+% (a) neo o dau trang, ngay tren hop: khong con cho phia tren -> day xuong
+\noindent\hint{PUSHPROBE a hint anchored right above a full width box, with
+  enough words to reach well into it.}FIRSTLINE.\par
+\begin{workedexample}
+  \westem{First box.}
+  \wecell{left}{right}
+\end{workedexample}
+\filler\filler\filler\filler\filler\filler\filler\filler\filler
+% (b) con cho phia tren -> nhich len, van canh dong neo
+\noindent NUDGEANCHOR line.\tip{NUDGEPROBE check your answer by adding all of
+  the shares together again.}\par
+\filler\filler
+\begin{workedexample}
+  \westem{Second box.}
+  \wecell{left}{right}
+\end{workedexample}
+% (c) neo cung dong voi tieu de Exercise
+\fastforward{HEADPROBE you will use this again later.}
+\begin{exercise}
+\item First question.
+\item Second question.
+\end{exercise}
+
+% ---- trang 3: do thi dang khoi ngay sau mot dong chu ----
+\clearpage\setcounter{page}{43}
+\noindent ABOVEGRAPH a lead-in line with descenders, gjpqy.\par
+\begin{igcgraph}[w=250bp,h=150bp,xmax=10,ymin=0,ymax=20,yfine=2]
+\igcgridlines\igcytick{20}{TOPLABEL}\igcpolyline{0/0,10/20}
+\end{igcgraph}
+% (d) hop le dai neo ngay tren tieu de muc: khong duoc che so muc o cot le
+\noindent SECANCHOR line.\hint{SECPROBE a long hint that keeps going so that it
+  reaches down past the next section heading in the margin column.}\par
+\section{Next section}
+Text after the heading.\par
+
+% ---- trang 4: hai cot Summary ----
+\begin{chaptersummary}
+\summarycolumn{COLAHEAD}{\item one}
+\summarycolumn{COLBHEAD}{\item two}
+\end{chaptersummary}
+\end{document}

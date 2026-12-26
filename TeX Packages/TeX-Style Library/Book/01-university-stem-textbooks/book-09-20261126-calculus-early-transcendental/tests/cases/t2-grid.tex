@@ -1,0 +1,20 @@
+\documentclass[grid=on]{calcet}
+\usepackage{lipsum}
+\begin{document}
+\frontmatter
+\calcetfronttitle{Contents}
+\thispagestyle{plain}
+\noindent Recto, front matter (CMP-03a).
+%% primitives on the opener: STR-01 full rule, STR-05 toc rule, STR-03 square, STR-17 triangles
+\calcetrulepage{full}{83.7}
+\calcetrulepage{toc}{227.5}
+\calcetsquare{\calcetcolzero-36.4}{60.3}{calcet-red}
+\calcettri{u}{100}{300}{calcet-teal}\calcettri{r}{120}{300}{calcet-red}
+\calcettri{l}{140}{300}{calcet-blue}\calcettri{d}{160}{300}{calcet-black}
+\cleardoublepage
+\mainmatter
+\setcounter{chapter}{122}\setcounter{section}{0}
+\chapter{Limits and Continuity}\lipsum[1-3]
+\section{Limits (An Intuitive Approach)}
+\lipsum[4-30]
+\end{document}

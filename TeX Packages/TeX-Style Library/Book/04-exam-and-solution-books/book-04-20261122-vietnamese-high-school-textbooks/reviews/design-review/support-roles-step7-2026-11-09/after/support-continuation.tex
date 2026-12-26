@@ -1,0 +1,12 @@
+\documentclass[11pt]{book}
+\usepackage[output=print]{vnthptbook}
+\newcount\proofrow
+\newcommand\ProofParagraphs{%
+  \proofrow=0
+  \loop\advance\proofrow by 1
+  Kiểm tra bước \the\proofrow. Đọc lại điều kiện của biểu thức, đối chiếu với giả thiết và ghi rõ lý do áp dụng công thức.\par
+  \ifnum\proofrow<36 \repeat}
+\begin{document}
+\pitfall{\ProofParagraphs}
+\casio{\ProofParagraphs}
+\end{document}

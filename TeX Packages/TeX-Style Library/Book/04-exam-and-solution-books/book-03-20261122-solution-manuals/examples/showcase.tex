@@ -1,0 +1,637 @@
+\documentclass[11pt,a4paper]{article}
+%% Tùy chọn gói:  theme = aops | zkai | cambridge | monochrome
+%%                style = full | compact | rubriconly
+\usepackage[theme=aops,style=full]{vnsolmanual}
+
+\begin{document}
+
+%% ======================= ĐỀ 1: có QR, đủ 3 phần =======================
+\smheader{101}%
+  {Đề thi tham khảo Tốt nghiệp THPT --- Môn Toán}%
+  {Thời gian làm bài: 90 phút \ \ $\bullet$ \ \ Thang điểm 10 \ \ $\bullet$ \ \ 12 câu TN + 4 câu Đ/S + 6 câu trả lời ngắn}%
+  {https://example.com/video-chua-de-101}
+
+\begin{smquickkey}
+  \smkeysection{PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN}
+  \smkeymcq{1}{C}\smkeymcq{2}{C}\smkeymcq{3}{B}\smkeymcq{4}{D}
+  \smkeymcq{5}{A}\smkeymcq{6}{B}\smkeymcq{7}{C}\smkeymcq{8}{A}
+  \smkeymcq{9}{B}\smkeymcq{10}{A}\smkeymcq{11}{D}\smkeymcq{12}{C}
+
+  \smkeysection{PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI}
+  \smkeytf{1}{Đ}{Đ}{S}{Đ}
+  \smkeytf{2}{Đ}{S}{Đ}{S}
+  \smkeytf{3}{Đ}{Đ}{S}{Đ}
+  \smkeytf{4}{S}{S}{Đ}{Đ}
+
+  \smkeysection{PHẦN III. TRẢ LỜI NGẮN}
+  \smkeysaq{1}{1,33}\smkeysaq{2}{74,1}\smkeysaq{3}{0,9}\smkeysaq{4}{3}
+  \smkeysaq{5}{4,75}\smkeysaq{6}{-2}
+\end{smquickkey}
+
+\begin{smexamreport}[nb=6,th=6,vd=6,vdc=4,time=90]
+  \smstrategy{7.0+}{Làm chắc \emph{toàn bộ 12 câu NB và TH} trong khoảng $30$ phút, rồi lấy thêm các câu VD đầu mỗi phần.
+    Bỏ qua VDC và không đoán mò ý Đúng/Sai khó; ưu tiên các ý a), b).}
+  \smstrategy{8.5+}{Giữ nhịp NB và TH dưới $30$ phút để dành khoảng $29$ phút cho VD. Với VDC, chọn câu có hướng tiếp cận rõ
+    (bảng biến thiên, tích phân cơ bản) và dùng Casio để kiểm tra nghiệm, giá trị.}
+  \smstrategy{9.5+}{Làm đủ VD và dành khoảng $31$ phút cho VDC. Kiểm tra đơn vị và quy tắc làm tròn trước khi điền ô trả lời ngắn,
+    dành $5$ phút cuối rà các bẫy mất điểm: điều kiện xác định, dấu bằng, giá trị tuyệt đối.}
+\end{smexamreport}
+
+%% ================= LỜI GIẢI CHI TIẾT ĐỀ 101 (Bước 2) =================
+\clearpage
+
+%% ---- Lời giải 1: Trắc nghiệm nhiều lựa chọn -> \smfinalmcq ----
+\begin{smsolution}[mucdo=VD, id=Q1, phan=1, dang={Cực trị hàm số}]{1}{%
+  Tìm tất cả các giá trị thực của tham số $m$ để hàm số $y=x^{3}-3x^{2}+mx-1$
+  có hai điểm cực trị.
+  \par\smallskip
+  \textbf{A.} $m\ge 3$.\qquad \textbf{B.} $m>3$.\qquad
+  \textbf{C.} $m<3$.\qquad \textbf{D.} $m\le 3$.}
+
+\smidea{Hàm bậc ba có hai điểm cực trị khi và chỉ khi phương trình $y'=0$ (một phương trình bậc hai)
+  có \emph{hai nghiệm phân biệt}. Từ khoá mấu chốt: ``hai điểm cực trị'' $\Longrightarrow$ $\Delta'>0$.}
+
+\smstep{1}{Tìm tập xác định và đạo hàm}{%
+  Hàm số xác định trên $\mathbb{R}$.
+  \smexplain{y'=3x^{2}-6x+m}{Đạo hàm của đa thức bậc ba, tham số $m$ giữ nguyên.}}
+
+\smstep{2}{Lập điều kiện có hai điểm cực trị}{%
+  Hàm số có hai điểm cực trị khi $y'=0$ có hai nghiệm phân biệt, tức là
+  \smexplain{\Delta'=(-3)^{2}-3m=9-3m>0}{Phương trình $3x^{2}-6x+m=0$ có $\Delta'>0$.}}
+
+\smstep{3}{Giải bất phương trình theo $m$}{%
+  \smexplain{9-3m>0\iff m<3}{Chuyển vế rồi chia hai vế cho $3$.}}
+
+\smfinalmcq{C}{Hàm số có hai điểm cực trị $\iff \Delta'>0 \iff m<3$.}
+
+\begin{smfasttip}[time=15 giây]{Hàm bậc ba có hai cực trị $\iff b^{2}-3ac>0$}
+  Hàm $y=ax^{3}+bx^{2}+cx+d$ có hai điểm cực trị khi và chỉ khi \smformula{b^{2}-3ac>0}.
+  Ở đây $a=1,\ b=-3,\ c=m$ nên $9-3m>0\Rightarrow m<3$.
+
+  \smallskip
+  \textbf{Thử đáp án ngược:}\par\smallskip
+  \smopt{A}{$m=3$: $y'=3(x-1)^{2}\ge 0$, không có cực trị $\Rightarrow$ loại A và D}{no}\quad
+  \smopt{B}{$m=4$: $y'>0$ với mọi $x$ $\Rightarrow$ loại B}{no}\quad
+  \smopt{C}{$m=0$: $y'=3x(x-2)$ có hai nghiệm}{ok}
+\end{smfasttip}
+
+\begin{smcasio}{CALC kiểm tra dấu của $y'$ --- fx-580VN X / fx-880BTG}
+  \smcstep{1}{Nhập $y'$ với $m=4$:\par\smallskip
+    \smkey{3}\smalpha{X}\smkey{x²}\smkey{-}\smkey{6}\smalpha{X}\smkey{+}\smkey{4}}
+  \smcstep{2}{Bấm \smkey{CALC}\smthen nhập $X=1$\smthen\smkey{=}.}
+  \smcstep{3}{Kết quả $1>0$ và đây là giá trị nhỏ nhất của $y'$ $\Rightarrow$ $y'>0$ với mọi $x$, loại B.}
+  \smscreen{3X^2-6X+4}{1}
+\end{smcasio}
+\end{smsolution}
+
+%% ---- Lời giải 2: Đúng / Sai -> \smfinaltf ----
+\begin{smsolution}[mucdo=TH, id=Q2, phan=2, dang={Khảo sát hàm số}]{1}{%
+  Cho hàm số $f(x)=x^{3}-3x+2$. Xét tính đúng sai của các mệnh đề sau:
+  \par\smallskip
+  \textbf{a)} $f'(x)=3x^{2}-3$.\quad
+  \textbf{b)} Hàm số nghịch biến trên khoảng $(-1;1)$.\par
+  \textbf{c)} Hàm số đạt cực đại tại $x=1$.\quad
+  \textbf{d)} Giá trị cực tiểu của hàm số bằng $0$.}
+
+\smidea{Với câu Đúng/Sai, xét \emph{độc lập} từng ý. Chỉ cần một bảng biến thiên chính xác là kiểm tra
+  được cả bốn mệnh đề: ý a) từ đạo hàm, ý b) từ dấu của $f'$, ý c), d) từ điểm đổi dấu và giá trị tại đó.}
+
+\smstep{1}{Tìm đạo hàm và nghiệm của đạo hàm}{%
+  \smexplain{f'(x)=3x^{2}-3=3(x-1)(x+1)}{Đạo hàm của $x^{3}-3x+2$, rồi phân tích thành nhân tử.}
+  \smexplain{f'(x)=0\iff x=\pm 1}{Hai điểm tới hạn cần xét.}}
+
+\smstep{2}{Lập bảng biến thiên}{%
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{c|ccccccc}
+    $x$ & $-\infty$ & & $-1$ & & $1$ & & $+\infty$\\ \hline
+    $f'(x)$ & & $+$ & $0$ & $-$ & $0$ & $+$ & \\
+    $f(x)$ & & $\nearrow$ & $4$ & $\searrow$ & $0$ & $\nearrow$ &
+  \end{tabular}
+  \end{center}
+  Ta có $f(-1)=4$ và $f(1)=0$.}
+
+\smstep{3}{Kết luận từng mệnh đề}{%
+  \smexplain{\text{a) Đúng}}{Khớp với kết quả ở Bước 1.}
+  \smexplain{\text{b) Đúng}}{$f'(x)<0$ trên $(-1;1)$ nên hàm nghịch biến.}
+  \smexplain{\text{c) Sai}}{$f'$ đổi dấu từ $-$ sang $+$ tại $x=1$: đó là điểm \emph{cực tiểu}.}
+  \smexplain{\text{d) Đúng}}{Giá trị cực tiểu $f(1)=0$.}}
+
+\smfinaltf{Đ}{Đ}{S}{Đ}
+\end{smsolution}
+
+%% ---- Lời giải 3: Tự luận + trả lời ngắn -> \smfinalessay & \smfinalsaq ----
+\begin{smsolution}[mucdo=VDC, id=Q3, phan=3, dang={Ứng dụng tích phân}]{1}{%
+  Tính diện tích $S$ của hình phẳng giới hạn bởi parabol $y=x^{2}-4x+3$ và trục hoành.
+  Với phiếu trả lời ngắn, làm tròn kết quả đến hàng phần trăm.}
+
+\smidea{Diện tích hình phẳng giới hạn bởi đồ thị và trục $Ox$ là $S=\int_a^b|f(x)|\,dx$ với $a,b$ là hai nghiệm
+  liên tiếp. Mấu chốt là \emph{bỏ dấu giá trị tuyệt đối} bằng cách xét dấu $f(x)$ trên đoạn đang tích phân.}
+
+\smstep{1}{Tìm hoành độ giao điểm với trục hoành}{%
+  \smexplain{x^{2}-4x+3=0\iff x=1\ \text{hoặc}\ x=3}{Phương trình bậc hai có tổng hệ số $a+b+c=0$.}}
+
+\smstep{2}{Xét dấu để bỏ giá trị tuyệt đối}{%
+  Trên đoạn $[1;3]$ parabol quay bề lõm lên và nằm giữa hai nghiệm nên $x^{2}-4x+3\le 0$.
+  \smexplain{\bigl|x^{2}-4x+3\bigr|=-x^{2}+4x-3}{Trong khoảng hai nghiệm, tam thức cùng dấu với $-a$.}}
+
+\smstep{3}{Tính tích phân}{%
+  \smexplain{S=\int_{1}^{3}\bigl(-x^{2}+4x-3\bigr)\,dx}{Áp dụng công thức diện tích ở trên.}
+  \smexplain{=\Bigl[-\tfrac{x^{3}}{3}+2x^{2}-3x\Bigr]_{1}^{3}}{Tìm nguyên hàm từng số hạng.}
+  \smexplain{=0-\Bigl(-\tfrac{4}{3}\Bigr)=\tfrac{4}{3}}{Thay cận: $F(3)=0$ và $F(1)=-\tfrac{4}{3}$.}}
+
+\smstep{4}{Làm tròn để điền phiếu trả lời ngắn}{%
+  \smexplain{\tfrac{4}{3}\approx 1{,}33}{Làm tròn đến hàng phần trăm, theo yêu cầu đề bài.}}
+
+\smfinalessay{S=\dfrac{4}{3}\ \text{(đơn vị diện tích)}}
+\smfinalsaq{1,33}
+
+\begin{smfasttip}[time=10 giây]{Diện tích giữa parabol và trục hoành}
+  Parabol $y=ax^{2}+bx+c$ cắt $Ox$ tại $x_1<x_2$ thì
+  \smformula{S=\dfrac{|a|\,(x_2-x_1)^{3}}{6}}.
+
+  \smallskip
+  Ở đây $a=1,\ x_1=1,\ x_2=3$ nên $S=\dfrac{1\cdot 2^{3}}{6}=\dfrac{4}{3}\approx 1{,}33$.
+  Không cần xét dấu hay tính tích phân.
+\end{smfasttip}
+
+\begin{smcasio}{Tính tích phân $\int|f(x)|\,dx$ --- fx-580VN X / fx-880BTG}
+  \smcstep{1}{Bấm \smkey{∫dx} rồi nhập hàm số, cận dưới $1$ và cận trên $3$ vào các ô của biểu mẫu tích phân.}
+  \smcstep{2}{Hàm số (đã bỏ giá trị tuyệt đối):\par\smallskip
+    \smkey{(-)}\smalpha{X}\smkey{x²}\smkey{+}\smkey{4}\smalpha{X}\smkey{-}\smkey{3}}
+  \smcstep{3}{Bấm \smkey{=} được kết quả dạng phân số, rồi \smkey{S⇔D} để đổi sang số thập phân
+    và làm tròn khi điền phiếu.}
+  \smscreen{int(-X^2+4X-3,1,3)}{4/3}
+  \smscreen{S<=>D}{1.333333333}
+\end{smcasio}
+
+\begin{smtrap}{Quên bỏ dấu giá trị tuyệt đối khi tính diện tích}
+  \smwrong[0.25]{Tính thẳng $\displaystyle\int_{1}^{3}\bigl(x^{2}-4x+3\bigr)\,dx=-\dfrac{4}{3}$
+    rồi kết luận $S=-\dfrac{4}{3}$. Diện tích không thể âm nên đáp số này chắc chắn sai.}
+  \smwrong[0.25]{Viết $\bigl|x^{2}-4x+3\bigr|=x^{2}-4x+3$ mà không xét dấu trên đoạn $[1;3]$.}
+  \smright{Xét dấu: $x^{2}-4x+3\le 0$ trên $[1;3]$, nên
+    $S=\displaystyle\int_{1}^{3}\bigl|x^{2}-4x+3\bigr|\,dx=\int_{1}^{3}\bigl(-x^{2}+4x-3\bigr)\,dx=\dfrac{4}{3}$.}
+\end{smtrap}
+
+\begin{smextend}{Từ một bài toán đến công thức tổng quát}
+  Bài toán vừa giải là trường hợp riêng của một họ bài toán. Với parabol $y=ax^{2}+bx+c$ cắt trục hoành
+  tại hai điểm $x_1<x_2$, viết $ax^{2}+bx+c=a(x-x_1)(x-x_2)$ rồi tích phân trên $[x_1;x_2]$ ta được:
+  \smgeneral{S=\dfrac{|a|\,(x_2-x_1)^{3}}{6}}
+  Công thức vẫn đúng khi parabol cắt một đường thẳng: chỉ cần đặt hiệu hai hàm số
+  $f(x)-g(x)=a(x-x_1)(x-x_2)$ rồi dùng cùng công thức. Với đề gốc: $a=1$, $x_2-x_1=2$ cho $S=\frac{8}{6}=\frac{4}{3}$.
+  \smsimilar{Tính diện tích hình phẳng giới hạn bởi parabol $y=-x^{2}+2x+3$ và trục hoành.}{$S=\dfrac{32}{3}$}
+  \smsimilar{Tính diện tích hình phẳng giới hạn bởi parabol $y=x^{2}-2x$ và đường thẳng $y=x$.}{$S=\dfrac{9}{2}$}
+\end{smextend}
+\end{smsolution}
+
+%% ===== Module 2: lời giải tự luận có barem + khung 2 cách giải =====
+
+%% ---- Lời giải 4: Tự luận, barem từng bước + bảng smrubric ----
+\begin{smsolution}[mucdo=VD, id=Q4, phan=4, dang={GTLN – GTNN trên đoạn}]{1}{%
+  Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y=x^{3}-3x^{2}+2$ trên đoạn $[-1;3]$.}
+
+\smidea{Hàm liên tục trên đoạn $[a;b]$ thì đạt GTLN, GTNN. Cần so sánh giá trị tại \emph{hai đầu mút}
+  và tại các \emph{điểm tới hạn thuộc đoạn}. Lỗi hay gặp: quên kiểm tra nghiệm của $y'=0$ có thuộc đoạn hay không.}
+
+\smstep{1}{Kiểm tra điều kiện và tính đạo hàm}{%
+  Hàm số liên tục trên đoạn $[-1;3]$. \smscore{0.25}
+  \smexplain{y'=3x^{2}-6x=3x(x-2)}{Đạo hàm của đa thức, phân tích nhân tử. \smscore{0.25}}}
+
+\smstep{2}{Tìm các điểm tới hạn trong đoạn}{%
+  \smexplain{y'=0\iff x=0\ \text{hoặc}\ x=2}{Giải phương trình tích. \smscore{0.25}}
+  Cả hai nghiệm $x=0$ và $x=2$ đều thuộc $[-1;3]$. \smscore{0.25}}
+
+\smstep{3}{Tính giá trị tại đầu mút và điểm tới hạn}{%
+  \smexplain{y(-1)=-2,\quad y(3)=2}{Hai đầu mút của đoạn. \smscore{0.25}}
+  \smexplain{y(0)=2,\quad y(2)=-2}{Hai điểm tới hạn. \smscore{0.25}}}
+
+\smstep{4}{So sánh và kết luận}{%
+  \smexplain{\max_{[-1;3]}y=2\ \text{khi}\ x\in\{0;3\}}{Giá trị lớn nhất trong bốn giá trị. \smscore{0.25}}
+  \smexplain{\min_{[-1;3]}y=-2\ \text{khi}\ x\in\{-1;2\}}{Giá trị nhỏ nhất trong bốn giá trị. \smscore{0.25}}}
+
+\smfinalessay{\max_{[-1;3]}y=2,\qquad \min_{[-1;3]}y=-2}
+
+\begin{smrubric}{2.0}
+  \smrubrichead{CÁC MỐC CHẤM ĐIỂM}
+  \smrubricitem{0.25}{Nêu hàm số liên tục trên $[-1;3]$ (điều kiện áp dụng phương pháp).}
+  \smrubricitem{0.25}{Tính đúng đạo hàm $y'=3x^{2}-6x$.}
+  \smrubricitem{0.50}{Giải đúng $y'=0$ và chọn được các nghiệm thuộc đoạn $[-1;3]$.}
+  \smrubricitem{0.50}{Tính đúng bốn giá trị $y(-1),\,y(0),\,y(2),\,y(3)$ (mỗi hai giá trị đúng được $0.25$).}
+  \smrubricitem{0.50}{So sánh và kết luận đúng GTLN, GTNN (mỗi giá trị $0.25$).}
+  \smrubrichead{ĐIỂM TRỪ KHI THIẾU ĐIỀU KIỆN}
+  \smrubricdeduct{0.25}{Không kiểm tra nghiệm của $y'=0$ có thuộc đoạn $[-1;3]$ hay không.}
+  \smrubricdeduct{0.25}{Thiếu giá trị tại đầu mút của đoạn.}
+  \smrubricdeduct{0.25}{Kết luận không nêu rõ giá trị của $x$ tại đó đạt cực trị trên đoạn.}
+\end{smrubric}
+\smtotalscore{2.0}
+\end{smsolution}
+
+%% ---- Lời giải 5: Vận dụng cao, 2 cách giải song song + barem ----
+\begin{smsolution}[mucdo=VDC, id=Q5, phan=1, dang={Biện luận nghiệm bằng đồ thị}]{5}{%
+  Tìm tất cả các giá trị thực của $m$ để phương trình $x^{3}-3x=m$ có ba nghiệm thực phân biệt.
+  \par\smallskip
+  \textbf{A.} $-2<m<2$.\qquad \textbf{B.} $-2\le m\le 2$.\qquad
+  \textbf{C.} $m>2$.\qquad \textbf{D.} $m<-2$.}
+
+\smidea{Số nghiệm của $f(x)=m$ bằng số giao điểm của đồ thị $y=f(x)$ với đường thẳng ngang $y=m$.
+  Có hai hướng: \emph{khảo sát bản chất} bằng bảng biến thiên, hoặc \emph{đặc biệt hoá} vài giá trị $m$
+  rồi loại đáp án.}
+
+\begin{smtwoways}{Cách 1: Giải tự luận bản chất}{Cách 2: Đặc biệt hoá (chọn đáp án nhanh)}
+  Xét $f(x)=x^{3}-3x$ trên $\mathbb{R}$. \smscore{0.25}
+
+  Có $f'(x)=3x^{2}-3$, $f'(x)=0\iff x=\pm 1$. \smscore{0.25}
+
+  Cực đại $f(-1)=2$ và cực tiểu $f(1)=-2$. \smscore{0.25}
+
+  Đường thẳng $y=m$ cắt đồ thị tại ba điểm phân biệt $\iff -2<m<2$. \smscore{0.25}
+  \smwaybreak
+  \textbf{Thử $m=2$.} $x^{3}-3x-2=(x+1)^{2}(x-2)$ có nghiệm kép $\Rightarrow$ $m=2$ không thoả,
+  loại \textbf{B}.
+
+  \smallskip
+  \textbf{Thử $m=0$.} $x(x^{2}-3)=0$ có ba nghiệm phân biệt $0,\pm\sqrt3$ $\Rightarrow$ $m=0$ thoả,
+  mà $0$ không thuộc C, D nên loại \textbf{C}, \textbf{D}.
+
+  \smallskip
+  Còn lại đáp án \textbf{A}.
+
+  \smallskip
+  {\itshape Cách 2 chỉ dùng cho trắc nghiệm, không áp dụng barem tự luận.}
+\end{smtwoways}
+
+\smtotalscore{1.0}
+\smfinalmcq{A}{Phương trình có ba nghiệm phân biệt $\iff$ đường thẳng $y=m$ cắt đồ thị tại ba điểm $\iff -2<m<2$.}
+
+\begin{smfasttip}[time=20 giây]{Biện luận $f(x)=m$ bằng hai giá trị cực trị}
+  Hàm bậc ba có hệ số $a>0$, cực đại tại $x=-1$ và cực tiểu tại $x=1$ thì
+  \smformula{f(1)<m<f(-1)}\ cho đúng ba nghiệm phân biệt, tức $-2<m<2$.
+
+  \smallskip
+  \textbf{Chú ý:} dấu bằng không xảy ra, vì khi $m=\pm 2$ đường thẳng $y=m$ chỉ tiếp xúc
+  với đồ thị nên phương trình có nghiệm kép. Đây là lý do loại phương án B.
+\end{smfasttip}
+
+\begin{smtrap}{Lấy dấu bằng khi biện luận số nghiệm}
+  \smwrong[0.25]{Kết luận $-2\le m\le 2$ (chọn B) vì cho rằng đường thẳng ``chạm'' điểm cực trị vẫn đủ ba nghiệm.}
+  \smright{Khi $m=\pm 2$, đường thẳng $y=m$ tiếp xúc đồ thị tại một điểm cực trị nên phương trình chỉ có
+    \emph{hai} nghiệm phân biệt (một nghiệm đơn và một nghiệm kép). Vì vậy phải lấy \emph{hai đầu mở}: $-2<m<2$.}
+\end{smtrap}
+\end{smsolution}
+
+%% ===== Module 3: lời giải Đúng/Sai chi tiết từng ý =====
+
+%% ---- Câu 06: Giải tích hàm số ----
+\begin{smsolution}[mucdo=VD, id=Q6, phan=2, dang={Hàm phân thức bậc nhất}]{2}{%
+  Cho hàm số $f(x)=\dfrac{2x+1}{x-1}$. Xét tính đúng sai của các mệnh đề sau:
+  \par\smallskip
+  \textbf{a)} Tập xác định của hàm số là $D=\mathbb{R}\setminus\{1\}$.\par
+  \textbf{b)} Hàm số nghịch biến trên tập xác định của nó.\par
+  \textbf{c)} Đồ thị hàm số có tiệm cận đứng $x=1$ và tiệm cận ngang $y=2$.\par
+  \textbf{d)} Đồ thị hàm số có đúng hai điểm có tọa độ là các số nguyên.}
+
+\smidea{Bốn ý có độ khó tăng dần: a) điều kiện mẫu khác $0$; b) dấu của $f'$ và \emph{phạm vi} nghịch biến;
+  c) giới hạn tại vô cực và tại điểm gián đoạn; d) đưa về $f(x)=2+\dfrac{3}{x-1}$ rồi dùng tính chia hết.}
+
+\begin{smtfsolution}
+  \smtfitem{a)}{Tập xác định của hàm số là $D=\mathbb{R}\setminus\{1\}$.}{Đ}{%
+    \smtfstep{1}{Tìm điều kiện xác định}
+    Hàm phân thức xác định khi mẫu thức khác $0$: $x-1\neq 0\iff x\neq 1$.
+    \smtfwhy{Điều kiện duy nhất là $x\neq 1$, nên $D=\mathbb{R}\setminus\{1\}$.}}
+
+  \smtfitem{b)}{Hàm số nghịch biến trên tập xác định của nó.}{S}{%
+    \smtfstep{1}{Tính đạo hàm}
+    \smexplain{f'(x)=\dfrac{2(x-1)-(2x+1)}{(x-1)^{2}}=\dfrac{-3}{(x-1)^{2}}<0}{Đạo hàm của thương, $x\neq 1$.}
+    \smbbt[f,asym={2}]{$-\infty$,$1$,$+\infty$}{-,-}{$2$,$-\infty$,$+\infty$,$2$}
+    \smtfstep{2}{Phản ví dụ cho tập xác định}
+    Lấy $0<2$ đều thuộc $D$ nhưng $f(0)=-1<5=f(2)$, tức là hàm số \emph{không} giảm trên toàn $D$.
+    \smtfwhy{$f'(x)<0$ chỉ cho hàm số nghịch biến trên \emph{từng khoảng} $(-\infty;1)$ và $(1;+\infty)$,
+      không nghịch biến trên cả tập xác định (hợp của hai khoảng).}}
+
+  \smtfitem{c)}{Đồ thị hàm số có tiệm cận đứng $x=1$ và tiệm cận ngang $y=2$.}{Đ}{%
+    \smtfstep{1}{Tiệm cận ngang}
+    \smexplain{\lim_{x\to\pm\infty}\dfrac{2x+1}{x-1}=2}{Chia tử và mẫu cho $x$.}
+    \smtfstep{2}{Tiệm cận đứng}
+    \smexplain{\lim_{x\to 1^{+}}\dfrac{2x+1}{x-1}=+\infty}{Tử $\to 3>0$, mẫu $\to 0^{+}$.}
+    \smtfwhy{Hai giới hạn trên cho đúng hai tiệm cận $y=2$ và $x=1$.}}
+
+  \smtfitem{d)}{Đồ thị hàm số có đúng hai điểm có tọa độ là các số nguyên.}{S}{%
+    \smtfstep{1}{Biến đổi hàm số}
+    \smexplain{f(x)=\dfrac{2x+1}{x-1}=2+\dfrac{3}{x-1}}{Chia đa thức: $2x+1=2(x-1)+3$.}
+    \smtfstep{2}{Tìm các điểm nguyên}
+    $x,y$ nguyên khi và chỉ khi $(x-1)\mid 3$, tức $x-1\in\{-3,-1,1,3\}$ và $x\in\{-2,0,2,4\}$.
+    \smexplain{(-2;1),\ (0;-1),\ (2;5),\ (4;3)}{Thay lần lượt vào $f(x)$.}
+    \smtfwhy{Có \emph{bốn} điểm nguyên chứ không phải hai điểm.}}
+\end{smtfsolution}
+\end{smsolution}
+
+%% ---- Câu 07: Hình học Oxyz ----
+\begin{smsolution}[mucdo=TH, id=Q7, phan=2, dang={Phương trình mặt phẳng, mặt cầu}]{3}{%
+  Trong không gian $Oxyz$, cho hai điểm $A(1;2;-1)$, $B(3;-2;1)$ và mặt phẳng
+  $(P):\ 2x-y+2z-4=0$. Xét tính đúng sai của các mệnh đề sau:
+  \par\smallskip
+  \textbf{a)} $\overrightarrow{AB}=(2;-4;2)$.\par
+  \textbf{b)} Mặt cầu đường kính $AB$ có tâm $I(2;0;0)$ và bán kính $R=\sqrt{6}$.\par
+  \textbf{c)} Mặt phẳng trung trực của đoạn $AB$ có phương trình $x-2y+z+2=0$.\par
+  \textbf{d)} Khoảng cách từ $A$ đến mặt phẳng $(P)$ bằng $2$.}
+
+\smidea{Gom các đại lượng chung của câu: $\overrightarrow{AB}=(2;-4;2)$, trung điểm $I(2;0;0)$, độ dài $AB=2\sqrt6$.
+  Ba ý a), b), c) đều dùng lại các đại lượng này; riêng ý c) cần kiểm tra cả \emph{vectơ pháp tuyến}
+  lẫn \emph{điểm đi qua}.}
+
+\begin{smtfsolution}
+  \smtfitem{a)}{$\overrightarrow{AB}=(2;-4;2)$.}{Đ}{%
+    \smexplain{\overrightarrow{AB}=(3-1;\,-2-2;\,1-(-1))=(2;-4;2)}{Tọa độ điểm cuối trừ tọa độ điểm đầu.}
+    \smtfwhy{Khớp với phát biểu của ý a).}}
+
+  \smtfitem{b)}{Mặt cầu đường kính $AB$ có tâm $I(2;0;0)$ và bán kính $R=\sqrt{6}$.}{Đ}{%
+    \smtfstep{1}{Tâm mặt cầu}
+    \smexplain{I=\Bigl(\dfrac{1+3}{2};\dfrac{2-2}{2};\dfrac{-1+1}{2}\Bigr)=(2;0;0)}{Tâm là trung điểm của $AB$.}
+    \smtfstep{2}{Bán kính}
+    \smexplain{AB=\sqrt{2^{2}+(-4)^{2}+2^{2}}=2\sqrt6\ \Rightarrow\ R=\dfrac{AB}{2}=\sqrt6}{Bán kính bằng một nửa đường kính.}
+    \smtfwhy{Tâm và bán kính đều trùng với phát biểu.}}
+
+  \smtfitem{c)}{Mặt phẳng trung trực của đoạn $AB$ có phương trình $x-2y+z+2=0$.}{S}{%
+    \smtfstep{1}{Xác định vectơ pháp tuyến và điểm đi qua}
+    Mặt phẳng trung trực vuông góc với $AB$ nên nhận $\overrightarrow{AB}=(2;-4;2)\parallel(1;-2;1)$ làm
+    vectơ pháp tuyến và đi qua trung điểm $I(2;0;0)$.
+    \smtfstep{2}{Viết phương trình}
+    \smexplain{1\,(x-2)-2\,(y-0)+1\,(z-0)=0\iff x-2y+z-2=0}{Phương trình qua $I$ với pháp tuyến $(1;-2;1)$.}
+    \smtfwhy{Vectơ pháp tuyến đúng nhưng \emph{hằng số tự do} sai: phải là $-2$ chứ không phải $+2$.
+      Kiểm tra: thay $I(2;0;0)$ vào $x-2y+z+2$ được $4\neq 0$, nên mặt phẳng đề cho \emph{không} qua trung điểm.}}
+
+  \smtfitem{d)}{Khoảng cách từ $A$ đến mặt phẳng $(P)$ bằng $2$.}{Đ}{%
+    \smtfstep{1}{Áp dụng công thức khoảng cách}
+    \smexplain{d\bigl(A,(P)\bigr)=\dfrac{|2\cdot1-2+2\cdot(-1)-4|}{\sqrt{2^{2}+(-1)^{2}+2^{2}}}}{Thay tọa độ $A(1;2;-1)$ vào vế trái của $(P)$.}
+    \smexplain{=\dfrac{|-6|}{3}=2}{Mẫu: $\sqrt{4+1+4}=3$.}
+    \smtfwhy{Kết quả bằng $2$, đúng như phát biểu.}}
+\end{smtfsolution}
+\end{smsolution}
+
+%% ===== Module 3 (Phần 2): lời giải kèm bảng biến thiên màu và hình vẽ =====
+
+%% ---- Câu 08: Bảng biến thiên màu + đồ thị có chú thích ----
+\begin{smsolution}[mucdo=VDC, id=Q8, phan=1, dang={Biện luận nghiệm bằng đồ thị}]{8}{%
+  Cho hàm số $y=-x^{3}+3x^{2}-1$. Tìm tất cả các giá trị thực của $m$ để phương trình
+  $-x^{3}+3x^{2}-1=m$ có ba nghiệm phân biệt.
+  \par\smallskip
+  \textbf{A.} $-1<m<3$.\qquad \textbf{B.} $-1\le m\le 3$.\qquad
+  \textbf{C.} $m>3$.\qquad \textbf{D.} $m<-1$.}
+
+\smidea{Số nghiệm của $f(x)=m$ là số giao điểm của đồ thị $y=f(x)$ với đường thẳng ngang $y=m$.
+  Vẽ được bảng biến thiên là thấy ngay các \emph{mức giá trị} mà đường thẳng phải nằm giữa:
+  hai giá trị cực trị.}
+
+\smimmini[0.40]{%
+  \smstep{1}{Tìm điểm tới hạn}{%
+    \smexplain{y'=-3x^{2}+6x=-3x(x-2)}{Đạo hàm của đa thức bậc ba.}
+    \smexplain{y'=0\iff x\in\{0;2\}}{Giải phương trình tích.}}
+  \smstep{2}{Lập bảng biến thiên}{%
+    \smbbt{$-\infty$,$0$,$2$,$+\infty$}{-,+,-}{$+\infty$,$-1$,$3$,$-\infty$}
+    \smallskip
+    Xanh lá: hàm số đồng biến. Đỏ: hàm số nghịch biến. Vàng: điểm cực trị.}
+  \smstep{3}{Biện luận số giao điểm}{%
+    Đường thẳng $y=m$ cắt đồ thị tại ba điểm phân biệt khi nằm giữa giá trị cực tiểu và cực đại:
+    \smexplain{-1<m<3}{Đọc trực tiếp từ bảng biến thiên.}}%
+}{%
+  \smfigure[Đường thẳng $y=m$ ($-1<m<3$) cắt đồ thị tại ba điểm.]{%
+    \begin{tikzpicture}[x=1.2cm,y=0.78cm]
+      \smaxes{-1.15}{3.7}{-1.7}{3.9}
+      \smplot[smScore]{-0.9}{0}{-\x*\x*\x+3*\x*\x-1}
+      \smplot[smAnswer]{0}{2}{-\x*\x*\x+3*\x*\x-1}
+      \smplot[smScore]{2}{2.9}{-\x*\x*\x+3*\x*\x-1}
+      \draw[smHack!90!black,dashed,line width=1pt] (-1.1,1) -- (3.2,1);
+      \node[anchor=south west,font=\scriptsize,text=smHack!70!black,inner sep=1pt] at (-1.1,1) {$y=m$};
+      \smhl{(0,-1)}\smhl{(2,3)}
+      \smhl{(-0.732,1)}\smhl{(1,1)}\smhl{(2.732,1)}
+      \smnote[1.75cm]{(2,3)}{(3.05,3.55)}{Điểm cực đại $(2;3)$}
+      \smnote[1.75cm]{(0,-1)}{(1.55,-1.25)}{Điểm cực tiểu $(0;-1)$}
+      \smnote[2.5cm]{(1,1)}{(0.3,2.85)}{Đường thẳng $y=m$ cắt đồ thị tại 3 điểm phân biệt}
+    \end{tikzpicture}}%
+}
+
+\smfinalmcq{A}{Đường thẳng $y=m$ cắt đồ thị tại ba điểm phân biệt $\iff y_{\mathrm{CT}}<m<y_{\mathrm{C\text{Đ}}}\iff -1<m<3$.}
+
+\begin{smextend}{Biện luận phương trình bậc ba $f(x)=m$}
+  Cách làm ở trên không phụ thuộc vào hệ số $a$ dương hay âm. Nếu hàm bậc ba có hai điểm cực trị với giá trị cực trị
+  $y_1,\,y_2$ thì đường thẳng ngang $y=m$ phải nằm \emph{giữa} hai giá trị đó:
+  \smgeneral{\min\{y_1,y_2\}<m<\max\{y_1,y_2\}}
+  Hai đầu mút đều bị loại, vì tại đó phương trình chỉ có hai nghiệm phân biệt. Với đề gốc: $y_1=-1,\ y_2=3$.
+  \smsimilar{Tìm $m$ để phương trình $x^{3}-3x^{2}+2=m$ có ba nghiệm phân biệt.}{$-2<m<2$}
+  \smsimilar{Tìm $m$ để phương trình $-x^{3}+3x-1=m$ có ba nghiệm phân biệt.}{$-3<m<1$}
+\end{smextend}
+\end{smsolution}
+
+%% ---- Câu 09: Hình chóp có mũi tên chú thích ----
+\begin{smsolution}[mucdo=VD, id=Q9, phan=1, dang={Khoảng cách trong hình chóp}]{9}{%
+  Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA\perp(ABCD)$ và $SA=a$.
+  Khoảng cách từ $A$ đến mặt phẳng $(SBC)$ bằng
+  \par\smallskip
+  \textbf{A.} $a$.\qquad \textbf{B.} $\dfrac{a\sqrt2}{2}$.\qquad
+  \textbf{C.} $\dfrac{a\sqrt3}{2}$.\qquad \textbf{D.} $\dfrac{a}{2}$.}
+
+\smidea{Muốn tính khoảng cách từ $A$ đến $(SBC)$, hãy tìm đường vuông góc hạ từ $A$.
+  Vì $BC\perp(SAB)$ nên đường cao cần dựng nằm ngay trong mặt phẳng $(SAB)$: kẻ $AH\perp SB$.}
+
+\smimmini[0.40]{%
+  \smstep{1}{Chứng minh $BC\perp(SAB)$}{%
+    $BC\perp AB$ (đáy là hình vuông) và $BC\perp SA$ (vì $SA\perp(ABCD)$).
+    \smexplain{BC\perp(SAB)\ \Rightarrow\ BC\perp AH}{$AH$ nằm trong mặt phẳng $(SAB)$.}}
+  \smstep{2}{Dựng và chứng minh $AH\perp(SBC)$}{%
+    Kẻ $AH\perp SB$ tại $H$. Ta có $AH\perp SB$ và $AH\perp BC$.
+    \smexplain{AH\perp(SBC)\ \Rightarrow\ d\bigl(A,(SBC)\bigr)=AH}{Đường thẳng vuông góc với hai đường cắt nhau của mặt phẳng.}}
+  \smstep{3}{Tính $AH$ trong tam giác vuông $SAB$}{%
+    \smexplain{\dfrac{1}{AH^{2}}=\dfrac{1}{SA^{2}}+\dfrac{1}{AB^{2}}=\dfrac{2}{a^{2}}}{Hệ thức lượng trong tam giác vuông tại $A$.}
+    \smexplain{AH=\dfrac{a}{\sqrt2}=\dfrac{a\sqrt2}{2}}{Lấy căn và trục căn thức.}}%
+}{%
+  \smfigure[Hình chóp $S.ABCD$ với $AH\perp SB$ tại $H$.]{%
+    \begin{tikzpicture}[x=1.05cm,y=1.05cm,line join=round]
+      \coordinate (S) at (0,3);   \coordinate (A) at (0,0);
+      \coordinate (B) at (3,0);   \coordinate (C) at (4.2,0.9);
+      \coordinate (D) at (1.2,0.9); \coordinate (H) at (1.5,1.5);
+      \fill[smAnswer,opacity=0.13] (S) -- (B) -- (C) -- cycle;
+      \draw[smPrimary!55,dashed,line width=0.8pt] (A) -- (D) -- (C) (S) -- (D);
+      \draw[smPrimary,line width=1.1pt] (S) -- (A) -- (B) -- (C) -- (S) (S) -- (B);
+      \draw[smAnswer,line width=1.8pt] (A) -- (H);
+      \draw[smHack,line width=0.8pt] (1.3232,1.3232) -- (1.5,1.1464) -- (1.6768,1.3232);
+      \draw[smPrimary!70,line width=0.6pt] (0.25,0) -- (0.25,0.25) -- (0,0.25);
+      \smhl{(H)}
+      \node[above] at (S) {$S$};      \node[below left] at (A) {$A$};
+      \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+      \node[left] at (D) {$D$};  \node[right,font=\small] at ([xshift=3pt]H) {$H$};
+      \node[left,font=\scriptsize] at (0,1.5) {$a$};
+      \node[below,font=\scriptsize] at (1.5,0) {$a$};
+      \node[text=smAnswer!70!black,font=\scriptsize] at (0.55,0.62) {$AH$};
+      \node[text=smAnswer!70!black,font=\scriptsize] at (2.75,1.3) {$(SBC)$};
+      \smnote[2.45cm]{(H)}{(3.2,2.7)}{$AH\perp SB$ và $AH\perp BC$ nên $AH\perp(SBC)$}
+    \end{tikzpicture}}%
+}
+
+\smfinalmcq{B}{Khoảng cách cần tìm bằng $AH=\dfrac{a\sqrt2}{2}$.}
+\end{smsolution}
+
+%% ===== Bài toán thực tế, tối ưu hóa và liên môn (mô hình hóa 3 giai đoạn) =====
+
+%% ---- Câu 10: Hình học tối ưu (hộp không nắp) ----
+\begin{smrealworldsol}[linhvuc=Hình học tối ưu, mucdo=VDC, id=Q10, phan=3]{2}{%
+  Từ một tấm tôn hình vuông cạnh $10$ dm, người ta cắt bỏ bốn hình vuông nhỏ có cạnh $x$ dm ở bốn góc
+  rồi gấp lên để được một cái hộp không nắp. Tính thể tích lớn nhất của hộp, tính theo đơn vị lít
+  và làm tròn đến hàng phần chục.}
+
+\smphase{1}{MÔ HÌNH HÓA TOÁN HỌC}{%
+  \smimmini[0.40]{%
+    Gọi $x$ (dm) là cạnh hình vuông bị cắt. Sau khi gấp, đáy hộp là hình vuông cạnh $10-2x$
+    và chiều cao hộp là $x$.
+    \par\smallskip
+    \textbf{Điều kiện thực tế:} $x>0$ và $10-2x>0$, tức là $0<x<5$.
+    \smexplain{V(x)=x\,(10-2x)^{2}}{Hàm mục tiêu: thể tích hộp (dm$^{3}$) với $0<x<5$.}
+    \smscore{0.25}%
+  }{%
+    \smfigure[Tấm tôn và các nét gấp.]{%
+      \begin{tikzpicture}[x=0.36cm,y=0.36cm,line join=round]
+        \fill[smPrimary!8] (0,0) rectangle (10,10);
+        \foreach \cx/\cy in {0/0,8.333/0,0/8.333,8.333/8.333}{%
+          \fill[smScore!22] (\cx,\cy) rectangle ++(1.667,1.667);
+          \draw[smScore,dashed,line width=0.6pt] (\cx,\cy) rectangle ++(1.667,1.667);}
+        \draw[smPrimary,line width=1.2pt] (0,0) rectangle (10,10);
+        \draw[smHack!90!black,dashed,line width=0.9pt] (1.667,1.667) rectangle (8.333,8.333);
+        \node[font=\scriptsize] at (0.83,0.83) {$x$};
+        \node[font=\scriptsize,text=smAnswer!70!black,align=center] at (5,5) {đáy\\$10-2x$};
+        \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]},smPrimary!80,line width=0.7pt]
+          (0,-1.1) -- (10,-1.1) node[midway,below,font=\scriptsize]{$10$ dm};
+        \smnote[2.0cm]{(0.83,0.83)}{(2.3,-5.2)}{Cắt bỏ 4 hình vuông cạnh $x$}
+        \smnote[2.0cm]{(5,8.333)}{(5,13.6)}{Gấp lên theo nét đứt}
+      \end{tikzpicture}}%
+  }}
+
+\smphase{2}{GIẢI QUYẾT BÀI TOÁN GIẢI TÍCH}{%
+  \smexplain{V'(x)=(10-2x)^{2}-4x(10-2x)=(10-2x)(10-6x)}{Đạo hàm của một tích.}
+  \smexplain{V'(x)=0\iff x=\dfrac{5}{3}}{Nghiệm $x=5$ nằm ngoài khoảng $(0;5)$ nên bị loại.}
+  \smbbt[V]{$0$,$\dfrac{5}{3}$,$5$}{+,-}{$0$,$\dfrac{2000}{27}$,$0$}
+  \smallskip
+  Thể tích lớn nhất đạt tại $x=\frac{5}{3}$:
+  $V_{\max}=\frac{5}{3}\bigl(10-\frac{10}{3}\bigr)^{2}=\frac{5}{3}\cdot\frac{400}{9}=\frac{2000}{27}\ \mathrm{dm}^{3}$.
+  \smscore{0.50}}
+
+\smphase{3}{ĐỐI CHIẾU \& QUY ĐỔI ĐƠN VỊ + LÀM TRÒN OMR}{%
+  \textbf{Đơn vị:} $1\ \mathrm{dm}^{3}=1$ lít, nên $V_{\max}=\dfrac{2000}{27}\approx 74{,}074\ldots$ lít.
+  \par\vskip5pt
+  \textbf{Làm tròn:} đến hàng phần chục. Chữ số thập phân thứ hai là $7\ge 5$ nên chữ số hàng phần chục
+  tăng thêm một đơn vị: $74{,}0\to 74{,}1$. \smscore{0.25}
+  \smfinalsaq{74,1}}
+
+\smcheck{%
+  \smplaus{Chiều cao hộp}{$x=\frac{5}{3}\approx 1{,}67$ dm}{phải nằm trong khoảng $(0;5)$}{ok}
+  \smplaus{Thể tích}{$74{,}1$ lít}{thử $x=1$ được $64$ lít, thử $x=2$ được $72$ lít, nên giá trị lớn nhất hơi lớn hơn $72$ là hợp lý}{ok}
+  \smplaus{Nếu đổi sai đơn vị}{$74\,100$ lít}{một hộp làm từ tấm tôn $10\times 10$ dm không thể chứa hơn $74$ lít}{no}
+  \par\smallskip
+  \textbf{Mẹo:} chiều cao hộp tối ưu luôn nhỏ hơn một nửa cạnh tấm tôn, nên nghiệm $x\ge 5$ là dấu hiệu tính sai.}
+\smtotalscore{1.0}
+\end{smrealworldsol}
+
+%% ---- Câu 11: Kinh tế (tối đa lợi nhuận, biến nguyên) ----
+\begin{smrealworldsol}[linhvuc=Kinh tế, mucdo=VDC, id=Q11, phan=3]{3}{%
+  Một quán cà phê bán mỗi ly với giá $50$ nghìn đồng thì bán được $40$ ly mỗi ngày. Cứ mỗi lần giảm giá
+  $2$ nghìn đồng thì bán thêm được $5$ ly mỗi ngày. Giá vốn mỗi ly là $28$ nghìn đồng. Hỏi lợi nhuận lớn nhất
+  mỗi ngày là bao nhiêu triệu đồng? (làm tròn đến hàng phần chục)}
+
+\smphase{1}{MÔ HÌNH HÓA TOÁN HỌC}{%
+  \smimmini[0.40]{%
+    Gọi $x$ là số lần giảm giá $2$ nghìn đồng. Giá bán là $50-2x$ và số ly bán được là $40+5x$.
+    \par\smallskip
+    \textbf{Điều kiện thực tế:} $x$ là số tự nhiên và giá bán không thấp hơn giá vốn
+    $50-2x\ge 28$, nên $x\in\{0;1;\ldots;11\}$.
+    \smexplain{P(x)=(22-2x)(40+5x)=-10x^{2}+30x+880}{Lợi nhuận mỗi ngày (nghìn đồng) bằng lãi mỗi ly nhân số ly.}
+    \smscore{0.25}%
+  }{%
+    \smfigure[Lợi nhuận $P(x)$ theo số lần giảm giá.]{%
+      \begin{tikzpicture}[x=0.5cm,y=0.0033cm]
+        \smaxes{-0.7}{11.8}{-90}{1130}
+        \smplot[smAnswer]{0}{1.5}{880+30*\x-10*\x*\x}
+        \smplot[smScore]{1.5}{11}{880+30*\x-10*\x*\x}
+        \draw[smHack!90!black,dashed,line width=0.8pt] (0,900) -- (2,900);
+        \node[left,font=\tiny,inner sep=1pt] at (0,900) {$900$};
+        \smhl{(1,900)}\smhl{(2,900)}
+        \smnote[2.6cm]{(2,900)}{(8.3,950)}{$x$ nguyên: $P(1)=P(2)=900$ nghìn đồng}
+      \end{tikzpicture}}%
+  }}
+
+\smphase{2}{GIẢI QUYẾT BÀI TOÁN GIẢI TÍCH}{%
+  \smexplain{P'(x)=-20x+30}{Đạo hàm của hàm bậc hai.}
+  \smexplain{P'(x)=0\iff x=\dfrac{3}{2}}{Điểm tới hạn duy nhất trong $[0;11]$.}
+  \smbbt[P]{$0$,$\dfrac{3}{2}$,$11$}{+,-}{$880$,$902{,}5$,$0$}
+  \smallskip
+  Trên $[0;11]$, $P$ đạt lớn nhất tại $x=\frac{3}{2}$ với $P=902{,}5$, nhưng $x=\frac{3}{2}$
+  \emph{không phải số tự nhiên}. \smscore{0.50}}
+
+\smphase{3}{ĐỐI CHIẾU \& QUY ĐỔI ĐƠN VỊ + LÀM TRÒN OMR}{%
+  Vì $x\in\mathbb{N}$, ta so sánh hai số tự nhiên gần $\frac{3}{2}$ nhất:
+  \smexplain{P(1)=P(2)=900}{Hai giá trị bằng nhau vì parabol đối xứng qua $x=\tfrac{3}{2}$.}
+  \textbf{Đơn vị:} lợi nhuận lớn nhất là $900$ nghìn đồng $=0{,}9$ triệu đồng (khi giá bán $48$ hoặc $46$ nghìn đồng).
+  Số $0{,}9$ đã đúng đến hàng phần chục, không cần làm tròn thêm. \smscore{0.25}
+  \smfinalsaq{0,9}}
+
+\smcheck{%
+  \smplaus{Giá bán}{$48$ nghìn đồng}{lớn hơn giá vốn $28$ nghìn đồng nên có lãi}{ok}
+  \smplaus{Lợi nhuận}{$900$ nghìn đồng $=0{,}9$ triệu đồng}{ước lượng nhanh: khoảng $45$ ly, mỗi ly lãi $20$ nghìn đồng, được khoảng $900$ nghìn đồng}{ok}
+  \smplaus{Nếu quên đổi đơn vị}{$900$ triệu đồng mỗi ngày}{quá lớn đối với một quán cà phê nhỏ}{no}
+  \par\smallskip
+  \textbf{Mẹo:} biến đếm (số lần giảm giá, số ly, số người) phải là số nguyên. Nếu điểm tới hạn không nguyên,
+  hãy so sánh hai số nguyên liền kề thay vì dùng thẳng $P(\frac{3}{2})$.}
+\smtotalscore{1.0}
+\end{smrealworldsol}
+
+\smlinksoff
+%% ======================= ĐỀ 2: có QR, 24 câu TN =======================
+\clearpage
+\smheader{102}%
+  {Đề thi thử Chuyên đề Hàm số \& Đạo hàm}%
+  {Thời gian làm bài: 60 phút \ \ $\bullet$ \ \ Thang điểm 10 \ \ $\bullet$ \ \ Hình thức: TN + Đ/S + TLN}%
+  {https://example.com/video-chua-de-102}
+
+\begin{smquickkey}[MA TRẬN ĐÁP ÁN NHANH --- MÃ ĐỀ 102]
+  \smkeysection{PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (24 câu)}
+  \smkeymcq{1}{B}\smkeymcq{2}{A}\smkeymcq{3}{D}\smkeymcq{4}{C}
+  \smkeymcq{5}{B}\smkeymcq{6}{B}\smkeymcq{7}{A}\smkeymcq{8}{C}
+  \smkeymcq{9}{D}\smkeymcq{10}{A}\smkeymcq{11}{C}\smkeymcq{12}{B}
+  \smkeymcq{13}{A}\smkeymcq{14}{D}\smkeymcq{15}{B}\smkeymcq{16}{C}
+  \smkeymcq{17}{D}\smkeymcq{18}{A}\smkeymcq{19}{B}\smkeymcq{20}{C}
+  \smkeymcq{21}{A}\smkeymcq{22}{D}\smkeymcq{23}{C}\smkeymcq{24}{B}
+
+  \smkeysection{PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI}
+  \smkeytf{1}{Đ}{Đ}{S}{S}
+  \smkeytf{2}{S}{Đ}{Đ}{Đ}
+  \smkeytf{3}{Đ}{S}{Đ}{S}
+  \smkeytf{4}{Đ}{Đ}{Đ}{Đ}
+
+  \smkeysection{PHẦN III. TRẢ LỜI NGẮN}
+  \smkeysaq{1}{7}\smkeysaq{2}{-0,5}\smkeysaq{3}{1,25}\smkeysaq{4}{36}
+\end{smquickkey}
+
+%% ======================= ĐỀ 3: không có QR ============================
+\clearpage
+\smheader{103}%
+  {Đề kiểm tra 15 phút --- Số phức}%
+  {Thời gian làm bài: 15 phút \ \ $\bullet$ \ \ Không có video chữa đề}%
+  {}
+
+\begin{smquickkey}
+  \smkeysection{TRẮC NGHIỆM}
+  \smkeymcq{1}{C}\smkeymcq{2}{A}\smkeymcq{3}{B}\smkeymcq{4}{D}
+  \smkeymcq{5}{C}\smkeymcq{6}{A}\smkeymcq{7}{D}\smkeymcq{8}{B}
+\end{smquickkey}
+
+%% ======================= TRANG CUỐI: tham chiếu tài liệu =======================
+\clearpage
+\smlinkson
+\smnoheader{Tài liệu vnsolmanual}
+\begin{tcolorbox}[enhanced,colback=smBg,colframe=smPrimary,boxrule=0.8pt,arc=4pt,
+  left=12pt,right=12pt,top=9pt,bottom=9pt]
+  {\smsffont\fontsize{15}{18}\selectfont\color{smPrimary}TÀI LIỆU \texttt{vnsolmanual}\par}
+  \vspace{3pt}
+  {\sffamily\small Bảng tra cứu cú pháp đầy đủ, danh sách tùy chọn, thông báo lỗi và câu hỏi thường gặp
+  nằm trong tệp \texttt{vnsolmanual-doc.pdf} (nguồn \texttt{vnsolmanual-doc.tex}). Trang này dùng
+  \texttt{\textbackslash smnoheader}: không có tab lề và mã đề.\par}
+\end{tcolorbox}
+
+\end{document}

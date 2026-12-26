@@ -1,0 +1,21 @@
+\documentclass{calcet}
+\begin{document}
+\mainmatter
+\chapter{Math}
+\section{Display}
+\noindent Full line before a one-line formula, filled out to the edge \hfill\null
+\[ f(x)=|x|+1 \]
+Paragraph after the display is not indented, as the spec requires of every display.\par
+\noindent Full line after, filled out to the edge for testing display spacing \hfill\null
+\[ \frac{x^2+1}{x-1}=\frac{1}{2} \tag{14} \]
+\noindent Full line again, filled out to the edge for testing display spacing \hfill\null
+\begin{align}\calcetann{a+b}{sum}&=c\\ d&=e\end{align}
+\noindent Full line, filled out to the edge for testing display spacing \hfill\null
+\begin{align} a&=b\\ c&=d\end{align}
+\noindent Full line for number, filled out to the edge for testing display spacing \hfill\null
+\begin{equation}\int_0^1 x\,dx=\tfrac12\tag{125}\end{equation}
+\begin{definition}[Test]Text inside a box:
+\[ \lim_{x\to a}f(x)=L \]
+\end{definition}
+{\small\calcettyp{EXBODY}\noindent Remark-size text \[ y=x^2 \]}
+\end{document}

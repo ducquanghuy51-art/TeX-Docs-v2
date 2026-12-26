@@ -1,0 +1,33 @@
+\ifdefined\olopts\else\def\olopts{geo=fastgeo}\fi
+\documentclass[12pt,a4paper]{article}
+\usepackage[\olopts]{vnolympiad}
+\begin{document}
+\olympsection{Cùng mã nguồn, hai backend}
+% Mã nguồn "cũ": toạ độ TikZ + các macro \olymp... (chữ ký không đổi).
+\noindent
+\begin{tikzpicture}[olympscale=0.8cm]
+  \coordinate (A) at (1.5,4.6);\coordinate (B) at (0,0);\coordinate (C) at (6,0);
+  \olympcircumcenter{O}{A}{B}{C}\olymporthocenter{H}{A}{B}{C}\olympfoot{D}{A}{B}{C}
+  \olympcircumcircle{A}{B}{C}
+  \draw[olympline] (A)--(B)--(C)--cycle;\draw[olympaux] (A)--(D);
+  \olympright{A}{D}{C}\olympangle[2]{B}{A}{C}{5mm}
+  \olymppoint{A}{A}{above}\olymppoint{B}{B}{below left}\olymppoint{C}{C}{below right}
+  \olymppoint{D}{D}{below}\olymppoint{O}{O}{right}\olymppoint{H}{H}{left}
+\end{tikzpicture}\hfill
+% phóng to/xoay: ký hiệu giữ kích thước mm tuyệt đối
+\begin{tikzpicture}[olympscale=0.5cm,scale=1.5]
+  \coordinate (A) at (1,6);\coordinate (B) at (0,0);\coordinate (C) at (7,0);
+  \draw[olympline] (A)--(B)--(C)--cycle;
+  \olympright{A}{B}{C}\olympangle{B}{A}{C}{6mm}\olympangle[3]{A}{C}{B}{4mm}
+  \olymppoint{A}{A}{above}\olymppoint{B}{B}{below}\olymppoint{C}{C}{below}
+\end{tikzpicture}
+
+\medskip\noindent
+% xoay 20 độ, đơn vị lớn; góc vuông ngược chiều (nhập C,B,A): bản fastgeo luôn vẽ góc nhỏ
+\begin{tikzpicture}[olympscale=1.2cm,rotate=20]
+  \coordinate (A) at (0,0);\coordinate (B) at (3,0);\coordinate (C) at (3,2);
+  \draw[olympline] (A)--(B)--(C)--cycle;
+  \olympright{A}{B}{C}\olympangle[2]{B}{A}{C}{7mm}
+  \olymppoint{A}{A}{below}\olymppoint{B}{B}{below}\olymppoint{C}{C}{above}
+\end{tikzpicture}
+\end{document}

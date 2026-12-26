@@ -1,0 +1,17 @@
+%% calcet-counters.sty -- L2 counters (ADR-11, GR-17/23): numbering restarts at every section; chapters start at 0.
+%%   definition/theorem/... : c.s.n  (shared counter `defn`)   figure, table : c.s.n   example : n   equation : (n)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-counters}[2026/11/26 v0.1.0 calcet counters (M5)]
+\RequirePackage{chngcntr}
+\makeatletter
+\newcounter{defn}
+\newcounter{example}
+\counterwithin{defn}{section}
+\counterwithin{example}{section}
+\renewcommand\thedefn{\thesection.\arabic{defn}}
+\renewcommand\theexample{\arabic{example}}
+\counterwithout{figure}{chapter}\counterwithin{figure}{section}      % \thefigure = c.s.n
+\counterwithout{table}{chapter}\counterwithin{table}{section}
+\counterwithout{equation}{chapter}\counterwithin*{equation}{section}  % \theequation = n
+\makeatother
+\endinput

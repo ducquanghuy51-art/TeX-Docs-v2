@@ -1,0 +1,657 @@
+% apm-boxes.sty -- Prerequisite, Explore, Worked Example, Key Point, TIP/WEB LINK,
+% icon vector, bộ đếm (M5). Không xử lý bài tập, mục lục.
+% Toạ độ trong hộp đo từ góc trên-trái mép ngoài hộp; kích thước ở apm-tokens.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apm-boxes}[2026/11/27 v0.2 APM boxes (M5)]
+
+\apm@require{GEOtennarrow}  \apm@require{GEOtenwide}  \apm@require{STRfiverule}
+\apm@require{SPCnineleft}   \apm@require{SPCnineright}
+\apm@require{STRsixradius}  \apm@require{STRsixheightA} \apm@require{STRsixheightB}
+\apm@require{STRsevengrid}  \apm@require{STRsevencol}
+\apm@require{STRninerule}   \apm@require{STRnineon}  \apm@require{STRnineoff}
+\apm@require{STRtendot}     \apm@require{STRtenstep} \apm@require{STRtenrise}
+\apm@require{STRtengapmin}  \apm@require{STRtenunder}
+\apm@require{STRtenfadecount} \apm@require{STRtenfadefrom} \apm@require{STRtenfadeto}
+\apm@require{STRelevenicon} \apm@require{STRelevenstroke}
+\apm@require{SPCeighthdr}   \apm@require{SPCeightfirst} \apm@require{SPCeightstack}
+\apm@require{BOXskip}       \apm@require{BOXnotelift}
+\apm@require{TYPlabel} \apm@require{TYPans} \apm@require{TYPsol}
+\apm@require{TYPcomm}  \apm@require{TYPhand} \apm@require{TYPnote} \apm@require{TYPkp}
+
+%=============================================================================
+% 1. NỀN CHUNG
+%=============================================================================
+% Bộ đếm theo chương (GR-12, ADR-22).
+\newcounter{apmexplore}[chapter]
+\newcounter{apmworked}[chapter]
+\newcounter{apmkeypoint}[chapter]
+\renewcommand\theapmexplore{\thechapter.\arabic{apmexplore}}
+\renewcommand\theapmworked{\thechapter.\arabic{apmworked}}
+\renewcommand\theapmkeypoint{\thechapter.\arabic{apmkeypoint}}
+
+% Trong hộp: không \parskip, không thụt, canh trái, không ngắt từ (ADR-07).
+\newcommand\apmboxreset{%
+  \normalfont\apmTYPbodyc\frenchspacing
+  \raggedright\apm@nohyphens\apm@rigidmath
+  \parskip=0bp \parindent=0bp \lineskiplimit=-\maxdimen \lineskip=0bp }
+
+% Dòng đầu trong hộp: baseline cách đỉnh vùng nội dung đúng \apm@firstH.
+\newif\ifapm@boxfirst
+\newlength\apm@firstH
+\AddToHook{para/begin}{%
+  \ifapm@boxfirst
+    \global\apm@boxfirstfalse
+    \vrule width0bp height\apm@firstH depth0bp
+  \fi
+  \ifinner\global\apm@inrowsfalse\fi}
+\newif\ifapm@inrows     % vật liệu ngay trước là một hàng lời giải
+
+% Đóng hộp: baseline cuối -> đáy = #1; sau hàng lời giải: tối thiểu đáy hàng + đệm.
+\newlength\apm@closeskip
+\newcommand\apm@boxclose[1]{%
+  \par
+  \ifdim\prevdepth>-1000pt
+    \setlength\apm@closeskip{\dimexpr#1-\prevdepth\relax}%
+    \ifapm@inrows \setlength\apm@closeskip{\apmBOXrowbottom}\fi
+    % \kern + \hrule: tcolorbox bỏ glue cuối nội dung.
+    \nointerlineskip \kern\apm@closeskip \hrule height0pt
+  \fi
+  \global\apm@inrowsfalse}
+
+% Bao mọi hộp: không ngắt trang (ADR-09); cao hơn trang -> APM-E05.
+\newsavebox\apm@outerbox
+\newcommand\apm@boxbegin{%
+  \par\global\apm@inrowsfalse
+  \global\setbox\apm@outerbox\vbox\bgroup}
+\newcommand\apm@boxend{%
+  \egroup
+  \ifdim\dimexpr\ht\apm@outerbox+\dp\apm@outerbox\relax>\textheight
+    \apm@err{E05}{Box is taller than the text area and boxes never break}%
+      {Split the content into two boxes.}%
+  \fi
+  \ifdim\prevdepth>-1000pt
+    \addpenalty{-\@medpenalty}%
+    \vskip\dimexpr\apmBOXskip-\prevdepth\relax
+  \fi
+  \nointerlineskip
+  \box\apm@outerbox
+  % Vật liệu sau tính từ mép đáy hộp.
+  \prevdepth=0pt
+  \@endparpenalty\z@}
+
+% Kiểu tcolorbox rỗng: mọi nét do underlay vẽ để khớp số đo.
+\tcbset{apm base/.style={enhanced, sharp corners, frame hidden,
+  interior hidden, boxrule=0bp, boxsep=0bp, left=0bp, right=0bp, top=0bp,
+  bottom=0bp, before={\noindent}, after={\par}, nobeforeafter,
+  parbox=false}}
+
+\newlength\apm@boxW
+\newlength\apm@labelW
+\newlength\apm@labelH
+\newlength\apm@eqx
+\newif\ifapm@wide
+\ExplSyntaxOn
+\keys_define:nn { apm/box }
+  {
+    wide .code:n = { \use:c { apm@widetrue } } ,
+    wide .value_forbidden:n = true ,
+    eqat .dim_set:N = \apm@eqat_dim ,
+  }
+\NewDocumentCommand \apm@boxkeys { m }
+  {
+    \use:c { apm@widefalse }
+    \dim_set_eq:NN \apm@eqat_dim \apmBOXsoleq
+    \keys_set:nn { apm/box } {#1}
+  }
+\ExplSyntaxOff
+% Vùng dàn hộp rộng bằng hộp: hộp rộng nhô sang cột ghi chú một cách chủ ý.
+\newcommand\apm@setwidth{%
+  \ifapm@wide \setlength\apm@boxW{\apmGEOtenwide}%
+  \else \setlength\apm@boxW{\apmGEOtennarrow}\fi
+  \hsize=\apm@boxW \linewidth=\apm@boxW}
+
+% Khung 1,0 bp + nhãn đặc cùng màu (STR-05). #1 màu, #2 chữ nhãn.
+\newcommand\apm@framedunderlay[2]{%
+  \draw[#1, line width=\apmSTRfiverule]
+    ([xshift=.5\apmSTRfiverule,
+      yshift=-\apm@labelH-\apmBOXpathdrop]frame.north west)
+    rectangle
+    ([xshift=-.5\apmSTRfiverule, yshift=.5\apmSTRfiverule]frame.south east);
+  \fill[#1] (frame.north west) rectangle ++(\apm@labelW,-\apm@labelH);
+  \node[anchor=base west, inner sep=0bp, outer sep=0bp]
+    at ([xshift=\apmBOXlabelinset, yshift=-\apmBOXlabelbase]frame.north west)
+    {\apmTYPlabel\frenchspacing #2};}
+
+%=============================================================================
+% 2. ICON (STR-11): đĩa 20,2 cùng màu, viền trắng 0,5, biểu tượng trắng
+%=============================================================================
+% \apm@icon{bulb|globe|lens}{màu}: gốc (0,0) = tâm.
+\newcommand\apm@iconpaths[2]{%
+  \filldraw[fill=#2, draw=COL03, line width=\apmSTRelevenstroke]
+    (0,0) circle[radius=.5\apmSTRelevenicon];
+  \begin{scope}[x=\apmICONunit, y=\apmICONunit]
+    \csname apm@icon@#1\endcsname{#2}%
+  \end{scope}}
+\def\apm@icon@bulb#1{%
+  \fill[COL03] (0,1.9) circle[radius=4.3];
+  \fill[COL03] (-2.5,-.2) -- (-1.8,-3.2) -- (1.8,-3.2)
+    -- (2.5,-.2) -- cycle;
+  \fill[COL03] (-2.5,-3.9) rectangle (2.5,-4.9);
+  \fill[COL03] (-1.8,-5.6) rectangle (1.8,-6.6);}
+\def\apm@icon@globe#1{%
+  \draw[COL03, line width=.8\apmICONunit] (0,0) circle[radius=6.3];
+  \draw[COL03, line width=.7\apmICONunit] (0,0) ellipse[x radius=2.9, y radius=6.3];
+  \draw[COL03, line width=.7\apmICONunit] (-6.3,0) -- (6.3,0) (0,-6.3) -- (0,6.3);
+  \draw[COL03, line width=.7\apmICONunit] (-5.4,3.2) -- (5.4,3.2)
+    (-5.4,-3.2) -- (5.4,-3.2);}
+\def\apm@icon@lens#1{%
+  \draw[COL03, line width=1.5\apmICONunit] (1.2,1.4) circle[radius=4.2];
+  \draw[COL03, line width=2.2\apmICONunit, line cap=round]
+    (-1.8,-1.8) -- (-5,-5);}
+\NewDocumentCommand\apmicon{O{COL13} m}{%
+  \tikz[baseline=0bp]{\apm@iconpaths{#2}{#1}}}
+
+%=============================================================================
+% 3. KEY POINT (CMP-14)
+%=============================================================================
+\tcbset{apm keypoint/.style={apm base, width=\apm@boxW,
+  left=\apmBOXkpindent, right=\apmSPCnineright, top=\apmBOXkphdr,
+  underlay={%
+    \filldraw[fill=COL14, draw=COL13, line width=\apmSTRfiverule]
+      ([xshift=.5\apmSTRfiverule,
+        yshift=-\apmBOXkphdr+\apmBOXkpoverlap]frame.north west)
+      rectangle
+      ([xshift=-.5\apmSTRfiverule, yshift=.5\apmSTRfiverule]frame.south east);
+    \fill[COL13] (frame.north west) rectangle ([yshift=-\apmBOXkphdr]
+      frame.north east);
+    \node[anchor=base west, inner sep=0bp]
+      at ([xshift=\apmBOXkplabelx, yshift=-\apmBOXkplabelbase]frame.north west)
+      {\apmTYPlabel\frenchspacing KEY POINT \theapmkeypoint};
+    \begin{scope}[shift={([yshift=-.5\apmBOXkphdr]frame.north west)}]
+      \apm@iconpaths{lens}{COL13}
+    \end{scope}},
+  before upper={\apmboxreset\apmTYPkp\apm@firstH=\apmBOXkpfirst
+    \global\apm@boxfirsttrue},
+  after upper={\apm@boxclose{\apmBOXkplast}}}}
+\NewDocumentEnvironment{apmkeypoint}{O{}}{%
+  \refstepcounter{apmkeypoint}%
+  \apm@boxbegin\apm@boxkeys{#1}\apm@setwidth
+  \begin{tcolorbox}[apm keypoint]%
+}{%
+  \end{tcolorbox}\apm@boxend}
+
+%=============================================================================
+% 4. TIP / WEB LINK (CMP-15/16, ADR-11) -- cột ghi chú luôn bên phải (AUD-01)
+%=============================================================================
+% Neo đỉnh đoạn: gọi \apmtip ở đầu đoạn liên quan. Hai ghi chú trên một trang
+% được xếp chồng (khe 14,9); ghi chú vượt đáy vùng chữ bị đẩy lên (APM-W03).
+% Vị trí neo đo bằng \savepos và ghi vào .aux, nên cần hai lượt biên dịch.
+\newsavebox\apm@notebox
+\newsavebox\apm@notetext
+\newcount\apm@noteid
+\newlength\apm@noteH
+\newlength\apm@noteshift
+\newlength\apm@anchor
+\newlength\apm@top
+\newlength\apm@prevbottom
+\newlength\apm@limit
+\gdef\apm@stackpage{-1}
+\newcommand\apm@notepos[3]{% id, số trang đã xuất, y (sp, từ đáy giấy)
+  \expandafter\gdef\csname apm@np@#1\endcsname{#2,#3}}
+\AddToHook{begindocument/before}{%
+  \immediate\write\@mainaux{\string\providecommand\string\apm@notepos[3]{}}}
+
+\newcommand\apm@buildnote[4]{% #1 icon, #2 màu, #3 nhãn, #4 nội dung
+  \global\setbox\apm@notetext\vbox{%
+    \hsize=\dimexpr\marginparwidth-\apmBOXnoteindent-\apmBOXnoterpad\relax
+    \linewidth\hsize
+    \apmboxreset\apmTYPnote
+    \apm@firstH=\apmSPCeightfirst \global\apm@boxfirsttrue
+    #4\par\unskip}%
+  \setlength\apm@noteH{\dimexpr\apmSPCeighthdr+\ht\apm@notetext
+    +\apmBOXnotelast\relax}%
+  \setbox\apm@notebox\hbox{%
+    \begin{tikzpicture}[overlay]
+      \draw[#2, line width=\apmSTRfiverule]
+        (.5\apmSTRfiverule,-\apmSPCeighthdr+\apmBOXnoteoverlap) rectangle
+        (\marginparwidth-.5\apmSTRfiverule,
+         -\apm@noteH+.5\apmSTRfiverule);
+      \fill[#2] (0,0) rectangle (\marginparwidth,-\apmSPCeighthdr);
+      \node[anchor=base west, inner sep=0bp]
+        at (\apmBOXnotelabelx,-\apmBOXnotelabelbase)
+        {\apmTYPlabel\frenchspacing #3};
+      \begin{scope}[shift={(0,-.5\apmSPCeighthdr)}]
+        \apm@iconpaths{#1}{#2}
+      \end{scope}
+    \end{tikzpicture}%
+    \rlap{\kern\apmBOXnoteindent
+      \smash{\lower\dimexpr\apmSPCeighthdr+\ht\apm@notetext\relax
+        \copy\apm@notetext}}%
+    \hskip\marginparwidth}%
+  \ht\apm@notebox=0bp \dp\apm@notebox=0bp }
+
+% Tính độ dịch so với baseline neo.
+\newcommand\apm@placenote[1]{% #1 = dịch thêm do người dùng (xuống là dương)
+  \setlength\apm@noteshift{\dimexpr#1-\apmBOXnotelift\relax}%
+  \ifcsname apm@np@\the\apm@noteid\endcsname
+    \edef\apm@tmp{\csname apm@np@\the\apm@noteid\endcsname}%
+    \expandafter\apm@placefrom\apm@tmp\apm@nil
+  \fi}
+\def\apm@placefrom#1,#2\apm@nil{%
+  \setlength\apm@anchor{\dimexpr\pageheight-#2sp\relax}%
+  \setlength\apm@top{\dimexpr\apm@anchor+\apm@noteshift\relax}%
+  \ifnum#1=\apm@stackpage\relax
+    \ifdim\apm@top<\dimexpr\apm@prevbottom+\apmSPCeightstack
+        -.5\apmSTRfiverule\relax
+      \setlength\apm@top{\dimexpr\apm@prevbottom+\apmSPCeightstack
+        -.5\apmSTRfiverule\relax}%
+    \fi
+  \fi
+  \setlength\apm@limit{\dimexpr\apmbleed+\apmGEOsevenB\relax}%
+  \ifdim\dimexpr\apm@top+\apm@noteH\relax>\apm@limit
+    \setlength\apm@top{\dimexpr\apm@limit-\apm@noteH\relax}%
+    \apm@warn{W03}{Margin note \the\apm@noteid\space would pass the bottom of
+      the text area; it was moved up}%
+  \fi
+  \gdef\apm@stackpage{#1}%
+  \global\apm@prevbottom=\dimexpr\apm@top+\apm@noteH\relax
+  \setlength\apm@noteshift{\dimexpr\apm@top-\apm@anchor\relax}}
+
+\newcommand\apm@marginbox[5]{% dịch, icon, màu, nhãn, nội dung
+  \leavevmode
+  \global\advance\apm@noteid\@ne
+  \apm@buildnote{#2}{#3}{#4}{#5}%
+  \savepos
+  \edef\apm@tmp{\write\@auxout{\string\apm@notepos{\the\apm@noteid}%
+    {\noexpand\the\noexpand\ReadonlyShipoutCounter}%
+    {\noexpand\the\noexpand\lastypos}}}%
+  \apm@tmp
+  \apm@placenote{#1}%
+  \marginnote{\copy\apm@notebox}[\apm@noteshift]%
+  \ignorespaces}
+\NewDocumentCommand\apmtip{O{0bp} +m}{%
+  \apm@marginbox{#1}{bulb}{COL11}{TIP}{#2}}
+\NewDocumentCommand\apmweblink{O{0bp} +m}{%
+  \apm@marginbox{#1}{globe}{COL12}{WEB LINK}{#2}}
+
+%=============================================================================
+% 5. PREREQUISITE KNOWLEDGE (CMP-11, STR-07)
+%=============================================================================
+\tcbset{apm prereq/.style={apm base, width=\apmGEOtenwide,
+  left=\apmBOXpreleft, top=\apmBOXprebar,
+  underlay={%
+    \fill[COL16] (frame.north west) rectangle (frame.south east);
+    \fill[COL15] (frame.north west) rectangle
+      ([yshift=-\apmBOXprebar]frame.north east);
+    \node[anchor=base west, inner sep=0bp]
+      at ([xshift=\apmBOXprelabelx, yshift=-\apmBOXprelabelbase]
+        frame.north west)
+      {\apmTYPlabel\frenchspacing PREREQUISITE KNOWLEDGE};}}}
+\newcommand\apm@prehead{%
+  \apm@cell{\apmTYPans Where it comes from}&
+  \apm@cell{\apmTYPans What you should be able to do}&
+  \apm@cell{\apmTYPans Check your skills}\\}
+\newcommand\apm@prerows{}
+\newcommand\apmprereqrow[3]{%
+  \g@addto@macro\apm@prerows{\apm@cell{#1}&\apm@cell{#2}&\apm@cell{#3}\\}}
+% Ô: baseline đầu cách tâm lưới trên 12,84; baseline cuối cách lưới dưới 5,67.
+\newif\ifapm@cellfresh
+\newif\ifapm@qfirst
+\newcommand\apm@cell[1]{%
+  \apmboxreset\fontsize{\apmTYPsizebodyc}{\apmBOXprelead}\selectfont
+  % tabularray đã mở đoạn trong ô trước lệnh này: đặt strut trực tiếp.
+  \global\apm@boxfirstfalse
+  \leavevmode\vrule width0bp
+    height\dimexpr\apmBOXprecellbase-.5\apmSTRsevengrid\relax depth0bp
+  \global\apm@cellfreshtrue \global\apm@qfirstfalse
+  % Nhịp trong ô cố định (căn, mũ không đẩy dòng). Dòng có phân số:
+  % tác giả chừa thêm bằng \apmcellpart[2.8bp]{..}{..}.
+  #1\par
+  % Baseline cuối -> tâm lưới dưới: 5,67. Dòng sâu hơn mức đó (phân số) được
+  % giữ nguyên phần đệm 5,67 BÊN DƯỚI nét chữ.
+  \setlength\apm@closeskip{\dimexpr\apmBOXprecellbottom
+    -.5\apmSTRsevengrid-\prevdepth\relax}%
+  \ifdim\apm@closeskip<0bp
+    \setlength\apm@closeskip{\dimexpr\apmBOXprecellbottom
+      -.5\apmSTRsevengrid\relax}\fi
+  \kern\apm@closeskip \hrule height0pt }
+% Trong cột 3: \apmcellq{1}{Solve:} và \apmcellpart{a}{...} (danh sách thủ công).
+% Đứng đầu ô, \apmcellq nối vào dòng chứa strut thay vì mở đoạn mới.
+\newcommand\apmcellq[2]{%
+  \ifapm@cellfresh \global\apm@cellfreshfalse \else \par\noindent\fi
+  \global\apm@qfirsttrue
+  \hangindent=\apmBOXpreitemhang
+  \makebox[\apmBOXpreitemhang][l]{\apmTYPitem #1}#2}
+\NewDocumentCommand\apmcellpart{O{0bp} m m}{%
+  % Ý đầu cách câu hỏi 16,3; các ý sau 19,2.
+  \par
+  \ifapm@qfirst
+    \global\apm@qfirstfalse
+    \vskip\dimexpr\apmBOXpreitemfirst-\apmBOXprelead\relax
+  \else
+    \vskip\dimexpr\apmBOXpreitempitch-\apmBOXprelead\relax
+  \fi
+  \vskip#1\relax
+  \noindent\hangindent=\dimexpr\apmBOXpreitemhang+\apmBOXpreitemhang\relax
+  \kern\apmBOXpreitemhang
+  \makebox[\apmBOXpreitemhang][l]{\apmTYPitem #2}#3}
+\NewDocumentEnvironment{apmprereq}{}{%
+  \global\let\apm@prerows\apm@prehead\ignorespaces
+}{%
+  \apm@boxbegin
+  \hsize=\apmGEOtenwide \linewidth=\hsize
+  \begin{tcolorbox}[apm prereq]%
+    \apmboxreset
+    \vskip\apmBOXpretop
+    \nointerlineskip
+    \begin{tblr}[expand=\apm@prerows]{
+        colspec={*{3}{Q[l,t,wd=\dimexpr\apmSTRsevencol-\apmSTRsevengrid
+          -2\dimexpr\apmBOXprecolsep\relax\relax]}},
+        colsep=\apmBOXprecolsep, rowsep=0bp, stretch=0,
+        hlines={\apmSTRsevengrid, COL15}, vlines={\apmSTRsevengrid, COL15},
+        cells={bg=COL03}}
+      \apm@prerows
+    \end{tblr}\par
+    \nointerlineskip
+    \kern\apmBOXprebottom \hrule height0pt
+  \end{tcolorbox}\apm@boxend}
+
+%=============================================================================
+% 6. EXPLORE (CMP-12, STR-06, ADR-17)
+%=============================================================================
+\newsavebox\apm@labelbox
+\newcommand\apm@fitlabel[1]{% nhãn co theo chữ, đệm 8,5 mỗi bên
+  \sbox\apm@labelbox{\apmTYPlabel\frenchspacing#1}%
+  \setlength\apm@labelW{\dimexpr\wd\apm@labelbox
+    +2\dimexpr\apmBOXexpinset\relax\relax}}
+\tcbset{apm explore/.style={apm base, width=\apm@boxW,
+  left=\apmSPCnineleft, right=\apmSPCnineright, top=\apmBOXexplabelHa,
+  underlay={\apm@framedunderlay{COL10}{EXPLORE \theapmexplore}},
+  before upper={\apmboxreset\parskip=\apmgap
+    \apm@firstH=\apmBOXfirstbase \global\apm@boxfirsttrue},
+  after upper={\apm@boxclose{\apmBOXlastbase}}}}
+\NewDocumentEnvironment{apmexplore}{O{}}{%
+  \refstepcounter{apmexplore}%
+  \apm@boxbegin\apm@boxkeys{#1}\apm@setwidth
+  \setlength\apm@labelH{\apmBOXexplabelHa}%
+  \apm@fitlabel{EXPLORE \theapmexplore}%
+  \begin{tcolorbox}[apm explore]%
+}{%
+  \end{tcolorbox}\apm@boxend}
+
+% Pill (STR-06): \apmpill[màu, big]{nội dung}; big = cao 24 (một pill).
+\newlength\apm@pillH
+\newlength\apm@pillbase
+\newlength\apm@pillW
+\newlength\apm@pillbottom
+\NewDocumentCommand\apmpill{O{COL10} s m}{%
+  \IfBooleanTF{#2}%
+    {\setlength\apm@pillH{\apmSTRsixheightA}%
+     \setlength\apm@pillbase{\apmBOXpillbaseA}}%
+    {\setlength\apm@pillH{\apmSTRsixheightB}%
+     \setlength\apm@pillbase{\apmBOXpillbaseB}}%
+  \sbox\apm@labelbox{\apmTYPbodyc #3}%
+  % pgfmath không đọc được \dimexpr: tính trước bề rộng và đáy pill.
+  \setlength\apm@pillW{\dimexpr\wd\apm@labelbox+\apmBOXpillpad
+    +\apmBOXpillpad\relax}%
+  \setlength\apm@pillbottom{\dimexpr\apm@pillbase-\apm@pillH\relax}%
+  \begin{tikzpicture}[baseline=0bp]
+    \filldraw[fill=COL03, draw=#1, line width=\apmSTRfiverule,
+        rounded corners=\apmSTRsixradius]
+      (0bp,\apm@pillbase) rectangle (\apm@pillW,\apm@pillbottom);
+    \node[anchor=base west, inner sep=0bp] at (\apmBOXpillpad,0)
+      {\usebox\apm@labelbox};
+  \end{tikzpicture}}
+% \apmpills{\apmpill...\hfill...}: hàng pill ở ĐẦU hộp. Dạng * = pill lớn.
+\NewDocumentCommand\apmpills{s +m}{%
+  \par\global\apm@boxfirstfalse
+  \IfBooleanTF{#1}%
+    {\setlength\apm@firstH{\dimexpr\apmBOXpilltopA+\apmBOXpillbaseA\relax}%
+     \setlength\apm@pillH{\apmSTRsixheightA}%
+     \setlength\apm@pillbase{\apmBOXpillbaseA}}%
+    {\setlength\apm@firstH{\dimexpr\apmBOXpilltopB+\apmBOXpillbaseB\relax}%
+     \setlength\apm@pillH{\apmSTRsixheightB}%
+     \setlength\apm@pillbase{\apmBOXpillbaseB}}%
+  \nointerlineskip
+  \hbox to\linewidth{\vrule width0bp height\apm@firstH depth0bp
+    \kern.5\apmSTRfiverule #2\hfil}%
+  % Baseline dòng sau = đáy pill + 15,45 (độ sâu hộp ngang = phần pill dưới
+  % baseline; prevdepth = 0 nên glue liên dòng chỉ còn leading).
+  \nointerlineskip
+  \vskip\dimexpr\apmBOXpillafter-\apmLEADbodyc\relax
+  \prevdepth=0pt }
+
+% Lời giải "viết tay" (Explore 1.1): \apmhandrow{mô tả}{vế trái}{vế phải}.
+% Cột dấu "=" cách mép ngoài trái hộp 264,9.
+\newcommand\apmhandrow[3]{%
+  \par
+  \edef\apm@pd{\the\prevdepth}%
+  \nointerlineskip
+  \ifapm@inrows
+    \vskip\dimexpr\apmBOXhandpitch-\apm@pd-\apmBOXhandstrut\relax
+  \else
+    \vskip\dimexpr\apmBOXhandfirst-\apm@pd-\apmBOXhandstrut\relax
+  \fi
+  \hbox to\linewidth{\apmTYPhand\m@th
+    \vrule width0bp height\apmBOXhandstrut depth\apmBOXhanddepth
+    \rlap{\kern\dimexpr\apmBOXhanddesc-\apmSPCnineleft\relax #1}%
+    \kern\dimexpr\apmBOXhandeq-\apmSPCnineleft\relax
+    \llap{$#2$}%
+    $\mathsurround=0pt {}#3$\hss}%
+  \global\apm@inrowstrue}
+
+%=============================================================================
+% 7. WORKED EXAMPLE (CMP-13, STR-09, STR-10)
+%=============================================================================
+\tcbset{apm worked/.style={apm base, width=\apm@boxW,
+  left=\apmSPCnineleft, right=\apmSPCnineright, top=\apmBOXwelabelH,
+  underlay={\apm@framedunderlay{COL07}{WORKED EXAMPLE \theapmworked}},
+  before upper={\apmboxreset\parskip=\apmgap
+    \apm@firstH=\apmBOXfirstbase \global\apm@boxfirsttrue},
+  after upper={\apm@boxclose{\apmBOXlastbase}}}}
+\NewDocumentEnvironment{apmworked}{O{}}{%
+  \refstepcounter{apmworked}%
+  \apm@boxbegin\apm@boxkeys{#1}\apm@setwidth
+  \setlength\apm@labelH{\apmBOXwelabelH}%
+  \setlength\apm@labelW{\apmBOXwelabelW}%
+  \begin{tcolorbox}[apm worked]%
+}{%
+  \end{tcolorbox}\apm@boxend}
+
+% "Answer" (TYP-ANS)
+% \apmanswer[thêm]: cộng thêm vào khoảng 24,8 (vd. sau dòng đề có phân số).
+\NewDocumentCommand\apmanswer{O{0bp}}{%
+  \par\vskip\dimexpr\apmBOXanswerbase-\apmLEADbodyc-\parskip+#1\relax
+  {\apmTYPans Answer\par}}
+
+% Đoạn lời dẫn trong lời giải (TYP-SOL, COL-08).
+\newenvironment{apmsoltext}{\par\apmTYPsol}{\par}
+
+% Hình ở góc phải trên hộp (WE 1.4): đặt trước nội dung đầu tiên.
+\newcommand\apmboxfigure[1]{%
+  \par\nointerlineskip
+  \vbox to0bp{\kern\dimexpr\apmBOXfigtop-\apmBOXpathdrop\relax
+    \hbox to\linewidth{\hfill #1%
+      \kern\dimexpr\apmBOXfigright-\apmSPCnineright\relax}\vss}%
+  \nointerlineskip}
+
+% --- Chấm dẫn (STR-10, ADR-17): chấm tròn 2,9, bước 6,05, 6 chấm đầu mờ dần ---
+\newcount\apm@dotn
+\newcount\apm@doti
+\@for\apm@s:=1,2,3,4,5,6\do{%
+  \expandafter\newsavebox\csname apm@dot@\apm@s\endcsname}
+\newsavebox\apm@dotfull
+\newif\ifapm@dotsready
+\newcommand\apm@onedot[2]{% hộp, phần trăm màu
+  \global\sbox#1{\tikz[baseline=0bp]\fill[COL09!#2]
+    (0,\apmSTRtenrise) circle[radius=.5\apmSTRtendot];}}
+\newcommand\apm@makedots{%
+  \ifapm@dotsready\else
+    \@for\apm@s:=1,2,3,4,5,6\do{%
+      \edef\apm@tmp{\fpeval{round(100*(\apmSTRtenfadefrom
+        +(\apmSTRtenfadeto-\apmSTRtenfadefrom)*(\apm@s-1)
+        /(\apmSTRtenfadecount-1)),0)}}%
+      \expandafter\apm@onedot\csname apm@dot@\apm@s\expandafter\endcsname
+        \expandafter{\apm@tmp}}%
+    \apm@onedot\apm@dotfull{100}%
+    \global\apm@dotsreadytrue
+  \fi}
+% \apm@leader{độ dài}: chấm neo về mép PHẢI (chấm cuối chui dưới ô lời bình).
+\newlength\apm@leadlen
+\newcommand\apm@leader[1]{%
+  \apm@makedots
+  \setlength\apm@leadlen{#1}%
+  \ifdim\apm@leadlen>\apmSTRtendot
+    \apm@dotn=\numexpr(\dimexpr\apm@leadlen-\apmSTRtendot\relax
+      -\dimexpr.5\apmSTRtenstep\relax)/\dimexpr\apmSTRtenstep\relax+1\relax
+    \kern\dimexpr\apm@leadlen-\apmSTRtendot
+      -\apmSTRtenstep*\numexpr\apm@dotn-1\relax\relax
+    \apm@doti=\z@
+    \loop\ifnum\apm@doti<\apm@dotn
+      \advance\apm@doti\@ne
+      \rlap{%
+        \ifnum\apm@doti>\apmSTRtenfadecount\relax \copy\apm@dotfull
+        \else \expandafter\copy\csname apm@dot@\the\apm@doti\endcsname \fi}%
+      \ifnum\apm@doti<\apm@dotn \kern\apmSTRtenstep
+      \else \kern\apmSTRtendot\fi
+    \repeat
+  \else
+    \kern#1\relax
+  \fi}
+
+% --- Hàng lời giải -------------------------------------------------------------
+\newsavebox\apm@lhs
+\newsavebox\apm@rhs
+\newsavebox\apm@comment
+\newif\ifapm@tallrow
+\newlength\apm@above
+\newlength\apm@below
+\newlength\apm@cabove
+\newlength\apm@cbelow
+\newlength\apm@x
+\newlength\apm@cx
+\newif\ifapm@aligned
+\def\apm@splitrow#1&#2&#3\apm@nil{%
+  \def\apm@rowL{#1}\def\apm@rowR{#2}%
+  \ifx\apm@rowR\@empty \apm@alignedfalse \else \apm@alignedtrue \fi}
+
+% #1 nhãn ý (a, b), #2 toán "vế trái &= vế phải" hoặc không có &, #3 lời bình
+\newcommand\apm@row[3]{%
+  \par
+  % Đoạn văn trong ô lời bình xoá cờ: nhớ trạng thái trước khi dàn ô.
+  \ifapm@inrows \def\apm@wasrow{1}\else \def\apm@wasrow{0}\fi
+  % Hàng tự đặt baseline: strut dòng đầu của hộp không được lọt vào ô lời bình.
+  \global\apm@boxfirstfalse
+  \apm@splitrow#2&&\apm@nil
+  \sbox\apm@lhs{\apmTYPsol\m@th$\mathsurround=0pt \apm@rowL$}%
+  \ifapm@aligned
+    \sbox\apm@rhs{\apmTYPsol\m@th$\mathsurround=0pt {}\apm@rowR$}%
+  \else
+    \sbox\apm@rhs{}%
+  \fi
+  \setlength\apm@above{\apmBOXcommentbase}%
+  \setlength\apm@below{\dimexpr\apmBOXcommentH-\apmBOXcommentbase\relax}%
+  \setlength\apm@cabove{\apm@above}%
+  \setlength\apm@cbelow{\apm@below}%
+  \def\apm@rowC{#3}%
+  \ifx\apm@rowC\@empty\else
+    \setbox\apm@comment\vtop{%
+      % \noindent đứng TRƯỚC lệnh màu để tham chiếu \vtop là baseline dòng đầu.
+      \hsize=\dimexpr\apmBOXcommentW-\apmBOXcommenttext-\apmBOXcommentrpad\relax
+      \linewidth\hsize \parindent=0pt \noindent \apmboxreset\apmTYPcomm
+      % Trong ô, chữ <-> toán chỉ cách một dấu cách (đo mẫu 2,5 bp).
+      \mathsurround=0pt
+      \lineskiplimit=0pt \lineskip=1pt
+      #3\par \xdef\apm@clines{\the\prevgraf}}%
+    \ifnum\apm@clines>3
+      \apm@warn{W10}{Comment is longer than 3 lines (\apm@clines)}%
+    \fi
+    \ifdim\dimexpr\ht\apm@comment+\apmBOXcommentpad\relax>\apm@cabove
+      \setlength\apm@cabove{\dimexpr\ht\apm@comment+\apmBOXcommentpad\relax}%
+    \fi
+    \ifdim\dimexpr\dp\apm@comment+\apmBOXcommentpad\relax>\apm@cbelow
+      \setlength\apm@cbelow{\dimexpr\dp\apm@comment+\apmBOXcommentpad\relax}%
+    \fi
+    % Lời bình một dòng có phân số: ô cao 28,8, nới đều trên dưới (CMP-13).
+    % (Phân số chỉ ở phần TOÁN thì ô vẫn 19,84, như WE 1.2 trên mẫu.)
+    \ifnum\apm@clines=1 \ifdim\dimexpr\ht\apm@comment+\dp\apm@comment\relax
+      >\apmBOXcommenttall \apm@tallrowtrue \else \apm@tallrowfalse \fi
+    \else \apm@tallrowfalse \fi
+    \ifapm@tallrow
+      \setlength\apm@x{\dimexpr\apmBOXcommentfracH-\apm@cabove-\apm@cbelow\relax}%
+      \ifdim\apm@x>0pt
+        \addtolength\apm@cabove{.5\apm@x}%
+        \addtolength\apm@cbelow{.5\apm@x}%
+      \fi
+    \fi
+  \fi
+  \setlength\apm@above{\apm@cabove}%
+  \setlength\apm@below{\apm@cbelow}%
+  \@for\apm@s:=\apm@lhs,\apm@rhs\do{%
+    \ifdim\ht\apm@s>\apm@above \setlength\apm@above{\ht\apm@s}\fi
+    \ifdim\dp\apm@s>\apm@below \setlength\apm@below{\dp\apm@s}\fi}%
+  % Nhịp dọc: giữa hai hàng 26,0 - 19,84; sau văn bản baseline cách 21,1.
+  % (đọc \prevdepth TRƯỚC \nointerlineskip, lệnh này đặt nó thành -1000pt)
+  \edef\apm@pd{\the\prevdepth}%
+  \nointerlineskip
+  \if1\apm@wasrow
+    \vskip\dimexpr\apmBOXrowpitch-\apmBOXcommentH\relax
+  \else
+    \ifdim\apm@pd>-1000pt
+      \setlength\apm@x{\dimexpr\apmBOXrowfirst-\apm@pd-\apm@above\relax}%
+      \ifdim\apm@x<\apmBOXrowmingap \setlength\apm@x{\apmBOXrowmingap}\fi
+      \vskip\apm@x
+    \else
+      \vskip\dimexpr\apm@firstH-\apm@above\relax
+      \global\apm@boxfirstfalse
+    \fi
+  \fi
+  \ifdim\apm@solskip=0pt \else \vskip\apm@solskip \global\apm@solskip=0pt \fi
+  % Vị trí ngang tính từ mép trái vùng nội dung.
+  \ifapm@aligned
+    \setlength\apm@x{\dimexpr\apm@eqx-\wd\apm@lhs\relax}%
+  \else
+    \setlength\apm@x{0bp}%
+  \fi
+  \setlength\apm@cx{\dimexpr\linewidth-\apmBOXcommentW\relax}%
+  \hbox to\linewidth{%
+    \vrule width0bp height\apm@above depth\apm@below
+    \rlap{\kern\dimexpr\apmBOXsollabel-\apmSPCnineleft\relax
+      {\apmTYPitem\color{COL08}#1}}%
+    \kern\apm@x \copy\apm@lhs \copy\apm@rhs
+    \ifx\apm@rowC\@empty\else
+      \setlength\apm@x{\dimexpr\apm@x+\wd\apm@lhs+\wd\apm@rhs
+        +\apmSTRtengapmin\relax}%
+      \kern\apmSTRtengapmin
+      \rlap{\apm@leader{\dimexpr\apm@cx+\apmSTRtenunder-\apm@x\relax}}%
+      \kern\dimexpr\apm@cx-\apm@x\relax
+      \rlap{{\color{COL09}\vrule width\apmBOXcommentW
+        height\apm@cabove depth\apm@cbelow}}%
+      \rlap{\kern\apmBOXcommenttext\copy\apm@comment}%
+    \fi
+    \hss}%
+  \prevdepth=\apm@below
+  \global\apm@inrowstrue}
+% --- Chỉnh tay (mặc định không đổi gì) ----------------------------------------
+% Bản mẫu dàn tay khoảng quanh phân số không theo quy tắc cố định.
+% \apmsolskip{d}: thêm d trước hàng lời giải kế tiếp (d âm để kéo lên).
+\newdimen\apm@solskip
+\newcommand\apmsolskip[1]{\global\apm@solskip=#1\relax}
+% \apmfirstbase{d}: baseline dòng ĐẦU hộp cách đáy nhãn d (mặc định 19,0).
+\newcommand\apmfirstbase[1]{\setlength\apm@firstH{#1}}
+
+\newcommand\apm@seteqx{%
+  \setlength\apm@eqx{\dimexpr\csname apm@eqat_dim\endcsname
+    -\apmSPCnineleft\relax}}
+\NewDocumentCommand\apmsolrow{O{} m +m}{\apm@seteqx\apm@row{#1}{#2}{#3}}
+\NewDocumentCommand\apmsolline{O{} m}{\apm@seteqx\apm@row{#1}{#2}{}}
+
+% Nhãn phương trình (COL-17) nối bằng nét đứt STR-09, dùng trong toán/chữ.
+\DeclareRobustCommand\apmeqnum[1]{{\color{COL17}(#1)}}
+\NewDocumentCommand\apmeqlabel{O{\apmBOXeqdash} m}{%
+  \ifmmode\expandafter\text\else\expandafter\mbox\fi{%
+    \tikz[baseline=0bp]\draw[COL08, line width=\apmSTRninerule,
+      dash pattern=on \apmSTRnineon off \apmSTRnineoff]
+      (0,\apmSTRtenrise) -- (#1,\apmSTRtenrise);%
+    \kern\apmBOXeqgap\apmeqnum{#2}}}
+\endinput

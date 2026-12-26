@@ -1,0 +1,288 @@
+% ibp-boxes.sty -- CMP-28 (Worked example), CMP-29 (cau hoi), CMP-30 (ToK),
+% CMP-31 (hop chuyen de), CMP-32 (dai nhan). Moi kich thuoc "px" do tren anh goc.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-boxes}[2026-11-28 v0.1 IB Physics: content boxes]
+\RequirePackage{ibp-core}
+\RequirePackage{ibp-colors}
+\RequirePackage{ibp-fonts}
+\RequirePackage{ibp-geometry}
+\RequirePackage{ibp-spacing}
+\RequirePackage{ibp-lists}
+\RequirePackage{ibp-margin}
+\RequirePackage{enumitem}
+\RequirePackage[most]{tcolorbox}
+
+% ---------------- khoang ngoai (VR-34, VR-36, VR-36b) ----------------
+% truoc: dinh hop cach baseline dong truoc #1 px
+% sau  : baseline dong sau cach day hop #2 px
+\newskip\ib@postskip
+\newcommand*\ib@boxgap{32}     % VR-36b: hai hop lien nhau (1 mau)
+\newcommand\ib@boxpre[1]{%
+  \par
+  \ifdim\lastskip=\ib@postskip \ifdim\ib@postskip>\z@
+      \vskip-\lastskip \vskip\ibpx{\ib@boxgap}%
+  \else \ib@boxpreplain{#1}\fi
+  \else \ib@boxpreplain{#1}\fi}
+\newcommand\ib@prevgap[1]{%
+  \ifdim\prevdepth>-1000pt \vskip\dimexpr\ibpx{#1}-\prevdepth\relax \fi}
+% \pagegoal van = \maxdimen khi dang dung mot vbox tren trang trong, nen phai
+% xet \ifinner TRUOC
+\newcommand\ib@boxpreplain[1]{%
+  \ifinner \expandafter\@firstoftwo
+  \else
+    \ifdim\pagegoal=\maxdimen \expandafter\expandafter\expandafter\@secondoftwo
+    \else \expandafter\expandafter\expandafter\@firstoftwo \fi
+  \fi
+  {\ib@prevgap{#1}}%
+  % hop dau trang: dinh hop o y=181 px nhu ban goc, khong phai dinh vung chu
+  {\hbox{}\nobreak\kern\ibpx{-19}}}
+\newcommand\ib@boxpost[1]{%
+  \par\prevdepth=\z@
+  \global\ib@postskip=\dimexpr\ibpx{#1}-\ibLead\relax
+  \vskip\ib@postskip
+  \ibNoIndentNext}
+
+% ---------------- trong hop ----------------
+% leading hop: 25.94 px do duoc = 10.12bp (dac ta 10)
+\newlength\ibBoxLead \setlength\ibBoxLead{\ibbp{\ibBoxLeadValue}}
+\newlength\ibBoxPar  \setlength\ibBoxPar {\ibbp{5.8}}   % VR-39: 40.7 px - 25.9
+\newdimen\ib@pd@box
+% mo dau: dong dau cach mep tren noi dung #1 px, leading #2
+% (\ib@boxtopkern giu lai de cong thuc dau hop biet minh o dau hop)
+\newdimen\ib@boxtopkern \ib@boxtopkern=-\maxdimen
+\newcommand\ib@boxbegin[2]{%
+  \parindent\z@ \raggedright
+  \hyphenpenalty\@M \exhyphenpenalty\@M
+  \parskip\z@
+  \global\ib@boxtopkern=\dimexpr\ibpx{#1}-#2\relax
+  % hbox rong dau hop giu luon moc ngang cho vat the le (xem ibp-margin);
+  % hop nao co mep noi dung khac L thi khai bao lai \ib@boxorigin SAU lenh nay
+  \def\ib@boxorigin{0pt}%
+  \ib@boxmarkbox\nobreak\kern\ib@boxtopkern}
+% ket thuc: mep duoi cach baseline cuoi #1 px
+\newcommand\ib@boxend[1]{%
+  \par
+  \ifdim\prevdepth>-1000pt \kern-\prevdepth \fi
+  \kern\ibpx{#1}}
+% khoang de baseline ke tiep cach baseline vua xong dung #1 px (leading #2)
+\newcommand\ib@step[2]{\par\vskip\dimexpr\ibpx{#1}-#2-\parskip\relax}
+
+\tcbset{ibbox/.style={enhanced, sharp corners, boxsep=0pt, boxrule=0pt,
+  left=0pt, right=0pt, top=0pt, bottom=0pt, frame hidden, colback=#1,
+  parbox=false, grow to left by=0pt}}
+% breakable trong che do doc ben trong (vbox, minipage) chen them 1pt o dinh
+% nen chi bat khi hop nam truc tiep tren trang
+\tcbset{ibbreak/.code={\ifinner\else\tcbset{breakable}\fi}}
+\tcbset{ibouter/.style 2 args={before={\ib@boxpre{#1}\nointerlineskip\noindent},
+  after={\ib@boxpost{#2}}}}
+
+% ---------------- danh sach cau hoi ----------------
+\def\ibqcolor{ibCyan}
+\newlist{ibqlist}{enumerate}{1}
+\newdimen\ib@qnumw
+\setlist[ibqlist]{label={\textcolor{ibCyan}{\bfseries\arabic*}}, ref=\arabic*, align=right,
+  leftmargin=\ibpx{42}, labelwidth=\ib@qnumw,
+  labelsep=\dimexpr\ibpx{33}-\ib@qnumw\relax, itemindent=0pt,
+  itemsep=\ibBoxPar, parsep=0pt, topsep=0pt, partopsep=0pt, rightmargin=\ibpx{9},
+  before={\setcounter{ibqlisti}{\value{ibq}}\raggedright},
+  after={\setcounter{ibq}{\value{ibqlisti}}}}
+% leftskip bi danh sach xoa, nen le nen cua WE / loi giai dua qua \ib@partbase
+\newdimen\ib@partbase
+% doan phia tren phai ket thuc TRUOC khi xoa le, neu khong no mat le
+\newcommand\ib@partsbefore{\par\ib@partbase=0pt \leftskip=0pt \rightskip=0pt plus 1fil\relax}
+\newlist{ibparts}{enumerate}{2}
+\setlist[ibparts,1]{label={\textcolor{\ibqcolor}{\bfseries\alph*}}, ref=\alph*, align=left,
+  leftmargin=\dimexpr\ib@partbase+\ibpx{21}\relax, labelwidth=\ibpx{21}, labelsep=0pt,
+  itemsep=0pt, parsep=0pt, topsep=0pt, partopsep=0pt,
+  before={\ib@partsbefore}}
+\setlist[ibparts,2]{label={\textcolor{\ibqcolor}{\bfseries\roman*}}, ref=\roman*, align=left,
+  leftmargin=\ibpx{21}, labelwidth=\ibpx{21}, labelsep=0pt, itemsep=0pt,
+  parsep=0pt, topsep=0pt, partopsep=0pt,
+  before={\rightskip=0pt plus 1fil}}
+
+\newcounter{ibq}[chapter]        \renewcommand\theibq{\arabic{ibq}}
+\newcounter{ibexample}[chapter]  \renewcommand\theibexample{\arabic{ibexample}}
+
+% so cuoi cung cua moi hop duoc ghi vao .aux de luot sau biet be rong nhan
+\newcount\ib@qserial
+\newcommand\ib@qboxlast[2]{\expandafter\gdef\csname ib@qlast@#1\endcsname{#2}}
+\AtBeginDocument{\immediate\write\@auxout{\string\providecommand\string\ib@qboxlast[2]{}}}
+\newcommand\ib@setqnumw{%
+  \global\advance\ib@qserial\@ne
+  \ifcsname ib@qlast@\the\ib@qserial\endcsname
+    \count@=\csname ib@qlast@\the\ib@qserial\endcsname\relax
+  \else \count@=\value{ibq}\advance\count@\@ne \fi
+  \settowidth\ib@qnumw{\ib@numfont\ifnum\count@>99 000\else\ifnum\count@>9 00\else 0\fi\fi}}
+\def\ib@numfont{\ibType{BOX}\bfseries}
+\newcommand\ib@writeqlast{%
+  \protected@write\@auxout{}{\string\ib@qboxlast{\the\ib@qserial}{\theibq}}}
+
+% ================= CMP-29: hop cau hoi tu danh gia =================
+% \begin{ibQuestions}[cau dan] \item ... \end{ibQuestions}
+\newtcolorbox{ib@qbox}{ibbox=ibQFill, ibbreak, ibouter={40}{52},
+  % GEO-12: rule 0.5bp chi o tren va duoi
+  borderline north={\ibbp{0.5}}{0pt}{ibQRule},
+  borderline south={\ibbp{0.5}}{0pt}{ibQRule},
+  % phan sau khi ngat trang [HYPOTHESIS, WL-32]
+  pad at break*=\ibpx{12}}
+\NewDocumentEnvironment{ibQuestions}{+o}
+  {\ib@setqnumw\begin{ib@qbox}%
+   \ibType{BOX}\ib@boxbegin{29}{\ibBoxLead}%
+   \def\ibqcolor{ibCyan}\def\ibCaptionColor{ibCyan}%
+   \IfValueT{#1}{{\leftskip\ibpx{9}\noindent#1\par}\vskip\ibBoxPar}%
+   \begin{ibqlist}}
+  {\end{ibqlist}\ib@writeqlast\ib@boxend{15}\end{ib@qbox}}
+
+% ================= CMP-28: Worked example =================
+\newcommand*\ib@werule{2.564}   % GEO-11: 1bp = 2.564 px
+\newtcolorbox{ib@webox}[1]{enhanced, sharp corners, boxsep=0pt,
+  boxrule=\ibbp{1}, colframe=ibWE, colback=white, parbox=false,
+  left=0pt, right=0pt, top=0pt, bottom=0pt, ibouter={40}{52}, #1,
+  overlay unbroken and first={%
+    \fill[ibWE] (frame.north west) rectangle ++(\ibpx{222},-\ibpx{40});
+    \node[anchor=base west, inner sep=0pt]
+      at ([xshift=\ibpx{9},yshift=-\ibpx{28}]frame.north west)
+      {\ibType{WE-LABEL}Worked example};}}
+\newif\ifib@wesol
+\NewDocumentEnvironment{ibExample}{O{}}
+  {\global\ib@wesolfalse
+   \begin{ib@webox}{#1}%
+   \ibType{BOX}\ib@boxbegin{76-\ib@werule}{\ibBoxLead}%
+   \def\ibqcolor{ibWE}\def\ibCaptionColor{ibWE}%
+   \def\ib@boxorigin{\ibpx{\ib@werule}}%
+   \refstepcounter{ibexample}%
+   % so dam tai L+9, chu tai L+42, dong noi treo
+   \leftskip=\ibpx{42-\ib@werule}\rightskip=\ibpx{9} plus 1fil
+   \ib@partbase=\leftskip
+   \noindent\llap{\makebox[\ibpx{33}][l]{\textcolor{ibWE}{\bfseries\theibexample}}}%
+   \ignorespaces}
+  {\ifib@wesol
+     \par\kern\ibpx{17-\ib@werule}%
+   \else
+     \ib@boxend{16}%
+   \fi
+   \end{ib@webox}}
+% panel loi giai: dinh cach baseline de cuoi 25 px; x tu L+17 toi R-17
+% [#1] = be rong panel (px); mac dinh phu het khung
+\newtcolorbox{ib@solbox}[1]{ibbox=ibWEFill, before={}, after={}, width=#1}
+\NewDocumentEnvironment{ibSolution}{o}
+  {\par
+   \ifdim\prevdepth>-1000pt \vskip\dimexpr\ibpx{25}-\prevdepth\relax\fi
+   \nointerlineskip
+   \leftskip=0pt \rightskip=0pt
+   \noindent\hskip\ibpx{17-\ib@werule}%
+   \IfValueTF{#1}{\edef\ib@solw{\the\dimexpr\ibpx{#1}\relax}}%
+     {\edef\ib@solw{\the\dimexpr\ibTextW-\ibpx{34}\relax}}%
+   \expandafter\ib@solstart\expandafter{\ib@solw}}
+  {\ib@boxend{15}\end{ib@solbox}\par\prevdepth=\z@\global\ib@wesoltrue}
+\newcommand\ib@solstart[1]{%
+   \begin{ib@solbox}{#1}%
+   \ibType{BOX}\ib@boxbegin{30.5}{\ibBoxLead}%
+   \def\ib@boxorigin{\ibpx{17}}%
+   \parskip=\ibBoxPar
+   \leftskip=\ibpx{26} \rightskip=\ibpx{9} plus 1fil
+   \ib@partbase=\leftskip \ignorespaces}
+% cong thuc/dong thut them trong de hoac loi giai
+% do thut dong cong thuc: 38-40 px (p6, p116)
+\newcommand\ibBoxIndent{\hspace*{\ibpx{39}}}
+
+% ================= CMP-30: ToK Link =================
+% \begin{ibToK}[wide]{chu de} \ibToKLead{dan de} than \end{ibToK}
+\newif\ifib@tokwide
+\newtcolorbox{ib@tokbox}[1]{ibbox=ibToKFill, ibouter={40}{52}, #1,
+  left=\ibpx{15}, right=\ibpx{15}}
+\newcommand\ibToKLead[1]{%
+  \ib@step{29.5}{\ibBoxLead}%
+  \ifib@tokwide
+    \begin{multicols}{2}\columnsep=\ibpx{32}%
+    \parskip=\ibBoxPar \ibType{BOX}\raggedright
+    \global\ib@tokcolstrue
+  \fi
+  {\ibType{BOX-IT}\noindent#1\par}%
+  % lead -> than: 34.5 px do duoc = leading + 3.4bp (thay cho parskip)
+  \vskip\dimexpr\ibbp{3.4}-\parskip\relax}
+\newif\ifib@tokcols
+\NewDocumentEnvironment{ibToK}{O{} m}
+  {\global\ib@tokcolsfalse
+   \def\ib@tokopt{#1}\def\ib@wide{wide}%
+   \ifx\ib@tokopt\ib@wide
+     \ib@tokwidetrue
+     \def\ib@tokgrow{grow to left by=\ibTextOff}%
+   \else
+     \ib@tokwidefalse\def\ib@tokgrow{}%
+   \fi
+   \expandafter\ib@tokstart\expandafter{\ib@tokgrow}{#2}}
+  {\par
+   \ifib@tokcols\end{multicols}\kern-\ibpx{2}\fi
+   \ib@boxend{15.5}\end{ib@tokbox}}
+\newcommand\ib@tokstart[2]{%
+  \begin{ib@tokbox}{#1}%
+  \ib@boxbegin{36}{\ibBoxLead}%
+  \edef\ib@boxorigin{\the\dimexpr\ibpx{15}\ifib@tokwide-\ibTextOff\fi\relax}%
+  {\ibType{TOK-TITLE}\baselineskip=\ibBoxLead\noindent ToK Link\strut\par}%
+  \ib@step{33.5}{\ibBoxLead}%
+  {\ibType{TOK-SUB}\noindent#2\par}%
+  \ibType{BOX}\parskip=\ibBoxPar}
+
+% ================= CMP-31: hop chuyen de =================
+% \begin{ibPanel}{nhan, dung \\ de xuong dong}{tieu de} ... \end{ibPanel}
+\newsavebox\ib@plabel
+\newcommand*\ib@plabelh{34}
+\newtcolorbox{ib@panelbox}{ibbox=ibPanelFill, ibbreak, ibouter={40}{52},
+  grow to left by=\ibTextOff, left=\ibTextOff, right=0pt,
+  pad at break*=\ibpx{16},
+  overlay unbroken and first={%
+    \fill[ibPanel] ([xshift=\ibpx{14},yshift=-\ibpx{15}]frame.north west)
+      rectangle ++(\ibpx{218.5},-\ibpx{\ib@plabelh});
+    \node[inner sep=0pt]
+      at ([xshift=\ibpx{123.25},yshift=-\ibpx{15+\ib@plabelh/2}]frame.north west)
+      {\usebox\ib@plabel};}}
+\NewDocumentEnvironment{ibPanel}{m +m}
+  {\sbox\ib@plabel{\ibType{PANEL-LABEL}\begin{tabular}{@{}c@{}}#1\end{tabular}}%
+   % 1 dong: cao 34 px; 2 dong: 60.5 px
+   \ifdim\dimexpr\ht\ib@plabel+\dp\ib@plabel\relax>\ibbp{15}
+     \gdef\ib@plabelh{60.5}\else\gdef\ib@plabelh{34}\fi
+   \begin{ib@panelbox}%
+   \ib@boxbegin{38}{\ibLead}%
+   % KHONG de diem ngat giua tieu de va doan dau. Moi lenh doi mau de lai mot
+   % whatsit; khoang cach dung sau whatsit la diem ngat. Vi vay: \noindent
+   % truoc mau, khoang cach (da gop -\parskip) ngay sau \nobreak, va them
+   % \nobreak sau lenh mau cuoi (truoc \parskip cua doan dau)
+   {\noindent\ibType{PANEL-TITLE}\baselineskip=\ibLead#2\par}%
+   \par\nobreak
+   \vskip\dimexpr\ibpx{38}-\ibLead-\ibbp{5.8}\relax
+   \ibType{BODY}\parskip=\ibbp{5.8}\parindent=0pt
+   \nobreak
+   % chu thich le dat TRUOC doan dau tien phai ha xuong duoi nhan tim
+   \xdef\ib@capextra{\fpeval{max(0,\ib@plabelh-19)}}%
+   \AddToHookNext{para/begin}{\gdef\ib@capextra{0}}}
+  {\ib@boxend{16}\end{ib@panelbox}}
+% cau hoi trong hop chuyen de: dem RIENG tung hop (CMP-31)
+\newlist{ibpanelq}{enumerate}{1}
+\setlist[ibpanelq]{label={\textcolor{ibPanel}{\arabic*}}, ref=\arabic*, align=left,
+  leftmargin=\ibpx{37}, labelwidth=\ibpx{37}, labelsep=0pt, itemsep=\ibbp{5.8},
+  parsep=0pt, topsep=0pt, partopsep=0pt, before=\raggedright}
+\newlist{ibpanelparts}{enumerate}{1}
+\setlist[ibpanelparts]{label={\textcolor{ibPanel}{\alph*}}, ref=\alph*, align=left,
+  leftmargin=\ibpx{37}, labelwidth=\ibpx{37}, labelsep=0pt, itemsep=\ibbp{5.8},
+  parsep=0pt, topsep=0pt, partopsep=0pt, before=\raggedright}
+
+% ================= CMP-32: dai nhan =================
+% \begin{ibBandBox}[eq|def] ... \end{ibBandBox}
+\newtcolorbox{ib@bandbox}[2]{ibbox=ibBand, ibouter={#1}{#2}}
+\NewDocumentEnvironment{ibBandBox}{O{eq}}
+  {\def\ib@bandkind{#1}\def\ib@bdef{def}%
+   \ifx\ib@bandkind\ib@bdef
+     \def\ib@binset{25}\def\ib@bfirst{29.5}\def\ib@blast{11}%
+     \begin{ib@bandbox}{23}{47}%                  VR-34b (1 mau)
+   \else
+     \def\ib@binset{84}\def\ib@bfirst{29.5}\def\ib@blast{10}%
+     \begin{ib@bandbox}{29.5}{53}%                VR-34a
+   \fi
+   % CF-11: thuat ngu tren nen dai dung COL-11
+   \colorlet{ibKey}{ibCyan}%
+   \ibType{BODY}\ib@boxbegin{\ib@bfirst}{\ibLead}%
+   \leftskip=\ibpx{\ib@binset}\rightskip=\ibpx{9} plus 1fil}
+  {\ib@boxend{\ib@blast}\end{ib@bandbox}}
+\newcommand\ibkey[1]{{\ibType{KEYTERM}#1}}
+\endinput

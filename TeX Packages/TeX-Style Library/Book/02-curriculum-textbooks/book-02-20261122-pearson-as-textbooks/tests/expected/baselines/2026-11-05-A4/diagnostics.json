@@ -1,0 +1,26 @@
+{
+  "components": {
+    "warnings": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands"
+    ],
+    "overfull": 0,
+    "underfull": 0,
+    "missing_characters": 0,
+    "undefined_references": false,
+    "rerun_requested": false,
+    "final_pass": 2
+  },
+  "pagination": {
+    "warnings": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands"
+    ],
+    "overfull": 0,
+    "underfull": 0,
+    "missing_characters": 0,
+    "undefined_references": false,
+    "rerun_requested": false,
+    "final_pass": 3
+  }
+}

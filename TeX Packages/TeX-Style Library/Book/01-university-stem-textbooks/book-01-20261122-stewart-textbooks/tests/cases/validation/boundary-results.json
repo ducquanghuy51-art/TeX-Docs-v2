@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "student",
+    "passed": true
+  },
+  {
+    "mode": "teacher",
+    "passed": true
+  },
+  {
+    "mode": "keyonly",
+    "passed": true
+  }
+]

@@ -1,0 +1,31 @@
+\ifdefined\olopts\else\def\olopts{geo=fastgeo}\fi
+\documentclass[12pt,a4paper]{article}
+\usepackage[\olopts]{vnolympiad}
+\begin{document}
+\olympsection{Theme vnolympiad của fastgeo}
+\GeoPoint{id=A,pos={1.5,4.6}}\GeoPoint{id=B,pos={0,0}}\GeoPoint{id=C,pos={6,0}}
+\GeoLine{id=LBC,through={B,C}}
+\GeoSolve{type=project,point=A,onto=LBC,point-out=D}
+\GeoCircumcenterFromPoints{O}{A,B,C}
+\GeoCircle{id=K,through={A,B,C}}
+\GeoMidpoint{M}{B}{C}
+\noindent
+\begin{olympgeofigure}[olympscale=0.7cm]
+  \GeoExportTikZ{A,B,C,D,O,M}
+  \GeoDrawPolygon{A,B,C}
+  \GeoDrawSegment[olympaux]{A,D}
+  \GeoDrawCircle{K}
+  \GeoMarkRightAngle[size=0.22,fill=olFillPoly]{A,D,C}
+  \GeoMarkAngle[radius=0.6,arcs=2]{B,A,C}
+  \GeoMarkEqualSegments[ticks=1]{B,M,M,C}
+  \GeoDrawPoint[size=0.8pt]{A,B,C,D,O,M}
+  \GeoDrawLabel[pos=above,text=$A$]{A}\GeoDrawLabel[pos=below left,text=$B$]{B}\GeoDrawLabel[pos=below right,text=$C$]{C}
+  \GeoDrawLabel[pos=below,text=$D$]{D}\GeoDrawLabel[pos=right,text=$O$]{O}\GeoDrawLabel[pos=below,text=$M$]{M}
+\end{olympgeofigure}
+\hfill
+\begin{olympgeofigure}[olympscale=0.7cm]
+  \GeoExportTikZ{A,B,C,O}
+  \GeoDrawPolygon{A,B,C}\GeoDrawPoint{A,B,C,O}
+  \GeoAutoLabel{A,B,C,O}
+\end{olympgeofigure}
+\end{document}

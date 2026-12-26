@@ -1,0 +1,1823 @@
+{
+ "decisions": {
+  "_note": "Người dùng quyết định ngày 2026-11-28.",
+  "adr_approved": {
+   "ADR-03": "đã duyệt",
+   "ADR-05": "phương án mặc định",
+   "ADR-08": "đã duyệt (số hai chữ số lùi trái)",
+   "ADR-15": "phương án mặc định",
+   "ADR-16": "phương án mặc định",
+   "ADR-26": "phương án mặc định"
+  },
+  "waivers": {
+   "_note": "M1: bỏ qua font, dùng bộ Dax sẵn có. Chỉ miễn ĐÚNG các dòng lỗi dưới đây.",
+   "font": [
+    "Dax-Regular.otf: PostScript 'Dax' != 'Dax-Regular'",
+    "Dax-Medium.otf: PostScript 'DaxMedium' != 'Dax-Medium'",
+    "Dax-Black.otf: PostScript 'DaxBlack' != 'Dax-Black'"
+   ],
+   "oracle": [
+    "Past paper questions: lệch +0.37"
+   ]
+  }
+ },
+ "_note": "Nhập tay từ Blueprint 3A/3B và plan-001 (không sinh từ .sty). Đơn vị: đơn vị PDF (= TeX bp).",
+ "tolerance": {
+  "token": 0.001,
+  "cmyk": 0.0005,
+  "oracle": 0.3,
+  "typ": 0.01,
+  "exact": 0.1,
+  "delta_e": 6.0,
+  "shape": 0.15
+ },
+ "tokens": {
+  "page.w": 637.795,
+  "page.h": 799.37,
+  "bleed": 1.1,
+  "bleed.max": 2.13,
+  "margin.in": 53.86,
+  "margin.out": 48.19,
+  "frame.w": 535.74,
+  "frame.bottom": 731.34,
+  "sidebar.w": 136.06,
+  "sidebar.w.chapter": 136.23,
+  "gap.sb": 14.17,
+  "main.w": 385.52,
+  "main.x.verso": 198.42,
+  "main.x.recto": 204.1,
+  "sidebar.x.verso": 48.19,
+  "sidebar.x.recto": 53.86,
+  "toc.left.off": 75,
+  "toc.col.pitch": 237.64,
+  "toc.col.w": 205,
+  "toc.hang.1": 21.0,
+  "toc.hang.10": 26.0,
+  "toc.hang.sub": 22.0,
+  "toc.gap.chapter": 16.67,
+  "toc.gap.unit": 20.2,
+  "toc.gap.exam": 24.09,
+  "toc.gap.ack.unit": 18.61,
+  "toc.gap.intro.ack": 13.83,
+  "toc.lead.iii": 11,
+  "toc.lead.iv": 12,
+  "footer.rule.y": 758.26,
+  "footer.rule.w": 0.5,
+  "footer.label.x.verso": 79.94,
+  "footer.label.x1.recto": 556.23,
+  "folio.x.verso": 48.19,
+  "folio.x1.recto": 589.61,
+  "footer.label.base.recto": 777.13,
+  "footer.label.base.verso": 777.22,
+  "folio.base.recto": 778.72,
+  "folio.base.verso": 778.11,
+  "runhead.base": 45.91,
+  "base": 12,
+  "parskip.front": 6,
+  "parskip.body": 5.67,
+  "list.pitch": 14.83,
+  "kw.pitch": 13.83,
+  "hint.pitch": 10,
+  "note.pitch": 12,
+  "ex.stem": 18,
+  "ex.row": 12,
+  "ex.q": 23.66,
+  "ex.q.exam": 19,
+  "title.to.text": 17.71,
+  "fm.title.to.text": 26.5,
+  "tab.h": 19.88,
+  "tab.radius": 8.5,
+  "wet.tab.w": 142.58,
+  "we.cell.gap": 3,
+  "we.cell.row.gap": 7.13,
+  "we.pad.left": 11.59,
+  "we.cell.top": 38.9,
+  "we.cell.bottom": 12.25,
+  "learn.w": 132.39,
+  "learn.shadow": 3.68,
+  "kw.w": 136.23,
+  "num.base": 173.5,
+  "title.base1": 175.58,
+  "title.lead": 47,
+  "fig.top": 251.85,
+  "kwbar.y": 199.28,
+  "sum.col2.x": 343.19,
+  "exam.panel.x": 53.86,
+  "exam.panel.y": 78.88,
+  "exam.panel.w": 535.75,
+  "exam.panel.h": 652.46,
+  "exam.qnum.x": 87.9,
+  "rul.unit": 2.0,
+  "rul.note": 0.5,
+  "rul.tip": 1.74,
+  "rul.tbl": 0.5,
+  "rul.we": 0.5,
+  "rul.we.sep": 3.0,
+  "rul.ext": 0.5,
+  "side.anchor": 6.6,
+  "side.gap": 12.7,
+  "rw.bar.h": 11.41,
+  "note.rule.gap": 5.92,
+  "hint.pad.top": 14.85,
+  "hint.pad.bottom": 8.49,
+  "ext.bracket.x": 39.88,
+  "tbl.col.1": 95.4,
+  "tbl.col.2": 192.95,
+  "tbl.col.3": 96.64,
+  "numbox.w": 332.6,
+  "numbox.h": 20.5,
+  "typ.SUP.raise": 2.99
+ },
+ "colors_pct": {
+  "COL01": [
+   0,
+   0,
+   0,
+   100
+  ],
+  "COL02": [
+   43,
+   95,
+   0,
+   0
+  ],
+  "COL03": [
+   56,
+   0,
+   100,
+   27
+  ],
+  "COL04": [
+   0,
+   95,
+   100,
+   29
+  ],
+  "COL05": [
+   67,
+   41,
+   0,
+   0
+  ],
+  "COL06": [
+   0,
+   74,
+   100,
+   0
+  ],
+  "COL07": [
+   75,
+   0,
+   60,
+   55
+  ],
+  "COL08": [
+   100,
+   0,
+   45,
+   32
+  ],
+  "COL09": [
+   69,
+   100,
+   0,
+   2
+  ],
+  "COL10": [
+   0,
+   47,
+   100,
+   8
+  ],
+  "COL11": [
+   0,
+   100,
+   51,
+   20
+  ],
+  "COL12": [
+   50,
+   31,
+   100,
+   25
+  ],
+  "COL13": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "COL14": [
+   6,
+   100,
+   0,
+   26
+  ],
+  "COL15": [
+   0,
+   3,
+   18.9,
+   0
+  ],
+  "COL16": [
+   100,
+   98,
+   13.7,
+   16.9
+  ],
+  "COL17": [
+   0,
+   41,
+   67,
+   0
+  ],
+  "COL18": [
+   80,
+   0,
+   36,
+   25.6
+  ],
+  "COL19": [
+   29.4,
+   0,
+   16.8,
+   0
+  ],
+  "COL20": [
+   55.2,
+   80,
+   0,
+   1.6
+  ],
+  "COL21": [
+   10.2,
+   16.8,
+   0,
+   0
+  ],
+  "COL22": [
+   0,
+   15,
+   35,
+   0
+  ],
+  "COL23": [
+   0,
+   10,
+   18,
+   0
+  ],
+  "COL24": [
+   0,
+   0,
+   0,
+   20
+  ],
+  "COL25": [
+   100,
+   50,
+   0,
+   0
+  ],
+  "COL26": [
+   3.45,
+   5,
+   0,
+   0.1
+  ],
+  "COL27": [
+   20.1,
+   12.3,
+   0,
+   0
+  ],
+  "COL28": [
+   67,
+   41,
+   0,
+   0
+  ],
+  "COL29": [
+   60,
+   0,
+   27,
+   19.2
+  ],
+  "COL30": [
+   49,
+   0,
+   28,
+   0
+  ],
+  "COL31": [
+   100,
+   50,
+   0,
+   0
+  ],
+  "COL32": [
+   63.4,
+   93.5,
+   0,
+   0
+  ],
+  "COL33": [
+   21.07,
+   0,
+   12.04,
+   0
+  ],
+  "COL34": [
+   21.07,
+   0,
+   12.04,
+   0
+  ],
+  "COL35": [
+   21.07,
+   0,
+   12.04,
+   0
+  ],
+  "COL36": [
+   21.07,
+   0,
+   12.04,
+   0
+  ]
+ },
+ "typ_size_lead": {
+  "TTL": [
+   24,
+   null
+  ],
+  "FRONT": [
+   9,
+   13.83
+  ],
+  "UNIT": [
+   11,
+   null
+  ],
+  "CHAP": [
+   9,
+   11
+  ],
+  "SEC": [
+   9,
+   11
+  ],
+  "BM": [
+   9,
+   16.67
+  ],
+  "BMSUB": [
+   9,
+   12
+  ],
+  "SUP": [
+   5.25,
+   null
+  ],
+  "FOOT": [
+   9,
+   null
+  ],
+  "FOLIO": [
+   11,
+   null
+  ],
+  "BODY": [
+   10,
+   12
+  ],
+  "NOTE": [
+   9,
+   12
+  ],
+  "NOTEL": [
+   8,
+   null
+  ],
+  "HINT": [
+   8.5,
+   10
+  ],
+  "TIPT": [
+   16,
+   null
+  ],
+  "BUL": [
+   18,
+   null
+  ],
+  "RUNIN": [
+   10,
+   12
+  ],
+  "ARW": [
+   9,
+   null
+  ],
+  "NUM": [
+   113,
+   null
+  ],
+  "CHT": [
+   45.36,
+   47
+  ],
+  "KWH": [
+   11,
+   null
+  ],
+  "LRH": [
+   11,
+   13.2
+  ],
+  "KWI": [
+   9,
+   11
+  ],
+  "CAP": [
+   8.5,
+   11
+  ],
+  "KEY": [
+   10,
+   12
+  ],
+  "EXT": [
+   9,
+   null
+  ],
+  "SEC1": [
+   14.5,
+   null
+  ],
+  "SECN": [
+   18,
+   null
+  ],
+  "SEC2": [
+   12.5,
+   null
+  ],
+  "SEC3": [
+   11,
+   null
+  ],
+  "EXH": [
+   13,
+   null
+  ],
+  "QN": [
+   10,
+   null
+  ],
+  "SUB": [
+   10,
+   null
+  ],
+  "WET": [
+   12.5,
+   null
+  ],
+  "WEQ": [
+   9,
+   12
+  ],
+  "WEA": [
+   9,
+   12
+  ],
+  "MATH": [
+   10,
+   null
+  ],
+  "FIG": [
+   9,
+   12
+  ],
+  "SUMH": [
+   11,
+   null
+  ],
+  "SUMB": [
+   10,
+   12
+  ],
+  "QN2": [
+   10,
+   null
+  ],
+  "MARK": [
+   10,
+   null
+  ],
+  "SRC": [
+   8,
+   null
+  ]
+ },
+ "m2": {
+  "geometry": {
+   "page": [
+    637.795,
+    799.37
+   ],
+   "first_base": 78.14,
+   "main_x": {
+    "R": 204.1,
+    "V": 198.42
+   },
+   "foot": {
+    "R": {
+     "folio_base": 778.72,
+     "label_base": 777.13,
+     "folio_x": 589.61,
+     "label_x": 556.23
+    },
+    "V": {
+     "folio_base": 778.11,
+     "label_base": 777.22,
+     "folio_x": 48.19,
+     "label_x": 79.94
+    }
+   },
+   "rule_y": 758.26,
+   "rule_w": 0.5,
+   "rule_x": {
+    "R": [
+     53.86,
+     637.8
+    ],
+    "V": [
+     0,
+     583.94
+    ]
+   },
+   "runhead_base": 45.91,
+   "runhead_x": {
+    "R": 589.6,
+    "V": 48.19
+   },
+   "runhead_title_x": 57.8,
+   "art": {
+    "H1": {
+     "R": [
+      -1.35,
+      -1.1,
+      637.85,
+      136.0
+     ],
+     "V": [
+      0.18,
+      -1.1,
+      639.38,
+      136.0
+     ]
+    },
+    "H2f": {
+     "R": [
+      -1.35,
+      -1.1,
+      637.85,
+      68.9
+     ],
+     "V": [
+      0.18,
+      -1.1,
+      639.38,
+      68.9
+     ]
+    },
+    "H2b": {
+     "R": [
+      -1.26,
+      -2.13,
+      637.94,
+      68.87
+     ],
+     "V": [
+      0.09,
+      -2.13,
+      639.29,
+      68.87
+     ]
+    },
+    "HL": [
+     -0.27,
+     -0.25,
+     17.23,
+     68.85
+    ],
+    "C": {
+     "R": [
+      555.93,
+      757.38,
+      637.93,
+      800.38
+     ],
+     "V": [
+      -0.12,
+      757.38,
+      81.88,
+      800.38
+     ]
+    }
+   }
+  },
+  "pages": [
+   [
+    "iii",
+    "chapter",
+    "COL12",
+    "COL12",
+    "Contents",
+    ""
+   ],
+   [
+    "iv",
+    "front",
+    "COL12",
+    "COL12",
+    "Contents",
+    ""
+   ],
+   [
+    "v",
+    "front",
+    "COL12",
+    "COL12",
+    "Contents",
+    ""
+   ],
+   [
+    "vi",
+    "chapter",
+    "COL12",
+    "COL12",
+    "Introduction",
+    ""
+   ],
+   [
+    "vii",
+    "front",
+    "COL12",
+    "COL12",
+    "Introduction",
+    "Introduction"
+   ],
+   [
+    "viii",
+    "chapter",
+    "COL12",
+    "COL12",
+    "Acknowledgements",
+    ""
+   ],
+   [
+    "1",
+    "chapter",
+    "COL08",
+    "COL02",
+    "Unit 1: Number",
+    ""
+   ],
+   [
+    "2",
+    "chapter",
+    "COL09",
+    "COL02",
+    "Unit 1: Algebra",
+    ""
+   ],
+   [
+    "3",
+    "body",
+    "COL09",
+    "COL02",
+    "Unit 1: Algebra",
+    "2 Making sense of algebra"
+   ],
+   [
+    "4",
+    "body",
+    "COL09",
+    "COL02",
+    "Unit 1: Algebra",
+    "2 Making sense of algebra"
+   ],
+   [
+    "5",
+    "body",
+    "COL08",
+    "COL02",
+    "Unit 1: Number",
+    "1 Reviewing number concepts"
+   ],
+   [
+    "6",
+    "body",
+    "COL08",
+    "COL02",
+    "Unit 1: Number",
+    "1 Reviewing number concepts"
+   ],
+   [
+    "7",
+    "exam",
+    "",
+    "COL02",
+    "Unit 1: Number",
+    "1 Reviewing number concepts"
+   ],
+   [
+    "8",
+    "exam",
+    "",
+    "COL02",
+    "Unit 1: Number",
+    "1 Reviewing number concepts"
+   ],
+   [
+    "9",
+    "chapter",
+    "COL10",
+    "COL02",
+    "Unit 1: Number",
+    ""
+   ],
+   [
+    "10",
+    "body",
+    "COL08",
+    "COL05",
+    "Unit 4: Number",
+    "13 Two-digit chapter"
+   ]
+  ],
+  "tones": {
+   "H1-olive-R": {
+    "page": 1,
+    "points": [
+     [
+      32,
+      14
+     ],
+     [
+      190,
+      20
+     ],
+     [
+      320,
+      14
+     ],
+     [
+      480,
+      105
+     ],
+     [
+      606,
+      14
+     ]
+    ],
+    "rgb": [
+     [
+      207,
+      208,
+      173
+     ],
+     [
+      217,
+      218,
+      189
+     ],
+     [
+      214,
+      215,
+      183
+     ],
+     [
+      246,
+      246,
+      240
+     ],
+     [
+      195,
+      197,
+      152
+     ]
+    ]
+   },
+   "H1-olive-V": {
+    "page": 4,
+    "points": [
+     [
+      32,
+      14
+     ],
+     [
+      190,
+      20
+     ],
+     [
+      320,
+      14
+     ],
+     [
+      480,
+      105
+     ],
+     [
+      606,
+      14
+     ]
+    ],
+    "rgb": [
+     [
+      197,
+      198,
+      155
+     ],
+     [
+      211,
+      212,
+      178
+     ],
+     [
+      203,
+      205,
+      167
+     ],
+     [
+      241,
+      241,
+      231
+     ],
+     [
+      221,
+      221,
+      195
+     ]
+    ]
+   },
+   "H1-teal-R": {
+    "page": 7,
+    "points": [
+     [
+      32,
+      14
+     ],
+     [
+      190,
+      20
+     ],
+     [
+      320,
+      14
+     ],
+     [
+      480,
+      105
+     ],
+     [
+      606,
+      14
+     ]
+    ],
+    "rgb": [
+     [
+      173,
+      214,
+      207
+     ],
+     [
+      191,
+      223,
+      216
+     ],
+     [
+      185,
+      220,
+      213
+     ],
+     [
+      241,
+      248,
+      246
+     ],
+     [
+      152,
+      203,
+      195
+     ]
+    ]
+   },
+   "H1-purple-V": {
+    "page": 8,
+    "points": [
+     [
+      32,
+      14
+     ],
+     [
+      190,
+      20
+     ],
+     [
+      320,
+      14
+     ],
+     [
+      480,
+      105
+     ],
+     [
+      606,
+      14
+     ]
+    ],
+    "rgb": [
+     [
+      192,
+      159,
+      213
+     ],
+     [
+      207,
+      180,
+      222
+     ],
+     [
+      208,
+      184,
+      223
+     ],
+     [
+      243,
+      238,
+      247
+     ],
+     [
+      210,
+      184,
+      224
+     ]
+    ]
+   },
+   "H2-olive-V": {
+    "page": 2,
+    "points": [
+     [
+      32,
+      12
+     ],
+     [
+      190,
+      16
+     ],
+     [
+      320,
+      12
+     ],
+     [
+      320,
+      34
+     ],
+     [
+      606,
+      12
+     ]
+    ],
+    "rgb": [
+     [
+      217,
+      218,
+      189
+     ],
+     [
+      222,
+      222,
+      196
+     ],
+     [
+      224,
+      225,
+      201
+     ],
+     [
+      236,
+      236,
+      222
+     ],
+     [
+      222,
+      222,
+      196
+     ]
+    ]
+   },
+   "H2-olive-R": {
+    "page": 5,
+    "points": [
+     [
+      32,
+      12
+     ],
+     [
+      190,
+      16
+     ],
+     [
+      320,
+      12
+     ],
+     [
+      320,
+      34
+     ],
+     [
+      606,
+      12
+     ]
+    ],
+    "rgb": [
+     [
+      224,
+      223,
+      199
+     ],
+     [
+      229,
+      229,
+      209
+     ],
+     [
+      230,
+      230,
+      211
+     ],
+     [
+      237,
+      237,
+      223
+     ],
+     [
+      218,
+      218,
+      189
+     ]
+    ]
+   },
+   "H2-teal-V": {
+    "page": 12,
+    "points": [
+     [
+      32,
+      12
+     ],
+     [
+      190,
+      16
+     ],
+     [
+      320,
+      12
+     ],
+     [
+      320,
+      34
+     ],
+     [
+      606,
+      12
+     ]
+    ],
+    "rgb": [
+     [
+      189,
+      222,
+      215
+     ],
+     [
+      190,
+      222,
+      215
+     ],
+     [
+      202,
+      229,
+      223
+     ],
+     [
+      218,
+      236,
+      232
+     ],
+     [
+      202,
+      228,
+      222
+     ]
+    ]
+   },
+   "H2-teal-R": {
+    "page": 11,
+    "points": [
+     [
+      32,
+      12
+     ],
+     [
+      190,
+      16
+     ],
+     [
+      320,
+      12
+     ],
+     [
+      320,
+      34
+     ],
+     [
+      606,
+      12
+     ]
+    ],
+    "rgb": [
+     [
+      201,
+      228,
+      221
+     ],
+     [
+      186,
+      220,
+      213
+     ],
+     [
+      202,
+      228,
+      223
+     ],
+     [
+      217,
+      236,
+      231
+     ],
+     [
+      189,
+      222,
+      215
+     ]
+    ]
+   }
+  }
+ },
+ "m3": {
+  "main_left": {
+   "vi": 198.42,
+   "vii": 204.1,
+   "viii": 48.19
+  },
+  "side_gap": 12.7,
+  "frame_bottom": 731.34,
+  "tip_lines": [
+   3,
+   6,
+   10
+  ],
+  "tip_height_base": 37.2,
+  "known_line_mismatch": [
+   "viii@213.39",
+   "viii@225.39"
+  ],
+  "shapes": {
+   "vi": {
+    "rewind-triangle": [
+     48.52,
+     218.69,
+     57.95,
+     230.1
+    ],
+    "ff-triangle": [
+     174.9,
+     278.81,
+     184.32,
+     290.22
+    ],
+    "rewind-rule": [
+     48.52,
+     258.68,
+     184.25,
+     258.68
+    ],
+    "ff-rule": [
+     48.19,
+     355.06,
+     184.26,
+     355.06
+    ],
+    "hint-box": [
+     48.19,
+     623.67,
+     184.25,
+     657.03
+    ]
+   },
+   "vii": {
+    "tip-top": [
+     53.81,
+     70.87,
+     189.9,
+     147.24
+    ],
+    "tip-lower": [
+     57.95,
+     115.3,
+     189.85,
+     168.17
+    ],
+    "tip-dot": [
+     54.04,
+     100.03,
+     64.04,
+     109.98
+    ]
+   }
+  }
+ },
+ "m4": {
+  "_note": "Ngoại lệ = sai lệch vi mô của mẫu mà 3B mục 8 yêu cầu không mô phỏng, trừ width_*: xem _width.",
+  "_width": "width_medium nới vì Dax Regular/Medium đang có là TTF chuyển đổi (Fontographer), thiếu kerning; Bold/Black (OTF) khớp. Siết về 0.3 khi có OTF gốc. iii@439.45: mẫu chỉ có 1 dấu cách sau 'Chapter 8:'.",
+  "y_tolerance": 0.25,
+  "x_exceptions": {
+   "iii@553.68": 0.4,
+   "iii@565.68": 0.4,
+   "iii@582.35": 0.4,
+   "iii@594.35": 0.4,
+   "iii@606.35": 0.4,
+   "iii@618.35": 0.4,
+   "iii@630.34": 0.4,
+   "iii@642.34": 0.4,
+   "iii@654.34": 0.4,
+   "iii@666.34": 0.4,
+   "iii@678.34": 0.4,
+   "iv@79.17": 0.5,
+   "v@*": 0.5
+  },
+  "width_bold": 0.1,
+  "width_medium": 1.3,
+  "width_exceptions": {
+   "iii@439.45": 2.45
+  },
+  "rule_x0_exceptions": {
+   "iii#0": 0.95,
+   "iv#0": 0.5
+  },
+  "geometry": {
+   "x_verso": 122.83,
+   "col_pitch": 237.64
+  }
+ },
+ "m5": {
+  "_note": "22@212.83L: tiêu đề Key words lệch 0.11. kw13_bottom theo 3A GEO-09. headings = [trang, baseline tiêu đề, baseline dòng kế]; khoảng trước mặc định 36.4/28.",
+  "x_exceptions": {
+   "22@212.83L": 0.15
+  },
+  "shape_exceptions": {},
+  "kw13_bottom": 411.2,
+  "shadow": {
+   "edge": [
+    575.53,
+    567.9
+   ],
+   "gray": [
+    122,
+    122,
+    125,
+    132,
+    142,
+    157,
+    177,
+    197,
+    215,
+    230,
+    241,
+    253,
+    255,
+    255
+   ],
+   "tolerance": 12
+  },
+  "headings": [
+   [
+    5,
+    85.19,
+    102.9
+   ],
+   [
+    5,
+    142.9,
+    160.57
+   ],
+   [
+    5,
+    207.57,
+    222.4
+   ],
+   [
+    5,
+    270.8,
+    288.51
+   ],
+   [
+    5,
+    328.51,
+    346.18
+   ],
+   [
+    6,
+    79.35,
+    97.02
+   ],
+   [
+    6,
+    145.42,
+    163.13
+   ]
+  ],
+  "section_numbers": [
+   [
+    5,
+    86.19,
+    184.2
+   ],
+   [
+    5,
+    271.8,
+    184.2
+   ],
+   [
+    6,
+    146.42,
+    189.9
+   ]
+  ],
+  "shapes": {
+   "1": {
+    "kw-tab": [
+     53.95,
+     199.28,
+     190.18,
+     219.16
+    ],
+    "kw-body": [
+     53.86,
+     219.12,
+     190.09,
+     397.51
+    ],
+    "learn-shadow": [
+     57.54,
+     413.91,
+     189.93,
+     662.5
+    ],
+    "figure": [
+     284.19,
+     251.85,
+     509.52,
+     589.81
+    ]
+   },
+   "22": {
+    "kw-tab": [
+     48.19,
+     199.28,
+     184.42,
+     219.16
+    ],
+    "kw-body": [
+     48.19,
+     219.12,
+     184.42,
+     411.14
+    ],
+    "learn-shadow": [
+     51.87,
+     433.25,
+     184.26,
+     720.7
+    ],
+    "ext-band": [
+     54.4,
+     698.21,
+     174.49,
+     713.71
+    ],
+    "ext-bracket-top": [
+     34.78,
+     677.87,
+     45.41,
+     697.95
+    ],
+    "ext-bracket-bottom": [
+     34.78,
+     713.95,
+     45.41,
+     734.05
+    ],
+    "figure": [
+     199.87,
+     251.84,
+     575.53,
+     567.9
+    ]
+   }
+  }
+ },
+ "m6": {
+  "_note": "Khoá ngoại lệ = folio@baseline@x. Mỗi mục phải CÒN lệch, nếu đã khớp audit báo để xoá.",
+  "line_exceptions": {
+   "2@572.05@475": "Đoạn đứng sau phân số: mẫu giãn tay, bề rộng mỗi phân số khác nhau (tới 0.7)",
+   "2@572.05@403": "Đoạn đứng sau phân số: mẫu giãn tay, bề rộng mỗi phân số khác nhau (tới 0.7)",
+   "2@413.55@360": "Đoạn đứng sau phân số: mẫu giãn tay, bề rộng mỗi phân số khác nhau (tới 0.7)",
+   "2@196.57@124": "Nhãn FAST FORWARD: Dax Medium bản TTF rộng hơn mẫu ~0.7",
+   "2@427.45@124": "Nhãn FAST FORWARD: Dax Medium bản TTF rộng hơn mẫu ~0.7",
+   "4@684.56@124": "Nhãn FAST FORWARD: Dax Medium bản TTF rộng hơn mẫu ~0.7",
+   "5@597.89@129": "Nhãn FAST FORWARD: Dax Medium bản TTF rộng hơn mẫu ~0.7",
+   "4@106.36@192": "một đoạn trong đề bài lệch 0.18",
+   "4@198.77@193": "dấu chấm rời do cách trích chữ từ PDF mẫu",
+   "4@549.23@58": "mẫu trích ra 'Workedexampple' (K-9, lỗi trích xuất)",
+   "5@251.11@252": "Chữ ngay sau chỉ số dưới trong ô ví dụ lệch 0.2-0.5",
+   "5@321.38@252": "Chữ ngay sau chỉ số dưới trong ô ví dụ lệch 0.2-0.5",
+   "5@367.65@255": "Chữ ngay sau chỉ số dưới trong ô ví dụ lệch 0.2-0.5"
+  },
+  "shape_exceptions": {
+   "5@54,206": 1.4
+  },
+  "shadow": {
+   "edge": [
+    583.94,
+    227.27
+   ],
+   "gray": [
+    162,
+    168,
+    176,
+    187,
+    204,
+    217,
+    228,
+    238,
+    245,
+    251
+   ],
+   "tolerance": 14
+  }
+ },
+ "m7": {
+  "_note": "p.20/p.21 không có ngoại lệ đoạn chữ. shadow: kênh G ở 72 dpi, từ mép bảng ra ngoài",
+  "panel": [
+   53.86,
+   78.88,
+   589.61,
+   731.34
+  ],
+  "fraction_rules": [
+   [
+    121.89,
+    676.12,
+    172.48
+   ],
+   [
+    210.27,
+    676.07,
+    261.18
+   ]
+  ],
+  "shadow": {
+   "right": [
+    116,
+    127,
+    140,
+    155,
+    169,
+    183,
+    195,
+    206,
+    215,
+    222,
+    228,
+    235
+   ],
+   "bottom": [
+    154,
+    121,
+    133,
+    146,
+    161,
+    176,
+    187,
+    197,
+    208,
+    216,
+    223,
+    229
+   ],
+   "tolerance": 14
+  }
+ },
+ "m8": {
+  "_note": "Khoá = folio@baseline@x; mỗi mục phải CÒN lệch.",
+  "line_exceptions": {
+   "3@513.69@380": "Dòng có dấu căn: mẫu đặt thấp hơn hàng 1.0",
+   "3@382.60@59": "Ký hiệu 'vì vậy' được vẽ vector, không có trong lớp chữ",
+   "6@270.08@124": "Nhãn FAST FORWARD: Dax Medium bản TTF rộng hơn mẫu ~0.7",
+   "9@169.24@129": "Nhãn FAST FORWARD: Dax Medium bản TTF rộng hơn mẫu ~0.7"
+  }
+ },
+ "m9": {
+  "_note": "Đợt 2 (p.10, 12, 16). Khoá = folio@baseline@x; mỗi mục phải CÒN lệch.",
+  "line_exceptions": {
+   "10@667.66@364": "Chữ sát dấu căn lệch dưới 0.5 (dấu căn vẽ lại bằng vector)",
+   "10@667.66@490": "Chữ sát dấu căn lệch dưới 0.5 (dấu căn vẽ lại bằng vector)",
+   "10@320.01@109": "Tiêu đề Exercise cạnh hộp số: baseline lệch 0.16",
+   "10@604.69@63": "Nhãn FAST FORWARD / REWIND: Dax Medium bản TTF rộng hơn mẫu",
+   "10@618.29@48": "Hộp REWIND trang 10: mẫu đặt chữ trái hơn lớp 0.33",
+   "10@630.29@48": "Hộp REWIND trang 10: mẫu đặt chữ trái hơn lớp 0.33",
+   "10@642.29@48": "Hộp REWIND trang 10: mẫu đặt chữ trái hơn lớp 0.33",
+   "10@654.29@48": "Hộp REWIND trang 10: mẫu đặt chữ trái hơn lớp 0.33",
+   "12@236.18@443": "Hàng có dấu căn: mẫu đặt dấu '=' thấp hơn hàng khoảng 0.2",
+   "12@522.69@433": "Toán mẫu dựng tay (dấu căn, ngoặc, toán tử vẽ hình): lệch vị trí trong biểu thức",
+   "12@522.69@453": "Toán mẫu dựng tay (dấu căn, ngoặc, toán tử vẽ hình): lệch vị trí trong biểu thức",
+   "12@536.64@450": "Toán mẫu dựng tay (dấu căn, ngoặc, toán tử vẽ hình): lệch vị trí trong biểu thức",
+   "12@677.23@344": "Hàng cuối câu 9: mẫu đặt tab tay lệch cột tới 0.9",
+   "12@677.23@409": "Hàng cuối câu 9: mẫu đặt tab tay lệch cột tới 0.9",
+   "12@677.23@474": "Hàng cuối câu 9: mẫu đặt tab tay lệch cột tới 0.9",
+   "16@466.50@124": "Nhãn FAST FORWARD / REWIND: Dax Medium bản TTF rộng hơn mẫu"
+  }
+ },
+ "m10": {
+  "_note": "p.15, p.17. Khoá = folio@baseline@x; mỗi mục phải CÒN lệch.",
+  "line_exceptions": {
+   "15@144.17@205": "Dòng 'Of': chú thích cạnh BODMAS của mẫu thấp hơn 0.25",
+   "15@475.77@214": "Tiêu đề hộp ví dụ: mẫu đặt lệch 0.1-0.6 so với vị trí lớp suy từ mép hộp",
+   "15@588.95@214": "Tiêu đề hộp ví dụ: mẫu đặt lệch 0.1-0.6 so với vị trí lớp suy từ mép hộp"
+  }
+ },
+ "m11": {
+  "_note": "Khoá = folio@baseline@x; mỗi mục phải CÒN lệch.",
+  "line_exceptions": {
+   "18@540.60@196": "Phần chữ sau khoảng trắng trong ô ví dụ 13 lệch 0.28",
+   "18@201.67@124": "Nhãn FAST FORWARD: Dax Medium bản TTF rộng hơn mẫu",
+   "18@449.58@58": "Tiêu đề hộp ví dụ: mẫu đặt lệch 0.29"
+  }
+ },
+ "m12": {
+  "_note": "Khoá = folio@baseline@x; mỗi mục phải CÒN lệch.",
+  "line_exceptions": {
+   "7@658.34@129": "Nhãn FAST FORWARD: Dax Medium bản TTF rộng hơn mẫu",
+   "13@488.92@129": "Nhãn FAST FORWARD: Dax Medium bản TTF rộng hơn mẫu",
+   "13@608.48@261": "Câu 1(d): dấu trừ là hình vẽ, đoạn chữ bắt đầu khác chỗ",
+   "13@650.03@422": "Câu 1(o): mẫu đặt thấp hơn hàng 0.5"
+  }
+ },
+ "m13": {
+  "_note": "Khoá = folio@baseline@x; mỗi mục phải CÒN lệch.",
+  "line_exceptions": {
+   "11@412.31@256": "Đoạn '= 169' sau số mũ lệch 0.37"
+  }
+ },
+ "trace": {
+  "_note": "Tiêu chí 4: 'nhóm' hoặc 'nhóm#khoá' của audit.py. TYP kiểm cỡ + leading (và nhóm so chữ dùng nó), không kiểm riêng từng mặt chữ.",
+  "GEO-01": "token#page.w token#page.h token#bleed m2-page",
+  "GEO-02": "token#margin.in token#frame.w token#frame.bottom m2-grid",
+  "GEO-03": "token#toc.col.pitch m4-x d3-toc",
+  "GEO-04": "token#toc.hang.1 token#toc.hang.10 m4-stress",
+  "GEO-05": "token#toc.gap.chapter m4-y",
+  "GEO-06": "token#footer.rule.y m2-rule",
+  "GEO-07": "token#sidebar.w token#gap.sb m2-grid r-BR13",
+  "GEO-08": "token#base token#parskip.body m3-line d3-parskip",
+  "GEO-09": "m5-line m5-x m5-shape",
+  "GEO-10": "m2-art m6-line m6-shape",
+  "GEO-11": "m7-line",
+  "GEO-12": "token#exam.panel.w m7-shape",
+  "COL-01": "color#COL01",
+  "COL-02": "color#COL02",
+  "COL-03": "color#COL03",
+  "COL-04": "color#COL04",
+  "COL-05": "color#COL05",
+  "COL-06": "color#COL06",
+  "COL-07": "color#COL07",
+  "COL-08": "color#COL08",
+  "COL-09": "color#COL09",
+  "COL-10": "color#COL10",
+  "COL-11": "color#COL11",
+  "COL-12": "color#COL12",
+  "COL-13": "color#COL13",
+  "COL-14": "color#COL14",
+  "COL-15": "color#COL15",
+  "COL-16": "color#COL16",
+  "COL-17": "color#COL17",
+  "COL-18": "color#COL18",
+  "COL-20": "color#COL20",
+  "COL-19": "color#COL19",
+  "COL-21": "color#COL21",
+  "COL-22": "color#COL22",
+  "COL-23": "color#COL23",
+  "COL-24": "color#COL24",
+  "COL-25": "color#COL25",
+  "COL-26": "color#COL26",
+  "COL-27": "color#COL27",
+  "COL-28": "color#COL28",
+  "COL-29": "color#COL29",
+  "COL-30": "color#COL30",
+  "COL-31": "color#COL31",
+  "COL-32": "color#COL32",
+  "COL-33": "color#COL33",
+  "COL-34": "color#COL34",
+  "COL-35": "color#COL35",
+  "COL-36": "color#COL36",
+  "TYP-TTL": "typ#TTL m4-width m7-line",
+  "TYP-FRONT": "typ#FRONT m4-width",
+  "TYP-UNIT": "typ#UNIT m4-width",
+  "TYP-CHAP": "typ#CHAP m4-width",
+  "TYP-SEC": "typ#SEC m4-width",
+  "TYP-BM": "typ#BM m4-width",
+  "TYP-BMSUB": "typ#BMSUB m4-width",
+  "TYP-SUP": "typ#SUP m4-line",
+  "TYP-FOOT": "typ#FOOT m2-head",
+  "TYP-FOLIO": "typ#FOLIO m2-foot",
+  "TYP-BODY": "typ#BODY m3-line m6-line",
+  "TYP-NOTE": "typ#NOTE m3-line",
+  "TYP-NOTEL": "typ#NOTEL m6-line",
+  "TYP-HINT": "typ#HINT m6-line",
+  "TYP-TIPT": "typ#TIPT m9-line",
+  "TYP-BUL": "typ#BUL m7-line",
+  "TYP-RUNIN": "typ#RUNIN m3-line",
+  "TYP-ARW": "typ#ARW",
+  "TYP-NUM": "typ#NUM m5-num",
+  "TYP-CHT": "typ#CHT m5-line",
+  "TYP-KWH": "typ#KWH m5-line",
+  "TYP-LRH": "typ#LRH m5-line r-K1",
+  "TYP-KWI": "typ#KWI m5-line",
+  "TYP-CAP": "typ#CAP m5-line",
+  "TYP-KEY": "typ#KEY r-BR25",
+  "TYP-EXT": "typ#EXT m5-shape",
+  "TYP-SEC1": "typ#SEC1 m6-line",
+  "TYP-SECN": "typ#SECN m5-heading",
+  "TYP-SEC2": "typ#SEC2 m6-line",
+  "TYP-SEC3": "typ#SEC3 m8-line",
+  "TYP-EXH": "typ#EXH m6-line",
+  "TYP-QN": "typ#QN m6-line d3-qnum",
+  "TYP-SUB": "typ#SUB m6-line",
+  "TYP-WET": "typ#WET m6-line",
+  "TYP-WEQ": "typ#WEQ m10-line",
+  "TYP-WEA": "typ#WEA m6-line",
+  "TYP-MATH": "typ#MATH m7-math",
+  "TYP-FIG": "typ#FIG m11-line",
+  "TYP-SUMH": "typ#SUMH m7-line",
+  "TYP-SUMB": "typ#SUMB m7-line",
+  "TYP-QN2": "typ#QN2 r-K12",
+  "TYP-MARK": "typ#MARK m7-line",
+  "TYP-SRC": "typ#SRC m7-line r-BR30",
+  "RUL-UNIT": "token#rul.unit m4-rule",
+  "RUL-FOOT": "token#footer.rule.w m2-rule",
+  "RUL-NOTE": "token#rul.note r-RUL",
+  "RUL-TIP": "token#rul.tip m3-tip",
+  "RUL-TBL": "token#rul.tbl r-RUL",
+  "RUL-WE": "token#rul.we token#rul.we.sep r-RUL m6-shape",
+  "RUL-EXT": "token#rul.ext m5-shape",
+  "ART-H1": "m2-art m2-tone m2-dE",
+  "ART-H2": "m2-art m2-tone m2-dE",
+  "ART-HL": "m2-art",
+  "ART-C": "m2-art m2-mirror",
+  "ART-SH": "m5-shadow",
+  "ART-FIG": "r-ARTFIG",
+  "ART-SH2": "m7-shadow",
+  "ART-SHW": "m6-shadow",
+  "CMP-01": "m2-art m2-tone m2-dE",
+  "CMP-02": "m2-foot m2-rule",
+  "CMP-03": "m3-line m4-line",
+  "CMP-04": "m4-line m4-x m4-y m4-width m4-colour",
+  "CMP-05": "m4-line m4-x m4-y m4-width m4-colour",
+  "CMP-06": "m4-line m4-x m4-y m4-width m4-colour",
+  "CMP-07": "m4-line m4-x m4-y m4-width m4-colour",
+  "CMP-08": "m4-rule m4-x d3-toc",
+  "CMP-09": "m4-line m4-x m4-y m4-width m4-colour",
+  "CMP-10": "m4-line m4-x m4-y m4-width m4-colour",
+  "CMP-11": "m3-line m3-colour r-BR26",
+  "CMP-12": "m3-queue r-BR13",
+  "CMP-13": "m3-shape m3-line m6-line",
+  "CMP-14": "m3-shape m3-line m6-line",
+  "CMP-15": "m3-shape m6-shape",
+  "CMP-16": "m3-tip m9-line",
+  "CMP-17": "m3-line m7-line",
+  "CMP-18": "m2-head",
+  "CMP-19": "m3-line",
+  "CMP-20": "m3-line",
+  "CMP-21": "m5-line m5-x",
+  "CMP-22": "m5-num",
+  "CMP-23": "m5-line",
+  "CMP-24": "m5-shape m5-stress",
+  "CMP-25": "m5-shape m5-line r-K1",
+  "CMP-26": "m5-shadow m5-shape r-ARTFIG",
+  "CMP-27": "m5-shape",
+  "CMP-28": "m5-heading",
+  "CMP-29": "m5-heading",
+  "CMP-30": "m6-line r-BR22",
+  "CMP-31": "m6-line m8-line m9-line d3-qnum",
+  "CMP-32": "m6-shape m6-stress m10-line",
+  "CMP-33": "m6-shape m6-line",
+  "CMP-34": "m3-shape m6-shape",
+  "CMP-35": "m3-shape m3-line m6-line",
+  "CMP-36": "m3-tip m9-line",
+  "CMP-43": "m3-line m7-line",
+  "CMP-37": "m7-math",
+  "CMP-38": "m6-stress m10-line",
+  "CMP-39": "m7-math m10-line",
+  "CMP-40": "m6-stress m9-line",
+  "CMP-41": "m7-math m9-line",
+  "CMP-42": "m7-math m12-line",
+  "CMP-44": "m7-line m7-stress",
+  "CMP-45": "m7-shape m7-shadow",
+  "CMP-46": "m7-line r-BR30 d3-exam",
+  "CMP-47": "m7-line r-BR30 d3-exam",
+  "CMP-48": "m7-frac d3-frac",
+  "BR-01": "r-BR01 m4-line",
+  "BR-02": "r-BR02",
+  "BR-03": "r-BR03 m4-stress",
+  "BR-04": "cycle",
+  "BR-05": "m2-mirror m2-foot",
+  "BR-06": "r-BR06",
+  "BR-07": "m4-line",
+  "BR-08": "color token",
+  "BR-09": "r-BR09 font",
+  "BR-10": "expected-fail",
+  "BR-11": "m2-head m2-art",
+  "BR-12": "m2-head m2-art",
+  "BR-13": "r-BR13",
+  "BR-14": "m3-queue m3-shape",
+  "BR-15": "token#list.pitch m3-line",
+  "BR-16": "m2-foot",
+  "BR-17": "m2-foot",
+  "BR-18": "m2-rule m2-tone m7-ch12",
+  "BR-19": "m5-shape",
+  "BR-20": "m5-num",
+  "BR-21": "m6-line m3-queue",
+  "BR-22": "r-BR22",
+  "BR-23": "m6-stress",
+  "BR-24": "m3-queue",
+  "BR-25": "r-BR25",
+  "BR-26": "r-BR26",
+  "BR-27": "m7-full m7-stress",
+  "BR-28": "m7-shape m2-rule",
+  "BR-29": "expected-fail m7-stress",
+  "BR-30": "r-BR30",
+  "C-1": "m4-y m3-line",
+  "C-2": "m2-foot",
+  "C-3": "m4-line m3-line",
+  "C-4": "m2-grid",
+  "C-5": "r-BR13",
+  "K-1": "r-K1",
+  "K-2": "d3-parskip token#parskip.front token#parskip.body",
+  "K-3": "m5-shape",
+  "K-4": "m2-tone m2-rule",
+  "K-5": "m2-art",
+  "K-6": "m5-line",
+  "K-7": "m3-queue",
+  "K-8": "d3-qnum",
+  "K-11": "m7-line",
+  "K-12": "r-K12 d3-qnum",
+  "K-13": "d3-exam",
+  "K-14": "m7-shape m2-rule",
+  "K-15": "token#rw.bar.h m3-shape",
+  "WL-02": "KHÔNG-TEST: chú thích chân trang và công thức hiển thị: sách mẫu không có, lớp không có thành phần này",
+  "WL-08b": "KHÔNG-TEST: hệ bất phương trình, công thức nhiều dòng: sách mẫu không có (ADR-26: toán là chữ văn bản)",
+  "WL-10": "m4-line",
+  "WL-11": "m4-line",
+  "WL-12a": "m2-dE m7-shadow m6-shadow",
+  "WL-13": "font",
+  "WL-14": "KHÔNG-TEST: dấu kết chứng minh và tham chiếu chéo: sách mẫu không có chứng minh nào",
+  "WL-15": "KHÔNG-TEST: Index, Glossary, Answers: sách mẫu không có trang nào, kế hoạch không có thành phần",
+  "WL-17": "m3-queue",
+  "WL-20": "cycle m5-stress m7-ch12",
+  "WL-21": "r-K1 d3-qnum",
+  "WL-22": "m5-shape",
+  "WL-23": "KHÔNG-TEST: quy tắc vị trí hộp \"In this chapter\": mẫu chỉ có hai trang đặt tay, tác giả tự chỉnh bằng top=",
+  "WL-25": "KHÔNG-TEST: khung hai ảnh mục 1.5: ảnh không tái tạo (ART-FIG), chỉ đặt ô giữ chỗ theo khung đo",
+  "WL-26": "m6-stress m10-line",
+  "WL-27": "m7-math",
+  "WL-28": "expected-fail m7-stress",
+  "WL-29": "m7-ch12",
+  "WL-30": "KHÔNG-TEST: trang 19 (cuối thân chương 1): không có trong PDF mẫu"
+ },
+ "layout": {
+  "box_right_recto": 190.09
+ }
+}

@@ -1,0 +1,183 @@
+%% igm-opener-draw.sty -- drawing the two pages (CMP-09..14, SHD-01, 02).
+%% Part of igm-opener, which loads it; split off so that no module passes 350 lines.
+%% No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-opener-draw}{2026-11-28}{0.1-m5}{Topic openers: drawing the two pages}
+\RequirePackage{igm-opener-text}
+
+%% ================================================================ drawing the pages
+\tl_new:N \l__igm_draw_shape_tl
+\cs_new:Npn \__igm_l:n #1 { \IgmFrameLeft + #1 }
+
+%% CMP-11: one picture across both pages; its middle is the spine. Half of it per page.
+\tl_new:N \g__igm_photo_tl
+\tl_new:N \g__igm_photo_y_tl
+\bool_new:N \g__igm_photo_stub_bool
+\box_new:N \g__igm_photo_box
+\cs_new_protected:Npn \__igm_photo_prepare:
+  {
+    \tl_if_empty:NF \g__igm_photo_tl
+      {
+        \hbox_gset:Nn \g__igm_photo_box
+          { \exp_args:NV \IgmImage \g__igm_photo_tl
+              { \IgmDim { photo/half-w } + \IgmDim { photo/half-w } - \IgmDim { photo/overlap } }
+              { \IgmDim { photo/h } } }
+      }
+  }
+\cs_new_protected:Npn \__igm_photo:
+  {
+    \bool_lazy_and:nnT
+      { ! \tl_if_empty_p:N \g__igm_op_pending_tl } { ! \tl_if_empty_p:N \g__igm_photo_tl }
+      {
+        \IgmPageOverlay
+          {
+            \pgfscope
+              \IgmBleedClipPath \pgfusepath { clip }
+              %% its own scope: the opacity must not reach anything else on the page
+              \pgfscope
+                \pgfsetfillopacity { \IgmNum { photo/opacity } }
+                \pgfsetstrokeopacity { \IgmNum { photo/opacity } }
+                \__igm_text:nnnn
+                  { \str_if_eq:VnTF \g__igm_op_pending_tl { verso }
+                      { \IgmDim { photo/verso-x } }
+                      { \IgmDim { photo/recto-x } - \IgmDim { photo/half-w } + \IgmDim { photo/overlap } } }
+                  { \g__igm_photo_y_tl + \IgmDim { photo/h } } { left }
+                  { \box_use:N \g__igm_photo_box }
+              \endpgfscope
+            \endpgfscope
+          }
+      }
+  }
+
+\cs_new_protected:Npn \__igm_draw_panel:
+  {
+    \tl_set:Nx \l__igm_draw_shape_tl
+      {
+        x0 = { \IgmFrameLeft } , x1 = { \IgmFrameLeft + \dim_use:N \g__igm_panel_w_dim } ,
+        y0 = { \IgmDim { opener/top } } ,
+        y1 = { \dim_eval:n { \IgmDim { opener/top } + \g__igm_panel_h_dim } } ,
+        corner = br , cx = { \IgmDim { shp/chamfer-large } } , cy = { \IgmDim { shp/chamfer-large } }
+      }
+    \exp_args:NnV \IgmShadow { panel } \l__igm_draw_shape_tl
+    \tl_put_right:Nn \l__igm_draw_shape_tl { , fill = igmTopic }
+    \exp_args:NV \IgmShape \l__igm_draw_shape_tl
+    \__igm_panel_rule:n { \IgmDim { panel/rule1 } }
+    \__igm_panel_rule:n { \g__igm_panel_rule_two_dim }
+    \__igm_text:nnnn { \__igm_l:n { \IgmDim { panel/text-x } } } { \IgmDim { panel/base-label } }
+      { left } { \box_use:N \g__igm_panel_label_box }
+    \__igm_text:nnnn { \__igm_l:n { \IgmDim { panel/text-x } } } { \IgmDim { panel/base-title } }
+      { left } { \box_use:N \g__igm_panel_title_box }
+    \__igm_text:nnnn { \__igm_l:n { \IgmDim { panel/text-x } } } { \g__igm_panel_head_dim }
+      { left } { \box_use:N \g__igm_panel_head_box }
+    \int_step_inline:nn { \g__igm_panel_count_int }
+      {
+        \__igm_text:nnnn { \__igm_l:n { \IgmDim { panel/text-x } } }
+          { \seq_item:Nn \g__igm_panel_lines_seq {##1} }
+          { left } { \box_use:c { g__igm_panel_ ##1 _box } }
+      }
+  }
+%% STR-02: the visible ends are at the text column and 'rule-right' inside the right edge
+\cs_new_protected:Npn \__igm_panel_rule:n #1
+  {
+    \IgmDotLine
+      { \__igm_l:n { \IgmDim { panel/text-x } + \IgmDim { str/panel-w } / 2 } } {#1}
+      { \__igm_l:n { \g__igm_panel_w_dim - \g__igm_panel_rr_dim - \IgmDim { str/panel-w } / 2 } } {#1}
+      { \IgmDim { str/panel-w } } { igmPaper }
+  }
+
+\cs_new_protected:Npn \__igm_draw_syllabus:n #1    %% side
+  {
+    \bool_if:cT { g__igm_syl_ #1 _bool }
+      {
+        \tl_set:Nv \l__igm_side_tl { g__igm_syl_ #1 _open_tl }
+        %% STR-04: the middle of the frame line lies half a line inside the frame; an open
+        %% side runs to the edge of the piece and has no chamfer next to it
+        \tl_set:Nx \l__igm_draw_shape_tl
+          {
+            x0 = { \IgmFrameLeft + \IgmDim { str/sylframe-inset } } ,
+            x1 = { \IgmFrameLeft + \IgmDim { text/width } - \IgmDim { str/sylframe-inset } } ,
+            y0 = { \dim_eval:n { \dim_use:c { g__igm_syl_ #1 _top_dim }
+                     \str_if_eq:VnF \l__igm_side_tl { top } { + \IgmDim { str/sylframe-inset } } } } ,
+            y1 = { \dim_eval:n { \dim_use:c { g__igm_syl_ #1 _top_dim } + \dim_use:c { g__igm_syl_ #1 _h_dim }
+                     \str_if_eq:VnF \l__igm_side_tl { bottom } { - \IgmDim { str/sylframe-inset } } } } ,
+            corner = br ,
+            \str_if_eq:VnF \l__igm_side_tl { bottom }
+              { cx = { \IgmDim { shp/chamfer-box } } ,
+                cy = { \dim_use:c { g__igm_syl_ #1 _cy_dim } } , }
+            open = \tl_use:N \l__igm_side_tl ,
+            fill = igmSylPaper , draw = igmSylAccent , line = { \IgmDim { str/sylframe-w } }
+          }
+        \exp_args:NV \IgmShape \l__igm_draw_shape_tl
+        \str_if_eq:VnTF \l__igm_side_tl { top }
+          { \dim_set:Nn \l__igm_first_dim { \IgmDim { syl/cont-first } } }
+          {
+            \dim_set:Nn \l__igm_first_dim { \IgmDim { syl/rule } + \IgmDim { syl/first-code } }
+            \__igm_text:nnnn { \__igm_l:n { \IgmDim { syl/col1-x } } }
+              { \dim_use:c { g__igm_syl_ #1 _top_dim } + \IgmDim { syl/head } } { left }
+              { \IgmStyle { syl-head } \c_igm_string_syllabus_tl }
+            \__igm_syl_rule:n { \dim_use:c { g__igm_syl_ #1 _top_dim } + \IgmDim { syl/rule } }
+          }
+        \__igm_text:nnnn { \__igm_l:n { \IgmDim { syl/col1-x } } }
+          { \dim_use:c { g__igm_syl_ #1 _top_dim } + \l__igm_first_dim } { left }
+          { \box_use:c { g__igm_syl_ #1 _one_box } }
+        \__igm_text:nnnn { \__igm_l:n { \IgmDim { syl/col2-x } } }
+          { \dim_use:c { g__igm_syl_ #1 _top_dim } + \l__igm_first_dim } { left }
+          { \box_use:c { g__igm_syl_ #1 _two_box } }
+      }
+  }
+\cs_new_protected:Npn \__igm_syl_rule:n #1
+  {
+    \IgmDotLine
+      { \__igm_l:n { \IgmDim { str/sylrule-inset } + \IgmDim { str/sylrule-w } / 2 } } {#1}
+      { \__igm_l:n { \IgmDim { text/width } - \IgmDim { str/sylrule-inset } - \IgmDim { str/sylrule-w } / 2 } } {#1}
+      { \IgmDim { str/sylrule-w } } { igmSylAccent }
+  }
+
+\cs_new_protected:Npn \__igm_draw_card:
+  {
+    \bool_if:NT \g__igm_card_bool
+      {
+        \tl_set:Nx \l__igm_draw_shape_tl
+          {
+            x0 = { \IgmFrameLeft } , x1 = { \IgmFrameLeft + \IgmDim { text/width } } ,
+            y0 = { \dim_use:N \g__igm_card_top_dim } ,
+            y1 = { \dim_eval:n { \g__igm_card_top_dim + \g__igm_card_h_dim } }
+          }
+        \exp_args:NnV \IgmShadow { card } \l__igm_draw_shape_tl
+        \tl_put_right:Nn \l__igm_draw_shape_tl { , fill = igmPaper }
+        \exp_args:NV \IgmShape \l__igm_draw_shape_tl
+        \bool_if:NT \g__igm_portrait_bool
+          {
+            \__igm_text:nnnn { \__igm_l:n { \g__igm_portrait_x_dim } }
+              { \g__igm_card_top_dim + \g__igm_portrait_y_dim + \g__igm_portrait_h_dim } { left }
+              { \box_use:N \g__igm_portrait_box }
+            \__igm_text:nnnn { \__igm_l:n { \g__igm_portrait_x_dim } }
+              { \g__igm_card_top_dim + \g__igm_caption_base_dim } { left }
+              { \box_use:N \g__igm_caption_box }
+          }
+        \__igm_text:nnnn { \__igm_l:n { \IgmDim { card/text-x } } }
+          { \g__igm_card_top_dim + \IgmDim { card/head } } { left }
+          { \box_use:N \g__igm_card_head_box }
+        \__igm_text:nnnn { \__igm_l:n { \IgmDim { card/text-x } } }
+          { \g__igm_card_top_dim + \IgmDim { card/head } + \IgmDim { card/body } } { left }
+          { \box_use:N \g__igm_card_body_box }
+      }
+  }
+
+\cs_new_protected:Npn \__igm_opener_blocks:
+  {
+    \tl_if_empty:NF \g__igm_op_pending_tl
+      {
+        \IgmPageOverlay
+          {
+            \str_if_eq:VnTF \g__igm_op_pending_tl { verso }
+              { \__igm_draw_panel: \__igm_draw_syllabus:n { verso } }
+              { \__igm_draw_syllabus:n { recto } \__igm_draw_card: }
+          }
+        \tl_gclear:N \g__igm_op_pending_tl
+      }
+  }
+%% CMP-09, from the bottom up: photograph, tab and folio, then the blocks
+\AddToHook { shipout/background } [ igm/photo ] { \__igm_photo: }
+\AddToHook { shipout/background } [ igm/opener ] { \__igm_opener_blocks: }
+\DeclareHookRule { shipout/background } { igm/photo } { before } { igm/furniture }
+\DeclareHookRule { shipout/background } { igm/opener } { after } { igm/furniture }

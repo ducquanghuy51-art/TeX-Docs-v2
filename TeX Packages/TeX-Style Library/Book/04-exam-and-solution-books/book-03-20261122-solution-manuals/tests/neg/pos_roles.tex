@@ -1,0 +1,21 @@
+%EXPECT: NONE
+%FLAGS: noerror
+%LOG: ROLES-OK:SC=macro:->\xcolor@ {}{0.00392 0.00784 0.01176 rg
+%LOG: ROLES-OK:HK=macro:->\xcolor@ {}{0.0353 0.03137 0.02745 rg
+%% bi danh cu = vai tro; \smsetcolor ghi de duoc ca ten cu lan ten vai tro; smimmini [small|medium|wide]; style TikZ
+\documentclass{article}
+\usepackage{vnsolmanual}
+\smsetcolor{smRoleDanger}{RGB}{1,2,3}
+\smsetcolor{smHack}{RGB}{9,8,7}
+\begin{document}
+\smheader{101}{De}{x}{}
+\begin{smsolution}[mucdo=TH, phan=1]{1}{De bai}
+\smimmini[small]{\smstep{1}{B}{ok}}{\begin{tikzpicture}\smaxes{-1}{1}{-1}{1}\smplot[smRoleSuccess]{-1}{1}{\x*\x}\smhl{(0,0)}\end{tikzpicture}}
+\smimmini[wide]{\smstep{1}{B}{ok}}{x}
+\end{smsolution}
+\makeatletter
+\def\smchk#1#2{\edef\a{\expandafter\string\color@#1}\edef\b{\expandafter\string\color@#2}\ifx\a\b\else\typeout{ROLES-BAD #1 #2}\fi}
+\typeout{ROLES-OK:SC=\expandafter\meaning\csname\string\color@smScore\endcsname}\typeout{ROLES-OK:HK=\expandafter\meaning\csname\string\color@smHack\endcsname}
+\typeout{ROLES-OK2}
+\makeatother
+\end{document}

@@ -1,0 +1,24 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Dung/Sai: cac gia tri hop le
+============================================================
+[^^c4^^90] -> T
+[^^c4^^91] -> T
+[D] -> T
+[d] -> T
+[T] -> T
+[t] -> T
+[1] -> T
+[Dung] -> T
+[True] -> T
+[S] -> F
+[s] -> F
+[F] -> F
+[f] -> F
+[N] -> F
+[n] -> F
+[0] -> F
+[Sai] -> F
+[False] -> F
+============================================================

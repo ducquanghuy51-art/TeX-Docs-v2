@@ -1,0 +1,19 @@
+%EXPECT: NONE
+%LOG: BBT-DONE
+%PAGES: 1
+%% Bang bien thien: bac ba (co cuc tri), tiem can dung (nghich bien 2 nhanh), y'=0 khong doi dau,
+%% 1/x^2 (tiem can, hai nhanh nguoc chieu), ten ham [f]
+\documentclass{article}
+\usepackage{vnsolmanual}
+\begin{document}
+\smheader{101}{Bang bien thien}{x}{}
+Bac ba:
+\smbbt{$-\infty$,$0$,$2$,$+\infty$}{-,+,-}{$+\infty$,$-1$,$3$,$-\infty$}
+Ham phan thuc $y=\frac{2x+1}{x-1}$:
+\smbbt[f,asym={2}]{$-\infty$,$1$,$+\infty$}{-,-}{$2$,$-\infty$,$+\infty$,$2$}
+$y=x^3$ (y'=0 tai $x=0$ khong doi dau):
+\smbbt[zero={2}]{$-\infty$,$0$,$+\infty$}{+,+}{$-\infty$,$0$,$+\infty$}
+$y=1/x^2$:
+\smbbt[asym={2}]{$-\infty$,$0$,$+\infty$}{+,-}{$0$,$+\infty$,$+\infty$,$0$}
+\typeout{BBT-DONE}
+\end{document}

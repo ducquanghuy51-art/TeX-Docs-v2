@@ -1,0 +1,122 @@
+{
+  "review_date": "2026-11-05",
+  "method": "All 29 color/gray pages reviewed as contact sheets; detailed evidence pages and example spreads inspected. Not a physical print review.",
+  "issues": [
+    {
+      "id": "Q01",
+      "severity": "medium",
+      "document": "pagination",
+      "pages": [
+        11
+      ],
+      "next_steps": [
+        "C1"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "Q02",
+      "severity": "high",
+      "document": "pagination",
+      "pages": [
+        17,
+        19
+      ],
+      "next_steps": [
+        "D1",
+        "D3",
+        "D5"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "Q03",
+      "severity": "medium",
+      "document": "components",
+      "pages": [
+        9
+      ],
+      "also_pagination": [
+        13
+      ],
+      "next_steps": [
+        "E6"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "Q04",
+      "severity": "low",
+      "document": "pagination",
+      "pages": [
+        16
+      ],
+      "next_steps": [
+        "E7"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "Q05",
+      "severity": "medium",
+      "document": "components",
+      "pages": [
+        2,
+        5
+      ],
+      "next_steps": [
+        "B2",
+        "C8"
+      ],
+      "status": "open"
+    }
+  ],
+  "example_breaks": {
+    "components": [
+      [
+        4,
+        5
+      ]
+    ],
+    "pagination": [
+      [
+        3,
+        4
+      ],
+      [
+        14,
+        15
+      ]
+    ]
+  },
+  "short_summary_pages": {
+    "components": [
+      8
+    ],
+    "pagination": [
+      7
+    ]
+  },
+  "long_summary_pages": {
+    "pagination": [
+      8,
+      9
+    ]
+  },
+  "long_summary_numbering": "1-35, continuous, verified in A3",
+  "no_isolated_section_example_exercise_summary_heading_observed": true,
+  "expected_stress_whitespace_pages": [
+    1,
+    3,
+    5,
+    6,
+    10
+  ],
+  "inserted_verso_page": 16,
+  "not_tested": [
+    "physical print",
+    "ICC/CMYK simulation",
+    "XeLaTeX",
+    "pdfLaTeX"
+  ]
+}

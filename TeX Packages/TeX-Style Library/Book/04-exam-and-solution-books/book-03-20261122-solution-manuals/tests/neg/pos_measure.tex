@@ -1,0 +1,15 @@
+%EXPECT: NONE
+%FLAGS: noerror
+%LOG: FS-OK:8:432
+%% measure=narrow, minfontsize=8 va look=classic: khong loi, khong canh bao
+\documentclass{article}
+\usepackage[measure=narrow,minfontsize=8]{vnsolmanual}
+\begin{document}
+\smheader{101}{De}{x}{}
+\begin{smsolution}[mucdo=TH, phan=1]{1}{De bai}
+\smstep{1}{Buoc}{ok}
+\end{smsolution}
+\makeatletter
+\typeout{FS-OK:\smminfs:\the\textwidth}
+\makeatother
+\end{document}

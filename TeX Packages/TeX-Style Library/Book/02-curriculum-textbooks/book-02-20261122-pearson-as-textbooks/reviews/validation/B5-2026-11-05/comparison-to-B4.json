@@ -1,0 +1,14 @@
+{
+  "components": {
+    "pages": 11,
+    "matches_B4_11pt_text_and_pixels_120dpi": true
+  },
+  "pagination": {
+    "pages": 20,
+    "matches_B4_11pt_text_and_pixels_120dpi": true
+  },
+  "typography": {
+    "pages": 1,
+    "matches_B4_11pt_text_and_pixels_120dpi": true
+  }
+}

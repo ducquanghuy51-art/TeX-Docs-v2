@@ -1,0 +1,14 @@
+{
+  "pearson-cp1.sty": "e79e601756a9254a8e445efc1898fc82ed4d277dddde21897e0d823f62d24a0d",
+  "pearson-cp1.cls": "ff4eb0dd0522956c32ca46609c83035cf40ac29bd77a2065925c71e2d5954b4f",
+  "sample.tex": "32b7eef5e0bae80870d62804a6b073707537e7212f2e1f818a227ab94f5c3cdb",
+  "sample.pdf": "6fef45763a00715281cf32e9d77c4f6cad7275acbe1d75ed8f2c1b27b7efe87c",
+  "modules/cp-badges.sty": "0d2cbe6bfb06b7e6d46702d6bde0ba8a69d0a7d82f9b23d441e90cb1a228a1c7",
+  "modules/cp-boxes.sty": "b9819ee4b7aaae65d16be4a2d537a1ccecb3cfa14bbec0534f11a1a84cb2ec06",
+  "modules/cp-chapter.sty": "69de68e7702ed502727d32f1bc3d076b3147c7e6ef410678fa89a44c1c2ac3ee",
+  "modules/cp-core.sty": "1421cf48b71d84490a68220ff9c3ed2cec292c546293152efdad667497dc8fa9",
+  "modules/cp-example.sty": "a874a5957cd7d806a901e74c0dcb788291f443e0b6d43759dbebd6c315f837e3",
+  "modules/cp-exercise.sty": "9ae27fa57feccc9a60347cbf8aa35de9de3407b9ff83cfbfa35373e16c3578e0",
+  "modules/cp-pagestyle.sty": "1416d2e1df82d9c13bcb2fb80ec5c9cc745243f8f9f5b248c95301a1685aa9b7",
+  "modules/cp-review.sty": "6f203dddc264c193fc7a23a1596a0f1e7801abd63dff87087b625a5afb9720ec"
+}

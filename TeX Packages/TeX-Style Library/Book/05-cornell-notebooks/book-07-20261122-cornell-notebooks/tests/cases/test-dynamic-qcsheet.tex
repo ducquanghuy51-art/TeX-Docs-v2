@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage[mode=teacher]{cornellnote}
+
+\begin{document}
+
+%% Đề 1: 6 câu ABCD + 2 câu Đúng/Sai + 2 câu Trả lời ngắn (10 câu)
+\begin{CornellQuickCheck}[title={Đề 1: 6 ABCD -- 2 Đ/S -- 2 Trả lời ngắn}, time={15 PHÚT}, target-score={9.0}]
+  \QCChoice{Câu hỏi ABCD số 1}{$1$}{$2$}{$3$}{$4$}[A]
+  \QCChoice{Câu hỏi ABCD số 2}{$1$}{$2$}{$3$}{$4$}[B]
+  \QCChoice{Câu hỏi ABCD số 3}{$1$}{$2$}{$3$}{$4$}[C]
+  \QCChoice{Câu hỏi ABCD số 4}{$1$}{$2$}{$3$}{$4$}[D]
+  \QCChoice{Câu hỏi ABCD số 5}{$1$}{$2$}{$3$}{$4$}[A]
+  \QCChoice{Câu hỏi ABCD số 6}{$1$}{$2$}{$3$}{$4$}[B]
+  \QCTrueFalse{Câu Đúng/Sai số 7}{Ý a}{Ý b}{Ý c}{Ý d}[Đ-S-Đ-S]
+  \QCTrueFalse{Câu Đúng/Sai số 8}{Ý a}{Ý b}{Ý c}{Ý d}[S-Đ-Đ-S]
+  \QCShortAnswer{Câu trả lời ngắn số 9}[12.5][1.0cm]
+  \QCShortAnswer{Câu trả lời ngắn số 10}[-3.4][1.0cm]
+\end{CornellQuickCheck}
+
+%% Đề 2: 8 câu ABCD + 0 câu Đúng/Sai + 4 câu Trả lời ngắn (12 câu — Zone II tự động ẩn)
+\begin{CornellQuickCheck}[title={Đề 2: 8 ABCD -- 0 Đ/S -- 4 Trả lời ngắn}, time={20 PHÚT}, notes-box=false]
+  \QCChoice{ABCD 1}{$a$}{$b$}{$c$}{$d$}[B]
+  \QCChoice{ABCD 2}{$a$}{$b$}{$c$}{$d$}[C]
+  \QCChoice{ABCD 3}{$a$}{$b$}{$c$}{$d$}[D]
+  \QCChoice{ABCD 4}{$a$}{$b$}{$c$}{$d$}[A]
+  \QCChoice{ABCD 5}{$a$}{$b$}{$c$}{$d$}[B]
+  \QCChoice{ABCD 6}{$a$}{$b$}{$c$}{$d$}[C]
+  \QCChoice{ABCD 7}{$a$}{$b$}{$c$}{$d$}[D]
+  \QCChoice{ABCD 8}{$a$}{$b$}{$c$}{$d$}[A]
+  \QCShortAnswer{Trả lời ngắn 9}[42][0.9cm]
+  \QCShortAnswer{Trả lời ngắn 10}[-7.5][0.9cm]
+  \QCShortAnswer{Trả lời ngắn 11}[0.25][0.9cm]
+  \QCShortAnswer{Trả lời ngắn 12}[108][0.9cm]
+\end{CornellQuickCheck}
+
+%% Đề 3: Chuẩn 4-2-2 (8 câu)
+\begin{CornellQuickCheck}[title={Đề 3: Chuẩn 4--2--2}, time={10 PHÚT}, sheet-layout=standard]
+  \QCChoice{Chuẩn 1}{$1$}{$2$}{$3$}{$4$}[A]
+  \QCChoice{Chuẩn 2}{$1$}{$2$}{$3$}{$4$}[B]
+  \QCChoice{Chuẩn 3}{$1$}{$2$}{$3$}{$4$}[C]
+  \QCChoice{Chuẩn 4}{$1$}{$2$}{$3$}{$4$}[D]
+  \QCTrueFalse{Chuẩn 5}{a}{b}{c}{d}[Đ-Đ-S-S]
+  \QCTrueFalse{Chuẩn 6}{a}{b}{c}{d}[S-S-Đ-Đ]
+  \QCShortAnswer{Chuẩn 7}[2026][1.2cm]
+  \QCShortAnswer{Chuẩn 8}[-1.5][1.2cm]
+\end{CornellQuickCheck}
+
+%% Đề 4: sheet-layout=none (ẩn phiếu, trả lại bottom=1.8cm)
+\begin{CornellQuickCheck}[title={Đề 4: Không phiếu trả lời}, time={5 PHÚT}, sheet-layout=none]
+  \QCChoice{Câu 1 không phiếu}{$1$}{$2$}{$3$}{$4$}[C]
+  \QCShortAnswer{Câu 2 không phiếu}[99][1.5cm]
+\end{CornellQuickCheck}
+
+\end{document}

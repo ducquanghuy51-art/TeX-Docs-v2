@@ -1,0 +1,294 @@
+% Ví dụ 001: chương "Differentiation" dựng bằng lớp alevelpm1.
+% Toàn bộ nội dung tự soạn cho ví dụ này.
+% Chạy trong thư mục này:  latexmk differentiation.tex
+\documentclass{alevelpm1}
+\apmsetup{
+  chapterimage=opener.jpg,
+  booktitle={Calculus Foundations: An Example Book},
+  runninghead={Chapter 7: Differentiation},
+}
+\newcommand\F[2]{\apmfrac{#1}{#2}}
+\newcommand\dydx{\apmfrac*{\mathrm{d}y}{\mathrm{d}x}}
+\newcommand\SolT[1]{\text{#1}}
+
+\begin{document}
+\mainmatter
+\setcounter{chapter}{6}
+% ============================================================== Mở chương
+\chapter{Differentiation}\label{ch:diff}
+\begin{apmobjectives}
+  \item use the notations $f'(x)$ and $\mathrm{d}y/\mathrm{d}x$ for the
+    derivative of a function
+  \item differentiate $x^n$ for any rational $n$, including constant multiples,
+    sums and differences
+  \item apply the chain rule to differentiate a composite function
+  \item find equations of tangents and normals to a curve
+  \item locate stationary points and determine their nature.
+\end{apmobjectives}
+
+% ============================================================== Kiến thức cần có
+\begin{apmprereq}
+\apmprereqrow{Earlier work on indices}%
+  {Write an expression as a power of $x$.}%
+  {\apmcellq{1}{Write as $x^n$:}\apmcellpart{a}{$\sqrt{x}$}%
+   \apmcellpart[2.8bp]{b}{$\F{1}{x^3}$}}
+\apmprereqrow{Coordinate geometry}%
+  {Find the gradient of a line through two points.}%
+  {\apmcellq{2}{Find the gradient:}\apmcellpart{a}{$(1,2)$ and $(4,11)$}%
+   \apmcellpart{b}{$(-2,5)$ and $(2,-3)$}}
+\apmprereqrow{Coordinate geometry}%
+  {Find the equation of a straight line.}%
+  {\apmcellq{3}{Find the line with:}\apmcellpart{a}{gradient 4 through $(1,-2)$}}
+\apmprereqrow{Algebra}%
+  {Expand and factorise quadratic expressions.}%
+  {\apmcellq{4}{Simplify:}\apmcellpart{a}{$(2x-1)(x+3)$}%
+   \apmcellpart{b}{$(x+2)^2-x^2$}}
+\end{apmprereq}
+
+\section*{Why do we study differentiation?}
+Many quantities change all the time: the speed of a car, the temperature of a
+cooling drink and the size of a growing population. Differentiation measures how
+fast one quantity changes compared with another at a single instant. It also
+helps us to find the largest or smallest value of a quantity, which is useful
+whenever we want to design something as efficiently as possible.
+\apmweblink{Plot a curve in any graphing tool, then zoom in until it looks
+straight.}
+\clearpage
+
+% ============================================================== 7.1
+\section{The gradient of a curve}
+The gradient of a straight line is the same everywhere. The gradient of a curve
+changes from point to point. At any point we define it as the gradient of the
+\apmterm{tangent} to the curve at that point.
+
+\begin{apmexplore}
+The points $P(2,4)$ and $Q\bigl(2+h,(2+h)^2\bigr)$ lie on the curve $y=x^2$.
+
+\makebox[16bp][l]{\apmTYPitem 1}Show that the gradient of the chord $PQ$ is
+$4+h$.
+
+\makebox[16bp][l]{\apmTYPitem 2}Find this gradient when $h$ is $1$, $0.1$ and
+$0.001$.
+
+\makebox[16bp][l]{\apmTYPitem 3}Discuss what happens as $Q$ moves towards $P$.
+\end{apmexplore}
+
+\begin{center}
+\begin{apmfigure}[x=46bp, y=13bp]
+  \draw[COL04, line width=0.5bp, ->] (-0.6,0) -- (3.9,0) node[right] {\textit{x}};
+  \draw[COL04, line width=0.5bp, ->] (0,-1.2) -- (0,10.4) node[above] {\textit{y}};
+  \draw[domain=-0.5:3.15, samples=60, smooth] plot (\x,{\x*\x});
+  \draw[COL04, line width=0.6bp] (1.0,0) -- (3.4,9.6);
+  \draw[COL04, line width=0.6bp, dashed] (1.5,1.5) -- (3.2,10);
+  \fill[COL04] (2,4) circle[radius=1.8bp] node[right] {\textit{P}};
+  \fill[COL04] (3,9) circle[radius=1.8bp] node[left] {\textit{Q}};
+\end{apmfigure}
+\end{center}
+
+As $h$ gets closer to $0$, the gradient of the chord gets closer to $4$. We say
+that the gradient of the curve at $P$ is $4$. Repeating this at a general point
+shows that the gradient of $y=x^2$ is $2x$. This new function is called the
+\apmterm{derivative}.
+
+\begin{apmkeypoint}
+If $y=x^n$, where $n$ is a rational number, then $\dydx=nx^{n-1}$.
+\end{apmkeypoint}
+\clearpage
+
+\begin{apmworked}[eqat=118bp, wide]
+Differentiate with respect to $x$:
+
+\makebox[14.3bp][l]{}\makebox[188bp][l]{\apmTYPitem a\apmTYPbodyc\enspace
+  $y=3x^4-5x^2+7x-2$}{\apmTYPitem b\apmTYPbodyc\enspace
+  $y=\F{4}{x^2}+6\sqrt{x}$}
+
+\apmanswer[3bp]
+\apmsolrow[a]{\apmfrac{\mathrm{d}y}{\mathrm{d}x} &= 12x^3-10x+7}%
+  {Differentiate one term at a time.}
+\apmsolskip{4bp}%
+\apmsolrow[b]{y &= 4x^{-2}+6x^{\frac12}}{Write each term as a power of $x$.}
+\apmsolrow{\apmfrac{\mathrm{d}y}{\mathrm{d}x} &= -8x^{-3}+3x^{-\frac12}}%
+  {Use the power rule.}
+\apmsolskip{4bp}%
+\apmsolline{&= -\apmfrac{8}{x^3}+\apmfrac{3}{\sqrt{x}}}
+\end{apmworked}
+
+\begin{apmexercise}{7A}
+\item Differentiate with respect to $x$:
+  \begin{apmparts}[cols=3, xs={43bp,176.3bp,309.6bp}]
+  \item $x^7$ \item $5x^3$ \item $9x$
+  \item $x^2-4x+6$ \item $2x^5+3x^2$ \item $(x+4)(x-1)$
+  \end{apmparts}
+\item Find $f'(x)$ for each function.
+  \begin{apmparts}[cols=3, xs={43bp,176.3bp,309.6bp}]
+  \item $f(x)=\F{6}{x}$ \item $f(x)=8\sqrt{x}$ \item $f(x)=\F{x^3-2}{x}$
+  \end{apmparts}
+\item Find the gradient of the curve $y=x^3-6x$ at the point where $x=2$.
+\item Find the coordinates of the points on the curve $y=x^3-3x$ at which the
+  gradient is $9$.
+\end{apmexercise}
+\clearpage
+
+% ============================================================== 7.2
+\section{The chain rule}
+\apmtip{With practice, multiply the derivative of the outside by the
+derivative of the inside in one line.}%
+The function $y=(3x^2-5)^4$ is a \apmterm{composite function}. Expanding it
+would take a long time, so we introduce a second variable $u$ for the expression
+inside the brackets.
+
+\begin{apmkeypoint}
+If $y$ is a function of $u$ and $u$ is a function of $x$, then
+$\dydx=\apmfrac*{\mathrm{d}y}{\mathrm{d}u}\times
+\apmfrac*{\mathrm{d}u}{\mathrm{d}x}$.
+\end{apmkeypoint}
+
+\begin{apmworked}[eqat=118bp, wide]
+Find $\dydx$ when $y=(3x^2-5)^4$.
+
+\apmanswer
+\apmsolline{\SolT{Let }u=3x^2-5\SolT{, so }y &= u^4}
+\apmsolskip{4bp}%
+\apmsolrow{\apmfrac{\mathrm{d}u}{\mathrm{d}x} &= 6x}{Differentiate $u$.}
+\apmsolskip{5bp}%
+\apmsolrow{\apmfrac{\mathrm{d}y}{\mathrm{d}u} &= 4u^3}{Differentiate $y$.}
+\apmsolskip{5bp}%
+\apmsolrow{\apmfrac{\mathrm{d}y}{\mathrm{d}x} &= 4u^3\times 6x}%
+  {Apply the chain rule.}
+\apmsolskip{4bp}%
+\apmsolrow{&= 24x(3x^2-5)^3}{Replace $u$.}
+\end{apmworked}
+
+% ============================================================== 7.3
+\section{Tangents and normals}
+The \apmterm{normal} to a curve at a point is the line through that point at
+right angles to the tangent. If the tangent has gradient $m\ne 0$, the normal has
+gradient $-\apmfrac*{1}{m}$.
+
+\begin{apmworked}[eqat=118bp, wide]
+Find the equations of the tangent and the normal to $y=x^3-4x+1$ at $x=2$.
+
+\apmanswer
+\apmsolrow{y &= 2^3-4(2)+1=1}{Find the point.}
+\apmsolrow{\apmfrac{\mathrm{d}y}{\mathrm{d}x} &= 3x^2-4=8}%
+  {Find the gradient at $x=2$.}
+\apmsolskip{4bp}%
+\apmsolrow{y-1 &= 8(x-2)}{This is the tangent.}
+\apmsolline{y &= 8x-15}
+\apmsolrow{y-1 &= -\apmfrac{1}{8}(x-2)}{The normal has gradient $-\frac18$.}
+\apmsolskip{4bp}%
+\apmsolline{x+8y &= 10}
+\end{apmworked}
+\clearpage
+
+% ============================================================== 7.4
+\section{Stationary points}
+A point where $f'(x)=0$ is a \apmterm{stationary point}. The sign of the second
+derivative often tells us whether it is a maximum or a minimum.
+
+\begin{apmkeypoint}[wide]
+At a stationary point: if $\apmfrac*{\mathrm{d}^2y}{\mathrm{d}x^2}<0$ it is a
+maximum; if $\apmfrac*{\mathrm{d}^2y}{\mathrm{d}x^2}>0$ it is a minimum.
+\end{apmkeypoint}
+
+\begin{apmworked}[eqat=118bp, wide]
+Find the stationary points of $y=x^3-3x^2-9x+5$ and determine their nature.
+
+\apmanswer
+\apmsolrow{\apmfrac{\mathrm{d}y}{\mathrm{d}x} &= 3x^2-6x-9}{Differentiate.}
+\apmsolskip{4bp}%
+\apmsolrow{3(x-3)(x+1) &= 0}{Set the derivative to zero.}
+\apmsolline{x=-1\quad\SolT{or}\quad x &= 3}
+\apmsolrow{\apmfrac{\mathrm{d}^2y}{\mathrm{d}x^2} &= 6x-6}{Differentiate again.}
+\apmsolskip{6bp}%
+\apmsolrow{\SolT{At }x=-1\text{: }6x-6 &= -12<0}{$(-1,10)$ is a maximum.}
+\apmsolrow{\SolT{At }x=3\text{: }6x-6 &= 12>0}{$(3,-22)$ is a minimum.}
+\end{apmworked}
+
+\begin{center}
+\begin{apmfigure}[x=36bp, y=3.6bp]
+  \draw[COL04, line width=0.5bp, ->] (-3,0) -- (5.4,0) node[right] {\textit{x}};
+  \draw[COL04, line width=0.5bp, ->] (0,-26) -- (0,15) node[above] {\textit{y}};
+  \draw[domain=-2.6:4.7, samples=90, smooth]
+    plot (\x,{\x*\x*\x-3*\x*\x-9*\x+5});
+  \draw[COL04, line width=0.6bp, dashed] (-2,10) -- (0,10);
+  \draw[COL04, line width=0.6bp, dashed] (2,-22) -- (4,-22);
+  \fill[COL04] (-1,10) circle[radius=1.8bp] node[above=2bp] {(--1, 10)};
+  \fill[COL04] (3,-22) circle[radius=1.8bp] node[below=2bp] {(3, --22)};
+\end{apmfigure}
+\end{center}
+\clearpage
+
+\begin{apmexercise}{7B}
+\item Differentiate with respect to $x$:
+  \begin{apmparts}[cols=3, xs={43bp,176.3bp,309.6bp}]
+  \item $(2x+1)^5$ \item $(4-x^2)^3$ \item $\sqrt{6x+7}$
+  \end{apmparts}
+\item Find the equation of the tangent to $y=x^2-3x$ at the point $(4,4)$.
+\item Find the equation of the normal to $y=\sqrt{x}$ at the point where $x=4$.
+\item Find the stationary points of each curve and determine their nature.
+  \begin{apmparts}[cols=2, xs={43bp,242.8bp}]
+  \item $y=x^2-6x+11$ \item $y=2x^3+3x^2-12x+4$
+  \item $y=x+\F{9}{x}$ \item $y=x^4-8x^2$
+  \end{apmparts}
+\item The curve $y=x^2+kx+3$ has a stationary point where $x=2$. Find the value
+  of the constant $k$.
+\item\apmmarker{ps} An open box is made from a square sheet of card of side
+  $24$\,cm by cutting a square of side $x$\,cm from each corner and folding up
+  the sides.
+  \begin{apmparts}
+  \item Show that the volume is $V=x(24-2x)^2$.
+  \item Find the value of $x$ that gives the largest volume.
+  \item Find this largest volume.
+  \end{apmparts}
+\end{apmexercise}
+
+% ============================================================== Checklist
+\clearpage
+\begin{apmchecklist}
+\apmckgroup{The derivative}
+\apmckitem{The derivative gives the gradient of the tangent to a curve.}
+\apmckitem{It can be written as $f'(x)$ or as $\apmfrac*{\mathrm{d}y}{\mathrm{d}x}$.}
+\apmckgroup{Rules of differentiation}
+\apmckitem{Power rule: the derivative of $x^n$ is $nx^{n-1}$.}
+\apmckitem{A constant multiple stays as a multiple of the derivative.}
+\apmckitem{Sums and differences are differentiated term by term.}
+\apmckitem{Chain rule: multiply $\mathrm{d}y/\mathrm{d}u$ by
+  $\mathrm{d}u/\mathrm{d}x$.}
+\apmckgroup{Tangents and normals at the point where $x=a$}
+\apmckitem{The tangent has equation $y-f(a)=f'(a)(x-a)$.}
+\apmckitem{The normal is at right angles to the tangent.}
+\apmckitem{If $f'(a)\ne 0$, the gradient of the normal is $-1/f'(a)$.}
+\apmckgroup{Stationary points}
+\apmckitem{They occur where $f'(x)=0$.}
+\apmckitem{Use the second derivative to decide their nature.}
+\apmckitem{If it is zero, check the sign of $f'(x)$ on each side.}
+\apmchecktable{$f''(a)$}{Nature of the point}{Example at $x=0$}{%
+  \apmckrow{$>0$}{minimum}{$y=x^2$}
+  \apmckrow{$<0$}{maximum}{$y=-x^2$}
+  \apmckrow{$=0$}{test further}{$y=x^3$ or $y=x^4$}}
+\end{apmchecklist}
+
+% ============================================================== Review
+\begin{apmreview}
+\item Differentiate $y=5x^3-\F{2}{x}+4$ with respect to $x$.\apmmark{3}
+\item Given that $f(x)=(5x-3)^4$, find the value of $f'(1)$.\apmmark{3}
+\item A curve has equation $y=x^2-7x+10$.
+  \begin{apmparts}
+  \item Find the gradient of the curve at each point where it crosses the
+    $x$-axis.\apmmark{4}
+  \item Find the equation of the tangent at the point where $x=3$.\apmmark{3}
+  \end{apmparts}
+\item Find the equation of the normal to the curve $y=\F{12}{x}$ at the point
+  $(3,4)$.\apmmark{4}
+\item The curve $y=ax^2+bx$ has a stationary point at $(2,-8)$. Find the values
+  of the constants $a$ and $b$.\apmmark{5}
+\item\apmmarker{ps} A rectangle has perimeter $40$\,cm and one side of length
+  $x$\,cm.
+  \begin{apmparts}[roman]
+  \item Show that its area is $A=20x-x^2$.\apmmark{2}
+  \item Use differentiation to find the largest possible area, and show that it
+    is a maximum.\apmmark{4}
+  \end{apmparts}
+\end{apmreview}
+\end{document}

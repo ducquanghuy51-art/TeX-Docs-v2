@@ -1,0 +1,11 @@
+ Chia hình vuông thành $4$ hình vuông đơn vị.\score{2.0} Mỗi điểm thuộc ít nhất một hình vuông đơn vị; theo nguyên lý
+Dirichlet, trong $5$ điểm có hai điểm cùng thuộc một hình vuông cạnh $1$.\score{3.0} Khoảng cách giữa hai điểm của
+một hình vuông cạnh $1$ không vượt quá độ dài đường chéo $\sqrt{2}$.\score{2.0}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \draw[ob@main,thick] (0,0) rectangle (2,2);
+  \draw[ob@accent] (1,0)--(1,2) (0,1)--(2,1);
+  \foreach \p in {(0.3,0.4),(0.8,0.7),(1.4,0.3),(0.5,1.6),(1.6,1.5)} {\fill \p circle (1.6pt);}
+  \draw[ob@gray,dashed] (0.3,0.4)--(0.8,0.7);
+\end{tikzpicture}
+\end{center}

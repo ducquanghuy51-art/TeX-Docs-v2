@@ -1,0 +1,109 @@
+% mcs-core.sty — đơn vị U, số đo, cỡ chữ, nhịp dọc, bộ màu.
+% Yêu cầu: \paperwidth đã được đặt đúng khổ trước khi nạp.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mcs-core}[2026/11/29 v0.1 mcs core]
+
+\RequirePackage{fontspec}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+
+% Chỉ số trên cho chữ thường (ví dụ ký hiệu đăng ký). Không dùng chế độ toán.
+\newcommand\mcsTextSup[1]{\leavevmode\raisebox{0.36em}{\scalebox{0.68}{#1}}}
+
+% ---------------------------------------------------------------- đơn vị U
+\newlength\mcsU
+\setlength\mcsU{\dimexpr\paperwidth/1104\relax}
+
+% ---------------------------------------------------------------- số đo
+\newcommand*\mcsSetMetric[2]{\expandafter\gdef\csname mcs@m@#1\endcsname{#2}}
+% \mcsM{khoá}: số thuần (U). Báo lỗi nếu khoá không tồn tại (kiểm khi dùng trong \mcsD).
+\newcommand*\mcsM[1]{\csname mcs@m@#1\endcsname}
+% \mcsD{khoá}: độ dài.
+\newcommand*\mcsD[1]{\dimexpr\mcsM{#1}\mcsU\relax}
+\input{mcs-metrics.def}
+
+% ---------------------------------------------------------------- cỡ chữ
+% \mcsDeclareFace{tên}{file hoặc họ}{tuỳ chọn}: chỉ ghi nhớ, chưa nạp font.
+\newcommand*\mcsDeclareFace[3]{%
+  \expandafter\gdef\csname mcs@face@#1@file\endcsname{#2}%
+  \expandafter\gdef\csname mcs@face@#1@opts\endcsname{#3}}
+% \mcsDeclareType{tên}{mặt chữ}{cỡ U}{baseline U}{giãn ngang}
+% Mỗi kiểu có họ font riêng vì độ giãn ngang (FakeStretch) gắn với họ font.
+\newcommand*\mcsDeclareType[5]{%
+  \ifcsname mcs@face@#2@file\endcsname\else
+    \PackageError{mcs-core}{Mặt chữ '#2' chưa khai báo}{Xem hồ sơ font.}%
+  \fi
+  \edef\mcs@next{\noexpand\newfontfamily
+    \expandafter\noexpand\csname mcs@fam@#1\endcsname
+    {\csname mcs@face@#2@file\endcsname}%
+    [\expandafter\expandafter\expandafter\unexpanded
+     \expandafter\expandafter\expandafter{\csname mcs@face@#2@opts\endcsname},Ligatures=TeX,FakeStretch=#5]}%
+  \mcs@next
+  \expandafter\gdef\csname mcs@type@#1\endcsname{%
+    \csname mcs@fam@#1\endcsname
+    \fontsize{\the\dimexpr#3\mcsU\relax}{\the\dimexpr#4\mcsU\relax}\selectfont}}
+\newcommand*\mcsType[1]{%
+  \ifcsname mcs@type@#1\endcsname
+    \csname mcs@type@#1\expandafter\endcsname
+  \else
+    \PackageError{mcs-core}{Kiểu chữ '#1' chưa khai báo}{Xem src/def/mcs-fontprofile-free.def.}%
+  \fi}
+
+\input{mcs-fontprofile-free.def}
+
+% ---------------------------------------------------------------- nhịp dọc thân (VR, GR-11)
+\renewcommand\normalsize{\mcsType{body}}
+\normalsize
+\setlength\parindent{0pt}
+\setlength\parskip{\mcsD{vr/par}}
+\raggedbottom
+% Khoảng cách sau dấu câu bằng khoảng cách từ thường, như bản mẫu.
+\frenchspacing
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\AtBeginDocument{\raggedright}
+
+% ---------------------------------------------------------------- bộ màu
+\newif\ifmcs@bandpattern
+\newcommand*\mcs@declaretheme[4]{\expandafter\gdef\csname mcs@theme@#1\endcsname{{#2}{#3}{#4}}}
+\input{mcs-colors.def}
+
+% \colorlet tính ngay khi gọi, nên ba tint phải khai lại mỗi khi đổi base.
+\newcommand*\mcs@applytheme[3]{%
+  \xglobal\colorlet{mcsBase}{#1}%
+  \xglobal\colorlet{mcsAccent}{#2}%
+  \xglobal\colorlet{mcsPanel}{mcsBase!42!white}%
+  \xglobal\colorlet{mcsCheck}{mcsBase!23!white}%
+  \xglobal\colorlet{mcsPattern}{mcsBase!81!white}%
+  \ifnum#3=1 \global\mcs@bandpatterntrue\else\global\mcs@bandpatternfalse\fi}
+
+% Đổi bộ màu là ranh giới trang: trang đang dựng phải xuất xong với màu cũ,
+% vì khung trang được vẽ lúc shipout.
+\newcommand*\mcsTheme[1]{%
+  \clearpage
+  \ifcsname mcs@theme@#1\endcsname
+    \expandafter\expandafter\expandafter\mcs@applytheme\csname mcs@theme@#1\endcsname
+  \else
+    \PackageError{mcs-core}{Bộ màu '#1' không tồn tại}{Các bộ: front, ch1, ch2, ch3, back.}%
+  \fi}
+\expandafter\expandafter\expandafter\mcs@applytheme\csname mcs@theme@front\endcsname
+
+% Đầu cột (CMP-12): đúng cho tới khi khối đầu tiên của cột được đặt.
+\newif\ifmcs@colstart
+% Cột đã trừ sẵn một khoảng cách đoạn; khối không cộng \parskip phải bù lại.
+\newcommand\mcs@colcomp{%
+  \ifmcs@colstart\vskip\parskip\global\mcs@colstartfalse\fi}
+
+% Đặt một khối cao cố định (khối bài tập, hộp) vào dòng chảy dọc:
+% đỉnh khối cách baseline trước đúng ex-block/top; baseline sau cùng của khối là đáy khối,
+% nên dòng kế tiếp cách đáy một nhịp dòng.
+\newcommand\mcs@placeblock[1]{%
+  \par\mcs@colcomp
+  \ifdim\prevdepth>-999pt \vskip-\prevdepth \fi
+  \vskip\mcsD{ex-block/top}%
+  \nointerlineskip
+  \hbox{#1}%
+  \prevdepth=0pt
+  \par}
+
+\endinput

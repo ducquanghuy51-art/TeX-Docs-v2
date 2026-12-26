@@ -1,0 +1,74 @@
+{
+  "source": "design/design_14 (CHECKPOINT v8): GEO-07, RHY-05, CMP-01, 16, 17, 18, SHD-03, HR-03, HR-13; ADR-13, 18, 24",
+  "tolerance_bp": 0.25,
+  "draw_tolerance_bp": 0.3,
+  "colour_tolerance": 0.002,
+  "pages": 14,
+  "L": { "recto": 56.0, "verso": 59.75 },
+  "block": {
+    "verso": [[-8.5, -8.5], [-8.5, 118.11], [115.32, 118.11], [138.0, 95.43], [138.0, -8.5]],
+    "recto": [[0.0, -8.5], [0.0, 118.11], [111.72, 118.11], [134.4, 95.43], [134.4, -8.5]]
+  },
+  "colours": { "T1": [0.652, 0.782, 0.0], "T3": [0.0, 0.663, 0.576] },
+  "number": { "centre_from_L": 34.0, "base": 85.88, "size": 60 },
+  "title": { "x_from_L": 102.0, "base": 85.88, "lead": 29.0, "size": 27 },
+  "openers": [
+    { "page": 1,  "number": "1",  "colour": "T1", "title_lines": 1 },
+    { "page": 2,  "number": "2",  "colour": "T1", "title_lines": 2 },
+    { "page": 9,  "number": "3",  "colour": "T1", "title_lines": 3 },
+    { "page": 10, "number": "9",  "colour": "T3", "title_lines": 2 },
+    { "page": 11, "number": "10", "colour": "T3", "title_lines": 1 },
+    { "page": 12, "number": "37", "colour": "T3", "title_lines": 1 }
+  ],
+  "baselines": [
+    ["first section below an opener", 1, "ha-1", 140.93],
+    ["text straight below an opener (CF-36)", 2, "tx-1", 135.06],
+    ["heading at the top of a page, break asked for", 3, "hb-1", 87.01],
+    ["heading at the top of a page, break chosen by TeX", 5, "hc-1", 87.01],
+    ["heading moved together with its first line", 7, "hi-1", 87.01],
+    ["first section below the three-line opener", 9, "he-1", 140.93],
+    ["back matter title (CMP-01)", 14, "Mt-1", 57.7]
+  ],
+  "deltas": [
+    ["16 after a heading", 1, "ha-1", "ra-1", 16],
+    ["18 between paragraphs", 1, "ra-1", "ra-2", 18],
+    ["26 before a heading", 1, "ra-2", "ha-2", 26],
+    ["16 after a heading (2)", 1, "ha-2", "ra-3", 16],
+    ["12 inside a paragraph", 1, "ra-3", "ra-4", 24],
+    ["18 before a list", 1, "ra-4", "rb-1", 18],
+    ["12 between bullets", 1, "rb-1", "rb-2", 12],
+    ["26 before a heading after a list", 1, "rb-2", "ha-3", 26],
+    ["26 before a heading (3)", 1, "ra-5", "ha-4", 26],
+    ["two headings in a row", 1, "ha-4", "ha-5", 26],
+    ["16 after the second of two headings", 1, "ha-5", "ra-6", 16],
+    ["16 after a heading at the top of a page", 3, "hb-1", "rc-1", 16],
+    ["16 after a moved heading", 5, "hc-1", "rd-1", 16]
+  ],
+  "same_page": [["fb-31", 4], ["hc-1", 5], ["rd-1", 5], ["fc-30", 6], ["hi-1", 7], ["rj-1", 7], ["ri-2", 13]],
+  "section_left": [["ha-1", 1], ["hb-1", 3], ["hc-1", 5]],
+  "rule_ends": [
+    ["chapter 1 ends in mid page", 1, 129.9, "ra-6"],
+    ["chapter 2 ends in mid page", 8, 76.0, "re-2"],
+    ["three-line chapter", 9, 129.9, "rf-1"],
+    ["chapter 9", 10, 129.9, "rg-1"],
+    ["chapter 37 closed by \\backmatter", 13, 76.0, "ri-3"]
+  ],
+  "rule_colours": [[10, "core"], [11, "ext"], [12, "core"]],
+  "toc": [
+    ["igmtopic", "1", "Numbers and operations", "igmTopicT1", 1],
+    ["chapter", "1", "Number and language", "igmTopic", 1],
+    ["chapter", "2", "Integers, fractions, decimals and percentages", "igmTopic", 2],
+    ["chapter", "3", "Three lines", "igmTopic", 9],
+    ["igmtopic", "3", "Coordinate geometry", "igmTopicT3", 10],
+    ["chapter", "9", "Graphs in practical situations", "igmTopic", 10],
+    ["chapter", "10", "Graphs of functions", "igmTopic", 11],
+    ["chapter", "37", "Transformations", "igmTopic", 12]
+  ],
+  "long_title_warning_chapter": "3",
+  "log_allow": [
+    "unicode-math Warning: I'm going to overwrite the following commands",
+    "unicode-math Warning: Using \\\\overbracket and \\\\underbracket from",
+    "igm-chapter Warning: The title of chapter 3 takes 3 lines",
+    "igm-chapter Warning: A title outside the main matter"
+  ]
+}

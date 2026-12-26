@@ -1,0 +1,322 @@
+{
+ "mg-nos2": {
+  "kind": "nos",
+  "pdf": 11,
+  "folio": 2,
+  "nos": {
+   "box": [
+    166,
+    402,
+    171,
+    214
+   ],
+   "stem_bottom": 495,
+   "stem_x": [
+    166,
+    170
+   ]
+  },
+  "baselines": [
+   200,
+   238,
+   270,
+   301,
+   332,
+   363,
+   394,
+   425,
+   457,
+   488
+  ]
+ },
+ "mg-nos6": {
+  "kind": "nos",
+  "pdf": 15,
+  "folio": 6,
+  "nos": {
+   "box": [
+    166,
+    402,
+    1287,
+    1331
+   ],
+   "stem_bottom": 1882,
+   "stem_x": [
+    166,
+    170
+   ]
+  },
+  "baselines": [
+   1316,
+   1355,
+   1386,
+   1417,
+   1448,
+   1480,
+   1511,
+   1542,
+   1573,
+   1604,
+   1635,
+   1667,
+   1698,
+   1729,
+   1760,
+   1791,
+   1822,
+   1854,
+   1885
+  ]
+ },
+ "mg-nos15": {
+  "kind": "nos",
+  "pdf": 24,
+  "folio": 15,
+  "nos": {
+   "box": [
+    133,
+    369,
+    314,
+    358
+   ],
+   "stem_bottom": 504,
+   "stem_x": [
+    133,
+    137
+   ]
+  },
+  "baselines": [
+   344,
+   382,
+   413,
+   444,
+   476,
+   507
+  ]
+ },
+ "mg-nos13": {
+  "kind": "nos",
+  "pdf": 22,
+  "folio": 13,
+  "nos": {
+   "box": [
+    133,
+    369,
+    171,
+    214
+   ],
+   "stem_bottom": 456,
+   "stem_x": [
+    133,
+    137
+   ]
+  },
+  "baselines": [
+   200,
+   238,
+   270,
+   301,
+   332,
+   363,
+   394,
+   425,
+   457
+  ]
+ },
+ "mg-nos1": {
+  "kind": "nos",
+  "pdf": 10,
+  "folio": 1,
+  "nos": {
+   "box": [
+    133,
+    369,
+    950,
+    994
+   ],
+   "stem_bottom": 1392,
+   "stem_x": [
+    133,
+    137
+   ]
+  },
+  "baselines": [
+   979,
+   1018,
+   1049,
+   1080,
+   1111,
+   1142,
+   1174,
+   1205,
+   1236,
+   1267,
+   1298,
+   1329,
+   1361,
+   1392
+  ]
+ },
+ "mg-globe3": {
+  "kind": "icon",
+  "pdf": 12,
+  "folio": 3,
+  "icon": "globe",
+  "box": [
+   299,
+   352,
+   595,
+   648
+  ],
+  "base": 612
+ },
+ "mg-globe15": {
+  "kind": "icon",
+  "pdf": 24,
+  "folio": 15,
+  "icon": "globe",
+  "box": [
+   298,
+   352,
+   1783,
+   1836
+  ],
+  "base": 1802
+ },
+ "mg-globe1": {
+  "kind": "icon",
+  "pdf": 10,
+  "folio": 1,
+  "icon": "globe",
+  "box": [
+   299,
+   352,
+   822,
+   875
+  ],
+  "base": 840
+ },
+ "mg-globe109": {
+  "kind": "icon",
+  "pdf": 118,
+  "folio": 109,
+  "icon": "globe",
+  "box": [
+   312,
+   366,
+   1675,
+   1728
+  ],
+  "base": 1694
+ },
+ "mg-globe7": {
+  "kind": "icon",
+  "pdf": 7,
+  "folio": 7,
+  "icon": "globe",
+  "box": [
+   312,
+   366,
+   1502,
+   1555
+  ],
+  "base": 1522
+ },
+ "mg-gears117": {
+  "kind": "icon",
+  "pdf": 126,
+  "folio": 117,
+  "icon": "gears",
+  "box": [
+   290,
+   365,
+   409,
+   472
+  ],
+  "base": 427
+ },
+ "mg-gears115": {
+  "kind": "icon",
+  "pdf": 124,
+  "folio": 115,
+  "icon": "gears",
+  "box": [
+   291,
+   366,
+   583,
+   645
+  ],
+  "base": 594
+ },
+ "mg-hand13": {
+  "kind": "icon",
+  "pdf": 22,
+  "folio": 13,
+  "icon": "hand",
+  "box": [
+   306,
+   359,
+   532,
+   585
+  ],
+  "base": 551
+ },
+ "mg-captop2": {
+  "kind": "captop",
+  "pdf": 11,
+  "folio": 2,
+  "top": 753,
+  "square": [
+   182,
+   754,
+   14
+  ]
+ },
+ "mg-captop3": {
+  "kind": "captop",
+  "pdf": 12,
+  "folio": 3,
+  "top": 666,
+  "square": [
+   149,
+   666,
+   14
+  ]
+ },
+ "mg-captop114": {
+  "kind": "captop",
+  "pdf": 123,
+  "folio": 114,
+  "top": 1428,
+  "square": [
+   182,
+   1430,
+   14
+  ]
+ },
+ "mg-capbelow5": {
+  "kind": "capbelow",
+  "pdf": 14,
+  "folio": 5,
+  "bottom": 1383,
+  "square": [
+   149,
+   1407,
+   14
+  ]
+ },
+ "mg-capbase1": {
+  "kind": "capbase",
+  "pdf": 10,
+  "folio": 1,
+  "square": [
+   149,
+   1558,
+   14
+  ],
+  "baselines": [
+   1573,
+   1604
+  ]
+ }
+}

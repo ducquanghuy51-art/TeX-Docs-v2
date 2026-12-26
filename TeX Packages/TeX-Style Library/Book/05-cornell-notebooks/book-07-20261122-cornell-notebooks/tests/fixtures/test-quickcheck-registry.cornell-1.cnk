@@ -1,0 +1,15 @@
+    \CheckCounter{equation}{12}
+    \CheckCounter{figure}{5}
+    \CheckCounter{table}{7}
+    \refstepcounter{figure}
+    \refstepcounter{table}
+    Inline code: \verb|a_b%#{}|.
+\begin{verbatim}
+raw_name = "# % { }";
+\end{verbatim}
+\begin{lstlisting}
+int value = 42;
+\end{lstlisting}
+    \begin{equation}
+      1+1=2\label{eq:qc-verbatim}
+    \end{equation}

@@ -1,0 +1,54 @@
+% test-m2-pages.tex -- Milestone 2: kho trang, luoi, header/footer, asset.
+% Truoc do: python assets/gen_header.py ; python assets/gen_corner.py
+% Dat $env:TEXINPUTS="..;" roi chay (tu igcse/tests):
+%   lualatex "\def\igcFontPath{D:/duong/dan/font/}\input{test-m2-pages.tex}"
+% Them \PassOptionsToClass{debuggrid}{igcsemath} de xem luoi.
+\documentclass{igcsemath}
+\begin{document}
+% dong chu moc: x = mep trai cot chinh, baseline = text.top + text.topskip
+\newcommand\probeline{\noindent BODYPROBE\par\newpage}
+
+% ---- Ca 1: iii..viii (R,V,R,V,R,V) ----
+\igcSetPageContext{front}
+\setcounter{page}{3}
+\igcFooterLabel{Contents}\igcRunningHead{}
+\thispagestyle{chapter}\probeline            % iii  mo dau
+\probeline                                   % iv
+\probeline                                   % v
+\igcFooterLabel{Introduction}
+\thispagestyle{chapter}\probeline            % vi   mo dau
+\igcRunningHead{Introduction}
+\probeline                                   % vii
+\igcFooterLabel{Acknowledgements}\igcRunningHead{}
+\thispagestyle{chapter}\probeline            % viii mo dau
+
+% ---- Ca 2: mo dau chuong 1 (recto, trang 1) va chuong 2 (verso) ----
+\igcSetPageContext[chapter=1]{chapter}
+\igcFooterLabel{Unit 1: Number}\igcRunningHead[1]{Reviewing number concepts}
+\probeline                                   % 1
+\igcSetPageContext[chapter=2]{chapter}
+\igcFooterLabel{Unit 1: Algebra}\igcRunningHead[2]{Making sense of algebra}
+\probeline                                   % 2
+% trang than chuong 2 (tim)
+\probeline                                   % 3
+\probeline                                   % 4
+% trang than chuong 1 (teal), recto va verso
+\igcSetPageContext[chapter=1]{body}
+\igcFooterLabel{Unit 1: Number}\igcRunningHead[1]{Reviewing number concepts}
+\probeline                                   % 5
+\probeline                                   % 6
+
+% ---- Ca 3: exam (nen COL33 se them o M7) ----
+\igcSetPageContext{exam}
+\probeline                                   % 7  recto
+\probeline                                   % 8  verso
+
+% ---- chu ky tong cho chuong 3, 4 (chua co mau, ADR-08) ----
+\igcSetPageContext[chapter=3]{chapter}
+\igcFooterLabel{Unit 1: Number}\igcRunningHead[3]{Chapter three}
+\probeline                                   % 9
+\igcSetPageContext[chapter=13]{body}
+\igcFooterLabel{Unit 4: Number}\igcRunningHead[13]{Two-digit chapter}
+\probeline                                   % 10
+\typeout{IGC-PAGESIDE|\igcPageSide}
+\end{document}

@@ -1,0 +1,60 @@
+\documentclass{article}
+\usepackage[theme=obsidian]{cornellnote}
+\usepackage{fastgeo-draw}
+
+\ExplSyntaxOn
+\NewDocumentCommand{\AssertThemeStyleContains}{m m}{
+  \tl_set:Nx \l_tmpa_tl { \GeoThemeStyle{#1} }
+  \tl_if_in:NnF \l_tmpa_tl {#2}
+    { \PackageError{geofast-test}{Expected~'#2'~in~GeoThemeStyle{#1},~got~'\tl_use:N \l_tmpa_tl'}{} }
+}
+\ExplSyntaxOff
+
+\begin{document}
+
+%% Nua tren: theme=obsidian -> cornell
+\AssertThemeStyleContains{circle}{cnAccent}
+\CornellGeoPad[
+  width=6cm, height=5cm,
+  label={Obsidian (cornell)},
+  setup={
+    \GeoPoint{id=A,pos={1.5,4}}\GeoPoint{id=B,pos={0,0}}\GeoPoint{id=C,pos={6,0}}
+    \GeoTriangle{id=T,points={A,B,C}}
+    \GeoLine{id=BC,through={B,C}}
+    \GeoPoint{id=H,type=proj,point=A,line=BC}
+  },
+  fit-objects={A,B,C,T_circumcircle}
+]{
+  \GeoDrawCircle{T_circumcircle}
+  \GeoDrawPolygon{A,B,C}
+  \GeoDrawSegment[geo auxiliary]{A,H}
+  \GeoMarkRightAngle{B,H,A}
+  \GeoDrawPoint{A,B,C,H}
+  \GeoDrawLabel{A,B,C,H}
+}
+
+\CornellSetup{print=true}
+
+%% Nua duoi: print=true -> cornell-bw
+\AssertThemeStyleContains{circle}{densely dashed}
+\AssertThemeStyleContains{auxiliary}{densely dotted}
+\CornellGeoPad[
+  width=6cm, height=5cm,
+  label={ClassicBW (cornell-bw)},
+  setup={
+    \GeoPoint{id=A,pos={1.5,4}}\GeoPoint{id=B,pos={0,0}}\GeoPoint{id=C,pos={6,0}}
+    \GeoTriangle{id=T,points={A,B,C}}
+    \GeoLine{id=BC,through={B,C}}
+    \GeoPoint{id=H,type=proj,point=A,line=BC}
+  },
+  fit-objects={A,B,C,T_circumcircle}
+]{
+  \GeoDrawCircle{T_circumcircle}
+  \GeoDrawPolygon{A,B,C}
+  \GeoDrawSegment[geo auxiliary]{A,H}
+  \GeoMarkRightAngle{B,H,A}
+  \GeoDrawPoint{A,B,C,H}
+  \GeoDrawLabel{A,B,C,H}
+}
+
+\end{document}

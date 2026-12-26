@@ -1,0 +1,17 @@
+%% BUG-37: the two-column bullets keep the spacing of a list; what follows them
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\noindent LEADTEXT the paragraph that leads into the bullets.\par
+\calcetbulletrow{ROWONE left}{right one}
+\calcetbulletrow{ROWTWO left}{right two}
+AFTERGRID the paragraph after the grid is not indented and is long enough to run to a second line of the column.
+
+SECONDPARA a later paragraph is indented as usual, and is long enough to run to a second line of the column here.\par
+\calcetbulletrow{ROWDEEP a cell with so many words in it that it has to wrap onto a second line of its half}{short}
+\calcetbulletrow{ROWNEXT left}{right}
+\subsection{A heading right after the grid}
+UNDERHEAD text.\par
+\calcetbulletrow{ROWLAST left}{right}
+\begin{itemize}\item LISTAFTER a list after the grid\end{itemize}
+\end{document}

@@ -1,0 +1,43 @@
+{
+  "source": "design/design_16 (CHECKPOINT v9): CMP-36, TYP-CALLOUT, HR-27; design_15; blueprint M4-C T1-T7; ADR-28",
+  "tolerance_bp": 0.25,
+  "angle_tolerance_deg": 0.3,
+  "pages": 5,
+  "L": { "recto": 56.0, "verso": 59.75 },
+  "colour": [0.905, 0.0, 0.054],
+  "face": "ComicNeue",
+  "size": 11.7,
+  "leading": 13,
+  "stroke": 1.0,
+  "head": 7.92,
+  "head_angle": 40,
+  "handle": 0.38,
+  "tail_gap": 2,
+  "tip_gap": 6,
+  "aim_height": 3,
+  "callouts": [
+    { "page": 1, "text": "ta-1", "line": "ca-1", "word": "p.a." },
+    { "page": 1, "text": "tb-1", "line": "cb-1", "word": "here." },
+    { "page": 1, "text": "tc-1", "line": "cc-1", "word": "𝑦" },
+    { "page": 2, "text": "td-1", "line": "va-1", "word": "target.", "shift": 20, "bend": 18 },
+    { "page": 2, "text": "te-1", "line": "vb-1", "word": "target.", "bend": -18 },
+    { "page": 2, "text": "tf-1", "line": "vc-1", "word": "target.", "tail": [50, 420], "tip": [130, 400] },
+    { "page": 2, "text": "tg-1", "word": "per", "at": [300, 600], "width": 88 },
+    { "page": 3, "text": "th-1", "line": "ha-1", "word": "first." },
+    { "page": 3, "text": "ti-1", "line": "hb-1", "word": "second." },
+    { "page": 3, "text": "tj-1", "line": "hc-1", "word": "third." },
+    { "page": 3, "text": "tk-1", "line": "hd-1", "word": "first." },
+    { "page": 3, "text": "tl-1", "line": "he-1", "word": "second.", "shift": 14 },
+    { "page": 3, "text": "tm-1", "line": "hf-1", "word": "third.", "shift": 28 },
+    { "page": 5, "text": "tx-1", "line": "ea-1", "word": "a" },
+    { "page": 5, "text": "tw-1", "line": "wa-1", "word": "𝑎" }
+  ],
+  "orphan": { "page": 4, "text": "tn-1", "line": "na-1", "anchor": "far" },
+  "overlap_pairs": [["pi", "pj"]],
+  "log_allow": [
+    "unicode-math Warning: I'm going to overwrite the following commands",
+    "unicode-math Warning: Using \\\\overbracket and \\\\underbracket from",
+    "igm-callout Warning: the texts of the callouts to 'pi' and 'pj' overlap on page 3",
+    "igm-callout Warning: anchor 'far' is not on page 4"
+  ]
+}

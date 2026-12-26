@@ -1,0 +1,35 @@
+% Figure 1.2 — real cricket ball (a) vs idealised particle model (b) (design_05).
+% Margin column. Units: mm. Width 54 mm. Spin arc solid (ADR-021).
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \useasboundingbox (0,0) rectangle (54,86);
+
+  % ---------- (a) real ball: diameter 16 mm ----------
+  \node[labelsans, anchor=north west] at (0,86) {\PTSetSizeTikz\bfseries (a) A real cricket ball in flight};
+  \def\bx{24}\def\by{56}\def\br{8}
+  \fill[PTCricket] (\bx,\by) circle (\br);
+  \begin{scope}
+    \clip (\bx,\by) circle (\br);
+    % two parallel seams running obliquely through the centre
+    \draw[white, line width=0.4pt, rotate around={35:(\bx,\by)}] (\bx-9,\by+1.5) .. controls (\bx-3,\by+3.5) and (\bx+3,\by+3.5) .. (\bx+9,\by+1.5);
+    \draw[white, line width=0.4pt, rotate around={35:(\bx,\by)}] (\bx-9,\by-1.5) .. controls (\bx-3,\by+0.5) and (\bx+3,\by+0.5) .. (\bx+9,\by-1.5);
+  \end{scope}
+  % spin: in the free sector between the motion arrow and the air-resistance arrow
+  \draw[axis, line width=0.75pt, -{Stealth[length=3.5pt,width=2.6pt]}] ($(\bx,\by)+(75:11)$) arc (75:155:11);
+  % the three vectors
+  \draw[vaux] ($(\bx,\by)+(35:8.6)$) -- ($(\bx,\by)+(35:19)$);      % direction of motion
+  \draw[vforce, draw=PTMagenta] (\bx-8.6,\by) -- (\bx-21,\by);      % air resistance and wind
+  \draw[vres] (\bx,\by-8.6) -- (\bx,\by-21);                        % gravitational force
+  % leader lines from a label to what it names
+  \draw[leader] (11,71.2) -- ($(\bx,\by)+(132:11)$);                % Spin
+  \draw[leader] (9,47.6) -- (11,55.4);                              % air resistance arrow
+  \node[labelsans, anchor=south east] at (12,70.6) {\PTSetSizeTikz Spin};
+  \node[labelsans, anchor=north west, align=left] at (0,47.8) {\PTSetSizeTikz Air resistance\\and wind};
+  \node[labelsans, anchor=west] at (\bx+2,\by-18) {\PTSetSizeTikz Gravitational force};
+  \node[labelsans, anchor=south west, align=left] at (36,69) {\PTSetSizeTikz Direction\\of motion};
+
+  % ---------- (b) idealised model ----------
+  \node[labelsans, anchor=north west] at (0,29) {\PTSetSizeTikz\bfseries (b) An idealised model of the cricket ball};
+  \fill[PTVecResult] (12,19) circle (1.1);                          % particle, 2.2 mm
+  \draw[vres] (12,17.2) -- (12,4);
+  \node[labelsans, anchor=west, align=left] at (15,11) {\PTSetSizeTikz Gravitational force on\\ball is constant};
+\end{tikzpicture}%

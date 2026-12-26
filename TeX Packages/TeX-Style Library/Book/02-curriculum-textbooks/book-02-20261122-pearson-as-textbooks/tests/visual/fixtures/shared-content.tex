@@ -1,0 +1,183 @@
+% Frozen excerpts from sample.tex; see provenance.json.
+
+\newcommand{\VTShortExample}{%
+\begin{WorkedExample}
+  \begin{ExProblem}
+    Write each of the following in terms of $\mathrm{i}$.\par
+    \textbf{a}\enspace $\sqrt{-36}$\qquad\qquad \textbf{b}\enspace $\sqrt{-28}$
+  \end{ExProblem}
+  \begin{ExSolution}
+    \exstep{\textbf{a}\quad \sqrt{-36} = \sqrt{36 \times (-1)} = \sqrt{36}\,\sqrt{-1} = 6\mathrm{i}}
+           {You can use the rules of surds to manipulate imaginary numbers.}
+    \exstep{\textbf{b}\quad \sqrt{-28} = \sqrt{28 \times (-1)} = \sqrt{28}\,\sqrt{-1}}{}
+    \exstepcont{\phantom{\textbf{b}\quad \sqrt{-28}} = \sqrt{4}\,\sqrt{7}\,\sqrt{-1} = 2\sqrt{7}\,\mathrm{i}}{}
+  \end{ExSolution}
+\end{WorkedExample}
+}
+
+\newcommand{\VTTwoMethods}{%
+\begin{WorkedExample}
+  \begin{ExProblem}
+    Solve the equation $z^2 + 6z + 25 = 0$.
+  \end{ExProblem}
+  \begin{ExSolution}
+    \begin{ExMethodBlock}{Method 1 (Completing the square)}
+      \exstep{z^2 + 6z = (z + 3)^2 - 9}
+             {Because $(z + 3)^2 = (z + 3)(z + 3) = z^2 + 6z + 9$}
+      \exstep{z^2 + 6z + 25 = (z + 3)^2 - 9 + 25 = (z + 3)^2 + 16}{}
+      \exstep{(z + 3)^2 + 16 = 0}{}
+      \exstep{(z + 3)^2 = -16}{}
+      \exstep{z + 3 = \pm\sqrt{-16} = \pm 4\mathrm{i}}
+             {$\sqrt{-16} = \sqrt{16 \times (-1)} = \sqrt{16}\,\sqrt{-1} = 4\mathrm{i}$}
+      \exstep{z = -3 \pm 4\mathrm{i}}{}
+      \exstep{z = -3 + 4\mathrm{i},\quad z = -3 - 4\mathrm{i}}
+             {You can use your calculator to find the complex roots of a
+              quadratic equation like this one.}
+    \end{ExMethodBlock}
+    \begin{ExMethodBlock}{Method 2 (Quadratic formula)}
+      \exstep{z = \frac{-6 \pm \sqrt{6^2 - 4 \times 1 \times 25}}{2}}
+             {Using $z = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$}
+      \exstep{\phantom{z} = \frac{-6 \pm \sqrt{-64}}{2}}{}
+      \exstep{z = \frac{-6 \pm 8\mathrm{i}}{2} = -3 \pm 4\mathrm{i}}
+             {$\sqrt{-64} = \sqrt{64 \times (-1)} = \sqrt{64}\,\sqrt{-1} = 8\mathrm{i}$}
+      \exstep{z = -3 + 4\mathrm{i},\quad z = -3 - 4\mathrm{i}}{}
+    \end{ExMethodBlock}
+  \end{ExSolution}
+\end{WorkedExample}
+}
+
+\newcommand{\VTProductExample}{%
+\begin{WorkedExample}
+  \begin{ExProblem}
+    Express each of the following in the form $a + b\mathrm{i}$, where $a$ and
+    $b$ are real numbers.\par
+    \textbf{a}\enspace $(2 + 3\mathrm{i})(4 + 5\mathrm{i})$\qquad\qquad
+    \textbf{b}\enspace $(7 - 4\mathrm{i})^2$
+  \end{ExProblem}
+  \begin{ExSolution}
+    \exstep{\textbf{a}\quad (2 + 3\mathrm{i})(4 + 5\mathrm{i}) = 2(4 + 5\mathrm{i}) + 3\mathrm{i}(4 + 5\mathrm{i})}
+           {Multiply the two brackets as you would with real numbers.}
+    \exstepcont{\phantom{\textbf{a}\quad (2 + 3\mathrm{i})(4 + 5\mathrm{i})} = 8 + 10\mathrm{i} + 12\mathrm{i} + 15\mathrm{i}^2}{}
+    \exstepcont{\phantom{\textbf{a}\quad (2 + 3\mathrm{i})(4 + 5\mathrm{i})} = 8 + 10\mathrm{i} + 12\mathrm{i} - 15}
+               {Use the fact that $\mathrm{i}^2 = -1$.}
+    \exstepcont{\phantom{\textbf{a}\quad (2 + 3\mathrm{i})(4 + 5\mathrm{i})} = (8 - 15) + (10\mathrm{i} + 12\mathrm{i})}
+               {Add real parts and add imaginary parts.}
+    \exstepcont{\phantom{\textbf{a}\quad (2 + 3\mathrm{i})(4 + 5\mathrm{i})} = -7 + 22\mathrm{i}}{}
+    \exstep{\textbf{b}\quad (7 - 4\mathrm{i})^2 = (7 - 4\mathrm{i})(7 - 4\mathrm{i})}{}
+    \exstepcont{\phantom{\textbf{b}\quad (7 - 4\mathrm{i})^2} = 7(7 - 4\mathrm{i}) - 4\mathrm{i}(7 - 4\mathrm{i})}
+               {Multiply out the two brackets as you would with real numbers.}
+    \exstepcont{\phantom{\textbf{b}\quad (7 - 4\mathrm{i})^2} = 49 - 28\mathrm{i} - 28\mathrm{i} + 16\mathrm{i}^2}{}
+    \exstepcont{\phantom{\textbf{b}\quad (7 - 4\mathrm{i})^2} = 49 - 28\mathrm{i} - 28\mathrm{i} - 16}
+               {Use the fact that $\mathrm{i}^2 = -1$.}
+    \exstepcont{\phantom{\textbf{b}\quad (7 - 4\mathrm{i})^2} = (49 - 16) + (-28\mathrm{i} - 28\mathrm{i})}
+               {Add real parts and add imaginary parts.}
+    \exstepcont{\phantom{\textbf{b}\quad (7 - 4\mathrm{i})^2} = 33 - 56\mathrm{i}}{}
+  \end{ExSolution}
+\end{WorkedExample}
+}
+
+\newcommand{\VTMatrixReview}{%
+\begin{ReviewExercise}{2}
+  \QE $\mathbf{A} = \begin{pmatrix} 3 & 2 & p \\ 0 & 2 & -1 \end{pmatrix}$,
+    $\mathbf{B} = \begin{pmatrix} q & 0 \\ 3 & -1 \end{pmatrix}$,
+    $\mathbf{C} = \begin{pmatrix} 4 \\ -3 \\ 1 \end{pmatrix}$\par
+    where $p$ and $q$ are integers.\par
+    Determine whether or not the following products exist. Where the product
+    exists, evaluate the product in terms of $p$ and $q$. Where the product does
+    not exist, give a reason.
+    \qpart{a}$\mathbf{AB}$ \cpMarks{1}
+    \qpart{b}$\mathbf{BA}$ \cpMarks{1}
+    \qpart{c}$\mathbf{BAC}$ \cpMarks{1}
+    \qpart{d}$\mathbf{CBA}$ \cpMarks{1}
+    \cpSecRef{Section 6.2}
+  \QEP $\mathbf{M} = \begin{pmatrix} 0 & 3 \\ -1 & 2 \end{pmatrix}$,
+    $\mathbf{I} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$,
+    $\mathbf{O} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$\par
+    Find the values of the constants $a$ and $b$, such that
+    $\mathbf{M}^2 + a\mathbf{M} + b\mathbf{I} = \mathbf{O}$.
+    \cpMarks{3}
+    \cpSecRef{Sections 6.1, 6.2}
+  \QEP $\mathbf{A} = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$\par
+    Find an expression for $\lambda$, in terms of $a$, $b$, $c$ and $d$ so that
+    $\mathbf{A}^2 - (a + d)\mathbf{A} = \lambda\mathbf{I}$, where $\mathbf{I}$ is
+    the $2 \times 2$ identity matrix.
+    \cpMarks{3}
+    \cpSecRef{Sections 6.1, 6.2}
+  \QEP A matrix $\mathbf{A}$ is given as
+    $\mathbf{A} = \begin{pmatrix} 1 & 2 & b \\ 3 & 0 & 1 \\ a & -1 & 2 \end{pmatrix}$\par
+    Given that
+    $\mathbf{A}^2 = \begin{pmatrix} 3 & 3 & -1 \\ 7 & 5 & -1 \\ 9 & 6 & -1 \end{pmatrix}$,
+    find the values of $a$ and $b$.
+    \cpMarks{3}
+    \cpSecRef{Section 6.2}
+  \QEP $\mathbf{A} = \begin{pmatrix} 2 & 3 \\ p & -1 \end{pmatrix}$, where $p$ is
+    a real constant.\par
+    Given that $\mathbf{A}$ is singular,
+    \qpart{a}find the value of $p$. \cpMarks{2}
+    \par Given instead that $\det \mathbf{A} = 4$,
+    \qpart{b}find the value of $p$. \cpMarks{2}
+    \par Using the value of $p$ found in part \textbf{b},
+    \qpart{c}show that $\mathbf{A}^2 - \mathbf{A} = k\mathbf{I}$, stating the
+    value of the constant $k$. \cpMarks{2}
+    \cpSecRef{Section 6.3}
+  \QEP $\mathbf{A} = \begin{pmatrix} 4 & -1 \\ -6 & 2 \end{pmatrix}$,
+    $\mathbf{B}^{-1} = \begin{pmatrix} 2 & 0 \\ 3 & p \end{pmatrix}$
+    \qpart{a}Find $\mathbf{A}^{-1}$. \cpMarks{1}
+    \qpart{b}Find $(\mathbf{AB})^{-1}$, in terms of $p$. \cpMarks{3}
+    \par Given also that $\mathbf{AB} = \begin{pmatrix} -1 & 2 \\ 3 & -4 \end{pmatrix}$,
+    \qpart{c}find the value of $p$. \cpMarks{2}
+    \cpSecRef{Section 6.4}
+  \QEP $\mathbf{A} = \begin{pmatrix} k & 1 & -2 \\ 0 & -1 & k \\ 9 & 1 & 0 \end{pmatrix}$
+    where $k$ is a real constant.
+    \qpart{a}Find the values of $k$ for which $\mathbf{A}$ is singular. \cpMarks{3}
+    \par Given that $\mathbf{A}$ is non-singular,
+    \qpart{b}find $\mathbf{A}^{-1}$ in terms of $k$. \cpMarks{4}
+    \cpSecRef{Sections 6.3, 6.5}
+\end{ReviewExercise}
+}
+
+\newcommand{\VTSummaryItems}{%
+
+  \item $\mathrm{i} = \sqrt{-1}$. An \textbf{imaginary number} is a number of the
+    form $b\mathrm{i}$, where $b \in \mathbb{R}$. A \textbf{complex number} is
+    written in the form $a + b\mathrm{i}$, where $a, b \in \mathbb{R}$.
+  \item Complex numbers can be added or subtracted by adding or subtracting their
+    real parts and adding or subtracting their imaginary parts.
+  \item You can multiply a real number by a complex number by multiplying out the
+    brackets in the usual way.
+  \item If $b^2 - 4ac < 0$ then the quadratic equation $ax^2 + bx + c = 0$ has two
+    distinct complex roots, neither of which are real.
+  \item $\mathrm{i}^2 = -1$
+  \item You can multiply complex numbers using the same technique that you use for
+    multiplying brackets in algebra, then use $\mathrm{i}^2 = -1$ to simplify.
+  \item Powers of $\mathrm{i}$ repeat with period 4:
+    $\mathrm{i}^3 = -\mathrm{i}$, $\mathrm{i}^4 = 1$, $\mathrm{i}^5 = \mathrm{i}$, \ldots
+
+}
+
+\newcommand{\VTMethodOne}{%
+\begin{ExMethodBlock}{Method 1 (Completing the square)}
+      \exstep{z^2 + 6z = (z + 3)^2 - 9}
+             {Because $(z + 3)^2 = (z + 3)(z + 3) = z^2 + 6z + 9$}
+      \exstep{z^2 + 6z + 25 = (z + 3)^2 - 9 + 25 = (z + 3)^2 + 16}{}
+      \exstep{(z + 3)^2 + 16 = 0}{}
+      \exstep{(z + 3)^2 = -16}{}
+      \exstep{z + 3 = \pm\sqrt{-16} = \pm 4\mathrm{i}}
+             {$\sqrt{-16} = \sqrt{16 \times (-1)} = \sqrt{16}\,\sqrt{-1} = 4\mathrm{i}$}
+      \exstep{z = -3 \pm 4\mathrm{i}}{}
+      \exstep{z = -3 + 4\mathrm{i},\quad z = -3 - 4\mathrm{i}}
+             {You can use your calculator to find the complex roots of a
+              quadratic equation like this one.}
+    \end{ExMethodBlock}
+}
+
+\newcommand{\VTMethodTwo}{%
+\begin{ExMethodBlock}{Method 2 (Quadratic formula)}
+      \exstep{z = \frac{-6 \pm \sqrt{6^2 - 4 \times 1 \times 25}}{2}}
+             {Using $z = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$}
+      \exstep{\phantom{z} = \frac{-6 \pm \sqrt{-64}}{2}}{}
+      \exstep{z = \frac{-6 \pm 8\mathrm{i}}{2} = -3 \pm 4\mathrm{i}}
+             {$\sqrt{-64} = \sqrt{64 \times (-1)} = \sqrt{64}\,\sqrt{-1} = 8\mathrm{i}$}
+      \exstep{z = -3 + 4\mathrm{i},\quad z = -3 - 4\mathrm{i}}{}
+    \end{ExMethodBlock}
+}

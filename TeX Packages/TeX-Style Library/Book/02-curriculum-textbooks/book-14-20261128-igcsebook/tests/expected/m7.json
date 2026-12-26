@@ -1,0 +1,51 @@
+{
+  "source": "blueprint III-M7 and part IV; design/design_18 (CHECKPOINT v11). Reference pages are read from raw/ (full book, folio = pdf index - 9) only to measure.",
+  "tolerance_bp": 0.3,
+  "max_latex_runs": 5,
+  "min_integration_pages": 60,
+  "replica_pages": {
+    "replica-openers": [2, 3, 248, 249, 438, 439],
+    "replica-body": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 19, 23, 48, 96, 97, 98, 99],
+    "replica-index": [544, 545, 546, 547, 548]
+  },
+  "exceptions": [
+    { "id": "CF-32", "why": "recto margin rule at 482.00 by decision; the book has 483.50-483.75",
+      "items": ["margin x"], "folios": [5, 7, 9, 11, 13, 19, 23], "ref": [483.4, 483.8], "ours": [481.9, 482.1], "max": 1.85 },
+    { "id": "CF-29", "why": "the book's verso index frame is shifted (-0.25, -0.72); standard places used",
+      "items": ["folio", "tab"], "folios": [544, 546, 548], "max": 0.8 },
+    { "id": "CF-30", "why": "side block, rule and label made symmetric after the recto pages",
+      "items": ["side block", "side rule", "side label"], "folios": [544, 546, 548], "max": 2.55 },
+    { "id": "CF-30", "why": "recto side block ends at 544.25 (book 544.94)",
+      "items": ["side block"], "folios": [545, 547, 549], "max": 0.75 },
+    { "id": "GEO-10", "why": "first column baseline standardised to 43.3 (book 42.9-43.32)",
+      "items": ["column top"], "folios": [548, 549], "max": 0.45 },
+    { "id": "HAND-TITLE", "why": "two-line titles are set by hand in the book: last baselines 85.58-88.87 on 16 openers; CMP-17 records 85.88. Accepted by the user 2026-11-28",
+      "items": ["chapter title"], "folios": [96], "max": 2.05 },
+    { "id": "PHOTO-T3", "why": "the T3 photograph is 716.16 high, the class uses 715.44; both feet lie at or beyond the bleed edge 705.82, so nothing visible differs. Accepted by the user 2026-11-28",
+      "items": ["photo"], "folios": [248, 249], "max": 0.75 }
+  ],
+  "not_criteria": {
+    "margin ends": "IV.1: against the sample only colour and number of segments are required; ends follow the content and are placed by hand in the book (Q4)"
+  },
+  "log_allow": [
+    "unicode-math Warning: I'm going to overwrite the following commands",
+    "unicode-math Warning: Using \\\\overbracket and \\\\underbracket from"
+  ],
+  "wrong_input": {
+    "chapter coverage": ["\\mainmatter\\chapter[coverage=purple]{A}x", "purple"],
+    "chapter key": ["\\mainmatter\\chapter[colour=red]{A}x", "igm/chapter/colour"],
+    "tenth topic": ["\\mainmatter\\setcounter{igmtopic}{9}\\topic{Ten}x", "nine topics"],
+    "exercise cont": ["\\mainmatter\\chapter{A}\\begin{exercise}[cont=sometimes]\\question a\\end{exercise}", "igm/exercise/cont"],
+    "syllabus open": ["\\mainmatter\\begin{topicopener}{T}\\begin{syllabus}[open=left]x\\end{syllabus}\\end{topicopener}", "igm/syllabus/open"],
+    "marginfig key": ["\\mainmatter\\chapter{A}\\marginfig[wide=3]{x}text", "igm/figure/wide"],
+    "index range": ["\\mainmatter x\\idx[range=middle]{a}", "igm/idx/range"],
+    "table type": ["\\mainmatter\\chapter{A}\\begin{dottedtable}[huge]a\\end{dottedtable}", "igm/table/huge"],
+    "callout key": ["\\mainmatter\\chapter{A}x\\callout[colour=1]{n}", "igm/callout/colour"],
+    "fraction key": ["\\mainmatter $\\bookfrac[fat]{1}{2}$", "igm/frac/fat"],
+    "oneside": ["x", "oneside", "oneside"],
+    "unknown option": ["x", "colour", "colour=red"]
+  },
+  "packages": {
+    "amssymb": "error", "titlesec": "warning", "fancyhdr": "warning", "microtype": "warning"
+  }
+}

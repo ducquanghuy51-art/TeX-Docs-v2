@@ -1,0 +1,222 @@
+% ibp-margin.sty -- vat the cot le: CMP-19 (nhan NoS + thanh moc), CMP-25,
+% CMP-20 (dia cau), CMP-21 (banh rang), CMP-37 (ban tay).
+% GR-12: cot le LUON ben trai tren ca hai mat; KHONG dung \marginpar.
+% Vi tri ngang can 2 luot bien dich (zref-savepos); latexmk tu chay lai.
+% Icon la hinh VE LAI don gian, khong phai ban sao net ve cua sach.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-margin}[2026-11-28 v0.1 IB Physics: margin objects]
+\RequirePackage{ibp-core}
+\RequirePackage{ibp-colors}
+\RequirePackage{ibp-fonts}
+\RequirePackage{ibp-geometry}
+\RequirePackage{ibp-spacing}
+\RequirePackage{ibp-headings}
+\RequirePackage{zref-savepos}
+\RequirePackage{tikz}
+
+% luu kem so trang (de biet trang chan/le khi dat vat the)
+% \noexpand BAT BUOC: neu khong, so trang bi doc ngay luc DAN CHU, nen moc cua
+% doan vat qua trang mang so trang cu va vat the le lech do chenh hai le (34 px)
+\zref@newprop{ibpage}[1]{\noexpand\the\c@page}
+\zref@addprop{savepos}{ibpage}
+
+\newcounter{ib@mark}
+\newif\ifib@missing
+\newcommand\ib@zr[2]{\zref@extractdefault{#1}{#2}{0}}
+\newcommand\ib@known[3]{\zref@ifrefundefined{#1}{\global\ib@missingtrue#3}{#2}}
+\AtEndDocument{\ifib@missing
+  \PackageWarningNoLine{ibp-margin}{Vat the le chua co vi tri: bien dich lai}\fi}
+
+% Mep trai cot chu tinh tu mep trai giay, theo parity cua trang #1
+\newcommand\ib@columnx[1]{%
+  \ifodd#1 \dimexpr\ibInner+\ibTextOff\relax
+  \else \dimexpr\ibOuter+\ibTextOff\relax\fi}
+
+% \ib@draw{lenh tikz}: ve trong he toa do px, goc = (mep trai hien tai, baseline),
+% y huong XUONG. Hop co kich thuoc 0.
+\newcommand\ib@draw[1]{%
+  \rlap{\smash{\begin{tikzpicture}[x=\ibpx{1},y=-\ibpx{1},baseline=0pt,
+      inner sep=0pt,outer sep=0pt]
+    \useasboundingbox (0,0) rectangle (0,0);
+    #1%
+  \end{tikzpicture}}}}
+
+% TRONG HOP: noi dung tcolorbox bi pgf doi cho, va XeTeX KHONG tinh phep doi do
+% vao toa do luu (lech toi 258 px trong ibPanel). Vi vay moi hop luu them mot moc
+% \ib@boxref o mep trai noi dung va khai bao \ib@boxorigin (mep do tinh tu L);
+% do lech ngang lay theo HIEU hai moc, sai so chung tu triet tieu.
+\def\ib@boxref{}
+\def\ib@boxorigin{0pt}
+% dung o che do doc, sat mep trai noi dung hop: de lai mot hbox rong mang moc.
+% Ten moc phai gan NGOAI \hbox, neu khong no mat khi hop dong lai.
+\newcommand\ib@boxmarkbox{%
+  \stepcounter{ib@mark}\edef\ib@boxref{ibm-\theib@mark}%
+  \hbox{\zsavepos{\ib@boxref}}}
+% \ib@drawat{moc}{lenh tikz}: ve voi goc = (L, baseline hien tai); do lech ngang
+% tinh tu vi tri da luu cua {moc}, la moc dat NGAY TAI diem hien tai.
+\newcommand\ib@drawat[2]{%
+  \def\ib@dx{0pt}%
+  \ifx\ib@boxref\@empty
+    \ib@known{#1}%
+      {\edef\ib@dx{\the\dimexpr\ib@columnx{\ib@zr{#1}{ibpage}}%
+                   -\ib@zr{#1}{posx}sp\relax}}{}%
+  \else
+    \ib@known{#1}{\ib@known{\ib@boxref}%
+      % hop NGAT TRANG: moc hop o trang truoc, khac parity; cong do chenh le
+      {\edef\ib@dx{\the\dimexpr\ib@zr{\ib@boxref}{posx}sp%
+                   -\ib@zr{#1}{posx}sp-\ib@boxorigin
+                   +\ib@columnx{\ib@zr{#1}{ibpage}}%
+                   -\ib@columnx{\ib@zr{\ib@boxref}{ibpage}}\relax}}{}}{}%
+  \fi
+  \rlap{\kern\ib@dx\ib@draw{#2}}}
+% \ibMargin{lenh tikz}: goc = (L, baseline cua dong hien tai), bat ke dang thut
+% dau dong hay nam trong danh sach.
+\newcommand\ibMargin[1]{%
+  \leavevmode
+  \stepcounter{ib@mark}\edef\ib@here{ibm-\theib@mark}%
+  \zsavepos{\ib@here}%
+  \ib@drawat{\ib@here}{#1}\ignorespaces}
+
+% ---- toa do px tuong doi L ----
+\newcommand*\ib@textoffpx{257.8}          % L - L0
+\edef\ib@lzero{-\ib@textoffpx}
+
+% ================= CMP-20, 21, 37: icon =================
+% [mep phai, px so voi L] [dinh, px so voi baseline]. CF-07: dat tay theo trang.
+\newcommand*\ibIconTop{-19}               % do: -17..-20 px
+\NewDocumentCommand\ibglobe{O{-39} O{\ibIconTop}}
+  {\ibMargin{\ib@globe{#1}{#2}}}
+\NewDocumentCommand\ibgears{O{-25} O{\ibIconTop}}
+  {\ibMargin{\ib@gears{#1}{#2}}}
+\NewDocumentCommand\ibhand{O{-32} O{\ibIconTop}}
+  {\ibMargin{\ib@hand{#1}{#2}}}
+
+\def\ib@globe#1#2{%
+  \begin{scope}[shift={({#1-26.75},{#2+26.75})}]
+    \fill[ibGlobe] (0,0) circle[radius=\ibpx{26.75}];
+    \begin{scope}
+      \clip (0,0) circle[radius=\ibpx{26.75}];
+      \begin{scope}[rotate=-20,draw=white,line width=\ibpx{2.6}]
+        \draw (0,-30)--(0,30);
+        \draw (0,0) ellipse[x radius=\ibpx{14},y radius=\ibpx{27}];
+        \draw (-30,0)--(30,0);
+        \draw (-30,-13)--(30,-13); \draw (-30,13)--(30,13);
+      \end{scope}
+    \end{scope}
+  \end{scope}}
+
+% banh rang: tam (#1,#2), ban kinh ngoai #3, so rang #4
+\def\ib@cog#1#2#3#4{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \k in {1,...,#4}{%
+      \fill[ibSkills,rotate={360*\k/#4}]
+        ({-0.17*#3},{-1.0*#3}) rectangle ({0.17*#3},{-0.6*#3});}
+    \fill[ibSkills] (0,0) circle[radius=\ibpx{0.76*#3}];
+    \fill[white]    (0,0) circle[radius=\ibpx{0.48*#3}];
+    \fill[ibSkills] (0,0) circle[radius=\ibpx{0.24*#3}];
+  \end{scope}}
+% khung 75 x 63 px
+\def\ib@gears#1#2{%
+  \begin{scope}[shift={({#1-75},{#2})}]
+    \ib@cog{35}{12}{12}{8}
+    \ib@cog{18}{40}{18}{8}
+    \ib@cog{54}{42}{21}{8}
+  \end{scope}}
+
+\def\ib@hand#1#2{%
+  \begin{scope}[shift={({#1-26.5},{#2+26.5})}]
+    \fill[ibHand] (0,0) circle[radius=\ibpx{26.5}];
+    \fill[white,rounded corners=\ibpx{2}]
+      (-7,-16)--(-2,-16)--(-2,-4)--(3,-4)--(3,-2)--(8,-2)--(8,0)--(13,0)--(13,10)
+      --(9,17)--(-5,17)--(-14,3)--(-11,0)--(-7,5)--cycle;
+  \end{scope}}
+
+% ================= CMP-19 + CMP-25: Nature of Science =================
+\newlength\ibPreNoS \setlength\ibPreNoS{\ibbp{6}}   % VR-31: 12.125 + 6
+% hop nhan (GEO-06), toa do so voi L va baseline dong tieu de
+\newcommand*\ib@nosboxtop{-29}
+\newcommand*\ib@nosboxbot{15}
+\newcommand*\ib@nosboxwidth{237}          % CF-05: mac dinh 237, Intro 227
+\newcommand*\ib@stemwidth{5.2}            % GEO-01/06: 2.0bp
+% dinh vung chu va day vung chu (px tu mep tren giay), dung khi thanh bi ngat
+\newcommand*\ib@texttoppx{180}
+
+\newcommand\ib@noslabel[2]{% #1 be rong hop, #2 chu nhan
+  \fill[ibNoS] (\ib@lzero+0.5,\ib@nosboxtop) rectangle (\ib@lzero+#1,\ib@nosboxbot);
+  \node[anchor=base west] at (\ib@lzero+11,0)
+    {\ibType{MARGIN-LABEL}\strut#2};}
+\newcommand\ib@stem[2]{% tu y=#1 den y=#2 (px so voi baseline neo)
+  \fill[ibNoS] (\ib@lzero+0.5,#1) rectangle (\ib@lzero+0.5+\ib@stemwidth,#2);}
+
+% khoang cach doc (px) tu moc #1 xuong moc #2 tren cung trang
+\newcommand\ib@pxbetween[2]{%
+  \fpeval{round((\ib@zr{#1}{posy}-\ib@zr{#2}{posy}) / \number\dimexpr\ibpx{100}\relax * 100, 2)}}
+% y (px tu mep tren giay) cua moc #1
+\newcommand\ib@pxfromtop[1]{%
+  \fpeval{round((\number\paperheight-\ib@zr{#1}{posy}) / \number\dimexpr\ibpx{100}\relax * 100, 2)}}
+
+% ha them chu thich le (px) khi no dung ngay sau tieu de hop chuyen de
+\def\ib@capextra{0}
+\newcounter{ib@nos}
+% \ibNoSStem{bp}: thanh moc cua ibNoS KE TIEP dung o do sau nay duoi baseline
+% tieu de, thay vi chay toi dong cuoi (CF-06; trang Introduction: 24.2)
+\def\ib@stemover{}
+\newcommand\ibNoSStem[1]{\gdef\ib@stemover{#1}}
+% Do dai phan thanh tren trang BAT DAU -> \ib@end (px duoi baseline tieu de).
+% Chua biet vi tri (luot 1) thi thanh chi cao bang hop.
+\newcommand\ib@nosextent[2]{% #1 moc dau, #2 moc cuoi
+  \edef\ib@end{\ib@nosboxbot}%
+  \zref@ifrefundefined{#2}{\global\ib@missingtrue}{%
+    \zref@ifrefundefined{#1}{\global\ib@missingtrue}{%
+      \ifnum\ib@zr{#1}{ibpage}=\ib@zr{#2}{ibpage}\relax
+        \edef\ib@end{\ib@pxbetween{#1}{#2}}%
+      \else
+        % ngat trang [HYPOTHESIS, WL-32]: thanh chay toi day vung chu
+        \edef\ib@end{\fpeval{round((67.3+\ib@bodybp)*1569/612 - \ib@pxfromtop{#1},2)}}%
+        \ifnum\numexpr\ib@zr{#2}{ibpage}-\ib@zr{#1}{ibpage}\relax>1
+          \PackageWarning{ibp-margin}{ibNoS dai qua 2 trang: thieu thanh o trang giua}%
+        \fi
+      \fi}}}
+\ExplSyntaxOn
+\edef \ib@bodybp { \tl_use:N \g_ibp_bodyheight_tl }
+\ExplSyntaxOff
+% Phan thanh tren trang KET THUC, chi khi khac trang bat dau: ve nguoc len.
+% Dung chinh moc cuoi de tinh do lech ngang.
+\newcommand\ib@noslast[2]{%
+  \zref@ifrefundefined{#1}{}{\zref@ifrefundefined{#2}{}{%
+    \ifnum\ib@zr{#1}{ibpage}=\ib@zr{#2}{ibpage}\relax\else
+      \edef\ib@up{\fpeval{round(\ib@texttoppx - \ib@pxfromtop{#2},2)}}%
+      \ib@drawat{#2}{\ib@stem{\ib@up}{0}}%
+    \fi}}}
+
+% Dat #1 (che do ngang) tai dung baseline cua dong vua ket thuc
+\newcommand\ib@atlastbaseline[1]{%
+  \par
+  \ifdim\prevdepth>-1000pt \ib@pd=\prevdepth \else \ib@pd=0pt \fi
+  \nobreak\nointerlineskip\kern-\ib@pd
+  \hbox to0pt{\setbox\z@\hbox{#1}\ht\z@\z@\dp\z@\z@\box\z@\hss}%
+  \nobreak\kern\ib@pd\prevdepth=\ib@pd}
+\newdimen\ib@pd
+
+% \begin{ibNoS}[nhan][be rong hop px]{chu de}  ...  \end{ibNoS}
+% Thanh moc chay tu day hop toi baseline dong cuoi cua noi dung.
+\NewDocumentEnvironment{ibNoS}{O{Nature of Science} O{\ib@nosboxwidth} m}
+  {\stepcounter{ib@nos}%
+   \edef\ib@nosid{\theib@nos}%
+   \ib@headblock{\ibPreNoS}{\ibLeadValue}{%
+     \ibType{H-NOS}\ib@lead{\ibLeadValue}\noindent
+     \zsavepos{ibnos-a\ib@nosid}%
+     \ib@nosextent{ibnos-a\ib@nosid}{ibnos-b\ib@nosid}%
+     \ifx\ib@stemover\@empty\else
+       \edef\ib@end{\fpeval{(\ib@stemover)*1569/612}}%
+     \fi
+     \ib@drawat{ibnos-a\ib@nosid}{%
+       \ib@noslabel{#2}{#1}\ib@stem{\ib@nosboxbot}{\ib@end}}%
+     #3\strut}%
+   \def\ib@nosend{ibnos-b\ib@nosid}\def\ib@nosbeg{ibnos-a\ib@nosid}%
+   % thanh dat tay thi khong ve phan noi o trang sau
+   \ifx\ib@stemover\@empty\else\def\ib@nosbeg{}\gdef\ib@stemover{}\fi
+   \ibType{BODY}\ibRagged}
+  {\ib@atlastbaseline{\leavevmode\zsavepos{\ib@nosend}%
+     \ifx\ib@nosbeg\@empty\else\ib@noslast{\ib@nosbeg}{\ib@nosend}\fi}}
+\endinput

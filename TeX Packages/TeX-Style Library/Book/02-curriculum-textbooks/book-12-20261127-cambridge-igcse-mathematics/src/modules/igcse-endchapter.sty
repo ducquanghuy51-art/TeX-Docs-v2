@@ -1,0 +1,258 @@
+%% igcse-endchapter.sty -- CMP-44 Summary (GEO-11), CMP-45..47 Examination
+%% practice (GEO-12), ART-SH2; BR-27..30.
+%%   \begin{chaptersummary}
+%%     \summarycolumn{Do you know the following?}{\item .. \item ..}
+%%     \summarycolumn{Are you able to . . . ?}{\item ..}
+%%   \end{chaptersummary}
+%%   \begin{exampractice}
+%%     \examsection{Exam-style questions}
+%%     \item .. \begin{subparts}..\end{subparts}
+%%     \pastpaper{noi dung cau}{nguon}{diem}
+%%   \end{exampractice}
+%% ADR-15 (duyet 2026-11-28): nen COL33 cho moi chuong. ADR-16 (duyet
+%% 2026-11-28): bang trang mot trang, tran thi BAO LOI; [split] cho phep tach.
+%% Bong ART-SH2 dung bang cac lop trong suot.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{igcse-endchapter}[2026-11-27 v1.0 IGCSE chapter end (M7)]
+
+\RequirePackage{igcse-tokens}
+\RequirePackage{igcse-colors}
+\RequirePackage{igcse-fonts}
+\RequirePackage{igcse-geometry}
+\RequirePackage{igcse-art}
+\RequirePackage{igcse-pagestyles}
+\RequirePackage{igcse-headings}
+\RequirePackage{igcse-questions}
+
+% x mep trai khung chu cua mat hien hanh (cot le cung la mep khung)
+\newcommand\igc@framex{\igcSidebarX}
+
+% ================= CMP-44: Summary ================================
+\newbox\igc@sumA \newbox\igc@sumB
+\newcount\igc@sumcols
+\newif\ifigc@sumfirst
+
+\newcommand\igc@sumbullet{%
+  \smash{\lower\igcDim{sum.bullet.drop}\hbox{%
+    \color{igcAccent}\igcTypBUL\textbullet}}}
+\newcommand\igc@sumitem{%
+  \par
+  \ifigc@sumfirst
+    \global\igc@sumfirstfalse
+    \vskip\dimexpr\igcDim{sum.bullet.gap}-\igcDim{base}\relax
+  \else
+    \vskip\dimexpr\igcDim{sum.item.pitch}-\igcDim{base}\relax
+  \fi
+  \noindent\llap{\hb@xt@\igcDim{sum.text.x}{\igc@sumbullet\hss}}%
+  \ignorespaces}
+
+% [#1] ha rieng cot nay (mac dinh hai cot ngang nhau), #2 tieu de cot,
+% #3 cac \item. Cot 1 trai, cot 2 phai; khong can bang.
+\gdef\igc@sumdropA{0bp}
+\gdef\igc@sumdropB{0bp}
+\NewDocumentCommand\summarycolumn{O{0bp}m+m}{%
+  \global\advance\igc@sumcols\@ne
+  \expandafter\xdef\csname igc@sumdrop\ifnum\igc@sumcols=\@ne A\else B\fi
+    \endcsname{\the\dimexpr#1\relax}%
+  \ifnum\igc@sumcols>2
+    \PackageError{igcse-endchapter}{Summary has only two columns}
+      {Merge the extra column into one of the first two.}%
+  \else
+    \global\setbox\ifnum\igc@sumcols=\@ne\igc@sumA\else\igc@sumB\fi
+    \vtop{%
+      \hsize=\igcDim{sum.col\the\igc@sumcols.w}\relax \linewidth=\hsize
+      \parindent=\z@ \parskip=\z@ \igc@ragged
+      \color@begingroup
+      \noindent\color{COL01}\igcTypSUMH#2\par
+      \igcTypSUMB
+      \advance\leftskip\igcDim{sum.text.x}\relax
+      \global\igc@sumfirsttrue
+      \let\item\igc@sumitem
+      #3\par
+      \color@endgroup}%
+  \fi
+  \ignorespaces}
+
+% canh bao khi cot vuot day khung (khong co ngat cot tu dong)
+\newcommand\igc@sumfit[3]{%
+  \ifdim\dimexpr#2+\ht#1+\dp#1\relax>\dimexpr\igcDim{frame.bottom}\relax
+    \PackageWarning{igcse-endchapter}{Summary column #3 runs past the
+      text frame}%
+  \fi}
+
+\newenvironment{chaptersummary}[1][Summary]
+  {\def\igc@sumtitle{#1}%
+   \igcSetPageContext{body}% BR-27: sang trang moi
+   \global\igc@sumcols=\z@
+   \global\setbox\igc@sumA\box\voidb@x
+   \global\setbox\igc@sumB\box\voidb@x}
+  {\igc@sumfit\igc@sumA{\igcDim{sum.head1.base}+\igc@sumdropA}{1}%
+   \igc@sumfit\igc@sumB{\igcDim{sum.head1.base}+\igc@sumdropB}{2}%
+   \igc@topline
+   \igc@absblock{%
+     \igc@abs{\igc@framex}{\igcDim{sum.title.base}}
+       {\hbox{\color{igcAccent}\igcTypTTL\igc@sumtitle}}%
+     \ifvoid\igc@sumA\else
+       \igc@abs{\igc@framex}
+         {\dimexpr\igcDim{sum.head1.base}+\igc@sumdropA\relax}{\box\igc@sumA}%
+     \fi
+     \ifvoid\igc@sumB\else
+       \igc@abs{\dimexpr\igc@framex+\igcDim{sum.col.pitch}\relax}
+         {\dimexpr\igcDim{sum.head1.base}+\igc@sumdropB\relax}{\box\igc@sumB}%
+     \fi}%
+   \clearpage}
+
+% ================= CMP-45: nen + bang trang + ART-SH2 =====================
+% do lech tung moc so voi mep trai bang (mau: bang tai x = 53.86)
+\newcommand\igc@examoff[1]{(\igcDim{#1}-\igcDim{exam.panel.x})}
+\newcommand\igc@exambottom{%
+  \dimexpr\igcDim{exam.panel.y}+\igcDim{exam.panel.h}\relax}
+
+% bong: 11 lop trong suot long nhau, lech phai-duoi sh.off; do duc tung lop
+% khop do sang do duoi mep phai va mep day cua mau
+\newcommand\igc@examshadow{%
+  \begin{tikzpicture}[baseline=0bp]
+    \useasboundingbox (0bp,0bp) rectangle (0bp,0bp);
+    \edef\igc@W{\the\dimexpr\igcDim{exam.panel.w}\relax}%
+    \edef\igc@H{\the\dimexpr\igcDim{exam.panel.h}\relax}%
+    \edef\igc@O{\the\dimexpr\igcDim{exam.sh.off}\relax}%
+    \edef\igc@Sp{\the\dimexpr\igcDim{exam.sh.spread}\relax}%
+    \foreach \i/\a in {11/.030,10/.031,9/.032,8/.044,7/.046,6/.060,
+                       5/.077,4/.083,3/.106,2/.115,1/.12}{%
+      \pgfmathsetmacro\igce{\igc@Sp*\i/11-\igc@O}%
+      \pgfmathsetmacro\igcr{max(\igce,0.5)}%
+      \fill[black, fill opacity=\a, rounded corners=\igcr pt]
+        (\igc@O-\igce pt, -\igc@O-\igce pt) rectangle
+        (\igc@W+\igc@O+\igce pt, \igc@H-\igc@O+\igce pt);}%
+  \end{tikzpicture}}
+
+\newcommand\igc@examsheet{%
+  \ifdefstring\igc@style{exam}{%
+    \igc@at{0bp}{\igcDim{page.h}}{%
+      \color{COL33}\vrule\@width\igcDim{page.w}\@height\igcDim{page.h}}%
+    \ifigc@proof\else
+      \igc@at{\igc@framex}{\igc@exambottom}{\igc@examshadow}%
+    \fi
+    \igc@at{\igc@framex}{\igc@exambottom}{%
+      \color[cmyk]{0,0,0,0}%
+      \vrule\@width\igcDim{exam.panel.w}\@height\igcDim{exam.panel.h}}%
+  }{}}
+% nen phai ve TRUOC running header cua pagestyles
+\AddToHook{shipout/background}[igcse/examsheet]{\igc@examsheet}
+\DeclareHookRule{shipout/background}{igcse/examsheet}{before}{igcse/pagestyles}
+
+% ================= CMP-46, 47: cau hoi, diem, nguon ========================
+\newif\ifigc@examsecopen % vua mo muc: cau ke tiep cach sec.to.q
+\newif\ifigc@examstart   % chua co muc nao: muc dau da nam dung baseline
+\newcount\igc@exampage
+\newdimen\igc@examtopskip \newdimen\igc@examcolht
+\newdimen\igc@examright
+% ADR-16: [split] cho phep tach bang trang sang trang sau
+\newif\ifigc@examsplit
+\def\igc@examtitle{Examination practice}
+\pgfqkeys{/igc/exam}{
+  split/.code={\igc@examsplittrue},
+  title/.code={\def\igc@examtitle{#1}}}
+
+\NewDocumentCommand\examsection{m}{%
+  \ifigc@examstart
+    \global\igc@examstartfalse
+    \par\global\igc@skipbefore=-\maxdimen
+  \else
+    \igc@vgap{\igcDim{exam.past.gap}}%
+  \fi
+  \setcounter{igcQuestion}{0}%
+  \noindent\kern-\dimexpr\igc@examoff{exam.qtext.x}
+    -\igc@examoff{exam.title.x}\relax
+  {\color{COL29}\igcTypSECTwo#1}\par
+  \global\igc@examsecopentrue
+  \global\igc@hadpartsfalse}
+
+\newcommand\igc@examitem{%
+  \ifigc@examsecopen
+    \igc@vgap{\igcDim{exam.sec.to.q}}%
+    \global\igc@examsecopenfalse
+  \else
+    \igc@vgap{\igcDim{exam.q}}%
+  \fi
+  \stepcounter{igcQuestion}%
+  \noindent\llap{\hb@xt@\dimexpr\igcDim{exam.qtext.x}
+    -\igcDim{exam.qnum.x}\relax{%
+      \igcTypQNTwo\arabic{igcQuestion}\hss}}%
+  \ignorespaces}
+
+% dong toan dung rieng, thut bang chu cau hoi
+\NewDocumentCommand\examdisplay{+m}{%
+  \igc@vgap{\igcDim{ex.q.after.sub}}\noindent#1\par}
+
+% [n] canh phai tai mep noi dung, cung baseline dong cuoi
+\NewDocumentCommand\exammarks{m}{%
+  \unskip\nobreak\hfill\hbox{[#1]}%
+  {\parfillskip=\z@ \rightskip=\igc@examright \par}}
+% nguon: nghieng 8, canh phai, cach dong noi dung cuoi 20.5
+\NewDocumentCommand\examsource{m}{%
+  % TYP-SRC co leading rieng: bu de baseline cach dung exam.src.gap
+  \igc@vgap{\dimexpr\igcDim{exam.src.gap}+\igcDim{base}
+    -\igcDim{typ.SRC.lead}\relax}%
+  {\parfillskip=\z@ \leftskip=\z@ \@plus 1fil \rightskip=\igc@examright
+   \noindent\igcTypSRC[#1]\par}}
+% BR-30: cau de thi bat buoc co nguon
+\NewDocumentCommand\pastpaper{+mmm}{%
+  \igc@examitem#1\exammarks{#3}%
+  \ifblank{#2}
+    {\PackageWarning{igcse-endchapter}{Past paper question without a
+       source (BR-30)}}
+    {\examsource{#2}}}
+
+% \begin{exampractice}[title=..,split]
+\newenvironment{exampractice}[1][]
+  {\igc@examsplitfalse \def\igc@examtitle{Examination practice}%
+   \pgfqkeys{/igc/exam}{#1}%
+   \igcSetPageContext{exam}%
+   \global\igc@exampage=\ReadonlyShipoutCounter
+   % chua le day trong bang trang
+   \global\igc@examcolht=\@colht
+   \global\advance\@colht -\dimexpr\igcDim{exam.pad.bottom}\relax
+   \global\@colroom=\@colht \global\vsize=\@colht
+   \parskip=\z@ \parindent=\z@
+   % le trai = vi tri chu cau hoi; le phai = mep noi dung 575.4 (so voi mat
+   % recto cua mau). Khoang main.x - mep khung nhu nhau tren hai mat.
+   \leftskip=\dimexpr\igc@framex+\igc@examoff{exam.qtext.x}
+     -\igcDim{main.x.\igcPageSide}\relax
+   \igc@examright=\dimexpr\igcDim{main.x.\igcPageSide}+\igcDim{main.w}
+     -\igc@framex-\igcDim{exam.panel.w}+\igcDim{exam.pad.right}\relax
+   \rightskip=\dimexpr\igc@examright\relax
+     \@plus\igcDim{body.rag}\relax
+   \igc@topline
+   \igc@absblock{%
+     \igc@abs{\dimexpr\igc@framex+\igc@examoff{exam.title.x}\relax}
+       {\igcDim{exam.title.base}}
+       {\hbox{\color{igcAccent}\igcTypTTL\igc@examtitle}}}%
+   \igc@nextbaseline{\igcDim{exam.sec.base}}%
+   % trang tiep theo (khi tran): dong dau nam TRONG bang trang, cung baseline
+   % voi tieu de. Dat sau khi trang dau da co noi dung.
+   \global\igc@examtopskip=\topskip
+   \global\topskip=\dimexpr\igcDim{exam.title.base}-\igcDim{text.top}\relax
+   \global\igc@examstarttrue \global\igc@examsecopenfalse
+   \setcounter{igcQuestion}{0}%
+   \let\item\igc@examitem}
+  {\par\clearpage
+   \global\topskip=\igc@examtopskip
+   \global\@colht=\igc@examcolht
+   \global\@colroom=\@colht \global\vsize=\@colht
+   \ifnum\numexpr\ReadonlyShipoutCounter-\igc@exampage\relax>\@ne
+     \ifigc@examsplit
+       \PackageWarning{igcse-endchapter}{Examination practice split over
+         \the\numexpr\ReadonlyShipoutCounter-\igc@exampage\relax\space
+         white sheets (ADR-16); the sample only shows one}%
+     \else
+       \PackageError{igcse-endchapter}{Examination practice needs
+         \the\numexpr\ReadonlyShipoutCounter-\igc@exampage\relax\space
+         pages but the white sheet holds one (ADR-16)}
+         {Shorten the questions, or allow a second sheet with
+          \string\begin{exampractice}[split].}%
+     \fi
+   \fi
+   \pagestyle{body}}
+
+\endinput

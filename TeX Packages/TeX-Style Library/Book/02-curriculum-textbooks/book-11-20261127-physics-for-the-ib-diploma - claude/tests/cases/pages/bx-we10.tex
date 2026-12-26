@@ -1,0 +1,32 @@
+% Sinh tu tests/gen_boxes.py -- khong sua tay
+\documentclass{ib-physics}
+\input{rhythm-body}
+\begin{document}
+\setcounter{page}{10}\thispagestyle{empty}
+\ibSetChapterColors{1}\setcounter{chapter}{1}
+\ibType{BODY}\ibRagged\setcounter{ibexample}{2}
+\null\par\nointerlineskip\vbox to0pt{\kern\dimexpr\ibpx{995}-\ibTopMargin-\topskip\relax\nointerlineskip\vbox{%
+\hsize=\textwidth \linewidth=\textwidth
+\begin{ibExample}
+Hold the line here.
+\begin{ibparts}
+\item Hold the line here.
+\item Hold the line here.
+\item Hold the line here.
+\end{ibparts}
+\begin{ibSolution}
+\begin{ibparts}
+\item Hold the line here.
+\end{ibparts}
+\vskip\ibBoxPar
+\begin{ibparts}[start=2]
+\item Hold the line here.
+\end{ibparts}
+\vskip\ibBoxPar
+\begin{ibparts}[start=3]
+\item Hold the line $\ibfrac{1}{50}$
+\end{ibparts}
+\end{ibSolution}
+\end{ibExample}}\vss}
+\null
+\end{document}

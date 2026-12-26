@@ -1,0 +1,47 @@
+% C3: real placement modes and a deliberately over-page knowledge list.
+\documentclass[10pt,twoside,openany]{book}
+\usepackage{pearson-cp1}
+\newcommand{\KnowledgeParagraph}{Complex numbers extend the real numbers.
+The number $a+b\mathrm{i}$ has real part $a$ and imaginary part $b$.
+The conjugate is $a-b\mathrm{i}$, and the product of a complex number and its
+conjugate is real. This connection helps us simplify a quotient.\par}
+\begin{document}
+\setcounter{chapter}{1}
+\section{Knowledge panels}
+\begin{KeyPoint}
+\begin{itemize}
+\item K01: $\mathrm{i}^2=-1$.
+\item A complex number has the form $a+b\mathrm{i}$, where $a,b\in\mathbb R$.
+\item The conjugate of $a+b\mathrm{i}$ is $a-b\mathrm{i}$.
+\end{itemize}
+\end{KeyPoint}
+\begin{Links}[i][0.6\linewidth]
+K02: Compare the discriminant with the existence of real roots.
+\cpBack{Pure Year 1, Section 2.5}
+\end{Links}
+\begin{ExerciseSet}\begin{cpQuestions}
+\Q \cpSideBySide[0.50\linewidth]{K03: Find the roots of $z^2+4=0$.}
+{Links}{Use $\mathrm{i}^2=-1$ to express the two roots.}
+\end{cpQuestions}\end{ExerciseSet}
+\clearpage
+\section*{Floated Links and an explicit panel option}
+\begin{Links}[f][0.4\textwidth]
+K04: A conjugate links division of complex numbers to real denominators.
+\end{Links}
+\KnowledgeParagraph\KnowledgeParagraph\KnowledgeParagraph\KnowledgeParagraph
+\par\vspace{12mm}
+\begin{KeyPoint}[width=0.8\linewidth]
+K05: Optional tcolorbox keys remain accepted. The default panel uses the
+same knowledge fill as Links.
+\end{KeyPoint}
+\clearpage
+\section*{A knowledge panel longer than one page}
+\begin{KeyPoint}
+\begin{enumerate}
+\ExplSyntaxOn
+\int_step_inline:nn {32}{\item KLONG-#1:~The~conjugate~of~$a+b\mathrm{i}$~is~$a-b\mathrm{i}$.~Their~product~is~$a^2+b^2$.~This~identity~allows~division~to~be~expressed~with~a~real~denominator.}
+\ExplSyntaxOff
+\end{enumerate}
+\end{KeyPoint}
+\noindent KEND: All 32 knowledge items must remain present after splitting.
+\end{document}

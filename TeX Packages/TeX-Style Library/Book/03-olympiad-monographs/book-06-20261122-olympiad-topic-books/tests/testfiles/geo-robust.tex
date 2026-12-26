@@ -1,0 +1,45 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo]{vnolympiad}
+\input{assert.tex}
+\makeatletter
+\newcommand{\assertpt}[4]{%
+  \pgfpointanchor{#1}{center}\pgfgetlastxy{\ol@ax}{\ol@ay}%
+  \pgfmathparse{abs(\ol@ax/1cm-(#2))<#4 && abs(\ol@ay/1cm-(#3))<#4 ? 1 : 0}%
+  \ifnum\pgfmathresult=1\else
+    \pgfmathparse{\ol@ax/1cm}\edef\ol@vx{\pgfmathresult}\pgfmathparse{\ol@ay/1cm}\edef\ol@vy{\pgfmathresult}%
+    \errmessage{ASSERT-FAIL: #1 = (\ol@vx,\ol@vy), mong doi (#2,#3)}%
+  \fi}
+\makeatother
+\begin{document}
+\olympsection{Bộ nhớ đệm nhập toạ độ: đổi toạ độ giữa hai lần gọi}
+\begin{tikzpicture}[olympscale=1cm]
+  \coordinate (A) at (0,0);\coordinate (B) at (6,0);\coordinate (C) at (3,2);
+  \olympcircumcenter{O}{A}{B}{C}\assertpt{O}{3}{-1.25}{0.0001}
+  \olympcircumcenter{O2}{A}{B}{C}\assertpt{O2}{3}{-1.25}{0.0001}
+  % đổi C: phải nhập lại
+  \coordinate (C) at (3,3);
+  \olympcircumcenter{O}{A}{B}{C}\assertpt{O}{3}{0}{0.0001}
+\end{tikzpicture}
+% cùng toạ độ nhưng đơn vị khác (scale): phải nhập lại
+\begin{tikzpicture}[olympscale=1cm,scale=2]
+  \coordinate (A) at (0,0);\coordinate (B) at (3,0);\coordinate (C) at (1.5,1);
+  \olympcircumcenter{O}{A}{B}{C}\assertpt{O}{1.5}{-0.625}{0.0003}
+\end{tikzpicture}
+% người dùng ghi đè điểm fastgeo giữa hai lần gọi: nhập lại
+\begin{tikzpicture}[olympscale=1cm]
+  \coordinate (A) at (0,0);\coordinate (B) at (4,0);\coordinate (C) at (0,4);
+  \olympcircumcenter{O}{A}{B}{C}\assertpt{O}{2}{2}{0.0001}
+  \GeoPoint{id=C,pos={0,8}}
+  \olympcircumcenter{O}{A}{B}{C}\assertpt{O}{2}{4}{0.0001}
+\end{tikzpicture}
+\olympsection{400 hình cùng id}
+\foreach \i in {1,...,400}{%
+  \begin{tikzpicture}[olympscale=0.1cm]
+    \coordinate (A) at (0,0);\coordinate (B) at (6,0);\coordinate (C) at (3,2);
+    \olympcircumcenter{O}{A}{B}{C}\olymporthocenter{H}{A}{B}{C}
+  \end{tikzpicture}}
+\begin{tikzpicture}[olympscale=1cm]
+  \coordinate (A) at (0,0);\coordinate (B) at (6,0);\coordinate (C) at (3,2);
+  \olympcircumcenter{O}{A}{B}{C}\assertpt{O}{3}{-1.25}{0.0001}
+\end{tikzpicture}
+\end{document}

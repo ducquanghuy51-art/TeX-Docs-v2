@@ -1,0 +1,11 @@
+{
+  "markers": {
+    "OPENING-A": 2,
+    "OPENING-B": 2,
+    "FIRST-STEP": 6,
+    "LAST-STEP": 4,
+    "CONCLUSION": 4,
+    "Boundary fixture for the final argument.": 3
+  },
+  "passed": true
+}

@@ -1,0 +1,15 @@
+ \begin{lemma}[Phương trình Cauchy]\label{lem:cauchy}
+Nếu $g\colon\R\to\R$ liên tục và $g(x+y)=g(x)+g(y)$ với mọi $x,y$ thì $g(x)=g(1)\,x$ với mọi $x\in\R$.
+\end{lemma}
+\begin{proof}
+Cho $x=y=0$ ta có $g(0)=0$; cho $y=-x$ ta có $g(-x)=-g(x)$. Quy nạp được $g(nx)=ng(x)$ với $n\in\N$.
+Từ $g(1)=q\,g(1/q)$ suy ra $g(p/q)=\frac pq\,g(1)$ với mọi số hữu tỉ $p/q$. Với $x$ thực bất kỳ, lấy dãy số hữu
+tỉ $r_n\to x$; do $g$ liên tục, $g(x)=\lim g(r_n)=g(1)\lim r_n=g(1)x$.\score{2.0}
+\end{proof}
+Đặt $g(x)=f(x)-x^{2}$. Khi đó
+\[
+g(x+y)=f(x+y)-(x+y)^{2}=f(x)+f(y)+2xy-x^{2}-2xy-y^{2}=g(x)+g(y),\score{2.0}
+\]
+và $g$ liên tục. Theo Bổ đề~\thelemma, $g(x)=cx$ với $c=g(1)$, hay $f(x)=x^{2}+cx$.\score{1.5}
+Thử lại: $(x+y)^{2}+c(x+y)=\bigl(x^{2}+cx\bigr)+\bigl(y^{2}+cy\bigr)+2xy$. Vậy
+$f(x)=x^{2}+cx$ với $c\in\R$ tuỳ ý.\score{1.5}

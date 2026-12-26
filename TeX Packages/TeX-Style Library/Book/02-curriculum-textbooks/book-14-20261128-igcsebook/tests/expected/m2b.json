@@ -1,0 +1,77 @@
+{
+  "source": "design/design_12 (CHECKPOINT v7): CMP-19, STR-05, HR-24, HR-26; blueprint ADR-22 (Q1-Q4)",
+  "tolerance_text_bp": 1.5,
+  "tolerance_box_bp": 1.0,
+  "tolerance_fixed_bp": 0.05,
+  "x": { "recto": 482.0, "verso": 53.75 },
+  "top": 76.0,
+  "opener_top": 129.91,
+  "bottom": 643.0,
+  "inset": 2.0,
+  "width": 4.0,
+  "colours": { "core": [0.0, 0.544, 0.82], "ext": [0.639, 0.281, 0.58] },
+  "box_frame_colour": [1.0, 0.0, 0.0],
+  "pages": [
+    { "name": "three changes on one page", "key": "aa-1", "segments": [
+      ["core", ["top"], ["last", "aa-2"]],
+      ["ext",  ["first", "ab-1"], ["last", "ab-2"]],
+      ["core", ["first", "ac-1"], ["last", "ac-1"]],
+      ["ext",  ["first", "ad-1"], ["bottom"]] ] },
+
+    { "name": "extended box, first page", "key": "ba-1", "segments": [
+      ["core", ["top"], ["last", "ba-2"]],
+      ["ext",  ["boxtop"], ["bottom"]] ] },
+    { "name": "extended box, middle page", "key": "bc-30","segments": [
+      ["ext",  ["top"], ["bottom"]] ] },
+    { "name": "extended box, last page", "key": "bz-1", "segments": [
+      ["ext",  ["top"], ["boxbottom"]],
+      ["core", ["first", "bz-1"], ["bottom"]] ] },
+
+    { "name": "core nested in extended near the edges", "key": "ca-1", "segments": [
+      ["ext",  ["top"], ["last", "ca-1"]],
+      ["core", ["first", "cb-1"], ["last", "cb-1"]],
+      ["ext",  ["first", "cc-1"], ["last", "cc-40"]],
+      ["core", ["first", "cd-1"], ["last", "cd-1"]],
+      ["ext",  ["first", "ce-1"], ["bottom"]] ] },
+
+    { "name": "chapter end in mid page", "key": "da-1", "segments": [
+      ["core", ["top"], ["last", "da-9"]],
+      ["ext",  ["first", "db-1"], ["last", "db-6"]] ] },
+
+    { "name": "chapter opener with extended default", "key": "ea-1", "segments": [
+      ["ext",  ["opener"], ["last", "ea-2"]],
+      ["core", ["first", "eb-1"], ["last", "eb-2"]],
+      ["ext",  ["first", "ec-1"], ["last", "ec-1"]] ] },
+
+    { "name": "changes inside a whole box", "key": "fa-1", "segments": [
+      ["core", ["top"], ["last", "fa-2"]],
+      ["ext",  ["boxtop"], ["last", "fb-2"]],
+      ["core", ["first", "fc-1"], ["last", "fc-2"]],
+      ["ext",  ["first", "fd-1"], ["boxbottom"]],
+      ["core", ["first", "fz-1"], ["bottom"]] ] },
+
+    { "name": "changes inside a broken box, first piece", "key": "ga-1", "segments": [
+      ["core", ["top"], ["last", "gb-4"]],
+      ["ext",  ["first", "gc-1"], ["bottom"]] ] },
+    { "name": "changes inside a broken box, last piece", "key": "gz-1", "segments": [
+      ["ext",  ["top"], ["last", "gc-24"]],
+      ["core", ["first", "gd-1"], ["bottom"]] ] },
+
+    { "name": "footnote, fraction, overlay, declared art", "key": "ha-1", "segments": [
+      ["core", ["top"], ["last", "ha-2"]],
+      ["ext",  ["first", "hb-1"], ["last", "hb-2"]],
+      ["core", ["first", "hc-1"], ["last", "hc-2"]],
+      ["ext",  ["arttop"], ["artbottom"]],
+      ["core", ["first", "hd-1"], ["bottom"]] ] },
+
+    { "name": "table rows without a declaration", "key": "ia-1", "segments": [
+      ["core", ["top"], ["last", "ia-1"]],
+      ["ext",  ["first", "ib-1"], ["last", "ib-3"]],
+      ["core", ["first", "ic-1"], ["bottom"]] ] }
+  ],
+  "no_rule_keys": ["nr-toc", "nr-index", "nr-topic", "nr-empty", "nr-front"],
+  "log_allow": [
+    "unicode-math Warning: I'm going to overwrite the following commands",
+    "unicode-math Warning: Using \\\\overbracket and \\\\underbracket from"
+  ]
+}

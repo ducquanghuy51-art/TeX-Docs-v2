@@ -1,0 +1,316 @@
+%% calcet-exercises.sty -- L3 exercise blocks (CMP-34..40,44,45; STR-20,21,22,25,29; GEO-06; GR-19,25).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-exercises}[2026/11/26 v0.1.0 calcet exercises (M7)]
+\RequirePackage{multicol,needspace}
+\RequirePackage{zref-savepos,zref-abspage}   % positions for the Focus on Concepts frame
+\makeatletter
+\newcounter{exnum}\newcounter{exfig}
+%% GR-25 / spec part 5: "Figure Ex-n" carries the number of the EXERCISE.  The counter exfig only counts the
+%% figures of a block, so that every figure gets its own link target (numbers restart in every block).
+\renewcommand\theexfig{Ex-\arabic{exnum}}
+\def\theHexfig{\the\calcet@blk.\arabic{exfig}}
+\def\theHexnum{\the\calcet@blk.\arabic{exnum}}
+\newcommand\calcet@xs@typ{\calcettyp{EXPART}}
+%% ---------- helpers: blank, end mark, check mark ----------
+\newcommand\exblank{\rule[-\calcettok{XS/blank-dp}]{\calcettok{XS/blank}}{\calcettok{XS/blank-th}}}
+\newcommand\calcet@endmark[1]{\kern\calcettok{XS/grp-end}\textcolor{#1}{\vrule width\calcettok{XS/endmark} height\calcettok{XS/endmark} depth\z@}}
+\newcommand\calcet@check[1]{\begin{tikzpicture}[x=1bp,y=1bp,baseline=0pt]
+  \draw[#1,line width=1.9bp,line cap=butt,line join=miter](0.9,5.6)--(5.6,0.8)--(15.4,15.6);\end{tikzpicture}}
+%% ---------- heading with STR-20 rule (full block width, baseline + 7.0) ----------
+%% #1 accent  #2 heading content (hbox material)
+%% Every raw \setbox that sets colour needs its own colour group inside the box (as \sbox does); without it the
+%% colour reset lands outside the box and the accent leaks into the following text.
+\newcommand\calcet@xshead[2]{\ifvmode\else\par\fi\begingroup\setbox\z@\hbox to\calcetblockwidth{\hskip\dimexpr\calcetleftzone*0\relax\color@setgroup\color{#1}#2\color@endgroup\hss}\ht\z@=\z@\dp\z@=\z@%
+  \noindent\hskip-\calcetleftzone\box\z@\par\nointerlineskip
+  \kern\dimexpr\calcettok{STR-20/dy}-\calcettok{STR-20/thickness}/2\relax
+  \hbox{\hskip-\calcetleftzone\color{#1}\vrule width\calcetblockwidth height\calcettok{STR-20/thickness} depth\z@}%
+  \endgroup}
+%% \calcet@xsfirst{distance}{TYP}: the first baseline lies `distance' below the CENTRE of the rule.  What TeX adds
+%% by itself after the rule is half the rule and one line of the spacing in force there: TYP names it (BODY where a
+%% multicols starts, EXPART for the answers line).
+\newdimen\calcet@xslead
+\newcommand\calcet@xsfirst[2]{\par\nointerlineskip
+  \begingroup\calcettyp{#2}\global\calcet@xslead=\baselineskip\endgroup
+  \kern\dimexpr#1-\calcettok{STR-20/thickness}/2-\calcet@xslead\relax\prevdepth=\z@}
+%% where a block heading goes (GR-19): in the flow, #1 = previous baseline -> heading baseline; at the top of a
+%% page the heading takes the page-top position (baseline 69.0) instead
+\newif\ifcalcet@blocktop
+\newcommand\calcet@blockstart[1]{\par\needspace{\calcettok{XS/head-need}}%
+  \ifdim\pagetotal=\z@\calcet@blocktoptrue\vspace*{\calcettok{XS/ex-top}}\nointerlineskip
+  \else\calcet@blocktopfalse\calcet@vskipto{#1}\fi}
+%% ---------- two-column body (GEO-06) ----------
+%% unstarred multicols: columns are filled in turn and only the LAST page of a block is balanced, so the text
+%% after the block continues on the same page (plan D3 = A)
+%% position marks: whatsits only (they add no box and no space).  posx/posy are set at shipout
+\newcount\calcet@blk \newcount\calcet@foc
+\zref@newprop{calcetblk}[0]{\the\calcet@blk}
+\zref@newlist{calcet@pos}\zref@addprop{calcet@pos}{posx}\zref@addprop{calcet@pos}{posy}
+\zref@addprop{calcet@pos}{abspage}\zref@addprop{calcet@pos}{calcetblk}
+\newcommand\calcet@savemark[1]{\zsaveposx{#1-x}\zref@savepos\zref@labelbylist{#1}{calcet@pos}}
+%% end of an exercise context: the hanging indent of \exercise survives \par here, so every element that is not
+%% part of an exercise paragraph has to clear it.  It must NOT be cleared in \par itself: later paragraphs of
+%% the same exercise rely on it.
+\newcommand\calcet@nohang{\hangindent=\z@\hangafter=\@ne}
+\newcommand\calcet@exdone{\calcet@exclose\par\calcet@nohang}
+\newif\ifcalcet@inxs   % true inside the two-column body of an exercise block
+%% BUG-24: lists inside a block (local settings; the lists of the body text are not touched).  The label starts where
+%% the exercise text starts, the list keeps the line spacing of the exercise, and the hanging indent of the exercise is
+%% off inside the list (the list's group gives it back afterwards).
+\newcommand\calcet@xslists{%
+  \setlist*[itemize]{before={\calcet@nohang\parskip\z@\calcet@nestedlists},after={\global\calcet@afterlisttrue},topsep=\z@,partopsep=\z@,parsep=\z@,itemsep=\z@,align=left,
+    labelindent=\calcettok{XS/text-x},labelwidth=\calcettok{XS/list-label},labelsep=\calcettok{XS/list-sep},leftmargin=!}%
+  \setlist*[enumerate]{before={\calcet@nohang\parskip\z@\calcet@nestedlists},after={\global\calcet@afterlisttrue},topsep=\z@,partopsep=\z@,parsep=\z@,itemsep=\z@,align=left,
+    labelindent=\calcettok{XS/text-x},labelwidth=\calcettok{XS/enum-label},labelsep=\calcettok{XS/list-sep},leftmargin=!}%
+}
+\newcommand\calcet@nestedlists{\setlist*[itemize]{labelindent=\z@}\setlist*[enumerate]{labelindent=\z@}}   % local to the list
+%% the text that goes on after a list is a new paragraph for TeX but not a new exercise: no exercise gap before it.
+%% \calcet@exclose (the next exercise, the end of the block) drops the request, so exercise gaps stay as they are.
+\newif\ifcalcet@afterlist
+\AddToHook{para/before}{\ifcalcet@afterlist\global\calcet@afterlistfalse\vskip-\parskip\fi}
+\NewDocumentEnvironment{calcet@xscols}{}{\begin{calcetwide}\setlength\columnsep{\calcettok{GEO-06/col-sep}}\multicolsep=\z@\premulticols=\calcettok{XS/col-need}\relax%
+  \raggedcolumns\calcet@xslists\begin{multicols}{2}\calcet@inxstrue\global\advance\calcet@blk\@ne\calcet@savemark{calcet-blk\the\calcet@blk-top}\calcet@xs@typ\rightskip=\z@ plus \calcettok{XS/rag-stretch}\relax\hyphenpenalty=10000\exhyphenpenalty=10000\parindent=\z@\parskip=\calcettok{XS/ex-gap}}
+  {\calcet@exdone\end{multicols}\calcet@savemark{calcet-blk\the\calcet@blk-end}\end{calcetwide}}
+%% ---------- keeping an exercise in one column (ADR-15) ----------
+%% Outside Quick Check each exercise is set into a \vtop: whatever it holds (sub-parts, items, displays, its
+%% figure) cannot be broken between columns or pages.  \exercise* allows one exercise to break.  The box is
+%% opened by \exercise and closed by whatever ends it: the next \exercise, \exgroup, the edges of a Focus frame,
+%% the end of the block.  \vtop (not \vbox) keeps the baseline distance to the previous line; \prevdepth is
+%% restored so the distance to the next one is kept too.  An exercise taller than a column is released with a
+%% warning.  Footnotes would be lost inside a box: their texts are queued and set right after it.
+\newbox\calcet@exbox
+\newif\ifcalcet@exopened     % set globally: it must be readable inside and outside the box
+\newif\ifcalcet@splitall     % true in Quick Check, where exercises may break (CMP-34)
+\gdef\calcet@fnqueue{}
+\newcommand\calcet@fnitem[2]{\begingroup\def\@thefnmark{#1}\@footnotetext{#2}\endgroup}
+\newcommand\calcet@exopen{%
+  \global\calcet@exopenedtrue\gdef\calcet@fnqueue{}%
+  \setbox\calcet@exbox\vtop\bgroup
+  \long\def\@footnotetext##1{%
+    \expandafter\calcet@fnstore\expandafter{\@thefnmark}{##1}}}
+\long\def\calcet@fnstore#1#2{\g@addto@macro\calcet@fnqueue{\calcet@fnitem{#1}{#2}}}
+\newcommand\calcet@exclose{%
+  \global\calcet@afterlistfalse
+  \ifcalcet@exopened
+    \par\xdef\calcet@exlast{\the\prevdepth}\global\calcet@exopenedfalse
+    \egroup
+    \expandafter\calcet@explace
+  \fi}
+\newcommand\calcet@explace{%
+  \vskip\parskip
+  \ifdim\dimexpr\ht\calcet@exbox+\dp\calcet@exbox\relax>\textheight
+    \PackageWarning{calcet-exercises}{Exercise \arabic{exnum} is taller than a column: it is allowed to break}%
+    % \unvbox adds no baseline glue: put back what \box would have had (the \vtop's height is its first line)
+    \ifdim\prevdepth>-\@m\p@
+      \vskip\dimexpr\baselineskip-\prevdepth-\ht\calcet@exbox\relax
+    \fi
+    \nointerlineskip\unvbox\calcet@exbox
+  \else
+    \box\calcet@exbox
+  \fi
+  \prevdepth=\calcet@exlast\relax
+  \calcet@fnqueue\gdef\calcet@fnqueue{}}
+%% ---------- exercise with hanging number ----------
+%% \exercise*[icon]: the starred form may be broken between columns
+\NewDocumentCommand\exercise{s o}{\calcet@exclose\par
+  \IfBooleanF{#1}{\ifcalcet@splitall\else\calcet@exopen\fi}%
+  \leavevmode\refstepcounter{exnum}\hangindent=\calcettok{XS/text-x}\hangafter=-100000 \hskip-\calcettok{XS/text-x}\relax\IfValueT{#2}{\llap{\techicon{#2}\kern\calcettok{XS/tech-hang}}}%
+  \hbox to\calcettok{XS/num-right}{\hss\calcettyp{EXNUM}\arabic{exnum}.}\kern\dimexpr\calcettok{XS/text-x}-\calcettok{XS/num-right}\relax\ignorespaces}
+\newcommand\exwriting{{\calcettyp{WRITING}\color{calcet-accent}\calcetlabel{writing}}\kern\calcettok{XS/grp-gap}}
+%% sub-parts: 2-column grid, col2 at +129.7 from the column edge
+\newcount\calcet@pc
+%% sub-parts and roman items belong to the current exercise: the hang is cleared locally and comes back after them
+\NewDocumentEnvironment{exparts}{}{\par\begingroup\calcet@nohang\baselineskip=\calcettok{XS/part-pitch}\calcet@pc=0 \noindent\ignorespaces}{%
+  \par\endgroup}   % TeX reads \hangindent when the paragraph ENDS: end the last row inside the group
+\newcommand\expart[2]{\ifodd\calcet@pc\else\par\noindent\hskip\calcettok{XS/text-x}\fi
+  \ifodd\calcet@pc\setbox\z@\hbox{#1\kern\calcettok{XS/part-gap} #2}\else\setbox\z@\hbox to\calcettok{XS/part-col2}{#1\kern\calcettok{XS/part-gap} #2\hss}\fi\box\z@\global\advance\calcet@pc\@ne}
+\newcommand\exroman[2]{\par\begingroup\calcet@nohang\noindent\hskip\calcettok{XS/roman-x}(#1)\kern\calcettok{XS/part-gap} #2\par\endgroup}
+%% group description (CMP-37)
+\NewDocumentCommand\exgroup{o m m}{\calcet@exdone\noindent\IfValueT{#1}{\llap{\techicon{#1}\kern\calcettok{XS/tech-hang}}}%
+  {\calcettyp{EXRANGE}\color{calcet-accent}#2}\kern\calcettok{XS/grp-gap}#3\calcet@endmark{calcet-endmark}\par
+  \kern-\prevdepth\vskip\dimexpr\calcettok{XS/grp-after}-\parskip-\baselineskip\relax\prevdepth=\z@}
+%% figure in an exercise (Figure Ex-n, GR-25): box centred in the column, caption underneath
+%% \exfigure[dx=,dir=]{box}{caption}: the panel starts dx right of the column edge, the caption stands on its right
+%% (dir=l; under it if there is no room, or with dir=u).  Inside Focus on Concepts the figure is centred in the frame.
+\newif\ifcalcet@infocus
+\pgfkeys{/calcet/exfig/.cd,dx/.store in=\calcet@exf@dx,dir/.store in=\calcet@blk@dir}
+\NewDocumentCommand\exfigure{O{} m g}{\ifnum\value{exnum}=\z@
+    \PackageError{calcet-exercises}{\string\exfigure\space before the first \string\exercise}
+      {The figure takes the number of the exercise it belongs to.}\fi
+  \par\ifcalcet@exopened\else\needspace{\calcettok{XS/fig-need}}\fi\refstepcounter{exfig}\vskip\calcettok{XS/fig-gap}\begingroup\calcet@nohang
+  \setbox\calcet@tbox\hbox{#2}%
+  \ifcalcet@infocus
+    \centerline{\copy\calcet@tbox}\kern\calcettok{XS/fig-gap}\hbox to\hsize{\hss\calcetfigcap[u]{\calcetlabel{figure}~\theexfig\IfValueT{#3}{\ #3}}\hss}%
+  \else
+    \edef\calcet@exf@dx{\calcettok{FIG/ex-dx}}\def\calcet@blk@dir{l}\pgfkeys{/calcet/exfig/.cd,#1}%
+    \calcet@assemble{\calcet@tbox}{\dimexpr\hsize-\calcet@exf@dx\relax}{\calcetlabel{figure}~\theexfig\IfValueT{#3}{\ #3}}%
+    \noindent\kern\calcet@exf@dx\box\calcet@abox\par
+  \fi
+  \endgroup\par\vskip\calcettok{XS/fig-gap}}
+%% ---------- Focus on Concepts (CMP-39, STR-21/22), ADR-37 ----------
+%% Not a box: the content is ordinary column material, so multicols can fill and balance it.  The open frame is
+%% drawn at shipout from four marks (block top, block end, frame start, frame end).  A "slot" is one column of
+%% one page (2*page + 0|1); the frame covers the slots from its start to its end.  Top rule and label only in
+%% the first slot, bottom rule only in the last, side rules in all of them.  Needs two engine passes.
+\NewDocumentEnvironment{focusonconcepts}{}{\calcet@infocustrue
+  \ifcalcet@inxs\else\PackageError{calcet-exercises}{focusonconcepts outside an exercise block}
+    {Use it inside quickcheck, exerciseset, chapterreview or makingconnections (CMP-39).}\fi
+  \calcet@exdone\global\advance\calcet@foc\@ne
+  \zref@ifrefundefined{calcet-foc\the\calcet@foc-e}{\PackageWarning{calcet-exercises}{Rerun to get the Focus on Concepts frames}}{}%
+  \calcet@vskipto{\calcettok{FOC/before}}%
+  \nointerlineskip\hbox to\hsize{\calcet@savemark{calcet-foc\the\calcet@foc-s}\hfil}\nobreak
+  \vskip\dimexpr\calcettok{FOC/first}-\baselineskip-\parskip\relax\prevdepth=\z@
+  \begingroup\advance\leftskip\calcettok{FOC/pad}\relax\rightskip=\glueexpr\calcettok{FOC/pad-right} plus \calcettok{XS/rag-stretch}\relax}
+ {\calcet@exdone\xdef\calcet@focdepth{\the\prevdepth}\endgroup
+  \nobreak\nointerlineskip\vskip\dimexpr\calcettok{FOC/bottom}-\calcet@focdepth\relax
+  \hbox to\hsize{\calcet@savemark{calcet-foc\the\calcet@foc-e}\hfil}%
+  \nointerlineskip\vskip\dimexpr\calcettok{FOC/after}-\baselineskip-\parskip\relax\prevdepth=\z@}
+\AddToHook{env/focusonconcepts/before}{\calcet@exclose}
+%% ---- drawing (shipout/foreground; coordinates bp, origin top-left) ----
+\newcommand\calcet@zv[2]{\zref@extractdefault{#1}{#2}{0}}
+\newcommand\calcet@zy[1]{\fpeval{(\number\calcet@yorigin-\calcet@zv{#1}{posy})/65781.76}}
+\newcommand\calcet@zcol[1]{\fpeval{\calcet@zv{#1}{posx}/65781.76>200?1:0}}
+\newcommand\calcet@zslot[1]{\fpeval{2*\calcet@zv{#1}{abspage}+\calcet@zcol{#1}}}
+\newcount\calcet@fi \newcount\calcet@sl
+\def\calcet@focpaths{}
+\newcommand\calcet@focslot{% uses \calcet@sl (current slot) and the \calcet@F... values of one frame
+  \ifnum\calcet@sl<\calcet@FsS\relax\else\ifnum\calcet@sl>\calcet@FsE\relax\else
+    \edef\calcet@colx{\fpeval{\calcetblockleft+(\calcet@sl-2*\value{abspage})*(\calcetnum{GEO-06/col-pitch})+\calcetnum{FOC/frame-dx}}}%
+    \ifnum\calcet@sl=\calcet@FsS\relax\edef\calcet@top{\calcet@FyS}%
+    \else\ifnum\value{abspage}=\calcet@FpT\relax\edef\calcet@top{\calcet@FyT}%
+    \else\edef\calcet@top{\calcetnum{FOC/col-top}}\fi\fi
+    \ifnum\calcet@sl=\calcet@FsE\relax\edef\calcet@bot{\calcet@FyE}%
+    \else\ifnum\value{abspage}=\calcet@FpB\relax\edef\calcet@bot{\calcet@FyB}%
+    \else\edef\calcet@bot{\calcetnum{FOC/col-bottom}}\fi\fi
+    \edef\calcet@colr{\fpeval{\calcet@colx+\calcetnum{FOC/frame-w}}}%
+    \xappto\calcet@focpaths{\noexpand\draw[calcet-teal,line width=\calcettok{FOC/rule}]
+      (\calcet@colx,\calcet@top)--(\calcet@colx,\calcet@bot) (\calcet@colr,\calcet@top)--(\calcet@colr,\calcet@bot);}%
+    \ifnum\calcet@sl=\calcet@FsE\relax
+      \xappto\calcet@focpaths{\noexpand\draw[calcet-teal,line width=\calcettok{FOC/rule}](\calcet@colx,\calcet@bot)--(\calcet@colr,\calcet@bot);}\fi
+    \ifnum\calcet@sl=\calcet@FsS\relax
+      \edef\calcet@barx{\fpeval{\calcet@colx-\calcetnum{FOC/frame-dx}}}%
+      \edef\calcet@bart{\fpeval{\calcet@top-(\calcetnum{FOC/bar-h}/2-\calcetnum{FOC/bar-dy})}}%
+      \xappto\calcet@focpaths{\noexpand\draw[calcet-teal,line width=\calcettok{FOC/rule}](\calcet@colx,\calcet@top)--(\calcet@colr,\calcet@top);
+        \noexpand\fill[calcet-teal](\calcet@barx,\calcet@bart)rectangle++(\calcet@focbarw,\calcetnum{FOC/bar-h});
+        \noexpand\node[anchor=base west,inner sep=0]at(\fpeval{\calcet@barx+\calcetnum{FOC/lbl-x}},\fpeval{\calcet@bart+\calcetnum{FOC/bar-h}-\calcetnum{FOC/lbl-up}})
+          {\noexpand\calcet@foclabel};}\fi
+  \fi\fi}
+\newcommand\calcet@foclabel{\calcettyp{FOCUSLBL}\addfontfeatures{LetterSpace=\calcetnum{FOC/space}}\calcetlabel{focus}}
+%% width of the label bar (bp number): FOC/bar-w, or more if the label of the language needs it
+\newcommand\calcet@focbarw{\calcetnum{FOC/bar-w}}
+\newcommand\calcet@focbarset{\sbox\z@{\calcet@foclabel}%
+  \edef\calcet@focbarw{\fpeval{max(\calcetnum{FOC/bar-w},\number\wd\z@/65781.76+2*\calcetnum{FOC/lbl-x})}}%
+  \typeout{CALCETFOCUS label \fpeval{round(\number\wd\z@/65781.76,2)}bp, bar \calcet@focbarw bp}}
+\newcommand\calcet@focone[1]{% frame number
+  \edef\calcet@Fs{calcet-foc#1-s}\edef\calcet@Fe{calcet-foc#1-e}%
+  \zref@ifrefundefined{\calcet@Fe}{}{%
+    \ifnum\calcet@zv{\calcet@Fs}{abspage}>\value{abspage}\else
+    \ifnum\calcet@zv{\calcet@Fe}{abspage}<\value{abspage}\else
+      \edef\calcet@Fk{\calcet@zv{\calcet@Fs}{calcetblk}}%
+      \edef\calcet@FsS{\calcet@zslot{\calcet@Fs}}\edef\calcet@FsE{\calcet@zslot{\calcet@Fe}}%
+      \edef\calcet@FyS{\calcet@zy{\calcet@Fs}}\edef\calcet@FyE{\calcet@zy{\calcet@Fe}}%
+      \edef\calcet@FpT{\calcet@zv{calcet-blk\calcet@Fk-top}{abspage}}\edef\calcet@FyT{\calcet@zy{calcet-blk\calcet@Fk-top}}%
+      \edef\calcet@FpB{\calcet@zv{calcet-blk\calcet@Fk-end}{abspage}}\edef\calcet@FyB{\calcet@zy{calcet-blk\calcet@Fk-end}}%
+      \calcet@sl=\numexpr2*\value{abspage}\relax\calcet@focslot
+      \advance\calcet@sl\@ne\calcet@focslot
+    \fi\fi}}
+\newcommand\calcet@focdraw{\gdef\calcet@focpaths{}%
+  \zref@ifrefundefined{calcet-foc1-s}{}{\calcet@focbarset}%
+  \calcet@fi=\@ne
+  \loop\zref@ifrefundefined{calcet-foc\the\calcet@fi-s}{\let\calcet@next\iffalse}{\let\calcet@next\iftrue}%
+  \calcet@next
+    \begingroup\expandafter\calcet@focone\expandafter{\the\calcet@fi}\endgroup
+    \advance\calcet@fi\@ne
+  \repeat
+  \ifx\calcet@focpaths\@empty\else
+    \put(0,0){\begin{tikzpicture}[overlay,x=\calcettok{GR-02/bp},y=-\calcettok{GR-02/bp}]\calcet@focpaths\end{tikzpicture}}\fi}
+\AddToHook{shipout/foreground}{\calcet@focdraw}
+%% ---------- Quick Check / Answers (CMP-34/35) ----------
+%% every block takes [accent=red|blue|teal|orange, title=...]; the bracket must follow \begin{...} directly
+\pgfkeys{/calcet/xsblk/.cd,accent/.store in=\calcet@kacc,title/.store in=\calcet@ktitle}
+\newcommand\calcet@xskeys[2]{\def\calcet@kacc{#1}\def\calcet@ktitle{}\pgfkeys{/calcet/xsblk/.cd,#2}}
+\newcommand\calcet@kcolours[1]{\edef\calcet@tmpa{\noexpand\calcet@blockcolours{\calcet@kacc}}\calcet@tmpa{#1}}
+%% #1 the standard heading, used unless title= was given
+\newcommand\calcet@ktext[1]{\ifx\calcet@ktitle\@empty#1\else\calcet@ktitle\fi}
+\newcommand\calcet@qchead[1]{\calcet@xshead{calcet-accent}{\calcet@check{calcet-accent}\kern\dimexpr\calcettok{XS/qc-gap}-\calcettok{XS/check-w}\relax{\calcettyp{QCHEAD}\color{calcet-accent}#1}}}
+\NewDocumentEnvironment{quickcheck}{!O{}}{\calcet@xskeys{blue}{#1}\calcet@kcolours{calcet-accent}\calcet@splitalltrue\par\setcounter{exnum}{0}\setcounter{exfig}{0}%
+  \needspace{\calcettok{XS/head-need}}\calcet@vskipto{\calcettok{XS/before}}%
+  \calcet@qchead{\calcet@ktext{\calcetlabel{qcexercises} \thesection}\calcet@qcnote}%
+  \calcet@xsfirst{\calcettok{XS/first-qc}}{BODY}\begin{calcet@xscols}}
+  {\end{calcet@xscols}}
+%% BUG-15: the answers block labels its page; the note appears once that label is known (never "??") and only when
+%% the answers are printed
+\newcommand\calcet@qckey{calcet.qcans.\theHsection}
+\newcommand\calcet@qcnote{\ifcalcetsolutions{\ifcsname r@\calcet@qckey\endcsname
+    \kern\calcettok{XS/qc-note}{\calcettyp{EXNOTE}\color{calcet-accent}\calcetlabel{seepage}{\pageref{\calcet@qckey}}}\fi}{}}
+%% previous baseline -> answers heading baseline, keeping the stretch (GR-19); \glueexpr because \dimexpr drops "plus"
+\newcommand\calcet@ansskip{\dimen@=\prevdepth\nointerlineskip
+  \ifdim\dimen@<\z@\vskip\calcettok{XS/ans-before}\relax\else\vskip\glueexpr\calcettok{XS/ans-before}-\dimen@\relax\fi}
+\NewDocumentEnvironment{quickcheckanswers}{+b}{%
+  \ifcalcetsolutions{\par\calcet@blockcolours{blue}{calcet-accent}\needspace{\calcettok{XS/ans-need}}\calcet@ansskip
+  \calcet@qchead{\calcetlabel{qcanswers} \thesection\label{\calcet@qckey}}\calcet@xsfirst{\calcettok{XS/first-qc}}{EXPART}\nobreak
+  {\@nobreaktrue\begin{calcetwide}\calcet@xs@typ\raggedright\parindent\z@\nobreak\noindent#1\par\end{calcetwide}\global\@nobreakfalse}}{}}{}
+\newcommand\qcanswer[2]{{\calcettyp{EXNUM}\color{calcet-accent}#1.}\kern\calcettok{XS/ans-num-gap} #2\hskip\calcettok{XS/ans-gap}\relax}
+%% ---------- Exercise Set (CMP-36), Chapter Review (CMP-44) ----------
+\NewDocumentCommand\exlegend{}{\kern\calcettok{XS/legend-gap}\techicon{graph}\kern\calcettok{XS/legend-lbl}{\calcettyp{EXLEGEND}\color{calcet-accent}\calcetlabel{graphingutility}}%
+  \kern\calcettok{XS/legend-gap2}\techicon{cas}\kern\calcettok{XS/legend-lbl}{\calcettyp{EXLEGEND}\color{calcet-accent}\calcetlabel{cas}}}
+%% class option exset=flow (default) | newpage  (ADR-14)
+\NewDocumentEnvironment{exerciseset}{!O{}}{\calcet@xskeys{teal}{#1}\calcet@kcolours{calcet-lightteal}\ifdefstring\calcet@opt@exset{newpage}{\clearpage}{}\setcounter{exnum}{0}\setcounter{exfig}{0}%
+  \calcet@blockstart{\calcettok{XS/set-before}}\calcet@xshead{calcet-accent}{{\calcettyp{EXSETHEAD}\color{calcet-accent}\calcet@ktext{\calcetlabel{exerciseset} \thesection}}\exlegend}%
+  \calcet@xsfirst{\calcettok{XS/first-set}}{BODY}\begin{calcet@xscols}}{\end{calcet@xscols}}
+%% Chapter Review always follows the flow (CMP-44)
+\NewDocumentEnvironment{chapterreview}{!O{}}{\calcet@xskeys{red}{#1}\calcet@kcolours{calcet-lightred}\calcet@reviewblktrue\par\setcounter{exnum}{0}\setcounter{exfig}{0}%
+  \calcet@blockstart{\calcettok{XS/review-before}}\markright{\calcet@ktext{\calcetlabel{reviewmark}{\thechapter}}}\calcet@xshead{calcet-accent}{{\calcettyp{EXSETHEAD}\color{calcet-accent}\calcet@ktext{\calcetlabel{reviewhead}{\thechapter}}}\exlegend}%
+  \calcet@xsfirst{\calcettok{XS/first-review}}{BODY}\begin{calcet@xscols}}{\end{calcet@xscols}}
+%% ---------- Making Connections (CMP-45): own page, accent orange, background band (STR-29), ADR-17 ----------
+%% The band is as high as the content: from MC/band-top to the real bottom of the two columns plus MC/end-pad.
+%% Every page of the block gets a band (WL-49, hypothesis): a page that continues starts at MC/next-top, a page
+%% that is left full ends at MC/full-bottom.  Positions come from marks, so two engine passes are needed.
+\newcount\calcet@mc \newcount\calcet@mcl
+\newif\ifcalcet@ismc      % true inside Making Connections
+%% every paragraph end inside the block leaves a mark on the baseline of its last line; the band ends
+%% MC/last below the LOWEST mark of the page (the bottom of the multicols box is not a reliable measure)
+\AddToHook{para/end}{\ifcalcet@ismc\global\advance\calcet@mcl\@ne
+  \calcet@savemark{calcet-mcl\the\calcet@mc-\the\calcet@mcl}\fi}
+\NewDocumentEnvironment{makingconnections}{!O{}}{\calcet@xskeys{orange}{#1}\calcet@kcolours{calcet-accent}\clearpage\setcounter{exnum}{0}\setcounter{exfig}{0}%
+  \global\advance\calcet@mc\@ne\global\calcet@mcl=\z@
+  \zref@ifrefundefined{calcet-mc\the\calcet@mc}{\PackageWarning{calcet-exercises}{Rerun to get the Making Connections band}}{}%
+  \vspace*{\calcettok{XS/ex-top}}\markright{\calcet@ktext{\calcetlabel{connectmark}{\thechapter}}}\nointerlineskip\calcet@xshead{calcet-accent}{{\calcettyp{EXSETHEAD}\color{calcet-accent}\calcet@ktext{\calcetlabel{connecthead}{\thechapter}}}}%
+  \calcet@xsfirst{\fpeval{\calcetnum{MC/band-top}-\calcetnum{MC/rule-y}+\calcetnum{MC/first}} bp}{BODY}\begin{calcet@xscols}%
+  \calcet@savemark{calcet-mc\the\calcet@mc}\calcet@ismctrue\ignorespaces}
+  {\end{calcet@xscols}\clearpage}   % own page (CMP-45): nothing may flow onto the band
+\newcount\calcet@mj
+\newcommand\calcet@mclowest[1]{% largest y (from the top) among the marks of block #1 on this page
+  \gdef\calcet@Mlow{0}\calcet@mj=\@ne
+  \loop\zref@ifrefundefined{calcet-mcl#1-\the\calcet@mj}{\let\calcet@next\iffalse}{\let\calcet@next\iftrue}%
+  \calcet@next
+    \ifnum\calcet@zv{calcet-mcl#1-\the\calcet@mj}{abspage}=\value{abspage}\relax
+      \xdef\calcet@Mlow{\fpeval{max(\calcet@Mlow,\calcet@zy{calcet-mcl#1-\the\calcet@mj})}}\fi
+    \advance\calcet@mj\@ne
+  \repeat}
+\newcommand\calcet@mcone[1]{% band of block #1 on the page being shipped
+  \zref@ifrefundefined{calcet-mc#1}{}{%
+    \edef\calcet@Mk{\calcet@zv{calcet-mc#1}{calcetblk}}%
+    \zref@ifrefundefined{calcet-blk\calcet@Mk-end}{}{%
+      \edef\calcet@MpT{\calcet@zv{calcet-blk\calcet@Mk-top}{abspage}}%
+      \edef\calcet@MpB{\calcet@zv{calcet-blk\calcet@Mk-end}{abspage}}%
+      \ifnum\calcet@MpT>\value{abspage}\else\ifnum\calcet@MpB<\value{abspage}\else
+        \ifnum\calcet@MpT=\value{abspage}\relax\edef\calcet@Mtop{\calcetnum{MC/band-top}}%
+        \else\edef\calcet@Mtop{\calcetnum{MC/next-top}}\fi
+        \ifnum\calcet@MpB=\value{abspage}\relax
+          \calcet@mclowest{#1}\edef\calcet@Mbot{\fpeval{\calcet@Mlow+\calcetnum{MC/last}}}%
+        \else\edef\calcet@Mbot{\calcetnum{MC/full-bottom}}\fi
+        \edef\calcet@Mfill{\noexpand\calcetlayer{1}{\noexpand\fill[calcet-paleyellow]
+          (\calcetnum{MC/band-x0},\calcet@Mtop)rectangle(\calcetnum{MC/band-x1},\calcet@Mbot);}}%
+        \calcet@Mfill
+      \fi\fi}}}
+\newcount\calcet@mi
+\newcommand\calcet@mcbands{%
+  \calcet@mi=\@ne
+  \loop\zref@ifrefundefined{calcet-mc\the\calcet@mi}{\let\calcet@next\iffalse}{\let\calcet@next\iftrue}%
+  \calcet@next
+    \begingroup\expandafter\calcet@mcone\expandafter{\the\calcet@mi}\endgroup
+    \advance\calcet@mi\@ne
+  \repeat}
+\AddToHook{shipout/before}{\calcet@mcbands}   % queued before the layer queue is flushed in shipout/background
+\makeatother
+\endinput

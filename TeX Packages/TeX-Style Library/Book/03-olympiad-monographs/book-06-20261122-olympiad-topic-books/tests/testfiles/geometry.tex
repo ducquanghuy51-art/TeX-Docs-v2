@@ -1,0 +1,20 @@
+\ifdefined\olopts\else\def\olopts{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[\olopts]{vnolympiad}
+\input{assert.tex}
+\begin{document}
+\olympsection{Hình học}
+\begin{olympfigure}{Tam giác $ABC$ với tâm ngoại tiếp $O$ và trực tâm $H$}
+\begin{tikzpicture}[olympscale=1cm]
+\coordinate (A) at (0,0);\coordinate (B) at (5,0);\coordinate (C) at (1.2,3.6);
+\olympcircumcenter{O}{A}{B}{C}\olymporthocenter{H}{A}{B}{C}\olympfoot{D}{A}{B}{C}
+\olympcircumcircle{A}{B}{C}
+\draw[olympline] (A)--(B)--(C)--cycle;\draw[olympaux] (A)--(D);
+\olymppoint{A}{A}{below left}\olymppoint{B}{B}{below right}\olymppoint{C}{C}{above}
+\olymppoint{O}{O}{above right}\olymppoint{H}{H}{right}\olymppoint{D}{D}{below}
+\olympright{B}{D}{A}\olympangle[2]{B}{A}{C}{6mm}
+\end{tikzpicture}
+\end{olympfigure}
+\olympimmini[0.4]{Văn bản bên trái cạnh hình.}{\begin{tikzpicture}[olympscale=0.8cm]\draw[olympline](0,0)--(2,0)--(1,2)--cycle;\end{tikzpicture}\olympcaption{Hình thứ hai}}
+$\pow$, $\radaxis$, $\crossratio{A}{B}{C}{D}$, $\directedangle ABC$.
+\end{document}

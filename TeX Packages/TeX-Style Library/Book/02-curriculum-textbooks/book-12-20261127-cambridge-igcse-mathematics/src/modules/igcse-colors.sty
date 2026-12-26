@@ -1,0 +1,148 @@
+%% igcse-colors.sty -- COL-01..36 (CMYK nguon), chu ky chuong/Unit, ngu canh mau.
+%% COL22/COL23 la [ESTIMATED] (ADR-09). COL31 da huy = alias COL25.
+%% COL34..36 = COL33 cho toi khi co mau (ADR-15).
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesExplPackage{igcse-colors}{2026-11-27}{0.1}{IGCSE colour tokens}
+
+\providecommand \igc@opt@chaptercolor { }
+\RequirePackage[cmyk]{xcolor}
+
+\msg_new:nnn { igcse } { bad-unit } { Unit~number~`#1'~is~outside~1..6. }
+\msg_new:nnn { igcse } { bad-chapter } { Chapter~number~`#1'~must~be~positive. }
+\msg_new:nnn { igcse } { bad-chaptercolor } { Option~chaptercolor=#1~must~be~1..4. }
+\msg_new:nnn { igcse } { bad-context } { Unknown~colour~context~`#1'~(front|chapter). }
+
+% --- co so ---
+\definecolor{COL01}{cmyk}{0,0,0,1}
+\definecolor{COL02}{cmyk}{0.43,0.95,0,0}
+\definecolor{COL03}{cmyk}{0.56,0,1,0.27}
+\definecolor{COL04}{cmyk}{0,0.95,1,0.29}
+\definecolor{COL05}{cmyk}{0.67,0.41,0,0}
+\definecolor{COL06}{cmyk}{0,0.74,1,0}
+\definecolor{COL07}{cmyk}{0.75,0,0.6,0.55}
+\definecolor{COL08}{cmyk}{1,0,0.45,0.32}
+\definecolor{COL09}{cmyk}{0.69,1,0,0.02}
+\definecolor{COL10}{cmyk}{0,0.47,1,0.08}
+\definecolor{COL11}{cmyk}{0,1,0.51,0.2}
+\definecolor{COL12}{cmyk}{0.5,0.31,1,0.25}
+\definecolor{COL13}{cmyk}{0,0,0,0}
+% --- hop le / ghi chu ---
+\definecolor{COL14}{cmyk}{0.06,1,0,0.26}
+\definecolor{COL15}{cmyk}{0,0.03,0.189,0}
+\definecolor{COL16}{cmyk}{1,0.98,0.137,0.169}
+\definecolor{COL17}{cmyk}{0,0.41,0.67,0}
+% --- mo dau chuong ---
+\colorlet{COL18}{COL08!80!white}
+\definecolor{COL19}{cmyk}{0.294,0,0.168,0}
+\colorlet{COL20}{COL09!80!white}
+\definecolor{COL21}{cmyk}{0.102,0.168,0,0}
+\definecolor{COL22}{cmyk}{0,0.15,0.35,0}
+\definecolor{COL23}{cmyk}{0,0.10,0.18,0}
+\definecolor{COL24}{cmyk}{0,0,0,0.2}
+\definecolor{COL25}{cmyk}{1,0.5,0,0}
+\colorlet{COL26}{COL09!5!white}
+% --- noi dung chuong ---
+\colorlet{COL27}{COL05!30!white}
+\colorlet{COL28}{COL05}
+\colorlet{COL29}{COL08!60!white}
+\definecolor{COL30}{cmyk}{0.49,0,0.28,0}
+\colorlet{COL31}{COL25}
+\definecolor{COL32}{cmyk}{0.634,0.935,0,0}
+% --- phim may tinh (CMP-38): doc tu toan tu to mau cua mau ---
+\definecolor{igcKeyEdge}{cmyk}{0.386,0.56,0.011,0}
+\definecolor{igcKeyFace}{cmyk}{0.059,0.098,0,0}
+% --- CMP-39 BODMAS (WL-27, mau do tren p.15) va do thi CMP-42 ---
+\definecolor{igcBodmasB}{cmyk}{0.957,0.953,0,0}
+\definecolor{igcBodmasO}{cmyk}{0,0.6,1,0}
+\definecolor{igcBodmasDM}{cmyk}{0,0.92,0.826,0}
+\definecolor{igcBodmasAS}{cmyk}{0.5,1,0,0}
+\definecolor{igcGraphGrid}{cmyk}{0.7,0.1,0,0}
+\definecolor{igcGraphLine}{cmyk}{0,0.92,0.826,0}
+\colorlet{igcGraphDot}{igcBodmasB}
+% --- nen trang Exam ---
+\definecolor{COL33}{cmyk}{0.2107,0,0.1204,0}
+\colorlet{COL34}{COL33}
+\colorlet{COL35}{COL33}
+\colorlet{COL36}{COL33}
+
+% --- chu ky chuong: COL08..11 [(n-1) mod 4]; option chaptercolor ep mau (test) ---
+\cs_new:Npn \__igc_chapter_color:n #1
+  {
+    \int_case:nn { \int_mod:nn { #1 - 1 } { 4 } }
+      { {0} {COL08} {1} {COL09} {2} {COL10} {3} {COL11} }
+  }
+\tl_if_empty:NF \igc@opt@chaptercolor
+  {
+    \bool_lazy_or:nnTF
+      { \int_compare_p:nNn { 0 \igc@opt@chaptercolor } < { 1 } }
+      { \int_compare_p:nNn { 0 \igc@opt@chaptercolor } > { 4 } }
+      { \msg_error:nne { igcse } { bad-chaptercolor } { \igc@opt@chaptercolor } }
+      {
+        \cs_set:Npn \__igc_chapter_color:n #1
+          { \__igc_chapter_color_forced: }
+        \cs_new:Npn \__igc_chapter_color_forced:
+          {
+            \int_case:nn { \igc@opt@chaptercolor }
+              { {1} {COL08} {2} {COL09} {3} {COL10} {4} {COL11} }
+          }
+      }
+  }
+\NewExpandableDocumentCommand \igcChapterColor { m }
+  {
+    \int_compare:nNnTF {#1} > { 0 }
+      { \__igc_chapter_color:n {#1} }
+      { \msg_expandable_error:nnn { igcse } { bad-chapter } {#1} COL08 }
+  }
+% Unit 1..6 -> COL02..07
+\NewExpandableDocumentCommand \igcUnitColor { m }
+  {
+    \bool_lazy_and:nnTF
+      { \int_compare_p:nNn {#1} > { 0 } }
+      { \int_compare_p:nNn {#1} < { 7 } }
+      { COL0 \int_eval:n { #1 + 1 } }
+      { \msg_expandable_error:nnn { igcse } { bad-unit } {#1} COL02 }
+  }
+
+% --- ngu canh (BR-18): igcAccent = bullet/header/tieu de; igcRule = rule chan trang ---
+\int_new:N \l__igc_ctx_chapter_int
+\int_new:N \l__igc_ctx_unit_int
+\keys_define:nn { igcse / context }
+  {
+    chapter .int_set:N = \l__igc_ctx_chapter_int ,
+    unit    .int_set:N = \l__igc_ctx_unit_int ,
+  }
+\cs_new_protected:Npn \__igc_colorlet:nn #1#2 { \xglobal \colorlet {#1} {#2} }
+\cs_generate_variant:Nn \__igc_colorlet:nn { ne }
+% \igcSetContext[chapter=n,unit=u]{front|chapter}; unit mac dinh = ceil(n/4)
+\NewDocumentCommand \igcSetContext { O{} m }
+  {
+    \group_begin:
+    \int_set:Nn \l__igc_ctx_chapter_int { 1 }
+    \int_zero:N \l__igc_ctx_unit_int
+    \keys_set:nn { igcse / context } {#1}
+    \int_compare:nNnT \l__igc_ctx_unit_int = { 0 }
+      {
+        \int_set:Nn \l__igc_ctx_unit_int
+          { \int_div_truncate:nn { \l__igc_ctx_chapter_int + 3 } { 4 } }
+      }
+    \str_case:nnF {#2}
+      {
+        { front }
+          {
+            \__igc_colorlet:nn { igcAccent } { COL12 }
+            \__igc_colorlet:nn { igcRule } { COL12 }
+          }
+        { chapter }
+          {
+            \__igc_colorlet:ne { igcAccent }
+              { \igcChapterColor { \l__igc_ctx_chapter_int } }
+            \__igc_colorlet:ne { igcRule }
+              { \igcUnitColor { \l__igc_ctx_unit_int } }
+          }
+      }
+      { \msg_error:nnn { igcse } { bad-context } {#2} }
+    \group_end:
+  }
+\igcSetContext{front}
+
+\endinput

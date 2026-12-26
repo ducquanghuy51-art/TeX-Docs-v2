@@ -1,0 +1,97 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modules/cp-badges}[2026/11/05 Pearson CP1 Badges]
+
+\RequirePackage{modules/cp-core}
+
+% ---------------------------------------------------------------------------
+% Badge primitives (section 3.0). Each command returns one inline box whose
+% baseline matches the surrounding text.
+% ---------------------------------------------------------------------------
+
+% Secondary information: quiet tint, dark text, restrained corner radius.
+% The optional colour remains the semantic ink colour, not a white-text fill.
+\NewDocumentCommand{\cpSecondaryLabel}{O{cpStructure} m}{%
+  \tikz[baseline=(pill.base)]
+    \node[
+      fill=#1!6!cpPaper,
+      draw=#1!35!cpPaper,
+      line width=\cpRuleFine,
+      text=#1,
+      rounded corners=\cpRadiusSmall,
+      minimum height=\cpPillH,
+      inner xsep=\cpSecondaryLabelPad,
+      inner ysep=0pt,
+      font=\cpSecondaryLabelFont
+    ] (pill) {#2};%
+}
+% Public legacy name delegates to the secondary role.
+\NewDocumentCommand{\cpPill}{O{cpStructure} m}{\cpSecondaryLabel[#1]{#2}}
+
+% Square-corner badge (Example, Exercise, Review exercise).
+% A TikZ rectangle node is square-cornered by default.
+\NewDocumentCommand{\cpStructureLabel}{O{cpStructure} m}{%
+  \tikz[baseline=(rect.base)]
+    \node[
+      fill=#1,
+      text=cpPaper,
+      minimum height=\cpRectBadgeH,
+      inner xsep=\cpInsetLabel,
+      inner ysep=0pt,
+      font=\cpStructureLabelFont
+    ] (rect) {#2};%
+}
+\NewDocumentCommand{\cpRectBadge}{O{cpStructure} m}{\cpStructureLabel[#1]{#2}}
+
+% Blue page-number tab.
+\NewDocumentCommand{\cpTab}{m}{%
+  \tikz[baseline=(tab.base)]
+    \node[
+      fill=cpStructure,
+      text=cpPaper,
+      minimum width=\cpTabW,
+      minimum height=\cpTabH,
+      inner sep=0pt,
+      font=\cpLabelFont\small
+    ] (tab) {#1};%
+}
+
+% Solid connector dot.
+\NewDocumentCommand{\cpDot}{}{%
+  \tikz[baseline=-0.5ex]\fill[cpExplanationText] (0,0) circle[radius=\cpDotR];%
+}
+
+% Outlined left-margin badge for P, E and E/P questions.
+\NewDocumentCommand{\cpQuestionBadge}{O{cpStructure} m}{%
+  \tikz[baseline=(mb.base)]
+    \node[
+      draw=#1,
+      line width=\cpRuleFine,
+      fill=cpPaper,
+      text=#1,
+      rounded corners=\cpQuestionBadgeRadius,
+      minimum height=\cpMarginBadgeH,
+      minimum width=\cpQuestionLabelW,
+      inner xsep=\cpMarginBadgePad,
+      inner ysep=0pt,
+      font=\cpQuestionBadgeFont
+    ] (mb) {#2};%
+}
+\NewDocumentCommand{\cpMarginBadge}{O{cpStructure} m}{\cpQuestionBadge[#1]{#2}}
+
+% ---------------------------------------------------------------------------
+% Pill overlapping the top edge of a tcolorbox (sections 3.0 and 4.5).
+% #1 = pill colour, #2 = pill text. The pill is centred on the top edge, so
+% half of it protrudes; before skip reserves that half above the box.
+% Drawn only on the first fragment of a broken box.
+% ---------------------------------------------------------------------------
+\tcbset{
+  cp/pill-overlay/.style n args={2}{%
+    before skip=\dimexpr\cpBoxSep+0.5\cpPillH\relax,
+    overlay unbroken and first={%
+      \node[anchor=west, xshift=\cpInsetLabel, yshift=0pt, inner sep=0pt]
+        at (frame.north west) {\cpSecondaryLabel[#1]{#2}};%
+    }%
+  }%
+}
+
+\endinput

@@ -1,0 +1,187 @@
+%% igm-investigation.sty -- the "Mathematical investigations and ICT" section that closes
+%% each topic (CMP-37, HR-25, RHY-10, TYP-INV-NUM; design_13, blueprint R1-R6).
+%% It reuses the chapter opener of igm-chapter. No measurements here.
+\ProvidesExplPackage{igm-investigation}{2026-11-28}{0.4-m3c}{Investigations}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-chapter}
+\RequirePackage{graphicx}
+\RequirePackage{enumitem}
+
+\msg_new:nnn { igm-investigation } { no-topic }
+  { \token_to_str:N \investigation \ takes~its~number~from~the~topic:~use~
+    \token_to_str:N \topic \ first. }
+
+\NewMarkClass { igm-investigation }   %% yes inside a section, no from the next chapter on
+
+%% ================================================================ the opener
+\box_new:N \g__igm_inv_label_box
+\dim_new:N \g__igm_cap_dim
+\box_new:N \l__igm_inv_word_box
+
+%% R6: the word is set in the bold sans face, squeezed or stretched to the measured box
+%% (its letter shapes in the sample are artwork), then read from bottom to top.
+\cs_new_protected:Npn \__igm_inv_make_label:
+  {
+    \hbox_set:Nn \l__igm_inv_word_box
+      { \IgmFont { inv-label } \color { \IgmRoleColour { inv-label } } \c_igm_string_topic_tl }
+    %% the box is exactly as tall as the capitals, so that height = cap height after fitting
+    \group_begin:
+      \IgmFont { inv-label }
+      \dim_gset:Nn \g__igm_cap_dim { \fontcharht \tex_font:D `H }
+    \group_end:
+    \box_set_ht:Nn \l__igm_inv_word_box { \g__igm_cap_dim }
+    \box_set_dp:Nn \l__igm_inv_word_box { \c_zero_dim }
+    \hbox_gset:Nn \g__igm_inv_label_box
+      { \resizebox
+          { \dim_eval:n { \IgmDim { inv/label-y1 } - \IgmDim { inv/label-y0 } } }
+          { \dim_eval:n { \IgmDim { inv/label-dx1 } - \IgmDim { inv/label-dx0 } } }
+          { \box_use:N \l__igm_inv_word_box } }
+  }
+\cs_new_protected:Npn \__igm_inv_draw_label:
+  {
+    \IgmPageOverlay
+      {
+        %% the baseline runs upwards along the right edge of the box; capitals point left
+        \__igm_text:nnnn { \IgmFrameLeft + \IgmDim { inv/label-dx1 } } { \IgmDim { inv/label-y1 } }
+          { left , rotate = 90 } { \box_use:N \g__igm_inv_label_box }
+      }
+  }
+
+%% \investigation: closes the chapter before it; does not count as a chapter.
+\NewDocumentCommand \investigation { }
+  {
+    \__igm_close_chapter:
+    \clearpage
+    \int_compare:nNnT { \c@igmtopic } = { 0 }
+      { \msg_error:nn { igm-investigation } { no-topic } }
+    \thispagestyle { igmchapopen }
+    \exp_args:Nx \__igm_inv_mark:n { \int_use:N \c@igmtopic }
+    %% R4: until a section starts, a recto head shows the name of the section
+    \markright { \c_igm_string_inv_name_tl }
+    \InsertMark { igm-investigation } { yes }
+    \tl_gset:Nx \g__igm_chapter_label_tl { \int_use:N \c@igmtopic }
+    \__igm_set_chapter_title:nn { \c_igm_string_inv_title_tl }
+      { \IgmDim { text/width } - \IgmDim { chap/title-x } }
+    \__igm_inv_make_label:
+    \hook_gput_next_code:nn { shipout/background } { \__igm_draw_opener: \__igm_inv_draw_label: }
+    \__igm_page_strut:
+    %% with hyperref the entry needs an anchor of its own
+    \cs_if_exist_use:N \phantomsection
+    \__igm_toc:nxnn { igminvestigation }
+      { \c_igm_string_toc_topic_tl \c_space_tl \int_use:N \c@igmtopic }
+      { \c_igm_string_inv_name_tl } { igmTopic }
+    \bool_gset_true:N \g__igm_after_opener_bool
+    \IgmSetCoverage { core }
+    \IgmBodyColumn
+  }
+\cs_generate_variant:Nn \__igm_toc:nnnn { nxnn }
+\cs_new_protected:Npn \__igm_inv_mark:n #1
+  { \exp_args:Nno \IgmMarkChapter {#1} { \c_igm_string_inv_name_tl } }
+
+%% R3: no margin rule anywhere in the section. Every chapter marks itself when it starts,
+%% which ends the section. A page asks the rule not to be drawn through its public page call.
+\AddToHook { cmd/IgmMarkChapter/before } { \InsertMark { igm-investigation } { no } }
+\cs_new_protected:Npn \__igm_inv_page:
+  {
+    \tl_set:Nx \l_tmpa_tl { \LastMark { igm-investigation } }
+    \str_if_eq:VnT \l_tmpa_tl { yes } { \lua_now:n { igm_coverage.page ( nil ) } }
+  }
+\AddToHook { shipout/background } [ igm/investigation ] { \__igm_inv_page: }
+\DeclareHookRule { shipout/background } { igm/investigation } { after } { igm/coverage-page }
+
+%% ================================================================ R1 step headings
+%% \investigationstep{1/2.}{Try simple cases:} -- seen in the first topic's section only.
+%% Not a section: nothing goes to the running head or to the contents.
+\box_new:N \l__igm_step_box
+\cs_new:Npn \__igm_step_after:
+  { \IgmDim { inv/step-after } - \IgmDim { body/lead } - \IgmDim { body/parskip } }
+\cs_new:Npn \__igm_sec_after:
+  { \IgmDim { body/post-sec } - \IgmDim { body/lead } - \IgmDim { body/parskip } }
+%% straight after a heading, take back its 'after' space so that the 'before' value holds
+\cs_new_protected:Npn \__igm_step_take_back:
+  {
+    \bool_lazy_or:nnT
+      { \skip_if_eq_p:nn { \tex_lastskip:D } { \__igm_step_after: } }
+      { \skip_if_eq_p:nn { \tex_lastskip:D } { \__igm_sec_after: } }
+      { \skip_vertical:n { - \tex_lastskip:D } }
+  }
+\NewDocumentCommand \investigationstep { m m }
+  {
+    \par
+    \bool_set_eq:NN \l__igm_first_heading_bool \g__igm_after_opener_bool
+    \bool_gset_false:N \g__igm_after_opener_bool
+    \vbox_set_top:Nn \l__igm_step_box
+      {
+        \dim_set:Nn \hsize { \IgmDim { col/body-w } }
+        \IgmFont { sec }
+        \dim_set:Nn \baselineskip { \IgmDim { inv/step-lead } }
+        \skip_zero:N \leftskip \skip_zero:N \parskip \dim_zero:N \parindent
+        \skip_set:Nn \rightskip { \c_zero_dim plus 1fil }
+        \int_set:Nn \hyphenpenalty { \IgmNum { text/hyphen-penalty } }
+        \int_set:Nn \interlinepenalty { 10000 }
+        \noindent \color { \IgmRoleColour { sec } } \__igm_heading_strut:
+        \group_begin: \color { igmTopic } \tl_trim_spaces:n {#1} \group_end:
+        \c_space_token \ignorespaces #2 \par
+        \dim_gset:Nn \g__igm_heading_depth_dim { \prevdepth }
+      }
+    \bool_if:NTF \l__igm_first_heading_bool
+      {
+        \nobreak
+        \skip_vertical:n { \IgmDim { chap/first-sec-base } - \IgmDim { base/first-10 }
+                           - \box_ht:N \l__igm_step_box }
+        \nointerlineskip
+      }
+      {
+        \use:c { addpenalty } { \use:c { @secpenalty } }
+        \__igm_step_take_back:
+        \skip_vertical:n { \IgmDim { inv/step-before } - \IgmDim { body/post-sec } }
+        \dim_set:Nn \baselineskip { \IgmDim { body/post-sec } }
+      }
+    \moveright \dim_eval:n { \IgmDim { col/body-x } } \box_use_drop:N \l__igm_step_box
+    \dim_set_eq:NN \prevdepth \g__igm_heading_depth_dim
+    \dim_set:Nn \baselineskip { \IgmDim { body/lead } }
+    \nobreak
+    \skip_vertical:n { \__igm_step_after: }
+    \use:c { @afterheading }
+    \ignorespaces
+  }
+%% a section straight after a step: hand it its own kind of 'after' space to take back
+\AddToHook { cmd/section/before }
+  {
+    \par
+    \skip_if_eq:nnT { \tex_lastskip:D } { \__igm_step_after: }
+      { \skip_vertical:n { - \tex_lastskip:D } \skip_vertical:n { \__igm_sec_after: } }
+  }
+
+%% ================================================================ R2 numbered questions
+%% \begin{invquestions}[spaced] \item ... \begin{invquestions} \item ... \end ... \end
+%% Level 1: numbers at the body column, text 12 further, 12 between questions (spaced: 18).
+%% Level 2: letters, aligned with the question text. This is NOT the Exercise style of M4.
+\box_new:N \l__igm_num_label_box
+%% the number starts at the column; a wide one moves left instead of closing up on the text
+\NewDocumentCommand \IgmInvLabel { m }
+  {
+    \hbox_set:Nn \l__igm_num_label_box { \IgmFont { inv-num } \color { \IgmRoleColour { inv-num } } #1 }
+    \dim_compare:nNnTF { \box_wd:N \l__igm_num_label_box + \IgmDim { inv/num-gap } }
+      > { \IgmDim { q/text-x } - \IgmDim { q/num-x } }
+      %% a box of the normal label width, filled from the right: it ends num-gap before the text
+      { \hbox_to_wd:nn { \IgmDim { q/text-x } - \IgmDim { q/num-x } }
+          { \tex_hss:D \box_use:N \l__igm_num_label_box \skip_horizontal:n { \IgmDim { inv/num-gap } } } }
+      { \box_use:N \l__igm_num_label_box }
+  }
+\tl_const:Nx \c__igm_qwidth_tl { \dim_eval:n { \IgmDim { q/text-x } - \IgmDim { q/num-x } } }
+\tl_const:Nx \c__igm_partwidth_tl { \dim_eval:n { \IgmDim { inv/part-w } } }
+\tl_const:Nx \c__igm_spacedsep_tl
+  { \dim_eval:n { \IgmDim { inv/question-spaced } - \IgmDim { body/lead } } }
+\cs_new_protected:Npn \__igm_inv_lists:nnnn #1#2#3#4  %% number width, part width, zero, spaced
+  {
+    \newlist { invquestions } { enumerate } { 2 }
+    \setlist [ invquestions ]
+      { align = left , labelindent = #3 , labelsep = #3 , topsep = #3 , partopsep = #3 ,
+        parsep = #3 , itemsep = #3 }
+    \setlist [ invquestions , 1 ] { label = \IgmInvLabel { \arabic* } , labelwidth = #1 , leftmargin = #1 }
+    \setlist [ invquestions , 2 ] { label = \IgmInvLabel { \alph* } , labelwidth = #2 , leftmargin = #2 }
+    \SetEnumitemKey { spaced } { itemsep = #4 }
+  }
+\cs_generate_variant:Nn \__igm_inv_lists:nnnn { VVVV }
+\__igm_inv_lists:VVVV \c__igm_qwidth_tl \c__igm_partwidth_tl \c__igm_zero_tl \c__igm_spacedsep_tl

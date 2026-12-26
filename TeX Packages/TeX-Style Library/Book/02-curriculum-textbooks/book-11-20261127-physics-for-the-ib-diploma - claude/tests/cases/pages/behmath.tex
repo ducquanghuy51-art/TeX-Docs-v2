@@ -1,0 +1,59 @@
+% Kiem HANH VI toan (Giai doan 6). Moi muc mot mau theo vong R, G, B; script kiem
+% tren anh rang muc truoc nam HOAN TOAN tren muc sau (khong cham, khong de).
+\documentclass{ib-physics}
+\definecolor{tR}{RGB}{220,0,0}
+\definecolor{tG}{RGB}{0,150,0}
+\definecolor{tB}{RGB}{0,0,220}
+\newcommand\R{\color{tR}}\newcommand\G{\color{tG}}\newcommand\B{\color{tB}}
+\newcommand\T{Highly typical text with gjpqy and bdfhkl.}
+\begin{document}
+\thispagestyle{empty}\ibType{BODY}\ibRagged
+% ---- trang 1: than bai, cong thuc cao lien nhau va xen chu
+{\R\noindent\T\par}
+\ibEq{\G s=ut+\frac{1}{2}at^2}
+\ibEq{\B T=2\pi\sqrt{\frac{l}{g}}}
+\ibEq{\R x=\frac{\frac{a}{b}+1}{\frac{c}{d}+1}}
+\ibEq{\G \sum_{i=1}^{n}F_i=\int_0^T\frac{\mathrm{d}p}{\mathrm{d}t}\,\mathrm{d}t}
+{\B\noindent\T\par}
+\ibEq{\R y=\left(\frac{\frac{\Delta a}{a}}{b}\right)^{2}}
+{\G\noindent\T\par}
+\ibEq{\B v=u+at}
+\ibEq{\R E=mc^2}
+{\G\noindent\T\par}
+\newpage
+% ---- trang 2: trong hop
+\ibType{BODY}
+\begin{ibExample}{\R Highly typical question gjpqy.}
+\begin{ibSolution}
+\ibBoxEq{\G c=\frac{Q}{m\Delta T}}
+\ibBoxEq{\B =\sqrt{\frac{\frac{18}{5}}{\frac{3}{2}}}}
+\ibBoxEq{\R =380}
+{\G Highly typical text with gjpqy and bdfhkl.\par}
+\ibBoxEq{\B Q=Pt}
+\end{ibSolution}
+\end{ibExample}
+\newpage
+% ---- trang 3: dai nhan cao them theo noi dung
+\ibType{BODY}
+{\R\noindent\T\par}
+\begin{ibBandBox}\ibBandEq{\G y=\frac{\frac{a}{b}}{\frac{c}{d}}}\end{ibBandBox}
+{\B\noindent\T\par}
+\newsavebox\bx
+\newcommand\measure[2]{\setbox\bx=\vbox{\hsize=\textwidth\linewidth=\textwidth #2}%
+  \typeout{HEIGHT #1 \the\dimexpr\ht\bx+\dp\bx\relax}}
+\measure{bandplain}{\begin{ibBandBox}\ibBandEq{y=a+b}\end{ibBandBox}}
+\measure{bandsup}{\begin{ibBandBox}\ibBandEq{y=a^n}\end{ibBandBox}}
+\measure{bandfrac}{\begin{ibBandBox}\ibBandEq{y=\frac{ab}{c}}\end{ibBandBox}}
+\newpage
+% ---- trang 4: font theo ngu canh
+\ibType{BODY}
+\noindent BODYMARK $E=mc$ \qty{456}{\joule\per\kilogram}
+\begin{ibQuestions}\item BOXMARK $E=mc$ \qty{789}{\joule\per\kilogram}\end{ibQuestions}
+\noindent AFTERMARK $F=ma$ \qty{123}{\metre\per\second}
+\newpage
+% ---- trang 5: BEN TRONG mot phan so: tu (do), vach (luc), mau (lam)
+\ibType{BODY}
+\ibEq{\ibfrac{\color{tR}\frac{a}{b}+gy}{\color{tB}\frac{c}{d}+\sqrt{h}}\color{black}}
+\ibType{BOX}
+\noindent$\displaystyle\color{tG}\ibfrac{\color{tR}\frac{18}{5}}{\color{tB}\frac{3}{2}}$
+\end{document}

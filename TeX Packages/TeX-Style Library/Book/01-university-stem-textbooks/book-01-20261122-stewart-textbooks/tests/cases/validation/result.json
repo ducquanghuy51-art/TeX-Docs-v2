@@ -1,0 +1,8 @@
+{
+  "version": "4.11",
+  "rejected_invalid_cases": 53,
+  "identical_valid_cases": 15,
+  "valid_boundary_modes": 3,
+  "demo_pages": 34,
+  "valid_internal_links": 78
+}

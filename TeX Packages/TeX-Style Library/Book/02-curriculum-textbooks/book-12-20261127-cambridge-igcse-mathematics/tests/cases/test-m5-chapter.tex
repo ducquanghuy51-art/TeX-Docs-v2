@@ -1,0 +1,63 @@
+% test-m5-chapter.tex -- Milestone 5.
+% Truoc do (tu igcse/tests): python gen_m5_fixture.py ; gen_header.py ; gen_corner.py
+% Dat $env:TEXINPUTS="..;" roi:
+%   lualatex "\def\igcFontPath{D:/duong/dan/font/}\input{test-m5-chapter.tex}"
+\documentclass{igcsemath}
+\begin{document}
+% ---- Ca 1: p.1 (ch.1, recto) va p.22 (ch.2, verso, Extended) -- trang PDF 1,2
+\IfFileExists{out/m5-fixture.tex}
+  {\input{out/m5-fixture.tex}}
+  {\typeout{IGC-NOTE|khong co fixture, bo qua ca 1}}
+
+\newcommand\filler{The quick brown fox jumps over the lazy dog while the
+  five boxing wizards jump quickly past a row of numbered tiles. }
+
+% ---- Ca 2 (trang 3): tieu de 3 dong, 13 tu khoa, hop learn cao ----
+\clearpage\setcounter{chapter}{2}\setcounter{page}{43}\igcUnit{1}{Number}
+\chapter{A deliberately long chapter title\igcbr that must run over\igcbr
+  three lines}
+\begin{chapteropener}
+\keywords{\item one\item two\item three\item four\item five\item six
+  \item seven\item eight\item nine\item ten\item eleven\item twelve
+  \item thirteen}
+\learnbox{\item first objective\igcbr second line of it
+  \item second objective\igcbr second line\igcbr third line
+  \item third objective\igcbr second line\item fourth objective
+  \item fifth objective\igcbr second line\item sixth objective\igcbr second
+  \item seventh objective\igcbr second line\item eighth objective
+  \extendeditem an extended objective\igcbr on two lines}
+\chapterfigure[w=200bp,h=180bp]{}{A one line caption.}
+\filler\filler
+\end{chapteropener}
+
+% ---- Ca 3 (trang 4): chuong 10 (hai chu so, ADR-08) ----
+\clearpage\setcounter{chapter}{9}\setcounter{page}{44}\igcUnit{3}{Number}
+\chapter{Chapter ten}
+\begin{chapteropener}
+\keywords{\item alpha\item beta}
+\learnbox{\item only objective.}
+\chapterfigure[w=300bp,h=150bp]{}{Caption for chapter ten.}
+\filler
+\end{chapteropener}
+
+% ---- Ca 4 (trang 5, 6): tieu de muc dau trang va giua trang ----
+\clearpage
+\igcSetPageContext[chapter=1,unit=1]{body}\setcounter{chapter}{1}
+\igcFooterLabel{Unit 1: Number}\igcRunningHead[1]{Reviewing number concepts}
+\setcounter{section}{0}\setcounter{page}{2}
+\section{First section heading}
+\filler
+\subsubsection{Third level heading}
+\filler
+\igcSkipBefore{35bp}\subsection{Second level heading}
+\filler
+\section{Second section heading}
+\filler\par
+\livingmaths
+\filler
+\clearpage
+\livingmaths
+\filler
+\section{Another section}
+\filler
+\end{document}

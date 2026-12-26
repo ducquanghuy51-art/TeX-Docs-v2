@@ -1,0 +1,43 @@
+{
+  "pages": [
+    {
+      "pixels": "54da376287e2468b3c04c376d5747938d5a7d4cc89495a72c2e1ff00df176989",
+      "text": "1acd1f497692c8f4496ecc8e6a81b7ea0aa96317c24e6b5d7fd9c5b38e28e817",
+      "links": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "toc": [
+    [
+      1,
+      "Bản kiểm tra cỡ chữ",
+      1
+    ],
+    [
+      2,
+      "Nội dung hỗ trợ: mục tiêu 9,5 pt, khoảng dòng 12,5 pt",
+      1
+    ],
+    [
+      2,
+      "Nhãn định vị: mục tiêu 8 pt, khoảng dòng 10 pt",
+      1
+    ],
+    [
+      2,
+      "Kiểm tra thay đổi thông số riêng cho Helvetica",
+      1
+    ],
+    [
+      2,
+      "Đổi phông trong cùng một vai trò",
+      1
+    ],
+    [
+      2,
+      "Ghi chú trong cột lề",
+      1
+    ]
+  ],
+  "page_count": 1,
+  "guard": []
+}

@@ -1,0 +1,52 @@
+{
+  "baseline_pages": 9,
+  "rebuilt_pages": 9,
+  "root_sources_and_pdf_unchanged": true,
+  "pages": [
+    {
+      "page": 1,
+      "same_text_as_A1": true,
+      "same_render_as_A1_at_100_8_dpi": true
+    },
+    {
+      "page": 2,
+      "same_text_as_A1": true,
+      "same_render_as_A1_at_100_8_dpi": true
+    },
+    {
+      "page": 3,
+      "same_text_as_A1": true,
+      "same_render_as_A1_at_100_8_dpi": true
+    },
+    {
+      "page": 4,
+      "same_text_as_A1": true,
+      "same_render_as_A1_at_100_8_dpi": true
+    },
+    {
+      "page": 5,
+      "same_text_as_A1": true,
+      "same_render_as_A1_at_100_8_dpi": true
+    },
+    {
+      "page": 6,
+      "same_text_as_A1": true,
+      "same_render_as_A1_at_100_8_dpi": true
+    },
+    {
+      "page": 7,
+      "same_text_as_A1": true,
+      "same_render_as_A1_at_100_8_dpi": true
+    },
+    {
+      "page": 8,
+      "same_text_as_A1": true,
+      "same_render_as_A1_at_100_8_dpi": true
+    },
+    {
+      "page": 9,
+      "same_text_as_A1": true,
+      "same_render_as_A1_at_100_8_dpi": true
+    }
+  ]
+}

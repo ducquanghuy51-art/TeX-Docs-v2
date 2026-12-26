@@ -1,0 +1,62 @@
+% Kiem vat the le goi BEN TRONG tung loai hop: icon phai nam o cung mot cot le
+% nhu khi goi trong cot chu, tren ca trang le (1) va trang chan (2).
+% Trang 1, 2: moi trang dung 10 lan goi \ibglobe. Tu trang 3: hai hop NGAT QUA
+% TRANG, icon goi o phan noi tiep (trang khac parity voi moc cua hop).
+\documentclass{ib-physics}
+\newcommand\MarginInBoxes{%
+  \ibglobe Main column.\par
+  \begin{ibPanel}{Additional\\Perspectives}{A panel title}
+  \ibglobe Inside a panel.\par
+  Panel filler line.\par
+  Panel filler line.\par
+  \end{ibPanel}
+  \begin{ibQuestions}
+  \item \ibglobe Inside a question box.
+  \item Filler item.
+  \end{ibQuestions}
+  \begin{ibExample}{\ibglobe Inside a worked example question.}
+  \begin{ibSolution}
+  Solution filler line.\par
+  \ibglobe Inside a solution panel.\par
+  \end{ibSolution}
+  \end{ibExample}
+  \begin{ibToK}{A topic}
+  \ibglobe Inside a narrow ToK box.\par
+  Filler line.\par
+  \end{ibToK}
+  \begin{ibToK}[wide]{A wide topic}
+  \ibToKLead{\ibglobe Lead line of a wide ToK box.}
+  Left column filler.\par
+  Left column filler.\par
+  \columnbreak
+  Right column filler.\par
+  Right column filler.\par
+  Right column filler.\par
+  \ibglobe Right column of a wide ToK box.\par
+  \end{ibToK}
+  \begin{ibBandBox}\noindent\ibglobe Inside a band.\end{ibBandBox}
+  \ibglobe Main column again.\par}
+\begin{document}
+\thispagestyle{empty}
+\MarginInBoxes
+\newpage
+\MarginInBoxes
+\newpage
+\newcount\ibk
+\newcommand\manylines[1]{\ibk=0 \loop\ifnum\ibk<#1 \advance\ibk1 Panel filler line.\par\repeat}
+\begin{ibPanel}{Additional\\Perspectives}{A long panel}
+\manylines{50}
+\ibglobe Globe on the continuation of a panel.\par
+\end{ibPanel}
+\newpage
+\newcommand\manyitems[1]{\ibk=0 \loop\ifnum\ibk<#1 \advance\ibk1 \item Filler item.\repeat}
+\begin{ibQuestions}
+\manyitems{62}
+\item \ibglobe Globe on the continuation of a question box.
+\end{ibQuestions}
+\newpage
+% cot chu: MOT doan van vat qua trang, icon goi o phan sang trang sau
+\manylines{50}
+\newcommand\manywords[1]{\ibk=0 \loop\ifnum\ibk<#1 \advance\ibk1 filler words go here \repeat}
+\noindent\manywords{70}\ibglobe Globe carried over by a long paragraph. \manywords{20}\par
+\end{document}

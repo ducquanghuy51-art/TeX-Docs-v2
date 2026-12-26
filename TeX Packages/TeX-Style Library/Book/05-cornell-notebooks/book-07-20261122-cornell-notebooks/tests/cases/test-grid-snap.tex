@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage[grid=none,grid-snap=true,cue-orphan-guard=false]{cornellnote}
+
+\makeatletter
+\newcommand\CheckCompareWide{%
+  \iftcb@sidebyside\else\PackageError{cornellnote-test}{Expected wide comparison in columns}{}\fi}
+\newcommand\CheckCompareNarrow{%
+  \iftcb@sidebyside\PackageError{cornellnote-test}{Expected stacked comparison}{}\fi
+  \iftcb@isbreakable\else\PackageError{cornellnote-test}{Stacked comparison must be breakable}{}\fi}
+\makeatother
+
+\newcommand\CheckSkips[1]{%
+  \ifdim\BeforeSkip=#1\relax\else\PackageError{cornellnote-test}{Unexpected before skip \BeforeSkip}{}\fi
+  \ifdim\AfterSkip=#1\relax\else\PackageError{cornellnote-test}{Unexpected after skip \AfterSkip}{}\fi}
+\tcbset{
+  before skip/.append code={\gdef\BeforeSkip{#1}},
+  after skip/.append code={\gdef\AfterSkip{#1}}
+}
+
+\newbox\SectionTestBox
+\ExplSyntaxOn
+\cs_new_protected:Npn \CheckSectionHeight
+  {
+    \setbox\SectionTestBox=\vbox{\CornellSection{Một~dòng}}
+    \dim_compare:nNnF { \box_ht:N \SectionTestBox + \box_dp:N \SectionTestBox }
+      = { \c__cornell_grid_step_dim * 2 }
+      { \PackageError{cornellnote-test}{One-line~heading~must~take~10~mm}{} }
+    \setbox\SectionTestBox=\vbox{
+      \hsize=40mm\linewidth=40mm
+      \CornellSection{Một~tiêu~đề~dài~cần~xuống~nhiều~dòng~ở~trong~cột~hẹp}
+    }
+    \int_set:Nn \l_tmpa_int { \dim_to_decimal_in_sp:n { \box_ht:N \SectionTestBox + \box_dp:N \SectionTestBox } }
+    \int_compare:nNnF { \l_tmpa_int } > { \dim_to_decimal_in_sp:n {10mm} }
+      { \PackageError{cornellnote-test}{Long~heading~must~use~extra~grid~steps}{} }
+    \int_compare:nNnF
+      { \int_mod:nn { \l_tmpa_int } { \dim_to_decimal_in_sp:n {5mm} } } = {0}
+      { \PackageError{cornellnote-test}{Long~heading~must~align~to~the~grid}{} }
+  }
+\ExplSyntaxOff
+
+\begin{document}
+\CheckSectionHeight
+\CornellSection{Nhịp lưới}
+\begin{CornellFormula}\CheckSkips{5mm} Formula.\end{CornellFormula}
+\begin{CornellWarn}\CheckSkips{5mm} Warning.\end{CornellWarn}
+\begin{CornellFormulaCard}{Công thức}\CheckSkips{5mm} Card.\end{CornellFormulaCard}
+\begin{CornellWatchOutBox}\CheckSkips{5mm} Trap.\end{CornellWatchOutBox}
+\begin{CornellQuickTipBox}\CheckSkips{5mm} Tip.\end{CornellQuickTipBox}
+\CornellSetup{grid-snap=false}
+\begin{CornellFormula}\CheckSkips{7pt} Original formula spacing.\end{CornellFormula}
+\begin{CornellFormulaCard}{Công thức}\CheckSkips{8pt} Original card spacing.\end{CornellFormulaCard}
+\begin{CornellFormulaCompare}[stack-on-narrow]{Rộng}{Trái}{Phải}
+  \CheckCompareWide Wide left.
+  \tcblower Wide right.
+\end{CornellFormulaCompare}
+\begin{minipage}{8cm}
+  \begin{FormulaCompare}[stack-on-narrow]{Hẹp}{Trên}{Dưới}
+    \CheckCompareNarrow Narrow upper.
+    \tcblower Narrow lower.
+  \end{FormulaCompare}
+\end{minipage}
+\end{document}

@@ -1,0 +1,11 @@
+% BUG-51: block macros must accept paragraph breaks inside their text arguments.
+\documentclass{article}
+\usepackage{pearson_physics_pages}
+\begin{document}
+\WorkedExample{1.1}{Two paragraphs}{MK001 first.
+
+MK002 second.}{a}{b}{c}
+\StrategyBox{1.1}{Two paragraphs}{MK003 first.
+
+MK004 second.}{b}{c}{d}
+\end{document}

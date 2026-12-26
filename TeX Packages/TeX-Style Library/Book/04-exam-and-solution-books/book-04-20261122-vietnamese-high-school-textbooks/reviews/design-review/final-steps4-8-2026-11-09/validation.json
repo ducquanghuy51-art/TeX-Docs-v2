@@ -1,0 +1,82 @@
+{
+  "a4": {
+    "pages": 26,
+    "links": 160,
+    "bookmarks": 18
+  },
+  "cover-crowded": {
+    "pages": 4,
+    "links": 0,
+    "bookmarks": 4
+  },
+  "cover-long-a4-print": {
+    "pages": 6,
+    "links": 0,
+    "bookmarks": 4
+  },
+  "jacket-a4": {
+    "pages": 1,
+    "links": 0,
+    "bookmarks": 0
+  },
+  "jacket-long-print": {
+    "pages": 1,
+    "links": 0,
+    "bookmarks": 0
+  },
+  "jacket": {
+    "pages": 1,
+    "links": 0,
+    "bookmarks": 0
+  },
+  "jacket-thin": {
+    "pages": 1,
+    "links": 0,
+    "bookmarks": 0
+  },
+  "main": {
+    "pages": 26,
+    "links": 160,
+    "bookmarks": 18
+  },
+  "omr-long-a4": {
+    "pages": 14,
+    "links": 13,
+    "bookmarks": 2
+  },
+  "omr-long": {
+    "pages": 16,
+    "links": 15,
+    "bookmarks": 2
+  },
+  "omr-long-teacher": {
+    "pages": 16,
+    "links": 15,
+    "bookmarks": 2
+  },
+  "omr-start": {
+    "pages": 27,
+    "links": 164,
+    "bookmarks": 18
+  },
+  "print-a4": {
+    "pages": 32,
+    "links": 107,
+    "bookmarks": 18
+  },
+  "print": {
+    "pages": 34,
+    "links": 107,
+    "bookmarks": 18
+  },
+  "reading": {
+    "pages": 25,
+    "links": 160,
+    "bookmarks": 18
+  },
+  "teacher": {
+    "pages": 30,
+    "links": 176,
+    "bookmarks": 18
+  }
+}

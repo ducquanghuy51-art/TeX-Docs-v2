@@ -1,0 +1,173 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modules/cp-boxes}[2026/11/05 Pearson CP1 Boxes]
+
+\RequirePackage{modules/cp-badges}
+
+% ---------------------------------------------------------------------------
+% KeyPoint (section 3.3): full-width cream box, orange rules on the top and
+% bottom edges only, orange square bullets for every itemize inside.
+% ---------------------------------------------------------------------------
+\NewTColorBox{KeyPoint}{O{}}{%
+  cp/base,
+  colback=cpCream,
+  boxrule=0pt,
+  frame hidden,
+  sharp corners,
+  borderline north={1pt}{0pt}{cpOrange},
+  borderline south={1pt}{0pt}{cpOrange},
+  left=\cpBoxPad,
+  right=\cpBoxPad,
+  top=3mm,
+  bottom=3mm,
+  before skip=\cpBoxSep,
+  after skip=\cpBoxSep,
+  before upper={%
+    \setlist[itemize]{%
+      label=\textcolor{cpOrange}{\raisebox{0.15ex}{\scriptsize$\blacksquare$}},
+      leftmargin=1.5em,
+      itemsep=2pt,
+      topsep=2pt,
+      parsep=0pt%
+    }%
+  },
+  #1%
+}
+
+% ---------------------------------------------------------------------------
+% Inline callouts (section 3.4): Links, Notation, Watch out, Hint,
+% Problem-solving. Cream fill, thin orange frame, orange pill on the top edge.
+% ---------------------------------------------------------------------------
+\tcbset{
+  cp/callout-box/.style={%
+    enhanced,
+    colback=cpCream,
+    colframe=cpOrange,
+    boxrule=0.6pt,
+    arc=2mm,
+    left=3mm,
+    right=3mm,
+    top=4.5mm,
+    bottom=2.5mm,
+    fontupper=\small\raggedright,
+    cp/pill-overlay={cpOrange}{#1}%
+  },
+}
+
+% The bare box: #1 = pill label, #2 = width. nobeforeafter must follow
+% cp/pill-overlay, which sets a before skip.
+\NewTColorBox{cpCalloutBox}{m O{\cpCalloutW}}{%
+  cp/callout-box={#1},
+  width=#2,
+  nobeforeafter%
+}
+
+% \begin{cpCallout}[<mode>]{<label>}[<width>]
+%   mode f: floated right with wrapfigure; place it before the paragraph it
+%           should sit beside (not inside lists or boxes).
+%   mode i: on its own line, flush with the right margin.
+%
+% wrapfig installs its wrapping \everypar via \aftergroup, which would be lost
+% when the surrounding environment group closes. In mode f the box is
+% therefore typeset into a global save box and the wrapfigure is issued from
+% the env/<name>/after hook, outside the environment group. The aliases call
+% the internal begin/end code directly so there is only one group to leave.
+\newsavebox{\cp@callout@box}
+
+\NewDocumentCommand{\cp@callout@begin}{m m m}{%
+  \def\cp@callout@mode{#1}%
+  \ifstrequal{#1}{f}{%
+    \xdef\cp@callout@width{\the\dimexpr#3\relax}%
+    \begin{lrbox}{\cp@callout@box}%
+    \begin{cpCalloutBox}{#2}[#3]%
+  }{%
+    \par\addvspace{\dimexpr\cpBoxSep+0.5\cpPillH\relax}%
+    \noindent\hfill
+    \begin{cpCalloutBox}{#2}[#3]%
+  }%
+}
+
+\newcommand{\cp@callout@end}{%
+  \ifdefstring{\cp@callout@mode}{f}{%
+    \end{cpCalloutBox}%
+    \end{lrbox}%
+    \global\setbox\cp@callout@box\box\cp@callout@box
+    \edef\cp@callout@hook{\noexpand\AddToHookNext{env/\@currenvir/after}}%
+    \cp@callout@hook{\cp@callout@placewrap}%
+  }{%
+    \end{cpCalloutBox}%
+    \par\addvspace{\cpBoxSep}%
+  }%
+}
+
+\newcommand{\cp@callout@placewrap}{%
+  \begin{wrapfigure}{r}{\cp@callout@width}%
+    \vspace{0.5\cpPillH}%
+    \noindent\usebox{\cp@callout@box}%
+  \end{wrapfigure}%
+}
+
+\NewDocumentEnvironment{cpCallout}{O{i} m O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{#2}{#3}}
+  {\cp@callout@end}
+
+\NewDocumentEnvironment{Links}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Links}{#2}}
+  {\cp@callout@end}
+\NewDocumentEnvironment{Notation}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Notation}{#2}}
+  {\cp@callout@end}
+\NewDocumentEnvironment{WatchOut}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Watch out}{#2}}
+  {\cp@callout@end}
+\NewDocumentEnvironment{Hint}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Hint}{#2}}
+  {\cp@callout@end}
+\NewDocumentEnvironment{ProblemSolving}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Problem-solving}{#2}}
+  {\cp@callout@end}
+
+% \cpSideBySide[<left width>]{<left content>}{<callout label>}{<callout content>}
+% Left content and a callout side by side, top-aligned. Uses \linewidth so it
+% also works inside exercise lists. Directly after \item the pending label must
+% start the paragraph, so no \par/\noindent is issued there.
+\NewDocumentCommand{\cpSideBySide}{O{0.55\linewidth} +m m +m}{%
+  \if@inlabel
+    \addvspace{0.5\cpPillH}%
+    \leavevmode
+  \else
+    \par\addvspace{\dimexpr\cpBoxSep+0.5\cpPillH\relax}%
+    \noindent
+  \fi
+  \begin{minipage}[t]{#1}%
+    #2%
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-#1-4mm\relax}%
+    \vspace{0pt}%
+    \begin{cpCalloutBox}{#3}[\linewidth]#4\end{cpCalloutBox}%
+  \end{minipage}%
+  \par\addvspace{\cpBoxSep}%
+}
+
+% ---------------------------------------------------------------------------
+% Challenge (section 3.7): purple theme with a pill on the top edge.
+% cp/base hides the frame (frame style={draw=none,fill=none}) and sets sharp
+% corner flags that arc alone does not undo, so both are restored here.
+% ---------------------------------------------------------------------------
+\NewTColorBox{Challenge}{O{Challenge}}{%
+  cp/base,
+  frame style={},
+  rounded corners,
+  colback=cpPurpleFill,
+  colframe=cpPurple,
+  boxrule=0.8pt,
+  arc=1.5mm,
+  left=\cpBoxPad,
+  right=\cpBoxPad,
+  top=5mm,
+  bottom=3mm,
+  after skip=\cpBoxSep,
+  cp/pill-overlay={cpPurple}{#1}%
+}
+
+\endinput

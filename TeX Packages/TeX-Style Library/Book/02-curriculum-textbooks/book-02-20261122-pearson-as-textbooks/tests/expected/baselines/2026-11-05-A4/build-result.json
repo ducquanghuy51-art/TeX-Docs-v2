@@ -1,0 +1,83 @@
+{
+  "components": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "components.aux": "2af6a5f18179db340ce19da2749ec42361a052ed2404e475395ff344eef6f13c"
+        },
+        "rerun_requested": false,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "components.aux": "2af6a5f18179db340ce19da2749ec42361a052ed2404e475395ff344eef6f13c"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands"
+    ]
+  },
+  "pagination": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "pagination.aux": "2aeb03833a9eaf8986abf92b99f069e6361bc572c59bd9f75615fe905654aee6"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "pagination.aux": "8e31f27fbf2759f0305f2f331cdcee4572addf4bc4311a2a869fbcd0564ac695"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 3,
+        "exit_code": 0,
+        "reference_hashes": {
+          "pagination.aux": "8e31f27fbf2759f0305f2f331cdcee4572addf4bc4311a2a869fbcd0564ac695"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands"
+    ]
+  },
+  "input_sha256": {
+    "pearson-cp1.sty": "4007bf1e3291f309baf8fd69a630960ad50e35b487d6314a7f97143b5f39e71b",
+    "pearson-cp1.cls": "ff4eb0dd0522956c32ca46609c83035cf40ac29bd77a2065925c71e2d5954b4f",
+    "sample.tex": "32b7eef5e0bae80870d62804a6b073707537e7212f2e1f818a227ab94f5c3cdb",
+    "sample.pdf": "5d719e027911ffb0f747e272a820eb4a9c858c4a523991659d15a84a21b42896",
+    "modules/cp-badges.sty": "86ffa0a83ed1daacd2a09b58077259df32be2ed6e4c7fea26a63995db51db18e",
+    "modules/cp-boxes.sty": "287460fb185b70bba0ab8f6114ed5e0b15c3d3077a3137a2079770f81d06c4ac",
+    "modules/cp-chapter.sty": "260b2a269c2f8eabc5bc7bdee39395230905c4859946679a2e947aea73767afa",
+    "modules/cp-core.sty": "d77a5d3a8a245ff0d6d3ca606b1d49ab82c6f460e0d17cb219861b3a8e3acec4",
+    "modules/cp-example.sty": "8cfcfb712de885395f0621fa32d871034b9006b836ea79ce5b749ee390251ab9",
+    "modules/cp-exercise.sty": "0614c15d30bba514f25884a10dd74b8f2b864cc3df064cbeaa2219a518e5a935",
+    "modules/cp-pagestyle.sty": "33735d4ece44992e91e80011a77f4dba9fc7637dc66c56ddebbf8a474deaf52e",
+    "modules/cp-review.sty": "7ab8fb5a9bf95fe530a152860a744c02310959e81818b77a2dd73b319c77636d",
+    "tests/visual/components.tex": "d83f540e38b8bf03571ed1a24ab48a7df9a25e0896f40d2493be17170d355bc0",
+    "tests/visual/fixtures/sample-body.tex": "450747b37a61f0a96cd7cfe6d541e3cb04ce1adf39b2fa10903118c7444aaa99",
+    "tests/visual/fixtures/shared-content.tex": "e502844005fb3ad73e70bde9615dd629270d86453b4f6645f3c0c88f84d24a92",
+    "tests/visual/pagination.tex": "726f4f6a679f4189ff506646b91c814facb27a0168f74c21add5e4623f248130"
+  }
+}

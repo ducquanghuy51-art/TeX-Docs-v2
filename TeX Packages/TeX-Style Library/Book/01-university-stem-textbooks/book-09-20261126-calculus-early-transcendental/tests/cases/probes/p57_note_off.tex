@@ -1,0 +1,9 @@
+%% BUG-15: no note without answers (solutions=off, first section) and none without an answers block (second section)
+\documentclass[solutions=off]{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\begin{quickcheck}\exercise one.\end{quickcheck}
+\begin{quickcheckanswers}\qcanswer{1}{HIDDEN}\end{quickcheckanswers}
+\section{Beta}
+\begin{quickcheck}\exercise two.\end{quickcheck}
+\end{document}

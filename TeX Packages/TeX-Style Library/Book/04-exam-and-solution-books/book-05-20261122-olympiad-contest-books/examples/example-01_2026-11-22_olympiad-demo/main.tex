@@ -1,0 +1,442 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% main.tex - File mẫu cho olympiadbook.sty v2.0 (Master Edition)
+%%
+%% Biên dịch (chạy 3 lần để mục lục, liên kết trang và nhãn lề ổn định):
+%%     latexmk -xelatex main.tex      (khuyến nghị)
+%%     latexmk -lualatex main.tex
+%%
+%% Đổi chế độ biên dịch KHÔNG cần sửa file, truyền tuỳ chọn qua \OBopts:
+%%     xelatex "\def\OBopts{mode=examonly}\input{main}"   % chỉ in đề
+%%     xelatex "\def\OBopts{mode=inline}\input{main}"     % bản nháp hiệu đính
+%%     xelatex "\def\OBopts{print=true}\input{main}"      % in công nghiệp
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\providecommand\OBopts{}
+\documentclass[11pt,twoside,openright]{book}
+\usepackage[theme=navy,paper=17x24,binding=6mm,\OBopts]{olympiadbook}
+% Đổi theme: theme=crimson | emerald | monochrome ; khổ giấy: paper=b5 | a4
+
+\hypersetup{pdftitle={Tuyển tập Đề thi Olympic và Học sinh giỏi},pdfauthor={Ban biên soạn}}
+
+\booktitle{Tuyển tập Đề thi\\Olympic \& Học sinh giỏi}
+\bookshorttitle{Tuyển tập Đề thi Olympic \& Học sinh giỏi}
+\booksubtitle{Đề bài, hướng dẫn và lời giải chi tiết}
+\bookauthor{Ban biên soạn}
+\bookedition{Tập 1 -- Bản minh hoạ 2026 -- v2.0}
+\bookpublisher{Nhà xuất bản minh hoạ}
+
+% Thứ tự các chuyên đề trong Bảng tra cứu cuối sách
+\settopicorder{Đại số, Số học, Hình học, Tổ hợp}
+
+\begin{document}
+
+\frontmatter
+\makecover
+\maketitlepage
+
+\chapter*{Lời nói đầu}
+Cuốn sách này là bản minh hoạ phiên bản \textbf{v2.0 (Master Edition)} của gói \texttt{olympiadbook}.
+Mỗi đề thi ở Phần~1 được soạn \emph{cùng một chỗ} với hướng dẫn và lời giải của nó; khi biên dịch,
+toàn bộ hướng dẫn và lời giải được ghi \emph{nguyên văn} xuống các tệp phụ rồi nạp lại ở Phần~2, nên
+mọi môi trường nhạy cảm (\texttt{tikzpicture}, \texttt{tabular}, \texttt{align}, \texttt{cases},
+\texttt{verbatim}\ldots) đều an toàn. Mục lục cho biết đồng thời số trang của đề và của lời giải;
+cuối sách có \emph{Bảng thống kê cấu trúc các đề thi} và \emph{Bảng tra cứu theo chuyên đề}.
+
+\tableofcontents
+
+\mainmatter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\partdescription{Mỗi đề thi gồm các bài toán xếp theo thứ tự thi. Hướng dẫn và lời giải chi tiết
+của từng bài nằm ở Phần~2; trên mỗi bài có nút dẫn tới trang lời giải.}
+\part{Đề thi}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  ĐỀ 1
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{examset}[nam=2025, kythi={Đề minh hoạ}, thoigian={180 phút}, tongdiem={21 điểm},
+  nguon={Biên soạn}, mota={Ba bài toán về bất đẳng thức, số học và phương trình nghiệm nguyên.}]%
+  {Đề thi chọn đội tuyển -- Ngày thứ nhất}
+
+\begin{problem}[diem=7, dokho=2, chuyende={Đại số, Bất đẳng thức}, nguon={Bất đẳng thức Nesbitt}]
+Cho $a,b,c$ là các số thực dương. Chứng minh rằng
+\[
+\frac{a}{b+c}+\frac{b}{c+a}+\frac{c}{a+b}\ \ge\ \frac32 .
+\]
+Đẳng thức xảy ra khi nào?
+
+\begin{hint}
+Viết $\dfrac{a}{b+c}=\dfrac{a^{2}}{a(b+c)}$ rồi dùng bất đẳng thức Cauchy--Schwarz, hoặc cộng thêm $1$
+vào mỗi phân số.
+\end{hint}
+
+\begin{solution}[Cách 1]
+\begin{lemma}[Cauchy--Schwarz dạng Engel]
+Với $a_1,\dots,a_n,x_1,\dots,x_n>0$ ta có
+\[
+\sum_{i=1}^{n}\frac{a_i^{2}}{x_i}\ \ge\ \frac{(a_1+\dots+a_n)^{2}}{x_1+\dots+x_n},
+\]
+đẳng thức xảy ra khi và chỉ khi $\dfrac{a_1}{x_1}=\dots=\dfrac{a_n}{x_n}$.
+\end{lemma}
+\begin{proof}
+Theo bất đẳng thức Cauchy--Schwarz,
+\[
+\Bigl(\sum_{i=1}^{n}\frac{a_i^{2}}{x_i}\Bigr)\Bigl(\sum_{i=1}^{n}x_i\Bigr)\ \ge\
+\Bigl(\sum_{i=1}^{n}\frac{a_i}{\sqrt{x_i}}\sqrt{x_i}\Bigr)^{2}=\Bigl(\sum_{i=1}^{n}a_i\Bigr)^{2}.
+\]
+Chia hai vế cho $\sum x_i>0$ ta được điều phải chứng minh.\score{2.0}
+\end{proof}
+Áp dụng Bổ đề~\thelemma\ với $(a_i)=(a,b,c)$ và $(x_i)=(a(b+c),\,b(c+a),\,c(a+b))$:
+\begin{align*}
+\sumcyc\frac{a}{b+c}&=\sumcyc\frac{a^{2}}{a(b+c)}\ \ge\ \frac{(a+b+c)^{2}}{2(ab+bc+ca)},\\
+(a+b+c)^{2}-3(ab+bc+ca)&=\tfrac12\sumcyc(a-b)^{2}\ \ge\ 0 .\score{3.0}
+\end{align*}
+Do đó $(a+b+c)^{2}\ge 3(ab+bc+ca)$ và vế phải của bất đẳng thức đầu không nhỏ hơn $\frac32$.
+Đẳng thức xảy ra khi và chỉ khi $b+c=c+a=a+b$, tức là $a=b=c$.\score{2.0}
+\end{solution}
+
+\begin{solution}[Cách 2]
+Cộng $1$ vào mỗi phân số, ta được
+\[
+\sumcyc\Bigl(\frac{a}{b+c}+1\Bigr)=(a+b+c)\Bigl(\frac1{b+c}+\frac1{c+a}+\frac1{a+b}\Bigr).\score{3.0}
+\]
+Đặt $x=b+c$, $y=c+a$, $z=a+b$, khi đó $a+b+c=\frac{x+y+z}{2}$ và theo bất đẳng thức giữa trung bình
+cộng và trung bình điều hoà,
+\[
+\frac{x+y+z}{2}\Bigl(\frac1x+\frac1y+\frac1z\Bigr)\ \ge\ \frac{9}{2}.\score{2.0}
+\]
+Suy ra tổng đã cho không nhỏ hơn $\frac92-3=\frac32$, đẳng thức xảy ra khi $x=y=z$, tức là $a=b=c$.\score{2.0}
+\end{solution}
+
+\begin{remark}
+Với $n\ge 2$ số thực dương $a_1,\dots,a_n$ có tổng $S$, cách làm thứ hai cho
+$\sum\limits_{i=1}^{n}\dfrac{a_i}{S-a_i}\ge\dfrac{n}{n-1}$; bất đẳng thức Nesbitt là trường hợp $n=3$.
+\end{remark}
+\end{problem}
+
+\begin{problem}[diem=7, dokho=2, chuyende={Số học}, nguon={Số học cơ bản}]
+Chứng minh rằng với mọi số nguyên tố $p>3$ ta có $p^{2}\equiv 1\pmod{24}$.
+
+\begin{solution}[Cách 1]
+Vì $p$ lẻ nên $p-1$ và $p+1$ là hai số chẵn liên tiếp, một số chia hết cho $4$ và số kia chia hết cho $2$,
+do đó $8\mid (p-1)(p+1)=p^{2}-1$. Trong ba số nguyên liên tiếp $p-1,\,p,\,p+1$ có đúng một số chia hết
+cho $3$; vì $p$ là số nguyên tố lớn hơn $3$ nên $3\nmid p$, suy ra $3\mid p^{2}-1$.
+Do $\gcd(3,8)=1$ nên $24\mid p^{2}-1$.
+
+\begin{markscheme}
+\markitem{3.0}{Chứng minh $8\mid p^{2}-1$ (hai số chẵn liên tiếp).}
+\markitem{2.0}{Chứng minh $3\mid p^{2}-1$ (ba số nguyên liên tiếp).}
+\markitem{2.0}{Kết luận $24\mid p^{2}-1$ nhờ $\gcd(3,8)=1$.}
+\end{markscheme}
+\end{solution}
+
+\begin{solution}[Cách 2 -- kiểm tra bằng máy tính]
+Mọi số lẻ có dạng $8k\pm1$ hoặc $8k\pm3$. Ta có $(8k\pm1)^{2}\equiv1$ và
+$(8k\pm3)^{2}=64k^{2}\pm48k+9\equiv1\pmod 8$.\score{3.0} Mặt khác $p\equiv\pm1\pmod 3$
+nên $p^{2}\equiv1\pmod 3$.\score{2.0} Theo định lý số dư Trung Hoa, $p^{2}\equiv1\pmod{24}$.\score{2.0}
+
+Để kiểm tra nhanh, đoạn mã sau (viết bằng môi trường \texttt{verbatim}, chứa cả ký tự nhạy cảm như
+\verb|%|, \verb|#|, \verb|\|) in ra \verb|True| nếu khẳng định đúng với mọi số nguyên tố $5\le p<10^{5}$:
+\begin{verbatim}
+from sympy import primerange
+ok = all(p*p % 24 == 1 for p in primerange(5, 10**5))  # 100%
+print(ok)  # {True} \end{itemize}
+\end{verbatim}
+\end{solution}
+
+\begin{extension}
+Chứng minh trên đúng cho mọi số nguyên $n$ nguyên tố cùng nhau với $6$: $\equivmod{n^{2}}{1}{24}$.
+Hệ quả: nếu $p,q>3$ là các số nguyên tố thì $24\mid p^{2}-q^{2}$.
+\end{extension}
+\end{problem}
+
+\begin{problem}[diem=7, dokho=3, chuyende={Số học, Phương trình nghiệm nguyên}, nguon={Phương trình nghiệm nguyên}]
+Tìm tất cả các cặp số nguyên dương $(x,y)$ thoả mãn $x^{2}-y^{2}=2025$.
+
+\begin{solution}
+Phương trình tương đương $(x-y)(x+y)=2025=3^{4}\cdot5^{2}$. Vì $x,y>0$ nên $x+y>x-y>0$. Mọi ước của
+$2025$ đều lẻ nên hai thừa số cùng tính chẵn lẻ.\score{2.0} Đặt $d=x-y$, $e=x+y$ với $d<e$ và $de=2025$:
+\[
+\begin{cases}
+x=\dfrac{d+e}{2},\\[6pt]
+y=\dfrac{e-d}{2}.
+\end{cases}
+\]
+Các cặp ước $(d,e)$ là $(1,2025)$, $(3,675)$, $(5,405)$, $(9,225)$, $(15,135)$, $(25,81)$, $(27,75)$; cặp $(45,45)$ bị loại vì
+cho $y=0$. Ta có bảng
+{\small\setlength\arraycolsep{3pt}\[
+\begin{array}{c|ccccccc}
+x-y & 1 & 3 & 5 & 9 & 15 & 25 & 27\\
+x+y & 2025 & 675 & 405 & 225 & 135 & 81 & 75\\ \hline
+x & 1013 & 339 & 205 & 117 & 75 & 53 & 51\\
+y & 1012 & 336 & 200 & 108 & 60 & 28 & 24
+\end{array}
+\]}
+\score{3.0}
+Hoặc trình bày dưới dạng bảng văn bản:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|c|}
+\hline
+Số cặp ước $(d,e)$ & Số cặp loại & Số nghiệm \\ \hline
+$8$ & $1$ & $7$ \\ \hline
+\end{tabular}
+\end{center}
+Vậy có đúng $7$ cặp nghiệm nguyên dương như trong bảng.\score{2.0}
+\end{solution}
+
+\begin{remark}
+Số $2025$ có $15$ ước dương và là số chính phương, nên số cặp $(d,e)$ với $d<e$ là $\frac{15-1}{2}=7$.
+\end{remark}
+\end{problem}
+
+\end{examset}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  ĐỀ 2
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{examset}[nam=2025, kythi={Đề minh hoạ}, thoigian={150 phút}, tongdiem={21 điểm},
+  nguon={Biên soạn}, mota={Hình học phẳng, nguyên lý Dirichlet và phương trình hàm.}]%
+  {Đề thi học sinh giỏi -- Hình học, Tổ hợp, Đại số}
+
+\begin{problem}[diem=7, dokho=2, chuyende={Hình học}, nguon={Hình học phẳng}]
+\begin{probfigure}[0.40]{%
+\begin{tikzpicture}[scale=0.58,line cap=round]
+  \coordinate (A) at (2,4); \coordinate (B) at (0,0); \coordinate (C) at (6,0);
+  \coordinate (D) at (2,0); \coordinate (E) at (3,3); \coordinate (H) at (2,2);
+  \coordinate (K) at (2,-2); \coordinate (O) at (3,1);
+  \draw[ob@accent,thin] (O) circle[radius=3.1623];
+  \draw[ob@main,thick] (A)--(B)--(C)--cycle;
+  \draw[ob@gray,dashed] (A)--(K) (B)--(E);
+  \foreach \P/\pos in {A/above,B/below left,C/below right,D/below right,H/right,E/above right}
+    {\fill (\P) circle (1.6pt); \node[\pos,font=\small] at (\P) {$\P$};}
+  \fill (K) circle (1.6pt); \node[below,font=\small] at (K) {$H'$};
+\end{tikzpicture}}
+Cho tam giác nhọn $ABC$ nội tiếp đường tròn $(O)$ và có trực tâm $H$. Gọi $H'$ là điểm đối xứng với $H$
+qua đường thẳng $BC$. Chứng minh rằng $H'$ nằm trên đường tròn $(O)$.
+\end{probfigure}
+
+\begin{solution}[Cách 1]
+\begin{probfigure}[0.36]{%
+\begin{tikzpicture}[scale=0.5,line cap=round]
+  \coordinate (A) at (2,4); \coordinate (B) at (0,0); \coordinate (C) at (6,0);
+  \coordinate (H) at (2,2); \coordinate (K) at (2,-2);
+  \draw[ob@main,thick] (A)--(B)--(C)--cycle;
+  \draw[ob@accent] (B)--(H)--(C) (B)--(K)--(C);
+  \draw[ob@gray,dashed] (H)--(K);
+  \fill (H) circle (1.4pt); \fill (K) circle (1.4pt);
+  \node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[right] at (H) {$H$}; \node[below] at (K) {$H'$};
+\end{tikzpicture}}
+Gọi $E,F$ lần lượt là chân các đường cao kẻ từ $B,C$. Tứ giác $AFHE$ có hai góc vuông tại $E,F$ nên nội
+tiếp, suy ra $\widehat{FHE}=180^\circ-\widehat{BAC}$.\score{2.0} Do $\widehat{BHC}=\widehat{FHE}$ (đối đỉnh)
+và $H'$ đối xứng với $H$ qua $BC$ nên
+\begin{align*}
+\widehat{BH'C}&=\widehat{BHC}=180^\circ-\widehat{BAC},\\
+\widehat{BH'C}+\widehat{BAC}&=180^\circ .
+\end{align*}
+\score{3.0}
+Hai điểm $A,H'$ nằm khác phía đối với $BC$, do đó $ABH'C$ là tứ giác nội tiếp, tức là $H'\in(O)$.\score{2.0}
+\end{probfigure}
+\end{solution}
+
+\begin{solution}[Cách 2]
+Gọi $D$ là chân đường cao kẻ từ $A$ và $K$ là giao điểm thứ hai của $AD$ với $(O)$. Ta có
+$\widehat{KBC}=\widehat{KAC}=90^\circ-\widehat{C}$ và $\widehat{HBC}=90^\circ-\widehat{C}$.\score{4.0}
+Vậy $BD$ vừa là phân giác vừa là đường cao của tam giác $BHK$, nên $D$ là trung điểm của $HK$,
+tức là $K=H'$.\score{3.0}
+\end{solution}
+\end{problem}
+
+\begin{problem}[diem=7, dokho=2, chuyende={Tổ hợp}, nguon={Nguyên lý Dirichlet}]
+Trong một hình vuông cạnh $2$ cho $5$ điểm bất kỳ. Chứng minh rằng tồn tại hai điểm trong số đó có khoảng
+cách không vượt quá $\sqrt{2}$.
+
+\begin{solution}
+Chia hình vuông thành $4$ hình vuông đơn vị.\score{2.0} Mỗi điểm thuộc ít nhất một hình vuông đơn vị; theo nguyên lý
+Dirichlet, trong $5$ điểm có hai điểm cùng thuộc một hình vuông cạnh $1$.\score{3.0} Khoảng cách giữa hai điểm của
+một hình vuông cạnh $1$ không vượt quá độ dài đường chéo $\sqrt{2}$.\score{2.0}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \draw[ob@main,thick] (0,0) rectangle (2,2);
+  \draw[ob@accent] (1,0)--(1,2) (0,1)--(2,1);
+  \foreach \p in {(0.3,0.4),(0.8,0.7),(1.4,0.3),(0.5,1.6),(1.6,1.5)} {\fill \p circle (1.6pt);}
+  \draw[ob@gray,dashed] (0.3,0.4)--(0.8,0.7);
+\end{tikzpicture}
+\end{center}
+\end{solution}
+
+\begin{extension}
+Tổng quát: trong hình vuông cạnh $n$ cho $n^{2}+1$ điểm thì có hai điểm cách nhau không quá $\sqrt{2}$
+(chia thành $n^{2}$ hình vuông đơn vị).
+\end{extension}
+
+\begin{similarprob}[dapso={Chia thành $9$ hình vuông đơn vị}]
+Trong một hình vuông cạnh $3$ cho $10$ điểm bất kỳ. Chứng minh rằng tồn tại hai điểm có khoảng cách không
+vượt quá $\sqrt{2}$.
+\end{similarprob}
+\end{problem}
+
+\begin{problem}[diem=7, dokho=3, chuyende={Đại số, Phương trình hàm}, nguon={Phương trình hàm}]
+Tìm tất cả các hàm số liên tục $f\colon\R\to\R$ thoả mãn
+\[ f(x+y)=f(x)+f(y)+2xy\qquad\text{với mọi }x,y\in\R. \]
+
+\begin{hint}
+Đặt $g(x)=f(x)-x^{2}$ để đưa về phương trình Cauchy.
+\end{hint}
+
+\begin{solution}
+\begin{lemma}[Phương trình Cauchy]\label{lem:cauchy}
+Nếu $g\colon\R\to\R$ liên tục và $g(x+y)=g(x)+g(y)$ với mọi $x,y$ thì $g(x)=g(1)\,x$ với mọi $x\in\R$.
+\end{lemma}
+\begin{proof}
+Cho $x=y=0$ ta có $g(0)=0$; cho $y=-x$ ta có $g(-x)=-g(x)$. Quy nạp được $g(nx)=ng(x)$ với $n\in\N$.
+Từ $g(1)=q\,g(1/q)$ suy ra $g(p/q)=\frac pq\,g(1)$ với mọi số hữu tỉ $p/q$. Với $x$ thực bất kỳ, lấy dãy số hữu
+tỉ $r_n\to x$; do $g$ liên tục, $g(x)=\lim g(r_n)=g(1)\lim r_n=g(1)x$.\score{2.0}
+\end{proof}
+Đặt $g(x)=f(x)-x^{2}$. Khi đó
+\[
+g(x+y)=f(x+y)-(x+y)^{2}=f(x)+f(y)+2xy-x^{2}-2xy-y^{2}=g(x)+g(y),\score{2.0}
+\]
+và $g$ liên tục. Theo Bổ đề~\thelemma, $g(x)=cx$ với $c=g(1)$, hay $f(x)=x^{2}+cx$.\score{1.5}
+Thử lại: $(x+y)^{2}+c(x+y)=\bigl(x^{2}+cx\bigr)+\bigl(y^{2}+cy\bigr)+2xy$. Vậy
+$f(x)=x^{2}+cx$ với $c\in\R$ tuỳ ý.\score{1.5}
+\end{solution}
+
+\begin{commentary}
+Nếu bỏ giả thiết liên tục thì phương trình Cauchy còn có những nghiệm ``hoang dại'', vì vậy cần một giả
+thiết chính quy như liên tục, đơn điệu hoặc bị chặn trên một khoảng.
+\end{commentary}
+\end{problem}
+
+\end{examset}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  ĐỀ 3 -- minh hoạ claim / proofofclaim / generalization / similarprob
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{examset}[nam=2025, kythi={Đề minh hoạ}, thoigian={180 phút}, tongdiem={21 điểm},
+  nguon={Biên soạn}, mota={Bất biến, chia hết và đa thức; mỗi bài đều bắt đầu từ ``Bài~1'' để thử độ bền của neo liên kết.}]%
+  {Đề thi chọn đội tuyển -- Ngày thứ hai}
+
+\begin{problem}[diem=7, dokho=4, chuyende={Tổ hợp, Bất biến}, nguon={Bài toán kinh điển}]
+Trên bảng viết các số $1,2,\dots,n$ với $n\ge2$. Mỗi lần thực hiện, ta chọn hai số $a,b$ bất kỳ trên bảng,
+xoá chúng đi và viết lên bảng số $a+b+ab$. Sau đúng $n-1$ lần, trên bảng còn lại một số. Chứng minh rằng
+số đó không phụ thuộc vào cách chọn và tìm giá trị của nó.
+
+\begin{hint}
+Xét đại lượng $\prod(x+1)$ lấy theo mọi số $x$ đang có trên bảng.
+\end{hint}
+
+\begin{solution}[Cách 1 -- bất biến]
+Gọi $x_1,\dots,x_k$ là các số đang có trên bảng và $T=\prod_{i=1}^{k}(x_i+1)$.
+\begin{claim}\label{cl:inv}
+Đại lượng $T$ không đổi sau mỗi lần thực hiện.
+\end{claim}
+\begin{proofofclaim}
+Thay $a,b$ bằng $a+b+ab$ thì thừa số $(a+1)(b+1)$ trong $T$ được thay bằng $(a+b+ab)+1$. Vì
+$(a+1)(b+1)=a+b+ab+1$ nên hai thừa số bằng nhau và $T$ giữ nguyên.
+\end{proofofclaim}
+\score{3.0}
+\begin{claim}
+Số cuối cùng $S$ thoả mãn $S+1=(n+1)!$.
+\end{claim}
+\begin{proofofclaim}
+Ban đầu $T=(1+1)(2+1)\cdots(n+1)=(n+1)!$. Khi chỉ còn một số $S$ thì $T=S+1$. Theo Khẳng định~\ref{cl:inv}
+hai giá trị này bằng nhau.
+\end{proofofclaim}
+\score{2.0}
+Vậy số cuối cùng bằng $S=(n+1)!-1$, không phụ thuộc cách chọn.\score{2.0}
+\end{solution}
+
+\begin{solution}[Cách 2 -- phép toán kết hợp]
+Đặt $a\ast b=a+b+ab$.
+\begin{claim}
+Phép toán $\ast$ giao hoán và kết hợp.
+\end{claim}
+\begin{proofofclaim}
+Giao hoán là hiển nhiên. Ta có $a\ast b+1=(a+1)(b+1)$ nên
+\[
+(a\ast b)\ast c+1=(a+1)(b+1)(c+1)=a\ast(b\ast c)+1 .
+\]
+\end{proofofclaim}
+\score{3.0}
+Do đó kết quả cuối cùng là $1\ast2\ast\cdots\ast n$, không phụ thuộc thứ tự thực hiện.\score{2.0}
+Đặt $F_n=1\ast\cdots\ast n$ thì $F_n+1=(F_{n-1}+1)(n+1)$, suy ra $F_n+1=(n+1)!$ và $F_n=(n+1)!-1$.\score{2.0}
+\end{solution}
+
+\begin{remark}
+Với $n=3$, ta có thể kiểm tra: $1\ast2=5$, $5\ast3=23=4!-1$; còn $2\ast3=11$, $1\ast11=23$.
+\end{remark}
+\end{problem}
+
+\begin{problem}[diem=7, dokho=3, chuyende={Số học}, nguon={Chia hết}]
+Chứng minh rằng với mọi số nguyên $n$, số $n^{5}-n$ chia hết cho $30$.
+
+\begin{solution}
+Ta có $n^{5}-n=n(n-1)(n+1)(n^{2}+1)$.\score{1.0} Tích $(n-1)n(n+1)$ của ba số nguyên liên tiếp chia hết
+cho $2$ và cho $3$.\score{2.0} Còn modulo $5$:
+\[
+n\equiv0,\pm1\ \Rightarrow\ 5\mid n(n-1)(n+1),\qquad
+n\equiv\pm2\ \Rightarrow\ n^{2}+1\equiv 5\equiv0\pmod 5 .
+\]
+\score{3.0}
+Vì $2,3,5$ đôi một nguyên tố cùng nhau nên $30\mid n^{5}-n$.\score{1.0}
+\end{solution}
+
+\begin{generalization}
+Với mọi số nguyên dương $k\ge2$, tích của tất cả các số nguyên tố $p$ thoả mãn $(p-1)\mid(k-1)$ là một ước
+của $n^{k}-n$ với mọi số nguyên $n$ (theo định lý nhỏ Fermat). Với $k=5$ các số nguyên tố đó là $2,3,5$,
+cho lại kết quả $30\mid n^{5}-n$.
+\end{generalization}
+
+\begin{similarprob}[dapso={$m=42$}]
+Tìm số nguyên dương $m$ lớn nhất sao cho $m\mid n^{7}-n$ với mọi số nguyên $n$.
+\end{similarprob}
+\end{problem}
+
+\begin{problem}[diem=7, dokho=3, chuyende={Đại số, Đa thức}, nguon={Đa thức}]
+Tìm tất cả các đa thức $P(x)$ với hệ số thực thoả mãn
+\[ (x-1)P(x+1)-(x+2)P(x)=0\qquad\text{với mọi }x\in\R. \]
+
+\begin{solution}
+Lần lượt thay $x=1,\,0,\,-2$ ta được các giá trị đặc biệt:
+\[
+\begin{cases}
+x=1: & -3P(1)=0,\\
+x=0: & -P(1)-2P(0)=0,\\
+x=-2: & -3P(-1)=0.
+\end{cases}
+\]
+Suy ra $P(1)=P(0)=P(-1)=0$, tức là $P(x)=x(x-1)(x+1)Q(x)$ với $Q$ là một đa thức.\score{3.0}
+Thay vào phương trình và rút gọn:
+\begin{align*}
+(x-1)(x+1)x(x+2)\,Q(x+1)-(x+2)x(x-1)(x+1)\,Q(x)&=0\\
+x(x-1)(x+1)(x+2)\bigl[Q(x+1)-Q(x)\bigr]&=0 .\score{2.0}
+\end{align*}
+Vì đa thức khác $0$ chỉ có hữu hạn nghiệm nên $Q(x+1)=Q(x)$ với mọi $x$; do đó $Q(x)-Q(0)$ có vô số
+nghiệm $0,1,2,\dots$, nên $Q$ là hằng số. Vậy $P(x)=c\,(x^{3}-x)$ với $c\in\R$, và dễ kiểm tra
+lại thoả mãn.\score{2.0}
+\end{solution}
+\end{problem}
+
+\end{examset}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  PHẦN 2 (chỉ in khi mode=full)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\OBifanswers{%
+\partdescription{Toàn bộ hướng dẫn và lời giải dưới đây được tự động gom từ Phần~1 theo đúng thứ tự
+từng đề và từng bài; mỗi bài có nút quay lại trang đề.}
+\part{Hướng dẫn \& Lời giải}
+
+\printallanswers
+}{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  PHẦN TRA CỨU CUỐI SÁCH
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\backmatter
+\printexamstats
+\printtopicindex
+
+\end{document}

@@ -1,0 +1,12 @@
+%% BUG-19: key leak
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\calcetfigure[align=center,dir=l]{\rule{50bp}{20bp}}
+
+AFTER.
+
+\calcetfigure{\rule{50bp}{20bp}}
+
+\begin{calcettable}{|c|c|}\hline LEAK&b\\\hline\end{calcettable}
+\end{document}

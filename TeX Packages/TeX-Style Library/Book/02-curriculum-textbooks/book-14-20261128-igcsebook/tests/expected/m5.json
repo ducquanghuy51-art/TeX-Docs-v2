@@ -1,0 +1,57 @@
+{
+  "source": "design/design_16 (CHECKPOINT v9): GEO-05, RHY-02..04, CMP-09..14, 27, 28, STR-02..04, MATH-04, 05, HR-01, 02, 12; design_02; blueprint M5; ADR-14, 15, 23",
+  "tolerance_bp": 0.3,
+  "colour_tolerance": 0.002,
+  "pages": 46,
+  "L": { "recto": 56.0, "verso": 59.75 },
+  "text_width": 420,
+  "openers": [2, 6, 10, 14, 18, 22, 26, 30, 34, 40, 44],
+  "blank_fillers": [5, 9, 17, 21, 25, 29, 33, 39, 43],
+  "chapter_pages": [4, 8, 12, 16, 20, 24, 28, 32, 36, 42, 46],
+  "panel": {
+    "top": 76.5, "text_x": 11.76, "chamfer": 22.68,
+    "sizes": [[342.19, 372.36], [342.19, 372.36], [390.96, 220.43], [367.7, 265.07], [329.0, 246.65],
+              [294.0, 259.56], [390.96, 266.49], [342.19, 231.96]],
+    "ninth_width": 294.0, "auto_bottom": 18.6,
+    "label_base": 132.35, "rule1": 145.35, "title_base": 196.35, "rule2": 223.35, "head_base": 262.35,
+    "list_base": 278.35, "lead": 16, "hang": 54, "title_lead": 38.02, "rule_after_title": 27,
+    "rule_right": 10, "rule_right_t3": 18.96, "dots_t1": 41, "dots_t3": 46
+  },
+  "photo": { "width": 1088.40, "verso_x": -8.5, "recto_x": -544.25, "y": -8.5, "y_t3": -9.6, "height": 715.44, "spine": 544.2, "opacity": 0.5 },
+  "syllabus": {
+    "paper": [1.0, 0.991, 0.882], "accent": [0.933, 0.387, 0.0],
+    "verso_bottom": 637.16, "recto_top": 76.5, "head": 11, "rule": 14.49, "first_code": 25.99, "cont_first": 10.5,
+    "lead": 10, "para": 12, "entry": 14, "col1": 4, "col2": 216, "dots": 207, "frame_inset": 0.5, "chamfer": 12,
+    "chamfer_y_t2": 8.77, "pad_broken": 4.35, "pad_top": 3.92, "pad_whole": 5.78
+  },
+  "card": {
+    "bottom_t1": 645.0, "bottom_t2": 522.26, "top_t3": 328.39, "head": 12.87, "first_body": 25.87, "lead": 10,
+    "para": 16, "text_x": 2.83, "pad": 6.77, "wrap_gap": 7.2,
+    "portrait_t1": { "width": 90.14, "height": 135.70, "right": 13.86, "top": 8.29 },
+    "portrait_t2": { "width": 101.0, "height": 127.39, "right": 5.58, "top": 7.52 },
+    "caption": 13.4, "caption_lead": 11, "narrow_by_hand": 3
+  },
+  "figures": {
+    "margin_rise": 6.62, "margin_right": 96, "wide": { "x": -16.1, "width": 104.9 },
+    "heading": { "width": 60, "height": 40, "shift": 3 },
+    "grid_origin": 120, "grid_width": 300, "gutter": 18, "label_gap": 12, "cell_w": 80, "cell_h": 60, "fourth_h": 45,
+    "caption_gap": 12, "row_gap": 12
+  },
+  "overflow": [
+    "Topic 1: the Syllabus piece on the left page overlaps the title panel",
+    "Topic 2: the Syllabus piece on the right page runs past the bottom limit",
+    "Topic 2: the history card runs above the top of the text",
+    "Topic 2: the Syllabus piece on the right page and the history card overlap"
+  ],
+  "limit": 645.32,
+  "log_allow": [
+    "unicode-math Warning: I'm going to overwrite the following commands",
+    "unicode-math Warning: Using \\\\overbracket and \\\\underbracket from",
+    "igm-figures Warning: Image 'assets/no-such-file.png' was not found",
+    "igm-figures Warning: Image 'assets/missing-photo.png' was not found",
+    "igm-opener Warning: Topic 1: the Syllabus piece on the left page",
+    "igm-opener Warning: Topic 2: the Syllabus piece on the right page runs",
+    "igm-opener Warning: Topic 2: the history card runs above the top of",
+    "igm-opener Warning: Topic 2: the Syllabus piece on the right page and"
+  ]
+}

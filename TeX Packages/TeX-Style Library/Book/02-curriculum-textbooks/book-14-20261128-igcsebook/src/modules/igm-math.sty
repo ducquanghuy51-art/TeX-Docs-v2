@@ -1,0 +1,130 @@
+%% igm-math.sty -- the book's small fraction, recurring-decimal dots, number sets,
+%% radical rule and unnumbered equation rows (MATH-06..13, ADR-17).
+%% No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-math}{2026-11-28}{0.4-m3a}{Elementary mathematics}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-fonts}
+\RequirePackage{igm-text}
+\RequirePackage{amsmath}
+
+%% ================================================================ MATH-06 \bookfrac
+%% \bookfrac[thin,nolead]{numerator}{denominator}
+%%   8 bp figures; bar 0.375 (thin: 0.22, MATH-06b, chosen by hand: WL-34 found no rule);
+%%   baselines 1.81 above and 6.53 below the bar centre, which sits 2.5 above the line.
+%%   A taller part (a nested fraction, a descender) is pushed just clear of the bar.
+%%   The line holding it gets 0..3 bp of extra space, once however many fractions it has.
+\box_new:N \l__igm_num_box
+\box_new:N \l__igm_den_box
+\box_new:N \l__igm_frac_box
+\dim_new:N \l__igm_bar_dim
+\dim_new:N \l__igm_width_dim
+\dim_new:N \l__igm_up_dim
+\dim_new:N \l__igm_down_dim
+\dim_new:N \l__igm_extra_dim
+\bool_new:N \l__igm_lead_bool
+
+\keys_define:nn { igm / frac }
+  {
+    thin .code:n = { \dim_set:Nn \l__igm_bar_dim { \IgmDim { math/frac-rule-thin } } } ,
+    thin .value_forbidden:n = true ,
+    nolead .code:n = { \bool_set_false:N \l__igm_lead_bool } ,
+    nolead .value_forbidden:n = true ,
+  }
+
+\NewDocumentCommand \bookfrac { O{} m m }
+  {
+    \mode_if_math:TF
+      { \text { \__igm_frac:nnn {#1} {#2} {#3} } }
+      { \mode_leave_vertical: \__igm_frac:nnn {#1} {#2} {#3} }
+  }
+\cs_new_protected:Npn \__igm_frac_part:Nn #1#2
+  { \hbox_set:Nn #1 { \IgmFont { math-frac } \color { \IgmRoleColour { math-frac } } #2 } }
+\cs_new_protected:Npn \__igm_frac:nnn #1#2#3
+  {
+    \group_begin:
+      \dim_set:Nn \l__igm_bar_dim { \IgmDim { math/frac-rule } }
+      \bool_set_true:N \l__igm_lead_bool
+      \keys_set:nn { igm / frac } {#1}
+      \__igm_frac_part:Nn \l__igm_num_box {#2}
+      \__igm_frac_part:Nn \l__igm_den_box {#3}
+      \dim_set:Nn \l__igm_width_dim
+        { \dim_max:nn { \box_wd:N \l__igm_num_box } { \box_wd:N \l__igm_den_box }
+          + \IgmDim { math/frac-overhang } + \IgmDim { math/frac-overhang } }
+      %% distances of the two baselines from the bar centre
+      \dim_set:Nn \l__igm_up_dim
+        { \dim_max:nn { \IgmDim { math/frac-num } }
+            { \l__igm_bar_dim / 2 + \IgmDim { math/frac-min-gap } + \box_dp:N \l__igm_num_box } }
+      \dim_set:Nn \l__igm_down_dim
+        { \dim_max:nn { \IgmDim { math/frac-den } }
+            { \l__igm_bar_dim / 2 + \IgmDim { math/frac-min-gap } + \box_ht:N \l__igm_den_box } }
+      \hbox_set:Nn \l__igm_frac_box
+        {
+          \color { \IgmRoleColour { math-frac } }
+          \hbox_overlap_right:n
+            { \box_move_up:nn { \IgmDim { math/frac-axis } + \l__igm_up_dim }
+                { \hbox_to_wd:nn { \l__igm_width_dim } { \tex_hss:D \box_use:N \l__igm_num_box \tex_hss:D } } }
+          \hbox_overlap_right:n
+            { \box_move_down:nn { \l__igm_down_dim - \IgmDim { math/frac-axis } }
+                { \hbox_to_wd:nn { \l__igm_width_dim } { \tex_hss:D \box_use:N \l__igm_den_box \tex_hss:D } } }
+          \tex_vrule:D width \l__igm_width_dim
+            height \dim_eval:n { \IgmDim { math/frac-axis } + \l__igm_bar_dim / 2 }
+            depth \dim_eval:n { \l__igm_bar_dim / 2 - \IgmDim { math/frac-axis } } \scan_stop:
+        }
+      \dim_set:Nn \l__igm_extra_dim
+        { \dim_max:nn { \c_zero_dim }
+            { \dim_min:nn { \box_ht:N \l__igm_frac_box - \IgmDim { math/lead-from } }
+                          { \IgmDim { body/math-extra-max } } } }
+      \bool_if:NF \l__igm_lead_bool { \dim_zero:N \l__igm_extra_dim }
+      \__igm_lead_box:nn { \l__igm_extra_dim } { \box_use:N \l__igm_frac_box }
+    \group_end:
+  }
+
+%% ================================================================ MATH-09 recurring decimals
+%% \recur{3} puts the dot over a figure; mark both ends of a longer period:
+%% 0.\recur{1}2\recur{3}
+\box_new:N \l__igm_figure_box
+\NewDocumentCommand \recur { m }
+  { \mode_if_math:TF { \text { \__igm_recur:n {#1} } } { \mode_leave_vertical: \__igm_recur:n {#1} } }
+\cs_new_protected:Npn \__igm_recur:n #1
+  {
+    \group_begin:
+      \hbox_set:Nn \l__igm_figure_box {#1}
+      \hbox_overlap_right:n
+        { \box_move_up:nn
+            { \IgmDim { math/recur-raise }
+              - \fontcharht \tex_font:D `. }
+            { \hbox_to_wd:nn { \box_wd:N \l__igm_figure_box }
+                { \tex_hss:D
+                  \fontsize { \IgmDim { math/recur-size } } { \IgmDim { math/recur-size } } \selectfont .
+                  \tex_hss:D } } }
+      \box_use:N \l__igm_figure_box
+    \group_end:
+  }
+
+%% ================================================================ MATH-08 number sets
+\NewDocumentCommand \Nset { } { \ensuremath { \mathbb { N } } }
+\NewDocumentCommand \Zset { } { \ensuremath { \mathbb { Z } } }
+\NewDocumentCommand \Qset { } { \ensuremath { \mathbb { Q } } }
+\NewDocumentCommand \Rset { } { \ensuremath { \mathbb { R } } }
+
+%% ================================================================ MATH-10 radical rule
+\cs_new_protected:Npn \__igm_radical_rule:
+  {
+    \clist_map_inline:nn
+      { \displaystyle , \crampeddisplaystyle , \textstyle , \crampedtextstyle ,
+        \scriptstyle , \crampedscriptstyle , \scriptscriptstyle , \crampedscriptscriptstyle }
+      { \Umathradicalrule ##1 = \dim_eval:n { \IgmDim { math/radical-rule } } \scan_stop: }
+  }
+\tex_everymath:D \exp_after:wN { \tex_the:D \tex_everymath:D \__igm_radical_rule: }
+\tex_everydisplay:D \exp_after:wN { \tex_the:D \tex_everydisplay:D \__igm_radical_rule: }
+
+%% ================================================================ MATH-07, MATH-13 equations
+%% Rows of an aligned block keep the 12 bp leading (no extra \jot).
+\AtBeginDocument { \dim_zero:N \jot }
+%% eqrow: flush left, 18 inside the current column, unnumbered. Separate items with \eqsep.
+%% Use $\begin{aligned} ... \end{aligned}$ inside it for equations lined up on '='.
+\NewDocumentEnvironment { eqrow } { }
+  { \par \skip_add:Nn \leftskip { \IgmDim { math/eqrow-indent } } \noindent \ignorespaces }
+  { \par }
+\NewDocumentCommand \eqsep { }
+  { \unskip \tex_hskip:D \IgmNum { math/eqrow-sep } em \scan_stop: \ignorespaces }

@@ -1,0 +1,10 @@
+%! expect-warning: Degenerate construction
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo,geo-degenerate=warn]{vnolympiad}
+\begin{document}
+\olympsection{Suy biến: cảnh báo}
+\GeoPoint{id=P,pos={0,0}}\GeoPoint{id=Q,pos={1,1}}\GeoPoint{id=R2,pos={3,3}}
+\GeoCircumcenterFromPoints{OO}{P,Q,R2}
+\olympgeocheck{OO}{tâm ngoại tiếp của PQR}
+Tài liệu vẫn biên dịch.
+\end{document}

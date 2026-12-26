@@ -1,0 +1,21 @@
+\begin{probfigure}[0.36]{%
+\begin{tikzpicture}[scale=0.5,line cap=round]
+  \coordinate (A) at (2,4); \coordinate (B) at (0,0); \coordinate (C) at (6,0);
+  \coordinate (H) at (2,2); \coordinate (K) at (2,-2);
+  \draw[ob@main,thick] (A)--(B)--(C)--cycle;
+  \draw[ob@accent] (B)--(H)--(C) (B)--(K)--(C);
+  \draw[ob@gray,dashed] (H)--(K);
+  \fill (H) circle (1.4pt); \fill (K) circle (1.4pt);
+  \node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[right] at (H) {$H$}; \node[below] at (K) {$H'$};
+\end{tikzpicture}}
+Gọi $E,F$ lần lượt là chân các đường cao kẻ từ $B,C$. Tứ giác $AFHE$ có hai góc vuông tại $E,F$ nên nội
+tiếp, suy ra $\widehat{FHE}=180^\circ-\widehat{BAC}$.\score{2.0} Do $\widehat{BHC}=\widehat{FHE}$ (đối đỉnh)
+và $H'$ đối xứng với $H$ qua $BC$ nên
+\begin{align*}
+\widehat{BH'C}&=\widehat{BHC}=180^\circ-\widehat{BAC},\\
+\widehat{BH'C}+\widehat{BAC}&=180^\circ .
+\end{align*}
+\score{3.0}
+Hai điểm $A,H'$ nằm khác phía đối với $BC$, do đó $ABH'C$ là tứ giác nội tiếp, tức là $H'\in(O)$.\score{2.0}
+\end{probfigure}

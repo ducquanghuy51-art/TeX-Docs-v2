@@ -1,0 +1,28 @@
+%% calcet-frontmatter.sty -- L2 front-matter helpers: CMP-08 (3-column reviewers), CMP-10, CMP-11.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-frontmatter}[2026/11/26 v0.1.0 calcet frontmatter (M3)]
+\RequirePackage{multicol}
+\makeatletter
+%% full-block width (502.1/502.2 bp) starting at the left edge of the left zone
+\newenvironment{calcetwide}{\begin{list}{}{\leftmargin=-\calcetleftzone\rightmargin=\z@\labelwidth=\z@\labelsep=\z@
+  \itemindent=\z@\listparindent=\z@\parsep=\z@\topsep=\z@\partopsep=\z@\itemsep=\z@}\item[]\relax}{\end{list}}
+%% CMP-08 sub-heading with full-bleed rule (baseline + 5.5)
+\newcommand\calcetsubhead[1]{\calcet@vskipto{\calcettok{SEC/before}}%
+  \calcet@zbox{\calcet@picture{\draw[line width=\calcettok{STR-01/thickness},calcet-black]
+     (-\calcetnum{SEC/flow-left},-\calcetnum{CMP-08/rule-dy})--(\calcetnum{SEC/flow-right},-\calcetnum{CMP-08/rule-dy});
+     \node[anchor=base west,inner sep=0]at(\fpeval{-\calcetcolzero+\calcetblockleft},0){\calcettyp{SUBH}#1};}}%
+  \nobreak\calcet@gotext{\calcettok{SEC/after-text}}\@afterindentfalse\@afterheading}
+%% three columns (pitch 171.2 = 159.7 + 11.5), reviewer = hanging 11.9, ragged, no hyphenation
+\newenvironment{reviewers}{\begin{calcetwide}\setlength\columnsep{\calcettok{CMP-08/col-sep}}\begin{multicols}{3}%
+  \raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\calcettyp{LIST}}{\end{multicols}\end{calcetwide}}
+%% \reviewer{name}[affiliation]: name upright, affiliation italic (TYP-LIST); one argument works as before
+\NewDocumentCommand\reviewer{m o}{\par\noindent\hangindent=\calcettok{CMP-08/hang}\hangafter=1 #1\IfValueT{#2}{, \textit{#2}}}
+%% CMP-10 closing paragraph over the whole block, no indent
+\newenvironment{calcetwidepar}{\par\vskip\calcettok{CMP-10/before}\begin{calcetwide}\noindent}{\par\end{calcetwide}}
+%% Supplements pages: no paragraph indent, 6 bp between paragraphs; right after the opener the first line sits at
+%% 185.0 instead of 179.0 (the paragraph skip is not removed there)
+\newenvironment{supplements}{\par\setlength\parindent{\z@}\setlength\parskip{\calcettok{SUPP/parskip}}}{\par}
+%% CMP-11 hard-broken lines (e.g. ISBN)
+\newcommand\isbnline[1]{\par\noindent\begingroup\raggedright\hyphenpenalty=10000 #1\par\endgroup}
+\makeatother
+\endinput

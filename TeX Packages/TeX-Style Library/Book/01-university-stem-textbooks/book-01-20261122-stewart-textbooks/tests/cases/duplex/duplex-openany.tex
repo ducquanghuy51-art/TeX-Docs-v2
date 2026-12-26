@@ -1,0 +1,17 @@
+\documentclass[11pt]{article}
+\usepackage[twoside,openany]{stewartvn}
+\begin{document}
+\stsetbook{Duplex layout verification}
+\stsection{1.1}{Odd page}
+Odd body.\stmarginnote{Outer note}{Odd page note.}
+\newpage
+\stsection{1.2}{Even page}
+Even body.\stmarginnote{Outer note}{Even page note.}
+\stexercises[full]{1.2}
+\stexpart{I}{Full width}{Instructions across the outer column.}
+\begin{stmcq}Full-width question.\choices{\True A}{B}{C}{D}\end{stmcq}
+\newpage
+Third page before chapter.
+\stchapter{2}{Chapter recto}{Application text}{}
+Chapter body.
+\end{document}

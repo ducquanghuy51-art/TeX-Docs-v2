@@ -1,0 +1,75 @@
+%% igcse-art.sty -- ART-H1, H2, HL, C: nap PDF vector sinh boi assets/*.py
+%% (ADR-03, ADR-18) va ham dat vat the theo toa do tuyet doi trong hook
+%% shipout cua kernel (khong eso-pic).
+%% Gia dinh:
+%%  * Dai phai 35/34/66 px (va dai trai trang than) cua mau la manh ghep cua
+%%    cung anh header; header sinh ra phu tron kho nen khong dung manh rieng.
+%%  * ART-C doi tong theo mau ke chan trang; recto = lat guong ban verso.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{igcse-art}[2026-11-27 v0.1 IGCSE page art (M2)]
+
+\RequirePackage{igcse-tokens}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,positioning,fadings}
+
+\providecommand\igcAssetPath{assets/out/}
+
+% \igc@at{x}{y}{noi dung}: trong hook shipout, dat diem goc (baseline, mep
+% trai) cua noi dung tai (x tu mep trai, y tu MEP TREN trang).
+\newcommand\igc@at[3]{%
+  \put(0,0){%
+    \hb@xt@\z@{%
+      \kern\dimexpr#1\relax
+      \lower\dimexpr#2\relax\hbox{#3}%
+      \hss}}}
+% anh: goc tren-trai (x, y), rong w, cao h
+\newcommand\igc@image[5]{%
+  \igc@at{#1}{\dimexpr#2+#4\relax}{%
+    \includegraphics[width=\dimexpr#3\relax,height=\dimexpr#4\relax]{#5}}}
+% net ke ngang: tu x0 den x1, TAM net tai y, day t
+\newcommand\igc@hrule[4]{%
+  \igc@at{#1}{\dimexpr#3+(#4)/2\relax}{%
+    \vrule\@width\dimexpr#2-(#1)\relax\@height\dimexpr#4\relax\@depth\z@}}
+% net ke doc: tai x (mep trai net), tu y0 den y1, rong t
+\newcommand\igc@vrule[4]{%
+  \igc@at{#1}{#3}{%
+    \vrule\@width\dimexpr#4\relax\@height\dimexpr#3-(#2)\relax\@depth\z@}}
+
+\newcommand\igc@assetfile[1]{\igcAssetPath igc-#1.pdf}
+\newcommand\igc@needasset[1]{%
+  \IfFileExists{\igc@assetfile{#1}}{}{%
+    \PackageError{igcse-art}{Missing asset `\igc@assetfile{#1}'}
+      {Run: python assets/gen_header.py and python assets/gen_corner.py}}}
+
+% \igcArt{H1|H2|HL}{olive|teal|purple|orange|crimson}{R|V}
+% \igcArt{C}{COL12|COL02..COL07}{R|V}
+% Tra ve hinh o kich thuoc token (H2 co the doi cao/rong khi dat).
+\newcommand\igc@art@w{}
+\newcommand\igc@art@h{}
+\newcommand\igc@art@size[1]{%
+  \ifstrequal{#1}{H1}{\def\igc@art@w{art.header.w}\def\igc@art@h{art.h1.h}}{}%
+  \ifstrequal{#1}{H2}{\def\igc@art@w{art.header.w}\def\igc@art@h{art.h2.h}}{}%
+  \ifstrequal{#1}{HL}{\def\igc@art@w{art.hl.w}\def\igc@art@h{art.hl.h}}{}%
+  \ifstrequal{#1}{C}{\def\igc@art@w{art.c.w}\def\igc@art@h{art.c.h}}{}}
+\NewDocumentCommand\igcArt{mmm}{%
+  \begingroup
+  \def\igc@art@w{}%
+  \igc@art@size{#1}%
+  \ifdefempty\igc@art@w
+    {\PackageError{igcse-art}{Unknown art `#1'}{Use H1, H2, HL or C.}}%
+    {\ifstrequal{#1}{C}
+       {\igc@needasset{C-#2}%
+        \def\igc@art@img{\includegraphics[
+          width=\dimexpr\igcDim{\igc@art@w}\relax,
+          height=\dimexpr\igcDim{\igc@art@h}\relax]{\igc@assetfile{C-#2}}}%
+        \edef\igc@art@side{#3}% #3 co the la macro: phai khai trien truoc khi so
+        \ifdefstring\igc@art@side{R}
+          {\reflectbox{\igc@art@img}}{\igc@art@img}}
+       {\igc@needasset{#1-#2-#3}%
+        \includegraphics[
+          width=\dimexpr\igcDim{\igc@art@w}\relax,
+          height=\dimexpr\igcDim{\igc@art@h}\relax]{\igc@assetfile{#1-#2-#3}}}}%
+  \endgroup}
+
+\endinput

@@ -1,0 +1,65 @@
+% !TEX program = lualatex
+\documentclass[mode=screen, fontprofile=substitute]{igcsebook}
+
+\begin{document}
+% ===========================================================================
+% CHƯƠNG / CHỦ ĐỀ 1: SỐ HỌC VÀ SỐ NGUYÊN TỐ
+% ===========================================================================
+\begin{topicopener}{1}
+  \begin{syllabus}
+    \sylentry{C1.1}{Nhận biết số tự nhiên, số nguyên, số nguyên tố và số chính phương.}
+    \sylentry{E1.2}{Phân tích một số nguyên dương ra thừa số nguyên tố.}
+  \end{syllabus}
+\end{topicopener}
+
+\topic{1}
+\section{Các loại số và Phân tích thừa số nguyên tố}
+
+\begin{core}
+  Một \keyterm{số nguyên tố} là số nguyên lớn hơn $1$ chỉ có đúng hai ước dương là $1$ và chính nó.
+\end{core}
+
+\begin{extended}
+  \begin{workedexample}
+    \example Phân tích $60$ ra thừa số nguyên tố.
+    \calloutanchor{ladder}
+    \begin{factorladder}
+      2 & 60 \\
+      2 & 30 \\
+      3 & 15 \\
+        & 5
+    \end{factorladder}
+    \callout[to=ladder, shift=4pt]{Chia liên tiếp cho số nguyên tố nhỏ nhất có thể ở mỗi bước.}
+    Vậy $60 = 2^2 \times 3 \times 5$.
+  \end{workedexample}
+\end{extended}
+
+\begin{exercise}
+  \question Liệt kê tất cả các số nguyên tố nằm giữa $10$ và $30$. \idx{số nguyên tố}
+  \question Phân tích $84$ ra thừa số nguyên tố. \idx{thừa số nguyên tố}
+\end{exercise}
+
+% ===========================================================================
+% CHƯƠNG / CHỦ ĐỀ 2: BIỂU THỨC ĐẠI SỐ VÀ PHƯƠNG TRÌNH
+% ===========================================================================
+\begin{topicopener}{2}
+  \begin{syllabus}
+    \sylentry{C2.1}{Thay giá trị số vào biểu thức đại số và rút gọn hạng tử đồng dạng.}
+    \sylentry{E2.2}{Giải phương trình bậc nhất một ẩn và bài toán lập phương trình.}
+  \end{syllabus}
+\end{topicopener}
+
+\topic{2}
+\section{Khai triển và Giải phương trình bậc nhất}
+
+\begin{core}
+  Để khai triển $a(b + c)$, nhân $a$ với từng hạng tử bên trong ngoặc: $a(b + c) = ab + ac$.
+\end{core}
+
+\begin{exercise}
+  \question Giải phương trình $3(x - 2) + 4 = 19$. \idx{phương trình bậc nhất}
+  \question Rút gọn biểu thức $2(3a + b) - (a - 4b)$. \idx{biểu thức đại số}
+\end{exercise}
+
+\printbookindex
+\end{document}

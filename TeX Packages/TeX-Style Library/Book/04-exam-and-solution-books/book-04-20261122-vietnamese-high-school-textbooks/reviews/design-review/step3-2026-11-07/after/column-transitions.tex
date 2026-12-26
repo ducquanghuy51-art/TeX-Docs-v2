@@ -1,0 +1,47 @@
+% !TeX program = xelatex
+\documentclass[11pt,oneside]{book}
+\usepackage{vnthptbook}
+\SetBookTitle{Column transitions regression}
+\vnthptomrfalse\vnthptscorecardfalse
+\renewcommand\vnthptsolcols{2}
+\newcounter{transitiononce}
+\makeatletter
+\newcommand\Probe[1]{\typeout{FLOW-PROBE=#1;columns=\ifvnthpt@solmc2\else1\fi;width=\the\linewidth}}
+\makeatother
+\newcommand\CheckQuestion[2]{%
+ \begin{mcq}#1. Choose one.\choices{\True 1}{2}{3}{4}
+ \begin{solution}\Probe{#1}#2\end{solution}\end{mcq}}
+\begin{document}
+\begin{examtest}[maso=801]{First exam with explicit one column}
+\exampart[type=mcq]{I}{First part}{}
+\CheckQuestion{E1-P1-Q1}{EXAM-ONE. A short explanation remains with its heading.}
+\end{examtest}
+\begin{examtest}[maso=802]{Second exam restores global two columns}
+\exampart[type=mcq]{I}{Mixed question widths}{}
+\CheckQuestion{E2-P1-Q1}{ISOLATED-SHORT. The heading and this explanation must remain in the same column when the next question switches to full width.}
+\CheckQuestion{E2-P1-Q2}{FULL-BEGIN.\stepcounter{transitiononce}
+This full-width paragraph explains the mathematical setting before the formula.
+\[\sum_{k=1}^n k=\frac{n(n+1)}2.\]
+FULL-END. This conclusion belongs to the same argument.}
+\CheckQuestion{E2-P1-Q3}{RETURN-TWO. Short answers can use two columns again.}
+\exampart[type=essayq]{II}{Essays}{}
+\begin{essayq}Use a direct argument.
+\begin{hint}\Probe{E2-P2-Q1-HINT}Keep this hint with the full-width argument.\end{hint}
+\begin{solution}\Probe{E2-P2-Q1}ESSAY-BEGIN. The proof starts after its hint.
+\[a^2+b^2-2ab=(a-b)^2\ge0.\]
+ESSAY-END. Thus $a^2+b^2\ge2ab$.\end{solution}\end{essayq}
+\begin{essayq}A short essay with an explicit override.
+\begin{solution}\Probe{E2-P2-Q2}ESSAY-TWO. Here $1+1=2$.\end{solution}\end{essayq}
+\exampart[type=mcq]{III}{Part override}{}
+\CheckQuestion{E2-P3-Q1}{PART-ONE. This part requests one column.}
+\CheckQuestion{E2-P3-Q2}{QUESTION-TWO. This question overrides its part.}
+\end{examtest}
+\SetExamSolutionColumns{1}{1}
+\SetPartSolutionColumns{2}{3}{1}
+\SetQuestionSolutionColumns{2}{1}{2}{1}
+\SetQuestionSolutionColumns{2}{2}{2}{2}
+\SetQuestionSolutionColumns{2}{3}{2}{2}
+\vnthptsetup{solution-openings=page}
+\printallsolutions
+\typeout{TRANSITION-SINGLE-PASS=\arabic{transitiononce}}
+\end{document}

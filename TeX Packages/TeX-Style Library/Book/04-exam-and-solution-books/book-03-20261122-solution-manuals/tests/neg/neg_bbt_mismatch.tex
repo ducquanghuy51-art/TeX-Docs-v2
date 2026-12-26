@@ -1,0 +1,9 @@
+%EXPECT: BBT-LIST
+%FLAGS: noerror
+%% 4 moc x nhung chi 2 dau y' va 3 gia tri y; strict=false: canh bao + bo qua bang
+\documentclass{article}
+\usepackage[strict=false]{vnsolmanual}
+\begin{document}
+\smheader{101}{Test}{Test}{}
+\smbbt{$-\infty$,$0$,$2$,$+\infty$}{-,+}{$+\infty$,$-1$,$3$}
+\end{document}

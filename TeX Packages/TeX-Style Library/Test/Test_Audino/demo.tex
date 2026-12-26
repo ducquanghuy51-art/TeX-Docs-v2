@@ -1,0 +1,229 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=1.7cm,bottom=2.1cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage[solution]{test_audino}   % Unified Typography: TeX Gyre Pagella + Pagella Math + Heros
+                                       % Options: [navy] (default) | [forest] | [burgundy] | [mono] | [nosolution] | [nofont]
+
+\setaudino{
+  dept={SỞ GIÁO DỤC VÀ ĐÀO TẠO},
+  school={TRƯỜNG THPT CHUYÊN ÁNH DƯƠNG},
+  exam={KỲ KIỂM TRA CUỐI HỌC KỲ I},
+  year={NĂM HỌC 2026 – 2027},
+  eyebrow={ĐỀ KIỂM TRA CHẤT LƯỢNG},
+  subject={MÔN TOÁN},
+  sub={Lớp 12\ \ ·\ \ Chương trình Giáo dục phổ thông 2018},
+  code={101},
+  time={90 phút},
+  problems={04},
+  points={10,0},
+  solution=true
+}
+
+\begin{document}
+
+% ==========================================================================
+%  PART 1: OFFICIAL EXAM PAPER
+% ==========================================================================
+\audinoExamHeader
+
+\begin{problem}[2,0]{Phương trình và hệ phương trình}
+Giải các phương trình và hệ phương trình sau:
+\begin{enumerate}
+  \item $x^{2}-5x+6=0$;\pts{0,5}
+  \item $\dfrac{x+1}{x-2}-\dfrac{2}{x+2}=\dfrac{8}{x^{2}-4}$;\pts{0,75}
+  \item $\begin{cases} 2x+3y=7\\ 4x-y=-7. \end{cases}$\pts{0,75}
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[2,5]{Hàm số bậc hai}
+Cho parabol $(P)\colon y=x^{2}$ và đường thẳng $(d)\colon y=2x+m-1$ ($m$ là tham số).
+\begin{enumerate}
+  \item Vẽ parabol $(P)$ trên mặt phẳng tọa độ $Oxy$.\pts{0,75}
+  \item Tìm $m$ để $(d)$ cắt $(P)$ tại hai điểm phân biệt có hoành độ $x_1,x_2$ thỏa mãn
+        $x_1^{2}+x_2^{2}=10$.\pts{1,0}
+  \item Chứng minh rằng với mọi $m$ thỏa mãn điều kiện ở câu b), biểu thức
+        $A=\dfrac{(x_1-x_2)^2}{4}$ luôn không âm.\pts{0,75}
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[3,0]{Hình học phẳng}
+\begin{minipage}[t]{.57\linewidth}\vspace{0pt}\raggedright
+Cho tam giác $ABC$ nhọn nội tiếp đường tròn $(O)$, các đường cao $BE$, $CF$ cắt nhau tại $H$.
+\begin{enumerate}
+  \item Chứng minh tứ giác $BCEF$ nội tiếp.\pts{1,0}
+  \item Gọi $K$ là giao điểm của $AH$ và $BC$. Chứng minh $AH\cdot AK = AE\cdot AC$.\pts{1,0}
+  \item Kẻ đường kính $AD$ của $(O)$, gọi $M$ là trung điểm $BC$. Chứng minh $BHCD$ là hình bình hành và ba điểm $H$, $M$, $D$ thẳng hàng.\pts{1,0}
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{.39\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=1.05,line cap=round,line join=round,font=\small]
+  \coordinate(O)at(0,0);
+  \coordinate(A)at(115:1.7);\coordinate(B)at(210:1.7);\coordinate(C)at(330:1.7);
+  \coordinate(H)at($(A)+(B)+(C)$);\coordinate(D)at($(O)-(A)$);
+  \coordinate(E)at($(A)!(B)!(C)$);\coordinate(F)at($(A)!(C)!(B)$);
+  \coordinate(K)at($(B)!(A)!(C)$);\coordinate(M)at($(B)!.5!(C)$);
+  \draw[audinoMain!70,line width=.5pt](O)circle(1.7);
+  \draw[audinoMain,line width=.8pt](A)--(B)--(C)--cycle;
+  \draw[audinoMain,line width=.55pt](B)--(E)(C)--(F)(A)--(K);
+  \draw[audinoGold!85!black,line width=.55pt,dashed](A)--(D)(B)--(D)(C)--(D);
+  \draw[audinoGold!85!black,line width=.55pt,dotted](H)--(D);
+  \foreach \p in {A,B,C,D,E,F,H,K,M,O}{\fill[audinoMain](\p)circle(1.1pt);}
+  \node[above left,inner sep=1.5pt]at(A){$A$};\node[below left]at(B){$B$};\node[below right]at(C){$C$};
+  \node[below,inner sep=2pt]at(D){$D$};\node[right]at(E){$E$};\node[left]at(F){$F$};
+  \node[left,inner sep=2pt]at(H){$H$};\node[below,inner sep=2pt]at(K){$K$};
+  \node[below,inner sep=2pt]at(M){$M$};\node[above right,inner sep=1.5pt]at(O){$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{problem}
+
+\begin{problem}[2,5]{Bất đẳng thức}
+Cho các số thực dương $a,b,c$ thỏa mãn $a+b+c=3$. Chứng minh rằng:
+\begin{enumerate}
+  \item $a^{2}+b^{2}+c^{2}\ge 3$;\pts{1,0}
+  \item $\dfrac1a+\dfrac1b+\dfrac1c\ge 3$.\pts{1,5}
+\end{enumerate}
+\end{problem}
+
+\audinoExamEnd
+
+% ==========================================================================
+%  PART 2: MARKING GUIDE & DETAILED SOLUTIONS
+% ==========================================================================
+\newpage
+\audinoSolutionHeader
+
+\begin{solution}[BÀI 1: PHƯƠNG TRÌNH VÀ HỆ PHƯƠNG TRÌNH (2,0 ĐIỂM)]
+\begin{enumerate}
+  \item Giải phương trình $x^{2}-5x+6=0$:
+    \begin{itemize}
+      \item Ta có $\Delta = (-5)^{2} - 4\cdot 1\cdot 6 = 25 - 24 = 1 > 0$.\rubric{0,25}
+      \item Phương trình có hai nghiệm phân biệt:
+            $x_1 = \dfrac{5+\sqrt{1}}{2} = 3;\quad x_2 = \dfrac{5-\sqrt{1}}{2} = 2$.\rubric{0,25}
+    \end{itemize}
+    \answer{S = \{2;\ 3\}}
+
+  \item Giải phương trình $\dfrac{x+1}{x-2}-\dfrac{2}{x+2}=\dfrac{8}{x^{2}-4}$:
+    \begin{itemize}
+      \item Điều kiện xác định: $x \neq 2$ và $x \neq -2$.\rubric{0,25}
+      \item Quy đồng và khử mẫu thức chung $(x-2)(x+2)$:\rubric{0,25}
+            \begin{align*}
+              (x+1)(x+2) - 2(x-2) = 8 &\iff x^{2}+3x+2 - 2x+4 = 8\\
+                                     &\iff x^{2}+x-2 = 0.
+            \end{align*}
+      \item Ta có $a+b+c = 1+1+(-2) = 0 \implies x_1 = 1$ (thỏa mãn ĐKXĐ), $x_2 = -2$ (loại vì không thỏa mãn ĐKXĐ).\rubric{0,25}
+    \end{itemize}
+    \answer{S = \{1\}}
+
+  \item Giải hệ phương trình $\begin{cases} 2x+3y=7\\ 4x-y=-7 \end{cases}$:
+    \begin{itemize}
+      \item Từ phương trình thứ hai suy ra: $y = 4x+7$.\rubric{0,25}
+      \item Thay vào phương trình đầu:\rubric{0,25}
+            $$\begin{aligned}
+              2x+3(4x+7)=7 &\iff 14x+21=7\\
+                           &\iff 14x=-14 \iff x=-1.
+            \end{aligned}$$
+      \item Với $x=-1 \implies y = 4(-1)+7 = 3$.\rubric{0,25}
+    \end{itemize}
+    \answer{(x; y) = (-1;\ 3)}
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[BÀI 2: HÀM SỐ BẬC HAI (2,5 ĐIỂM)]
+\begin{enumerate}
+  \item Vẽ parabol $(P)\colon y=x^{2}$:
+    \begin{itemize}
+      \item Bảng giá trị điểm thuộc đồ thị:\rubric{0,25}
+            \begin{center}
+            \begin{tabular}{|c|c|c|c|c|c|}
+            \hline
+            $x$ & $-2$ & $-1$ & $0$ & $1$ & $2$ \\
+            \hline
+            $y=x^{2}$ & $4$ & $1$ & $0$ & $1$ & $4$ \\
+            \hline
+            \end{tabular}
+            \end{center}
+      \item Đỉnh $O(0;0)$, nhận trục $Oy$ làm trục đối xứng, bề lõm quay lên trên.\rubric{0,25}
+      \item Đồ thị là đường cong parabol đi qua các điểm trên, vẽ đúng dạng đối xứng.\rubric{0,25}
+    \end{itemize}
+
+  \item Tìm $m$ để $(d)$ cắt $(P)$ tại hai điểm phân biệt thỏa mãn $x_1^{2}+x_2^{2}=10$:
+    \begin{itemize}
+      \item Phương trình hoành độ giao điểm của $(d)$ và $(P)$:\rubric{0,25}
+            $$x^{2} = 2x+m-1 \iff x^{2}-2x-(m-1)=0\quad (*).$$
+      \item Đường thẳng $(d)$ cắt $(P)$ tại hai điểm phân biệt $\iff$ phương trình $(*)$ có hai nghiệm phân biệt:\rubric{0,25}
+            $$\Delta' = (-1)^{2}-1\cdot [-(m-1)] = 1+m-1 = m > 0.$$
+      \item Theo định lý Vi-ét: $\begin{cases} x_1+x_2 = 2\\ x_1 x_2 = 1-m \end{cases}$.
+      \item Theo đề bài:\rubric{0,25}
+            \begin{align*}
+              x_1^{2}+x_2^{2}=10 &\iff (x_1+x_2)^{2}-2x_1 x_2 = 10\\
+                                 &\iff 2^{2}-2(1-m) = 10\\
+                                 &\iff 2+2m=10 \iff m=4.
+            \end{align*}
+      \item Kết hợp điều kiện $m > 0$, giá trị cần tìm là $m = 4$.\rubric{0,25}
+    \end{itemize}
+    \answer{m = 4}
+
+  \item Chứng minh $A = \dfrac{(x_1-x_2)^{2}}{4} \ge 0$ với mọi $m$ thỏa mãn câu b:
+    \begin{itemize}
+      \item Biến đổi biểu thức $A$:\rubric{0,5}
+            $$A = \dfrac{(x_1+x_2)^{2}-4x_1 x_2}{4} = \dfrac{4-4(1-m)}{4} = \dfrac{4m}{4} = m.$$
+      \item Do ở câu b, điều kiện để $(d)$ cắt $(P)$ tại hai điểm phân biệt là $m > 0$, suy ra $A = m > 0 \ge 0$ (đpcm).\rubric{0,25}
+    \end{itemize}
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[BÀI 3: HÌNH HỌC PHẲNG (3,0 ĐIỂM)]
+\begin{enumerate}
+  \item Chứng minh tứ giác $BCEF$ nội tiếp:
+    \begin{itemize}
+      \item Do $BE \perp AC \implies \widehat{BEC} = 90^\circ$.\rubric{0,25}
+      \item Do $CF \perp AB \implies \widehat{BFC} = 90^\circ$.\rubric{0,25}
+      \item Hai đỉnh $E$ và $F$ kề nhau cùng nhìn đoạn thẳng $BC$ dưới góc $90^\circ$.\rubric{0,25}
+      \item Suy ra tứ giác $BCEF$ nội tiếp đường tròn đường kính $BC$ (đpcm).\rubric{0,25}
+    \end{itemize}
+
+  \item Chứng minh $AH\cdot AK = AE\cdot AC$:
+    \begin{itemize}
+      \item Vì $H$ là giao điểm hai đường cao $BE$ và $CF$ nên $H$ là trực tâm của tam giác $ABC$.\rubric{0,25}
+      \item Suy ra $AH \perp BC$ tại $K$, tức là $\widehat{AKC} = 90^\circ$.\rubric{0,25}
+      \item Xét $\triangle AHE$ và $\triangle ACK$ có:
+            $$\widehat{AEH} = \widehat{AKC} = 90^\circ\quad\text{và}\quad \widehat{CAK}\ \text{chung}.$$
+      \item Do đó $\triangle AHE \sim \triangle ACK$ (g.g) $\implies \dfrac{AH}{AC} = \dfrac{AE}{AK} \iff AH\cdot AK = AE\cdot AC$ (đpcm).\rubric{0,25}
+    \end{itemize}
+
+  \item Chứng minh $BHCD$ là hình bình hành và $H, M, D$ thẳng hàng:
+    \begin{itemize}
+      \item Ta có $\widehat{ACD} = 90^\circ$ (góc nội tiếp chắn nửa đường tròn $(O)$ đường kính $AD$) $\implies CD \perp AC$.\rubric{0,25}
+      \item Lại có $BH \perp AC$ (do $BE \perp AC$), suy ra $BH \parallel CD$.\rubric{0,25}
+      \item Tương tự, $\widehat{ABD} = 90^\circ \implies BD \perp AB$. Mà $CH \perp AB \implies CH \parallel BD$.\rubric{0,25}
+      \item Tứ giác $BHCD$ có $BH \parallel CD$ và $CH \parallel BD$ nên là hình bình hành.\rubric{0,15}
+      \item Do $M$ là trung điểm đường chéo $BC$, suy ra $M$ cũng là trung điểm đường chéo $HD$. Vậy ba điểm $H, M, D$ thẳng hàng (đpcm).\rubric{0,10}
+    \end{itemize}
+\end{enumerate}
+\end{solution}
+
+\begin{solution}[BÀI 4: BẤT ĐẲNG THỨC (2,5 ĐIỂM)]
+\begin{enumerate}
+  \item Chứng minh $a^{2}+b^{2}+c^{2}\ge 3$:
+    \begin{itemize}
+      \item Áp dụng bất đẳng thức Cauchy-Schwarz dạng Bunhiacôpxki:\rubric{0,5}
+            $$(1^{2}+1^{2}+1^{2})(a^{2}+b^{2}+c^{2}) \ge (1\cdot a + 1\cdot b + 1\cdot c)^{2} = (a+b+c)^{2}.$$
+      \item Thay $a+b+c=3$ vào ta được:
+            $$3(a^{2}+b^{2}+c^{2}) \ge 3^{2} = 9 \implies a^{2}+b^{2}+c^{2} \ge 3\quad\text{(đpcm)}.\rubric{0,35}$$
+      \item Dấu đẳng thức xảy ra khi và chỉ khi $\dfrac{a}{1}=\dfrac{b}{1}=\dfrac{c}{1} \iff a=b=c=1$.\rubric{0,15}
+    \end{itemize}
+
+  \item Chứng minh $\dfrac1a+\dfrac1b+\dfrac1c\ge 3$:
+    \begin{itemize}
+      \item Áp dụng bất đẳng thức Cauchy-Schwarz dạng phân thức (bất đẳng thức Engel):\rubric{0,75}
+            $$\dfrac1a+\dfrac1b+\dfrac1c \ge \dfrac{(1+1+1)^{2}}{a+b+c} = \dfrac{3^{2}}{a+b+c} = \dfrac{9}{a+b+c}.$$
+      \item Do $a+b+c=3$, ta có:
+            $$\dfrac1a+\dfrac1b+\dfrac1c \ge \dfrac{9}{3} = 3\quad\text{(đpcm)}.\rubric{0,5}$$
+      \item Dấu đẳng thức xảy ra khi và chỉ khi $a=b=c=1$.\rubric{0,25}
+    \end{itemize}
+    \answer{\text{Đẳng thức xảy ra khi } a = b = c = 1}
+\end{enumerate}
+\end{solution}
+
+\audinoSolutionEnd
+
+\end{document}

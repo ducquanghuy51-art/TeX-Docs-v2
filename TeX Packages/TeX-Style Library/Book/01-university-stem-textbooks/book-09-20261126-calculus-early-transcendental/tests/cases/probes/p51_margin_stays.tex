@@ -1,0 +1,28 @@
+%% BUG-53 guard: items whose following paragraph is on a later page, although they belong to the page of the call
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+%% 1: more material follows the call on the same page (a block, not a paragraph), then a forced break
+\clearpage\noindent Case one.\par
+\marginbox{STAYA note.}
+\vbox{\hrule height40bp width100bp}
+\newpage\noindent NEXTA paragraph.\par
+%% 2: the call is the last thing before a forced break
+\clearpage\noindent Case two.\par
+\marginbox{STAYB note.}
+\newpage\noindent NEXTB paragraph.\par
+%% 3: the call is the last thing of a chapter
+\clearpage\noindent Case three.\par
+\marginfigure{\rule{60bp}{30bp}}{STAYC}
+\chapter{Second}
+\noindent NEXTC paragraph.\par
+%% 4: a block fills the rest of the page after the call; the next paragraph moves on by an ordinary break
+\clearpage\vbox to\dimexpr\textheight-250bp\relax{}\par\noindent Case four.\par
+\marginfigure{\rule{60bp}{30bp}}{STAYD}
+\nointerlineskip\vbox{\hrule height150bp width100bp}
+\vbox{\hrule height150bp width100bp}
+\noindent NEXTD paragraph.\par
+%% 5: the call is the last thing of the document
+\clearpage\noindent Case five NEXTE.\par
+\marginbox{STAYE note.}
+\end{document}

@@ -1,0 +1,1600 @@
+%% ==========================================================================
+%%  vnolympiad.sty  --  Package soạn "Chuyên đề Toán Olympic & Học thuật"
+%%  Bước 1: Typography Computer Modern, header chuyên đề, hệ thống
+%%          Định lý - Bổ đề - Mệnh đề - Hệ quả - Định nghĩa.
+%%
+%%  Engine chính : pdflatex (UTF-8, T5, Latin Modern).
+%%  Engine dự phòng (chỉ để xem thử): xelatex / lualatex với Latin Modern OTF.
+%%
+%%  Tuỳ chọn     : nopagecolor  -- bỏ nền kem ngà (dùng khi in ấn).
+%% ==========================================================================
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{vnolympiad}[2026/11/16 v3.1.1 expl3 core: typography, header va he thong dinh ly cho chuyen de Olympic]
+
+\RequirePackage{expl3}
+\RequirePackage{l3keys2e}
+
+%% --------------------------------------------------------------------------
+%% 0. TUỲ CHỌN (expl3 / l3keys)  --  theme=egmo|springer|aops|classicbw
+%%                                   mode=full|hintsonly|problemsonly|inline
+%%                                   pagecolor=true|false  (mặc định false = nền trắng; true = nền kem ngà; nopagecolor = pagecolor=false)
+%%                                   thmbody=italic|upright  (chữ nội dung định lý), shortnames=true|false
+%%                                   geo=tikz|fastgeo|auto  (backend hình học; mặc định tikz), geo-degenerate=error|warn
+%%    Cũng nhận qua \olympsetup{...}: mode đổi được bất cứ lúc nào; theme/pagecolor bị khoá sau khi nạp gói.
+%%    Quy ước tên: __olymp_… nội bộ (expl3), \ol@if…{đúng}{sai} là cầu nối cho mã LaTeX2e cũ.
+%% --------------------------------------------------------------------------
+\ExplSyntaxOn
+\str_new:N  \l__olymp_theme_str
+\str_new:N  \l__olymp_mode_str
+\bool_new:N \l__olymp_pagecolor_bool
+\bool_new:N \l__olymp_thmupright_bool
+\bool_new:N \l__olymp_shortnames_bool
+\str_new:N  \l__olymp_geo_str            % [plan-002] backend hình học: tikz | fastgeo | auto
+\bool_new:N \l__olymp_geodegen_error_bool  % [plan-002] suy biến: true = lỗi, false = cảnh báo
+\bool_new:N \l__olymp_showhint_bool
+\bool_new:N \l__olymp_showsol_bool
+\bool_new:N \l__olymp_inline_bool
+\bool_new:N \l__olymp_bw_bool
+\bool_new:N \g__olymp_locked_bool        % true sau khi theme đã được áp dụng
+\bool_new:N \l__olymp_grid_chess_bool
+\bool_new:N \l__olymp_grid_swap_bool
+
+\msg_new:nnn { vnolympiad } { unknown-key } { Unknown~option~`#1'. }
+\msg_new:nnn { vnolympiad } { bad-value }   { Unknown~#1~`#2';~using~`#3'. }
+\msg_new:nnn { vnolympiad } { geo-missing }
+  { Option~`geo=fastgeo'~needs~the~packages~fastgeo-draw.sty~and~fastgeo.sty~(fastgeo~2.4~or~newer)~but~they~were~not~found;~
+    install~them~or~use~`geo=tikz'. }
+\msg_new:nnn { vnolympiad } { geo-auto-fallback }
+  { Option~`geo=auto':~fastgeo-draw.sty~not~found;~using~the~TikZ~(calc)~geometry. }
+\msg_new:nnn { vnolympiad } { locked }
+  { Option~`#1'~cannot~be~changed~after~the~package~has~been~loaded;~ignored. }
+
+\cs_new_protected:Npn \__olymp_apply_mode:
+  {
+    \bool_set_true:N  \l__olymp_showhint_bool
+    \bool_set_true:N  \l__olymp_showsol_bool
+    \bool_set_false:N \l__olymp_inline_bool
+    \str_case:onF \l__olymp_mode_str
+      {
+        { hintsonly }    { \bool_set_false:N \l__olymp_showsol_bool }
+        { problemsonly } { \bool_set_false:N \l__olymp_showhint_bool \bool_set_false:N \l__olymp_showsol_bool }
+        { inline }       { \bool_set_true:N  \l__olymp_inline_bool }
+      }
+      { }
+  }
+\cs_new_protected:Npn \__olymp_set_mode:n #1
+  {
+    \clist_if_in:nnTF { full , hintsonly , problemsonly , inline } {#1}
+      { \str_set:Nn \l__olymp_mode_str {#1} }
+      {
+        \msg_warning:nnnnn { vnolympiad } { bad-value } { mode } {#1} { full }
+        \str_set:Nn \l__olymp_mode_str { full }
+      }
+    \__olymp_apply_mode:
+  }
+\cs_new_protected:Npn \__olymp_set_theme:n #1
+  {
+    \bool_if:NTF \g__olymp_locked_bool
+      { \msg_warning:nnn { vnolympiad } { locked } { theme } }
+      {
+        \clist_if_in:nnTF { egmo , springer , aops , classicbw } {#1}
+          { \str_set:Nn \l__olymp_theme_str {#1} }
+          {
+            \msg_warning:nnnnn { vnolympiad } { bad-value } { theme } {#1} { egmo }
+            \str_set:Nn \l__olymp_theme_str { egmo }
+          }
+      }
+  }
+\cs_new_protected:Npn \__olymp_set_pagecolor:n #1
+  {
+    \bool_if:NTF \g__olymp_locked_bool
+      { \msg_warning:nnn { vnolympiad } { locked } { pagecolor } }
+      { \bool_set:Nn \l__olymp_pagecolor_bool { \str_if_eq_p:nn {#1} { true } } }
+  }
+\cs_new_protected:Npn \__olymp_set_geo:n #1
+  {
+    \bool_if:NTF \g__olymp_locked_bool
+      { \msg_warning:nnn { vnolympiad } { locked } { geo } }
+      {
+        \clist_if_in:nnTF { tikz , fastgeo , auto } {#1}
+          { \str_set:Nn \l__olymp_geo_str {#1} }
+          {
+            \msg_warning:nnnnn { vnolympiad } { bad-value } { geo } {#1} { tikz }
+            \str_set:Nn \l__olymp_geo_str { tikz }
+          }
+      }
+  }
+\cs_new_protected:Npn \__olymp_set_geodegen:n #1
+  {
+    \clist_if_in:nnTF { error , warn } {#1}
+      { \bool_set:Nn \l__olymp_geodegen_error_bool { \str_if_eq_p:nn {#1} { error } } }
+      {
+        \msg_warning:nnnnn { vnolympiad } { bad-value } { geo-degenerate } {#1} { error }
+        \bool_set_true:N \l__olymp_geodegen_error_bool
+      }
+  }
+\cs_new_protected:Npn \__olymp_set_shortnames:n #1
+  {
+    \bool_if:NTF \g__olymp_locked_bool
+      { \msg_warning:nnn { vnolympiad } { locked } { shortnames } }
+      { \bool_set:Nn \l__olymp_shortnames_bool { \str_if_eq_p:nn {#1} { true } } }
+  }
+% ---- [Phase 2.A.2] Bảng màu theo khoá l3keys: theme chỉ là một BỘ giá trị của các khoá navy/crimson/teal/slate/ivory/cream.
+%      Giá trị: <mô-hình>:<giá-trị>, ví dụ RGB:18,42,78 hoặc gray:0.22 (đối số của \definecolor).
+%      Người dùng ghi đè từng màu:  \usepackage[theme=aops, palette={crimson={RGB:200,0,60}}]{vnolympiad}
+\tl_new:N \l__olymp_userpalette_tl
+\msg_new:nnn { vnolympiad } { bad-color } { Colour~`#1':~expected~<model>:<value>,~e.g.~RGB:18,42,78~or~gray:0.3. }
+% Chú ý: trong tệp .sty ký tự ':' có catcode 11 (expl3) còn trong tuỳ chọn của người dùng là catcode 12;
+% nên đưa giá trị về chuỗi (\tl_to_str:n) và tách bằng \c_colon_str.
+\cs_generate_variant:Nn \seq_set_split:Nnn { NVV }
+\cs_new_protected:Npn \__olymp_def_color:nn #1#2
+  {
+    \tl_set:Nx \l_tmpa_tl { \tl_to_str:n {#2} }
+    \seq_set_split:NVV \l_tmpa_seq \c_colon_str \l_tmpa_tl
+    \int_compare:nNnTF { \seq_count:N \l_tmpa_seq } = { 2 }
+      {
+        \use:x
+          {
+            \exp_not:N \definecolor { \exp_not:n {#1} }
+              { \seq_item:Nn \l_tmpa_seq { 1 } } { \seq_item:Nn \l_tmpa_seq { 2 } }
+          }
+      }
+      { \msg_warning:nnn { vnolympiad } { bad-color } {#2} }
+  }
+\keys_define:nn { vnolympiad / palette }
+  {
+    navy    .code:n = { \__olymp_def_color:nn { olNavy }    {#1} } ,
+    crimson .code:n = { \__olymp_def_color:nn { olCrimson } {#1} } ,
+    teal    .code:n = { \__olymp_def_color:nn { olTeal }    {#1} } ,
+    slate   .code:n = { \__olymp_def_color:nn { olSlate }   {#1} } ,
+    ivory   .code:n = { \__olymp_def_color:nn { olIvory }   {#1} } ,
+    cream   .code:n = { \__olymp_def_color:nn { olCream }   {#1} } ,
+    % --- 4 bộ giá trị (theme) ---
+    egmo .meta:n =
+      { navy = {RGB:18,42,78} , crimson = {RGB:155,25,40} , teal = {RGB:0,105,110} ,
+        slate = {RGB:55,65,81} , ivory = {RGB:252,251,247} , cream = {RGB:250,245,232} } ,
+    springer .meta:n =   % Springer GTM: xanh navy trầm và vàng gold cổ điển
+      { navy = {RGB:18,36,66} , crimson = {RGB:140,100,10} , teal = {RGB:66,92,120} ,
+        slate = {RGB:58,58,66} , ivory = {RGB:255,254,250} , cream = {RGB:250,246,234} } ,
+    aops .meta:n =       % Art of Problem Solving: xanh đậm, cam đỏ, lục lam
+      { navy = {RGB:0,60,110} , crimson = {RGB:214,64,20} , teal = {RGB:0,120,108} ,
+        slate = {RGB:38,50,68} , ivory = {RGB:255,255,255} , cream = {RGB:238,247,252} } ,
+    classicbw .meta:n =  % 4 mức xám, tương phản chữ >= 4,5:1 trên nền trắng
+      { navy = {gray:0} , crimson = {gray:0.33} , teal = {gray:0.45} ,
+        slate = {gray:0.22} , ivory = {gray:1} , cream = {gray:1} } ,
+    unknown .code:n = { \msg_warning:nnx { vnolympiad } { unknown-key } { \l_keys_key_str } } ,
+  }
+\cs_new_protected:Npn \__olymp_set_palette:n #1
+  {
+    \bool_if:NTF \g__olymp_locked_bool
+      { \msg_warning:nnn { vnolympiad } { locked } { palette } }
+      { \tl_set:Nn \l__olymp_userpalette_tl {#1} }
+  }
+\newcommand \ol@applypalettekeys
+  {
+    \keys_set:nV { vnolympiad / palette } \l__olymp_theme_str
+    \keys_set:nV { vnolympiad / palette } \l__olymp_userpalette_tl
+  }
+\keys_define:nn { vnolympiad }
+  {
+    shortnames  .code:n  = { \__olymp_set_shortnames:n {#1} } ,
+    geo         .code:n  = { \__olymp_set_geo:n {#1} } ,
+    geo-degenerate .code:n = { \__olymp_set_geodegen:n {#1} } ,
+    palette     .code:n  = { \__olymp_set_palette:n {#1} } ,
+    thmbody .choices:nn = { italic , upright }
+      { \bool_set:Nn \l__olymp_thmupright_bool { \int_compare_p:nNn { \l_keys_choice_int } = { 2 } } } ,
+    shortnames  .default:n = { true } ,
+    theme       .code:n  = { \__olymp_set_theme:n {#1} } ,
+    mode        .code:n  = { \__olymp_set_mode:n {#1} } ,
+    pagecolor   .code:n  = { \__olymp_set_pagecolor:n {#1} } ,
+    pagecolor   .default:n = { true } ,
+    nopagecolor .meta:n  = { pagecolor = false } ,
+    unknown     .code:n  = { \msg_warning:nnx { vnolympiad } { unknown-key } { \l_keys_key_str } } ,
+  }
+\keys_set:nn { vnolympiad } { theme = egmo , mode = full , pagecolor = false , shortnames = true , thmbody = italic ,
+    geo = tikz , geo-degenerate = error }
+\ProcessKeyOptions [ vnolympiad ]
+\cs_new_protected:Npn \__olymp_apply_theme:
+  {
+    \str_if_eq:VnT \l__olymp_theme_str { classicbw }
+      { \bool_set_true:N \l__olymp_bw_bool \bool_set_false:N \l__olymp_pagecolor_bool }
+  }
+\__olymp_apply_theme:
+\bool_gset_true:N \g__olymp_locked_bool
+\NewDocumentCommand \olympsetup { m } { \keys_set:nn { vnolympiad } {#1} }
+
+% ---- Cầu nối cho mã LaTeX2e cũ (thay các \newif / etoolbox): \ol@ifXXX{đúng}{sai} ----
+\newcommand \ol@ifgeo[3]         { \str_if_eq:VnTF \l__olymp_geo_str {#1} {#2} {#3} }
+\newcommand \ol@ifgeodegenerror[2] { \bool_if:NTF \l__olymp_geodegen_error_bool {#1} {#2} }
+% [plan-002] Nạp gói giao diện fastgeo khi geo=fastgeo (bắt buộc) hoặc geo=auto (nếu tìm thấy fastgeo-draw.sty).
+\newcommand \ol@loadgeo
+  {
+    \str_case:onF \l__olymp_geo_str
+      {
+        { fastgeo }
+          {
+            \IfFileExists { fastgeo-draw.sty }
+              { \RequirePackage { vnolympiad-geo } }
+              { \msg_error:nn { vnolympiad } { geo-missing } }
+          }
+        { auto }
+          {
+            \IfFileExists { fastgeo-draw.sty }
+              { \RequirePackage { vnolympiad-geo } }
+              { \msg_info:nn { vnolympiad } { geo-auto-fallback } }
+          }
+      }
+      { }
+  }
+\newcommand \ol@ifthmupright[2] { \bool_if:NTF \l__olymp_thmupright_bool {#1} {#2} }
+\newcommand \ol@ifshortnames[2] { \bool_if:NTF \l__olymp_shortnames_bool {#1} {#2} }
+\newcommand \ol@ifbw[2]        { \bool_if:NTF \l__olymp_bw_bool {#1} {#2} }
+\newcommand \ol@ifpagecolor[2] { \bool_if:NTF \l__olymp_pagecolor_bool {#1} {#2} }
+\newcommand \ol@ifshowhint[2]  { \bool_if:NTF \l__olymp_showhint_bool {#1} {#2} }
+\newcommand \ol@ifshowsol[2]   { \bool_if:NTF \l__olymp_showsol_bool {#1} {#2} }
+\newcommand \ol@ifinline[2]    { \bool_if:NTF \l__olymp_inline_bool {#1} {#2} }
+\newcommand \ol@ifgchess[2]    { \bool_if:NTF \l__olymp_grid_chess_bool {#1} {#2} }
+\newcommand \ol@ifgswap[2]     { \bool_if:NTF \l__olymp_grid_swap_bool {#1} {#2} }
+\newcommand \ol@iftheme[3]     { \str_if_eq:VnTF \l__olymp_theme_str {#1} {#2} {#3} }
+\newcommand \ol@ifblank[3]     { \tl_if_blank:nTF {#1} {#2} {#3} }
+\newcommand \ol@ifdefempty[3]  { \tl_if_empty:NTF #1 {#2} {#3} }
+\newcommand \ol@ifstreq[4]     { \str_if_eq:nnTF {#1} {#2} {#3} {#4} }
+\newcommand \ol@gridflagsreset { \bool_set_false:N \l__olymp_grid_chess_bool \bool_set_false:N \l__olymp_grid_swap_bool }
+% ---- [Phase 1.A.7] Hệ khoá l3keys cho lưới, bài toán, bài tập (thay pgfkeys /olymp/...). Cú pháp người dùng giữ nguyên. ----
+\keys_define:nn { vnolympiad / grid }
+  {
+    cell  .tl_set:N   = \ol@gcell ,
+    chess .bool_set:N = \l__olymp_grid_chess_bool ,
+    chess .default:n  = { true } ,
+    swap  .bool_set:N = \l__olymp_grid_swap_bool ,
+    swap  .default:n  = { true } ,
+    dark  .tl_set:N   = \ol@gdark ,
+    light .tl_set:N   = \ol@glight ,
+    font  .tl_set:N   = \ol@gfont ,
+  }
+\keys_define:nn { vnolympiad / prob }
+  {
+    mohs  .tl_set:N = \ol@pmohs ,
+    stars .tl_set:N = \ol@pstars ,
+    tag   .tl_set:N = \ol@ptag ,
+  }
+\keys_define:nn { vnolympiad / ex }
+  {
+    level  .tl_set:N = \ol@exlevel ,
+    source .tl_set:N = \ol@exsrc ,
+  }
+\newcommand \ol@setgridkeys[1] { \keys_set:nn { vnolympiad / grid } {#1} }
+\newcommand \ol@setprobkeys[1] { \keys_set:nn { vnolympiad / prob } {#1} }
+\newcommand \ol@setexkeys[1]   { \keys_set:nn { vnolympiad / ex } {#1} }
+% ---- Phát hiện engine bằng module sys: \ol@ifpdftex / \ol@ifxetex / \ol@ifluatex {đúng}{sai} ----
+\newcommand \ol@ifpdftex[2] { \sys_if_engine_pdftex:TF {#1} {#2} }
+\newcommand \ol@ifxetex[2]  { \sys_if_engine_xetex:TF  {#1} {#2} }
+\newcommand \ol@ifluatex[2] { \sys_if_engine_luatex:TF {#1} {#2} }
+\ExplSyntaxOff
+
+%% --------------------------------------------------------------------------
+%% 1. FONT: COMPUTER MODERN / LATIN MODERN + T5 (tiếng Việt)
+%% --------------------------------------------------------------------------
+% [Phase 1.E] Ba nhánh theo engine (module sys): pdfTeX = T5 + Latin Modern Type 1;
+% XeTeX / LuaTeX = Latin Modern OpenType + unicode-math.
+\ol@ifpdftex{%
+  \RequirePackage[T5]{fontenc}
+  \RequirePackage{lmodern}
+  \RequirePackage{amsmath,amssymb,mathtools,bm,mathrsfs}
+  % [v2.1 · P0·U14] ursfs.fd chỉ có cỡ 5-10 pt nên cỡ lớn (tiêu đề 22 pt) báo "Font shape ... not available".
+  % Nạp sẵn .fd rồi khai báo lại: cỡ >= 10 pt dùng rsfs10 phóng theo cỡ.
+  \input{ursfs.fd}
+  \DeclareFontShape{U}{rsfs}{m}{n}{<5><6>rsfs5<7>rsfs7<8->rsfs10}{}
+  \RequirePackage[tracking=true]{microtype}
+  \newcommand{\olTrack}[1]{\textls[60]{#1}}
+}{%
+  % XeTeX và LuaTeX: Latin Modern dạng OpenType.
+  \RequirePackage{amsmath,mathtools}
+  \RequirePackage{unicode-math}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+  \setmonofont{Latin Modern Mono}
+  \setmathfont{Latin Modern Math}
+  % [Phase 1.E] \bm = chữ đậm NGHIÊNG (như gói bm ở pdfTeX), không phải \mathbf đứng.
+  \providecommand{\bm}[1]{\mathbfit{#1}}
+  \ol@ifluatex{%
+    \RequirePackage[tracking=true]{microtype}
+    \newcommand{\olTrack}[1]{\textls[60]{#1}}
+  }{%
+    \RequirePackage{microtype}
+    \newcommand{\olTrack}[1]{#1}
+  }%
+}
+\RequirePackage{amsthm}
+
+%% --------------------------------------------------------------------------
+%% 2. BẢNG MÀU HỌC THUẬT (Academic Palette)
+%% --------------------------------------------------------------------------
+\RequirePackage{xcolor}
+% [Phase 2.A.1] Bảng màu được định nghĩa MỘT lần, SAU khi đã biết theme; không còn định nghĩa lại ở cuối tệp.
+%   4 màu "mực": olNavy (cấu trúc), olCrimson (nhấn/Định lý), olTeal (hỗ trợ/Bổ đề), olSlate (phụ).
+%   Giá trị 6 màu gốc nằm ở khoá l3keys module `vnolympiad / palette` (đầu tệp).
+%   Màu nền ngữ nghĩa olBg*, olTint*, olKey*, olTitleBox*: ở theme classicbw đều trắng/đen để không còn mảng xám.
+\newcommand{\ol@definepalette}{%
+  \ol@applypalettekeys% [Phase 2.A.2] 6 màu gốc đặt qua khoá l3keys (theme + palette={...} của người dùng)
+  \ol@ifpagecolor{\colorlet{olPaper}{olIvory}\pagecolor{olIvory}}{\colorlet{olPaper}{white}}%
+  % --- màu nền/khung ngữ nghĩa (theme màu: tint của màu mực; classicbw: trắng hoặc mực) ---
+  \ol@ifbw{%
+    \colorlet{olBgCrimson}{white}\colorlet{olBgTeal}{white}\colorlet{olBgNavy}{white}\colorlet{olBgSlate}{white}%
+    \colorlet{olBgTitle}{white}\colorlet{olBgPost}{white}\colorlet{olClaimBg}{white}%
+    \colorlet{olBgZebra}{white}\colorlet{olBgHead}{white}%
+    \colorlet{olFramePost}{olNavy}\colorlet{olTitleBoxBg}{white}\colorlet{olTitleBoxFg}{olNavy}\colorlet{olTitleBoxFrame}{olNavy}%
+    \colorlet{olKeyBg}{white}\colorlet{olKeyFg}{olNavy}\colorlet{olKeyFrame}{olNavy}%
+    \colorlet{olBandBg}{white}\colorlet{olBandFg}{olNavy}\colorlet{olFillPoly}{white}%
+  }{%
+    \colorlet{olBgCrimson}{olCrimson!3!olIvory}\colorlet{olBgTeal}{olTeal!3!white}%
+    \colorlet{olBgNavy}{olNavy!3!white}\colorlet{olBgSlate}{olSlate!3!white}%
+    \colorlet{olBgTitle}{olNavy!8}\colorlet{olBgPost}{olSlate!4!white}\colorlet{olClaimBg}{olSlate!6!white}%
+    \colorlet{olBgZebra}{olNavy!4}\colorlet{olBgHead}{olSlate!10}%
+    \colorlet{olFramePost}{olSlate!50}\colorlet{olTitleBoxBg}{olSlate}\colorlet{olTitleBoxFg}{white}\colorlet{olTitleBoxFrame}{olSlate}%
+    \colorlet{olKeyBg}{olCrimson}\colorlet{olKeyFg}{white}\colorlet{olKeyFrame}{olCrimson}%
+    \colorlet{olBandBg}{olNavy}\colorlet{olBandFg}{white}\colorlet{olFillPoly}{olNavy!7}%
+  }%
+}
+\ol@definepalette
+% Độ dày viền tiêu đề nổi: theme màu = 0 (tô nền), classicbw = viền mảnh.
+\newcommand{\ol@titlerule}{\ol@ifbw{0.5pt}{0pt}}
+
+%% --------------------------------------------------------------------------
+%% 3. KHỔ GIẤY, GIÃN DÒNG, KHOẢNG CÁCH CÔNG THỨC
+%% --------------------------------------------------------------------------
+\RequirePackage[a4paper,left=2.5cm,right=2.5cm,top=2.6cm,bottom=2.6cm,%
+  headheight=14pt,headsep=0.55cm,footskip=1.1cm]{geometry}
+\linespread{1.18}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt plus 0.4pt}
+\setlength{\jot}{4pt}
+\allowdisplaybreaks[1]
+\widowpenalty=10000
+\clubpenalty=10000
+\hyphenpenalty=10000      % tiếng Việt đơn âm tiết: không ngắt từ
+\exhyphenpenalty=10000
+\emergencystretch=2em
+\newcommand{\ol@setdispskips}{%
+  \setlength{\abovedisplayskip}{10pt plus 3pt minus 5pt}%
+  \setlength{\belowdisplayskip}{10pt plus 3pt minus 5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayshortskip}{8pt plus 2pt minus 3pt}%
+}
+% Hook cmd/ chỉ có hiệu lực từ \begin{document}; lần \normalsize đầu tiên cần đặt tay.
+\AddToHook{cmd/normalsize/after}{\ol@setdispskips}
+\AtBeginDocument{\ol@setdispskips}
+\numberwithin{equation}{section}
+
+%% Tên gọi tiếng Việt
+\renewcommand{\proofname}{Chứng minh}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\providecommand{\refname}{}% [Phase 1.F] lớp book/report không có \refname (dùng \bibname)
+\renewcommand{\refname}{Tài liệu tham khảo}
+\ifdefined\bibname\renewcommand{\bibname}{Tài liệu tham khảo}\fi
+
+%% Danh sách
+\RequirePackage{enumitem}
+\setlist[enumerate,1]{label=\textcolor{olNavy}{\textbf{(\arabic*)}},leftmargin=2.4em,itemsep=2pt,topsep=4pt}
+\setlist[enumerate,2]{label=\textcolor{olNavy}{(\alph*)},leftmargin=2.2em,itemsep=1pt,topsep=2pt}
+\setlist[itemize,1]{label=\textcolor{olCrimson}{$\bullet$},leftmargin=2em,itemsep=2pt,topsep=4pt}
+
+%% --------------------------------------------------------------------------
+%% 4. TIKZ + TCOLORBOX (thư viện many)
+%% --------------------------------------------------------------------------
+\RequirePackage{tikz}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{many}
+
+% [Phase 2.B] Họ style hộp chung. Khoảng cách: 2 bậc (\olympboxskip cho hộp lớn, \olympboxskipminor cho hộp nhỏ).
+% Khác biệt giữa theme màu và classicbw nằm ở MÀU NGỮ NGHĨA (olBg*, olKey*, olTitleBox*, olBand*) và ở vài style
+% nhỏ bên dưới - không còn chép lại cả môi trường cho classicbw.
+\newcommand{\olympboxskip}{14pt plus 2pt minus 2pt}
+\newcommand{\olympboxskipminor}{8pt plus 2pt minus 2pt}
+\tcbset{
+  olymp box/base/.style={enhanced jigsaw, breakable, sharp corners, arc=0pt, outer arc=0pt},
+  olymp box/major/.style={olymp box/base, before skip=\olympboxskip, after skip=\olympboxskip},
+  olymp box/minor/.style={olymp box/base, before skip=\olympboxskipminor, after skip=\olympboxskipminor},
+  olymp box/pad/.style={left=11pt, right=9pt, top=6pt, bottom=6pt},
+  olymp box/framed/.style={colback=white, colframe=olNavy, boxrule=0.6pt},
+  olymp box/head/.style={colbacktitle=olBgTitle, coltitle=olNavy, fonttitle=\small,
+    toptitle=3.5pt, bottomtitle=3.5pt, lefttitle=9pt, righttitle=9pt},
+  olymp box/label/.style={boxed title style={colback=olTitleBoxBg, colframe=olTitleBoxFrame,
+    boxrule=\ol@titlerule, sharp corners, left=6pt, right=6pt, top=1.5pt, bottom=1.5pt},
+    coltitle=olTitleBoxFg, fonttitle=\bfseries\footnotesize},
+}
+\ol@ifbw{%
+  % classicbw: hộp định lý có khung mảnh; hiệu ứng 'mấu chốt' = viền kép; thanh bên phân biệt bằng KIỂU NÉT.
+  \tcbset{
+    olymp thm frame/.style={colframe=olNavy, boxrule=0.5pt},
+    olymp keyeffect/.style={borderline={0.4pt}{-2.4pt}{olNavy}},
+    olymp bar/dinhly/.style={borderline west={3pt}{0pt}{olCrimson}},
+    olymp bar/bode/.style={borderline west={0.8pt}{0pt}{olTeal}, borderline west={0.8pt}{2.2pt}{olTeal}},
+    olymp bar/menhde/.style={borderline west={1.6pt}{0pt}{olNavy}},
+    olymp bar/hequa/.style={borderline west={0.6pt}{0pt}{olSlate}},
+  }
+}{%
+  \tcbset{
+    olymp thm frame/.style={frame hidden, boxrule=0pt},
+    olymp keyeffect/.style={drop fuzzy shadow=olSlate!55},
+    olymp bar/dinhly/.style={borderline west={3pt}{0pt}{olCrimson}},
+    olymp bar/bode/.style={borderline west={2.5pt}{0pt}{olTeal}},
+    olymp bar/menhde/.style={borderline west={2pt}{0pt}{olNavy}},
+    olymp bar/hequa/.style={borderline west={1.5pt}{0pt}{olSlate}},
+  }
+}
+\ol@ifbw{\tikzset{olymp badge draw/.style={draw=olNavy,line width=0.6pt}}}{\tikzset{olymp badge draw/.style={draw=none}}}
+\tcbset{olthmbase/.style={olymp box/major, olymp box/pad, olymp thm frame}}% olthmbase giữ làm bí danh v2.x
+% Kiểu viền ngang thay cho dải màu đặc ở classicbw: \ol@barline{màu}{cỡ chữ}{trái}{phải}
+\newcommand{\ol@barline}[4]{%
+  \ol@ifbw{%
+    {\hrule height 1.4pt}\vspace{2pt}{\hrule height 0.4pt}\vspace{5pt}%
+    \noindent{\bfseries #2 #3}\hfill{\small\itshape #4}\par\vspace{3pt}%
+    {\hrule height 0.4pt}\par
+  }{%
+    \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \strut\color{white}\bfseries #2 #3\hfill\small\itshape #4\strut}}%
+  }%
+}
+% Hộp tô nền một dòng (thanh tiêu đề lời giải, dải \conbound...): theme màu = \colorbox; classicbw = khung mảnh trắng.
+\newcommand{\ol@tintbox}[2]{%
+  \ol@ifbw{%
+    {\setlength{\fboxrule}{0.5pt}\fcolorbox{olNavy}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#2}}}%
+  }{%
+    \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}%
+  }%
+}
+
+%% --------------------------------------------------------------------------
+%% 5. PHÂN MỤC: \olympsection, \olympsubsection
+%% --------------------------------------------------------------------------
+\renewcommand{\thesubsection}{\thesection.\Alph{subsection}}
+
+\newcommand{\ol@secbadge}[1]{%
+  \begin{tikzpicture}[baseline=(olbadge.base)]
+    \node[inner sep=0pt,minimum size=8.4mm,fill=olBandBg,text=olBandFg,olymp badge draw,
+          font=\bfseries\large] (olbadge) {#1};
+    \draw[olIvory!70!olNavy,line width=0.4pt]
+      ([shift={(1.4pt,1.4pt)}]olbadge.south west) rectangle
+      ([shift={(-1.4pt,-1.4pt)}]olbadge.north east);
+    \fill[olCrimson] (olbadge.north east) -- ++(-2.6mm,0) -- ++(2.6mm,-2.6mm) -- cycle;
+  \end{tikzpicture}%
+}
+
+\newcommand{\ol@subbadge}[1]{%
+  \begin{tikzpicture}[baseline=(olsbadge.base)]
+    \node[inner sep=0pt,minimum width=9.6mm,minimum height=5.6mm,
+          draw=olCrimson,line width=0.7pt,fill=olCrimson!4!white,
+          text=olCrimson,font=\bfseries\small] (olsbadge) {#1};
+    \draw[olCrimson!50,line width=0.3pt]
+      ([shift={(1.5pt,1.5pt)}]olsbadge.south west) rectangle
+      ([shift={(-1.5pt,-1.5pt)}]olsbadge.north east);
+  \end{tikzpicture}%
+}
+
+\NewDocumentCommand{\olympsection}{+m}{%
+  \par\penalty-300\addvspace{20pt plus 4pt minus 4pt}%
+  \refstepcounter{section}%
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
+  \begingroup
+    \noindent\hangindent=12.4mm\hangafter=1 \raggedright
+    \ol@secbadge{\thesection}\hspace{3.6mm}{\Large\bfseries\color{olNavy}#1}\par
+    \nobreak\vspace{3pt}%
+    {\color{olNavy!35}\hrule height 0.4pt}%
+  \endgroup
+  \nobreak\addvspace{9pt}%
+  \@afterindentfalse\@afterheading
+}
+
+\NewDocumentCommand{\olympsubsection}{+m}{%
+  \par\penalty-150\addvspace{12pt plus 3pt minus 3pt}%
+  \refstepcounter{subsection}%
+  \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#1}%
+  \begingroup
+    \noindent\hangindent=14mm\hangafter=1 \raggedright
+    \ol@subbadge{\thesubsection}\hspace{3.4mm}{\large\bfseries\color{olNavy}#1}\par
+  \endgroup
+  \nobreak\addvspace{4pt}%
+  \@afterindentfalse\@afterheading
+}
+
+%% --------------------------------------------------------------------------
+%% 6. HỆ THỐNG ĐỊNH LÝ - BỔ ĐỀ - MỆNH ĐỀ - HỆ QUẢ - ĐỊNH NGHĨA
+%%    Một bộ đếm chung, đánh số liên thông theo mục: 1.1, 1.2, ...
+%% --------------------------------------------------------------------------
+\newcounter{olthm}[section]
+\renewcommand{\theolthm}{\thesection.\arabic{olthm}}
+
+% Kiểu amsthm: phần đầu in đậm có màu, nội dung nghiêng (hoặc đứng).
+% [Phase 2.B] Nội dung định lý nghiêng (mặc định) hoặc đứng: khoá thmbody=italic|upright (xem \ol@thmbodyfont).
+% Ở classicbw, tiêu đề có thêm ký hiệu đầu (■ ◇ △ ○) để phân biệt loại định lý khi không còn màu (\ol@mk).
+\newcommand{\ol@thmbodyfont}{\ol@ifthmupright{\upshape}{\itshape}}
+\newcommand{\ol@mk}[1]{\ol@ifbw{\ensuremath{#1}\,}{}}
+\newtheoremstyle{olcrimson}{0pt}{0pt}{\ol@thmbodyfont}{0pt}%
+  {\bfseries\color{olCrimson}}{.}{0.55em}{\ol@mk{\blacksquare}\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}\ol@lotentry{#1}{#2}{#3}}
+\newtheoremstyle{olteal}{0pt}{0pt}{\ol@thmbodyfont}{0pt}%
+  {\bfseries\color{olTeal}}{.}{0.55em}{\ol@mk{\lozenge}\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}\ol@lotentry{#1}{#2}{#3}}
+\newtheoremstyle{olnavy}{0pt}{0pt}{\ol@thmbodyfont}{0pt}%
+  {\bfseries\color{olNavy}}{.}{0.55em}{\ol@mk{\triangle}\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}\ol@lotentry{#1}{#2}{#3}}
+\newtheoremstyle{olslate}{0pt}{0pt}{\ol@thmbodyfont}{0pt}%
+  {\bfseries\color{olSlate}}{.}{0.55em}{\ol@mk{\circ}\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}\ol@lotentry{#1}{#2}{#3}}
+\newtheoremstyle{oldefn}{0pt}{0pt}{\upshape}{0pt}%
+  {\bfseries\color{olNavy}}{.}{0.55em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}\ol@lotentry{#1}{#2}{#3}}
+
+\theoremstyle{olcrimson} \newtheorem{dinhly}[olthm]{Định lý}
+\theoremstyle{olteal}    \newtheorem{bode}[olthm]{Bổ đề}
+\theoremstyle{olnavy}    \newtheorem{menhde}[olthm]{Mệnh đề}
+\theoremstyle{olslate}   \newtheorem{hequa}[olthm]{Hệ quả}
+\theoremstyle{oldefn}    \newtheorem{dinhnghia}[olthm]{Định nghĩa}
+\theoremstyle{plain}
+
+% Hộp định lý: thanh bên trái (độ dày/kiểu nét theo loại), nền ngữ nghĩa olBg*.
+\tcolorboxenvironment{dinhly}{olthmbase, colback=olBgCrimson, olymp bar/dinhly}
+\tcolorboxenvironment{bode}{olthmbase, colback=olBgTeal, olymp bar/bode}
+\tcolorboxenvironment{menhde}{olthmbase, colback=olBgNavy, olymp bar/menhde}
+\tcolorboxenvironment{hequa}{olthmbase, colback=olBgSlate, olymp bar/hequa}
+\tcolorboxenvironment{dinhnghia}{olymp box/major, olymp box/pad,
+  colback=white, colframe=olNavy!40, boxrule=0.5pt}
+
+% Chứng minh: tiêu đề màu olSlate, ký hiệu kết thúc là ô vuông rỗng.
+\ol@ifpdftex
+  {\renewcommand{\qedsymbol}{\textcolor{olSlate}{\ensuremath{\square}}}}
+  {\renewcommand{\qedsymbol}{\textcolor{olSlate}{\ensuremath{\mdlgwhtsquare}}}}
+% (Phase 2.B) \begin{proof} là bí danh của chungminh - xem mục 7B.1.
+
+%% --------------------------------------------------------------------------
+%% 7. HEADER CHUYÊN ĐỀ & TÓM TẮT HỌC THUẬT
+%% --------------------------------------------------------------------------
+\RequirePackage{fancyhdr}
+
+\gdef\olMonoNo{}
+\gdef\olMonoTitle{}
+\gdef\olMonoAuthor{}
+\gdef\olMonoField{}
+\gdef\olMonoShort{\olMonoTitle}
+\NewDocumentCommand{\olympshorttitle}{+m}{\gdef\olMonoShort{#1}}
+
+\newcommand{\ol@diamond}{%
+  \tikz[baseline=-0.6ex]\fill[olCrimson,rotate=45] (-1.7pt,-1.7pt) rectangle (1.7pt,1.7pt);}
+
+\renewcommand{\headrule}{{\color{olNavy}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrule}{}
+
+\newcommand{\ol@footer}{%
+  \small\color{olNavy}\rule[0.35ex]{1.4cm}{0.4pt}\hspace{7pt}\thepage\hspace{7pt}\rule[0.35ex]{1.4cm}{0.4pt}}
+
+\fancypagestyle{olymp}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0.5pt}%
+  \fancyhead[L]{\small\bfseries\color{olNavy}Chuyên đề \olMonoNo\ \textcolor{olCrimson}{$\cdot$}\ \olMonoField}%
+  \fancyhead[R]{\small\itshape\color{olSlate}\olMonoShort}%
+  \fancyfoot[C]{\ol@footer}%
+}
+\fancypagestyle{olfirst}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\ol@footer}%
+}
+\AtBeginDocument{\pagestyle{olymp}}
+
+% Khung tóm tắt: viền mảnh, nhãn nổi ở giữa cạnh trên.
+\tcbset{
+  olabstract/.style={
+    enhanced, center, width=0.9\linewidth,
+    sharp corners, colback=white, colframe=olNavy!75, boxrule=0.45pt,
+    borderline={0.3pt}{-2.2pt}{olNavy!35},
+    left=14pt, right=14pt, top=15pt, bottom=10pt,
+    before skip=0pt, after skip=0pt,
+    attach boxed title to top center={yshift=-2.4mm},
+    boxed title style={colback=olPaper, colframe=olPaper, boxrule=0pt,
+      sharp corners, left=7pt, right=7pt, top=1.5pt, bottom=1.5pt},
+    coltitle=olNavy, fonttitle=\bfseries\small,
+  }
+}
+
+% [v2.1 · P0·U6] Metadata PDF: tham số tuỳ chọn đầu tiên = tiêu đề PDF thuần văn bản (dùng khi tiêu đề có toán).
+%   Nếu bỏ trống, dùng chính tiêu đề nhưng tắt cảnh báo "Token not allowed in a PDF string" của hyperref
+%   (phần toán/\ref bị lược khỏi tiêu đề PDF). \texorpdfstring{}{} trong tiêu đề vẫn hoạt động.
+\newcommand{\ol@setpdfinfo}[3]{% 1 = tiêu đề PDF (hoặc rỗng), 2 = tiêu đề, 3 = tác giả
+  \let\ol@oldpsdwarn\HyPsd@Warning\let\HyPsd@Warning\@gobble
+  \ol@ifblank{#1}{\hypersetup{pdftitle={#2},pdfauthor={#3}}}{\hypersetup{pdftitle={#1},pdfauthor={#3}}}%
+  \let\HyPsd@Warning\ol@oldpsdwarn
+}
+%  \olympmonograph[tiêu đề PDF]{Số chuyên đề}{Tên chuyên đề}{Tác giả / Đơn vị}{Phân môn}{Tóm tắt}
+\NewDocumentCommand{\olympmonograph}{O{} +m +m +m +m +m}{%
+  \gdef\olMonoNo{#2}\gdef\olMonoTitle{#3}\gdef\olMonoAuthor{#4}\gdef\olMonoField{#5}%
+  \ol@setpdfinfo{#1}{#3}{#4}%
+  \thispagestyle{olfirst}%
+  \par\noindent
+  \begin{tcolorbox}[enhanced,colback=olBandBg,colframe=olNavy,boxrule=\ol@titlerule,sharp corners,
+      left=11pt,right=11pt,top=5pt,bottom=5pt,before skip=0pt,after skip=0pt]
+    \color{olBandFg}\small\bfseries
+    \olTrack{\MakeUppercase{Chuyên đề #2}}\hfill
+    \olTrack{\MakeUppercase{Phân môn: #5}}
+  \end{tcolorbox}%
+  {\color{olCrimson}\hrule height 1.6pt}%
+  \par\vspace{26pt}%
+  \begingroup
+    \centering\fontsize{22}{27}\selectfont\bfseries\color{olNavy}\MakeUppercase{#3}\par
+  \endgroup
+  \vspace{10pt}%
+  \begingroup\centering
+    \color{olCrimson}\rule[0.35ex]{2.6cm}{0.6pt}\hspace{8pt}\ol@diamond\hspace{8pt}\rule[0.35ex]{2.6cm}{0.6pt}\par
+  \endgroup
+  \vspace{10pt}%
+  \begingroup
+    \centering\large\color{olSlate}#4\par
+  \endgroup
+  \vspace{22pt}%
+  \begin{tcolorbox}[olabstract,title={TÓM TẮT CHUYÊN ĐỀ (ABSTRACT)}]
+    \small\setlength{\parindent}{0pt}\linespread{1.12}\selectfont #6
+  \end{tcolorbox}%
+  \par\vspace{16pt}%
+  {\color{olNavy}\hrule height 0.4pt}%
+  \par\vspace{10pt}%
+  \@afterindentfalse\@afterheading
+}
+
+%% --------------------------------------------------------------------------
+%% 7B. [BƯỚC 2] HỆ THỐNG CHỨNG MINH LỒNG NHAU: chungminh / claim / subproof
+%%     và bộ macro ký hiệu Olympic.
+%%     (Phần này ghi đè chungminh và nhanxet của Bước 1; mọi code khác giữ nguyên.)
+%% --------------------------------------------------------------------------
+
+% Tương thích ký hiệu cho nhánh XeLaTeX/LuaLaTeX (unicode-math thiếu một số tên của amssymb).
+\ol@ifpdftex{}{%
+  \providecommand{\blacksquare}{\mdlgblksquare}
+  \providecommand{\square}{\mdlgwhtsquare}
+  \providecommand{\lozenge}{\mdlgwhtlozenge}
+}
+
+% --- 7B.1 Chứng minh chính: vạch dọc 0.6pt chạy suốt, ngắt trang mượt, kết thúc bằng ■ crimson
+\newcommand{\ol@proofhead}[1]{{\itshape\bfseries\color{olSlate}#1\@addpunct{.}}\enspace}
+
+\newtcolorbox{chungminh}[1][\proofname]{%
+  olymp box/minor,
+  frame hidden, interior hidden,
+  borderline west={0.6pt}{0pt}{olSlate!35},
+  left=11pt, right=0pt, top=3pt, bottom=3pt,
+  before upper={\par\noindent\renewcommand{\qedsymbol}{\textcolor{olCrimson}{\ensuremath{\blacksquare}}}%
+    \pushQED{\qed}\ol@proofhead{#1}\ignorespaces},
+  after upper={\popQED},
+}
+
+% [Phase 2.B] proof (amsthm) là bí danh của chungminh: cùng giao diện, \qedhere vẫn dùng được (\pushQED/\popQED).
+\renewenvironment{proof}[1][\proofname]{\chungminh[#1]}{\endchungminh}
+
+% --- 7B.2 Khẳng định trung gian: tự đánh số, reset ở mỗi định lý/bổ đề/... mới
+\newtheoremstyle{olclaim}{0pt}{0pt}{\itshape}{0pt}%
+  {\bfseries\color{olNavy}}{.}{0.55em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{olclaim}\newtheorem{claim}{Khẳng định}[olthm]
+\theoremstyle{plain}
+\renewcommand{\theclaim}{\arabic{claim}}
+\NewDocumentCommand{\resetclaim}{}{\setcounter{claim}{0}}
+
+\tcolorboxenvironment{claim}{
+  olymp box/minor, boxrule=0pt, frame hidden,
+  colback=olClaimBg,
+  enlarge left by=0.5cm, width=\linewidth-0.5cm,
+  left=9pt, right=8pt, top=5pt, bottom=5pt}
+
+% --- 7B.3 Chứng minh khẳng định: thụt lề 0.5cm, kết thúc bằng tam giác rỗng
+\newenvironment{subproof}[1][Chứng minh khẳng định]{%
+  \par\pushQED{\qed}%
+  \renewcommand{\qedsymbol}{\textcolor{olTeal}{\ensuremath{\triangle}}}%
+  \normalfont
+  \list{}{\setlength{\leftmargin}{0.5cm}\setlength{\rightmargin}{0pt}%
+          \setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}%
+          \setlength{\itemindent}{0pt}\setlength{\listparindent}{0pt}%
+          \setlength{\parsep}{\parskip}\setlength{\itemsep}{0pt}%
+          \setlength{\topsep}{3pt plus 2pt minus 1pt}\setlength{\partopsep}{0pt}}%
+  \item[]\ol@subhead{#1}\ignorespaces
+}{%
+  \popQED\endlist\vspace{4pt plus 1pt}%
+}
+\newcommand{\ol@subhead}[1]{{\itshape\color{olTeal}#1\@addpunct{.}}\enspace}
+
+% --- 7B.4 Nhận xét (Remark): biểu tượng ▷ màu olTeal ở đầu đoạn
+\newtheoremstyle{olremarkB}{8pt}{8pt}{\upshape}{0pt}%
+  {\bfseries\itshape\color{olSlate}}{.}{0.55em}%
+  {\textcolor{olTeal}{\ensuremath{\triangleright}}\,\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{olremarkB}\newtheorem{nhanxet}[olthm]{Nhận xét}
+\theoremstyle{plain}
+
+% --- 7B.5 Macro ký hiệu Olympic
+% [Phase 1.B.5] Tên DÀI \olymp... luôn có. Tên NGẮN (\ord, \lcm, \vp, ...) được cấp khi shortnames=true (mặc định);
+% nếu gói/tài liệu khác đã định nghĩa trước tên ngắn thì giữ nguyên và báo cảnh báo (dùng tên dài).
+% Số học
+\newcommand{\olympord}{\operatorname{ord}}            % \ord_p(a)
+\newcommand{\olymplcm}{\operatorname{lcm}}            % \gcd, \pmod đã có sẵn từ LaTeX/amsmath
+\newcommand{\olympvp}[1][p]{v_{#1}}                   % \vp(n) = v_p(n);  \vp[2](n) = v_2(n)
+\newcommand{\olymplegendre}[2]{\left(\frac{#1}{#2}\right)}% ký hiệu Legendre
+% Hình học
+\newcommand{\olymppow}{\mathcal{P}}                   % \pow_{K/(O)}: phương tích
+\newcommand{\olympradaxis}{\operatorname{rad}}        % \radaxis(\omega_1,\omega_2): trục đẳng phương
+\newcommand{\olympcrossratio}[4]{\left(#1,#2;#3,#4\right)}% tỉ số kép (A,B;C,D)
+\newcommand{\olympdirectedangle}{\measuredangle}      % góc định hướng modulo \pi
+% Đại số & Tổ hợp (\deg đã có sẵn)
+\newcommand{\olympcyc}{\sum_{\text{cyc}}}
+\newcommand{\olympsym}{\sum_{\text{sym}}}
+\newcommand{\ol@shortname}[2]{%
+  \ifdefined#1%
+    \PackageWarning{vnolympiad}{\string#1\space is already defined; short name not provided (use \string#2)}%
+  \else
+    \let#1#2%
+  \fi}
+\ol@ifshortnames{%
+  \ol@shortname\ord\olympord
+  \ol@shortname\lcm\olymplcm
+  \ol@shortname\vp\olympvp
+  \ol@shortname\legendre\olymplegendre
+  \ol@shortname\pow\olymppow
+  \ol@shortname\radaxis\olympradaxis
+  \ol@shortname\crossratio\olympcrossratio
+  \ol@shortname\directedangle\olympdirectedangle
+  \ol@shortname\cyc\olympcyc
+  \ol@shortname\sym\olympsym
+}{}
+
+%% --------------------------------------------------------------------------
+%% 7C. [MODULE 2 - PHẦN 1] ENGINE ĐỒ HỌA VECTOR HÌNH HỌC PHẲNG OLYMPIC
+%%     Style TikZ, macro điểm / góc / dựng hình, bố cục hình + văn bản.
+%%     Lưu ý: dùng [olympscale=1.2cm] (đặt x,y) thay cho [scale=...] để
+%%     chấm điểm, bán kính cung góc và nét vẽ không bị phóng to theo.
+%% --------------------------------------------------------------------------
+\usetikzlibrary{calc,intersections,through,angles,quotes,backgrounds,arrows.meta}
+
+\tikzset{
+  olympline/.style={line width=0.8pt,color=olNavy,line cap=round,line join=round},
+  olympaux/.style={dashed,line width=0.55pt,color=olSlate!80},
+  olympcircle/.style={line width=0.75pt,color=olCrimson},
+  olympconcyclic/.style={densely dotted,line width=0.65pt,color=olTeal},
+  olympradaxis/.style={dashdotted,line width=0.8pt,color=olCrimson!85},
+  olymppolygon/.style={fill=olNavy!7,opacity=0.8},
+  olymp angle/.style={draw=olSlate,line width=0.5pt,solid},
+  olympangle/.style={olymp angle},% bí danh tương thích v2.x
+  olymplabel/.style={inner sep=2.4pt,font=\small},
+  olympscale/.style={x=#1,y=#1},
+}
+
+% --- Điểm chuẩn Olympic: chấm đặc olNavy đường kính 1.6pt, viền trắng mảnh
+%     \olymppoint{toạ độ hoặc tên điểm}{nhãn (toán học)}{hướng nhãn}
+% [plan-002] Thân vẽ tách riêng (\ol@tikz@olymppoint) để vnolympiad-geo bọc được \olymppoint mà không đệ quy.
+\NewDocumentCommand{\ol@tikz@olymppoint}{+m +m +m}{%
+  \path[fill=olNavy,draw=white,line width=0.35pt] (#1) circle (0.8pt);%
+  \node[#3,olymplabel] at (#1) {$#2$};%
+}
+\NewDocumentCommand{\olymppoint}{+m +m +m}{\ol@tikz@olymppoint{#1}{#2}{#3}}
+
+% --- Góc vuông: \olympright[cạnh]{P}{Q}{R}  (góc tại Q, quay ngược chiều kim đồng hồ từ QP đến QR)
+\NewDocumentCommand{\olympright}{O{2.2mm} +m +m +m}{%
+  \path pic[olymp angle,angle radius=#1]{right angle=#2--#3--#4};%
+}
+
+% --- Góc bằng nhau: \olympangle[số cung]{P}{Q}{R}{bán kính}  (góc tại Q, ngược chiều kim đồng hồ từ QP đến QR)
+\NewDocumentCommand{\olympangle}{O{1} +m +m +m +m}{%
+  \foreach \ol@angi in {1,...,#1}{%
+    \edef\ol@angr{\the\dimexpr#5+0.9mm*\numexpr\ol@angi-1\relax\relax}%
+    \path pic[olymp angle,angle radius=\ol@angr]{angle=#2--#3--#4};%
+  }%
+}
+
+% --- Dựng hình: tâm ngoại tiếp, trực tâm, chân đường vuông góc, đường tròn ngoại tiếp
+% [v2.1 · P0·D4] Kiểm tra suy biến: |sin| của góc giữa AB và AC (tính theo cm để tránh tràn số);
+% nếu < 0.002 (ba điểm gần thẳng hàng) thì báo \PackageError rõ ràng thay vì lỗi số học của PGF.
+\NewDocumentCommand{\olympcircumcenter}{+m +m +m +m}{%
+  \path let \p1=($(#3)-(#2)$), \p2=($(#4)-(#2)$) in
+    \pgfextra{\pgfmathparse{abs((\x1/1cm)*(\y2/1cm)-(\x2/1cm)*(\y1/1cm))
+      /(veclen(\x1/1cm,\y1/1cm)*veclen(\x2/1cm,\y2/1cm)+0.000001)<0.002?1:0}%
+      \xdef\ol@degen{\pgfmathresult}};%
+  \ifnum\ol@degen>0
+    \PackageError{vnolympiad}{Ba diem #2, #3, #4 thang hang: khong co duong tron ngoai tiep}%
+      {\string\olympcircumcenter\space can ba diem khong thang hang.}%
+    \coordinate (#1) at (#2);%
+  \else
+    \coordinate (ol@m1) at ($(#2)!.5!(#3)$);%
+    \coordinate (ol@m2) at ($(#3)!.5!(#4)$);%
+    \coordinate (ol@p1) at ($(ol@m1)!1!90:(#3)$);%
+    \coordinate (ol@p2) at ($(ol@m2)!1!90:(#4)$);%
+    \coordinate (#1) at (intersection of ol@m1--ol@p1 and ol@m2--ol@p2);%
+  \fi
+}
+\NewDocumentCommand{\olymporthocenter}{+m +m +m +m}{%
+  \olympcircumcenter{ol@o}{#2}{#3}{#4}%
+  \coordinate (#1) at ($(#2)+(#3)+(#4)-2*(ol@o)$);%
+}
+\NewDocumentCommand{\olympfoot}{+m +m +m +m}{%
+  \coordinate (#1) at ($(#3)!(#2)!(#4)$);%
+}
+\NewDocumentCommand{\olympcircumcircle}{O{olympcircle} +m +m +m}{%
+  \olympcircumcenter{ol@cc}{#2}{#3}{#4}%
+  \draw[#1] let \p1=(ol@cc),\p2=(#2),\n1={veclen(\x1-\x2,\y1-\y2)}
+    in (ol@cc) circle (\n1);%
+}
+
+% --- Bố cục: văn bản bên trái, hình vẽ bên phải
+%     \olympimmini[tỉ lệ bề rộng hình]{văn bản}{hình TikZ}
+\NewDocumentCommand{\olympimmini}{O{0.44} +m +m}{%
+  \par\addvspace{8pt}\noindent
+  \begin{minipage}[c]{\dimexpr\linewidth-#1\linewidth-0.03\linewidth\relax}
+    #2
+  \end{minipage}\hfill
+  \begin{minipage}[c]{#1\linewidth}
+    \centering #3
+  \end{minipage}%
+  \par\addvspace{8pt}\@afterindentfalse\@afterheading
+}
+
+% --- Hình đặt giữa trang, có đường kẻ trên/dưới và chú thích chuẩn học thuật
+\newcounter{olfig}
+\newcommand{\ol@figcaption}[1]{%
+  {\centering\small{\bfseries\color{olNavy}\figurename~\theolfig.}\ #1\par}}
+% Chú thích đánh số cho hình đặt trong \olympimmini (cùng bộ đếm với olympfigure)
+\NewDocumentCommand{\olympcaption}{+m}{\refstepcounter{olfig}\par\vspace{4pt}\ol@figcaption{#1}}
+\newtcolorbox{olympfigure}[1]{%
+  enhanced, frame hidden, interior hidden, sharp corners, arc=0pt, outer arc=0pt,
+  boxrule=0pt,
+  borderline north={0.5pt}{0pt}{olNavy}, borderline south={0.5pt}{0pt}{olNavy},
+  left=0pt, right=0pt, top=9pt, bottom=7pt,
+  before skip=\olympboxskip, after skip=\olympboxskip,
+  before upper={\refstepcounter{olfig}\centering},
+  after upper={\par\vspace{6pt}\ol@figcaption{#1}},
+}
+
+%% --------------------------------------------------------------------------
+%% 7D. [MODULE 2 - PHẦN 2] ĐỒ THỊ HÀM SỐ, LƯỚI Ô VUÔNG TỔ HỢP, LÝ THUYẾT ĐỒ THỊ
+%% --------------------------------------------------------------------------
+\usetikzlibrary{decorations.markings}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=newest}
+
+% ---- 7D.1 Đồ thị hàm số: hệ trục, tiếp tuyến, đồ thị mạng nhện -----------
+\tikzset{
+  olympcurve/.style={color=olNavy,line width=1pt,smooth},
+  olymp tangent/.style={color=olCrimson,line width=0.8pt},
+  olymptangent/.style={olymp tangent},% bí danh tương thích v2.x
+  olympidentity/.style={color=olSlate!80,dashed,line width=0.55pt},
+  olympcobweb/.style={color=olTeal,line width=0.6pt,
+    decoration={markings,mark=at position 0.55 with {\arrow{Stealth[length=1.5mm]}}},
+    postaction={decorate}},
+}
+\pgfplotsset{
+  olympaxis/.style={
+    width=7cm,height=6cm,
+    axis lines=middle,
+    axis line style={olSlate,line width=0.6pt,-{Stealth[length=2.2mm,width=1.8mm]}},
+    tick style={olSlate,line width=0.4pt},
+    tick label style={font=\scriptsize},
+    xlabel={$x$},ylabel={$y$},
+    xlabel style={at={(current axis.right of origin)},anchor=west,font=\small},
+    ylabel style={at={(current axis.above origin)},anchor=south,font=\small},
+    grid=major,grid style={line width=0.3pt,color=olSlate!14},
+    samples=120,
+    every axis plot/.append style={line width=0.9pt},
+  }
+}
+%  \begin{olympplot}[xmin=..,xmax=..,ymin=..,ymax=..,declare function={f(\x)=...;}]
+\newenvironment{olympplot}[1][]{%
+  \begin{tikzpicture}\begin{axis}[olympaxis,#1]%
+}{%
+  \end{axis}\end{tikzpicture}%
+}
+%  Tiếp tuyến tại x0 của hàm f với đạo hàm df:  \olymptangent[tuỳ chọn]{f}{df}{x0}{a}{b}
+\NewDocumentCommand{\olymptangent}{O{} +m +m +m +m +m}{%
+  \addplot[olymp tangent,domain=#5:#6,samples=2,#1] {#2(#4)+#3(#4)*(x-#4)};
+  \addplot[only marks,mark=*,mark size=1.1pt,color=olNavy,
+    mark options={fill=olNavy,draw=white,line width=0.3pt}] coordinates {(#4,{#2(#4)})};%
+}
+%  Đồ thị mạng nhện của x_{n+1}=f(x_n):  \olympcobweb[tuỳ chọn]{f}{x0}{số bước}
+\NewDocumentCommand{\olympcobweb}{O{} +m +m +m}{%
+  % Dùng \addplot (đọc dữ liệu ngay) thay cho \draw, vì pgfplots trì hoãn các lệnh \draw trong axis.
+  % [v2.1 · P0·D5] Biến tạm cục bộ (\ol@cobx, \ol@coby) trong nhóm; vòng \@whilenum không tạo nhóm
+  % nên \def/\let cục bộ vẫn giữ giá trị giữa các bước. Không còn \xdef toàn cục \olCx/\olCy.
+  \begingroup
+    \ifnum#4<\@ne
+      \PackageError{vnolympiad}{\string\olympcobweb: so buoc phai >= 1 (nhan #4)}%
+        {Tham so thu tu la so nguyen duong.}%
+    \fi
+    \pgfmathparse{#3}\edef\ol@cobx{\pgfmathresult}%
+    \pgfmathparse{#2(\ol@cobx)}\edef\ol@coby{\pgfmathresult}%
+    \addplot[olympcobweb,mark=none,#1] coordinates {(\ol@cobx,0) (\ol@cobx,\ol@coby)};
+    \@tempcnta=\z@
+    \@whilenum\@tempcnta<#4\do{%
+      \advance\@tempcnta\@ne
+      \addplot[olympcobweb,mark=none,#1] coordinates {(\ol@cobx,\ol@coby) (\ol@coby,\ol@coby)};
+      \let\ol@cobx\ol@coby
+      \pgfmathparse{#2(\ol@cobx)}\edef\ol@coby{\pgfmathresult}%
+      \addplot[olympcobweb,mark=none,#1] coordinates {(\ol@cobx,\ol@cobx) (\ol@cobx,\ol@coby)};
+    }%
+  \endgroup
+}
+
+% ---- 7D.2 Lưới ô vuông tổ hợp: tô màu bàn cờ, điền trọng số, lát domino ---
+%  Gốc toạ độ là góc trên bên trái của bảng; ô (hàng r, cột c) nằm ở hàng r từ trên xuống.
+\tikzset{
+  olympgridline/.style={line width=0.5pt,color=olSlate},
+  olympgridborder/.style={line width=1pt,color=olNavy},
+  olymp brick/.style={draw=olCrimson,fill=olCrimson!14,line width=0.9pt,rounded corners=1.4pt},
+  olympbrick/.style={olymp brick},% bí danh tương thích v2.x
+}
+\newcommand{\ol@gridsetup}[1]{%
+  \def\ol@gcell{7mm}\ol@gridflagsreset
+  \def\ol@gdark{olNavy!16}\def\ol@glight{white}\def\ol@gfont{\small}%
+  \ol@setgridkeys{#1}%
+}
+\newcommand{\ol@gridlines}[2]{%
+  \draw[olympgridline,step=1] (0,-#1) grid (#2,0);
+  \draw[olympgridborder] (0,-#1) rectangle (#2,0);%
+}
+\def\ol@parsecell#1/#2/#3/#4/#5\relax{%
+  \ol@ifblank{#3}{}{\ol@ifstreq{#3}{-}{}{%
+    \fill[#3] ({#2-1},{-#1}) rectangle ({#2},{-#1+1});}}%
+  \ol@ifblank{#4}{}{\node[font=\ol@gfont] at ({#2-0.5},{-#1+0.5}) {#4};}%
+}
+%  \olympgrid[cell=7mm,chess,swap,dark=..,light=..]{số hàng}{số cột}{r/c/màu/chữ, ...}
+%  Dùng "-" nếu không tô màu, để trống phần chữ nếu không điền số.
+\NewDocumentCommand{\olympgrid}{O{} +m +m +m}{%
+  \ol@gridsetup{#1}%
+  \begin{scope}[x=\ol@gcell,y=\ol@gcell]
+    \ol@ifgchess{%
+      \foreach \ol@gr in {1,...,#2}{\foreach \ol@gc in {1,...,#3}{%
+        \ifodd\numexpr\ol@gr+\ol@gc\relax
+          \ol@ifgswap{\edef\ol@gfillc{\ol@gdark}}{\edef\ol@gfillc{\ol@glight}}%
+        \else
+          \ol@ifgswap{\edef\ol@gfillc{\ol@glight}}{\edef\ol@gfillc{\ol@gdark}}%
+        \fi
+        \fill[\ol@gfillc] ({\ol@gc-1},{-\ol@gr}) rectangle ({\ol@gc},{-\ol@gr+1});%
+      }}%
+    }{}%
+    \ol@ifblank{#4}{}{%
+      \foreach \ol@ge in {#4}{\expandafter\ol@parsecell\ol@ge///\relax}}%
+    \ol@gridlines{#2}{#3}
+  \end{scope}%
+}
+%  Tô (r+c) mod k bằng k màu và ghi chỉ số:  \olympgridmod[tuỳ chọn]{hàng}{cột}{k}  (k <= 4)
+\def\ol@modcolor#1{\ifcase#1 olNavy!14\or olTeal!30\or olCrimson!22\or olSlate!22\else white\fi}
+\NewDocumentCommand{\olympgridmod}{O{} +m +m +m}{%
+  \ol@gridsetup{#1}%
+  \begin{scope}[x=\ol@gcell,y=\ol@gcell]
+    \foreach \ol@gr in {1,...,#2}{\foreach \ol@gc in {1,...,#3}{%
+      \pgfmathtruncatemacro{\ol@gidx}{mod(\ol@gr+\ol@gc,#4)}%
+      \edef\ol@gfillc{\ol@modcolor{\ol@gidx}}%
+      \fill[\ol@gfillc] ({\ol@gc-1},{-\ol@gr}) rectangle ({\ol@gc},{-\ol@gr+1});
+      \node[font=\ol@gfont] at ({\ol@gc-0.5},{-\ol@gr+0.5}) {\ol@gidx};%
+    }}%
+    \ol@gridlines{#2}{#3}
+  \end{scope}%
+}
+%  Domino / viên gạch phủ các ô từ (r1,c1) đến (r2,c2):  \olympbrick[kiểu]{r1}{c1}{r2}{c2}
+\NewDocumentCommand{\olympbrick}{O{} +m +m +m +m}{%
+  \begin{scope}[x=\ol@gcell,y=\ol@gcell]
+    \draw[olymp brick,#1] ({#3-1+0.08},{-#4+0.08}) rectangle ({#5-0.08},{-#2+1-0.08});
+  \end{scope}%
+}
+
+% ---- 7D.3 Lý thuyết đồ thị -------------------------------------------------
+\tikzset{
+  gvertex/.style={circle,draw=olNavy,fill=white,line width=0.8pt,inner sep=0pt,
+    minimum size=6.4mm,font=\small,text=olNavy},
+  gvertex A/.style={gvertex,draw=olTeal,fill=olTeal!22,text=olNavy},
+  gvertex B/.style={gvertex,draw=olCrimson,fill=olCrimson!16,text=olNavy},
+  gedge/.style={line width=0.8pt,color=olNavy},
+  garc/.style={line width=0.8pt,color=olSlate,-{Stealth[length=2.4mm,width=1.9mm]}},
+  ghighlight/.style={color=olCrimson,line width=1.5pt},
+  gweak/.style={color=olSlate!55,dashed,line width=0.55pt},
+}
+%  n đỉnh đều trên đường tròn bán kính R, đặt tên name1..namen, đánh số 1..n theo chiều kim đồng hồ
+%  \olympngonat[kiểu đỉnh]{góc bắt đầu}{n}{R}{tên}   và   \olympngon[kiểu]{n}{R}{tên} (bắt đầu từ 90 độ)
+\newcommand{\olympngonlabel}[1]{#1}
+\NewDocumentCommand{\olympngonat}{O{gvertex} +m +m +m +m}{%
+  \foreach \ol@angi in {1,...,#3}{%
+    \node[#1] (#5\ol@angi) at ({#2-360*(\ol@angi-1)/#3}:#4) {\olympngonlabel{\ol@angi}};
+  }%
+}
+\NewDocumentCommand{\olympngon}{O{gvertex} +m +m +m}{\olympngonat[#1]{90}{#2}{#3}{#4}}
+
+%% --------------------------------------------------------------------------
+%% 7E. [MODULE 3 - PHẦN 1] BÀI TOÁN OLYMPIC MẪU & PHÂN TÍCH ĐỘNG CƠ TƯ DUY
+%%     olympproblem  : đề bài có huy hiệu, nguồn đề, độ khó MOHS / sao
+%%     motivation    : khung phân tích ý tưởng, dùng cùng \walkstep
+%%     postmortem    : bình luận mở rộng sau lời giải
+%%     Bài toán dùng chung bộ đếm olthm (đánh số liên thông 1.1, 1.2, ...).
+%% --------------------------------------------------------------------------
+
+% --- 7E.1 Bài toán trọng tâm
+\def\ol@pmohs{}\def\ol@pstars{}\def\ol@ptag{}\def\ol@psrc{}
+\newcommand{\ol@pips}[1]{%
+  \pgfmathtruncatemacro{\ol@pn}{min(10,ceil(#1/5))}%
+  \foreach \ol@pi in {1,...,10}{%
+    \ifnum\ol@pi>\ol@pn\textcolor{olSlate!30}{\rule{1.3mm}{1.3mm}}%
+    \else\textcolor{olCrimson}{\rule{1.3mm}{1.3mm}}\fi
+    \ifnum\ol@pi<10\hspace{0.5pt}\fi}%
+}
+\newcommand{\ol@stars}[1]{%
+  \foreach \ol@pi in {1,...,5}{%
+    \ifnum\ol@pi>#1\textcolor{olSlate!35}{$\bigstar$}\else\textcolor{olCrimson}{$\bigstar$}\fi}%
+}
+\newcommand{\ol@difficulty}{%
+  \ol@ifdefempty{\ol@pmohs}{%
+    \ol@ifdefempty{\ol@pstars}{}{\ol@stars{\ol@pstars}}%
+  }{%
+    {\scriptsize\bfseries\color{olSlate}MOHS}\,{\small\bfseries\color{olCrimson}\ol@pmohs M}\;\ol@pips{\ol@pmohs}%
+  }%
+}
+\newcommand{\ol@probheader}{%
+  {\bfseries\color{olNavy}BÀI TOÁN~\theolthm}\enspace
+  {\setlength{\fboxrule}{0.7pt}\setlength{\fboxsep}{2.5pt}%
+   \fcolorbox{olCrimson}{white}{\textcolor{olCrimson}{\bfseries\footnotesize\strut\ol@psrc}}}%
+  \ol@ifdefempty{\ol@ptag}{}{\enspace{\itshape\small\color{olSlate}\ol@ptag}}%
+  \hfill\ol@difficulty
+}
+%  \begin{olympproblem}[mohs=25, tag={Hình học}]{IMO 2008 Problem 1}  ...đề bài...  \end{olympproblem}
+%  (có thể dùng stars=3 thay cho mohs)
+\newenvironment{olympproblem}[2][]{%
+  \def\ol@pmohs{}\def\ol@pstars{}\def\ol@ptag{}%
+  \ol@setprobkeys{#1}%
+  \def\ol@psrc{#2}%
+  \refstepcounter{olthm}%
+  \tcolorbox[olymp box/base, olymp box/framed, olymp box/head,
+    left=10pt,right=10pt,top=7pt,bottom=7pt,
+    before skip=\olympboxskip, after skip=\olympboxskipminor,
+    title={\ol@probheader}]%
+  \normalfont\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt}%
+}{%
+  \endtcolorbox
+}
+
+% --- 7E.2 Khung phân tích động cơ tư duy
+\newtcolorbox{motivation}[1][Phân tích \& Động cơ tư duy]{%
+  olymp box/minor,
+  frame hidden, boxrule=0pt, colback=olCream,
+  borderline west={0.5pt}{0pt}{olTeal},
+  borderline west={0.5pt}{2.6pt}{olTeal},
+  left=15pt, right=10pt, top=7pt, bottom=7pt,
+  before upper={\small\linespread{1.22}\selectfont\setlength{\parindent}{0pt}%
+    \setlength{\parskip}{4pt plus 1pt}%
+    {\bfseries\color{olTeal}$\lozenge$\ #1}\par\vspace{1pt}},
+}
+%  \walkstep{số}{tiêu đề bước}  -- đặt trong motivation
+\NewDocumentCommand{\walkstep}{+m +m}{%
+  \par\addvspace{5pt plus 2pt}\noindent
+  \tikz[baseline=(olws.base)]\node[circle,fill=olTeal,text=white,inner sep=1pt,
+    minimum size=4.2mm,font=\scriptsize\bfseries] (olws) {#1};%
+  \enspace{\bfseries\color{olTeal}#2}\par\nopagebreak[3]\vspace{1pt}%
+}
+
+% --- 7E.3 Bình luận mở rộng sau lời giải
+\newtcolorbox{postmortem}[1][Bình luận mở rộng \& Lịch sử bài toán]{%
+  olymp box/major, olymp box/label,
+  colback=olBgPost, colframe=olFramePost, boxrule=0.45pt,
+  attach boxed title to top left={xshift=10pt,yshift=-2.6mm},
+  title={#1},
+  left=11pt, right=10pt, top=11pt, bottom=7pt,
+  before upper={\small\linespread{1.15}\selectfont\setlength{\parindent}{0pt}%
+    \setlength{\parskip}{3pt plus 1pt}},
+}
+
+%% --------------------------------------------------------------------------
+%% 7F. [MODULE 3 - PHẦN 2] CẤU TRÚC TRÌNH BÀY ĐẶC THÙ: PHƯƠNG TRÌNH HÀM,
+%%     ĐÁNH GIÁ MẤU CHỐT, XÂY DỰNG CẤU HÌNH CỰC TRỊ TỔ HỢP
+%% --------------------------------------------------------------------------
+
+% Sao độ khó vẽ bằng TikZ (Latin Modern Math không có glyph U+2605): ghi đè \ol@stars của mục 7E.
+\usetikzlibrary{shapes.geometric}
+\newcommand{\ol@starglyph}[1]{%
+  \tikz[baseline=-0.55ex]\node[star,star points=5,star point ratio=2.3,inner sep=0pt,
+    minimum size=2.7mm,fill=#1,draw=none]{};}
+\renewcommand{\ol@stars}[1]{%
+  \foreach \ol@pi in {1,...,5}{%
+    \ifnum\ol@pi>#1\ol@starglyph{olSlate!30}\else\ol@starglyph{olCrimson}\fi
+    \ifnum\ol@pi<5\hspace{0.8pt}\fi}%
+}
+
+% --- 7F.1 Phương trình hàm: bảng phép thế thẳng cột
+%  \begin{feqlist}[P(x,y)]
+%    \feqsub{x \gets 0, y \gets f(x)}{f(f(x)) = x^2}
+%    \feqsub[nhãn]{...}{...}          % nhãn tuỳ chọn để \ref
+%  \end{feqlist}
+%  Cột 1: số thứ tự (reset theo từng bài toán/định lý); cột 2: phép thế (căn phải);
+%  mũi tên thẳng hàng; cột 4: hệ quả (căn trái).
+\newcounter{olfeq}[olthm]
+\renewcommand{\theolfeq}{\arabic{olfeq}}
+\newenvironment{feqlist}[1][P(x,y)]{%
+  \par\addvspace{6pt plus 2pt}\noindent
+  \renewcommand{\arraystretch}{1.4}%
+  \def\ol@feqname{#1}%
+  \begin{tabular}{@{}l r c l@{}}
+  & {\scriptsize\itshape\color{olSlate}Phép thế trong $\ol@feqname$} &
+  & {\scriptsize\itshape\color{olSlate}Hệ quả suy ra}\\
+  \noalign{{\color{olSlate!45}\hrule height 0.4pt}}
+}{%
+  \end{tabular}\par\addvspace{6pt plus 2pt}%
+}
+\newcommand{\feqsub}[3][]{%
+  \refstepcounter{olfeq}\ol@ifblank{#1}{}{\label{#1}}%
+  \textcolor{olTeal}{\bfseries(\theolfeq)}\ \ & $#2$ & $\Longrightarrow$\quad & $#3$ \\
+}
+
+% --- 7F.2 Khung đánh giá mấu chốt
+\newtcolorbox{keyestimate}[1]{%
+  olymp box/major, olymp keyeffect,
+  colback=white, colframe=olKeyFrame, boxrule=1pt,
+  attach boxed title to top left={xshift=12pt,yshift=-2.7mm},
+  boxed title style={colback=olKeyBg,colframe=olKeyFrame,boxrule=\ol@titlerule,sharp corners,
+    left=7pt,right=7pt,top=2pt,bottom=2pt},
+  title={ĐÁNH GIÁ MẤU CHỐT\ $\cdot$\ #1}, coltitle=olKeyFg, fonttitle=\bfseries\footnotesize,
+  left=12pt, right=12pt, top=12pt, bottom=7pt,
+  before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt}},
+}
+
+% --- 7F.3 Xây dựng cấu hình cực trị tổ hợp: Phần 1 (chặn) và Phần 2 (đạt dấu bằng)
+%  \begin{construction}{mục tiêu}
+%    \conbound{$\ge k$}   ... chứng minh chặn ...
+%    \conattain{$= k$}    ... chỉ ra cấu hình ...
+%    \conconclude{kết luận}
+%  \end{construction}
+\newtcolorbox{construction}[1]{%
+  olymp box/major, olymp box/head,
+  colback=white, colframe=olNavy!55, boxrule=0.5pt,
+  title={\bfseries XÂY DỰNG CẤU HÌNH\ $\cdot$\ \normalfont #1},
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt}},
+}
+\newcommand{\ol@conband}[4]{%
+  \par\addvspace{8pt plus 2pt}\noindent
+  \ol@tintbox{#1!13}{%
+    \strut\textcolor{#1}{\bfseries\footnotesize #2}\enspace{\bfseries\small #3}\hfill{\small #4}\strut}%
+  \par\nopagebreak[4]\vspace{4pt}%
+}
+\NewDocumentCommand{\conbound}{O{Chứng minh chặn} +m}{\ol@conband{olTeal}{PHẦN 1}{#1}{#2}}
+\NewDocumentCommand{\conattain}{O{Cấu hình đạt dấu bằng} +m}{\ol@conband{olCrimson}{PHẦN 2}{#1}{#2}}
+\NewDocumentCommand{\conconclude}{+m}{\ol@conband{olNavy}{KẾT LUẬN}{#1}{}}
+
+%% --------------------------------------------------------------------------
+%% 7G. [MODULE 4 - PHẦN 1] BẢNG TỔNG KẾT PHƯƠNG PHÁP & BÀI TẬP RÈN LUYỆN PHÂN CẤP
+%%     techniqueatlas : bảng 3 cột  Dấu hiệu -> Định lý phản xạ -> Kỹ thuật
+%%     \olympexercises, olympex[level=1..4, source={...}] : bài tập phân cấp
+%% --------------------------------------------------------------------------
+\RequirePackage{colortbl}
+
+% --- 7G.1 Bảng hệ thống hoá dấu hiệu & kỹ thuật
+%  \begin{techniqueatlas}{Tên bảng}
+%    \atlasrow{dấu hiệu}{định lý / bổ đề phản xạ}{kỹ thuật tương ứng}
+%  \end{techniqueatlas}
+\newcounter{olatlasrow}
+\newcommand{\ol@atlasH}[1]{{\bfseries\small\color{olTeal}#1}}
+\newcommand{\ol@atlasarrow}{\textcolor{olCrimson}{\small$\rightarrow$}}
+\newenvironment{techniqueatlas}[1]{%
+  \tcolorbox[enhanced,sharp corners,arc=0pt,outer arc=0pt,colback=white,
+    colframe=olNavy,boxrule=0.6pt,
+    colbacktitle=olBandBg,coltitle=olBandFg,fonttitle=\bfseries\small,
+    title={BẢNG TỔNG KẾT PHƯƠNG PHÁP\ $\cdot$\ #1},
+    toptitle=3.5pt,bottomtitle=3.5pt,lefttitle=10pt,
+    left=0pt,right=0pt,top=0pt,bottom=3pt,
+    before skip=16pt plus 2pt minus 2pt,after skip=16pt plus 2pt minus 2pt]%
+  \setcounter{olatlasrow}{0}\renewcommand{\arraystretch}{1.45}\setlength{\tabcolsep}{5pt}\noindent
+  \begin{tabular}{@{}>{\raggedright\arraybackslash\small}p{0.28\linewidth}c%
+      >{\raggedright\arraybackslash\small}p{0.28\linewidth}c%
+      >{\raggedright\arraybackslash\small}p{0.28\linewidth}@{}}
+  \rowcolor{olBgHead}\ol@atlasH{Dấu hiệu trong bài toán}&&%
+    \ol@atlasH{Định lý / Bổ đề phản xạ}&&\ol@atlasH{Kỹ thuật biến đổi tương ứng}\\
+  \noalign{{\color{olSlate!45}\hrule height 0.4pt}}
+}{%
+  \end{tabular}\endtcolorbox
+}
+% Tô nền xen kẽ theo ô (\rowcolor phải đứng đầu hàng nên không dùng được cùng bộ đếm): bộ đếm tăng ở ô cuối.
+\newcommand{\ol@zebra}{\ifodd\value{olatlasrow}\else\cellcolor{olBgZebra}\fi}
+\newcommand{\atlasrow}[3]{%
+  \ol@zebra #1&\ol@zebra\ol@atlasarrow&\ol@zebra #2&\ol@zebra\ol@atlasarrow&\ol@zebra #3\stepcounter{olatlasrow}\\
+}
+
+% --- 7G.2 Bài tập rèn luyện phân cấp
+%  level=1 [◦] Khởi động  | 2 [•] Quốc gia | 3 [★] Chọn đội tuyển | 4 [★★] Quốc tế (khung thử thách)
+\newcounter{olex}
+\renewcommand{\theolex}{\arabic{olex}}
+% [v2.1 · P0·D1] Khối bài tập: mỗi \olympexercises tăng olexblk. Khoá neo/nhãn duy nhất = khối.số-thứ-tự,
+% nên các khối ở nhiều mục/chương không còn trùng nhãn olex@N / olhint@N / olsol@N.
+\newcounter{olexblk}
+\newcommand{\ol@exkey}{\arabic{olexblk}.\arabic{olex}}
+% Neo hyperref của \refstepcounter{olex} cũng phải duy nhất giữa các khối (tránh cảnh báo name{olex.1} trùng).
+\AtBeginDocument{\def\theHolex{\arabic{olexblk}.\arabic{olex}}}
+\def\ol@exlevel{1}\def\ol@exsrc{}
+\def\ol@excolor#1{\ifcase#1 olSlate\or olTeal\or olNavy\or olCrimson\or olCrimson!80!black\fi}
+\def\ol@exname#1{\ifcase#1 \or Khởi động\or Quốc gia\or Chọn đội tuyển\or Quốc tế\fi}
+\newcommand{\ol@exsym}[1]{%
+  \ifcase#1\or\textcolor{olTeal}{$\circ$}\or\textcolor{olNavy}{$\bullet$}%
+  \or\ol@starglyph{olCrimson}%
+  \or\ol@starglyph{olCrimson!80!black}\hspace{0.8pt}\ol@starglyph{olCrimson!80!black}\fi}
+\newcommand{\ol@exbadge}[1]{%
+  {\edef\ol@tmpc{\ol@excolor{#1}}\textcolor{\ol@tmpc}{\bfseries[}\,\ol@exsym{#1}\,\textcolor{\ol@tmpc}{\bfseries]}}}
+\newcommand{\ol@exhead}{%
+  \ol@exbadge{\ol@exlevel}\enspace{\bfseries Bài tập~\theolex}%
+  \ol@ifdefempty{\ol@exsrc}{}{\enspace{\small\itshape\color{olSlate}(\ol@exsrc)}}%
+  \hfill{\scriptsize\color{olSlate}\ol@exname{\ol@exlevel}}}
+
+\tcbset{
+  olexbase/.style={olymp box/minor,
+    left=11pt,right=6pt,top=5pt,bottom=5pt},
+  olex1/.style={frame hidden,interior hidden,borderline west={1.4pt}{0pt}{olTeal}},
+  olex2/.style={frame hidden,interior hidden,borderline west={1.4pt}{0pt}{olNavy}},
+  olex3/.style={frame hidden,interior hidden,borderline west={1.8pt}{0pt}{olCrimson}},
+  olex4/.style={colframe=olKeyFrame,colback=olBgCrimson,boxrule=1pt,
+    borderline west={2.6pt}{0pt}{olCrimson},
+    attach boxed title to top right={xshift=-10pt,yshift=-2.6mm},
+    boxed title style={colback=olKeyBg,colframe=olKeyFrame,boxrule=\ol@titlerule,sharp corners,
+      left=6pt,right=6pt,top=1.5pt,bottom=1.5pt},
+    title={THỬ THÁCH},coltitle=olKeyFg,fonttitle=\bfseries\scriptsize},
+}
+%  \olympexercises[Tiêu đề]  -- tiêu đề khu vực, chú giải 4 mức, reset bộ đếm bài tập
+\NewDocumentCommand{\olympexercises}{O{Bài tập rèn luyện}}{%
+  \stepcounter{olexblk}\setcounter{olex}{0}%
+  \par\penalty-300\addvspace{22pt plus 4pt minus 4pt}\noindent
+  \phantomsection\addcontentsline{toc}{subsection}{\protect\numberline{}#1}%
+  \ol@barline{olNavy}{\large}{#1}{Từ Khởi động đến Thách thức}%
+  \par\nopagebreak\vspace{5pt}\noindent
+  {\scriptsize\color{olSlate}%
+   \ol@exbadge{1}\ Khởi động / Vòng Tỉnh\quad
+   \ol@exbadge{2}\ Quốc gia (VMO, AIME)\quad
+   \ol@exbadge{3}\ Chọn đội tuyển (TST, USAMO)\quad
+   \ol@exbadge{4}\ Quốc tế (IMO, Putnam)}%
+  \par\nopagebreak\vspace{3pt}%
+}
+%  \begin{olympex}[level=3, source={IMO 2005 Problem 4}] ...đề... \end{olympex}
+%  Gợi ý ngắn đặt cuối đề bài tập
+\NewDocumentCommand{\exhint}{+m}{\par\smallskip\noindent{\small\itshape\color{olTeal}Gợi ý.}\ {\small #1}\par}
+
+%% --------------------------------------------------------------------------
+%% 7H. [MODULE 4 - PHẦN 2] TÁCH ĐÔI "GỢI Ý" VÀ "LỜI GIẢI CHI TIẾT" TỰ ĐỘNG
+%%     Trong olympex:  \olymphint{...}   \olympsol{...}
+%%     Cuối tài liệu:  \printolympguide
+%%     Liên kết 3 chiều (hyperref): Đề -> Gợi ý -> Lời giải -> Đề.
+%%     (Phần này ghi đè môi trường olympex của Bước 7G để thêm liên kết.)
+%% --------------------------------------------------------------------------
+% (Phase 1.D) Bộ đệm gợi ý/lời giải/inline nay là chuỗi expl3 (\g__olymp_hints_seq, ...) - xem khối ở mục 7J.1.
+
+% Nút liên kết nhỏ dạng [Xem ... (tr. N)]
+% [v2.1] Tên đích được khai triển hoàn toàn trước khi đưa cho \hyperlink/\pageref.
+\newcommand{\ol@link}[2]{\edef\ol@lk{#1}\expandafter\ol@linkx\expandafter{\ol@lk}{#2}}
+\newcommand{\ol@linkx}[2]{\hyperlink{#1}{[#2~(tr.~\pageref{#1})]}}
+
+% Hai nút ở sát lề phải cuối đề bài tập
+\newcommand{\ol@exlinks}{%
+  \ol@ifhashint{\ol@exlinksdo}{\ol@ifhassolcur{\ol@exlinksdo}{}}%
+}
+\newcommand{\ol@exlinksdo}{%
+  \par\nopagebreak\smallskip\noindent\hfill{\scriptsize
+    \ol@ifhashint{\ol@link{olhint@\ol@exkey}{Xem Gợi ý $\rightarrow$}}{}%
+    \ol@ifhashint{\ol@ifhassolcur{\quad}{}}{}%
+    \ol@ifhassolcur{\ol@link{olsol@\ol@exkey}{Xem Lời giải $\Rightarrow$}}{}}\par
+}
+
+% olympex nâng cấp: có điểm đích (hypertarget + label) và hai nút liên kết
+\newenvironment{olympex}[1][]{%
+  \def\ol@exlevel{1}\def\ol@exsrc{}%
+  \ol@setexkeys{#1}%
+  \refstepcounter{olex}%
+  \ol@resetexflags
+  \edef\ol@exopts{olexbase,olex\ol@exlevel}%
+  \expandafter\tcolorbox\expandafter[\ol@exopts]%
+  \hypertarget{olex@\ol@exkey}{}\label{olex@\ol@exkey}%
+  \noindent\ol@exhead\par\nopagebreak\vspace{2pt}%
+  \normalfont\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt}%
+}{%
+  \ol@exlinks
+  \endtcolorbox
+}
+
+% --- In khu vực hướng dẫn
+\newcommand{\ol@guidebanner}[3]{% màu, tiêu đề, phụ đề
+  \par\penalty-300\addvspace{22pt plus 4pt minus 4pt}\noindent
+  \phantomsection\addcontentsline{toc}{subsection}{\protect\numberline{}#2}%
+  \ol@barline{#1}{\large}{#2}{#3}%
+  \par\nopagebreak\vspace{4pt}%
+}
+\newcommand{\ol@hintitem}[5]{% số, khoá, mức, nguồn, nội dung   [v2.1: thêm khoá duy nhất]
+  \par\addvspace{7pt plus 2pt}\noindent\hypertarget{olhint@#2}{}\label{olhint@#2}%
+  \ol@exbadge{#3}\enspace{\bfseries\hyperlink{olex@#2}{Bài tập~#1}}%
+  \ol@ifblank{#4}{}{\enspace{\small\itshape\color{olSlate}(#4)}}%
+  \hfill{\scriptsize\ol@ifhassol{#2}{\ol@link{olsol@#2}{Xem Lời giải chi tiết $\Rightarrow$}}{}}%
+  \par\nopagebreak\vspace{1pt}\noindent\small #5\par\vspace{2pt}%
+  {\color{olSlate!25}\hrule height 0.3pt}%
+}
+% [v2.1 · P0·D2] Lời giải được in ở cuối tài liệu nhưng phải mang đúng ngữ cảnh bộ đếm lúc khai báo.
+%   #1 = số mục (section) tại \olympsol, #2 = khoá, #3 = nội dung. Phương trình đánh lại từ 1 trong
+%   từng lời giải; neo hyperref riêng (olsol.<khoá>.n) để không trùng neo phương trình ở thân văn bản.
+\newcommand{\ol@solcontext}[3]{%
+  \begingroup
+    \edef\ol@savsec{\the\c@section}\edef\ol@saveq{\the\c@equation}%
+    \setcounter{section}{#1}\setcounter{equation}{0}%
+    \def\theHequation{olsol.#2.\arabic{equation}}%
+    \resetclaim\setcounter{olfeq}{0}%
+    \begin{chungminh}[Lời giải]#3\end{chungminh}%
+    \setcounter{section}{\ol@savsec}\setcounter{equation}{\ol@saveq}%
+  \endgroup
+}
+\newcommand{\ol@solitem}[6]{% số, khoá, mức, nguồn, số-mục, nội dung
+  \par\penalty-200\addvspace{14pt plus 3pt}\noindent\hypertarget{olsol@#2}{}\label{olsol@#2}%
+  \ol@tintbox{olBgTitle}{\strut
+    \ol@exbadge{#3}\enspace{\bfseries\color{olNavy}Lời giải Bài tập~#1}%
+    \ol@ifblank{#4}{}{\enspace{\small\itshape\color{olSlate}(#4)}}%
+    \hfill{\scriptsize\ol@link{olex@#2}{$\uparrow$ Quay lại Đề bài}}\strut}%
+  \par\nopagebreak\vspace{2pt}%
+  \ol@solcontext{#5}{#2}{#6}%
+}
+%  \printolympguide  -- in Phân khu 1 (gợi ý) rồi Phân khu 2 (lời giải chi tiết)
+\NewDocumentCommand{\printolympguide}{}{%
+  \ol@ifhintsempty{}{%
+    \ol@guidebanner{olTeal}{HƯỚNG DẪN \& GỢI Ý MỞ KHÓA}{Hints to selected problems}%
+    {\small\itshape\color{olSlate}Mỗi gợi ý chỉ mở khóa ý tưởng, chưa tiết lộ lời giải. Hãy tự suy nghĩ thêm trước khi sang lời giải chi tiết.}\par
+    \ol@usehints}%
+  \ol@ifsolsempty{}{%
+    \ol@guidebanner{olNavy}{LỜI GIẢI VÀ BÌNH LUẬN CHI TIẾT}{Detailed solutions}%
+    \ol@usesols}%
+}
+
+%% --------------------------------------------------------------------------
+%% 7I. [GIAI ĐOẠN HOÀN THIỆN - PHẦN 1] CÁC THÀNH PHẦN HÀN LÂM CỦA ẤN PHẨM CHUYÊN KHẢO
+%%     \olymptitlepage, \olympfrontmatter / \olympmainmatter, \olymptableofcontents,
+%%     olympnotation, \listoftheorems, olympbib (\olympbibitem + \cite)
+%% --------------------------------------------------------------------------
+% Trang bìa (a), phần đầu sách (i, ii, ...) và phần chính (1, 2, ...) dùng dạng số trang khác nhau:
+% hyperref phải đặt tên điểm đích theo dạng đã định dạng để các trang không trùng tên.
+\PassOptionsToPackage{plainpages=false}{hyperref}
+
+% --- 7I.1 Đường kẻ tỉ lệ vàng và trang bìa
+\newcommand{\ol@goldrules}{%
+  \par\noindent\makebox[\linewidth][c]{\color{olNavy}\rule{\linewidth}{1.8pt}}\par\nointerlineskip\vspace{2.5pt}%
+  \noindent\makebox[\linewidth][c]{\color{olCrimson}\rule{0.618\linewidth}{1.1pt}}\par\nointerlineskip\vspace{2.5pt}%
+  \noindent\makebox[\linewidth][c]{\color{olNavy}\rule{0.382\linewidth}{0.6pt}}\par
+}
+%  \olymptitlepage{Tên chuyên đề}{Phụ đề}{Tác giả}{Đơn vị / Kỳ thi mục tiêu}{hình TikZ trung tâm}
+%  [v2.1] \olymptitlepage[tiêu đề PDF]{...}: tham số tuỳ chọn như \olympmonograph (xem \ol@setpdfinfo).
+\NewDocumentCommand{\olymptitlepage}{O{}}{\def\ol@tpdf{#1}\ol@titlepage}
+\newcommand{\ol@titlepage}[5]{%
+  \ol@setpdfinfo{\ol@tpdf}{#1}{#3}%
+  \clearpage\pagenumbering{alph}\thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[olNavy!75,line width=0.9pt]
+      ([shift={(1.1cm,1.1cm)}]current page.south west) rectangle
+      ([shift={(-1.1cm,-1.1cm)}]current page.north east);
+    \draw[olNavy!40,line width=0.35pt]
+      ([shift={(1.78cm,1.78cm)}]current page.south west) rectangle
+      ([shift={(-1.78cm,-1.78cm)}]current page.north east);
+  \end{tikzpicture}%
+  \begingroup\setlength{\parindent}{0pt}\centering
+  \vspace*{0.012\textheight}%
+  \ol@goldrules
+  \vspace{0.045\textheight}%
+  {\fontsize{31}{37}\selectfont\bfseries\color{olNavy}\MakeUppercase{#1}\par}%
+  \vspace{10pt}%
+  {\color{olCrimson}\rule[0.35ex]{2.6cm}{0.6pt}\hspace{8pt}\ol@diamond\hspace{8pt}\rule[0.35ex]{2.6cm}{0.6pt}\par}%
+  \vspace{10pt}%
+  {\Large\itshape\color{olSlate}#2\par}%
+  \vspace*{\stretch{0.618}}%
+  {#5\par}%
+  \vspace*{\stretch{1}}%
+  {\LARGE\color{olNavy}#3\par}%
+  \vspace{8pt}%
+  {\color{olSlate!50}\rule{0.382\linewidth}{0.5pt}\par}%
+  \vspace{8pt}%
+  {\normalsize\color{olSlate}\olTrack{\MakeUppercase{#4}}\par}%
+  \vspace{0.04\textheight}%
+  \ol@goldrules
+  \vspace*{0.012\textheight}%
+  \endgroup\clearpage
+}
+\NewDocumentCommand{\olympfrontmatter}{}{\clearpage\pagenumbering{roman}\pagestyle{olfirst}}
+\NewDocumentCommand{\olympmainmatter}{}{\clearpage\pagenumbering{arabic}\pagestyle{olymp}}
+
+% --- 7I.2 Mục lục
+\newcommand{\ol@frontbanner}[2]{%
+  \par\penalty-300\addvspace{12pt plus 4pt}\noindent
+  \ol@barline{olNavy}{\Large}{#1}{#2}%
+  \par\nopagebreak\vspace{8pt}%
+}
+% [Phase 1.F.3] Kiểu mục lục chỉ áp dụng trong \olymptableofcontents (nhóm cục bộ), không ghi đè \l@section
+% của lớp văn bản ở mức toàn cục: \tableofcontents chuẩn vẫn dùng kiểu của lớp.
+\newcommand*\ol@tocstyle{%
+  \renewcommand*\l@section[2]{%
+    \ifnum\c@tocdepth>\z@
+      \addpenalty\@secpenalty\addvspace{7pt \@plus\p@}%
+      \setlength\@tempdima{1.5em}%
+      \begingroup
+        \parindent\z@ \rightskip\@pnumwidth \parfillskip-\@pnumwidth
+        \leavevmode\bfseries\color{olNavy}\advance\leftskip\@tempdima \hskip-\leftskip
+        ##1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss ##2}\par
+      \endgroup
+    \fi}%
+  % mục con: giữ bố cục của lớp, chỉ đổi màu chữ cho thống nhất với bảng màu
+  \let\ol@lsubsectionorig\l@subsection
+  \renewcommand*\l@subsection[2]{{\color{olSlate}\ol@lsubsectionorig{##1}{##2}}}%
+}
+\NewDocumentCommand{\olymptableofcontents}{}{%
+  \ol@frontbanner{MỤC LỤC}{Contents}%
+  \begingroup\ol@tocstyle\@starttoc{toc}\endgroup}
+
+% --- 7I.3 Bảng quy ước ký hiệu
+%  \begin{olympnotation}
+%    \notationgroup{Hình học}  \notation{(ABC)}{đường tròn ngoại tiếp ...}  ...
+%  \end{olympnotation}
+\RequirePackage{longtable}
+\newcounter{olnotrow}
+\newcommand{\ol@nzebra}{\ifodd\value{olnotrow}\else\cellcolor{olBgZebra}\fi}
+\newcommand{\notation}[2]{\ol@nzebra\ensuremath{#1}&\ol@nzebra #2\stepcounter{olnotrow}\\}
+\newcommand{\notationgroup}[1]{%
+  \multicolumn{2}{@{}l}{\strut\bfseries\small\color{olTeal}#1}\\
+  \noalign{{\color{olTeal!50}\hrule height 0.5pt}}%
+  \setcounter{olnotrow}{0}}
+\newenvironment{olympnotation}{%
+  \ol@frontbanner{BẢNG QUY ƯỚC KÝ HIỆU}{Notation}%
+  \phantomsection\addcontentsline{toc}{section}{\protect\numberline{}Bảng quy ước ký hiệu}%
+  \setcounter{olnotrow}{0}\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{6pt}%
+  \begin{longtable}{@{}>{\centering\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash\small}p{0.64\linewidth}@{}}%
+}{%
+  \end{longtable}%
+}
+
+% --- 7I.4 Danh mục định lý (tự động thu thập từ mọi môi trường amsthm có đánh số)
+\newcommand*\l@olthm{\@dottedtocline{1}{0em}{7.6em}}
+\newcommand{\ol@lotentry}[3]{%
+  \ol@ifstreq{#1}{Nhận xét}{}{\ol@ifstreq{#1}{Khẳng định}{}{%
+    \ol@ifblank{#3}%
+      {\addcontentsline{olt}{olthm}{\protect\numberline{#1~#2}}}%
+      {\addcontentsline{olt}{olthm}{\protect\numberline{#1~#2}#3}}}}%
+}
+% [Phase 1.F] Không còn ghi đè \@begintheorem của amsthm: \ol@lotentry được gọi từ đặc tả tiêu đề
+% (head spec) của các kiểu định lý olcrimson/olteal/olnavy/olslate/oldefn (xem mục 6).
+% [Phase 1.B.7] Tên dài \olymplistoftheorems; \listoftheorems (tên ngắn) xung đột với thmtools nên chỉ được cấp
+% khi shortnames=true và chưa có gói nào định nghĩa nó (nếu có: cảnh báo, dùng tên dài).
+\NewDocumentCommand{\olymplistoftheorems}{}{%
+  \ol@frontbanner{DANH MỤC ĐỊNH LÝ}{List of theorems}%
+  \phantomsection\addcontentsline{toc}{section}{\protect\numberline{}Danh mục định lý}%
+  \@starttoc{olt}}
+\ol@ifshortnames{\ol@shortname\listoftheorems\olymplistoftheorems}{}
+
+% --- 7I.5 Tài liệu tham khảo
+%  \begin{olympbib}
+%    \olympbibitem{khoá}{Tác giả}{Tên sách / bài báo}{Nhà xuất bản, năm}
+%  \end{olympbib}      Trích dẫn trong bài: \cite{khoá}
+\newenvironment{olympbib}{%
+  \renewcommand{\section}[2]{\ol@frontbanner{TÀI LIỆU THAM KHẢO}{References}%
+    \phantomsection\addcontentsline{toc}{section}{\protect\numberline{}\refname}}%
+  % [Phase 1.F] Lớp book/report gọi \chapter*{\bibname}: cùng cách xử lý.
+  \ifdefined\chapter
+    \renewcommand{\chapter}[2]{\ol@frontbanner{TÀI LIỆU THAM KHẢO}{References}%
+      \phantomsection\addcontentsline{toc}{section}{\protect\numberline{}\refname}}%
+  \fi
+  \renewcommand{\@biblabel}[1]{\textcolor{olTeal}{\bfseries[##1]}}%
+  \begin{thebibliography}{99}\small
+}{%
+  \end{thebibliography}%
+}
+\NewDocumentCommand{\olympbibitem}{+m +m +m +m}{\bibitem{#1}\textbf{#2}, \textit{#3}, #4.}
+
+%% --------------------------------------------------------------------------
+%% 7J. [HOÀN THIỆN - PHẦN 2] CHẾ ĐỘ HIỂN THỊ (mode=...) VÀ GIAO DIỆN (theme=...)
+%% --------------------------------------------------------------------------
+% --- 7J.1 mode: ghi đè \olymphint / \olympsol theo chế độ đã chọn
+%   full         : gợi ý và lời giải gom về cuối (\printolympguide)        [mặc định]
+%   hintsonly    : chỉ in phần Gợi ý, ẩn toàn bộ Lời giải
+%   problemsonly : ẩn cả Gợi ý và Lời giải
+%   inline       : in gợi ý và lời giải ngay dưới mỗi bài tập (bản cho giáo viên)
+\newcommand{\ol@hintinline}[4]{%
+  \par\addvspace{2pt}\noindent
+  \begin{tcolorbox}[enhanced,breakable,sharp corners,arc=0pt,outer arc=0pt,frame hidden,
+      colback=olCream,borderline west={1.2pt}{0pt}{olTeal},
+      left=10pt,right=8pt,top=4pt,bottom=4pt,before skip=2pt,after skip=4pt]
+    \small\setlength{\parindent}{0pt}{\bfseries\color{olTeal}Gợi ý.}\ #4
+  \end{tcolorbox}%
+}
+\newcommand{\ol@solinline}[4]{%
+  \par\addvspace{2pt}\resetclaim\setcounter{olfeq}{0}%
+  \begin{chungminh}[Lời giải]#4\end{chungminh}%
+}
+% [Phase 1.D] Bộ đệm = chuỗi expl3. Mỗi phần tử là một lệnh \ol@hintitem/\ol@solitem/... đã "chốt" số bài,
+% khoá, mức, nguồn đề (khai triển ngay), còn nội dung giữ nguyên dạng (\exp_not:n) để in ở cuối.
+\ExplSyntaxOn
+\seq_new:N  \g__olymp_hints_seq
+\seq_new:N  \g__olymp_sols_seq
+\seq_new:N  \g__olymp_inline_seq
+\prop_new:N \g__olymp_hassol_prop      % khoá bài tập -> 1, nếu bài đó có lời giải (cho nút "Xem Lời giải")
+\bool_new:N \g__olymp_cur_hashint_bool % bài tập hiện tại có gợi ý / lời giải?
+\bool_new:N \g__olymp_cur_hassol_bool
+
+\newcommand \ol@resetexflags
+  { \bool_gset_false:N \g__olymp_cur_hashint_bool \bool_gset_false:N \g__olymp_cur_hassol_bool }
+\newcommand \ol@ifhashint[2]   { \bool_if:NTF \g__olymp_cur_hashint_bool {#1} {#2} }
+\newcommand \ol@ifhassolcur[2] { \bool_if:NTF \g__olymp_cur_hassol_bool {#1} {#2} }
+\newcommand \ol@ifhassol[3]    { \prop_if_in:NnTF \g__olymp_hassol_prop {#1} {#2} {#3} }
+\newcommand \ol@ifhintsempty[2] { \seq_if_empty:NTF \g__olymp_hints_seq {#1} {#2} }
+\newcommand \ol@ifsolsempty[2]  { \seq_if_empty:NTF \g__olymp_sols_seq  {#1} {#2} }
+\newcommand \ol@usehints { \seq_use:Nn \g__olymp_hints_seq { } }
+\newcommand \ol@usesols  { \seq_use:Nn \g__olymp_sols_seq  { } }
+
+\NewDocumentCommand \olymphint { +m }
+  {
+    \bool_if:NT \l__olymp_showhint_bool
+      {
+        \bool_if:NTF \l__olymp_inline_bool
+          {
+            \seq_gput_right:Nx \g__olymp_inline_seq
+              { \exp_not:N \ol@hintinline { \theolex } { \ol@exlevel } { \exp_not:V \ol@exsrc } { \exp_not:n {#1} } }
+          }
+          {
+            \bool_gset_true:N \g__olymp_cur_hashint_bool
+            \seq_gput_right:Nx \g__olymp_hints_seq
+              { \exp_not:N \ol@hintitem { \theolex } { \ol@exkey } { \ol@exlevel } { \exp_not:V \ol@exsrc } { \exp_not:n {#1} } }
+          }
+      }
+  }
+\NewDocumentCommand \olympsol { +m }
+  {
+    \bool_if:NT \l__olymp_showsol_bool
+      {
+        \bool_if:NTF \l__olymp_inline_bool
+          {
+            \seq_gput_right:Nx \g__olymp_inline_seq
+              { \exp_not:N \ol@solinline { \theolex } { \ol@exlevel } { \exp_not:V \ol@exsrc } { \exp_not:n {#1} } }
+          }
+          {
+            \bool_gset_true:N \g__olymp_cur_hassol_bool
+            \exp_args:NNx \prop_gput:Nnn \g__olymp_hassol_prop { \ol@exkey } { 1 }
+            \seq_gput_right:Nx \g__olymp_sols_seq
+              {
+                \exp_not:N \ol@solitem { \theolex } { \ol@exkey } { \ol@exlevel }
+                { \exp_not:V \ol@exsrc } { \arabic{section} } { \exp_not:n {#1} }
+              }
+          }
+      }
+  }
+\newcommand \ol@clearinline { \seq_gclear:N \g__olymp_inline_seq }
+\newcommand \ol@printinline
+  {
+    \seq_set_eq:NN \l_tmpa_seq \g__olymp_inline_seq
+    \seq_gclear:N \g__olymp_inline_seq
+    \seq_use:Nn \l_tmpa_seq { }
+  }
+\ExplSyntaxOff
+\AddToHook{env/olympex/begin}{\ol@clearinline}
+\AddToHook{env/olympex/after}{\ol@printinline}
+
+% --- 7J.2 Bảng tra cứu nhanh (dùng trong phụ lục Quick Reference)
+%  \begin{olympquickref}  \notationgroup{nhóm}
+%     \qz\verb+lệnh+&\qz mô tả\qend\\
+%  \end{olympquickref}
+\newcommand{\qz}{\ol@nzebra}
+\newcommand{\qend}{\stepcounter{olnotrow}}
+\newenvironment{olympquickref}{%
+  \setcounter{olnotrow}{0}\renewcommand{\arraystretch}{1.4}\setlength{\tabcolsep}{6pt}%
+  \begin{longtable}{@{}>{\raggedright\arraybackslash\footnotesize}p{0.49\linewidth}%
+      >{\raggedright\arraybackslash\small}p{0.45\linewidth}@{}}%
+}{%
+  \end{longtable}%
+}
+
+% (Phase 2.A.1) Bảng màu theo theme nay được định nghĩa một lần ở mục 2 (\ol@definepalette).
+
+% --- 7J.4 classicbw: chỉ còn vài style TikZ riêng (hộp, banner, lời giải... dùng chung định nghĩa ở trên qua màu ngữ nghĩa)
+\ol@ifbw{%
+  \tikzset{
+    olymppolygon/.style={fill=none},
+    olymp brick/.style={draw=olNavy,fill=none,line width=0.9pt,rounded corners=1.4pt},
+    gvertex A/.style={gvertex},
+    gvertex B/.style={gvertex,fill=olNavy,text=white},
+  }
+}{}
+
+%% --------------------------------------------------------------------------
+%% 8. SIÊU LIÊN KẾT (nạp cuối cùng)
+%% --------------------------------------------------------------------------
+\ol@loadgeo   % [plan-002] vnolympiad-geo (fastgeo) khi geo=fastgeo|auto; hyperref vẫn nạp SAU CÙNG
+\ol@ifbw{%
+  \RequirePackage[unicode,hidelinks,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}%
+}{%
+  \RequirePackage[unicode,colorlinks=true,linkcolor=olNavy,citecolor=olCrimson,%
+    urlcolor=olTeal,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}%
+}
+
+\endinput

@@ -1,0 +1,222 @@
+%% igm-furniture.sty -- six page styles, running heads, folio tab, index side furniture.
+%% Everything is drawn in shipout/background with coordinates from the trim corner.
+%% No measurements here. This module knows nothing about chapters: it only reads marks.
+\ProvidesExplPackage{igm-furniture}{2026-11-28}{0.2-m2a}{Page furniture}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-draw}
+\RequirePackage{igm-layout}
+
+%% ================================================================ marks (public interface)
+%% 2e-right : section title, via \markright; read with \LastMark = last one on the page,
+%%            carried over to later pages that have no section of their own.
+\NewMarkClass { igm-chapter }   %% {number}{title}
+\NewMarkClass { igm-topic }     %% topic number 1..9
+
+%% \IgmMarkChapter{number}{title}: call after the page break that opens the chapter.
+\NewDocumentCommand \IgmMarkChapter { m m }
+  { \tl_gset:Nn \g_igm_chapter_number_tl {#1}
+    \tl_gset:Nn \g_igm_chapter_title_tl {#2}
+    \InsertMark { igm-chapter } { {#1} {#2} } }
+%% \IgmMarkSection{title}
+\NewDocumentCommand \IgmMarkSection { m } { \markright {#1} }
+%% \IgmSetPageTopic{n}: call after \clearpage. Sets the accent for content (globally) and,
+%% through a mark, for the furniture of the pages that follow.
+\NewDocumentCommand \IgmSetPageTopic { m }
+  { \xglobal \colorlet { igmTopic } { igmTopicT #1 }
+    \InsertMark { igm-topic } {#1} }
+
+%% ================================================================ helpers
+\tl_new:N \l__igm_style_tl
+\tl_set:Nn \l__igm_style_tl { none }
+\tl_new:N \l__igm_accent_tl
+
+%% #1 x, #2 y (from the trim top), #3 pgftext alignment keys, #4 content; baseline anchored
+%% (\dimexpr rejects a unary minus in front of a parenthesis, hence the explicit zero)
+\cs_new_protected:Npn \__igm_text:nnnn #1#2#3#4
+  { \__igm_text_at:eenn { \dim_eval:n {#1} } { \dim_eval:n { \c_zero_dim - ( #2 ) } } {#3} {#4} }
+%% 'at' must come first: a later 'rotate' would otherwise rotate the position as well
+\cs_new_protected:Npn \__igm_text_at:nnnn #1#2#3#4
+  { \pgftext [ at = { \pgfpoint {#1} {#2} } , base , #3 ] {#4} }
+\cs_generate_variant:Nn \__igm_text_at:nnnn { eenn }
+
+%% accent of the current page: topic colour in the body, neutral grey in front and back matter
+\cs_new_protected:Npn \__igm_page_accent:
+  {
+    \tl_set:Nn \l__igm_accent_tl { igmNeutral }
+    \bool_lazy_and:nnT
+      { ! \str_if_eq_p:Vn \l__igm_style_tl { index } }
+      { ! \str_if_eq_p:Vn \l__igm_style_tl { toc } }
+      {
+        \legacy_if:nT { @mainmatter }
+          {
+            \tl_set:Nx \l_tmpa_tl { \LastMark { igm-topic } }
+            \tl_if_empty:NTF \l_tmpa_tl
+              { \tl_set:Nn \l__igm_accent_tl { igmTopic } }
+              { \tl_set:Nx \l__igm_accent_tl { igmTopicT \l_tmpa_tl } }
+          }
+      }
+  }
+%% a head or folio in a given type role, in the page accent or in the role's own colour
+\cs_new_protected:Npn \__igm_styled:nnn #1#2#3 { \IgmFont {#1} \color {#2} #3 }
+
+%% ================================================================ CMP-08 / 08R folio tab
+\cs_new_protected:Npn \__igm_tab:
+  {
+    \IgmShape
+      { x0 = { \IgmIfRecto { \IgmDim { tab/recto-x0 } } { \IgmDim { tab/verso-x0 } } } ,
+        x1 = { \IgmIfRecto { \IgmDim { tab/recto-x1 } } { \IgmDim { tab/verso-x1 } } } ,
+        y0 = { \IgmDim { tab/top } } ,
+        y1 = { \IgmDim { page/trim-h } + \IgmDim { page/bleed } } ,
+        fill = \l__igm_accent_tl }
+    \__igm_text:nnnn
+      { \IgmIfRecto { \IgmDim { tab/recto-centre } } { \IgmDim { tab/verso-centre } } }
+      { \IgmDim { tab/folio-base } } { }
+      { \__igm_styled:nnn { folio } { \IgmRoleColour { folio } } { \thepage } }
+  }
+
+%% ================================================================ CMP-07 / 07R running heads
+\cs_new_protected:Npn \__igm_head_rule:
+  {
+    \IgmDotLine
+      { \IgmFrameLeft + \IgmDim { str/head-x0 } } { \IgmDim { head/rule-y } }
+      { \IgmFrameLeft + \IgmDim { str/head-x1 } } { \IgmDim { head/rule-y } }
+      { \IgmDim { str/head-w } } { \l__igm_accent_tl }
+  }
+%% verso of the body: chapter number at L+1, title in capitals at L+21
+\tl_new:N \l__igm_chapter_tl
+\cs_new_protected:Npn \__igm_head_chapter:nn #1#2
+  {
+    \__igm_text:nnnn { \IgmFrameLeft + \IgmDim { head/num-x } } { \IgmDim { head/base } } { left }
+      { \__igm_styled:nnn { rh-v } { \l__igm_accent_tl } {#1} }
+    \__igm_text:nnnn { \IgmFrameLeft + \IgmDim { head/title-x } } { \IgmDim { head/base } } { left }
+      { \__igm_styled:nnn { rh-v } { \l__igm_accent_tl } { \MakeUppercase {#2} } }
+  }
+\cs_new_protected:Npn \__igm_head_main:
+  {
+    \__igm_head_rule:
+    \IgmIfRecto
+      {
+        %% last section that starts on the page, else the one carried over
+        \__igm_text:nnnn { \IgmFrameLeft + \IgmDim { text/width } } { \IgmDim { head/base } } { right }
+          { \__igm_styled:nnn { rh-r } { \l__igm_accent_tl } { \LastMark { 2e-right } } }
+      }
+      {
+        \tl_set:Nx \l__igm_chapter_tl { \LastMark { igm-chapter } }
+        \tl_if_empty:NF \l__igm_chapter_tl
+          { \exp_after:wN \__igm_head_chapter:nn \l__igm_chapter_tl }
+      }
+  }
+%% contents continuation pages (ADR-12; the recto form was not observed)
+\cs_new_protected:Npn \__igm_head_toc:
+  {
+    \__igm_head_rule:
+    \IgmIfRecto
+      { \__igm_text:nnnn { \IgmFrameLeft + \IgmDim { text/width } } { \IgmDim { head/base } } { right }
+          { \__igm_styled:nnn { runhead } { \IgmRoleColour { runhead } }
+              { \MakeUppercase { \c_igm_string_contents_tl } } } }
+      { \__igm_text:nnnn { \IgmFrameLeft + \IgmDim { head/num-x } } { \IgmDim { head/base } } { left }
+          { \__igm_styled:nnn { runhead } { \IgmRoleColour { runhead } }
+              { \MakeUppercase { \c_igm_string_contents_tl } } } }
+  }
+
+%% ================================================================ CMP-30, 31, 32 index side furniture
+%% private variable: the shadow command uses the scratch variables itself
+\tl_new:N \l__igm_block_tl
+\cs_new_protected:Npn \__igm_side_block:nnnn #1#2#3#4  %% preset, x0, x1, chamfer corner
+  {
+    \tl_set:Nn \l__igm_block_tl
+      { x0 = {#2} , x1 = {#3} , y0 = { \IgmDim { side/y0 } } , y1 = { \IgmDim { side/y1 } } ,
+        corner = #4 , cx = { \IgmDim { shp/chamfer-small } } , cy = { \IgmDim { shp/chamfer-small } } }
+    \exp_args:NnV \IgmShadow {#1} \l__igm_block_tl
+    \tl_put_right:Nn \l__igm_block_tl { , fill = igmNeutral }
+    \exp_args:NV \IgmShape \l__igm_block_tl
+  }
+\cs_new_protected:Npn \__igm_side_rule:n #1
+  {
+    \IgmDotLine {#1} { \IgmDim { siderule/top } } {#1} { \IgmDim { siderule/bottom } }
+      { \IgmDim { str/idx-w } } { igmNeutral }
+  }
+\cs_new_protected:Npn \__igm_side:
+  {
+    \IgmIfRecto
+      {
+        \__igm_side_block:nnnn { idx-recto } { \IgmDim { side/recto-x0 } } { \IgmDim { side/recto-x1 } } { tl }
+        \__igm_side_rule:n { \IgmDim { siderule/recto-x } }
+        %% reads top to bottom
+        \__igm_text:nnnn { \IgmDim { sidelabel/recto-x } } { \IgmDim { sidelabel/recto-y } }
+          { left , rotate = -90 }
+          { \__igm_styled:nnn { idx-side } { \IgmRoleColour { idx-side } } { \c_igm_string_index_tl } }
+      }
+      {
+        \__igm_side_block:nnnn { idx-verso } { \IgmDim { side/verso-x0 } } { \IgmDim { side/visible-w } } { tr }
+        \__igm_side_rule:n { \IgmDim { siderule/verso-x } }
+        %% reads bottom to top
+        \__igm_text:nnnn { \IgmDim { sidelabel/verso-x } } { \IgmDim { sidelabel/verso-y } }
+          { left , rotate = 90 }
+          { \__igm_styled:nnn { idx-side } { \IgmRoleColour { idx-side } } { \c_igm_string_index_tl } }
+      }
+  }
+
+%% ================================================================ dispatch
+%% LaTeX builds the page box (where \thispagestyle applies) and closes that group BEFORE it
+%% runs the shipout hooks, so a local variable would already be gone. Each page style
+%% therefore stamps its name from inside the page head, globally, while the box is built.
+\tl_new:N \g__igm_shipstyle_tl
+\tl_gset:Nn \g__igm_shipstyle_tl { none }
+\cs_new_protected:Npn \__igm_stamp:n #1 { \tl_gset:Nn \g__igm_shipstyle_tl {#1} }
+\cs_new_protected:Npn \__igm_furniture:
+  {
+    \tl_set_eq:NN \l__igm_style_tl \g__igm_shipstyle_tl
+    \tl_gset:Nn \g__igm_shipstyle_tl { none }
+    \str_case:VnF \l__igm_style_tl
+      { { none } { } { empty } { } }
+      {
+        \__igm_page_accent:
+        \IgmPageOverlay
+          {
+            \str_case:Vn \l__igm_style_tl
+              {
+                { topic }    { \__igm_tab: }
+                { chapopen } { \__igm_tab: }               %% the margin rule is added by M2-B
+                { main }     { \__igm_head_main: \__igm_tab: }
+                { index }    { \__igm_side: \__igm_tab: }
+                { toc }      { \__igm_head_toc: \__igm_tab: }
+              }
+          }
+      }
+  }
+\AddToHook { shipout/background } [ igm/furniture ] { \__igm_furniture: }
+
+%% ================================================================ the six page styles (ADR-12)
+\cs_new_protected:Npn \__igm_define_style:nn #1#2
+  {
+    \cs_new_protected:cpn { ps@ #1 }
+      {
+        \cs_set_protected:cpn { @oddhead }  { \__igm_stamp:n {#2} }
+        \cs_set_protected:cpn { @evenhead } { \__igm_stamp:n {#2} }
+        \cs_set_eq:cN { @oddfoot } \prg_do_nothing:  \cs_set_eq:cN { @evenfoot } \prg_do_nothing:
+        \cs_set_eq:cN { @mkboth } \use_none:nn
+        \cs_set_eq:NN \chaptermark \use_none:n
+        \cs_set_protected:Npn \sectionmark ####1 { \IgmMarkSection {####1} }
+      }
+  }
+\__igm_define_style:nn { igmempty }    { empty }
+\__igm_define_style:nn { igmtopic }    { topic }
+\__igm_define_style:nn { igmchapopen } { chapopen }
+\__igm_define_style:nn { igmmain }     { main }
+\__igm_define_style:nn { igmindex }    { index }
+\__igm_define_style:nn { igmtoc }      { toc }
+%% LaTeX's own names map onto ours: chapter openers keep the folio (HR-13).
+\cs_set_eq:cc { ps@empty } { ps@igmempty }
+\cs_set_eq:cc { ps@plain } { ps@igmchapopen }
+\pagestyle { igmmain }
+
+%% ================================================================ blank pages (P8: no text)
+\cs_new_protected:Npn \__igm_blank_page:
+  { \thispagestyle { igmempty } \null \newpage }
+%% to the next recto (odd page)
+\RenewDocumentCommand \cleardoublepage { }
+  { \clearpage \int_if_odd:nF { \c@page } { \__igm_blank_page: } }
+%% to the next verso (even page): where a topic spread starts (HR-01)
+\NewDocumentCommand \IgmClearToVerso { }
+  { \clearpage \int_if_odd:nT { \c@page } { \__igm_blank_page: } }

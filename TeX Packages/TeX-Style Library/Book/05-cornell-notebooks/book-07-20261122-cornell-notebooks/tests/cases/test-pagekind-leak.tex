@@ -1,0 +1,83 @@
+\documentclass{article}
+\usepackage[total-chapters=2]{cornellnote}
+\makeatletter
+\newcommand\AssertValue[2]{%
+  \edef\actual{#1}\edef\expected{#2}%
+  \SameText{\actual}{\expected}{}{
+    \PackageError{cornellnote-test}{Page \thepage: expected \expected, got \actual}{}%
+  }}
+\newcommand\CheckBackground[1]{%
+  \AssertValue{#1}{\ifcase\value{page}%
+    \or index\or divider\or notes\or notes\or cheat\or quick\or key\or notes\else extra\fi}}
+\ExplSyntaxOn
+\cs_new_eq:NN \SameText \str_if_eq:eeTF
+\cs_new:Npn \BackgroundKind
+  {
+    \bool_if:NTF \g__cornell_showframe_bool
+      { \g__cornell_pagekind_str }
+      {
+        \str_if_eq:VnTF \g__cornell_pagekind_str { notes }
+          { divider }
+          { \g__cornell_pagekind_str }
+      }
+  }
+\cs_new:Npn \LessonText { \g__cornell_lesson_tl }
+\cs_new:Npn \ActiveChapter { \int_use:N \g__cornell_active_chapter_int }
+\cs_new_protected:Npn \CheckCheatSheetKeys
+  {
+    \AssertValue { \int_use:N \l__cornell_cs_cols_int } { 3 }
+    \AssertValue { \l__cornell_cs_title_tl } { Tra~cứu,~Bước~2 }
+    \AssertValue { \l__cornell_cs_chapter_tag_tl } { Chương~cuối }
+    \AssertValue { \bool_if:NTF \l__cornell_cs_rule_bool {true}{false} } { false }
+    \AssertValue { \int_use:N \l__cornell_cs_priority_int } { 2 }
+    \AssertValue { \l__cornell_cs_card_tl } { B2 }
+    \AssertValue { \l__cornell_cs_scan_tl } { 4~phút }
+  }
+\ExplSyntaxOff
+\newcount\checkedPages
+\let\originalBackground\cn@background
+\def\cn@background{%
+  \global\advance\checkedPages by 1\relax
+  \CheckBackground{\BackgroundKind}%
+  \ifnum\value{page}=3 \AssertValue{\LessonText}{Bai mot}\fi
+  \ifnum\value{page}=4 \AssertValue{\LessonText}{Bai hai}\fi
+  \ifnum\value{page}=7
+    \AssertValue{\cn@tabcount}{3}%
+    \AssertValue{\cn@tabactive}{3}%
+    \AssertValue{\ActiveChapter}{2}%
+    \AssertValue{\cn@tablabelfor{2}}{CH.\two@digits{2}\ -\ Cuoi}%
+  \fi
+  \ifnum\value{page}=8
+    \AssertValue{\cn@tabcount}{2}%
+    \AssertValue{\ActiveChapter}{2}%
+  \fi
+  \originalBackground}
+\AddToHook{enddocument/afterlastpage}{\AssertValue{\the\checkedPages}{8}}
+\makeatother
+\providecommand\QuickCols{1}
+\providecommand\KeyCols{1}
+\begin{document}
+\CornellIndexPage{Mục lục}{Kiểm thử chuyển trang}
+\begin{CornellIndexTable}
+  \IndexRow{02}{Chương cuối}{2}
+\end{CornellIndexTable}
+\CornellChapterDivider{number=2, short-title=Cuoi, title={Chương cuối}}
+\CornellHeader{Toán}{Bai mot}
+Ghi chép thứ nhất.
+\CornellHeader{Toán}{Bai hai}
+Ghi chép thứ hai.
+\begin{CornellCheatSheet}[
+  cols=3, title={Tra cứu, Bước 2}, chapter-tag={Chương cuối},
+  rule=false, priority=2, card=B2, scan={4 phút}
+]
+  \CheckCheatSheetKeys
+  Công thức cuối trang.
+\end{CornellCheatSheet}
+\edef\StartQuickCheck{\noexpand\begin{CornellQuickCheck}[cols=\QuickCols]}%
+\StartQuickCheck
+  \QCChoice{Chọn số nguyên.}{$1$}{$0,5$}{$0,1$}{$0,2$}[A]
+\end{CornellQuickCheck}
+\edef\PrintKey{\noexpand\CornellPrintAnswerKey[cols=\KeyCols]}%
+\PrintKey
+Ghi chép sau phụ lục.
+\end{document}

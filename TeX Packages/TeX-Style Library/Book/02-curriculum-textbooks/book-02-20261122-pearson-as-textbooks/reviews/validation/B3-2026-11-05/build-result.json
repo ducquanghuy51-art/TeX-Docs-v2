@@ -1,0 +1,102 @@
+{
+  "components": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "components.aux": "8edc25b38490f92cb859e12f0f8fb7cacb3d198939c3bf2ad4c529500fcf9f67"
+        },
+        "rerun_requested": false,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "components.aux": "8edc25b38490f92cb859e12f0f8fb7cacb3d198939c3bf2ad4c529500fcf9f67"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands"
+    ]
+  },
+  "pagination": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "pagination.aux": "8c2102e47b6421acdfcfa542b51056777cf58c645b064a26195c6e01a9b397a1"
+        },
+        "rerun_requested": false,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "pagination.aux": "8c2102e47b6421acdfcfa542b51056777cf58c645b064a26195c6e01a9b397a1"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands"
+    ]
+  },
+  "typography": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "typography.aux": "c6096de38e93aff22039a503015b069086266aaec51a51a811e59fcf26709c0a"
+        },
+        "rerun_requested": false,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "typography.aux": "c6096de38e93aff22039a503015b069086266aaec51a51a811e59fcf26709c0a"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands"
+    ]
+  },
+  "input_sha256": {
+    "pearson-cp1.sty": "756d954ce798e9adac43990129335a49bee91e709b5ee3ca8cadc42868792c00",
+    "pearson-cp1.cls": "ff4eb0dd0522956c32ca46609c83035cf40ac29bd77a2065925c71e2d5954b4f",
+    "sample.tex": "32b7eef5e0bae80870d62804a6b073707537e7212f2e1f818a227ab94f5c3cdb",
+    "sample.pdf": "6fef45763a00715281cf32e9d77c4f6cad7275acbe1d75ed8f2c1b27b7efe87c",
+    "modules/cp-badges.sty": "c93d3b2c6d17a41c42e69e9a9a43f528f2fc4c4221b771420f3b68a9a5cdd0bc",
+    "modules/cp-boxes.sty": "d88e0d125a3c4376fbc5cfdd6c4735747f789c9611cda94843ad9a83c9d62a9e",
+    "modules/cp-chapter.sty": "f02abdb05bc8b0fc85ddb41dec4f5315b591e3384646e6d15a9c40cf7b8b1344",
+    "modules/cp-core.sty": "e6898c0c78c800f543fecd422310520832f74a3da9dd3e6af87161ef95f890a4",
+    "modules/cp-example.sty": "a4079ee4dfc87a21d84ce9dcdda41603ce3f9dd158de5616c250401a3924151b",
+    "modules/cp-exercise.sty": "b2ac9c33254918f378367e3cd47819ba746b34a7160183a82e88a1e2cc64f52b",
+    "modules/cp-pagestyle.sty": "c983c6c27e445e66a052f7bd3c6bea52804a71bc49e237422a71da5a834ca282",
+    "modules/cp-review.sty": "262ee6f926a3685406d2d8bf516108b04608ed6e6fdf91befabb4d3d5192e273",
+    "tests/visual/components.tex": "d83f540e38b8bf03571ed1a24ab48a7df9a25e0896f40d2493be17170d355bc0",
+    "tests/visual/fixtures/sample-body.tex": "450747b37a61f0a96cd7cfe6d541e3cb04ce1adf39b2fa10903118c7444aaa99",
+    "tests/visual/fixtures/shared-content.tex": "e502844005fb3ad73e70bde9615dd629270d86453b4f6645f3c0c88f84d24a92",
+    "tests/visual/pagination.tex": "726f4f6a679f4189ff506646b91c814facb27a0168f74c21add5e4623f248130",
+    "tests/visual/typography.tex": "a485bdbf90ea9480f4eb032e508f5ce4a49056da771681754684458722aca390"
+  }
+}

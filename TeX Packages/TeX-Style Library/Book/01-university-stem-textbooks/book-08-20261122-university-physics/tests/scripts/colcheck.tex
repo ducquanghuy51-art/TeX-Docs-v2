@@ -1,0 +1,12 @@
+% Đo số ký tự/dòng của cột chính, cột lề, lưới 3 cột (plan-002, Step 2.3).
+% Build: (cd src && xelatex -jobname=colcheck_xe ../tools/colcheck.tex) ; python -I tools/colcheck.py src/colcheck_xe.pdf
+\documentclass[10pt,twoside]{article}
+\usepackage{pearson_physics_tokens}
+\setlength{\parindent}{0pt}
+\newcommand{\Filler}{Physics is an experimental science. Physicists observe the phenomena of nature and try to find patterns that relate these phenomena to one another. These patterns are called physical theories or, when they are very well established and of broad use, physical laws or principles. The development of physical theory requires creativity at every stage. }
+\begin{document}
+\PTSetSize{\PTBase}{13.5pt}\PTFontSerif
+% page 1 (odd): main column then 3-col block
+\PGRow{\Filler\Filler\Filler}{\PTSetSize{\PTSizeCaption}{10.6pt}\PTFontSans\Filler\Filler}
+\PGThreeCol{\Filler\Filler}{\Filler\Filler}{\Filler\Filler}
+\end{document}

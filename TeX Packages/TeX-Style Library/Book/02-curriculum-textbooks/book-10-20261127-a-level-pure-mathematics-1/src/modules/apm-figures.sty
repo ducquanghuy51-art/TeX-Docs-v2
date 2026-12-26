@@ -1,0 +1,37 @@
+% apm-figures.sty -- hình vẽ TikZ, ký hiệu vuông góc, stub caption (M4).
+% Không bố cục trang.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apm-figures}[2026/11/27 v0.2 APM figures (M4)]
+
+\apm@require{STRtwelveline} \apm@require{STRtwelveangle}
+\apm@require{STRtwelveanglerule} \apm@require{TYPfig}
+\apm@require{COL01} \apm@require{COL04}
+
+% CMP-18 / STR-12: nét COL-01 1,0; không tô; nhãn TYP-FIG 8 bp.
+% Đơn vị toạ độ mặc định = 1 bp. Trong nhãn chữ, dấu trừ là gạch en có dấu cách
+% (viết "6x -- 7" ở chế độ chữ, biến đặt trong \textit).
+\tikzset{
+  apm/figure/.style={x=1bp, y=1bp, line width=\apmSTRtwelveline,
+    draw=COL01, line join=miter,
+    every node/.append style={font=\apmTYPfig, text=COL04,
+      inner sep=\apmFIGlabelsep, outer sep=0bp}},
+  apm/rightangle/.style={draw=COL04, line width=\apmSTRtwelveanglerule},
+}
+\newenvironment{apmfigure}[1][]
+  {\begin{tikzpicture}[apm/figure, #1]}
+  {\end{tikzpicture}}
+
+% \apmrightangle[góc quay]{(x,y)}: ký hiệu vuông góc 5,5 x 5,5 tại đỉnh (x,y).
+% Góc quay 0: hai cạnh góc vuông đi sang phải và lên trên.
+\newcommand\apmrightangle[2][0]{%
+  \begin{scope}[shift={#2}, rotate=#1]
+    \draw[apm/rightangle] (\apmSTRtwelveangle,0bp)
+      -- (\apmSTRtwelveangle,\apmSTRtwelveangle)
+      -- (0bp,\apmSTRtwelveangle);
+  \end{scope}}
+
+% WL-26: mẫu không có caption. \apmcaption không in gì, chỉ cảnh báo.
+\newcommand\apmcaption[2][]{%
+  \apm@warn{W08}{Figure captions are not part of this design (WL-26);
+    \string\apmcaption\space ignored}}
+\endinput

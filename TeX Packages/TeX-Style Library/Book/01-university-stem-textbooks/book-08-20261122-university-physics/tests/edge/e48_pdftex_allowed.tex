@@ -1,0 +1,21 @@
+% BUG-31: with the option an ASCII document still builds with pdfLaTeX, every component included.
+\documentclass{article}
+\usepackage[allowpdftex]{pearson_physics_pages}
+\begin{document}
+\begin{PTBriefContents}[\TOCFront{Preface}{xiii}]\PTBriefPart{Mechanics}\PTBriefChapter{1}{Units}{1}\end{PTBriefContents}
+\begin{DetailedContents}{vi}\TOCPart{MECHANICS}\TOCChapter{1}{Units and Vectors}{1}\TOCSection{1.1}{Nature}{2}\end{DetailedContents}
+\ChapterOpenerKit[Units and Vectors]{1}{none}{\lettrine{P}{hysics} is an experimental science.}{A question?}{\item one goal}
+\clearpage\SectionHead{1.1}{The Nature of Physics}\PTSubsection{Models}
+\PGRow{Main column text with $a=b$.}{\FigIn{figures/fig_1_12.tikz}\par\PTFigCaption{}{Two sums.}\label{f:a}}
+\CautionBox{Heading}{Body.}
+\StrategyBox{}{Topic}{a}{b}{c}{d}\StrategyBox[2]{}{Wide topic}{a}{b}{c}{d}
+\WorkedExample{}{A case}{Prompt.}{Set up.}{\cancelunit{km} done.}{Check.}
+\TestYourUnderstanding{1.1}{Which one?}
+\begin{AcademicZebraTable}[Name]{A}{B}\ZebraRow{a}{b}\ZebraTableNote{Note: text.}\end{AcademicZebraTable}
+\PGRow{x}{\FrontiersSidebar{Frontiers}{Subrahmanyan Chandrasekhar}{University}{none}{Body.}}
+\input{figures/fig_1_2.tikz}\input{figures/fig_1_8.tikz}\par\input{figures/fig_1_13.tikz}
+\begin{ChapterSummary}{1}\SummaryRow{Theory.}{\PTEquation{a=b}{1.1}\SummaryFig{figures/fig_sum_2_components.tikz}}\end{ChapterSummary}
+\KeyTermsBlock{term, 1\par term two, 2}{\PTOpeningAnswer{Answer}{Text.}\PTAnswerHead{More}Text.}
+\ProblemsTitle{PROBLEMS}\begin{ProblemsGrid}[\ProblemSectionSpan{Exercises}]\ProblemSection{Group}\ProblemItem{}{One.}\end{ProblemsGrid}
+R[fig=\ref{f:a}]
+\end{document}

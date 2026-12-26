@@ -1,0 +1,15 @@
+%% BUG-01: body text after every block
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\begin{quickcheck}\exercise a\end{quickcheck}
+AFTERQUICK.
+\begin{exerciseset}\exercise b\end{exerciseset}
+AFTERSETX.
+\begin{quickcheckanswers}\qcanswer{1}{x}\end{quickcheckanswers}
+AFTERANSWERS.
+\begin{chapterreview}\exercise c\end{chapterreview}
+AFTERREVIEW.
+\begin{makingconnections}\exercise d\end{makingconnections}
+AFTERMC.
+\end{document}

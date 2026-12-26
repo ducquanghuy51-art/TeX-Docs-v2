@@ -1,0 +1,132 @@
+# VNTHPTBOOK 3.1 — PDF dễ tiếp cận hơn, lõi mô-đun
+
+Giữ các chức năng 3.0; bổ sung bản đọc tuyến tính, văn bản thay thế và mô tả hình; thay các lớp định nghĩa ghi đè bằng một tập mô-đun có thứ tự tải rõ ràng.
+
+## Chạy ngay
+
+Chọn **XeLaTeX**, biên dịch ít nhất ba lượt:
+
+- `main.tex`: demo đầy đủ, giữ phiếu trả lời và trang tự đánh giá.
+- `print.tex`: bản in hai mặt, lề gáy và trang mở đầu bên phải.
+- `reading.tex`: bản đọc tuyến tính, phương án A–D xếp dọc, đáp án dạng chữ, lời giải một cột. Wrapper này chủ động bỏ các phiếu viết tay; `main.pdf` vẫn có đầy đủ.
+- `reading-a4.tex`, `reading-keyonly.tex`: biến thể đọc trên A4 và chỉ đáp án.
+- `accessibility-test.tex`: kiểm chứng Unicode, công thức có văn bản thay thế, hình có mô tả và thứ tự đọc.
+- `design-test.tex`: đổi giao diện bằng cấu hình tập trung, không vá thân renderer.
+- `data-proof-a.tex`, `data-proof-b.tex`: cùng nội dung dưới hai thiết kế, xuất cùng dữ liệu ngữ nghĩa.
+
+`GUIDE-v3.0.md` giữ hướng dẫn đầy đủ về bìa thích ứng, nhiều tác giả/nhiều tập, bìa trải, màn hình/in và các thông số lề vật lý.
+
+## Cài đặt và nguồn duy nhất
+
+Có hai cách dùng:
+
+1. **Bản mô-đun:** đặt `vnthptbook.sty` và tất cả `vnthptbook-*.code.tex` cùng thư mục tài liệu. Đây là nguồn chính để bảo trì.
+2. **Bản độc lập:** chép `standalone/vnthptbook.sty` cạnh tài liệu. Chỉ cần một tệp gói như cách cũ. Bản này được tạo tự động bằng `python build-standalone.py`, không sửa tay.
+
+Hai cách dùng có cùng API và được kiểm tra bằng cùng một fixture. Không trộn bản `.sty` của phiên bản này với mô-đun phiên bản khác.
+
+| Mô-đun | Trách nhiệm |
+|---|---|
+| `options` | Chế độ, khổ giấy, chính sách một/hai mặt, màn hình/in |
+| `foundation` | Phụ thuộc, font, hình học trang, các công cụ chung |
+| `data` | Mã đề, siêu dữ liệu, số câu, đáp án, ma trận, cache và ghi tệp dữ liệu |
+| `questions` | Môi trường câu hỏi, cách bố trí phương án và ô trả lời |
+| `solutions` | Bảng đáp án, luồng lời giải một/hai cột |
+| `support` | Hộp hỗ trợ, ma trận hiển thị, phiếu trả lời, tự đánh giá |
+| `editorial` | Điều hướng, mục lục, bìa và trang đầu sách |
+| `config` | Các khóa thiết kế và vai trò chữ/nét/màu tập trung |
+| `accessibility` | Chính sách đọc tuyến tính, ngôn ngữ PDF, văn bản thay thế, mô tả hình |
+
+Không còn `patchcmd`, `pretocmd` hoặc `apptocmd` trong mã thực thi của gói. Các điểm mở rộng nội bộ đã được viết trực tiếp vào định nghĩa hiệu lực duy nhất. Các nhánh chính sách in/màn hình là lựa chọn cấu hình, không phải các lớp vá thân hàm.
+
+## Cấu hình tập trung
+
+```tex
+\usepackage[output=screen,paper=19x27,accessibility=standard]{vnthptbook}
+\vnthptsetup{
+  theme=ocean,
+  density=balanced,
+  title-size=24, title-leading=29,
+  section-size=13, section-leading=17,
+  label-size=11, label-leading=14,
+  meta-size=9, meta-leading=12,
+  choice-columns=auto,
+  solution-columns=2,
+  column-gap=2.2em,
+  short-solution-lines=8,
+  omr-cell-size=6mm,
+  omr-mark-size=11pt
+}
+```
+
+Đặt riêng cho từng đề bằng `\SetExamSolutionColumns{1}{1}` và `\SetExamSolutionColumns{2}{2}`; không cần vá macro riêng. Chính sách đọc tuyến tính vẫn ưu tiên một cột.
+
+Các cỡ chữ/leading trên dùng số pt, không thêm hậu tố. Cỡ chữ cần nằm trong 8–96 pt; leading không nhỏ hơn cỡ chữ. Khi tăng cỡ chữ, đặt cả hai khóa trong cùng lần cấu hình. Số cột lựa chọn: `auto`, `1`, `2`, `4`; số cột lời giải: `1`, `2`.
+
+Khổ giấy, chế độ, chính sách in và lề gáy là tùy chọn lúc nạp gói. Chính sách `accessibility` chỉ đổi trong preamble. `accessibility=enhanced` ưu tiên bố cục tuyến tính, nên phương án và lời giải giữ một cột ngay cả khi nguồn cũ chọn nhiều cột. Các API `SetBook...`, `examtest`, `mcq`, `tfq`, `saq`, `essayq`, `solution` và các tùy chọn trước vẫn dùng được.
+
+## Nội dung PDF và khả năng tiếp cận
+
+### Văn bản và công thức
+
+PDF khai báo ngôn ngữ `vi-VN`, hiển thị tên tài liệu và dùng font Unicode đã nhúng. Với XeTeX, gói bật cơ chế ActualText của engine khi có. Những công thức hoặc đoạn ngắn cần cách sao chép cụ thể có thể được tác giả ghi rõ:
+
+```tex
+\VNMathText{f(x) = x^2; đạo hàm f'(x) = 2x.}{f(x)=x^2,\quad f'(x)=2x}
+\VNActualText{Văn bản Unicode dùng khi sao chép}{\textbf{Văn bản hiển thị}}
+```
+
+Đối số thứ nhất là **văn bản thuần**, không phải mã định dạng LaTeX. Nó được lưu trong `/ActualText` dưới dạng Unicode. Không tự suy đoán cách đọc toán học từ mã LaTeX. Các lệnh này tạo một khối ngắn không ngắt trang; không dùng để bọc cả trang, bảng dài hoặc một lời giải nhiều đoạn.
+
+### Hình và đồ thị
+
+```tex
+\VNFigure{Tên hình ngắn}
+  {Mô tả bằng chữ: trục, điểm, quan hệ, miền cần xét và dữ kiện quan trọng.}
+  {\begin{tikzpicture} ... \end{tikzpicture}}
+```
+
+Lệnh giữ hình và phần mô tả liền nhau, ghi mô tả `/Alt` vào nội dung PDF và đặt **mô tả nhìn thấy được** ngay dưới hình. Các nhãn rời trong đồ thị không bị đọc lặp trước đoạn mô tả. Hình quá cao được báo lỗi, không tự thu nhỏ đến mức mất khả năng đọc.
+
+Với hình cũ đang nằm cạnh chữ, có thể bọc riêng phần vẽ bằng `\VNGraphic{Mô tả đầy đủ}{Phần vẽ}`. Lệnh không thêm chú thích nhìn thấy được hoặc đổi kích thước hình; bản sao chép dùng mô tả thay các nhãn rời của hình. Với nội dung mới, ưu tiên `VNFigure` để cả người nhìn và người dùng công nghệ hỗ trợ đều có mô tả.
+
+`\VNDecorative{Phần trang trí}` đánh dấu đồ trang trí một trang. Những họa tiết toán trang trí trên bìa đã được đánh dấu Artifact; tiêu đề và tác giả bìa vẫn là văn bản. Mô tả ý nghĩa toán học của bộ bìa vẫn có trên trang thông tin xuất bản.
+
+### Thứ tự và màu
+
+- `accessibility=enhanced` xếp phương án theo thứ tự A–B–C–D từ trên xuống, xếp phần chữ/hình cũ theo chiều dọc và giữ lời giải một cột.
+- Bảng đáp án mặc định trong luồng lời giải được thay bằng danh sách theo phần và số câu. Có thể gọi `\printanswertext{mã-thứ-tự-đề}` để xuất riêng; đối số là số thứ tự đề (ví dụ `1`), không phải mã đề `101`.
+- Câu hỏi, đáp án chữ và lời giải vẫn có liên kết hai chiều.
+- Đúng/Sai được ghi bằng chữ; các hộp có tiêu đề Hướng dẫn/Nhận xét/Lưu ý/Mẹo máy tính; mức độ dùng mã và tên, không chỉ dùng màu.
+- Bản đọc `reading.tex` bỏ phiếu viết tay bằng cấu hình wrapper rõ ràng. Các phiếu giấy trong bản đầy đủ chưa phải biểu mẫu PDF có trường nhập liệu tương tác.
+
+### Mức hỗ trợ thực tế
+
+**Chưa tuyên bố đạt PDF/UA hoặc WCAG.** Bản phát hành này chưa tạo cây cấu trúc đầy đủ cho toàn sách; chưa tự gắn nhãn chuẩn cho mọi bảng, tiêu đề, công thức và liên kết. `/Alt` và `/ActualText` ở mức nội dung không thay thế một cây cấu trúc PDF hoàn chỉnh. Không thêm cờ chứng nhận PDF/UA hoặc cờ Marked để tạo cảm giác đã đạt chuẩn.
+
+Các phép kiểm tra đã thực hiện gồm thứ tự marker qua Poppler ở chế độ thông thường và `-raw`, nội dung Unicode của ActualText/Alt, đích liên kết và ngôn ngữ PDF. Cách trích xuất ActualText có thể khác giữa các thư viện/trình xem; bản UTF-8 `reading-text.txt` được cung cấp làm bản sao chép tham chiếu. Trong môi trường kiểm tra, MuPDF/PyMuPDF còn chia hoặc lặp ký tự ở một số span ActualText; không coi phép trích xuất của thư viện này là bằng chứng sao chép đồng nhất. Chưa thay thế việc thử với trình đọc màn hình cụ thể và một bộ kiểm định PDF/UA khi cần xuất bản theo chuẩn đó.
+
+## Dữ liệu đề độc lập với thiết kế
+
+```tex
+\vnthptexammeta{1}{code}
+\vnthptquestionmeta{1}{1}{1}{type}   % mcq
+\vnthptquestionmeta{1}{1}{1}{level}  % NB / TH / VD / VDC / rỗng
+\vnthptquestionmeta{1}{1}{1}{points}
+\vnthptquestionmeta{1}{1}{1}{source}
+\vnthptgetkey{1}{1}{1}
+```
+
+Kho dữ liệu lưu theo ID đề/phần/câu; renderer truy vấn dữ liệu qua các hàm này. Mô-đun dữ liệu không chứa lệnh vẽ, chọn font hay khoảng cách trang. Mỗi lần biên dịch có tệp `tên-tài-liệu.vndata` với các bản ghi đề, siêu dữ liệu câu và đáp án. Có thể xuất JSON bằng công cụ không thực thi TeX:
+
+```sh
+python tools/export-data.py main.vndata main-data.json
+```
+
+Tệp xuất giữ mã đề, tên đề, dạng câu, mức độ, điểm, nguồn và đáp án. Đây **không phải ngân hàng toàn bộ lời văn, hình vẽ và lời giải**; phần nội dung toán vẫn được tác giả viết trong nguồn LaTeX. Cơ chế `.vnsol` lưu lời giải và cache cũ vẫn được giữ để tương thích.
+
+Hai fixture `data-proof-a/b` sử dụng cùng nội dung nhưng khác theme, cỡ tiêu đề, mật độ và số cột. Kiểm tra yêu cầu dữ liệu `.vndata` giống hệt, đồng thời bố cục hiển thị thực sự khác.
+
+## Kiểm chứng và bảo trì
+
+`validation.json`, `accessibility-validation.json`, `architecture-validation.json` cùng các công cụ trong `checks/` ghi bằng chứng. Các kiểm tra Python cần `pymupdf`, `pypdf`, `numpy` và Poppler; không cần chúng để biên dịch sách. Tệp `refactor-report.json` ghi các định nghĩa cũ và thao tác vá đã được loại bỏ. Đối chiếu API và các tính năng trước với `FEATURES.md`, `GUIDE-v3.0.md`.

@@ -1,0 +1,40 @@
+% !TeX program = xelatex
+\documentclass[11pt,oneside]{book}
+\usepackage{vnthptbook}
+\SetBookTitle{Answer and analytics regression fixture}
+\vnthptomrfalse\vnthptscorecardfalse
+\makeatletter
+\newcommand\fixturematrix[6]{%
+ \csgdef{vnthpt@mx@#1@NB}{#2}\csgdef{vnthpt@mx@#1@TH}{#3}\csgdef{vnthpt@mx@#1@VD}{#4}\csgdef{vnthpt@mx@#1@VDC}{#5}\csgdef{vnthpt@mx@#1@NONE}{#6}}
+\newcommand\reportmatrix[1]{%
+ \begingroup\vnthptMatrixPrepare{#1}%
+ \typeout{MATRIX-#1=\csuse{vnthpt@mx@tenths@NB},\csuse{vnthpt@mx@tenths@TH},\csuse{vnthpt@mx@tenths@VD},\csuse{vnthpt@mx@tenths@VDC},\csuse{vnthpt@mx@tenths@NONE}}%
+ \endgroup\vnthptprintmatrix{#1}}
+\makeatother
+\begin{document}
+\begin{examtest}[format=old,maso=501]{Answer-card fixtures}
+\exampart[type=mcq]{I}{Mixed answer lengths}{Renderer fixture; manually registered keys.}
+\begin{essayq}Key 1.\vnthptregisterkey{A}\end{essayq}
+\begin{essayq}Key 2.\vnthptregisterkey{B}\end{essayq}
+\begin{essayq}Key 3.\vnthptregisterkey{LONGANSWER: Xét hai trường hợp riêng và đối chiếu với điều kiện ban đầu.}\end{essayq}
+\exampart[type=tfq]{II}{True / false}{}
+\begin{essayq}Key 1.\vnthptregisterkey{DSDS}\end{essayq}
+\begin{essayq}Key 2.\vnthptregisterkey{DDSS}\end{essayq}
+\exampart[type=saq]{III}{Numeric answers}{}
+\begin{essayq}Key 1.\vnthptregisterkey{-1,5}\end{essayq}
+\begin{essayq}Key 2.\vnthptregisterkey{2026}\end{essayq}
+\begin{essayq}Key 3.\vnthptregisterkey{12345678901234567890123456789012345678901234567890123456789012345678901234567890}\end{essayq}
+\end{examtest}
+\clearpage\vnthptprintkeys{1}
+\clearpage
+\fixturematrix{41}{1}{1}{1}{0}{0}\reportmatrix{41}
+\fixturematrix{42}{0}{0}{0}{0}{7}\reportmatrix{42}
+\fixturematrix{43}{0}{0}{0}{0}{0}\reportmatrix{43}
+\fixturematrix{44}{1}{1}{2}{1}{1}\reportmatrix{44}
+\fixturematrix{45}{99}{1}{0}{0}{0}\reportmatrix{45}
+\fixturematrix{46}{1}{1}{1}{1}{1}\reportmatrix{46}
+\fixturematrix{47}{123}{97}{51}{6}{3}\reportmatrix{47}
+\fixturematrix{48}{1001}{1001}{1001}{1001}{1001}\reportmatrix{48}
+\clearpage
+\begin{minipage}{6.5cm}\reportmatrix{44}\end{minipage}
+\end{document}

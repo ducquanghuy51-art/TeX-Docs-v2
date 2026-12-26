@@ -1,0 +1,18 @@
+\documentclass[10pt,twoside,openany]{book}
+\usepackage[fontsize=10.5]{pearson-cp1}
+
+\makeatletter
+\AtBeginDocument{%
+  \typeout{CP-CHECK: body=\f@size; leading=\the\baselineskip; option=\cpBodySize}%
+  \begingroup\small\typeout{CP-SMALL: size=\f@size; leading=\the\baselineskip}\endgroup
+  \begingroup\footnotesize\typeout{CP-FOOT: size=\f@size; leading=\the\baselineskip}\endgroup
+}
+\makeatother
+\begin{document}
+REGULAR: Complex numbers contain a real and an imaginary part.
+
+\textbf{BOLD: An imaginary number.}
+\textit{ITALIC: Complex numbers.}
+\textbf{\textit{BOLD ITALIC: Complex roots.}}
+\[z=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.\]
+\end{document}

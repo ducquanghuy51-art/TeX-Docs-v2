@@ -1,0 +1,24 @@
+% Hành vi trang mở chương: đổi bộ màu giữa ba chương, tint cập nhật đúng. Nội dung tự viết.
+% Kiểm tự động bằng tests/scripts/verify_opener.py.
+\documentclass{mcs}
+\newcommand\sample[2]{%
+  \setcounter{page}{#2}%
+  \mcsChapterOpener{#1}{HHHH}
+  \mcsOpenBoxTwo{296}{HHHH}
+    {\begin{mcsbullets}\item HHH\\HHH \item HHH\end{mcsbullets}}
+    {\begin{mcsbullets}\item HHH\end{mcsbullets}\begin{mcsdashes}\item HHH\end{mcsdashes}}
+  \mcsOpenBox[bottom=938]{738}{HHHH}{HHH\\HHH}
+  \mcsPinnedPhoto{740}{835}{390}{220}{7}
+  \begin{mcsdual}[part=first,tab=HHHH,tabwidth=326,tabshift=-9,tabup=5,head=74,left=128,top=989,width=851,split=418,
+                  bottom=1315,next=13,lefthead=HHH,righthead=HHH]
+    \mcsPair[0][106]{HHH}{HHH}
+  \end{mcsdual}
+  % trang sau của chương: bộ đếm đã đặt lại, khung trang chương trở lại
+  \clearpage\pagestyle{mcs-chapter}
+  \mcsColumns{\mcsSection{HHH}\begin{mcsexercise}\mcsq{HHH}\end{mcsexercise}}{HHH}
+  \clearpage}
+\begin{document}
+\mcsTheme{ch1}\sample{1}{7}
+\mcsTheme{ch2}\sample{2}{37}
+\mcsTheme{ch3}\sample{3}{49}
+\end{document}

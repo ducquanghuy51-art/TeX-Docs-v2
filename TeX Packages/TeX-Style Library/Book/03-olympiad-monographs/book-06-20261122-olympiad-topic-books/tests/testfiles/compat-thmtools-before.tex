@@ -1,0 +1,13 @@
+%! expect-warning: already defined
+\documentclass[11pt,a4paper]{article}
+\usepackage{thmtools}
+\usepackage{vnolympiad}
+
+\begin{document}
+\olympsection{Tương thích thmtools-before}
+\begin{dinhly}[Test] Định lý có \emph{ghi chú}. \end{dinhly}
+\begin{chungminh} Chứng minh. \end{chungminh}
+\begin{olympproblem}[mohs=20]{Nguồn} Đề. \end{olympproblem}
+\begin{tikzpicture}[olympscale=1cm]\coordinate (A) at (0,0);\coordinate (B) at (3,0);\coordinate (C) at (1,2);\olympcircumcenter{O}{A}{B}{C}\olympcircumcircle{A}{B}{C}\draw[olympline] (A)--(B)--(C)--cycle;\end{tikzpicture}
+\olympexercises\begin{olympex}[level=2] Bài. \olymphint{Gợi ý} \olympsol{Giải} \end{olympex}\printolympguide
+\end{document}

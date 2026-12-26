@@ -1,0 +1,212 @@
+%% ============================== CHAPTER 2 ==============================
+\chapterimage[Wave pattern drawn for this demo]{figures/chapter-derivative.png}
+\chaptersummary{The derivative measures how fast one quantity changes with respect to another.  We define it as a
+limit and then develop rules that make the limit almost invisible in daily work.}
+\chapter{The Derivative}\label{ch:derivative}
+
+%% Text placed directly after \chapter, before the first section.
+In \cref{ch:limits} we found the slope of one tangent line by watching secant lines.  The same idea, applied at every
+point of a curve at once, produces a new function.  That function is the subject of this chapter.
+
+\section{Tangent Lines and Rates of Change}\label{sec:tangent}
+If a particle moves along a line so that its position at time $t$ is $s(t)$, then its \term{average velocity} over the
+interval from $t_0$ to $t_0+h$ is the change in position divided by the elapsed time.  Letting $h$ shrink gives the
+\term{instantaneous velocity},
+\begin{equation}\label{eq:velocity}
+  v(t_0)=\lim_{h\to0}\frac{s(t_0+h)-s(t_0)}{h}.
+\end{equation}
+The right side of \eqref{eq:velocity} is also the slope of the tangent line to the graph of $s$ at $t_0$.
+
+\begin{example}
+A stone falls from rest, and after $t$ seconds it has fallen $s(t)=4.9t^2$ metres.  Find its velocity at $t=3$.
+
+\solution By \eqref{eq:velocity},
+\begin{align*}
+  v(3) &= \lim_{h\to0}\frac{4.9(3+h)^2-4.9\cdot 9}{h}\\
+       &= \lim_{h\to0}\frac{29.4h+4.9h^2}{h}\\
+       &= \lim_{h\to0}(29.4+4.9h)=29.4\text{ metres per second}.
+\end{align*}
+\exampledisplayend
+\end{example}
+
+The average velocities over shorter and shorter intervals approach this number, as one expects:
+\begin{calcettable}[align=right]{|c|c|c|c|c|}
+\hline
+\cellcolor{calcet-tablehead}$h$ (s) & $1$ & $0.1$ & $0.01$ & $0.001$\\ \hline
+\cellcolor{calcet-tablehead}average (m/s) & $34.3$ & $29.89$ & $29.449$ & $29.4049$\\ \hline
+\end{calcettable}
+
+\section{The Derivative Function}\label{sec:function}
+\sectionintro{Instead of computing the slope at one chosen point, we now let the point vary.}
+
+\begin{definition}[title=derivative, accent=orange]\label{def:derivative}
+The \term{derivative} of $f$ is the function $f'$ given by
+\[
+  f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}.
+\]
+Its domain consists of all $x$ at which the limit exists.
+\end{definition}
+
+\marginbox{Other common notations for $f'(x)$ are $\dfrac{dy}{dx}$ and $D_x[f(x)]$.}
+When the limit exists at $x$, we say that $f$ is \term{differentiable} at $x$.  Differentiability is a stronger
+property than continuity.
+
+\begin{theorem}\label{thm:diffcont}
+If $f$ is differentiable at $x_0$, then $f$ is continuous at $x_0$.
+\end{theorem}
+
+\begin{proof}
+For $x\neq x_0$ we may write
+\[
+  f(x)-f(x_0)=\frac{f(x)-f(x_0)}{x-x_0}\,(x-x_0).
+\]
+The first factor tends to $f'(x_0)$ and the second to $0$, so the product tends to $0$.
+\end{proof}
+
+The converse fails.  The absolute value function is continuous at $0$, but its difference quotient there is
+$|h|/h$, which has no limit.
+
+\calcetfigure[align=center]{%
+\begin{graphpanel}[width=220,height=120,step=10,ox=110,oy=24]
+  \draw[calcet curve] (35,99) -- (110,24) -- (185,99);
+  \node[calcet dot] at (110,24) {};
+  \node[calcet label,anchor=south west] at (150,70) {$y=|x|$};
+\end{graphpanel}}{A corner: continuous at the origin but not differentiable there.}
+
+\section{Rules of Differentiation}\label{sec:rules}
+\sectionintro{Computing every derivative from the definition would be tedious.  A handful of rules does most of the
+work.}
+
+\subsection{Powers, Sums and Constant Multiples}
+\begin{theorem}[title=power rule]\label{thm:power}
+If $n$ is a positive integer, then $\dfrac{d}{dx}[x^n]=nx^{n-1}$.
+\end{theorem}
+
+\begin{proof}
+Expanding $(x+h)^n$ by the binomial theorem, the terms $x^n$ cancel and every remaining term contains $h$:
+\[
+  \frac{(x+h)^n-x^n}{h}=nx^{n-1}+\binom{n}{2}x^{n-2}h+\dots+h^{n-1}.
+\]
+Every term after the first tends to zero.
+\end{proof}
+
+\techmastery{Many utilities can plot $f$ and a numerical derivative together.  Compare the plot for $x^3$ with the
+graph of $3x^2$.}
+Because limits respect sums and constant multiples, so do derivatives.  A polynomial can therefore be differentiated
+term by term.
+
+\begin{example}
+Find all points of $y=x^3-3x+4$ at which the tangent line is horizontal.
+
+\solution The slope is $y'=3x^2-3=3(x-1)(x+1)$, which vanishes at $x=1$ and $x=-1$.  The points are $(1,2)$ and
+$(-1,6)$.
+\end{example}
+
+\subsection{Products and Quotients}
+The derivative of a product is \textit{not} the product of the derivatives, as $x\cdot x$ already shows.
+
+\begin{theorem}[title=product rule]\label{thm:product}
+If $f$ and $g$ are differentiable at $x$, then so is $fg$, and
+\[
+  \frac{d}{dx}\bigl[f(x)g(x)\bigr]=f(x)g'(x)+g(x)f'(x).
+\]
+\end{theorem}
+
+\begin{theorem}[title=quotient rule]\label{thm:quotient}
+If $f$ and $g$ are differentiable at $x$ and $g(x)\neq0$, then
+\[
+  \frac{d}{dx}\left[\frac{f(x)}{g(x)}\right]=\frac{g(x)f'(x)-f(x)g'(x)}{[g(x)]^2}.
+\]
+\end{theorem}
+
+\marginfigure{%
+\begin{graphpanel}[width=120,height=96,step=8,ox=60,oy=48]
+  \draw[calcet curve] plot[domain=-5:5,samples=100] ({60+10*\x},{48+60*\x/(\x*\x+1)});
+  \draw[calcet secant] (30,18) -- (90,18);
+\end{graphpanel}}{The curve $y=x/(x^2+1)$.}
+\begin{example}\label{ex:quotient}
+Differentiate $y=\dfrac{x}{x^2+1}$ and locate the horizontal tangent lines.
+
+\solution By \cref{thm:quotient},
+\[
+  y'=\frac{(x^2+1)\cdot1-x\cdot 2x}{(x^2+1)^2}=\frac{1-x^2}{(x^2+1)^2},
+\]
+so the tangent line is horizontal exactly when $x=\pm1$.
+\end{example}
+
+\subsection{The Chain Rule}
+Most functions met in practice are compositions.  If $y$ depends on $u$ and $u$ depends on $x$, then rates multiply.
+
+\begin{theorem}[title=chain rule]\label{thm:chain}
+If $g$ is differentiable at $x$ and $f$ is differentiable at $g(x)$, then the composition $f\circ g$ is
+differentiable at $x$, and $(f\circ g)'(x)=f'(g(x))\,g'(x)$.
+\end{theorem}
+
+\[
+  \frac{d}{dx}\sin(x^2+1)=\calcetann{\cos(x^2+1)}{outer derivative}\cdot\calcetann{2x}{inner derivative}
+\]
+
+\Cref{tab:rules} collects the derivatives used most often.
+
+\begin{calcettable}[align=block,width=500bp,size=8]{|l|c|c|c|c|c|c|}
+\hline
+\cellcolor{calcet-tablehead}$f(x)$ & $x^n$ & $\sin x$ & $\cos x$ & $\tan x$ & $e^x$ & $\ln x$\\ \hline
+\cellcolor{calcet-tablehead}$f'(x)$ & $nx^{n-1}$ & $\cos x$ & $-\sin x$ & $\sec^2x$ & $e^x$ & $1/x$\\ \hline
+\end{calcettable}\label{tab:rules}
+
+\begin{note}
+In \cref{tab:rules} the formulas for the trigonometric functions assume that angles are measured in radians.
+\end{note}
+
+\begin{quickcheck}
+\exercise $\dfrac{d}{dx}[x^7]=$ \exblank\ and $\dfrac{d}{dx}[7]=$ \exblank.
+\exercise If $f(2)=3$, $f'(2)=-1$, $g(2)=5$ and $g'(2)=4$, then $(fg)'(2)=$ \exblank.
+\exercise $\dfrac{d}{dx}(3x+1)^{10}=$ \exblank.
+\end{quickcheck}
+\begin{quickcheckanswers}
+\qcanswer{1}{$7x^6$; $0$}
+\qcanswer{2}{$7$}
+\qcanswer{3}{$30(3x+1)^9$}
+\end{quickcheckanswers}
+
+\begin{exerciseset}[title=PRACTICE SET 2.3]
+\exgroup{1--8}{Differentiate the function.}
+\exercise $y=4x^5-2x^3+7$
+\exercise $y=(x^2+1)(x^3-4)$
+\exercise $y=\dfrac{2x+1}{x-3}$
+\exercise $y=\sqrt{1+\sin x}$
+\exercise $y=e^{-x^2/2}$
+\exercise $y=\ln(x^2+4)$
+\exercise $y=x^2\cos 3x$
+\exercise $y=\tan^3(2x)$
+\exercise Find an equation of the tangent line to $y=x^3$ at $x=2$.
+\exercise At what points does the graph of the function in \cref{ex:quotient} have slope $1$?
+\exercise[graph] Graph $f(x)=x^4-2x^2$ and its derivative in one window.
+\exroman{i}{Where is $f'$ zero?}
+\exroman{ii}{What happens to the graph of $f$ at those points?}
+\exercise Use the figure to estimate $f'(0)$.
+\exfigure{\begin{graphpanel}[width=90,height=70,step=7,ox=45,oy=35]
+  \draw[calcet curve] plot[domain=-40:40,samples=60] ({45+\x},{35+24*sin(\x*3)});
+\end{graphpanel}}{}
+\begin{focusonconcepts}
+\exercise If $(fg)'(x)=f'(x)g'(x)$ for all $x$, what can be said about $f$ and $g$?  Give a nontrivial example.
+\exercise \exwriting Describe how the chain rule appears when a quantity is converted from one unit to another.
+\end{focusonconcepts}
+\exercise Prove the quotient rule from the product rule and the chain rule.
+\exercise A spherical balloon has radius $r(t)$.  Express the rate of change of its volume in terms of $r$ and
+$r'(t)$.
+\exercise*[cas] This starred exercise may be broken between columns.  Let $f(x)=x^3-6x^2+9x+1$.  Find $f'$ and
+$f''$; determine where $f$ increases and where it decreases; locate every point with a horizontal tangent line and
+decide whether it is a local maximum, a local minimum or neither; find the inflection point; and finally sketch the
+graph using only the information you have collected, comparing your sketch afterwards with the one produced by a
+computer.
+\end{exerciseset}
+
+\begin{chapterreview}[title=REVIEW: THE DERIVATIVE]
+\exercise State the definition of the derivative.
+\exercise Differentiate $y=x e^{x}$.
+\exercise Differentiate $y=\dfrac{\sin x}{1+\cos x}$ and simplify.
+\exercise Find the points where the tangent to $y=2x^3-3x^2-12x$ is horizontal.
+\exercise Give an example of a function continuous everywhere and not differentiable at two points.
+\exercise Show that the tangent lines to $y=x^2$ at $x=a$ and $x=-a$ meet on the $y$-axis.
+\end{chapterreview}

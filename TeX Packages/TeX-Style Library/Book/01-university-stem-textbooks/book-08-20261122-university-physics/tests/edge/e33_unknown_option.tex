@@ -1,0 +1,11 @@
+% A misspelt option must not be ignored silently.
+\documentclass{article}
+\usepackage[nopagestile]{pearson_physics_pages}
+\makeatletter
+\AtBeginDocument{\typeout{PROBE parindent=\the\parindent}\typeout{PROBE color=\current@color}%
+  \typeout{PROBE pagestyle-head=\ifx\@oddhead\@empty empty\else set\fi}%
+  \typeout{PROBE mathsizes=\ifcsname S@8.5\endcsname declared\else default\fi}%
+  \typeout{PROBE columnZ=\ifcsname NC@find@Z\endcsname leaked\else local\fi}}
+\begin{document}
+x
+\end{document}

@@ -1,0 +1,172 @@
+%% igcse-questions.sty -- CMP-30 (tieu de Exercise), CMP-31 (danh sach cau hoi).
+%% Tach rieng khoi lists/headings vi can ca bo dem, hang doi cot le va tieu de.
+%%   \begin{exercise}
+%%   \item Cau hoi.
+%%   \begin{subparts}[cols=4]        % hoac tabs={0bp/17.6bp, 51.6bp/19bp, ..}
+%%     \item a \item b ...            % xep theo hang, nhan (a), (b)... tu dong
+%%   \end{subparts}
+%%   \end{exercise}
+%% Khoang cach (baseline toi baseline) mac dinh theo token; chinh tung cho bang
+%% \igcSkipBefore{..} dat ngay truoc \item hoac subparts.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{igcse-questions}[2026-11-27 v0.1 IGCSE exercises (M6)]
+
+\RequirePackage{igcse-tokens}
+\RequirePackage{igcse-colors}
+\RequirePackage{igcse-fonts}
+\RequirePackage{igcse-geometry}
+\RequirePackage{igcse-body}
+\RequirePackage{igcse-sidenotes}
+\RequirePackage{igcse-counters}
+\RequirePackage{igcse-headings}
+
+\newcounter{igcQuestion}
+\newcounter{igcPart}
+% loai khoi vua ket thuc (do boxes-we dat): none | we | table
+\gdef\igc@afterbox{none}
+\newif\ifigc@exhead   % tieu de Exercise chua duoc gan vao dong nao
+\newif\ifigc@qfirst
+\newif\ifigc@hadparts
+
+% \igc@vgap{mac dinh}: baseline ke tiep cach baseline truoc dung khoang nay
+% (parskip trong exercise = 0); \igcSkipBefore thang mac dinh
+\newcommand\igc@vgap[1]{%
+  \par
+  \ifdim\pagegoal=\maxdimen\else
+    \ifdim\igc@skipbefore>-\maxdimen
+      \vskip\dimexpr\igc@skipbefore-\igcDim{base}\relax
+    \else
+      \vskip\dimexpr#1-\igcDim{base}\relax
+    \fi
+  \fi
+  \global\igc@skipbefore=-\maxdimen}
+
+% CMP-30: "Exercise N.M" canh phai cot le, cung baseline dong dau; giu cho
+% trong hang doi cot le de hop le sau bi day xuong (BR-21)
+\newcommand\igc@exheading{%
+  \ifigc@exhead
+    \global\igc@exheadfalse
+    \sbox\@tempboxa{\color{igcAccent}\igcTypEXH Exercise \theigcExercise}%
+    \llap{\rlap{\kern\dimexpr\igcDim{exhead.x1.\igcPageSide}
+        -\igcDim{main.x.\igcPageSide}-\wd\@tempboxa\relax
+      \copy\@tempboxa}}%
+    \edef\igc@rid{\directlua{tex.sprint(igcse_side.reserve(
+      \number\dimexpr\igcDim{side.ex.rise}+\igcDim{side.ex.clear}\relax,
+      \number\dimexpr\igcDim{side.ex.rise}\relax))}}%
+    \directlua{igcse_side.mark(\igc@rid)}%
+  \fi}
+
+\newcommand\igc@question{%
+  \ifigc@qfirst
+    \igc@qfirstfalse
+    \ifdefstring\igc@afterbox{we}
+      {\igc@vgap{\igcDim{ex.after.we}}}
+      {\ifdefstring\igc@afterbox{table}
+         {\igc@vgap{\igcDim{ex.after.table}}}
+         {\igc@vgap{\igcDim{ex.before}}}}%
+    \gdef\igc@afterbox{none}%
+  \else
+    \ifigc@hadparts
+      \igc@vgap{\igcDim{ex.q.after.sub}}%
+    \else
+      \igc@vgap{\igcDim{ex.q.after.stem}}%
+    \fi
+  \fi
+  \igc@hadpartsfalse
+  \stepcounter{igcQuestion}%
+  \noindent
+  \kern-\leftskip \igc@exheading \kern\leftskip
+  \llap{\hb@xt@\igcDim{q.indent}{%
+    {\color{igcAccent}\igcTypQN\arabic{igcQuestion}}\hss}}%
+  \ignorespaces}
+
+\newenvironment{exercise}
+  {\par\refstepcounter{igcExercise}\setcounter{igcQuestion}{0}%
+   \parskip=\z@
+   \global\igc@exheadtrue \igc@qfirsttrue
+   \advance\leftskip\igcDim{q.indent}\relax
+   \let\item\igc@question}
+  {\par}
+
+% ---------------- cau con (a), (b), ... ----------------
+\newif\ifigc@multicol
+\newcount\igc@ncols
+\newcount\igc@col
+\newdimen\igc@partgap
+\pgfqkeys{/igc/parts}{
+  cols/.code={\def\igc@colspec{#1}},
+  tabs/.code={\def\igc@tabspec{#1}},
+  gap/.code={\global\igc@partgap=\dimexpr#1\relax},
+  % from=n: nhãn bắt đầu từ chữ thứ n (bài tập sang trang)
+  from/.code={\def\igc@partfrom{#1}}}
+% bang vi tri cot: \igc@colx@<i>, \igc@colg@<i>
+\newcommand\igc@setcol[2]{%
+  \advance\igc@ncols\@ne
+  \expandafter\edef\csname igc@colx@\the\igc@ncols\endcsname
+    {\the\dimexpr#1\relax}%
+  \expandafter\edef\csname igc@colg@\the\igc@ncols\endcsname
+    {\the\dimexpr#2\relax}}
+\def\igc@readtab#1/#2\igc@end{\igc@setcol{#1}{#2}}
+\newcommand\igc@buildcols{%
+  \igc@ncols=\z@
+  \ifdefempty\igc@tabspec
+    {\count@=\z@
+     \@whilenum\count@<\igc@colspec\do{%
+       \igc@setcol{(\igcDim{main.w}-\igcDim{q.indent})
+         *\the\count@/\igc@colspec}{\igc@partgap}%
+       \advance\count@\@ne}}
+    {\@for\igc@t:=\igc@tabspec\do{\expandafter\igc@readtab\igc@t\igc@end}}}
+
+% \igcRowBreak: \item kế tiếp mở hàng mới dù hàng này còn cột trống
+\newif\ifigc@rowbreak
+\newcommand\igcRowBreak{\global\igc@rowbreaktrue}
+% \igcRowGap{d}: hàng KẾ TIẾP cách thêm d (hàng có căn, phân số cao)
+\newdimen\igc@rowextra
+\newcommand\igcRowGap[1]{\global\igc@rowextra=\dimexpr#1\relax}
+\newcommand\igc@userowgap{\ifdim\igc@rowextra=\z@\else
+  \vskip\igc@rowextra \global\igc@rowextra=\z@ \fi}
+
+\newcommand\igc@partlabel{{\igcTypSUB(\alph{igcPart})}}
+% mot cot: noi dung treo tai x + gap, duoc phep nhieu dong
+\newcommand\igc@partsingle{%
+  \par\igc@userowgap\stepcounter{igcPart}%
+  \noindent\llap{\hb@xt@\csname igc@colg@1\endcsname{\igc@partlabel\hss}}%
+  \ignorespaces}
+% nhieu cot: moi \item la mot o tren cung hang
+\newcommand\igc@partmulti{%
+  % dong o truoc TRUOC: bien cot tang trong nhom cua o se bi hoan tac
+  % chi \unskip trong che do ngang: o che do doc no xoa khoang cach vua chen
+  \ifhmode\unskip\fi\igc@closecell
+  \ifigc@rowbreak \global\igc@rowbreakfalse \igc@col=\igc@ncols \fi
+  \ifnum\igc@col=\igc@ncols \igc@col=\z@ \fi
+  \ifnum\igc@col=\z@ \par\igc@userowgap\noindent \fi
+  \advance\igc@col\@ne
+  \stepcounter{igcPart}%
+  \def\igc@closecell{\egroup\hss\egroup}%
+  \rlap{\kern\csname igc@colx@\the\igc@col\endcsname\igc@partlabel}%
+  \hb@xt@\z@\bgroup
+    \kern\dimexpr\csname igc@colx@\the\igc@col\endcsname
+      +\csname igc@colg@\the\igc@col\endcsname\relax
+    \hbox\bgroup\ignorespaces}
+
+\newenvironment{subparts}[1][]
+  {\def\igc@colspec{1}\def\igc@tabspec{}\def\igc@partfrom{1}%
+   \igc@partgap=\igcDim{q.part.gap}\relax
+   \pgfqkeys{/igc/parts}{#1}%
+   \igc@buildcols
+   \setcounter{igcPart}{\numexpr\igc@partfrom-1\relax}\igc@col=\z@
+   \igc@vgap{\igcDim{ex.stem}}%
+   \let\igc@closecell\relax
+   \parskip=\z@
+   \ifnum\igc@ncols=\@ne
+     % tabs một cột: cả vị trí x lẫn khoảng nhãn đều có hiệu lực
+     \advance\leftskip\dimexpr\csname igc@colx@1\endcsname
+       +\csname igc@colg@1\endcsname\relax
+     \let\item\igc@partsingle
+   \else
+     \let\item\igc@partmulti
+   \fi}
+  {\ifnum\igc@ncols>\@ne\unskip\igc@closecell\fi
+   \par\global\igc@hadpartstrue}
+
+\endinput

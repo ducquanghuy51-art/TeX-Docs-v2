@@ -1,0 +1,79 @@
+% test-m2-layout.tex -- M2-A acceptance document (blueprint III-M2, test-m2-layout).
+% Judged by run_m2.py against expected/m2a.json. The runner also builds it in print mode.
+% Page map (physical pages; the runner addresses pages by number):
+%   1 igmtoc recto (i)      2 igmtoc verso (ii)
+%   3-10 main matter, igmmain: eight consecutive pages (folios 1-8); page 9 overflows into 10
+%   11 recto with four sections    12 verso, topic 3    13 recto without a section of its own
+%   14 igmtopic   15 igmchapopen   16 igmempty   17 filler   18 before the clear
+%   19 blank inserted by \IgmClearToVerso    20 verso after it    21 blank
+%   22 igmindex verso    23 igmindex recto
+\documentclass{igcsebook}
+\newcommand\probeline[1]{\noindent{\IgmFont{body}#1}\par}
+% exact 12bp lines, to count how many fit in the text block
+\newcount\probecount
+\newcommand\filllines[1]{%
+  \probecount=0
+  \loop\ifnum\probecount<#1\relax
+    \advance\probecount1
+    \noindent{\IgmFont{body}line \the\probecount\par}%
+  \repeat}
+\ExplSyntaxOn
+\NewDocumentCommand \reportdim { m m } { \iow_term:e { REPORT|#1| \dim_to_decimal_in_bp:n {#2} } }
+\ExplSyntaxOff
+\setlength\parskip{0pt}
+
+\begin{document}
+%% this test measures the 12 bp grid with one paragraph per line (body parskip is M3-A)
+\parskip=0mm\relax
+\reportdim{paperwidth}{\paperwidth}
+\reportdim{paperheight}{\paperheight}
+\reportdim{textwidth}{\textwidth}
+\reportdim{textheight}{\textheight}
+\reportdim{topskip}{\topskip}
+\reportdim{oddside}{\oddsidemargin}
+\reportdim{evenside}{\evensidemargin}
+% ------------------------------------------------ front matter
+\frontmatter
+\pagestyle{igmtoc}
+\null\newpage                 % p1: roman i, recto
+\probeline{frontverso}\newpage % p2: roman ii, verso
+% ------------------------------------------------ main matter
+\mainmatter
+\pagestyle{igmmain}
+\IgmSetPageTopic{1}
+\IgmMarkChapter{1}{Number and language}
+\IgmMarkSection{Square numbers}
+\probeline{rectomargin}\newpage          % p3: folio 1, recto
+\probeline{versomargin}\newpage          % p4
+\probeline{rectomargin}\newpage          % p5
+\probeline{versomargin}\newpage          % p6
+\probeline{rectomargin}\newpage
+\probeline{versomargin}\newpage
+\setbox0\hbox{}%
+\filllines{60}% more lines than one page holds: the break shows the capacity
+\newpage
+% ------------------------------------------------ marks
+\IgmMarkSection{First section}\probeline{one}
+\IgmMarkSection{Second section}\probeline{two}
+\IgmMarkSection{Third section}\probeline{three}
+\IgmMarkSection{Last section of the page}\probeline{four}\newpage
+\IgmSetPageTopic{3}
+\IgmMarkChapter{21}{Straight-line graphs}
+\probeline{versotopicthree}\newpage
+\probeline{rectonosection}\newpage
+% ------------------------------------------------ the page styles in turn
+\thispagestyle{igmtopic}\probeline{styletopic}\newpage
+\thispagestyle{igmchapopen}\probeline{stylechapopen}\newpage
+\thispagestyle{igmempty}\probeline{styleempty}\newpage
+\probeline{filler}\newpage
+\typeout{PAGEBEFORECLEAR|\thepage}
+\probeline{beforeclear}
+\IgmClearToVerso
+\probeline{aftercleartoverso}\newpage
+% ------------------------------------------------ back matter
+\backmatter
+\pagestyle{igmindex}
+\IgmClearToVerso
+\probeline{indexverso}\newpage
+\probeline{indexrecto}\newpage
+\end{document}

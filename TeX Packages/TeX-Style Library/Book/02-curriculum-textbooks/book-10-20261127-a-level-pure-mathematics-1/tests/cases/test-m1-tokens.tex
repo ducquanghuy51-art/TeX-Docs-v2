@@ -1,0 +1,94 @@
+% Nghiệm thu M1. Biên dịch từ thư mục gốc alevelpm1/:
+%   lualatex -halt-on-error -output-directory=build tests/test-m1-tokens.tex
+% Trang 1: 21 ô màu; trang 2: 21 chuỗi CAL; trang 3: ligature + option.
+\documentclass{alevelpm1}
+\apmdumptokens{tests/ref/spec.json}
+\pagestyle{empty}
+\makeatletter
+% Tự kiểm ligature: #1 chuỗi, #2 số glyph mong đợi sau shaping.
+\newsavebox\apmtestbox
+\newcommand\apmligcheck[2]{%
+  \sbox\apmtestbox{\apmTYPbodyc #1}%
+  \edef\apmtestn{\directlua{tex.sprint(apm.noff.countglyphs(\the\apmtestbox))}}%
+  \ifnum\apmtestn=#2\relax
+    \typeout{APM-TEST ligature '#1': \apmtestn\space glyphs PASS}%
+    \def\apmtestverdict{PASS}%
+  \else
+    \typeout{APM-TEST ligature '#1': \apmtestn\space glyphs, expected #2 FAIL}%
+    \def\apmtestverdict{FAIL}%
+  \fi
+  \texttt{#1}: \usebox\apmtestbox\ --- \apmtestn\ glyph (cần #2) \apmtestverdict\par}
+% Ô màu: #1 số hai chữ số.
+\newcommand\apmswatch[2]{%
+  \makebox[80bp][l]{%
+    \rlap{\textcolor{#2}{\rule{60bp}{36bp}}}%
+    \rule{60bp}{0bp}}\makebox[40bp][l]{\scriptsize #1}\quad}
+\makeatother
+\parindent=0pt
+% Khổ chữ rộng hơn cột chính cho trang thử. Lề tính từ góc giấy (apm-page).
+\setlength\textwidth{460bp}
+\setlength\textheight{715bp}
+\setlength\topmargin{55bp}
+\setlength\oddsidemargin{70bp}
+\setlength\evensidemargin{70bp}
+
+\begin{document}
+% Trang thử xếp sát: bỏ khoảng giữa đoạn của kiểu thân (apm-text, M3).
+\setlength\parskip{0bp}
+% ------------------------------------------------------------------ Trang 1 ---
+\textbf{M1 --- 21 token màu}\par\bigskip
+\apmswatch{COL01}{COL01}\apmswatch{COL02}{COL02}\apmswatch{COL03}{COL03}\par\medskip
+\apmswatch{COL04}{COL04}%
+% COL05: lớp phủ trắng alpha trên nền navy (không phải màu).
+\makebox[80bp][l]{\tikz[baseline=0pt]{\fill[COL02](0,0)rectangle(60bp,36bp);
+  \fill[white,fill opacity=\apmCOLfivealpha](0,0)rectangle(60bp,36bp);}}%
+\makebox[40bp][l]{\scriptsize COL05}\quad
+\makebox[120bp][l]{\scriptsize COL06: ảnh (IMG-01)}\par\medskip
+\apmswatch{COL07}{COL07}\apmswatch{COL08}{COL08}\apmswatch{COL09}{COL09}\par\medskip
+\apmswatch{COL10}{COL10}\apmswatch{COL11}{COL11}\apmswatch{COL12}{COL12}\par\medskip
+\apmswatch{COL13}{COL13}\apmswatch{COL14}{COL14}\apmswatch{COL15}{COL15}\par\medskip
+\apmswatch{COL16}{COL16}\apmswatch{COL17}{COL17}\apmswatch{COL18}{COL18}\par\medskip
+\apmswatch{COL19}{COL19}\apmswatch{COL20}{COL20}\apmswatch{COL21}{COL21}\par
+\clearpage
+% ------------------------------------------------------------------ Trang 2 ---
+\textbf{M1 --- 21 chuỗi hiệu chuẩn CAL (đo / chuẩn, bp)}\par\medskip
+\makeatletter
+\newcommand\apmcalrow[1]{%
+  \colorbox{COL02!35}{\apmmetric{CAL-#1}}\par
+  \nointerlineskip\vskip1bp
+  {\tiny CAL-#1: \apm@metricwidth\ / \csname apm@cal@width@CAL-#1\endcsname}%
+  \par\vskip2bp}
+\@for\apm@n:=01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20,21\do{%
+  \expandafter\apmcalrow\expandafter{\apm@n}}
+\makeatother
+\apmmetricdump{build/metrics.json}
+\clearpage
+% ------------------------------------------------------------------ Trang 3 ---
+\textbf{M1 --- Ligature (GR-24)}\par\medskip
+\apmligcheck{ff}{2}
+\apmligcheck{fi}{1}
+\apmligcheck{fl}{1}
+\apmligcheck{ffi}{2}
+\apmligcheck{ffl}{2}
+\medskip
+{\apmTYPbodyc Differentiation affect coefficient office baffle ffl\par
+Definition Reflections\par}
+{\apmTYPtocone Differentiation coefficient\par}
+{\apmTYPsec Differentiation coefficient\par}
+\medskip
+\texttt{www.underground mathematics.org/offline/effect}\par
+\url{https://www.example.org/coffee/effect}\par
+\bigskip
+\textbf{36 kiểu TYP}\par
+\makeatletter
+\@for\apm@n:=chnum,chtitle,tab,lohead,body,bodyc,ex,note,ck,ckt,hdr,sec,label,%
+  item,ans,bi,sol,comm,hand,term,fig,kp,mark,cite,toct,tocone,toconex,toctwo,%
+  mathi,mathop,sup,bullet,tocmath,math,cap,lead\do{%
+  {\apm@require{TYP\apm@n}\colorbox{COL02!20}{\csname apmTYP\apm@n\endcsname
+   \apm@n}}\ }
+\makeatother
+\par\medskip
+Option: fonts=\csname apm@fontset\endcsname;
+\csname ifapm@bleed\endcsname bleed\else nobleed\fi;
+\csname ifapm@print\endcsname print\else screen\fi.
+\end{document}

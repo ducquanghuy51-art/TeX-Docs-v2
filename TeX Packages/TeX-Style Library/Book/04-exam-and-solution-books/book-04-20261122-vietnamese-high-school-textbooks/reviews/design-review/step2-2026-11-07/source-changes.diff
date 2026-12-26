@@ -1,0 +1,214 @@
+--- baseline/vnthptbook-solutions.code.tex
++++ current/vnthptbook-solutions.code.tex
+@@ -12,6 +12,29 @@
+ \newif\ifvnthpt@kon
+ \newif\ifvnthpt@solstarted
+ \newif\ifvnthpt@solmc
++\newif\ifvnthpt@solprevious
++\newcommand\vnthpt@solutionopenings{adaptive}
++% Only later screen solutions may share a page. Reserve a substantial opening;
++% print/recto and explicit page openings retain the original publication policy.
++\newcommand\vnthpt@nextsolutionpage{%
++ \ifvnthpt@solprevious
++  \ifdefstring{\vnthpt@solutionopenings}{adaptive}{%
++   \ifvnthpt@print\vnthptsolstart\else
++    \ifvnthpt@accessible\vnthptsolstart\else
++    \ifvnthpt@keyonly\vnthptsolstart\else
++    \ifvnthpt@recto\vnthptsolstart\else
++     \par\Needspace{\dimexpr.65\textheight+3\vnthpt@unit\relax}%
++     \addvspace{3\vnthpt@unit}%
++     \ifdim\pagetotal>0pt
++      \vnthpt@navexam{LỜI GIẢI}{\arabic{examcount}}%
++     \fi
++    \fi
++    \fi
++    \fi
++   \fi
++  }{\vnthptsolstart}%
++ \else\vnthptsolstart\fi
++ \vnthpt@solprevioustrue}
+ \newcommand{\vnthptkeycols}{6}
+ \newcommand{\vnthpttfcols}{2}
+ \newcommand{\vnthptsaqcols}{3}
+@@ -118,10 +141,15 @@
+   \ifstrequal{#1}{flow}{#2}{%
+    \setbox\vnthpt@solutionbox=\vbox{%
+     \hsize=\linewidth\parindent=0pt\relax #2\par}%
+-   \ifstrequal{#1}{short}{\box\vnthpt@solutionbox}{%
++   % Even an explicitly short solution must fit a usable page/column.
++   % Unbox oversized content rather than creating an unbreakable overflow.
++   \ifdim\dimexpr\ht\vnthpt@solutionbox+\dp\vnthpt@solutionbox\relax>.8\textheight
++    \unvbox\vnthpt@solutionbox
++   \else\ifstrequal{#1}{short}{\box\vnthpt@solutionbox}{%
+     \ifdim\dimexpr\ht\vnthpt@solutionbox+\dp\vnthpt@solutionbox\relax<\vnthpt@shortlines\baselineskip
+      \box\vnthpt@solutionbox
+     \else\unvbox\vnthpt@solutionbox\fi}%
++   \fi
+   }%
+  \else #2\fi}
+ % A command (not an environment): it can safely close and reopen multicols.
+@@ -145,7 +173,8 @@
+ \newcommand\vnthpt@solsubhead{\vnthpt@navexam{LỜI GIẢI}{\arabic{examcount}}
+ \phantomsection\label{exam:detail:\arabic{examcount}}\vnthpt@navtarget{vnthpt.nav.detail.\arabic{examcount}}
+ \pdfbookmark[1]{Lời giải}{vnthpt.detail.\arabic{examcount}}%
+-  \Needspace{8\baselineskip}%
++  % Reserve the heading, part bar, question label and opening lines together.
++  \Needspace{12\baselineskip}%
+   \par\addvspace{3\vnthpt@unit}\noindent
+   {\vnthpt@fontsection\color{maincolor}HƯỚNG DẪN \& LỜI GIẢI CHI TIẾT\par}%
+   \nobreak\vspace{2pt}{\color{accentcolor}\hrule height 1.2pt}%
+@@ -171,7 +200,7 @@
+   \ifvnthpt@accessible\def\vnthptsolcols{1}\fi
+   \vnthpt@semanticparagraphs
+   \setlength\parskip{2pt plus .5pt minus .5pt}%
+-  \vnthptsolstart
++  \vnthpt@nextsolutionpage
+   \setcounter{examcount}{#1}\setcounter{partinexam}{0}\setcounter{question}{0}%
+   \global\vnthpt@solstartedfalse\global\vnthpt@solmcfalse
+   \gdef\vnthpt@lastspid{}\gdef\vnthpt@lastsid{}%
+@@ -185,6 +214,7 @@
+   \par}
+ \newcommand{\printallsolutions}{%
+   \begingroup
++    \vnthpt@solpreviousfalse
+     \edef\vnthpt@savedexam{\the\value{examcount}}%
+     \renewcommand{\vnthpt@anchorprefix}{S}%
+     \let\vnthptsolexambegin\vnthpt@sol@exambegin
+--- baseline/vnthptbook-support.code.tex
++++ current/vnthptbook-support.code.tex
+@@ -1,4 +1,18 @@
+ % vnthptbook 3.1 — support
++\RequirePackage{zref-abspage}
++\newcount\vnthpt@tfrowserial
++\newcommand\vnthpt@tfpreviouslabel{}
++% Absolute shipped pages, rather than the page counter, also work in multicols
++% and across front/main matter. Labels are written once, with the actual row.
++\newcommand\vnthpt@tfcontinuation{%
++ \ifdefempty{\vnthpt@tfpreviouslabel}{}{%
++  \@tempcnta=\zref@extractdefault{\vnthpt@tfrowlabel}{abspage}{0}\relax
++  \@tempcntb=\zref@extractdefault{\vnthpt@tfpreviouslabel}{abspage}{0}\relax
++  \ifnum\@tempcnta>\@tempcntb\relax
++   \ifnum\@tempcntb>0\relax
++    {\vnthpt@fontmeta\color{subcolor}Câu~\thequestion\space (tiếp)\par}\nobreak
++   \fi
++  \fi}}
+ \colorlet{vnthptprotrue}{green!45!black}
+ \colorlet{vnthptprofalse}{red!70!black}
+ \colorlet{vnthptprowarn}{orange!85!black}
+@@ -7,15 +21,24 @@
+ \newcommand\vnthpt@pro@tfchar{}
+ \newif\ifvnthpt@pro@truth
+ \newcommand\vnthpt@pro@checktruth[1]{\vnthpt@pro@truthfalse\IfEqCase{#1}{{D}{\vnthpt@pro@truthtrue}{d}{\vnthpt@pro@truthtrue}{T}{\vnthpt@pro@truthtrue}{t}{\vnthpt@pro@truthtrue}{1}{\vnthpt@pro@truthtrue}}[]}
+-\newcommand\vnthpt@pro@tfrow[3]{\par\begingroup\vnthpt@pro@checktruth{#2}%
++\newcommand\vnthpt@pro@tfrow[3]{\par
++ \global\advance\vnthpt@tfrowserial by1\relax
++ \edef\vnthpt@tfrowlabel{vnthpt.tfrow.\the\vnthpt@tfrowserial}%
++ \Needspace{4\baselineskip}%
++ \vnthpt@tfcontinuation
++ \begingroup\vnthpt@pro@checktruth{#2}%
+  \ifvnthpt@pro@truth\colorlet{vnthpt@pro@edge}{vnthptprotrue}\def\vnthpt@pro@word{ĐÚNG}\else\colorlet{vnthpt@pro@edge}{vnthptprofalse}\def\vnthpt@pro@word{SAI}\fi
+- \begin{tcolorbox}[enhanced,breakable,colback=vnthpt@pro@edge!3!white,colframe=vnthpt@pro@edge!25!white,boxrule=\vnthpt@hairline,arc=2pt,left=2\vnthpt@unit,right=2\vnthpt@unit,top=\vnthpt@unit,bottom=\vnthpt@unit,before skip=4pt,after skip=4pt,borderline west={\vnthpt@emphasis}{0pt}{vnthpt@pro@edge}]
+- \tcbox[on line,colback=vnthpt@pro@edge,colframe=vnthpt@pro@edge,colupper=white,boxrule=0pt,arc=2pt,left=5pt,right=5pt,top=2pt,bottom=2pt]{\sffamily\bfseries\scriptsize #1)~\vnthpt@pro@word}\par\nobreak\smallskip #3
+- \end{tcolorbox}\endgroup}
++ \begin{tcolorbox}[enhanced,breakable,colback=vnthpt@pro@edge!3!white,colframe=vnthpt@pro@edge!25!white,boxrule=\vnthpt@hairline,arc=2pt,left=2\vnthpt@unit,right=2\vnthpt@unit,top=\vnthpt@unit,bottom=\vnthpt@unit,before skip=4pt,after skip=4pt,borderline west={\vnthpt@emphasis}{0pt}{vnthpt@pro@edge},title after break={Câu~\thequestion\space (tiếp) · ý #1},fonttitle=\vnthpt@fontmeta,coltitle=subcolor,colbacktitle=white]
++ \zref@labelbyprops{\vnthpt@tfrowlabel}{abspage}%
++ \tcbox[on line,colback=vnthpt@pro@edge,colframe=vnthpt@pro@edge,colupper=white,boxrule=0pt,arc=2pt,left=5pt,right=5pt,top=2pt,bottom=2pt]{\sffamily\bfseries\scriptsize #1)~\vnthpt@pro@word}\par\nobreak\smallskip #3\par\nobreak
++ \zref@labelbyprops{\vnthpt@tfrowlabel.end}{abspage}%
++ \end{tcolorbox}\endgroup
++ \edef\vnthpt@tfpreviouslabel{\vnthpt@tfrowlabel.end}}
+ \newenvironment{tfsol}{\par\begingroup\setcounter{vnthpttfsolitem}{0}%
++ \let\vnthpt@tfpreviouslabel\@empty
+  \edef\vnthpt@pro@tfkey{\vnthptgetkey{\arabic{examcount}}{\arabic{partinexam}}{\arabic{question}}}%
+  }{\par\endgroup}
+-\NewDocumentCommand\tfitem{m g g}{\IfNoValueTF{#2}{%
++\NewDocumentCommand\tfitem{+m +g +g}{\IfNoValueTF{#2}{%
+  \stepcounter{vnthpttfsolitem}\StrChar{\vnthpt@pro@tfkey}{\arabic{vnthpttfsolitem}}[\vnthpt@pro@tfchar]%
+  \vnthpt@pro@tfrow{\alph{vnthpttfsolitem}}{\vnthpt@pro@tfchar}{#1}%
+  }{\IfNoValueTF{#3}{\PackageError{vnthptbook}{tfitem needs explanation}{Use \string\tfitem{a}{D}{explanation}}}{\stepcounter{vnthpttfsolitem}\vnthpt@pro@tfrow{#1}{#2}{#3}}}}
+--- baseline/vnthptbook-editorial.code.tex
++++ current/vnthptbook-editorial.code.tex
+@@ -109,13 +109,34 @@
+   \fi
+  \fi}
+ \newcommand\vnthpt@navhead{{\vnthpt@fontmeta\color{subcolor}%
+- \def\vnthpt@firstrole{}\def\vnthpt@lastrole{}\def\vnthpt@lastid{0}\def\vnthpt@lastname{}\def\vnthpt@lastcode{}%
+- \def\vnthpt@navdata##1##2##3##4{\def\vnthpt@firstrole{##1}}\firstmarks\vnthpt@navmarks
++ \def\vnthpt@firstrole{}\def\vnthpt@firstid{0}\def\vnthpt@firstcode{}\def\vnthpt@lastrole{}\def\vnthpt@lastid{0}\def\vnthpt@lastname{}\def\vnthpt@lastcode{}%
++ \def\vnthpt@navdata##1##2##3##4{\def\vnthpt@firstrole{##1}\def\vnthpt@firstid{##2}\def\vnthpt@firstcode{##4}}\firstmarks\vnthpt@navmarks
+  \def\vnthpt@navdata##1##2##3##4{\def\vnthpt@lastrole{##1}\def\vnthpt@lastid{##2}\def\vnthpt@lastname{##3}\def\vnthpt@lastcode{##4}}\botmarks\vnthpt@navmarks
+  \ifdefstring{\vnthpt@firstrole}{ĐÁP ÁN}{\ifdefstring{\vnthpt@lastrole}{LỜI GIẢI}{\def\vnthpt@lastrole{ĐÁP ÁN · LỜI GIẢI}}{}}{}%
+- \vnthpt@navheading{\vnthpt@lastrole}{\vnthpt@lastid}{\vnthpt@lastname}{\vnthpt@lastcode}}}
++ \ifnum\vnthpt@firstid>0\relax
++  \ifnum\vnthpt@firstid=\vnthpt@lastid\relax
++   \vnthpt@navheading{\vnthpt@lastrole}{\vnthpt@lastid}{\vnthpt@lastname}{\vnthpt@lastcode}%
++  \else
++   \makebox[\headwidth][l]{\textbf{ĐÁP ÁN · LỜI GIẢI}\enspace/\enspace
++    Đề \two@digits{\vnthpt@firstid}–\two@digits{\vnthpt@lastid}\hfill
++    Mã đề \vnthpt@firstcode\,/\,\vnthpt@lastcode}%
++  \fi
++ \else\vnthpt@navheading{\vnthpt@lastrole}{\vnthpt@lastid}{\vnthpt@lastname}{\vnthpt@lastcode}\fi}}
+ \newcommand\vnthpt@navfoot{\ifvnthpt@print\else {\sffamily\fontsize{8}{10}\selectfont\color{subcolor}%
+- \let\vnthpt@navdata\vnthpt@navlinks\botmarks\vnthpt@navmarks}\fi}
++ \def\vnthpt@firstid{0}\def\vnthpt@lastid{0}%
++ \def\vnthpt@navdata##1##2##3##4{\def\vnthpt@firstid{##2}}\firstmarks\vnthpt@navmarks
++ \def\vnthpt@navdata##1##2##3##4{\def\vnthpt@lastid{##2}}\botmarks\vnthpt@navmarks
++ \ifnum\vnthpt@firstid>0\relax
++  \ifnum\vnthpt@firstid=\vnthpt@lastid\relax
++   \let\vnthpt@navdata\vnthpt@navlinks\botmarks\vnthpt@navmarks
++  \else
++   \vnthpt@safejump{vnthpt.toc}{Mục lục}%
++   \quad\vnthpt@safejump{vnthpt.nav.problem.\vnthpt@firstid}{Đề \two@digits{\vnthpt@firstid}}%
++   \quad\vnthpt@safejump{vnthpt.nav.key.\vnthpt@firstid}{Đáp án \two@digits{\vnthpt@firstid}}%
++   \quad\vnthpt@safejump{vnthpt.nav.problem.\vnthpt@lastid}{Đề \two@digits{\vnthpt@lastid}}%
++   \quad\vnthpt@safejump{vnthpt.nav.key.\vnthpt@lastid}{Đáp án \two@digits{\vnthpt@lastid}}%
++  \fi
++ \else\let\vnthpt@navdata\vnthpt@navlinks\botmarks\vnthpt@navmarks\fi}\fi}
+ \fancypagestyle{vnthpt}{\fancyhf{}\fancyhead[L]{\vnthpt@navhead}%
+  \if@twoside\fancyfoot[LE,RO]{\vnthpt@badge{}}\fancyfoot[RE,LO]{\vnthpt@navfoot}%
+  \else\fancyfoot[R]{\vnthpt@badge{}}\fancyfoot[L]{\vnthpt@navfoot}\fi}
+--- baseline/vnthptbook-config.code.tex
++++ current/vnthptbook-config.code.tex
+@@ -8,6 +8,9 @@
+  solution-sections/.is choice,
+  solution-sections/flow/.code={\vnthpt@flowsectionstrue},
+  solution-sections/fullwidth/.code={\vnthpt@flowsectionsfalse},
++ solution-openings/.is choice,
++ solution-openings/adaptive/.code={\def\vnthpt@solutionopenings{adaptive}},
++ solution-openings/page/.code={\def\vnthpt@solutionopenings{page}},
+  density/.is choice,
+  density/balanced/.code={\def\vnthpt@density{balanced}\def\vnthpt@qspace{2\vnthpt@unit}\def\vnthpt@solspace{\vnthpt@unit}\setlength\parskip{3pt plus 1pt minus .5pt}},
+  density/compact/.code={\def\vnthpt@density{compact}\def\vnthpt@qspace{1.5\vnthpt@unit}\def\vnthpt@solspace{.75\vnthpt@unit}\setlength\parskip{2pt plus 1pt minus .5pt}},
+--- baseline/build-standalone.py
++++ current/build-standalone.py
+@@ -1,9 +1,9 @@
+ from pathlib import Path
+ import re
+ root=Path(__file__).resolve().parent
+-loader=(root/'vnthptbook.sty').read_text()
+-def expand(m):return '\n% --- '+m[1]+' ---\n'+(root/m[1]).read_text()+'\n'
++loader=(root/'vnthptbook.sty').read_text(encoding='utf-8')
++def expand(m):return '\n% --- '+m[1]+' ---\n'+(root/m[1]).read_text(encoding='utf-8')+'\n'
+ flat=re.sub(r'\\input\{(vnthptbook-[^}]+\.code\.tex)\}',expand,loader)
+ (root/'standalone').mkdir(exist_ok=True)
+-(root/'standalone/vnthptbook.sty').write_text(flat)
++(root/'standalone/vnthptbook.sty').write_text(flat,encoding='utf-8')
+ print('Generated standalone/vnthptbook.sty')
+--- baseline/README.md
++++ current/README.md
+@@ -60,6 +60,16 @@
+ ```
+ 
+ Đặt riêng cho từng đề bằng `\SetExamSolutionColumns{1}{1}` và `\SetExamSolutionColumns{2}{2}`; không cần vá macro riêng. Chính sách đọc tuyến tính vẫn ưu tiên một cột.
++
++### Quy tắc giữ khối và ngắt trang
++
++`\vnthptsetup{solution-openings=adaptive}` là mặc định: từ đề thứ hai trong luồng lời giải màn hình thông thường, gói cho phép mở phần đáp án kế tiếp trên trang hiện tại nếu còn ít nhất khoảng 65% chiều cao vùng chữ cộng khoảng cách chuyển tiếp. Trang có hai đề ghi cả hai số đề/mã đề ở đầu trang và các liên kết phân biệt ở chân trang. Lần mở đầu tiên, bản in, chính sách mở bên phải, bản đọc tuyến tính và chế độ chỉ đáp án vẫn mở trang riêng. Đặt `solution-openings=page` để giữ cách mở trang riêng cho mọi đề như trước.
++
++Các ý Đúng/Sai vẫn được ngắt giữa các hộp thay vì giữ cứng cả câu. Khi sang trang, gói thêm `Câu … (tiếp)`; nếu một ý dài tự ngắt qua nhiều trang, phần tiếp có cả số câu và ký hiệu ý. Gói dùng `zref-abspage` để đối chiếu trang thực; biên dịch ít nhất ba lượt và tiếp tục nếu còn thông báo cần chạy lại. `\tfitem` chấp nhận giải thích nhiều đoạn trong cả cú pháp một và ba đối số.
++
++Trong lời giải hai cột, khối gắn `[short]` nhưng cao hơn 80% vùng chữ được thả cho ngắt bình thường thay vì giữ thành một khối quá khổ. Nội dung được xử lý một lần. Các khối tác giả chủ động giữ bằng `argumentblock`, hình không ngắt hoặc công thức nguyên khối vẫn cần đủ nhỏ để đặt vừa trang.
++
++Bằng chứng trước/sau và giới hạn của lần tinh chỉnh này nằm trong `design-review/step2-2026-11-07/REVIEW.md`; bộ chuẩn của Bước 1 được giữ nguyên.
+ 
+ Các cỡ chữ/leading trên dùng số pt, không thêm hậu tố. Cỡ chữ cần nằm trong 8–96 pt; leading không nhỏ hơn cỡ chữ. Khi tăng cỡ chữ, đặt cả hai khóa trong cùng lần cấu hình. Số cột lựa chọn: `auto`, `1`, `2`, `4`; số cột lời giải: `1`, `2`.
+ 

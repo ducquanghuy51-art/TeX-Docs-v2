@@ -1,0 +1,49 @@
+% Thử nghiệm các cơ chế rủi ro của plan-001 (M2). Không phụ thuộc mcs.cls.
+% Kiểm tự động bằng tests/scripts/verify_mechanics.py.
+\documentclass{article}
+\usepackage[paperwidth=210mm,paperheight=275mm,margin=0pt]{geometry}
+\usepackage{fontspec,tikz}
+\usepackage[most]{tcolorbox}
+\usetikzlibrary{shadows.blur}
+\newlength{\U}
+\setlength{\U}{\dimexpr\paperwidth/1104\relax}
+\newfontfamily\serif{texgyretermes}[Extension=.otf,UprightFont=*-regular]
+\newfontfamily\wideplain{LibreFranklin}[Extension=.otf,UprightFont=*-ExtraBold]
+\newfontfamily\widefaked{LibreFranklin}[Extension=.otf,UprightFont=*-ExtraBold,FakeStretch=1.10]
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+% 1. Độ chính xác của đơn vị U: sai số khi cộng đủ bề rộng trang, tính bằng sp.
+\newlength{\spikeerr}
+\setlength{\spikeerr}{\dimexpr 1104\U-\paperwidth\relax}
+\typeout{SPIKE-UERR=\number\spikeerr}
+\setlength{\topskip}{0pt}
+% 2-6. Mọi đối tượng đặt theo toạ độ tuyệt đối, gốc ở góc trên trái, y đi xuống.
+\AddToHookNext{shipout/foreground}{%
+  \put(0,0){%
+    \begin{tikzpicture}[x=\U,y=-\U]
+      \useasboundingbox (0,0) rectangle (0,0);
+      % 4. định vị theo trang
+      \fill[black] (100,100) rectangle (300,200);
+      % 5. bóng mờ
+      \fill[white,blur shadow={shadow blur steps=8,shadow xshift=0pt,shadow yshift=-6\U,
+        shadow blur radius=8\U,shadow opacity=45}] (600,100) rectangle (900,200);
+      % 2. lưới baseline 24U: 6 dòng, baseline đầu tại y=316
+      \node[anchor=base west,inner sep=0pt,outer sep=0pt] at (100,316)
+        {\parbox[t]{600\U}{\serif\fontsize{19.9\U}{24\U}\selectfont
+          HHHH\par HHHH\par HHHH\par HHHH\par HHHH\par HHHH}};
+      % 3. kéo giãn ngang
+      \node[anchor=base west,inner sep=0pt] at (100,540)
+        {\wideplain\fontsize{30\U}{36\U}\selectfont HHHHHHHHHH};
+      \node[anchor=base west,inner sep=0pt] at (100,600)
+        {\widefaked\fontsize{30\U}{36\U}\selectfont HHHHHHHHHH};
+      % 6. tab đè lên viền trên của hộp
+      \node[anchor=north west,inner sep=0pt,outer sep=0pt] at (100,700) {%
+        \begin{tcolorbox}[enhanced,width=442\U,height=200\U,colback=white,colframe=black,
+          boxrule=4\U,arc=28\U,left=0pt,right=0pt,top=0pt,bottom=0pt,
+          overlay={\fill[black!55] ([xshift=-9\U,yshift=7\U]frame.north west)
+            rectangle ++(156\U,-33\U);}]
+        \end{tcolorbox}};
+    \end{tikzpicture}}}
+\null
+\end{document}

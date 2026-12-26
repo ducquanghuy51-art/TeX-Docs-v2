@@ -1,0 +1,51 @@
+% Nghiệm thu M2. Chạy trong alevelpm1/:
+%   latexmk tests/test-m2-page.tex
+%   python tests/py/measure_drawings.py
+% Biến thể option: \def\apmtestopts{nobleed} trước \input (script tự làm).
+\providecommand\apmtestopts{}
+\expandafter\documentclass\expandafter[\apmtestopts]{alevelpm1}
+\apmsetup{runninghead={Chapter 1: Quadratics}}
+\makeatletter
+% Một trang thử. Các từ mốc: BODYMARK (mép trái cột chính), RIGHTMARK (mép
+% phải cột chính), MPARMARK và MNOTEMARK (cột ghi chú).
+\newcommand\apmtestpage{%
+  \noindent BODYMARK\hfill RIGHTMARK\par
+  \noindent\rule{\textwidth}{0.5bp}\par
+  \noindent Page \thepage: lorem ipsum dolor sit amet, consectetur adipiscing
+  elit. Sed do eiusmod tempor incididunt ut labore.%
+  \marginpar{\noindent MPARMARK}\par
+  \vskip120bp
+  \noindent Second paragraph.\marginnote{\noindent MNOTEMARK}\par
+  % Dòng chạm đáy vùng chữ.
+  \vfill\noindent BOTTOMMARK\par
+  \clearpage}
+\newcommand\apmtestgeometry{%
+  \typeout{APM-GEOM textwidth=\the\textwidth\space textheight=\the\textheight
+    \space paper=\the\paperwidth x\the\paperheight}}
+\makeatother
+
+\begin{document}
+\apmtestgeometry
+% (1) trang 1..6, phần thân
+\apmtestpage\apmtestpage\apmtestpage\apmtestpage\apmtestpage\apmtestpage
+% (2) tiền truyện i..v
+\frontmatter
+\apmsetup{runninghead=Contents}
+\apmtestpage\apmtestpage\apmtestpage\apmtestpage\apmtestpage
+% (3) trở lại phần thân: đánh số lại từ 1
+\mainmatter
+\apmsetup{runninghead={Chapter 1: Quadratics}}
+\apmtestpage\apmtestpage
+% (4) số 2 và 3 chữ số, cả chẵn lẫn lẻ
+\setcounter{page}{30}\apmtestpage\apmtestpage
+\setcounter{page}{100}\apmtestpage\apmtestpage
+\setcounter{page}{286}\apmtestpage\apmtestpage
+% (5) trang mở chương giả lập: ẩn header, vẫn có tab; trang sau hiện lại
+\makeatletter\apm@setopener\makeatother
+\apmtestpage\apmtestpage
+% (6) running head 80 ký tự: đúng một cảnh báo APM-W05, không gập dòng
+\setcounter{page}{301}
+\apmsetup{runninghead={Chapter 10: A very long running head that must never
+  wrap onto a second line of the header}}
+\apmtestpage\apmtestpage\apmtestpage
+\end{document}

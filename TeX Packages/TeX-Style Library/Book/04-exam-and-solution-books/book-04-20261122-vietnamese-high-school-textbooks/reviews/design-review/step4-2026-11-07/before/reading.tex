@@ -1,0 +1,5 @@
+% !TeX program = xelatex
+\PassOptionsToPackage{accessibility=enhanced}{vnthptbook}
+% This reading copy omits handwriting worksheets; main.pdf retains them.
+\AddToHook{begindocument/end}{\vnthptomrfalse\vnthptscorecardfalse}
+\input{main.tex}

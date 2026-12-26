@@ -1,0 +1,203 @@
+% apm-fonts.sty -- họ font original|free, \apmTYP*, ligature, metric CAL.
+% Cỡ và leading lấy từ apm-tokens. Không đặt lề, không định nghĩa màu mới.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apm-fonts}[2026/11/27 v0.1 APM fonts]
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+
+\apm@require{TYPsizebodyc}
+\apm@require{CALstretchserif}
+\apm@require{COL04}
+
+\directlua{
+  for _, name in ipairs({ "apm-noff.lua", "apm-metrics.lua" }) do
+    local p = kpse.find_file(name, "lua")
+    if not p then
+      for _, c in ipairs({ "lua/" .. name, "../lua/" .. name }) do
+        if lfs.isfile(c) then p = c break end
+      end
+    end
+    dofile(p)
+  end
+}
+
+% WordSpace={1,0,0}: khoảng cách từ CỐ ĐỊNH. Cả sách canh trái (GR-14); nếu để
+% co giãn, TeX co khoảng trắng để nhét thêm một từ, ngắt dòng khác bản mẫu.
+\defaultfontfeatures{Ligatures=TeX, WordSpace={1,0,0}}
+% fi, fl giữ ghép; ff bị tắt bởi apm-noff.lua (GR-24).
+
+\def\apm@fontoriginal{original}
+
+\ifx\apm@fontset\apm@fontoriginal
+  % ---------------------------------------------------------------- original ---
+  % Thiếu bất kỳ font gốc nào -> APM-E04.
+  \newcommand\apm@needfont[1]{%
+    \IfFontExistsTF{#1}{}{%
+      \apm@err{E04}{Original font '#1' not found}%
+        {Install the licensed font or use the class option fonts=free.}}}
+  \apm@needfont{Source Sans Pro}
+  \apm@needfont{Times New Roman MT Std}
+  \apm@needfont{Tekton Pro}
+  \apm@needfont{Symbol}
+  \apm@needfont{Mathematical Pi LT Std}
+  \apm@needfont{MT Extra}
+  \apm@needfont{ITC Zapf Dingbats Std}
+  \setmainfont{Times New Roman MT Std}
+  \setsansfont{Source Sans Pro}
+  \newfontfamily\apm@fam@serif{Times New Roman MT Std}
+  \let\apm@fam@serifbody\apm@fam@serif
+  \let\apm@fam@seriftoc\apm@fam@serif
+  \def\apm@sansfile{Source Sans Pro}
+  \newfontfamily\apm@fam@hand{Tekton Pro}
+  \newfontfamily\apm@fam@symbol{Symbol}
+  \newfontfamily\apm@fam@mathpi{Mathematical Pi LT Std}
+  \newfontfamily\apm@fam@mtextra{MT Extra}
+  \newfontfamily\apm@fam@dingbats{ITC Zapf Dingbats Std}
+\else
+  % -------------------------------------------------------------------- free ---
+  % Source Sans Pro (OFL, có sẵn trong TeX Live) = đúng họ chữ của bản gốc (GR-6).
+  % Times -> TeX Gyre Termes; toán -> STIX Two Math; viết tay -> Comic Neue.
+  % Math Pi, MT-Extra -> glyph STIX; bullet và mũi tên -> TikZ (M3/M4/M6).
+  \def\apm@sansfile{SourceSansPro}
+  \setsansfont{SourceSansPro}[Extension=.otf,
+    UprightFont=*-Regular, ItalicFont=*-RegularIt,
+    BoldFont=*-Bold, BoldItalicFont=*-BoldIt]
+  % TeX Gyre Termes, co giãn ngang theo từng mặt chữ (token CALstretch*).
+  \setmainfont{texgyretermes}[Extension=.otf,
+    UprightFont=*-regular, ItalicFont=*-italic,
+    BoldFont=*-bold, BoldItalicFont=*-bolditalic,
+    UprightFeatures={FakeStretch=\apmCALstretchserif},
+    ItalicFeatures={FakeStretch=\apmCALstretchserifital},
+    BoldFeatures={FakeStretch=\apmCALstretchserifbold},
+    BoldItalicFeatures={FakeStretch=\apmCALstretchserifbold}]
+  \newfontfamily\apm@fam@serif{texgyretermes}[Extension=.otf,
+    UprightFont=*-regular, ItalicFont=*-italic,
+    BoldFont=*-bold, BoldItalicFont=*-bolditalic,
+    UprightFeatures={FakeStretch=\apmCALstretchserif},
+    ItalicFeatures={FakeStretch=\apmCALstretchserifital},
+    BoldFeatures={FakeStretch=\apmCALstretchserifbold},
+    BoldItalicFeatures={FakeStretch=\apmCALstretchserifbold}]
+  \newfontfamily\apm@fam@serifbody{texgyretermes}[Extension=.otf,
+    UprightFont=*-regular, ItalicFont=*-italic,
+    BoldFont=*-bold, BoldItalicFont=*-bolditalic,
+    UprightFeatures={FakeStretch=\apmCALstretchserifbody},
+    ItalicFeatures={FakeStretch=\apmCALstretchserifital},
+    BoldFeatures={FakeStretch=\apmCALstretchserifbold},
+    BoldItalicFeatures={FakeStretch=\apmCALstretchserifbold}]
+  \newfontfamily\apm@fam@seriftoc{texgyretermes}[Extension=.otf,
+    UprightFont=*-regular, ItalicFont=*-italic,
+    BoldFont=*-bold, BoldItalicFont=*-bolditalic,
+    UprightFeatures={FakeStretch=\apmCALstretchseriftoc},
+    ItalicFeatures={FakeStretch=\apmCALstretchserifital},
+    BoldFeatures={FakeStretch=\apmCALstretchserifbold},
+    BoldItalicFeatures={FakeStretch=\apmCALstretchserifbold}]
+  \newfontfamily\apm@fam@hand{ComicNeue}[
+    Extension=.otf, UprightFont=*-Regular, ItalicFont=*-RegularItalic,
+    BoldFont=*-Bold, BoldItalicFont=*-BoldItalic]
+  \newfontfamily\apm@fam@symbol{STIXTwoMath-Regular.otf}
+  \let\apm@fam@mathpi\apm@fam@symbol
+  \let\apm@fam@mtextra\apm@fam@symbol
+  \let\apm@fam@dingbats\apm@fam@symbol
+\fi
+% --- Source Sans Pro (chung hai fontset) --------------------------------------
+% #1 lệnh, #2 mặt đứng, #3 mặt nghiêng, #4 tracking (rỗng = 0)
+\def\apm@fontfree{free}
+\newcommand\apm@sansfamily[4]{%
+  \ifx\apm@fontset\apm@fontfree
+    \newfontfamily#1{\apm@sansfile}[Extension=.otf, UprightFont=#2,
+      ItalicFont=#3, BoldFont=*-Bold, BoldItalicFont=*-BoldIt, #4]%
+  \else
+    \newfontfamily#1{\apm@sansfile}[#4]%
+  \fi}
+\apm@sansfamily\apm@fam@sans{*-Regular}{*-RegularIt}{}
+\apm@sansfamily\apm@fam@lab{*-Regular}{*-RegularIt}{LetterSpace=\apmCALtracklabel}
+\apm@sansfamily\apm@fam@ckt{*-Regular}{*-RegularIt}{LetterSpace=\apmCALtrackckt}
+\ifx\apm@fontset\apm@fontoriginal
+  \newfontfamily\apm@fam@semi{\apm@sansfile}
+    [UprightFont={* Semibold}, ItalicFont={* Semibold Italic}]
+  \newfontfamily\apm@fam@hdr{\apm@sansfile}[UprightFont={* Semibold},
+    ItalicFont={* Semibold Italic}, LetterSpace=\apmCALtrackhdr]
+  \newfontfamily\apm@fam@toct{\apm@sansfile}[UprightFont={* Semibold},
+    ItalicFont={* Semibold Italic}, LetterSpace=\apmCALtracktoct]
+\else
+  \apm@sansfamily\apm@fam@semi{*-Semibold}{*-SemiboldIt}{}
+  \apm@sansfamily\apm@fam@hdr{*-Semibold}{*-SemiboldIt}{LetterSpace=\apmCALtrackhdr}
+  \apm@sansfamily\apm@fam@toct{*-Semibold}{*-SemiboldIt}{LetterSpace=\apmCALtracktoct}
+\fi
+
+% Font toán nền; ánh xạ biến/toán tử chi tiết thuộc apm-math (M4).
+\setmathfont{STIXTwoMath-Regular.otf}
+
+% MD-16: hai dấu cách thật trong lớp text.
+\newcommand\apmdblspace{\ \ }
+
+% --- Kiểu chữ -------------------------------------------------------------------
+% #1 tên, #2 họ, #3 series, #4 shape, #5 khoá cỡ, #6 leading, #7 màu
+\newcommand\apm@deftype[7]{%
+  \expandafter\protected\expandafter\def\csname apmTYP#1\endcsname{%
+    #2#3#4%
+    \fontsize{\csname apmTYPsize#5\endcsname}{#6}\selectfont
+    \color{#7}}}
+\newcommand\apm@single[1]{\dimexpr\apmLEADsingle\dimexpr\csname apmTYPsize#1\endcsname\relax\relax}
+
+\apm@deftype{chnum}{\apm@fam@sans}{\bfseries}{\upshape}{chnum}{\apmLEADchapter}{COL01}
+\apm@deftype{chtitle}{\apm@fam@semi}{\mdseries}{\upshape}{chtitle}{\apmLEADchapter}{COL03}
+\apm@deftype{tab}{\apm@fam@semi}{\mdseries}{\upshape}{tab}{\apm@single{tab}}{COL03}
+\apm@deftype{lohead}{\apm@fam@sans}{\bfseries}{\upshape}{lohead}{\apm@single{lohead}}{COL04}
+\apm@deftype{body}{\apm@fam@serifbody}{\mdseries}{\upshape}{body}{\apmLEADbody}{COL04}
+\apm@deftype{bodyc}{\apm@fam@serif}{\mdseries}{\upshape}{bodyc}{\apmLEADbodyc}{COL04}
+\apm@deftype{ex}{\apm@fam@serif}{\mdseries}{\upshape}{ex}{\apmLEADex}{COL04}
+\apm@deftype{note}{\apm@fam@serif}{\mdseries}{\upshape}{note}{\apmLEADnote}{COL04}
+\apm@deftype{ck}{\apm@fam@serif}{\mdseries}{\upshape}{ck}{\apmLEADck}{COL04}
+\apm@deftype{ckt}{\apm@fam@ckt}{\bfseries}{\upshape}{ckt}{\apm@single{ckt}}{COL03}
+\apm@deftype{hdr}{\apm@fam@hdr}{\mdseries}{\upshape}{hdr}{\apm@single{hdr}}{COL03}
+\apm@deftype{sec}{\apm@fam@semi}{\mdseries}{\upshape}{sec}{\apm@single{sec}}{COL01}
+\apm@deftype{label}{\apm@fam@lab}{\bfseries}{\upshape}{label}{\apm@single{label}}{COL03}
+\apm@deftype{item}{\apm@fam@semi}{\mdseries}{\upshape}{item}{\apmLEADex}{COL04}
+\apm@deftype{ans}{\apm@fam@serif}{\bfseries}{\upshape}{ans}{\apmLEADbodyc}{COL04}
+\apm@deftype{bi}{\apm@fam@serif}{\bfseries}{\itshape}{bi}{\apmLEADbodyc}{COL04}
+\apm@deftype{sol}{\apm@fam@serif}{\mdseries}{\upshape}{sol}{\apmLEADbodyc}{COL08}
+\apm@deftype{comm}{\apm@fam@serif}{\mdseries}{\upshape}{comm}{\apmLEADbodyc}{COL04}
+\apm@deftype{hand}{\apm@fam@hand}{\mdseries}{\upshape}{hand}{\apmLEADbodyc}{COL10}
+\apm@deftype{term}{\apm@fam@serif}{\bfseries}{\upshape}{term}{\apmLEADbodyc}{COL13}
+\apm@deftype{fig}{\apm@fam@serif}{\mdseries}{\upshape}{fig}{\apm@single{fig}}{COL04}
+\apm@deftype{kp}{\apm@fam@serif}{\mdseries}{\upshape}{kp}{\apmLEADnote}{COL04}
+\apm@deftype{mark}{\apm@fam@serif}{\bfseries}{\upshape}{mark}{\apmLEADex}{COL04}
+\apm@deftype{cite}{\apm@fam@serif}{\mdseries}{\itshape}{cite}{\apmLEADex}{COL04}
+\apm@deftype{toct}{\apm@fam@toct}{\mdseries}{\upshape}{toct}{\apm@single{toct}}{COL01}
+\apm@deftype{tocone}{\apm@fam@serif}{\bfseries}{\upshape}{tocone}{\apmLEADtocone}{COL01}
+\apm@deftype{toconex}{\apm@fam@serif}{\bfseries}{\upshape}{toconex}{\apmLEADtocone}{COL21}
+\apm@deftype{toctwo}{\apm@fam@seriftoc}{\mdseries}{\upshape}{toctwo}{\apmLEADtoctwo}{COL04}
+\apm@deftype{mathi}{\apm@fam@serif}{\mdseries}{\itshape}{math}{\apmLEADbodyc}{COL04}
+\apm@deftype{mathop}{\apm@fam@symbol}{\mdseries}{\upshape}{math}{\apmLEADbodyc}{COL04}
+\apm@deftype{tocmath}{\apm@fam@seriftoc}{\mdseries}{\upshape}{tocmath}{\apmLEADtoctwo}{COL04}
+% TYP-SUP: mũ 0,7x, kế thừa họ và màu hiện hành (hiện thực toán ở M4).
+\protected\def\apmTYPsup{%
+  \fontsize{\fpeval{\apmTYPsupratio*\f@size}pt}{\f@baselineskip}\selectfont}
+% TYP-BULLET: vẽ ô vuông STR-03 thay cho glyph (M3); cũng dùng làm nhãn.
+\protected\def\apmTYPbullet{\color{COL01}\rule{\apmSTRthreesize}{\apmSTRthreesize}}
+% TYP-MATH (display): chưa có mẫu (WL-09'), mặc định theo thân văn bản.
+\protected\def\apmTYPmath{\apmTYPmathi}
+% TYP-CAP: chưa xuất hiện (WL-26); \apmcaption no-op thuộc M4.
+\protected\def\apmTYPcap{\apmTYPfig}
+% TYP-LEAD: bảng leading duy nhất \apmLEAD*; lệnh đặt leading thân.
+\protected\def\apmTYPlead{\baselineskip=\apmLEADbodyc\relax}
+
+% --- Metric CAL (\apmmetric) -------------------------------------------------------
+\newsavebox\apm@metricbox
+\newcommand\apm@metricwidth{}
+% \apmmetric{CAL-nn}: in chuỗi chuẩn đúng font/cỡ và ghi độ rộng.
+\newcommand\apmmetric[1]{%
+  \ifcsname apm@cal@text@#1\endcsname
+    \sbox\apm@metricbox{\frenchspacing
+      \csname apmTYP\csname apm@cal@style@#1\endcsname\endcsname
+      \csname apm@cal@text@#1\endcsname}%
+    \directlua{apm.metrics.record("#1", \the\apm@metricbox)}%
+    \edef\apm@metricwidth{\directlua{apm.metrics.format(apm.metrics.rows["#1"])}}%
+    \usebox\apm@metricbox
+  \else
+    \apm@err{E03}{Required token '#1' is not declared}{Use CAL-01..CAL-21.}%
+  \fi}
+\newcommand\apmmetricdump[1]{%
+  \directlua{apm.metrics.dump("\luaescapestring{#1}", "\apm@fontset")}}
+\endinput

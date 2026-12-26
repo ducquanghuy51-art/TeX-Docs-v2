@@ -1,0 +1,83 @@
+% Hanh vi tu dong cua CMP-15..18, 24, 33 (khong ep dong, khong \noindent).
+% Moi doan mo dau bang the Qxx de tests/check_behaviour.py tim duoc.
+\documentclass{ib-physics}
+\begin{document}
+\ibSetChapterColors{1}\setcounter{chapter}{1}\setcounter{page}{3}
+\ibType{BODY}\ibRagged
+Qaa first paragraph of the page.
+
+Qab a second paragraph after a blank line.
+
+\begin{ibbullets}
+\item Qac an item whose text is long enough to wrap onto a second line so that the hanging
+indent of the continuation line can be measured against the first line Qad end.
+\item Qae a short item.
+\end{ibbullets}
+
+Qaf paragraph after a list with a blank line.
+
+Qag the paragraph after that one.
+\begin{ibbullets}
+\item Qah item.
+\end{ibbullets}
+Qai text that follows a list with no blank line.
+
+\begin{ibbullets}
+\item Qaj item of first list.
+\end{ibbullets}
+\begin{ibbullets}
+\item Qak item of a second list right after.
+\end{ibbullets}
+
+Qal paragraph after two lists.
+
+\ibHtwo{Qam a level two heading that is deliberately long so that it has to wrap onto a
+second line of the column Qan}
+Qao paragraph after a level two heading.
+
+Qap the next paragraph.
+
+\ibHthree{Qaq a level three heading that is also long enough to be wrapped onto a second
+line of the text column Qar}
+Qas paragraph after a level three heading.
+
+\ibHfour{Qat a level four heading}
+Qau paragraph after a level four heading.
+\begin{ibbullets}
+\item Qav item.
+\end{ibbullets}
+\ibHtwo{Qaw heading right after a list}
+Qax paragraph after that heading.
+
+Qay one more paragraph.
+
+\ibsection{Qaz Section title}{an idea sentence long enough to continue on a second line
+because the title and the idea share one paragraph Qba}
+Qbb paragraph after a section heading.
+
+Qbc the next paragraph.
+
+\ibsection{Qbd Short section}{}
+Qbe paragraph after a section without an idea.
+
+\newpage
+% --- ngat trang: tieu de khong duoc nam cuoi trang ---
+\newcount\ibn \ibn=0
+\loop Qfill line.\par \advance\ibn1 \ifnum\ibn<54 \repeat
+\ibHtwo{Qbf heading near the bottom}
+Qbg first line after it.\newline second line.\newline third line.\newline fourth line.
+
+\newpage
+% --- ngat trang: danh sach cat giua cac muc ---
+\ibn=0
+% 52 dong de lai cho cho khoang 3-4 muc o cuoi trang
+\loop Qfill line.\par \advance\ibn1 \ifnum\ibn<52 \repeat
+\begin{ibbullets}
+\item Qbh one\item Qbi two\item Qbj three\item Qbk four\item Qbl five\item Qbm six
+\item Qbn seven\item Qbo eight
+\end{ibbullets}
+Qbp paragraph after the broken list.
+
+\clearpage
+\typeout{IBTOC=\detokenize{checked}}
+\end{document}

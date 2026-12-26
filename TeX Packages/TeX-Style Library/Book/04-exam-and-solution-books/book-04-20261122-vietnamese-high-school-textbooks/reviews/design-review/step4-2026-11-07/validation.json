@@ -1,0 +1,582 @@
+{
+  "cases": {
+    "main": {
+      "pages": 26,
+      "links_checked": 157,
+      "warnings": []
+    },
+    "print": {
+      "pages": 34,
+      "links_checked": 103,
+      "warnings": []
+    },
+    "reading": {
+      "pages": 26,
+      "links_checked": 160,
+      "warnings": []
+    },
+    "a4": {
+      "pages": 26,
+      "links_checked": 156,
+      "warnings": []
+    },
+    "print-a4": {
+      "pages": 32,
+      "links_checked": 103,
+      "warnings": []
+    },
+    "reading-a4": {
+      "pages": 25,
+      "links_checked": 156,
+      "warnings": []
+    },
+    "teacher": {
+      "pages": 30,
+      "links_checked": 173,
+      "warnings": []
+    },
+    "keyonly": {
+      "pages": 21,
+      "links_checked": 100,
+      "warnings": []
+    },
+    "accessibility-test": {
+      "pages": 4,
+      "links_checked": 21,
+      "warnings": []
+    },
+    "columns-test": {
+      "pages": 4,
+      "links_checked": 31,
+      "warnings": []
+    },
+    "semantic-test": {
+      "pages": 6,
+      "links_checked": 24,
+      "warnings": []
+    },
+    "pageflow-regression": {
+      "pages": 10,
+      "links_checked": 42,
+      "warnings": []
+    },
+    "column-transitions": {
+      "pages": 6,
+      "links_checked": 46,
+      "warnings": []
+    },
+    "column-transitions-flow": {
+      "pages": 6,
+      "links_checked": 46,
+      "warnings": []
+    },
+    "column-transitions-reading": {
+      "pages": 6,
+      "links_checked": 46,
+      "warnings": []
+    },
+    "column-transitions-inherit": {
+      "pages": 6,
+      "links_checked": 46,
+      "warnings": []
+    },
+    "compact": {
+      "pages": 26,
+      "links_checked": 157,
+      "warnings": []
+    },
+    "relaxed": {
+      "pages": 27,
+      "links_checked": 160,
+      "warnings": []
+    },
+    "spacing-proof": {
+      "pages": 3,
+      "links_checked": 12,
+      "warnings": []
+    },
+    "spacing-proof-compact": {
+      "pages": 3,
+      "links_checked": 12,
+      "warnings": []
+    },
+    "spacing-proof-relaxed": {
+      "pages": 3,
+      "links_checked": 12,
+      "warnings": []
+    },
+    "spacing-proof-unit5": {
+      "pages": 3,
+      "links_checked": 12,
+      "warnings": []
+    },
+    "spacing-proof-custom": {
+      "pages": 3,
+      "links_checked": 12,
+      "warnings": []
+    }
+  },
+  "checks": {
+    "main": {
+      "before_pages": 26,
+      "after_pages": 26,
+      "identical_page_indices": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        21,
+        22,
+        26
+      ],
+      "blank_pages": [],
+      "data_and_question_key_destinations_unchanged": true,
+      "full_width_argument_page": 20
+    },
+    "print": {
+      "before_pages": 34,
+      "after_pages": 34,
+      "identical_page_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        27,
+        28,
+        29,
+        33,
+        34
+      ],
+      "blank_pages": [
+        2,
+        8,
+        14,
+        18,
+        24,
+        28,
+        33
+      ],
+      "data_and_question_key_destinations_unchanged": true,
+      "full_width_argument_page": 25
+    },
+    "reading": {
+      "before_pages": 26,
+      "after_pages": 26,
+      "identical_page_indices": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        26
+      ],
+      "blank_pages": [],
+      "data_and_question_key_destinations_unchanged": true,
+      "full_width_argument_page": 19
+    },
+    "column-transitions": {
+      "column_probes": [
+        [
+          "E1-P1-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q1",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P1-Q2",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q3",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P2-Q1-HINT",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P2-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P2-Q2",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P3-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P3-Q2",
+          "2",
+          "201.3507"
+        ]
+      ],
+      "content_once": true,
+      "isolated_short_heading_same_column": true
+    },
+    "column-transitions-flow": {
+      "column_probes": [
+        [
+          "E1-P1-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q1",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P1-Q2",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q3",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P2-Q1-HINT",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P2-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P2-Q2",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P3-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P3-Q2",
+          "2",
+          "201.3507"
+        ]
+      ],
+      "content_once": true,
+      "isolated_short_heading_same_column": true
+    },
+    "column-transitions-reading": {
+      "column_probes": [
+        [
+          "E1-P1-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q2",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q3",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P2-Q1-HINT",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P2-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P2-Q2",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P3-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P3-Q2",
+          "1",
+          "426.79135"
+        ]
+      ],
+      "content_once": true,
+      "isolated_short_heading_same_column": true
+    },
+    "column-transitions-inherit": {
+      "column_probes": [
+        [
+          "E1-P1-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q1",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P1-Q2",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P1-Q3",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P2-Q1-HINT",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P2-Q1",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P2-Q2",
+          "2",
+          "201.3507"
+        ],
+        [
+          "E2-P3-Q1",
+          "1",
+          "426.79135"
+        ],
+        [
+          "E2-P3-Q2",
+          "2",
+          "201.3507"
+        ]
+      ],
+      "content_once": true,
+      "isolated_short_heading_same_column": true
+    },
+    "wide_formula_and_single_execution": true,
+    "semantic_boundaries": true,
+    "step2_long_content_regression": true,
+    "standalone_parity": true,
+    "step3_snapshot_intact": true,
+    "step1_baseline_intact": true,
+    "manual_parskip_preserved_and_restored": {
+      "PAR-A.": 21.53900146484375,
+      "OUTSIDE-A.": 21.53997802734375,
+      "G-BODY.": 21.53900146484375
+    },
+    "rendered_spacing": {
+      "spacing-proof": {
+        "control": {
+          "heading_body_glyph_gaps_pdf_pt": {
+            "HƯỚNG DẪN": 11.006790161132812,
+            "NHẬN XÉT": 11.007766723632812,
+            "LƯU Ý": 8.017791748046875,
+            "MẸO MÁY TÍNH": 8.018768310546875
+          },
+          "paragraph_baseline_distances_pdf_pt": {
+            "PAR-A.": 17.55401611328125,
+            "SOL-A.": 16.5579833984375,
+            "LIVE-A.": 18.55096435546875,
+            "OUTSIDE-A.": 17.55401611328125,
+            "G-BODY.": 17.554000854492188
+          }
+        },
+        "after": {
+          "heading_body_glyph_gaps_pdf_pt": {
+            "HƯỚNG DẪN": 7.02178955078125,
+            "NHẬN XÉT": 7.0227813720703125,
+            "LƯU Ý": 7.021759033203125,
+            "MẸO MÁY TÍNH": 7.021759033203125
+          },
+          "paragraph_baseline_distances_pdf_pt": {
+            "PAR-A.": 17.553985595703125,
+            "SOL-A.": 16.5579833984375,
+            "LIVE-A.": 17.55401611328125,
+            "OUTSIDE-A.": 17.553955078125,
+            "G-BODY.": 17.554000854492188
+          }
+        }
+      },
+      "spacing-proof-compact": {
+        "control": {
+          "heading_body_glyph_gaps_pdf_pt": {
+            "HƯỚNG DẪN": 10.010787963867188,
+            "NHẬN XÉT": 10.009765625,
+            "LƯU Ý": 8.01776123046875,
+            "MẸO MÁY TÍNH": 8.018768310546875
+          },
+          "paragraph_baseline_distances_pdf_pt": {
+            "PAR-A.": 16.5570068359375,
+            "SOL-A.": 16.5579833984375,
+            "LIVE-A.": 18.54998779296875,
+            "OUTSIDE-A.": 16.5579833984375,
+            "G-BODY.": 16.558006286621094
+          }
+        },
+        "after": {
+          "heading_body_glyph_gaps_pdf_pt": {
+            "HƯỚNG DẪN": 7.02178955078125,
+            "NHẬN XÉT": 7.021759033203125,
+            "LƯU Ý": 7.02276611328125,
+            "MẸO MÁY TÍNH": 7.021759033203125
+          },
+          "paragraph_baseline_distances_pdf_pt": {
+            "PAR-A.": 16.5579833984375,
+            "SOL-A.": 16.0589599609375,
+            "LIVE-A.": 17.55401611328125,
+            "OUTSIDE-A.": 16.5570068359375,
+            "G-BODY.": 16.558006286621094
+          }
+        }
+      },
+      "spacing-proof-relaxed": {
+        "control": {
+          "heading_body_glyph_gaps_pdf_pt": {
+            "HƯỚNG DẪN": 12.002792358398438,
+            "NHẬN XÉT": 12.0037841796875,
+            "LƯU Ý": 8.01776123046875,
+            "MẸO MÁY TÍNH": 8.018783569335938
+          },
+          "paragraph_baseline_distances_pdf_pt": {
+            "PAR-A.": 18.550018310546875,
+            "SOL-A.": 16.5570068359375,
+            "LIVE-A.": 18.54998779296875,
+            "OUTSIDE-A.": 18.54998779296875,
+            "G-BODY.": 18.551002502441406
+          }
+        },
+        "after": {
+          "heading_body_glyph_gaps_pdf_pt": {
+            "HƯỚNG DẪN": 7.02178955078125,
+            "NHẬN XÉT": 7.0217742919921875,
+            "LƯU Ý": 7.021759033203125,
+            "MẸO MÁY TÍNH": 7.02276611328125
+          },
+          "paragraph_baseline_distances_pdf_pt": {
+            "PAR-A.": 18.550994873046875,
+            "SOL-A.": 17.553955078125,
+            "LIVE-A.": 17.55401611328125,
+            "OUTSIDE-A.": 18.551025390625,
+            "G-BODY.": 18.54999542236328
+          }
+        }
+      },
+      "spacing-proof-unit5": {
+        "control": {
+          "heading_body_glyph_gaps_pdf_pt": {
+            "HƯỚNG DẪN": 12.002792358398438,
+            "NHẬN XÉT": 12.0037841796875,
+            "LƯU Ý": 9.0147705078125,
+            "MẸO MÁY TÍNH": 9.014801025390625
+          },
+          "paragraph_baseline_distances_pdf_pt": {
+            "PAR-A.": 17.553985595703125,
+            "SOL-A.": 16.5579833984375,
+            "LIVE-A.": 18.54998779296875,
+            "OUTSIDE-A.": 17.55401611328125,
+            "G-BODY.": 17.553993225097656
+          }
+        },
+        "after": {
+          "heading_body_glyph_gaps_pdf_pt": {
+            "HƯỚNG DẪN": 7.768791198730469,
+            "NHẬN XÉT": 7.7697601318359375,
+            "LƯU Ý": 7.7687835693359375,
+            "MẸO MÁY TÍNH": 7.768798828125
+          },
+          "paragraph_baseline_distances_pdf_pt": {
+            "PAR-A.": 18.30096435546875,
+            "SOL-A.": 17.0560302734375,
+            "LIVE-A.": 18.301025390625,
+            "OUTSIDE-A.": 18.30096435546875,
+            "G-BODY.": 18.300994873046875
+          }
+        }
+      }
+    }
+  },
+  "source_hashes": {
+    "vnthptbook.sty": "9f26d94d3d2e375c2589b3d7e2b754edc026b5119649e8a08726ad5037ba92ba",
+    "vnthptbook-options.code.tex": "c671bc55ec30abd2c655da93a613823daac9135f70e80c6c5cd6aa3deec458fa",
+    "vnthptbook-foundation.code.tex": "5c2f00ce4179200f16a664230c9a8a47d3f069af6a5087daa622a210a786d522",
+    "vnthptbook-data.code.tex": "2264bc7445755066c9cd9aeb6d8074126873cb9cd7eac07fda51de7f4dd5af86",
+    "vnthptbook-questions.code.tex": "2232715e8ff893f09fea6a6f3d631a78ea16ec5492f678085946802695639045",
+    "vnthptbook-solutions.code.tex": "5bcf37bc3fe1b9d658707fbf2b1330cb52e00d960c2754ac2c579ed45fdf6519",
+    "vnthptbook-support.code.tex": "db6e612c96479aba6a0b28f5a2877a0bf6ac011b6d56c46a499a4617352981fd",
+    "vnthptbook-editorial.code.tex": "be8865b5746f7d1565d1d3f1048b2cd3d97ac4f026ab605133fee6128297ede9",
+    "vnthptbook-config.code.tex": "674a54e7c6b3b47ed19fc534c24e7a8324d9e045b0d941489abdae0b71adf088",
+    "vnthptbook-accessibility.code.tex": "3a810b75680aba2dc2970dbd1446e7633ac6c42bc5d2c96dcfd741b253c331d7"
+  },
+  "passed": true
+}

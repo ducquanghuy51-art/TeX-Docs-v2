@@ -1,0 +1,26 @@
+\documentclass{calcet}
+\begin{document}
+\mainmatter
+\chapter{Floats}
+\section{Tables and figures}
+\noindent Text before the grid table. \par
+\begin{calcettable}[align=right]{|c|c|c|}
+\hline
+\cellcolor{calcet-tablehead}$x$ & \cellcolor{calcet-tablehead}$1$ & \cellcolor{calcet-tablehead}$2$\\ \hline
+$f(x)$ & $3$ & $5$\\ \hline
+\end{calcettable}
+\noindent Text before the open table. \par
+\begin{calcetopentable}[align=left]{lcc}
+\toprule
+$x$ & $f(x)$ & $g(x)$\\ \midrule
+$1$ & $2$ & $3$\\ $2$ & $4$ & $5$\\ $\vdots$ & $\vdots$ & $\vdots$\\ \bottomrule
+\end{calcetopentable}
+\marginfigure{\fbox{\rule{0pt}{60bp}\rule{100bp}{0pt}}}
+\noindent Text near the margin figure. Text near the margin figure. Text near the margin figure. Text near the margin figure. Text near the margin figure. Text near the margin figure.\par
+\calcetfigure[align=left]{\fbox{\rule{0pt}{50bp}\rule{200bp}{0pt}}}
+\begin{calcettable}[align=block,width=500.2bp,size=8]{|l|c|c|c|c|}
+\hline
+\cellcolor{calcet-tablehead}A & \cellcolor{calcet-tablehead}B & \cellcolor{calcet-tablehead}C & \cellcolor{calcet-tablehead}D & \cellcolor{calcet-tablehead}E\\ \hline
+1&2&3&4&5\\ \hline
+\end{calcettable}
+\end{document}

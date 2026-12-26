@@ -1,0 +1,21 @@
+%% BUG-45: boxes that end with a display; BUG-50: proof; BUG-22: cref and Cref; BUG-35; BUG-36
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\begin{definition}TEXTEND the box ends with text.\end{definition}
+\begin{definition}SHALLOW ends with a shallow display:\[ y=2 \]\end{definition}
+\begin{theorem}\label{t}LIMIT ends with a limit:\[ \lim_{x\to a}f(x)=L \]\end{theorem}
+\begin{warning}\label{w}FRAC ends with a tall fraction:\[ \frac{1}{1+\dfrac{1}{x}} \]\end{warning}
+\begin{note}\label{n}ALIGN ends with two lines:\begin{align*}a&=b\\c&=d\end{align*}\end{note}
+\begin{proof}\label{p}PROOFBODY the proof.\end{proof}
+\begin{proof*}[proof of the lemma]STARBODY unnumbered.\end{proof*}
+\renewcommand\calcetproofend{\hfill QEDHOOK}
+\begin{proof}HOOKBODY with a mark.\end{proof}
+\renewcommand\calcetproofend{}
+\begin{definition}\label{d}AFTERPROOF.\end{definition}
+\begin{example}\label{e}AFTERBOX example after a box.\end{example}
+\noindent TEXTLINE a line of text before an example.\par
+\begin{example}AFTERTEXT example after text.\solution[(a) and (b)] PARTS.\end{example}
+\noindent REFS: \cref{d}; \cref{t}; \cref{w}; \cref{n}; \cref{p}; \cref{e}.\par
+\noindent \Cref{t} starts a sentence.\par
+\end{document}

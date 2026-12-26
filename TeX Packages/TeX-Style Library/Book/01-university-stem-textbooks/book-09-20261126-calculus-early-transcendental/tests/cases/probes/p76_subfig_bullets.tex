@@ -1,0 +1,16 @@
+%% LEAD-03: the label of a sub-figure is centred under it.  LEAD-04: two-column bullets keep a gap, and the end
+%% mark of an example never lands in a cell
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\calcetfigure[align=center]{\subfig{(aaaa)}{\rule{120bp}{30bp}}\quad\subfig{(bbbb)}{\rule{90bp}{30bp}}}{Two panels}
+\newpage
+\begin{example}
+EXTEXT.\[ x=1 \]
+\exampledisplayend
+\end{example}
+\calcetbulletrow{CELLONE a long left cell whose words reach the very end of its measure and wrap onto more lines of the page, again and again, until the gap shows.}{CELLTWO right.}
+\calcetbulletrow{Another long left cell with many short words in it so that some line is certain to be full to the end.}{Right two.}
+
+NEXTPARA is the paragraph that takes the end mark.
+\end{document}

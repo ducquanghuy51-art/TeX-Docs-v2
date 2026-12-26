@@ -1,0 +1,29 @@
+% !TeX program = xelatex
+\documentclass[11pt,oneside]{book}
+\usepackage{vnthptbook}
+\SetBookTitle{Column regression fixture}
+\renewcommand\vnthptsolcols{2}
+\newcounter{once}
+\vnthptomrfalse\vnthptscorecardfalse
+\begin{document}
+\begin{examtest}[format=old,maso=401]{Column regression fixture}
+\exampart[type=mcq]{I}{Short solutions}{}
+\begin{mcq}Question one.\choices{\True 1}{2}{3}{4}
+\begin{solution}S1-BEGIN. The short calculation is $1+1=2$.\par A second line explains why.\conclusion{S1-END. The answer is $2$.}\stepcounter{once}\label{once-label}\end{solution}\end{mcq}
+\begin{mcq}Question two.\choices{\True 1}{2}{3}{4}
+\begin{solution}[short]S2-BEGIN. One short paragraph and its conclusion must remain in the same column.\conclusion{S2-END. This is the conclusion.}\end{solution}\end{mcq}
+\begin{mcq}Question three.\choices{\True 1}{2}{3}{4}
+\begin{solution}BEFORE-WIDE. The following identity needs the full text width.\label{before-wide}
+\wideformula{\underbrace{\sum_{k=1}^n k^2=\frac{n(n+1)(2n+1)}6=\frac{2n^3+3n^2+n}{6}}_{\text{WIDE-CHECK}}}
+\label{after-wide}AFTER-WIDE. Two columns resume here, with the same question identity.\end{solution}\end{mcq}
+\begin{mcq}Question four.\choices{\True 1}{2}{3}{4}
+\begin{solution}[flow]LONG-BEGIN.
+\newcount\flowtest\flowtest=1
+\loop This paragraph verifies that an explicitly flowing solution can continue across columns and pages without forcing the whole answer into an unbreakable box.\par\advance\flowtest by1\relax\ifnum\flowtest<18\repeat
+LONG-END.\end{solution}\end{mcq}
+\begin{mcq}Question five.\choices{\True 1}{2}{3}{4}
+\begin{solution}AUTO-FOOTNOTE. The note must remain visible.\footnote{FOOTNOTE-CHECK. This note is printed once.}\end{solution}\end{mcq}
+\end{examtest}
+\printallsolutions
+\typeout{SINGLE-PASS-COUNT=\arabic{once}}
+\end{document}

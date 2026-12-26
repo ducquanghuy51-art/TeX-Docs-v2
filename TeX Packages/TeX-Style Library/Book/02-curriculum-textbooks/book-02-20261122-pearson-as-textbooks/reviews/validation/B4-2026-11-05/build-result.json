@@ -1,0 +1,367 @@
+{
+  "input_sha256": {
+    "pearson-cp1.sty": "756d954ce798e9adac43990129335a49bee91e709b5ee3ca8cadc42868792c00",
+    "pearson-cp1.cls": "ff4eb0dd0522956c32ca46609c83035cf40ac29bd77a2065925c71e2d5954b4f",
+    "sample.tex": "32b7eef5e0bae80870d62804a6b073707537e7212f2e1f818a227ab94f5c3cdb",
+    "sample.pdf": "0cff0f89f2eaa33f943fc97301b88bce4e702acd9aec3bb703819cdbc45b8498",
+    "modules/cp-badges.sty": "c93d3b2c6d17a41c42e69e9a9a43f528f2fc4c4221b771420f3b68a9a5cdd0bc",
+    "modules/cp-boxes.sty": "d88e0d125a3c4376fbc5cfdd6c4735747f789c9611cda94843ad9a83c9d62a9e",
+    "modules/cp-chapter.sty": "f02abdb05bc8b0fc85ddb41dec4f5315b591e3384646e6d15a9c40cf7b8b1344",
+    "modules/cp-core.sty": "e6898c0c78c800f543fecd422310520832f74a3da9dd3e6af87161ef95f890a4",
+    "modules/cp-example.sty": "a4079ee4dfc87a21d84ce9dcdda41603ce3f9dd158de5616c250401a3924151b",
+    "modules/cp-exercise.sty": "b2ac9c33254918f378367e3cd47819ba746b34a7160183a82e88a1e2cc64f52b",
+    "modules/cp-pagestyle.sty": "c983c6c27e445e66a052f7bd3c6bea52804a71bc49e237422a71da5a834ca282",
+    "modules/cp-review.sty": "262ee6f926a3685406d2d8bf516108b04608ed6e6fdf91befabb4d3d5192e273",
+    "tests/visual/components.tex": "d83f540e38b8bf03571ed1a24ab48a7df9a25e0896f40d2493be17170d355bc0",
+    "tests/visual/fixtures/sample-body.tex": "450747b37a61f0a96cd7cfe6d541e3cb04ce1adf39b2fa10903118c7444aaa99",
+    "tests/visual/fixtures/shared-content.tex": "e502844005fb3ad73e70bde9615dd629270d86453b4f6645f3c0c88f84d24a92",
+    "tests/visual/pagination.tex": "726f4f6a679f4189ff506646b91c814facb27a0168f74c21add5e4623f248130",
+    "tests/visual/typography.tex": "a485bdbf90ea9480f4eb032e508f5ce4a49056da771681754684458722aca390",
+    "tests/visual/size-comparison.sty": "22f530ab59b527c4d37b6103cfe6e97b2d24accd4e4bfbae711d9a6e3697dd52",
+    "tests/visual/compare-sizes.py": "bff7fa2818f73b1d746a00285b7ebfd9c6570cb3ae3edf62420c6e06c1846678"
+  },
+  "profiles": {
+    "10p5": {
+      "body_pt": "10.5",
+      "documents": {
+        "components": {
+          "stable": true,
+          "passes": [
+            {
+              "pass": 1,
+              "exit_code": 0,
+              "references": {
+                "components.aux": "39391ca349223370b47eaffd65448b6038244a5568b75329cc3088bc72f73f8a"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 2,
+              "exit_code": 0,
+              "references": {
+                "components.aux": "b4171d74efda3822eecb01f4a07635fa3dfe2241a3e8286f31cb4983bbd23507"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 3,
+              "exit_code": 0,
+              "references": {
+                "components.aux": "b4171d74efda3822eecb01f4a07635fa3dfe2241a3e8286f31cb4983bbd23507"
+              },
+              "rerun": false,
+              "stable": true
+            }
+          ],
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands"
+          ]
+        },
+        "pagination": {
+          "stable": true,
+          "passes": [
+            {
+              "pass": 1,
+              "exit_code": 0,
+              "references": {
+                "pagination.aux": "99e111b40eaaccf1a994e1e2912f360cb46ff24e99c376e7042935d58f0600f5"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 2,
+              "exit_code": 0,
+              "references": {
+                "pagination.aux": "6bd7eb2a7a32f7899ebc57823085ac36f6d49f763142512d985d032755d6522e"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 3,
+              "exit_code": 0,
+              "references": {
+                "pagination.aux": "6bd7eb2a7a32f7899ebc57823085ac36f6d49f763142512d985d032755d6522e"
+              },
+              "rerun": false,
+              "stable": true
+            }
+          ],
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands"
+          ]
+        },
+        "typography": {
+          "stable": true,
+          "passes": [
+            {
+              "pass": 1,
+              "exit_code": 0,
+              "references": {
+                "typography.aux": "cfd659ec098f3a74767d2ee5b538e0e21b2332dea069448deaa6a4a527c4cf58"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 2,
+              "exit_code": 0,
+              "references": {
+                "typography.aux": "f1906be625e437420248b7f994bc87f919a3504cce4e8ecda9f64be5606cd3ea"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 3,
+              "exit_code": 0,
+              "references": {
+                "typography.aux": "f1906be625e437420248b7f994bc87f919a3504cce4e8ecda9f64be5606cd3ea"
+              },
+              "rerun": false,
+              "stable": true
+            }
+          ],
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands"
+          ]
+        }
+      }
+    },
+    "11": {
+      "body_pt": "11",
+      "documents": {
+        "components": {
+          "stable": true,
+          "passes": [
+            {
+              "pass": 1,
+              "exit_code": 0,
+              "references": {
+                "components.aux": "4d23e528ba37e4a936609aeb9556e2a2b79e0a5bb12c4598214a1046672ba81d"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 2,
+              "exit_code": 0,
+              "references": {
+                "components.aux": "f2be9ef77f2b9ec3badba536598d6dfcaf5fd68d2a02e48f1047428062d49900"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 3,
+              "exit_code": 0,
+              "references": {
+                "components.aux": "f2be9ef77f2b9ec3badba536598d6dfcaf5fd68d2a02e48f1047428062d49900"
+              },
+              "rerun": false,
+              "stable": true
+            }
+          ],
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands",
+            "Underfull \\hbox (badness 1024) in paragraph at lines 45--45"
+          ]
+        },
+        "pagination": {
+          "stable": true,
+          "passes": [
+            {
+              "pass": 1,
+              "exit_code": 0,
+              "references": {
+                "pagination.aux": "471cd051f0d87b84e44b8516ff77b8958e44ee383ced8d6c49de9240f17d56ae"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 2,
+              "exit_code": 0,
+              "references": {
+                "pagination.aux": "d899d8cf27899049d2c5d5c8c70719c30afd53083fc0498efb117a870c839854"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 3,
+              "exit_code": 0,
+              "references": {
+                "pagination.aux": "d899d8cf27899049d2c5d5c8c70719c30afd53083fc0498efb117a870c839854"
+              },
+              "rerun": false,
+              "stable": true
+            }
+          ],
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands",
+            "Underfull \\hbox (badness 1024) in paragraph at lines 134--134"
+          ]
+        },
+        "typography": {
+          "stable": true,
+          "passes": [
+            {
+              "pass": 1,
+              "exit_code": 0,
+              "references": {
+                "typography.aux": "bb8e1cc3b00ddfd3a88b820782a7acb85e36cffe7003eca63b4d9d5e91860bb7"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 2,
+              "exit_code": 0,
+              "references": {
+                "typography.aux": "e64df665388991bf2adc90e23108430debbdeb2ead5a0b7cf10836c5eb9c066e"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 3,
+              "exit_code": 0,
+              "references": {
+                "typography.aux": "e64df665388991bf2adc90e23108430debbdeb2ead5a0b7cf10836c5eb9c066e"
+              },
+              "rerun": false,
+              "stable": true
+            }
+          ],
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands"
+          ]
+        }
+      }
+    },
+    "12": {
+      "body_pt": "12",
+      "documents": {
+        "components": {
+          "stable": true,
+          "passes": [
+            {
+              "pass": 1,
+              "exit_code": 0,
+              "references": {
+                "components.aux": "83e4349a2ed667decd9ba107af7d454beb2c3dcf98ae497fab1bfd99e03f6927"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 2,
+              "exit_code": 0,
+              "references": {
+                "components.aux": "44359fdc571476c1b24cd438f5581b64582f121b8ca0dcfdd275853fda9bc4f4"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 3,
+              "exit_code": 0,
+              "references": {
+                "components.aux": "44359fdc571476c1b24cd438f5581b64582f121b8ca0dcfdd275853fda9bc4f4"
+              },
+              "rerun": false,
+              "stable": true
+            }
+          ],
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands"
+          ]
+        },
+        "pagination": {
+          "stable": true,
+          "passes": [
+            {
+              "pass": 1,
+              "exit_code": 0,
+              "references": {
+                "pagination.aux": "1030128744e133d32e9f4032ed139a620e433071ba112863751ef6f6f35cb5bb"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 2,
+              "exit_code": 0,
+              "references": {
+                "pagination.aux": "3e24a0d74d38be5ebb6232bb89df36915ceadedf55cf7d4e173c885f04172bdb"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 3,
+              "exit_code": 0,
+              "references": {
+                "pagination.aux": "3e24a0d74d38be5ebb6232bb89df36915ceadedf55cf7d4e173c885f04172bdb"
+              },
+              "rerun": false,
+              "stable": true
+            }
+          ],
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands"
+          ]
+        },
+        "typography": {
+          "stable": true,
+          "passes": [
+            {
+              "pass": 1,
+              "exit_code": 0,
+              "references": {
+                "typography.aux": "e5526ad6fc59d3e0d4d7be1a5bd99ba156ce537f43fdf62679594c6c2fb79c48"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 2,
+              "exit_code": 0,
+              "references": {
+                "typography.aux": "41378c5b9ff5d2f3b53f5ce5fb0e298164e8f6c26c942fd6f20468ca063672bb"
+              },
+              "rerun": true,
+              "stable": false
+            },
+            {
+              "pass": 3,
+              "exit_code": 0,
+              "references": {
+                "typography.aux": "41378c5b9ff5d2f3b53f5ce5fb0e298164e8f6c26c942fd6f20468ca063672bb"
+              },
+              "rerun": false,
+              "stable": true
+            }
+          ],
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands"
+          ]
+        }
+      }
+    }
+  },
+  "production_and_test_inputs_unchanged": true
+}

@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage[grid=none]{cornellnote}
+\hypersetup{pageanchor=false}
+\ExplSyntaxOn
+\cs_new_eq:NN \__cn_test_original_note:nn \__cornell_cue_note:nn
+\dim_new:N \l__cn_test_previous_bottom_dim
+\cs_set_protected:Npn \__cornell_cue_note:nn #1#2
+  {
+    \iow_term:x { CUE-#1-SHIFT=\dim_to_decimal_in_sp:n {#2} }
+    \iow_term:x { CUE-#1-HEIGHT=\dim_to_decimal_in_sp:n {\l__cornell_cue_height_dim} }
+    \prop_if_in:NnT \g__cornell_cue_positions_prop {#1}
+      {
+        \int_case:nn {#1}
+          {
+            {1}{ \__cn_test_cue_unshifted:n {#2} }
+            {2}{ \__cn_test_cue_gap:nn {#1}{#2} }
+            {3}{ \__cn_test_cue_gap:nn {#1}{#2} }
+            {4}{ \__cn_test_cue_unshifted:n {#2} }
+            {5}{ \__cn_test_cue_unshifted:n {#2} }
+          }
+      }
+    \dim_gset_eq:NN \l__cn_test_previous_bottom_dim \g__cornell_cue_lowest_y_dim
+    \__cn_test_original_note:nn {#1}{#2}
+  }
+\cs_new_protected:Npn \__cn_test_cue_unshifted:n #1
+  {
+    \dim_compare:nNnF {#1} = {0pt}
+      { \PackageError{cornellnote-test}{First~cue~on~page~was~shifted}{} }
+  }
+\cs_new_protected:Npn \__cn_test_cue_gap:nn #1#2
+  {
+    \prop_get:NnN \g__cornell_cue_positions_prop {#1} \l_tmpa_tl
+    \exp_after:wN \__cn_test_cue_gap:nnn \l_tmpa_tl {#2}
+  }
+\cs_new_protected:Npn \__cn_test_cue_gap:nnn #1#2#3
+  {
+    \dim_compare:nNnF { \l__cn_test_previous_bottom_dim - #2sp + #3 } = {3.5mm}
+      { \PackageError{cornellnote-test}{Unexpected~gap~between~Cue~cards}{} }
+  }
+\cs_new_protected:Npn \__cn_test_cue_page:nn #1#2
+  {
+    \prop_get:NnNT \g__cornell_cue_positions_prop {#1} \l_tmpa_tl
+      { \exp_after:wN \__cn_test_cue_page:nnn \l_tmpa_tl {#2} }
+  }
+\cs_new_protected:Npn \__cn_test_cue_page:nnn #1#2#3
+  {
+    \int_compare:nNnF {#1} = {#3}
+      { \PackageError{cornellnote-test}{Unexpected~physical~page~for~Cue~card}{} }
+  }
+\AddToHook{enddocument/afterlastpage}
+  {
+    \__cn_test_cue_page:nn {1}{1}
+    \__cn_test_cue_page:nn {2}{1}
+    \__cn_test_cue_page:nn {3}{1}
+    \__cn_test_cue_page:nn {4}{2}
+    \__cn_test_cue_page:nn {5}{3}
+  }
+\ExplSyntaxOff
+\begin{document}
+\noindent\CueTag{Cực trị}\CueQuestion{Điều kiện cần và đủ?}\CueFlashcard{Định lý Fermat}{$f'(x_0)=0$}Main line.
+\clearpage
+\pagenumbering{arabic}
+\CueQuestion{Page reset marker}Second physical page.\par
+\vspace*{\dimexpr\pagegoal-\pagetotal-\baselineskip\relax}
+\CueTag{Orphan guard marker}Following text at the next page.
+\end{document}

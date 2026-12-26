@@ -1,0 +1,124 @@
+%% test-m4a-exercise.tex -- temporary M4-A test (M4-B brings test-m4-components.tex).
+%% All text is made up. Lines that are measured start with a unique key (letters-digits).
+\documentclass{igcsebook}
+\newcount\qcount
+\newcommand\manyquestions[2]{\qcount=1
+  \loop\question #1-\the\qcount\ a short question.\ifnum\qcount<#2\relax\advance\qcount1\repeat}
+\newcommand\fillparas[2]{\qcount=1
+  \loop\par #1-\the\qcount\ filler paragraph.\ifnum\qcount<#2\relax\advance\qcount1\repeat\par}
+\begin{document}
+\mainmatter
+\chapter{Number}
+\section{sa-1 Exercises}
+% ================ page 1: rhythm, label, parts
+bo-1 a body line before the first exercise.
+\begin{exercise}
+\question qa-1 the first question, long enough to run on to a second line of the exercise so
+that the leading inside a question is measured.\\qa-2 forced line.
+\question qa-3 the second question.
+\begin{parts}{3}
+\task pa-1 one
+\task pa-2 two
+\task pa-3 three
+\task pa-4 four
+\task pa-5 five
+\end{parts}
+\question \begin{parts}{2}
+\task pb-1 parts straight after the number
+\task pb-2 second column
+\task pb-3 next row
+\end{parts}
+\question qa-4 the fourth question.
+\end{exercise}
+bo-2 body text after the exercise.
+
+bo-3 more body text.
+\begin{exercise}
+\question qb-1 numbering starts again.
+\end{exercise}
+\section{sa-2 After an exercise}
+bo-4 text under the heading.
+\clearpage
+% ================ page 2: grids of 1, 2, 3, 4 and 5 columns, 12 parts each
+\begin{exercise}
+in-1 introduction text before the first question.
+\question \begin{parts}{4}\task gd-a \task gd-b \task gd-c \task gd-d \task gd-e \task gd-f \task gd-g \task gd-h \task gd-i \task gd-j \task gd-k \task gd-l \end{parts}
+\question \begin{parts}{5}\task ge-a \task ge-b \task ge-c \task ge-d \task ge-e \task ge-f \task ge-g \task ge-h \task ge-i \task ge-j \task ge-k \task ge-l \end{parts}
+\question \begin{parts}{3}\task gc-a \task gc-b \task gc-c \task gc-d \task gc-e \task gc-f \task gc-g \task gc-h \task gc-i \task gc-j \task gc-k \task gc-l \end{parts}
+\question \begin{parts}{2}\task gb-a \task gb-b \task gb-c \task gb-d \task gb-e \task gb-f \task gb-g \task gb-h \task gb-i \task gb-j \task gb-k \task gb-l \end{parts}
+\question \begin{parts}{1}\task gf-a only\task gf-b column\end{parts}
+\end{exercise}
+\clearpage
+% ================ page 3: tall parts, coverage
+bo-5 text before.
+\begin{extended}
+\begin{exercise}
+\question qc-1 fractions in parts.
+\begin{parts}{3}
+\task ta-1 \bookfrac{1}{3} of 63
+\task ta-2 \bookfrac{3}{8} of 72
+\task ta-3 plain
+\task ta-4 \bookfrac{5}{12} of 24
+\task ta-5 plain
+\task ta-6 plain
+\task ta-7 last row
+\end{parts}
+\question qc-2 a two-line part follows.
+\begin{parts}{2}
+\task wr-1 a part whose text is long enough to wrap onto a second line of its own column
+\task wr-2 short
+\task wr-3 the row after the wrapped part
+\end{parts}
+\end{exercise}
+\end{extended}
+bo-6 core text again.
+\clearpage
+% ================ page 4: the three table variants
+bo-7 a line above the ladder.
+\begin{factorladder}
+ & 36 \\ 2 & 18 \\ 2 & 9 \\ 3 & 3 \\ 3 & 1
+\end{factorladder}
+bo-8 a line between the tables.
+\begin{dottedtable}[xy]
+\tblvar{x} & -4 & -3 & -2 & -1 & 0 & 1 & 2 & 3 & 4 & 5 \\
+\tblvar{y} & & \bookfrac{1}{2} & & 4 & & & -2 & & & 9
+\end{dottedtable}
+bo-9 a line between the tables.
+\begin{dottedtable}[bank]
+Date & Payments (\$) & Receipts (\$) & Balance (\$) \\
+01/10 & & & 200 \\ 02/10 & 284 & & (a) \\ 03/10 & & 175 & (b)
+\end{dottedtable}
+bo-10 a line after the tables.
+\clearpage
+% ================ pages 5-6: a break from a recto to a verso (needs "(cont)")
+\fillparas{fa}{28}
+\begin{exercise}
+\manyquestions{ra}{18}
+\end{exercise}
+\clearpage
+% ================ page 7 filler so that the next break goes from a verso to a recto
+\null\clearpage
+\fillparas{fb}{28}
+\begin{exercise}
+\manyquestions{rb}{18}
+\end{exercise}
+\clearpage
+% ================ forced and forbidden labels, each placed so that "auto" would decide otherwise
+\null\clearpage
+\fillparas{fc}{28}
+\begin{exercise}[cont=never]
+\manyquestions{rc}{18}
+\end{exercise}
+\clearpage
+\null\clearpage
+\fillparas{fd}{28}
+\begin{exercise}[cont=always]
+\manyquestions{rd}{18}
+\end{exercise}
+\clearpage
+% ================ a new chapter restarts the exercise numbers
+\chapter{Shapes}
+\begin{exercise}
+\question qz-1 first exercise of the second chapter.
+\end{exercise}
+\end{document}

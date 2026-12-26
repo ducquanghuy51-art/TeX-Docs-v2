@@ -1,0 +1,12 @@
+%% BP M3 hard case 5: subsection forced at the last line
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+Fill.
+
+\vspace*{\dimexpr\textheight-\pagetotal-2\baselineskip\relax}
+
+LASTLINE.
+\subsection{Bottom Heading}
+FOLLOWBODY first line.
+\end{document}

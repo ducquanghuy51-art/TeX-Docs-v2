@@ -1,0 +1,25 @@
+% Figure 1.34 — four vectors A, B, C, D from a common origin with measured angles. Width 54 mm.
+% Vector values are schematic; check against the exercise text before publishing.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \useasboundingbox (0,0) rectangle (54,40);
+  % axes (0.5pt, no arrowheads)
+  \draw[axis] (2,16) -- (50,16) node[right] {\PTSetSizeTikz $x$};
+  \draw[axis] (18,3) -- (18,38) node[above] {\PTSetSizeTikz $y$};
+  \node[labelsans, anchor=north east] at (17,15) {\PTSetSizeTikz $O$};
+  % four blue vectors (aux colour, 1.8pt)
+  \draw[vaux] (18,16) -- ($(18,16)+(30:22mm)$);     % A at 30 deg
+  \draw[vaux] (18,16) -- ($(18,16)+(120:16mm)$);    % B at 120 deg
+  \draw[vaux] (18,16) -- ($(18,16)+(250:12mm)$);    % C at 250 deg
+  \draw[vaux] (18,16) -- ($(18,16)+(70:16mm)$);     % D at 70 deg
+  % angle arcs (0.5pt, arrowheads)
+  % both angles are measured from the +x axis
+  \draw[angarc] ($(18,16)+(0:14mm)$) arc (0:30:14mm);
+  \node[labelsans] at ($(18,16)+(13:18.5mm)$) {\PTSetSizeTikz $30^\circ$};
+  \draw[angarc] ($(18,16)+(0:6mm)$) arc (0:120:6mm);
+  \node[labelsans] at ($(18,16)+(48:9.4mm)$) {\PTSetSizeTikz $120^\circ$};
+  % vector labels placed beyond the arrowheads
+  \node[labelsans, anchor=west] at ($(18,16)+(30:23mm)$) {\PTSetSizeTikz $\vec A$};
+  \node[labelsans, anchor=east] at ($(18,16)+(120:17mm)$) {\PTSetSizeTikz $\vec B$};
+  \node[labelsans, anchor=west] at ($(18,16)+(250:13mm)$) {\PTSetSizeTikz $\vec C$};
+  \node[labelsans, anchor=west] at ($(18,16)+(70:17mm)$) {\PTSetSizeTikz $\vec D$};
+\end{tikzpicture}%

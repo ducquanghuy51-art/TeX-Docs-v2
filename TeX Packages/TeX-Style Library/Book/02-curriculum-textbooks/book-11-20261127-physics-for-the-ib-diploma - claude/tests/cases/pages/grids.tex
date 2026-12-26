@@ -1,0 +1,23 @@
+% Kiem PAGE-05/06/07 tren ca hai mat, va viec doi luoi roi tra lai
+\documentclass{ib-physics}
+\input{calib-body}
+\newcommand\colmark{\ibCalRule{calCol}\ibCalLines}
+\begin{document}
+\setcounter{page}{549}% trang PDF 1 = 549 (recto), 3 cot
+\begin{ibColumns}{3}\colmark\vfill\columnbreak\colmark\vfill\columnbreak\colmark\end{ibColumns}
+% PDF 2 = 550 (verso), 3 cot
+\begin{ibColumns}{3}\colmark\vfill\columnbreak\colmark\vfill\columnbreak\colmark\end{ibColumns}
+% PDF 3 = 551 (recto), 2 cot
+\begin{ibColumns}{2}\colmark\vfill\columnbreak\colmark\end{ibColumns}
+% PDF 4 = 552 (verso), 2 cot
+\begin{ibColumns}{2}\colmark\vfill\columnbreak\colmark\end{ibColumns}
+% PDF 5 = 553 (recto): luoi cot chu da tra lai, roi PAGE-05 keo qua ngat trang
+\ibCalRule{calCol}\ibCalLines
+\begin{ibFullBlock}
+\ibCalRule{calBlock}\ibCalLines
+\newpage
+% PDF 6 = 554 (verso)
+\ibCalRule{calBlock}\ibCalLines
+\end{ibFullBlock}
+\ibCalRule{calCol}\ibCalLines
+\end{document}

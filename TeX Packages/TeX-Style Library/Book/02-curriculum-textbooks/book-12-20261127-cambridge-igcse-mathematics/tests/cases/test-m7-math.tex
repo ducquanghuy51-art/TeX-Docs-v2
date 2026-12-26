@@ -1,0 +1,71 @@
+% test-m7-math.tex -- Milestone 7: toan, hinh, chuong 12. Du lieu gia.
+% Kiem theo quy tac (khong so voi mau).
+\documentclass{igcsemath}
+\begin{document}
+% ---- trang 1: phan so, can, chi so, toan tu ----
+\igcSetPageContext[chapter=1,unit=1]{body}\setcounter{chapter}{1}
+\setcounter{page}{2}\igcRunningHead[1]{Test}\igcFooterLabel{Unit 1: Number}
+\noindent FRACLINE a fraction \igcfrac{3}{4} and \igcfrac{\textit{a}}%
+{\textit{b}} in a line of text.\par
+\noindent NEXTLINE the next line keeps the twelve point pitch.\par
+\noindent Large: \igcdfrac{12 \igcop{×} 5}{3 + 7}\quad
+Exam: \igcexamfrac{0.0123}{4.56 + 7.8}\par\vskip12bp
+\noindent Roots: \igcsqrt{400} \igcsqrt[3]{27}
+\igcsqrt{\textit{x}\igcsup{2} + 1}
+{\igcTypSECOne\igcsqrt{16}}\par
+\noindent Index: \textit{x}\igcsup{2}, M\igcsub{4}, 6 \igcop{÷} 2
+\igcop{−} 1 \igcop{=} 2\par
+\noindent Thin: 22\igcthinsp{}000 and 25 m.\par
+
+% ---- trang 2: chu thich, BODMAS, sang so ----
+\clearpage
+\igcsieve{2,3,5,7,11,13,17,19,23,29,31,37}{1,4,6,8,9,10,12,14,15}
+\igcfigcaption{CAPTION A placeholder sieve of numbers.}
+\par\vskip24bp
+\bodmasline{\bodmasword{B}{rackets}}
+\bodmasline{\bodmasword[igcBodmasO]{O}{f}}
+\bodmasline{\bodmasword[igcBodmasDM]{D}{ivide}
+  \bodmasword[igcBodmasDM]{M}{ultiply}}
+\bodmasline{\bodmasword[igcBodmasAS]{A}{dd}
+  \bodmasword[igcBodmasAS]{S}{ubtract}}
+
+% ---- trang 3: hai do thi (luoi min, truc log) ----
+\clearpage
+\begin{igcgraph}[w=280bp,h=170bp,xmax=14,ymin=-2,ymax=10,
+    xfine=0.2,yfine=0.4]
+  \igcgridlines
+  \foreach \x/\d in {0/Sun,1/M,2/T,3/W,4/T,5/F,6/S,7/Sun}{\igcxtick{\x}{\d}}
+  \foreach \y in {-2,0,...,10}{\igcytick{\y}{\y}}
+  \igcpolyline{0/3,1/2,2/4,3/3.5,4/1,5/2,6/-1,7/-1,8/3,9/2,10/6,11/5,
+    12/4,13/9,14/7}
+  \igcdots{0/3,7/-1,14/7}
+\end{igcgraph}
+\par\vskip40bp
+% truc log: y = log10(gia tri), tu 10^2 den 10^8
+\begin{igcgraph}[w=200bp,h=180bp,xmax=60,ymin=2,ymax=8,
+    xfine=10,yfine=1]
+  \igcgridlines
+  \foreach \x/\d in {0/1950,10/1960,20/1970,30/1980,40/1990,50/2000,60/2010}
+    {\igcxtick{\x}{\d}}
+  \foreach \y in {2,...,8}{\igcytick{\y}{10\igcsup{\y}}}
+  \igcdots{2/2.2,11/2.9,13/3.3,24/3.7,31/4.9,44/5.8,48/6.6,55/6.9}
+\end{igcgraph}
+
+% ---- Ca 3 (trang 4, 5): chuong 12 -- mau theo chu ky, so hai chu so ----
+\clearpage\setcounter{chapter}{12}\setcounter{page}{300}
+\igcSetPageContext[chapter=12,unit=3]{body}
+\igcRunningHead[12]{Chapter twelve}\igcFooterLabel{Unit 3: Number}
+\setcounter{igcExercise}{0}\setcounter{section}{0}
+\section{A section in chapter twelve}
+\begin{exercise}
+\item A question in chapter twelve with \keyword{a key term}.
+\end{exercise}
+\begin{chaptersummary}
+\summarycolumn{Do you know the following?}{\item chapter twelve point}
+\summarycolumn{Are you able to . . . ?}{\item chapter twelve skill}
+\end{chaptersummary}
+\begin{exampractice}
+\examsection{Exam-style questions}
+\item Chapter twelve question.
+\end{exampractice}
+\end{document}

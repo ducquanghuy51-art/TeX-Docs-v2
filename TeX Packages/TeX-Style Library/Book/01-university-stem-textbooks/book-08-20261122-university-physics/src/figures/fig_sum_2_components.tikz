@@ -1,0 +1,27 @@
+% Summary diagram 2 — components of a vector on axes Oxy (magenta braces frame R_x, R_y).
+% Width 43 mm (scale 0.5 mm per unit; labels stay 7pt). Units: mm. Transparent background.
+\begin{tikzpicture}[x=0.5mm,y=0.5mm]
+  % bbox tự nhiên (nhãn nằm trong khung): \useasboundingbox (0,0) rectangle (86,40);
+  % axes
+  \draw[axis] (0,4) -- (84,4) node[right] {\footnotesize $x$};
+  \draw[axis] (4,0) -- (4,36) node[above] {\footnotesize $y$};
+  \node[labelsans, anchor=north east] at (3,3) {\footnotesize $O$};
+  % vector A with components A_x, A_y (ochre) and dashed projections
+  \draw[refdash] (34,28) -- (34,4);
+  \draw[refdash] (34,28) -- (4,28);
+  \draw[vbase] (4,4) -- (34,28);                 % A
+  \draw[vorange] (4,4) -- (34,4);                % A_x along x
+  \draw[vorange] (4,4) -- (4,28);                % A_y along y
+  \node[labelsans, anchor=south east] at (19,17.5) {\footnotesize $\vec A$};
+  \node[labelsans, anchor=north] at (19,3) {\footnotesize $A_x$};
+  \node[labelsans, anchor=east] at (3,16) {\footnotesize $A_y$};
+  % magenta curly braces around R_x and R_y on a second, larger vector
+  \draw[vsum] (4,4) -- (62,34);                  % R
+  \node[labelsans, anchor=south west] at (62.5,34) {\footnotesize $\vec R$};
+  \draw[refdash] (62,34) -- (62,4);
+  \draw[refdash] (62,34) -- (4,34);
+  \draw[decorate, decoration={brace, amplitude=3pt}, draw=PTMagenta, line width=0.6pt]
+    (62,-7) -- (4,-7) node[midway, below=3pt] {\footnotesize\textcolor{PTMagenta}{$R_x$}};
+  \draw[decorate, decoration={brace, amplitude=3pt, mirror}, draw=PTMagenta, line width=0.6pt]
+    (66,4) -- (66,34) node[midway, right=3pt] {\footnotesize\textcolor{PTMagenta}{$R_y$}};
+\end{tikzpicture}%

@@ -1,0 +1,22 @@
+\begin{lemma}[Cauchy--Schwarz dạng Engel]
+Với $a_1,\dots,a_n,x_1,\dots,x_n>0$ ta có
+\[
+\sum_{i=1}^{n}\frac{a_i^{2}}{x_i}\ \ge\ \frac{(a_1+\dots+a_n)^{2}}{x_1+\dots+x_n},
+\]
+đẳng thức xảy ra khi và chỉ khi $\dfrac{a_1}{x_1}=\dots=\dfrac{a_n}{x_n}$.
+\end{lemma}
+\begin{proof}
+Theo bất đẳng thức Cauchy--Schwarz,
+\[
+\Bigl(\sum_{i=1}^{n}\frac{a_i^{2}}{x_i}\Bigr)\Bigl(\sum_{i=1}^{n}x_i\Bigr)\ \ge\
+\Bigl(\sum_{i=1}^{n}\frac{a_i}{\sqrt{x_i}}\sqrt{x_i}\Bigr)^{2}=\Bigl(\sum_{i=1}^{n}a_i\Bigr)^{2}.
+\]
+Chia hai vế cho $\sum x_i>0$ ta được điều phải chứng minh.\score{2.0}
+\end{proof}
+Áp dụng Bổ đề~\thelemma\ với $(a_i)=(a,b,c)$ và $(x_i)=(a(b+c),\,b(c+a),\,c(a+b))$:
+\begin{align*}
+\sumcyc\frac{a}{b+c}&=\sumcyc\frac{a^{2}}{a(b+c)}\ \ge\ \frac{(a+b+c)^{2}}{2(ab+bc+ca)},\\
+(a+b+c)^{2}-3(ab+bc+ca)&=\tfrac12\sumcyc(a-b)^{2}\ \ge\ 0 .\score{3.0}
+\end{align*}
+Do đó $(a+b+c)^{2}\ge 3(ab+bc+ca)$ và vế phải của bất đẳng thức đầu không nhỏ hơn $\frac32$.
+Đẳng thức xảy ra khi và chỉ khi $b+c=c+a=a+b$, tức là $a=b=c$.\score{2.0}

@@ -1,0 +1,13 @@
+% Summary diagram 4 — dot product A.B = AB cos(phi). Width 43 mm (scale 0.5 mm per unit; labels stay 7pt). Units: mm. Transparent background.
+\begin{tikzpicture}[x=0.5mm,y=0.5mm]
+  % bbox tự nhiên (nhãn nằm trong khung): \useasboundingbox (0,0) rectangle (86,36);
+  \def\O{(8,6)}
+  \draw[vbase] (8,6) -- (50,22);                 % A (from common origin)
+  \draw[vorange] (8,6) -- (30,32);               % B
+  % angle phi arc between the two vectors (0.5pt, arrowhead)
+  \draw[angarc] (8+11,6+4.2) arc (21:58:11.5);
+  \node[labelsans, anchor=west] at (19,15) {\footnotesize $\varphi$};
+  \node[labelsans, anchor=north west] at (35,15.4) {\footnotesize $\vec A$};
+  \node[labelsans, anchor=west] at (31,31) {\footnotesize $\vec B$};
+  \node[labelsans, anchor=west] at (56,8) {\footnotesize $\vec A\cdot\vec B=AB\cos\varphi$};
+\end{tikzpicture}%

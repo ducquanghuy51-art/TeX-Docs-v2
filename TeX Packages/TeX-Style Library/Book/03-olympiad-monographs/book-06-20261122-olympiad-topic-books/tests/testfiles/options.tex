@@ -1,0 +1,18 @@
+\ifdefined\olopts\else\def\olopts{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[\olopts]{vnolympiad}
+\input{assert.tex}
+\begin{document}
+\olympmonograph{1}{Kiểm thử tuỳ chọn}{Tác giả}{Số học}{Khung tóm tắt.}
+\olympsection{Mở đầu}
+\begin{dinhly} Có vô hạn số nguyên tố. \end{dinhly}
+\olympexercises
+\begin{olympex}[level=2,source={VMO 2020}] Tìm mọi số nguyên tố $p$ sao cho $p+2$ là số nguyên tố.
+\olymphint{Xét modulo $3$.}
+\olympsol{Nếu $p>3$ thì $p$ hoặc $p+2$ chia hết cho $3$. Đáp số: $p=3$.}
+\end{olympex}
+\begin{olympex}[level=3] Chứng minh $n^2+n+41$ không luôn là số nguyên tố.
+\olympsol{Lấy $n=40$.}
+\end{olympex}
+\printolympguide
+\end{document}

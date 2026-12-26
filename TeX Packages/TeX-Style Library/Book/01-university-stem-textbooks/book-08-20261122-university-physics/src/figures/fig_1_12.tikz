@@ -1,0 +1,25 @@
+% Figure 1.12 — (a) parallel vectors add along the line; (b) antiparallel vectors subtract.
+% Margin column. Units: mm. Width 54 mm, height 62 mm.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \useasboundingbox (0,0) rectangle (54,62);
+
+  % ---------- (a) parallel ----------
+  \node[labelsans, anchor=north west] at (0,62) {\PTSetSizeTikz\textbf{(a)} The sum of two parallel vectors};
+  \draw[vbase] (4,48) -- (22,48);                 % A
+  \draw[vbase] (22,48) -- (36,48);                % B, head-to-tail with A (gap 0 mm)
+  \node[labelsans, anchor=south] at (13,49.5) {\PTSetSizeTikz $\vec{A}$};
+  \node[labelsans, anchor=south] at (29,49.5) {\PTSetSizeTikz $\vec{B}$};
+  \draw[vres] (4,40) -- (36,40);                  % C = A + B
+  \node[labelsans, anchor=north] at (20,38.5) {\PTSetSizeTikz $\vec{C}=\vec{A}+\vec{B}$};
+
+  % ---------- (b) antiparallel: B on its own line so that both arrows are whole ----------
+  \node[labelsans, anchor=north west] at (0,29) {\PTSetSizeTikz\textbf{(b)} The sum of two antiparallel vectors};
+  \draw[vbase] (4,17) -- (34,17);                 % A (to the right)
+  \draw[refdash] (34,17) -- (34,13);              % tail of B at the tip of A
+  \draw[vbase] (34,13) -- (22,13);                % B (shorter, to the left)
+  \node[labelsans, anchor=south] at (19,18.2) {\PTSetSizeTikz $\vec{A}$};
+  \node[labelsans, anchor=west] at (35.5,13) {\PTSetSizeTikz $\vec{B}$};
+  \draw[refdash] (22,13) -- (22,6);
+  \draw[vres] (4,6) -- (22,6);                    % C = A + B (length A - B)
+  \node[labelsans, anchor=north] at (13,4.6) {\PTSetSizeTikz $\vec{C}=\vec{A}+\vec{B}$};
+\end{tikzpicture}%

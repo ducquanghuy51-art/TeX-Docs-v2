@@ -1,0 +1,10 @@
+# Duong co so bien dich vnsolmanual
+
+- Ngay chay: 2026-11-12 15:46
+- Phien ban TeX: pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025)
+- Tep: vnsolmanual.sty, demo_vnsolmanual.tex (2 luot moi cau hinh)
+- Dinh nghia canh bao: dong log bat dau bang LaTeX/Package/Class [Font ]Warning: (khong tinh dong nap goi infwarerr)
+
+| Cau hinh | Engine | Trang | Giay | Loi | Canh bao | Font undefined | Overfull | Underfull | Font VNR |
+|---|---|---|---|---|---|---|---|---|---|
+| lua_cambridge_full | lualatex | - | 7 | 2 | 0 | 0 | 0 | 1 | - |

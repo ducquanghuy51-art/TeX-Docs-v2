@@ -1,0 +1,13 @@
+% test-m7-overflow.tex -- ADR-16: tran bang trang ma khong co [split] PHAI loi.
+% Tep nay CO Y khong bien dich duoc; audit.py kiem thong bao loi.
+\documentclass[examtint=2]{igcsemath}
+\begin{document}
+\setcounter{page}{25}
+\begin{exampractice}
+\examsection{Exam-style questions}
+\newcount\qn
+\loop\ifnum\qn<45 \advance\qn1
+  \item Placeholder question number \the\qn.
+\repeat
+\end{exampractice}
+\end{document}

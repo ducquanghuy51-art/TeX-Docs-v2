@@ -1,0 +1,250 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modules/cp-boxes}[2026/11/05 Pearson CP1 Boxes]
+
+\RequirePackage{modules/cp-badges}
+
+% ---------------------------------------------------------------------------
+% Knowledge panels share one pale fill and a single quiet editorial edge.
+% Geometry is component-specific: KeyPoint is a full reading-width panel,
+% Links remains a compact annotation. No enclosing frame or floating tab.
+% ---------------------------------------------------------------------------
+\tcbset{cp/knowledge-panel/.style={%
+  colback=cpKnowledgeFill,
+  coltext=cpText,
+  boxrule=0pt,
+  frame hidden,
+  sharp corners,
+  borderline west={\cpRuleOutline}{0pt}{cpStructure!55!cpPaper}%
+}}
+\NewTColorBox{KeyPoint}{O{}}{%
+  cp/base,
+  cp/knowledge-panel,
+  left=\cpBoxPad,
+  right=\cpBoxPad,
+  top=\cpInsetMedium,
+  bottom=\cpInsetMedium,
+  before skip=\cpBoxSep,
+  after skip=\cpBoxSep,
+  before upper={%
+    \setlist[itemize]{%
+      label=\textcolor{cpStructure}{\raisebox{0.15ex}{\scriptsize$\blacksquare$}},
+      leftmargin=1.5em,
+      itemsep=\cpListCompactSep,
+      topsep=\cpListCompactSep,
+      parsep=0pt%
+    }%
+  },
+  #1%
+}
+
+% ---------------------------------------------------------------------------
+% Inline callouts (section 3.4): Links, Notation, Watch out, Hint,
+% Problem-solving. C4 distinguishes their purpose without extra hue families.
+% ---------------------------------------------------------------------------
+\newcommand{\cp@warningmark}{%
+  \tikz[baseline=-0.3ex]{%
+    \draw[cpExplanationText,line width=\cpRuleFine,line join=round]
+      (0,0)--(\cpCalloutIconSize,0)--(0.5\cpCalloutIconSize,0.9\cpCalloutIconSize)--cycle;
+    \node[inner sep=0pt,text=cpExplanationText,font=\cpLabelFont\tiny]
+      at (0.5\cpCalloutIconSize,0.34\cpCalloutIconSize) {!};%
+  }%
+}
+\newcommand{\cp@callout@heading}[1]{%
+  {\cpSecondaryLabelFont\color{cpExplanationText}%
+    \ifstrequal{#1}{Watch out}{\cp@warningmark\hspace{\cpInsetTiny}#1}{%
+      \ifstrequal{#1}{Hint}{{\mdseries\itshape$\rightarrow$\enspace #1}}{#1}%
+    }\par}%
+  \nobreak\vspace{\cpRowSep}%
+}
+% Known editorial labels have an inline heading. Unknown labels retain the
+% original generic callout API and its floating-tab headroom.
+\csdef{cp@callout@inline@Links}{}
+\csdef{cp@callout@inline@Notation}{}
+\csdef{cp@callout@inline@Watch out}{}
+\csdef{cp@callout@inline@Hint}{}
+\csdef{cp@callout@inline@Problem-solving}{}
+\tcbset{
+  cp/explanation-panel/.style={%
+    colback=cpExplanationFill,coltext=cpExplanationText,
+    boxrule=0pt,frame hidden,sharp corners,
+    top=\cpInsetMedium,bottom=\cpInsetMedium,
+    overlay unbroken and first={}%
+  },
+  % Links carry knowledge, so they use an inline heading and the same single
+  % edge as KeyPoint. Other callouts keep their C2 labels until C4.
+  cp/callout-palette/.code={%
+    \ifstrequal{#1}{Links}{%
+      \tcbset{cp/knowledge-panel,
+        top=\cpInsetMedium,bottom=\cpInsetMedium,
+        overlay unbroken and first={},
+        before upper={%
+          {\cpSecondaryLabelFont\color{cpStructure}Links\par}%
+          \nobreak\vspace{\cpRowSep}%
+        }}%
+    }{}%
+    \ifstrequal{#1}{Notation}{%
+      \tcbset{cp/explanation-panel,colback=cpPaper,
+        borderline west={\cpRuleFine}{0pt}{cpExplanationText!35!cpPaper},
+        before upper={\cp@callout@heading{Notation}}}%
+    }{}%
+    \ifstrequal{#1}{Watch out}{%
+      \tcbset{cp/explanation-panel,
+        borderline west={\cpRuleThick}{0pt}{cpExplanationText},
+        before upper={\cp@callout@heading{Watch out}}}%
+    }{}%
+    \ifstrequal{#1}{Hint}{%
+      \tcbset{cp/explanation-panel,
+        before upper={\cp@callout@heading{Hint}}}%
+    }{}%
+    \ifstrequal{#1}{Problem-solving}{%
+      \tcbset{cp/explanation-panel,colback=cpPaper,
+        borderline west={\cpRuleOutline}{0pt}{cpExplanationText,dashed},
+        before upper={\cp@callout@heading{Problem-solving}}}%
+    }{}%
+  },
+  cp/callout-box/.style={%
+    enhanced,
+    colback=cpExplanationFill,
+    colframe=cpExplanationText,
+    coltext=cpExplanationText,
+    boxrule=\cpRuleOutline,
+    arc=\cpRadiusCallout,
+    left=\cpInsetMedium,
+    right=\cpInsetMedium,
+    top=\cpCalloutTop,
+    bottom=\cpGapMedium,
+    fontupper=\small\cpAnnotationFont\raggedright,
+    cp/pill-overlay={cpExplanationText}{#1},
+    cp/callout-palette={#1}%
+  },
+}
+
+% The bare box: #1 = pill label, #2 = width. nobeforeafter must follow
+% cp/pill-overlay, which sets a before skip.
+\NewTColorBox{cpCalloutBox}{m O{\cpCalloutW}}{%
+  cp/callout-box={#1},
+  width=#2,
+  nobeforeafter%
+}
+
+% \begin{cpCallout}[<mode>]{<label>}[<width>]
+%   mode f: floated right with wrapfigure; place it before the paragraph it
+%           should sit beside (not inside lists or boxes).
+%   mode i: on its own line, flush with the right margin.
+%
+% wrapfig installs its wrapping \everypar via \aftergroup, which would be lost
+% when the surrounding environment group closes. In mode f the box is
+% therefore typeset into a global save box and the wrapfigure is issued from
+% the env/<name>/after hook, outside the environment group. The aliases call
+% the internal begin/end code directly so there is only one group to leave.
+\newsavebox{\cp@callout@box}
+\newlength{\cp@callout@headroom}
+\newcommand{\cp@callout@setheadroom}[1]{%
+  \ifcsdef{cp@callout@inline@#1}{%
+    \setlength{\cp@callout@headroom}{0pt}%
+  }{%
+    \setlength{\cp@callout@headroom}{0.5\cpPillH}%
+  }%
+}
+
+\NewDocumentCommand{\cp@callout@begin}{m m m}{%
+  \def\cp@callout@mode{#1}%
+  \cp@callout@setheadroom{#2}%
+  \ifstrequal{#1}{f}{%
+    \xdef\cp@callout@width{\the\dimexpr#3\relax}%
+    \xdef\cp@callout@floatheadroom{\the\cp@callout@headroom}%
+    \begin{lrbox}{\cp@callout@box}%
+    \begin{cpCalloutBox}{#2}[#3]%
+  }{%
+    \par\addvspace{\dimexpr\cpBoxSep+\cp@callout@headroom\relax}%
+    \noindent\hfill
+    \begin{cpCalloutBox}{#2}[#3]%
+  }%
+}
+
+\newcommand{\cp@callout@end}{%
+  \ifdefstring{\cp@callout@mode}{f}{%
+    \end{cpCalloutBox}%
+    \end{lrbox}%
+    \global\setbox\cp@callout@box\box\cp@callout@box
+    \edef\cp@callout@hook{\noexpand\AddToHookNext{env/\@currenvir/after}}%
+    \cp@callout@hook{\cp@callout@placewrap}%
+  }{%
+    \end{cpCalloutBox}%
+    \par\addvspace{\cpBoxSep}%
+  }%
+}
+
+\newcommand{\cp@callout@placewrap}{%
+  \begin{wrapfigure}{r}{\cp@callout@width}%
+    \vspace{\cp@callout@floatheadroom}%
+    \noindent\usebox{\cp@callout@box}%
+  \end{wrapfigure}%
+}
+
+\NewDocumentEnvironment{cpCallout}{O{i} m O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{#2}{#3}}
+  {\cp@callout@end}
+
+\NewDocumentEnvironment{Links}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Links}{#2}}
+  {\cp@callout@end}
+\NewDocumentEnvironment{Notation}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Notation}{#2}}
+  {\cp@callout@end}
+\NewDocumentEnvironment{WatchOut}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Watch out}{#2}}
+  {\cp@callout@end}
+\NewDocumentEnvironment{Hint}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Hint}{#2}}
+  {\cp@callout@end}
+\NewDocumentEnvironment{ProblemSolving}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Problem-solving}{#2}}
+  {\cp@callout@end}
+
+% \cpSideBySide[<left width>]{<left content>}{<callout label>}{<callout content>}
+% Left content and a callout side by side, top-aligned. Uses \linewidth so it
+% also works inside exercise lists. Directly after \item the pending label must
+% start the paragraph, so no \par/\noindent is issued there.
+\NewDocumentCommand{\cpSideBySide}{O{\cpSideContentRatio\linewidth} +m m +m}{%
+  \cp@callout@setheadroom{#3}%
+  \if@inlabel
+    \addvspace{\cp@callout@headroom}%
+    \leavevmode
+  \else
+    \par\addvspace{\dimexpr\cpBoxSep+\cp@callout@headroom\relax}%
+    \noindent
+  \fi
+  \begin{minipage}[t]{#1}%
+    #2%
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-#1-\cpColumnGap\relax}%
+    \vspace{0pt}%
+    \begin{cpCalloutBox}{#3}[\linewidth]#4\end{cpCalloutBox}%
+  \end{minipage}%
+  \par\addvspace{\cpBoxSep}%
+}
+
+% ---------------------------------------------------------------------------
+% Challenge (section 3.7): purple theme with a pill on the top edge.
+% cp/base hides the frame (frame style={draw=none,fill=none}) and sets sharp
+% corner flags that arc alone does not undo, so both are restored here.
+% ---------------------------------------------------------------------------
+\NewTColorBox{Challenge}{O{Challenge}}{%
+  cp/base,
+  frame style={},
+  rounded corners,
+  colback=cpPurpleFill,
+  colframe=cpPurple,
+  boxrule=\cpRuleBadge,
+  arc=\cpRadiusCard,
+  left=\cpBoxPad,
+  right=\cpBoxPad,
+  top=\cpInsetLarge,
+  bottom=\cpInsetMedium,
+  after skip=\cpBoxSep,
+  cp/pill-overlay={cpPurple}{#1}%
+}
+
+\endinput

@@ -1,0 +1,13 @@
+\ifdefined\olopts\else\def\olopts{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[\olopts]{vnolympiad}
+\input{assert.tex}
+\begin{document}
+\olympsection{Đồ thị}
+\begin{olympplot}[xmin=0,xmax=3,ymin=0,ymax=3,declare function={f(\x)=sqrt(\x+1)/1.2;g(\x)=0.5/sqrt(\x+1)/1.2;}]
+\addplot[olympcurve,domain=0:3]{f(x)};
+\addplot[olympidentity,domain=0:3]{x};
+\olymptangent{f}{g}{1}{0}{3}
+\olympcobweb{f}{0.2}{5}
+\end{olympplot}
+\end{document}

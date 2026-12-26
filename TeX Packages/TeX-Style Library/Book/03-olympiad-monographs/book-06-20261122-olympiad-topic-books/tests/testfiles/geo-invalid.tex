@@ -1,0 +1,8 @@
+%! no-fastgeo
+%! expect-warning: Unknown geo
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=foo,geo-degenerate=bar]{vnolympiad}
+\begin{document}
+\olympsection{Giá trị sai}
+Giá trị sai rơi về \texttt{geo=tikz}, \texttt{geo-degenerate=error}.
+\end{document}

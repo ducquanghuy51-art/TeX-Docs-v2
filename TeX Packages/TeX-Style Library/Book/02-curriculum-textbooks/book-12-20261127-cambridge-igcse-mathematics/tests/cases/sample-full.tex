@@ -1,0 +1,36 @@
+% sample-full.tex -- ghep cac trang mau DA dung lai theo thu tu folio:
+%   iii-viii, 1-18, 20-22 (du cac trang mau).
+% Can truoc: gen_m3..m13_fixture.py va assets/gen_*.py.
+\documentclass{igcsemath}
+\begin{document}
+\makeatletter
+\newcommand\fullpart[1]{%
+  \IfFileExists{out/#1.tex}{\input{out/#1.tex}}
+    {\typeout{IGC-NOTE|thieu fixture #1}}}
+\makeatother
+% iii-v: muc luc
+\IfFileExists{out/toc-fixture.tex}
+  {\renewcommand\igcTOCData{out/toc-fixture.tex}\igcTOC}
+  {\typeout{IGC-NOTE|thieu fixture toc}}
+\fullpart{m3-fixture}   % vi-viii
+\fullpart{m5-p1}
+\fullpart{m6-p2}
+\fullpart{m8-p3}
+\fullpart{m6-p45}
+\fullpart{m8-p6}
+\fullpart{m12-p7}
+\fullpart{m13-p8}
+\fullpart{m8-p9}
+\fullpart{m9-p10}
+\fullpart{m13-p11}
+\fullpart{m9-p12}
+\fullpart{m12-p13}
+\fullpart{m11-p14}
+\fullpart{m10-p15}
+\fullpart{m9-p16}
+\fullpart{m10-p17}
+\fullpart{m11-p18}
+\fullpart{m7-summary}   % 20
+\fullpart{m7-exam}      % 21
+\fullpart{m5-p22}       % 22
+\end{document}

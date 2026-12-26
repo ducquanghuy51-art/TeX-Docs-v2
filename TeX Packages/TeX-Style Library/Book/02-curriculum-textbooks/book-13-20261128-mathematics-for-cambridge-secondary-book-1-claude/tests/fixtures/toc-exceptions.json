@@ -1,0 +1,31 @@
+{
+ "exceptions": [
+  {
+   "page": 3,
+   "column": 2,
+   "slot": 17,
+   "segment": "number",
+   "metric": "A6",
+   "max_abs_gap": 3.1,
+   "reason": "Số trang đậm: chữ số của font slab thế khác bề rộng chữ số gốc; một hệ số chung cho mọi số trang không khớp được số này. Người dùng được báo khi chọn sàn 2U."
+  },
+  {
+   "page": 4,
+   "column": 1,
+   "slot": 6,
+   "segment": "number",
+   "metric": "A6",
+   "max_abs_gap": 2.12,
+   "reason": "Như trên: số trang đậm bằng font slab thế. Người dùng được báo khi chọn sàn 2U."
+  },
+  {
+   "page": 3,
+   "column": 1,
+   "slot": 34,
+   "segment": "title",
+   "metric": "A5",
+   "max_abs_gap": 2.01,
+   "reason": "Tên mục Times ngắn, vượt sàn 2U chưa đến 0,01U, nằm trong vùng nhiễu của ảnh quét. Khi người dùng chọn sàn 2U, đoạn này bị đếm nhầm là đạt do làm tròn; ghi thêm sau đó."
+  }
+ ]
+}

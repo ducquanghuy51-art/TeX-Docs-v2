@@ -1,0 +1,54 @@
+%% replica-body.tex -- chapter openers at folios 4 and 13, the pages 5-12, the pages whose
+%% margin rule changes colour (19, 23, 48) and the investigation pages 96-99 (M7).
+%% All text is made up. The order of Core and Extended parts on pages 19, 23 and 48 is set
+%% by hand to follow the sample (ADR-04); so their segment count tests that the mechanism
+%% draws what was asked for, not that the class could have found it.
+\documentclass{igcsebook}
+\newcommand\at[1]{\IgmEndChapter\clearpage\setcounter{page}{#1}}
+\newcount\fillc
+%% \lines{key}{n}: n paragraphs of one line each, 18 apart
+\newcommand\onelines[2]{\fillc=0 \loop \advance\fillc1 \par #1-\the\fillc\ a made up line.\par
+  \ifnum\fillc<#2\repeat}
+\newcommand\pagefull[1]{\onelines{#1}{30}\clearpage}
+\begin{document}
+\mainmatter
+\topic{Counting}
+
+% chapter 1: folio 4 and the pages 5 to 12
+\at{4}\chapter{Numbers and their names}
+\onelines{a}{27}\clearpage
+\section{A section of the chapter}\pagefull{b}
+\pagefull{c}\pagefull{d}\pagefull{e}\pagefull{f}\pagefull{g}\pagefull{h}
+\onelines{i}{30}
+
+% chapter 2 opens on a recto page
+\at{13}\chapter{Rounding}
+\onelines{j}{10}
+
+% folio 19: Core at the head, then Extended to the foot
+\at{19}
+\section{Another section}
+\onelines{k}{3}
+\begin{extended}\onelines{l}{27}\end{extended}
+\clearpage
+
+% folio 23: Core, then Extended that ends before the foot (end of a chapter)
+\at{23}
+\section{More of the same}
+\onelines{m}{11}
+\begin{extended}\onelines{n}{17}\end{extended}
+% folio 23 is the last page of a chapter in the book: stop the rule with the text
+\IgmCoverageEnd
+
+% folio 48: Extended at the head, then Core
+\at{47}\chapter{A later chapter}
+x.\clearpage
+\begin{extended}\section{Head and foot}\onelines{o}{16}\end{extended}
+\onelines{p}{14}
+
+% investigation: folios 96 to 99
+\at{96}\investigation
+\onelines{q}{20}\clearpage
+\pagefull{r}\pagefull{s}
+\onelines{t}{20}
+\end{document}

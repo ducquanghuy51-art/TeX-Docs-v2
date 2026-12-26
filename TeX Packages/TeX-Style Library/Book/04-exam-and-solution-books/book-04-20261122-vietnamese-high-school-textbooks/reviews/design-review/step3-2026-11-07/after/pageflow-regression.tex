@@ -1,0 +1,40 @@
+% !TeX program = xelatex
+\documentclass[11pt,oneside]{book}
+\usepackage{vnthptbook}
+\SetBookTitle{Pagination boundary regression}
+\vnthptomrfalse\vnthptscorecardfalse
+\newcounter{renderonce}
+\begin{document}
+\begin{examtest}[maso=901]{Long true/false explanation}
+\exampart[type=tfq]{I}{True/false}{}
+\begin{tfq}
+TF-QUESTION. Verify the four statements.
+\tfchoices{\True One is positive.}{\True Two is positive.}{Three is negative.}{Four is negative.}
+\begin{solution}
+\begin{tfsol}
+\tfitem{TF-LONG-BEGIN.
+\foreach \n in {1,...,38}{TF-PAR-\n. This explanation deliberately continues over several pages. Each paragraph must remain readable and every continued fragment must retain its question context.\par}
+TF-LONG-END.}
+\tfitem{b}{D}{TF-B. Two is positive.\par TF-B-END. The second paragraph belongs to the same explanation.}
+\tfitem{c}{S}{TF-C. Three is positive.}
+\tfitem{d}{S}{TF-D. Four is positive.}
+\end{tfsol}
+\end{solution}
+\end{tfq}
+\end{examtest}
+\begin{examtest}[maso=902]{Oversized explicitly short solution}
+\exampart[type=mcq]{I}{Multiple choice}{}
+\begin{mcq}SHORT-QUESTION. Select one.\choices{\True 1}{2}{3}{4}
+\begin{solution}[short]
+\raggedright
+SHORT-LONG-BEGIN.\stepcounter{renderonce}
+\foreach \n in {1,...,44}{SHORT-PAR-\n. This answer has deliberately been marked short despite exceeding a column. It must flow rather than overflow, and its content must execute once.\par}
+SHORT-LONG-END.
+\end{solution}\end{mcq}
+\end{examtest}
+\vnthptsetup{solution-openings=page}
+\SetExamSolutionColumns{1}{1}
+\SetExamSolutionColumns{2}{2}
+\printallsolutions
+\typeout{PAGINATION-SINGLE-PASS=\arabic{renderonce}}
+\end{document}

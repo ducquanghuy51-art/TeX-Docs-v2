@@ -1,0 +1,1590 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pearson-cp1}[2026/11/05 Pearson Edexcel Further Maths Core Pure 1 Style]
+
+% Single-file build of the eight modules in modules/ (same order as they are
+% loaded there). Package options: a4, debug, draft, nocalc, reviewcolor=...,
+% chapterimage=...  Compile with LuaLaTeX (or XeLaTeX), twice.
+
+% ===========================================================================
+% cp-core -- Core: options, dependencies, fonts, colours, dimension tokens, counters
+% ===========================================================================
+
+% ---------------------------------------------------------------------------
+% Package options (kvoptions, section 4.8).
+% Processed before the remaining packages so draft can be forwarded to graphicx
+% (pgf/tikz loads graphicx) and so a4 can select the page geometry.
+% ---------------------------------------------------------------------------
+\RequirePackage{kvoptions}
+\SetupKeyvalOptions{family=cp, prefix=cp@}
+\DeclareBoolOption[false]{a4}
+\DeclareBoolOption[false]{debug}
+\DeclareBoolOption[false]{draft}
+\DeclareBoolOption[false]{nocalc}
+\DeclareStringOption[cpStructure]{reviewcolor}
+\DeclareStringOption[]{chapterimage}
+\DeclareStringOption[11]{fontsize}
+\ProcessKeyvalOptions*
+
+% Deliberately no bare 10pt/11pt/12pt PACKAGE options: those global book
+% options must not accidentally override our default. The companion class
+% translates its size options to the explicit fontsize key.
+\ExplSyntaxOn
+\clist_if_in:nVTF {10,10.5,11,12} \cp@fontsize {} {
+  \PackageError{pearson-cp1}{Unsupported~fontsize~\cp@fontsize}
+    {Use~fontsize=10,~10.5,~11~or~12.~Falling~back~to~11.}
+  \cs_set:Npn \cp@fontsize {11}
+}
+\ExplSyntaxOff
+
+\ifcp@draft
+  \PassOptionsToPackage{draft}{graphicx}
+\fi
+
+% ---------------------------------------------------------------------------
+% Dependencies (section 1.2). Load order is significant:
+% xcolor options must be fixed before tikz/pgf, and amsmath must precede the
+% pdfTeX math fonts below.
+% ---------------------------------------------------------------------------
+\RequirePackage{geometry}
+\RequirePackage[table,dvipsnames]{xcolor}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{fancyhdr}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,positioning,shapes.misc,decorations.pathmorphing,tikzmark}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable,xparse,hooks}
+\RequirePackage{tasks}
+\RequirePackage{enumitem}
+\RequirePackage[explicit]{titlesec}
+\RequirePackage{environ}
+\RequirePackage{wrapfig}
+\RequirePackage{eso-pic}
+\RequirePackage{etoolbox,xparse,xfp}
+\RequirePackage{adjustbox,graphicx}
+\RequirePackage{pgfmath}
+\RequirePackage{needspace}
+\RequirePackage{zref-savepos}
+\RequirePackage{microtype}
+\RequirePackage{kvoptions}
+
+% ---------------------------------------------------------------------------
+% Font stack (section 1.3).
+% LuaTeX / XeTeX: OpenType text fonts, with a built-in fallback.
+% pdfTeX: Times-like text and math, Helvetica for sans (badges and headings).
+% ---------------------------------------------------------------------------
+\RequirePackage{ifluatex}
+\RequirePackage{ifxetex}
+
+\newcommand{\cp@setupunicodefonts}{%
+  \RequirePackage{fontspec}%
+  \IfFontExistsTF{TeX Gyre Termes}%
+    {\setmainfont{TeX Gyre Termes}}%
+    {\setmainfont{Latin Modern Roman}}%
+  \IfFontExistsTF{TeX Gyre Heros}%
+    {\setsansfont{TeX Gyre Heros}}%
+    {\setsansfont{Latin Modern Sans}}%
+  \RequirePackage{unicode-math}%
+  \IfFontExistsTF{TeX Gyre Termes Math}%
+    {\setmathfont{TeX Gyre Termes Math}}%
+    {\setmathfont{Latin Modern Math}}%
+}
+
+\ifluatex
+  \cp@setupunicodefonts
+\else
+  \ifxetex
+    \cp@setupunicodefonts
+  \else
+    \RequirePackage{newtxtext}
+    \RequirePackage{newtxmath}
+    \RequirePackage[scaled=0.92]{helvet}
+  \fi
+\fi
+
+% Text roles select family/weight only. Existing component sizes and leading
+% are configured independently below. Explicit rmfamily
+% remains available for documents that need Termes text. Mathematical glyphs
+% continue to come from Termes Math (or the existing engine fallback).
+\renewcommand{\familydefault}{\sfdefault}
+\newcommand{\cpBodyFont}{\sffamily}
+\newcommand{\cpHeadingFont}{\sffamily\bfseries}
+\newcommand{\cpLabelFont}{\sffamily\bfseries}
+% C2: label typography follows information priority, independently of body.
+\newcommand{\cpStructureLabelFont}{\cpLabelFont}
+\newcommand{\cpSecondaryLabelFont}{\cpLabelFont\footnotesize}
+\newcommand{\cpQuestionBadgeFont}{\cpLabelFont\footnotesize}
+\newcommand{\cpAnnotationFont}{\sffamily}
+\newcommand{\cpNavigationFont}{\sffamily}
+
+% Exact TeX-point sizes, matching the controlled B4 profiles. Capture the
+% ambient class's size commands to preserve its non-font list/display glue;
+% then set the same relative font sizes and leading for either entry point.
+% No test-only package is loaded by production code.
+\newcommand{\cpBodySize}{\cp@fontsize}
+\newcommand{\cp@ScaleSize}[3]{%
+  \csletcs{cp@original@#1}{#1}%
+  \expandafter\edef\csname #1\endcsname{%
+    \expandafter\noexpand\csname cp@original@#1\endcsname
+    \noexpand\fontsize{\fpeval{#2*\cp@fontsize/10}}%
+                     {\fpeval{#3*\cp@fontsize/10}}\noexpand\selectfont}%
+  \edef\cp@mathsizes{\noexpand\DeclareMathSizes
+    {\fpeval{#2*\cp@fontsize/10}}{\fpeval{#2*\cp@fontsize/10}}%
+    {\fpeval{0.7*#2*\cp@fontsize/10}}{\fpeval{0.5*#2*\cp@fontsize/10}}}%
+  \cp@mathsizes
+}
+% Apply after all preamble component styles have captured their original
+% dimensions. In particular, tasks' em-based indents must not change merely
+% because the size configuration was moved from the B4 driver into core.
+\newcommand{\cp@applyfontsize}{%
+\cp@ScaleSize{normalsize}{10}{12}
+\cp@ScaleSize{small}{9}{11}
+\cp@ScaleSize{footnotesize}{8}{9.5}
+\cp@ScaleSize{scriptsize}{7}{8}
+\cp@ScaleSize{tiny}{5}{6}
+\cp@ScaleSize{large}{12}{14}
+\cp@ScaleSize{Large}{14.4}{18}
+\cp@ScaleSize{LARGE}{17.28}{22}
+\cp@ScaleSize{huge}{20.74}{25}
+\cp@ScaleSize{Huge}{24.88}{30}
+\normalsize
+\PackageInfo{pearson-cp1}{Body size \cp@fontsize\space TeX pt;
+  leading \fpeval{1.2*\cp@fontsize}\space pt}
+}
+\AddToHook{begindocument/before}{\cp@applyfontsize}
+
+% ---------------------------------------------------------------------------
+% Colour palette (section 2.1). HTML values are RRGGBB without '#'.
+% Semantic colours describe a role, not a component's current appearance.
+% Component styles use these roles; legacy colour names remain available.
+% ---------------------------------------------------------------------------
+\definecolor{cpPaper}{HTML}{FFFFFF}           % page / neutral background
+\definecolor{cpText}{HTML}{1B2C32}            % primary text and mathematics
+\definecolor{cpTextMuted}{HTML}{34525C}       % secondary text and navigation
+\definecolor{cpStructure}{HTML}{006B80}       % structural headings and labels
+\definecolor{cpKnowledgeFill}{HTML}{EDF5F7}   % key knowledge and links background
+\definecolor{cpExplanationFill}{HTML}{FFF4DC} % explanation / annotation background
+\definecolor{cpExplanationText}{HTML}{60430D} % text on explanation background
+
+% Legacy public names retain their original values. Do not alias them
+% wholesale: cpOrange/cpCream currently serve several distinct semantic roles.
+% These definitions preserve colours explicitly requested by existing documents.
+\definecolor{cpBlue}{HTML}{0072BC}
+\definecolor{cpLightBlue}{HTML}{EDF6FC}
+\definecolor{cpOrange}{HTML}{F39200}
+\definecolor{cpCream}{HTML}{FFF7D6}
+\definecolor{cpPurple}{HTML}{7030A0}
+\definecolor{cpPurpleFill}{HTML}{F4EEF8}
+\definecolor{cpReviewOrange}{HTML}{E35205}
+
+% ---------------------------------------------------------------------------
+% Dimension tokens (section 2.2).
+% Lengths that depend on \textwidth / \paperheight are set here and refreshed
+% at begindocument/end, after geometry has applied the final page layout
+% (the sample, or the a4 option, may still change it in the preamble).
+% ---------------------------------------------------------------------------
+\newlength{\cpPageW}
+\newlength{\cpPageH}
+\newlength{\cpMarginIn}
+\newlength{\cpMarginOut}
+\newlength{\cpMarginTop}
+\newlength{\cpMarginBot}
+\newlength{\cpRuleThick}
+\newlength{\cpBoxPad}
+\newlength{\cpBoxSep}
+\newlength{\cpPillH}
+\newlength{\cpPillRad}
+\newlength{\cpRectBadgeH}
+\newlength{\cpCalloutW}
+\newlength{\cpExLeftW}
+\newlength{\cpExRightW}
+\newlength{\cpDotR}
+\newlength{\cpPEEIndent}
+\newlength{\cpTabW}
+\newlength{\cpTabH}
+\newlength{\cpOpenerSplit}
+
+\setlength{\cpPageW}{195mm}
+\setlength{\cpPageH}{265mm}
+\setlength{\cpMarginIn}{18mm}
+\setlength{\cpMarginOut}{15mm}
+\setlength{\cpMarginTop}{22mm}
+\setlength{\cpMarginBot}{24mm}
+\setlength{\cpRuleThick}{1pt}
+\setlength{\cpBoxPad}{4mm}
+\setlength{\cpBoxSep}{3mm}
+\setlength{\cpPillH}{5.5mm}
+\setlength{\cpPillRad}{2.75mm}
+\setlength{\cpRectBadgeH}{6.5mm}
+\setlength{\cpCalloutW}{0.42\textwidth}
+\setlength{\cpExLeftW}{0.60\textwidth}
+\setlength{\cpExRightW}{0.40\textwidth}
+\setlength{\cpDotR}{0.9mm}
+\setlength{\cpPEEIndent}{8mm}
+\setlength{\cpTabW}{12mm}
+\setlength{\cpTabH}{7mm}
+\setlength{\cpOpenerSplit}{0.5\paperheight}
+
+
+% B6: shared rhythm and component geometry. Values are physical dimensions;
+% they do not scale with body type. Zero glue and optical ex offsets stay local.
+\newlength{\cpRowSep}
+\setlength{\cpRowSep}{2pt}
+\newlength{\cpParagraphSep}
+\setlength{\cpParagraphSep}{4pt}
+\newlength{\cpListCompactSep}
+\setlength{\cpListCompactSep}{2pt}
+\newlength{\cpSummaryItemSep}
+\setlength{\cpSummaryItemSep}{3pt}
+\newlength{\cpObjectiveItemSep}
+\setlength{\cpObjectiveItemSep}{1pt}
+\newlength{\cpRuleFine}
+\setlength{\cpRuleFine}{0.5pt}
+\newlength{\cpRuleOutline}
+\setlength{\cpRuleOutline}{0.6pt}
+\newlength{\cpRuleConnector}
+\setlength{\cpRuleConnector}{0.65pt}
+\newlength{\cpRuleBadge}
+\setlength{\cpRuleBadge}{0.8pt}
+\newlength{\cpInsetTiny}
+\setlength{\cpInsetTiny}{1mm}
+\newlength{\cpInsetSmall}
+\setlength{\cpInsetSmall}{2mm}
+\newlength{\cpInsetMedium}
+\setlength{\cpInsetMedium}{3mm}
+\newlength{\cpInsetLabel}
+\setlength{\cpInsetLabel}{3.5mm}
+\newlength{\cpInsetLarge}
+\setlength{\cpInsetLarge}{5mm}
+\newlength{\cpGapSmall}
+\setlength{\cpGapSmall}{1.5mm}
+\newlength{\cpGapMedium}
+\setlength{\cpGapMedium}{2.5mm}
+\newlength{\cpCalloutTop}
+\setlength{\cpCalloutTop}{4.5mm}
+\newlength{\cpExampleTop}
+\setlength{\cpExampleTop}{8.5mm}
+\newlength{\cpSummaryTop}
+\setlength{\cpSummaryTop}{8mm}
+\newlength{\cpExampleReserve}
+\setlength{\cpExampleReserve}{32mm}
+\newlength{\cpExampleContinuationTop}
+\setlength{\cpExampleContinuationTop}{9mm}
+\newlength{\cpRadiusSmall}
+\setlength{\cpRadiusSmall}{1.2mm}
+\newlength{\cpRadiusCard}
+\setlength{\cpRadiusCard}{1.5mm}
+\newlength{\cpRadiusCallout}
+\setlength{\cpRadiusCallout}{2mm}
+\newlength{\cpSectionBefore}
+\setlength{\cpSectionBefore}{6mm}
+\newlength{\cpSectionAfter}
+\setlength{\cpSectionAfter}{3mm}
+\newlength{\cpSectionLabelGap}
+\setlength{\cpSectionLabelGap}{3mm}
+\newlength{\cpSubsectionBefore}
+\setlength{\cpSubsectionBefore}{4mm}
+\newlength{\cpQuestionIndent}
+\setlength{\cpQuestionIndent}{6.5mm}
+\newlength{\cpQuestionLabelW}
+\setlength{\cpQuestionLabelW}{5.5mm}
+\newlength{\cpQuestionBadgeGap}
+\setlength{\cpQuestionBadgeGap}{1.8mm}
+\newlength{\cpSummaryIndent}
+\setlength{\cpSummaryIndent}{7mm}
+\newlength{\cpColumnGap}
+\setlength{\cpColumnGap}{4mm}
+\newlength{\cpReviewColumnGap}
+\setlength{\cpReviewColumnGap}{10mm}
+\newlength{\cpHeadHeight}
+\setlength{\cpHeadHeight}{15pt}
+\newlength{\cpHeadSep}
+\setlength{\cpHeadSep}{6mm}
+\newlength{\cpFootSkip}
+\setlength{\cpFootSkip}{10mm}
+\newlength{\cpFooterOffset}
+\setlength{\cpFooterOffset}{10mm}
+\newlength{\cpMarginBadgeH}
+\setlength{\cpMarginBadgeH}{4.2mm}
+\newlength{\cpSecondaryLabelPad}
+\setlength{\cpSecondaryLabelPad}{2mm}
+\newlength{\cpCalloutIconSize}
+\setlength{\cpCalloutIconSize}{3.2mm}
+\newlength{\cpQuestionBadgeRadius}
+\setlength{\cpQuestionBadgeRadius}{0.7mm}
+\newlength{\cpMarginBadgePad}
+\setlength{\cpMarginBadgePad}{1.5pt}
+\newlength{\cpReviewHeight}
+\setlength{\cpReviewHeight}{30mm}
+\newlength{\cpReviewTileGap}
+\setlength{\cpReviewTileGap}{2mm}
+\newlength{\cpReviewTileTop}
+\setlength{\cpReviewTileTop}{13mm}
+\newlength{\cpReviewTileH}
+\setlength{\cpReviewTileH}{15mm}
+\newlength{\cpOpenerCardOffset}
+\setlength{\cpOpenerCardOffset}{18mm}
+\newlength{\cpOpenerNumberOffset}
+\setlength{\cpOpenerNumberOffset}{14mm}
+\newlength{\cpOpenerObjectivesOffset}
+\setlength{\cpOpenerObjectivesOffset}{36mm}
+
+% Fractions stay macros: evaluate against the CURRENT local line/page width.
+\newcommand{\cpSolutionLeftRatio}{0.58}
+\newcommand{\cpSolutionRightRatio}{0.38}
+\newcommand{\cpMethodPairRatio}{0.485}
+\newcommand{\cpSideContentRatio}{0.55}
+\newcommand{\cpObjectivesRatio}{0.78}
+\newcommand{\cpContextRatio}{0.41}
+\newcommand{\cpPriorRatio}{0.53}
+\newcommand{\cpOpenerTitleRatio}{0.65}
+\newcommand{\cpReviewTilesRatio}{0.72}
+
+% \ifcp@a4 cannot be written directly: TeX ends a control word at the digit.
+\newcommand{\cp@applypagegeometry}{%
+  \csname ifcp@a4\endcsname
+    \geometry{%
+      a4paper,
+      inner=\cpMarginIn,
+      outer=\cpMarginOut,
+      top=\cpMarginTop,
+      bottom=\cpMarginBot%
+    }%
+  \else
+    \geometry{%
+      paperwidth=\cpPageW,
+      paperheight=\cpPageH,
+      inner=\cpMarginIn,
+      outer=\cpMarginOut,
+      top=\cpMarginTop,
+      bottom=\cpMarginBot%
+    }%
+  \fi
+}
+\cp@applypagegeometry
+
+\AddToHook{begindocument/end}{%
+  \normalsize
+  \pagecolor{cpPaper}\color{cpText}%
+  \setlength{\cpCalloutW}{0.42\textwidth}%
+  \setlength{\cpExLeftW}{0.60\textwidth}%
+  \setlength{\cpExRightW}{0.40\textwidth}%
+  \setlength{\cpOpenerSplit}{0.5\paperheight}%
+}
+
+% ---------------------------------------------------------------------------
+% Counters (section 2.3).
+% chapter / section already exist (book class; \thesection is \thechapter.\arabic{section}).
+% cpexample resets each chapter.
+% cpexercise is a chapter letter: 1A, 1B, 1C, ...
+% cpquestion resets each exercise.
+% cpannot is the annotation id inside one example.
+% ---------------------------------------------------------------------------
+\newcounter{cpexample}[chapter]
+\newcounter{cpexercise}[chapter]
+\renewcommand{\thecpexercise}{\thechapter\Alph{cpexercise}}
+\newcounter{cpquestion}[cpexercise]
+\newcounter{cpannot}[cpexample]
+\newcounter{cpmethod}
+
+% ---------------------------------------------------------------------------
+% Style registry (section 2.4). Later components inherit cp/base.
+% ---------------------------------------------------------------------------
+\tcbset{cp/base/.style={coltext=cpText,enhanced, breakable, boxrule=0pt, frame hidden, sharp corners, left=0pt, right=0pt, parbox=false}}
+
+% ===========================================================================
+% cp-badges -- Badges: pill, rectangular badge, page tab, dot, margin badge
+% ===========================================================================
+
+% ---------------------------------------------------------------------------
+% Badge primitives (section 3.0). Each command returns one inline box whose
+% baseline matches the surrounding text.
+% ---------------------------------------------------------------------------
+
+% Secondary information: quiet tint, dark text, restrained corner radius.
+% The optional colour remains the semantic ink colour, not a white-text fill.
+\NewDocumentCommand{\cpSecondaryLabel}{O{cpStructure} m}{%
+  \tikz[baseline=(pill.base)]
+    \node[
+      fill=#1!6!cpPaper,
+      draw=#1!35!cpPaper,
+      line width=\cpRuleFine,
+      text=#1,
+      rounded corners=\cpRadiusSmall,
+      minimum height=\cpPillH,
+      inner xsep=\cpSecondaryLabelPad,
+      inner ysep=0pt,
+      font=\cpSecondaryLabelFont
+    ] (pill) {#2};%
+}
+% Public legacy name delegates to the secondary role.
+\NewDocumentCommand{\cpPill}{O{cpStructure} m}{\cpSecondaryLabel[#1]{#2}}
+
+% Square-corner badge (Example, Exercise, Review exercise).
+% A TikZ rectangle node is square-cornered by default.
+\NewDocumentCommand{\cpStructureLabel}{O{cpStructure} m}{%
+  \tikz[baseline=(rect.base)]
+    \node[
+      fill=#1,
+      text=cpPaper,
+      minimum height=\cpRectBadgeH,
+      inner xsep=\cpInsetLabel,
+      inner ysep=0pt,
+      font=\cpStructureLabelFont
+    ] (rect) {#2};%
+}
+\NewDocumentCommand{\cpRectBadge}{O{cpStructure} m}{\cpStructureLabel[#1]{#2}}
+
+% Blue page-number tab.
+\NewDocumentCommand{\cpTab}{m}{%
+  \tikz[baseline=(tab.base)]
+    \node[
+      fill=cpStructure,
+      text=cpPaper,
+      minimum width=\cpTabW,
+      minimum height=\cpTabH,
+      inner sep=0pt,
+      font=\cpLabelFont\small
+    ] (tab) {#1};%
+}
+
+% Solid connector dot.
+\NewDocumentCommand{\cpDot}{}{%
+  \tikz[baseline=-0.5ex]\fill[cpExplanationText] (0,0) circle[radius=\cpDotR];%
+}
+
+% Outlined left-margin badge for P, E and E/P questions.
+\NewDocumentCommand{\cpQuestionBadge}{O{cpStructure} m}{%
+  \tikz[baseline=(mb.base)]
+    \node[
+      draw=#1,
+      line width=\cpRuleFine,
+      fill=cpPaper,
+      text=#1,
+      rounded corners=\cpQuestionBadgeRadius,
+      minimum height=\cpMarginBadgeH,
+      minimum width=\cpQuestionLabelW,
+      inner xsep=\cpMarginBadgePad,
+      inner ysep=0pt,
+      font=\cpQuestionBadgeFont
+    ] (mb) {#2};%
+}
+\NewDocumentCommand{\cpMarginBadge}{O{cpStructure} m}{\cpQuestionBadge[#1]{#2}}
+
+% ---------------------------------------------------------------------------
+% Pill overlapping the top edge of a tcolorbox (sections 3.0 and 4.5).
+% #1 = pill colour, #2 = pill text. The pill is centred on the top edge, so
+% half of it protrudes; before skip reserves that half above the box.
+% Drawn only on the first fragment of a broken box.
+% ---------------------------------------------------------------------------
+\tcbset{
+  cp/pill-overlay/.style n args={2}{%
+    before skip=\dimexpr\cpBoxSep+0.5\cpPillH\relax,
+    overlay unbroken and first={%
+      \node[anchor=west, xshift=\cpInsetLabel, yshift=0pt, inner sep=0pt]
+        at (frame.north west) {\cpSecondaryLabel[#1]{#2}};%
+    }%
+  }%
+}
+
+% ===========================================================================
+% cp-pagestyle -- Page style: geometry, running headers, page tabs
+% ===========================================================================
+
+% ---------------------------------------------------------------------------
+% Geometry (section 3.1). \cp@applypagegeometry selects a4paper or the
+% 195 x 265 mm trim size from the a4 option; the header/footer metrics are
+% added on top of it.
+% ---------------------------------------------------------------------------
+\cp@applypagegeometry
+\geometry{%
+  headheight=\cpHeadHeight,
+  headsep=\cpHeadSep,
+  footskip=\cpFootSkip,
+  twoside%
+}
+
+% ---------------------------------------------------------------------------
+% Page-number tabs, flush with the outer trim edge, bottom 10 mm above the
+% bottom trim edge. Positioned on the page, so two compilations are needed.
+% ---------------------------------------------------------------------------
+\newcommand{\cp@PlaceFooterTabOdd}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south east, inner sep=0pt]
+      at ([yshift=\cpFooterOffset]current page.south east) {\cpTab{\thepage}};
+  \end{tikzpicture}%
+}
+
+\newcommand{\cp@PlaceFooterTabEven}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0pt]
+      at ([yshift=\cpFooterOffset]current page.south west) {\cpTab{\thepage}};
+  \end{tikzpicture}%
+}
+
+% ---------------------------------------------------------------------------
+% Running marks. fancyhdr redefines \chaptermark and \sectionmark whenever a
+% fancy-based page style is activated, so they are set inside each style.
+% Verso: CHAPTER N. Recto: chapter title until the first \section, then the
+% section number and title.
+% ---------------------------------------------------------------------------
+\newcommand{\cp@setmarks}{%
+  \renewcommand{\chaptermark}[1]{\markboth{CHAPTER \thechapter}{##1}}%
+  \renewcommand{\sectionmark}[1]{\markright{\thesection\ ##1}}%
+}
+
+% ---------------------------------------------------------------------------
+% Page styles.
+% cpmain: running header on the inner-to-outer side, tab at the outer corner.
+% plain:  chapter-opening pages; no header, tab only.
+% ---------------------------------------------------------------------------
+\fancypagestyle{cpmain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyhead[LE]{\cpNavigationFont\bfseries\small\color{cpStructure}\leftmark}%
+  \fancyhead[RO]{\cpNavigationFont\bfseries\small\color{cpStructure}\rightmark}%
+  \fancyfoot[LE]{\cp@PlaceFooterTabEven}%
+  \fancyfoot[RO]{\cp@PlaceFooterTabOdd}%
+  \cp@setmarks
+}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[LE]{\cp@PlaceFooterTabEven}%
+  \fancyfoot[RO]{\cp@PlaceFooterTabOdd}%
+  \cp@setmarks
+}
+
+\pagestyle{cpmain}
+
+% ===========================================================================
+% cp-chapter -- Chapter opener and sectioning
+% ===========================================================================
+
+% ---------------------------------------------------------------------------
+% Navigation links (section 3.2).
+% \cpLink ends the current paragraph with a right-aligned "-> page X". The
+% TeXbook right-flush pattern keeps it at the right margin even when it has to
+% drop to its own line (a plain \hfill would be discarded at the line break).
+% \cpBack puts "<- Pure Year 1, ..." on its own right-aligned line.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\cpLink}{m}{%
+  {\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil
+   \mbox{\cpNavigationFont\bfseries\footnotesize\color{cpStructure}$\rightarrow$~#1}%
+   \parfillskip=0pt\finalhyphendemerits=0\par}%
+}
+
+\NewDocumentCommand{\cpBack}{m}{%
+  \par\nopagebreak\hfill\mbox{\cpNavigationFont\itshape\footnotesize\color{cpStructure}$\leftarrow$~#1}\par
+}
+
+% ---------------------------------------------------------------------------
+% Chapter opener keys.
+% ---------------------------------------------------------------------------
+\pgfkeys{
+  /cp/opener/.cd,
+  title/.store in=\cp@op@title,
+  image/.store in=\cp@op@image,
+  objectives/.store in=\cp@op@objectives,
+  context/.store in=\cp@op@context,
+  prior/.store in=\cp@op@prior
+}
+
+\newsavebox{\cp@op@objbox}
+\newsavebox{\cp@op@ctxbox}
+\newsavebox{\cp@op@priorbox}
+
+% Card styles. The cards are typeset into save boxes and placed as TikZ nodes,
+% so they must be unbreakable and must not add before/after skips.
+\tcbset{
+  cp/opener-objectives/.style={%
+    enhanced,
+    width=\cpObjectivesRatio\textwidth,
+    coltext=cpText,
+    colback=cpKnowledgeFill,
+    colframe=cpKnowledgeFill,
+    boxrule=0pt,
+    arc=\cpRadiusCallout,
+    left=\cpBoxPad,
+    right=\cpBoxPad,
+    top=\cpInsetLarge,
+    bottom=\cpInsetMedium,
+    fontupper=\cpBodyFont\small,
+    cp/pill-overlay={cpStructure}{Objectives},
+    nobeforeafter%
+  },
+  cp/opener-card/.style={%
+    enhanced,
+    coltext=cpText,
+    colback=cpPaper,
+    colframe=cpStructure,
+    boxrule=\cpRuleBadge,
+    arc=\cpRadiusCard,
+    left=\cpInsetMedium,
+    right=\cpInsetMedium,
+    top=\cpInsetMedium,
+    bottom=\cpInsetMedium,
+    fontupper=\small\cpBodyFont,
+    nobeforeafter%
+  },
+}
+
+% Fallback bottom-half artwork: dark blue gradient with smooth air-flow
+% streamlines. Coordinates depend only on the loop index, so the picture is
+% identical on every compilation.
+\newcommand{\cp@op@fallbackbg}{%
+  \begin{scope}
+    \clip (current page.south west) rectangle ([yshift=0.50\paperheight]current page.south east);
+    \shade[top color=cpStructure!85!black, bottom color=cpText!90]
+      (current page.south west) rectangle ([yshift=0.50\paperheight]current page.south east);
+    \begin{scope}[shift={(current page.south west)}]
+      \foreach \i in {0,...,13} {%
+        \pgfmathsetlengthmacro{\cp@op@ya}{(16+\i*8.5)*1mm}%
+        \pgfmathsetlengthmacro{\cp@op@yb}{\cp@op@ya + 16mm*sin(\i*37)}%
+        \pgfmathsetlengthmacro{\cp@op@yc}{\cp@op@ya - 14mm*cos(\i*53)}%
+        \pgfmathsetlengthmacro{\cp@op@yd}{\cp@op@ya + 10mm*sin(\i*71 + 20)}%
+        \pgfmathsetmacro{\cp@op@alpha}{0.28 + 0.14*mod(\i,3)}%
+        \draw[cpKnowledgeFill, line width=7pt, opacity=0.06, line cap=round]
+          (-5mm,\cp@op@ya)
+          .. controls (0.30\paperwidth,\cp@op@yb) and (0.62\paperwidth,\cp@op@yc)
+          .. (\paperwidth+5mm,\cp@op@yd);
+        \draw[cpPaper, line width=0.6pt, opacity=\cp@op@alpha, line cap=round]
+          (-5mm,\cp@op@ya)
+          .. controls (0.30\paperwidth,\cp@op@yb) and (0.62\paperwidth,\cp@op@yc)
+          .. (\paperwidth+5mm,\cp@op@yd);
+      }%
+      \foreach \i in {0,...,4} {%
+        \pgfmathsetlengthmacro{\cp@op@ya}{(40+\i*18)*1mm}%
+        \draw[cpKnowledgeFill, line width=14pt, opacity=0.05, line cap=round]
+          (-10mm,\cp@op@ya)
+          .. controls (0.35\paperwidth,\cp@op@ya+22mm) and (0.65\paperwidth,\cp@op@ya-18mm)
+          .. (\paperwidth+10mm,\cp@op@ya+6mm);
+      }%
+    \end{scope}
+  \end{scope}%
+}
+
+% ---------------------------------------------------------------------------
+% \cpChapterOpener{title=..., image=..., objectives=..., context=..., prior=...}
+% objectives: \item list (use \cpLink at the end of each item).
+% context:    paragraph text.
+% prior:      any body, typically an enumerate with \cpBack lines.
+% The whole page is drawn in one remember-picture overlay; compile twice.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\cpChapterOpener}{m}{%
+  \pgfqkeys{/cp/opener}{title={}, image={}, objectives={}, context={}, prior={},#1}%
+  \ifdefempty{\cp@op@image}{\let\cp@op@image\cp@chapterimage}{}%
+  \cleardoublepage
+  \thispagestyle{plain}%
+  \refstepcounter{chapter}%
+  \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}\cp@op@title}%
+  \markboth{Chapter \thechapter}{\cp@op@title}%
+  \setcounter{section}{0}%
+  \setcounter{cpexample}{0}%
+  \setcounter{cpexercise}{0}%
+  \sbox{\cp@op@objbox}{%
+    \begin{tcolorbox}[cp/opener-objectives]
+      {\bfseries After completing this chapter you should be able to:\par}
+      \begin{itemize}[
+        label={\color{cpStructure}\textbullet},
+        leftmargin=\cpInsetLarge,
+        labelsep=\cpGapMedium,
+        itemsep=\cpObjectiveItemSep,
+        parsep=0pt,
+        topsep=\cpListCompactSep
+      ]
+        \cp@op@objectives
+      \end{itemize}
+    \end{tcolorbox}%
+  }%
+  \sbox{\cp@op@ctxbox}{%
+    \begin{tcolorbox}[cp/opener-card, width=\cpContextRatio\textwidth]
+      \cp@op@context
+    \end{tcolorbox}%
+  }%
+  \sbox{\cp@op@priorbox}{%
+    \begin{tcolorbox}[cp/opener-card, width=\cpPriorRatio\textwidth, top=\cpCalloutTop,
+                      cp/pill-overlay={cpStructure}{Prior knowledge check}, nobeforeafter]
+      \cp@op@prior
+    \end{tcolorbox}%
+  }%
+  \noindent
+  \begin{tikzpicture}[remember picture, overlay]
+    % (d) bottom half: image or fallback artwork
+    \cp@op@drawbackground
+    % (e) context card
+    \node[anchor=south west, inner sep=0pt]
+      at ([xshift=\cpMarginIn, yshift=\cpOpenerCardOffset]current page.south west)
+      {\usebox{\cp@op@ctxbox}};
+    % (f) prior knowledge card
+    \node[anchor=south east, inner sep=0pt]
+      at ([xshift=-\cpMarginOut, yshift=\cpOpenerCardOffset]current page.south east)
+      {\usebox{\cp@op@priorbox}};
+    % (a) chapter title
+    \node[
+      anchor=north west,
+      inner sep=0pt,
+      text width=\cpOpenerTitleRatio\textwidth,
+      align=left,
+      text=cpStructure,
+      font=\fontsize{26}{30}\selectfont\cpHeadingFont\mdseries
+    ] at ([xshift=\cpMarginIn, yshift=-\cpOpenerCardOffset]current page.north west) {\cp@op@title};
+    % (b) huge chapter number
+    \node[
+      anchor=north east,
+      inner sep=0pt,
+      text=cpStructure,
+      font=\fontsize{95}{95}\selectfont\cpHeadingFont
+    ] at ([xshift=-\cpMarginOut, yshift=-\cpOpenerNumberOffset]current page.north east) {\thechapter};
+    % (c) objectives box
+    \node[anchor=north west, inner sep=0pt]
+      at ([xshift=\cpMarginIn, yshift=-\cpOpenerObjectivesOffset]current page.north west)
+      {\usebox{\cp@op@objbox}};
+  \end{tikzpicture}%
+  \null\clearpage
+}
+
+\newif\ifcp@op@useimage
+\newcommand{\cp@op@drawbackground}{%
+  \cp@op@useimagefalse
+  \ifcp@draft\else
+    \ifdefempty{\cp@op@image}{}{%
+      \IfFileExists{\cp@op@image}{\cp@op@useimagetrue}{}%
+    }%
+  \fi
+  \ifcp@op@useimage
+    \node[anchor=south west, inner sep=0pt] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=0.50\paperheight]{\cp@op@image}};
+  \else
+    \cp@op@fallbackbg
+  \fi
+}
+
+% ---------------------------------------------------------------------------
+% Sectioning (section 3.2), titlesec with [explicit].
+% \needspace is issued in the format argument, where titlesec is still in
+% vertical mode.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\cpSectionHeader}{m m}{%
+  \sbox{\cp@section@badge}{{\normalsize\cpStructureLabel[cpStructure]{#1}}}%
+  \setlength{\cp@section@textwidth}{\dimexpr\linewidth-\wd\cp@section@badge-\cpSectionLabelGap\relax}%
+  \sbox{\cp@section@title}{\parbox[t]{\cp@section@textwidth}{\Large\cpHeadingFont\color{cpText}\raggedright #2}}%
+  \raisebox{\dimexpr\ht\cp@section@title-\ht\cp@section@badge\relax}{\usebox{\cp@section@badge}}%
+  \hspace{\cpSectionLabelGap}\usebox{\cp@section@title}%
+}
+
+% Measure the actual badge, including multi-digit numbers. A top-aligned
+% text column preserves the same indent even after an explicit \\ break.
+% The title is indivisible; titlesec's after penalty attaches the paragraph.
+% Needspace is an extra reserve, not an estimate of the title's real height.
+\newsavebox{\cp@section@badge}
+\newsavebox{\cp@section@title}
+\newlength{\cp@section@textwidth}
+\titleformat{\section}[block]
+  {\needspace{5\baselineskip}\normalfont}
+  {}
+  {0pt}
+  {\cpSectionHeader{\thesection}{#1}}
+\titleformat{name=\section, numberless}[block]
+  {\needspace{5\baselineskip}\normalfont}
+  {}
+  {0pt}
+  {\parbox[t]{\linewidth}{\Large\cpHeadingFont\color{cpText}\raggedright #1}}
+\titlespacing*{\section}{0pt}{\cpSectionBefore}{\cpSectionAfter}
+
+\titleformat{\subsection}[block]
+  {\needspace{3\baselineskip}\cpHeadingFont\fontsize{11}{13}\selectfont\color{cpStructure}}
+  {}
+  {0pt}
+  {#1}
+\titlespacing*{\subsection}{0pt}{\cpSubsectionBefore}{\cpInsetSmall}
+
+% ===========================================================================
+% cp-boxes -- Boxes: KeyPoint, callouts, Challenge
+% ===========================================================================
+
+% ---------------------------------------------------------------------------
+% Knowledge panels share one pale fill and a single quiet editorial edge.
+% Geometry is component-specific: KeyPoint is a full reading-width panel,
+% Links remains a compact annotation. No enclosing frame or floating tab.
+% ---------------------------------------------------------------------------
+\tcbset{cp/knowledge-panel/.style={%
+  colback=cpKnowledgeFill,
+  coltext=cpText,
+  boxrule=0pt,
+  frame hidden,
+  sharp corners,
+  borderline west={\cpRuleOutline}{0pt}{cpStructure!55!cpPaper}%
+}}
+\NewTColorBox{KeyPoint}{O{}}{%
+  cp/base,
+  cp/knowledge-panel,
+  left=\cpBoxPad,
+  right=\cpBoxPad,
+  top=\cpInsetMedium,
+  bottom=\cpInsetMedium,
+  before skip=\cpBoxSep,
+  after skip=\cpBoxSep,
+  before upper={%
+    \setlist[itemize]{%
+      label=\textcolor{cpStructure}{\raisebox{0.15ex}{\scriptsize$\blacksquare$}},
+      leftmargin=1.5em,
+      itemsep=\cpListCompactSep,
+      topsep=\cpListCompactSep,
+      parsep=0pt%
+    }%
+  },
+  #1%
+}
+
+% ---------------------------------------------------------------------------
+% Inline callouts (section 3.4): Links, Notation, Watch out, Hint,
+% Problem-solving. C4 distinguishes their purpose without extra hue families.
+% ---------------------------------------------------------------------------
+\newcommand{\cp@warningmark}{%
+  \tikz[baseline=-0.3ex]{%
+    \draw[cpExplanationText,line width=\cpRuleFine,line join=round]
+      (0,0)--(\cpCalloutIconSize,0)--(0.5\cpCalloutIconSize,0.9\cpCalloutIconSize)--cycle;
+    \node[inner sep=0pt,text=cpExplanationText,font=\cpLabelFont\tiny]
+      at (0.5\cpCalloutIconSize,0.34\cpCalloutIconSize) {!};%
+  }%
+}
+\newcommand{\cp@callout@heading}[1]{%
+  {\cpSecondaryLabelFont\color{cpExplanationText}%
+    \ifstrequal{#1}{Watch out}{\cp@warningmark\hspace{\cpInsetTiny}#1}{%
+      \ifstrequal{#1}{Hint}{{\mdseries\itshape$\rightarrow$\enspace #1}}{#1}%
+    }\par}%
+  \nobreak\vspace{\cpRowSep}%
+}
+% Known editorial labels have an inline heading. Unknown labels retain the
+% original generic callout API and its floating-tab headroom.
+\csdef{cp@callout@inline@Links}{}
+\csdef{cp@callout@inline@Notation}{}
+\csdef{cp@callout@inline@Watch out}{}
+\csdef{cp@callout@inline@Hint}{}
+\csdef{cp@callout@inline@Problem-solving}{}
+\tcbset{
+  cp/explanation-panel/.style={%
+    colback=cpExplanationFill,coltext=cpExplanationText,
+    boxrule=0pt,frame hidden,sharp corners,
+    top=\cpInsetMedium,bottom=\cpInsetMedium,
+    overlay unbroken and first={}%
+  },
+  % Links carry knowledge, so they use an inline heading and the same single
+  % edge as KeyPoint. Other callouts keep their C2 labels until C4.
+  cp/callout-palette/.code={%
+    \ifstrequal{#1}{Links}{%
+      \tcbset{cp/knowledge-panel,
+        top=\cpInsetMedium,bottom=\cpInsetMedium,
+        overlay unbroken and first={},
+        before upper={%
+          {\cpSecondaryLabelFont\color{cpStructure}Links\par}%
+          \nobreak\vspace{\cpRowSep}%
+        }}%
+    }{}%
+    \ifstrequal{#1}{Notation}{%
+      \tcbset{cp/explanation-panel,colback=cpPaper,
+        borderline west={\cpRuleFine}{0pt}{cpExplanationText!35!cpPaper},
+        before upper={\cp@callout@heading{Notation}}}%
+    }{}%
+    \ifstrequal{#1}{Watch out}{%
+      \tcbset{cp/explanation-panel,
+        borderline west={\cpRuleThick}{0pt}{cpExplanationText},
+        before upper={\cp@callout@heading{Watch out}}}%
+    }{}%
+    \ifstrequal{#1}{Hint}{%
+      \tcbset{cp/explanation-panel,
+        before upper={\cp@callout@heading{Hint}}}%
+    }{}%
+    \ifstrequal{#1}{Problem-solving}{%
+      \tcbset{cp/explanation-panel,colback=cpPaper,
+        borderline west={\cpRuleOutline}{0pt}{cpExplanationText,dashed},
+        before upper={\cp@callout@heading{Problem-solving}}}%
+    }{}%
+  },
+  cp/callout-box/.style={%
+    enhanced,
+    colback=cpExplanationFill,
+    colframe=cpExplanationText,
+    coltext=cpExplanationText,
+    boxrule=\cpRuleOutline,
+    arc=\cpRadiusCallout,
+    left=\cpInsetMedium,
+    right=\cpInsetMedium,
+    top=\cpCalloutTop,
+    bottom=\cpGapMedium,
+    fontupper=\small\cpAnnotationFont\raggedright,
+    cp/pill-overlay={cpExplanationText}{#1},
+    cp/callout-palette={#1}%
+  },
+}
+
+% The bare box: #1 = pill label, #2 = width. nobeforeafter must follow
+% cp/pill-overlay, which sets a before skip.
+\NewTColorBox{cpCalloutBox}{m O{\cpCalloutW}}{%
+  cp/callout-box={#1},
+  width=#2,
+  nobeforeafter%
+}
+
+% \begin{cpCallout}[<mode>]{<label>}[<width>]
+%   mode f: floated right with wrapfigure; place it before the paragraph it
+%           should sit beside (not inside lists or boxes).
+%   mode i: on its own line, flush with the right margin.
+%
+% wrapfig installs its wrapping \everypar via \aftergroup, which would be lost
+% when the surrounding environment group closes. In mode f the box is
+% therefore typeset into a global save box and the wrapfigure is issued from
+% the env/<name>/after hook, outside the environment group. The aliases call
+% the internal begin/end code directly so there is only one group to leave.
+\newsavebox{\cp@callout@box}
+\newlength{\cp@callout@headroom}
+\newcommand{\cp@callout@setheadroom}[1]{%
+  \ifcsdef{cp@callout@inline@#1}{%
+    \setlength{\cp@callout@headroom}{0pt}%
+  }{%
+    \setlength{\cp@callout@headroom}{0.5\cpPillH}%
+  }%
+}
+
+\NewDocumentCommand{\cp@callout@begin}{m m m}{%
+  \def\cp@callout@mode{#1}%
+  \cp@callout@setheadroom{#2}%
+  \ifstrequal{#1}{f}{%
+    \xdef\cp@callout@width{\the\dimexpr#3\relax}%
+    \xdef\cp@callout@floatheadroom{\the\cp@callout@headroom}%
+    \begin{lrbox}{\cp@callout@box}%
+    \begin{cpCalloutBox}{#2}[#3]%
+  }{%
+    \par\addvspace{\dimexpr\cpBoxSep+\cp@callout@headroom\relax}%
+    \noindent\hfill
+    \begin{cpCalloutBox}{#2}[#3]%
+  }%
+}
+
+\newcommand{\cp@callout@end}{%
+  \ifdefstring{\cp@callout@mode}{f}{%
+    \end{cpCalloutBox}%
+    \end{lrbox}%
+    \global\setbox\cp@callout@box\box\cp@callout@box
+    \edef\cp@callout@hook{\noexpand\AddToHookNext{env/\@currenvir/after}}%
+    \cp@callout@hook{\cp@callout@placewrap}%
+  }{%
+    \end{cpCalloutBox}%
+    \par\addvspace{\cpBoxSep}%
+  }%
+}
+
+\newcommand{\cp@callout@placewrap}{%
+  \begin{wrapfigure}{r}{\cp@callout@width}%
+    \vspace{\cp@callout@floatheadroom}%
+    \noindent\usebox{\cp@callout@box}%
+  \end{wrapfigure}%
+}
+
+\NewDocumentEnvironment{cpCallout}{O{i} m O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{#2}{#3}}
+  {\cp@callout@end}
+
+\NewDocumentEnvironment{Links}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Links}{#2}}
+  {\cp@callout@end}
+\NewDocumentEnvironment{Notation}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Notation}{#2}}
+  {\cp@callout@end}
+\NewDocumentEnvironment{WatchOut}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Watch out}{#2}}
+  {\cp@callout@end}
+\NewDocumentEnvironment{Hint}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Hint}{#2}}
+  {\cp@callout@end}
+\NewDocumentEnvironment{ProblemSolving}{O{i} O{\cpCalloutW}}
+  {\cp@callout@begin{#1}{Problem-solving}{#2}}
+  {\cp@callout@end}
+
+% \cpSideBySide[<left width>]{<left content>}{<callout label>}{<callout content>}
+% Left content and a callout side by side, top-aligned. Uses \linewidth so it
+% also works inside exercise lists. Directly after \item the pending label must
+% start the paragraph, so no \par/\noindent is issued there.
+\NewDocumentCommand{\cpSideBySide}{O{\cpSideContentRatio\linewidth} +m m +m}{%
+  \cp@callout@setheadroom{#3}%
+  \if@inlabel
+    \addvspace{\cp@callout@headroom}%
+    \leavevmode
+  \else
+    \par\addvspace{\dimexpr\cpBoxSep+\cp@callout@headroom\relax}%
+    \noindent
+  \fi
+  \begin{minipage}[t]{#1}%
+    #2%
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-#1-\cpColumnGap\relax}%
+    \vspace{0pt}%
+    \begin{cpCalloutBox}{#3}[\linewidth]#4\end{cpCalloutBox}%
+  \end{minipage}%
+  \par\addvspace{\cpBoxSep}%
+}
+
+% ---------------------------------------------------------------------------
+% Challenge (section 3.7): purple theme with a pill on the top edge.
+% cp/base hides the frame (frame style={draw=none,fill=none}) and sets sharp
+% corner flags that arc alone does not undo, so both are restored here.
+% ---------------------------------------------------------------------------
+\NewTColorBox{Challenge}{O{Challenge}}{%
+  cp/base,
+  frame style={},
+  rounded corners,
+  colback=cpPurpleFill,
+  colframe=cpPurple,
+  boxrule=\cpRuleBadge,
+  arc=\cpRadiusCard,
+  left=\cpBoxPad,
+  right=\cpBoxPad,
+  top=\cpInsetLarge,
+  bottom=\cpInsetMedium,
+  after skip=\cpBoxSep,
+  cp/pill-overlay={cpPurple}{#1}%
+}
+
+% ===========================================================================
+% cp-example -- Worked examples with annotation connectors
+% ===========================================================================
+
+% ---------------------------------------------------------------------------
+% Styles (section 3.5).
+% cp/example: neutral outer box, structural rules on the top and bottom edges
+%             only, "Example N" on the first fragment, "continued" thereafter.
+%             An optional orange title pill accompanies the first badge.
+% cp/annot:   explanation-colour box. It is an inline \tcbox around a top-aligned
+%             \parbox, raised to its content baseline, so the first text line
+%             sits on the math baseline and longer annotations grow downwards.
+% ---------------------------------------------------------------------------
+% Reserve the measured problem and the first solution row before starting.
+% The solution is the lower part of this SAME breakable box, not a nested box.
+\newlength{\cp@ex@firstrowheight}
+\newlength{\cp@ex@startheight}
+\newsavebox{\cp@ex@rowbox}
+\newcommand{\cp@ex@reserve}{%
+  \par
+  \setlength{\cp@ex@startheight}{\dimexpr
+    \ht\tcb@upperbox+\dp\tcb@upperbox+\cp@ex@firstrowheight+\cpExampleReserve\relax}%
+  \ifdim\cp@ex@startheight<\textheight
+    \Needspace{\cp@ex@startheight}%
+  \else
+    \Needspace{0.7\textheight}%
+  \fi
+  \vspace{\cpBoxSep}%
+}
+% Keep the original inset white solution panel on each printed fragment.
+\newcommand{\cp@ex@solutionpanel}{%
+  \ifcase\tcbsegmentstate\relax
+  \or
+    \fill[cpPaper,rounded corners=\cpInsetSmall]
+      ([xshift=\cpInsetLarge,yshift=-\cpInsetTiny]segmentation.west)
+      rectangle ([xshift=-\cpInsetLarge,yshift=\cpInsetLabel]frame.south east);
+  \else
+    \fill[cpPaper,rounded corners=\cpInsetSmall]
+      ([xshift=\cpInsetLarge,yshift=-\cpExampleContinuationTop]frame.north west)
+      rectangle ([xshift=-\cpInsetLarge,yshift=\cpInsetLabel]frame.south east);
+  \fi
+}
+\newcommand{\cp@ex@continued}{%
+  \node[anchor=north west,inner sep=0pt] at (frame.north west)
+    {\cpStructureLabel[cpStructure]{Example \thecpexample\ -- continued}};%
+}
+
+\tcbset{
+  cp/example/.style={%
+    enhanced,
+    breakable,
+    colback=cpPaper,
+    coltext=cpText,
+    boxrule=0pt,
+    frame hidden,
+    sharp corners,
+    borderline north={\cpRuleThick}{0pt}{cpStructure},
+    borderline south={\cpRuleThick}{0pt}{cpStructure},
+    left=\cpBoxPad,
+    right=\cpBoxPad,
+    top=\cpExampleTop,
+    bottom=\cpInsetLabel,
+    leftlower=\cpExampleTop,
+    rightlower=\cpExampleTop,
+    middle=\cpInsetSmall,
+    segmentation hidden,
+    lines before break=3,
+    before={\cp@ex@reserve},
+    after skip=\cpBoxSep,
+    underlay={\cp@ex@solutionpanel},
+    overlay middle={\cp@ex@continued},
+    overlay last={\cp@ex@continued},
+    overlay unbroken and first={%
+      \node[anchor=north west, inner sep=0pt] (cpexbadge)
+        at (frame.north west) {\cpStructureLabel[cpStructure]{Example \thecpexample}};
+      \ifdefempty{\cp@ex@title}{}{%
+        \node[anchor=west, inner sep=0pt]
+          at ([xshift=\cpInsetSmall]cpexbadge.east) {\cpSecondaryLabel[cpExplanationText]{\cp@ex@title}};
+      }%
+    }%
+  },
+  cp/annot/.style={%
+    colback=cpExplanationFill,
+    colframe=cpExplanationText,
+    coltext=cpExplanationText,
+    boxrule=\cpRuleFine,
+    arc=\cpRadiusSmall,
+    boxsep=0pt,
+    left=\cpInsetSmall,
+    right=\cpInsetSmall,
+    top=\cpInsetTiny,
+    bottom=\cpInsetTiny,
+    nobeforeafter,
+    tcbox raise base%
+  },
+}
+
+% Column widths are fractions of the current inner width, so they are reset
+% at the start of every solution box and method block.
+\newcommand{\cp@ex@setcolumns}{%
+  \setlength{\cpExLeftW}{\cpSolutionLeftRatio\linewidth}%
+  \setlength{\cpExRightW}{\cpSolutionRightRatio\linewidth}%
+}
+
+% ---------------------------------------------------------------------------
+% \begin{WorkedExample}[<title pill>][<label>] ... \end{WorkedExample}
+% ---------------------------------------------------------------------------
+\NewDocumentEnvironment{WorkedExample}{O{} O{}}{%
+  \global\cp@ex@firstrowheight=0pt
+  \refstepcounter{cpexample}%
+  \setcounter{cpannot}{0}%
+  \setcounter{cpmethod}{0}%
+  \ifstrempty{#2}{}{\label{#2}}%
+  \def\cp@ex@title{#1}%
+  \begin{tcolorbox}[cp/example]%
+}{%
+  \end{tcolorbox}%
+}
+
+% Problem statement, set directly on the light-blue background.
+\NewDocumentEnvironment{ExProblem}{}{%
+  \par
+}{%
+  \par\addvspace{\cpGapMedium}%
+}
+
+% One solution region per example. Optional tcolorbox keys remain accepted;
+% text formatting is scoped to this region. The outer box owns pagination.
+\NewDocumentEnvironment{ExSolution}{O{} +b}{%
+  \gdef\cp@ex@solutionbody{%
+    \tcblower
+    \begingroup
+    \tcbset{#1}%
+    \cp@ex@setcolumns
+    #2\par
+    \endgroup
+  }%
+}{}
+% The lower-part switch must run after the environment group has closed.
+\AddToHook{env/ExSolution/after}{\cp@ex@solutionbody}
+
+% ---------------------------------------------------------------------------
+% Solution rows.
+% \exstep{<math>}{<annotation>}       display-style math row
+% \exstepcont{<math>}{<annotation>}   same, without the gap above (continuation)
+% \extextstep{<text>}{<annotation>}   row containing ordinary text
+% An empty annotation gives a full-width row with no connector. Otherwise the
+% row is math (left) + cream annotation box (right), joined by a horizontal
+% explanation-colour connector with a dot at the math end. Node ids contain the chapter,
+% example and annotation numbers, so they are unique; compile twice.
+% ---------------------------------------------------------------------------
+% Content width = column width minus left/right padding and both rules.
+\newlength{\cp@annot@textw}
+\newcommand{\cp@AnnotBox}[1]{%
+  \setlength{\cp@annot@textw}{\dimexpr\linewidth-2\cpInsetSmall-2\cpRuleFine\relax}%
+  \tcbox[cp/annot]{%
+    \parbox[t]{\cp@annot@textw}{\footnotesize\cpAnnotationFont\raggedright #1\strut}%
+  }%
+}
+
+\newcommand{\cp@exrow}[3]{%
+  \stepcounter{cpannot}%
+  \edef\cp@curr@id{\thechapter-\thecpexample-\thecpannot}%
+  \par\addvspace{#1}%
+  \setbox\cp@ex@rowbox=\vbox{\hsize=\linewidth
+  \noindent
+  \ifstrempty{#3}{%
+    \parbox[t]{\linewidth}{\raggedright #2\strut}%
+  }{%
+    \parbox[t]{\cpExLeftW}{%
+      \raggedright #2\hspace{\cpParagraphSep}\tikzmarknode{cpM-\cp@curr@id}{\strut}%
+    }%
+    \hfill
+    \parbox[t]{\cpExRightW}{%
+      \leavevmode\rlap{\tikzmarknode{cpA-\cp@curr@id}{\strut}}\cp@AnnotBox{#3}%
+    }%
+    \begin{tikzpicture}[remember picture, overlay]
+      \draw[cpExplanationText, line width=\cpRuleConnector]
+        ([yshift=0.6ex]cpM-\cp@curr@id.center)
+        -- ([yshift=0.6ex]cpM-\cp@curr@id.center -| cpA-\cp@curr@id.west);
+      \fill[cpExplanationText] ([yshift=0.6ex]cpM-\cp@curr@id.center) circle (\cpDotR);
+    \end{tikzpicture}%
+  }%
+  \par}%
+  \ifdim\cp@ex@firstrowheight=0pt
+    \global\cp@ex@firstrowheight=\dimexpr\ht\cp@ex@rowbox+\dp\cp@ex@rowbox\relax
+  \fi
+  \box\cp@ex@rowbox
+  \par
+}
+
+\NewDocumentCommand{\exstep}{m m}{\cp@exrow{\cpRowSep}{$\displaystyle #1$}{#2}}
+\NewDocumentCommand{\exstepcont}{m m}{\cp@exrow{0pt}{$\displaystyle #1$}{#2}}
+\NewDocumentCommand{\extextstep}{m m}{\cp@exrow{\cpRowSep}{#1}{#2}}
+
+% ---------------------------------------------------------------------------
+% Method blocks.
+% \cpMethodHeader{<text>}: full-width explanation fill with dark bold sans text.
+% ExMethodBlock{<title>}:  header bar followed by ordinary \exstep rows.
+% ExMethodPair:            two method blocks side by side, separated by
+%                          \exmethodnext.
+% ---------------------------------------------------------------------------
+\newlength{\cp@mh@width}
+
+\NewDocumentCommand{\cpMethodHeader}{m}{%
+  \setlength{\cp@mh@width}{\dimexpr\linewidth-2\cpInsetSmall\relax}%
+  \tikz[baseline=(mh.base)]
+    \node[
+      fill=cpExplanationFill,
+      text=cpExplanationText,
+      font=\cpLabelFont\small,
+      minimum height=\cpPillH,
+      inner xsep=\cpInsetSmall,
+      inner ysep=0pt,
+      text width=\cp@mh@width,
+      align=left
+    ] (mh) {#1};%
+}
+
+\NewDocumentEnvironment{ExMethodBlock}{m}{%
+  \stepcounter{cpmethod}%
+  \par\addvspace{\cpBoxSep}%
+  \noindent\cpMethodHeader{#1}\par\nopagebreak[4]
+  \addvspace{\cpGapSmall}%
+  \cp@ex@setcolumns
+}{%
+  \par
+}
+
+\NewDocumentEnvironment{ExMethodPair}{}{%
+  \par\noindent
+  \begin{minipage}[t]{\cpMethodPairRatio\linewidth}%
+}{%
+  \end{minipage}%
+  \par
+}
+
+\NewDocumentCommand{\exmethodnext}{}{%
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{\cpMethodPairRatio\linewidth}%
+}
+
+% ===========================================================================
+% cp-exercise -- Exercises: question list, margin badges, marks, tasks
+% ===========================================================================
+
+% ---------------------------------------------------------------------------
+% "No calculator" banner (section 3.6): a small calculator drawn in TikZ,
+% crossed out by a red circle and slash, followed by the instruction.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\cpNoCalc}{}{%
+  \tikz[baseline=-0.75ex]{%
+    % calculator body, 4 mm x 5.2 mm
+    \draw[cpText!70, line width=0.5pt, fill=cpPaper, rounded corners=0.5mm]
+      (-2mm,-2.6mm) rectangle (2mm,2.6mm);
+    % display
+    \fill[cpText!45] (-1.4mm,1.0mm) rectangle (1.4mm,2.0mm);
+    % 3 x 3 key grid
+    \foreach \cp@col in {0,1,2} {%
+      \foreach \cp@row in {0,1,2} {%
+        \fill[cpText!60]
+          ($(-1.4mm,-2.0mm)+(\cp@col*1.0mm,\cp@row*0.95mm)$)
+          rectangle ++(0.75mm,0.7mm);
+      }%
+    }%
+    % red prohibition sign
+    \draw[red, line width=0.7pt] (0,0) circle[radius=3.6mm];
+    \draw[red, line width=0.7pt] (135:3.6mm) -- (-45:3.6mm);
+  }%
+  \hspace{2mm}%
+  {\cpNavigationFont\itshape\small Do not use your calculator in this exercise.}%
+}
+
+% ---------------------------------------------------------------------------
+% \begin{ExerciseSet}[<options>][<label>] ... \end{ExerciseSet}
+% options: comma list; "nocalc" adds the no-calculator banner.
+% ---------------------------------------------------------------------------
+\ExplSyntaxOn
+\NewDocumentCommand{\cp@ifnocalc}{m +m}{
+  \clist_if_in:nnT {#1} {nocalc} {#2}
+}
+\ExplSyntaxOff
+
+\NewDocumentEnvironment{ExerciseSet}{O{} O{}}{%
+  \par\addvspace{\cpBoxSep}%
+  \needspace{6\baselineskip}%
+  \refstepcounter{cpexercise}%
+  \setcounter{cpquestion}{0}%
+  \ifstrempty{#2}{}{\label{#2}}%
+  \noindent\cpStructureLabel[cpStructure]{Exercise \thecpexercise}\par
+  \addvspace{\cpInsetSmall}%
+  \cp@ifnocalc{#1}{\noindent\cpNoCalc\par\addvspace{\cpGapSmall}}%
+}{%
+  \par\addvspace{\cpBoxSep}%
+}
+
+% ---------------------------------------------------------------------------
+% Questions.
+% \Q    plain question
+% \QP   problem-solving question (P badge in the left margin)
+% \QE   exam-style question (E badge)
+% \QEP  exam-style problem-solving question (E/P badge)
+% The label box starts at the left edge of the text block
+% (leftmargin - labelsep - labelwidth = 0), so the \llap'd badge sits in the
+% margin, level with the first line of the question.
+% \cpSetBadgeColor{<colour>} changes the badge colour (review exercises).
+% ---------------------------------------------------------------------------
+\newcommand{\cp@currentbadgecolor}{cpStructure}
+\NewDocumentCommand{\cpSetBadgeColor}{m}{\renewcommand{\cp@currentbadgecolor}{#1}}
+
+\newenvironment{cpQuestions}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{\cpQuestionIndent}%
+    \setlength{\labelwidth}{\cpQuestionLabelW}%
+    \setlength{\labelsep}{\cpInsetTiny}%
+    \setlength{\itemsep}{\cpParagraphSep}%
+    \setlength{\topsep}{\cpParagraphSep}%
+    \setlength{\parsep}{0pt}%
+    \renewcommand{\makelabel}[1]{##1}%
+  }%
+}{%
+  \end{list}%
+}
+
+\NewDocumentCommand{\Q}{}{%
+  \refstepcounter{cpquestion}%
+  \item[\cpLabelFont\thecpquestion\hfill]%
+}
+
+\newcommand{\cp@badgeitem}[1]{%
+  \refstepcounter{cpquestion}%
+  \item[\llap{\raisebox{-0.35ex}{\cpQuestionBadge[\cp@currentbadgecolor]{#1}}\hspace{\cpQuestionBadgeGap}}%
+        \cpLabelFont\thecpquestion\hfill]%
+}
+
+\NewDocumentCommand{\QP}{}{\cp@badgeitem{P}}
+\NewDocumentCommand{\QE}{}{\cp@badgeitem{E}}
+\NewDocumentCommand{\QEP}{}{\cp@badgeitem{E/P}}
+
+% ---------------------------------------------------------------------------
+% \cpMarks{<N>}: "(N marks)" flush right on the last line of the question,
+% or on a new line if it does not fit (TeXbook right-flush pattern).
+% Not called \marks: that name is the e-TeX \marks primitive used by the
+% LaTeX mark mechanism behind the running headers.
+% With \cp@shortmarkstrue (review exercises) the short form "(N)" is printed.
+% ---------------------------------------------------------------------------
+\newif\ifcp@shortmarks
+\NewDocumentCommand{\cpMarks}{m}{%
+  \unskip\nobreak\hfill\penalty50\hspace*{1em}\null\nobreak\hfill
+  \ifcp@shortmarks
+    \mbox{\cpLabelFont\footnotesize(#1)}%
+  \else
+    \mbox{\cpNavigationFont\footnotesize\color{cpTextMuted}(#1~\ifnum#1=1 mark\else marks\fi)}%
+  \fi
+}
+
+% ---------------------------------------------------------------------------
+% Sub-items in columns: \cpTasks[<columns>]{\task ... \task ...}
+% ---------------------------------------------------------------------------
+\settasks{%
+  label=\alph*,
+  label-format=\cpLabelFont,
+  label-width=1.3em,
+  label-offset=0.3em,
+  item-indent=1.6em,
+  column-sep=\cpColumnGap%
+}
+
+\NewDocumentCommand{\cpTasks}{O{3} +m}{%
+  \begin{tasks}(#1)#2\end{tasks}%
+}
+
+% ===========================================================================
+% cp-review -- Mixed exercise, Review exercise, Summary of key points
+% ===========================================================================
+
+\RequirePackage{multicol}
+
+% \cpSetQuestion{<n>}: the next \Q/\QP/\QE/\QEP is numbered <n>
+% (used when only some questions of an exercise are reproduced).
+\NewDocumentCommand{\cpSetQuestion}{m}{%
+  \setcounter{cpquestion}{\numexpr#1-1\relax}%
+}
+
+% ---------------------------------------------------------------------------
+% \begin{MixedExercise}[<options>] ... \end{MixedExercise}
+% End-of-chapter exercise; options as for ExerciseSet ("nocalc").
+% The question list is opened automatically: type \Q, \QP, \QE, \QEP directly.
+% ---------------------------------------------------------------------------
+\NewDocumentEnvironment{MixedExercise}{O{}}{%
+  \par\addvspace{\cpBoxSep}%
+  \needspace{6\baselineskip}%
+  \setcounter{cpquestion}{0}%
+  \noindent\cpStructureLabel[cpStructure]{Mixed exercise \thechapter}\par
+  \addvspace{\cpInsetSmall}%
+  \cp@ifnocalc{#1}{\noindent\cpNoCalc\par\addvspace{\cpGapSmall}}%
+  \begin{cpQuestions}%
+}{%
+  \end{cpQuestions}%
+  \par\addvspace{\cpBoxSep}%
+}
+
+% ---------------------------------------------------------------------------
+% \begin{ReviewExercise}{<number>} ... \end{ReviewExercise}
+% Starts a new page: "Review exercise" heading with a strip of four
+% decorative tiles, a huge review number on the right, then two columns of
+% questions with the reviewcolor option for margin badges and short "(N)" marks.
+% \cpSecRef{<section>} ends a question with a right-aligned back-reference.
+% ---------------------------------------------------------------------------
+\newlength{\cp@rv@tilew}
+
+\NewDocumentEnvironment{ReviewExercise}{m}{%
+  \clearpage
+  \thispagestyle{plain}%
+  \setcounter{cpquestion}{0}%
+  \cpSetBadgeColor{\cp@reviewcolor}%
+  \cp@shortmarkstrue
+  \setlength{\cp@rv@tilew}{\dimexpr(\cpReviewTilesRatio\textwidth-3\cpReviewTileGap)/4\relax}%
+  \noindent
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\textwidth,-\cpReviewHeight);
+    \node[
+      anchor=north west,
+      inner sep=0pt,
+      text=\cp@reviewcolor,
+      font=\fontsize{24}{28}\selectfont\cpHeadingFont\mdseries
+    ] at (0,0) {Review exercise};
+    \foreach \cp@rv@from/\cp@rv@to [count=\cp@rv@i from 0] in
+        {cpStructure!80!black/cpKnowledgeFill, cpText!85/cpStructure!45,
+         cpStructure!25/cpPaper, cpStructure!70!cpText/cpKnowledgeFill} {%
+      \shade[left color=\cp@rv@from, right color=\cp@rv@to, rounded corners=\cpInsetTiny]
+        (\cp@rv@i*\cp@rv@tilew+\cp@rv@i*\cpReviewTileGap, -\cpReviewTileTop)
+        rectangle ++(\cp@rv@tilew, -\cpReviewTileH);
+    }%
+    \node[
+      anchor=north east,
+      inner sep=0pt,
+      text=\cp@reviewcolor,
+      font=\fontsize{65}{65}\selectfont\cpHeadingFont
+    ] at (\textwidth,\cpInsetTiny) {#1};
+  \end{tikzpicture}\par
+  \addvspace{\cpBoxPad}%
+  \setlength{\columnsep}{\cpReviewColumnGap}%
+  \begin{multicols}{2}%
+  \begin{cpQuestions}%
+}{%
+  \end{cpQuestions}%
+  \end{multicols}%
+}
+
+\NewDocumentCommand{\cpSecRef}{m}{%
+  \par\nopagebreak\hfill\mbox{\cpNavigationFont\footnotesize\color{cpStructure}$\leftarrow$~#1}\par
+}
+
+% ---------------------------------------------------------------------------
+% \begin{ChapterSummary} \item ... \end{ChapterSummary}
+% "Summary of key points" box: light-blue fill, blue rules on the top and
+% bottom edges, badge flush on the top-left corner, bold blue numbers.
+% ---------------------------------------------------------------------------
+% Measure once, using the box already typeset by tcolorbox. Short summaries
+% move intact; summaries taller than a page retain normal breakable behaviour.
+\newlength{\cp@summary@height}
+\newcommand{\cp@summary@reserve}{%
+  \par
+  \setlength{\cp@summary@height}{\dimexpr
+    \ht\tcb@upperbox+\dp\tcb@upperbox+
+    \kvtcb@top+\kvtcb@bottom+2\kvtcb@boxsep+
+    \kvtcb@top@rule@stand+\kvtcb@bottom@rule@stand\relax}%
+  \ifdim\cp@summary@height<\textheight
+    % tcolorbox checks this threshold AFTER accounting for the real page
+    % space and all padding. Thus a short summary cannot split at an edge case.
+    \edef\kvtcb@breakminlines{\fpeval{
+      (\ht\tcb@upperbox+\dp\tcb@upperbox)/\baselineskip}}%
+  \else
+    \Needspace{0.4\textheight}%
+  \fi
+  \addvspace{\cpBoxSep}%
+}
+\newcommand{\cp@summary@continued}{%
+  \node[anchor=north west,inner sep=0pt] at (frame.north west)
+    {\cpStructureLabel[cpStructure]{Summary of key points -- continued}};%
+}
+
+\tcbset{
+  cp/summary/.style={%
+    enhanced,
+    breakable,
+    colback=cpKnowledgeFill,
+    coltext=cpText,
+    boxrule=0pt,
+    frame hidden,
+    sharp corners,
+    borderline north={\cpRuleThick}{0pt}{cpStructure},
+    borderline south={\cpRuleThick}{0pt}{cpStructure},
+    left=\cpBoxPad,
+    right=\cpBoxPad,
+    top=\cpSummaryTop,
+    bottom=\cpInsetMedium,
+    before={\cp@summary@reserve},
+    lines before break=5,
+    overlay middle={\cp@summary@continued},
+    overlay last={\cp@summary@continued},
+    after skip=\cpBoxSep,
+    overlay unbroken and first={%
+      \node[anchor=north west, inner sep=0pt]
+        at (frame.north west) {\cpStructureLabel[cpStructure]{Summary of key points}};
+    }%
+  },
+}
+
+\NewDocumentEnvironment{ChapterSummary}{}{%
+  \markright{Summary of key points}%
+  \begin{tcolorbox}[cp/summary]%
+  \clubpenalty=10000 \widowpenalty=10000
+  \begin{enumerate}[
+    label=\textcolor{cpStructure}{\cpLabelFont\arabic*},
+    leftmargin=\cpSummaryIndent,
+    labelsep=\cpInsetMedium,
+    itemsep=\cpSummaryItemSep,
+    topsep=0pt,
+    parsep=\cpListCompactSep
+  ]%
+}{%
+  \end{enumerate}%
+  \end{tcolorbox}%
+}
+
+% ===========================================================================
+% Document defaults
+% ===========================================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\cpParagraphSep}
+% Unbreakable worked examples and exercise rows would otherwise make the
+% two-sided \flushbottom default stretch the vertical glue on short pages.
+\raggedbottom
+
+\endinput

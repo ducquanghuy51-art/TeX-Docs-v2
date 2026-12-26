@@ -1,0 +1,10 @@
+% test-m10-pages.tex -- p.15, p.17.
+% Truoc do (tu igcse/tests): python gen_m10_fixture.py ; gen_header.py ; gen_corner.py
+\documentclass{igcsemath}
+\begin{document}
+\newcommand\samplepage[1]{%
+  \IfFileExists{out/m10-p#1.tex}{\input{out/m10-p#1.tex}}
+    {\typeout{IGC-NOTE|thieu fixture m10-p#1}}}
+\samplepage{15}
+\samplepage{17}
+\end{document}

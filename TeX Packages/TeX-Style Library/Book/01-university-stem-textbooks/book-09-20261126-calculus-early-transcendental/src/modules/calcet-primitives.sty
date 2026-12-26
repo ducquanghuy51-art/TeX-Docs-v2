@@ -1,0 +1,88 @@
+%% calcet-primitives.sty -- L1 drawing foundation: page-absolute layer queue (GR-16), STR-01/03/05/17, debug grid.
+%% Coordinates: bp, origin = top-left of the trim box, y grows DOWNWARD.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-primitives}[2026/11/26 v0.1.0 calcet primitives (M2)]
+\RequirePackage{tikz}
+\makeatletter
+%% ---- layer queue: \calcetlayer[n]{tikz code} ; flushed once at shipout/background (z-order n = 1..6, GR-16) ----
+\@for\calcet@n:=1,2,3,4,5,6\do{\expandafter\gdef\csname calcet@layer@\calcet@n\endcsname{}}
+\newcommand\calcetlayer[2]{\expandafter\g@addto@macro\csname calcet@layer@#1\endcsname{#2}}
+\newcommand\calcet@flushlayers{%
+  \put(0,0){\begin{tikzpicture}[overlay,x=\calcettok{GR-02/bp},y=-\calcettok{GR-02/bp}]
+    \@for\calcet@n:=1,2,3,4,5,6\do{\csname calcet@layer@\calcet@n\endcsname}
+  \end{tikzpicture}}%
+  \@for\calcet@n:=1,2,3,4,5,6\do{\expandafter\global\expandafter\let\csname calcet@layer@\calcet@n\endcsname\@empty}}
+\AddToHook{shipout/background}{\calcet@flushlayers}
+
+%% ---- STR-01 / STR-05 page rules.  \calcetrulepage[layer]{full|toc}{y}  (parity resolved at call time)
+\newcommand\calcetrulepage[3][2]{%
+  \def\calcet@kind{#2}\def\calcet@full{full}%
+  \ifx\calcet@kind\calcet@full
+    \edef\calcet@xa{\calcetnum{STR-01/x0}}\edef\calcet@xb{\calcetnum{STR-01/x1}}%
+    \edef\calcet@lw{\calcettok{STR-01/thickness}}%
+  \else
+    \edef\calcet@xa{\fpeval{\calcetcolzero-\calcetnum{STR-05/left-offset}}}%
+    \edef\calcet@xb{\fpeval{\calcet@xa+\calcetnum{STR-05/length}}}%
+    \edef\calcet@lw{\calcettok{STR-05/thickness}}%
+  \fi
+  \edef\calcet@tmp{\noexpand\calcetlayer{#1}{\noexpand\draw[line width=\calcet@lw,calcet-black]
+    (\calcet@xa,#3)--(\calcet@xb,#3);}}\calcet@tmp}
+
+%% Blueprint names: \calcetrule[full|toc]{y} draws a page rule; \calcetoverlay[layer]{tikz} draws in page
+%% coordinates (bp, origin top left of the trim box, y downwards) on the page being built
+\NewDocumentCommand\calcetrule{O{full}m}{\calcetrulepage{#1}{#2}}
+\NewDocumentCommand\calcetoverlay{O{6}+m}{\calcetlayer{#1}{#2}}
+
+%% ---- STR-03 square (top-left x,y): \calcetsquare[layer]{x}{y}{colour}
+\newcommand\calcetsquare[4][5]{%
+  \edef\calcet@tmp{\noexpand\calcetlayer{#1}{\noexpand\fill[#4]
+    (#2,#3) rectangle ++(\calcetnum{STR-03/size},\calcetnum{STR-03/size});}}\calcet@tmp}
+
+%% ---- STR-17 triangle in a 5.8 x 5.8 box, top-left x,y; dir = u|d|l|r : \calcettri[layer]{dir}{x}{y}{colour}
+\newcommand\calcettri[5][5]{%
+  \edef\calcet@s{\calcetnum{STR-17/size}}\edef\calcet@h{\fpeval{\calcet@s/2}}%
+  \edef\calcet@x{\fpeval{#3}}\edef\calcet@y{\fpeval{#4}}%
+  \edef\calcet@xs{\fpeval{\calcet@x+\calcet@s}}\edef\calcet@ys{\fpeval{\calcet@y+\calcet@s}}%
+  \edef\calcet@xh{\fpeval{\calcet@x+\calcet@h}}\edef\calcet@yh{\fpeval{\calcet@y+\calcet@h}}%
+  \def\calcet@d{#2}%
+  \def\calcet@u{u}\def\calcet@dn{d}\def\calcet@l{l}%
+  \ifx\calcet@d\calcet@u \edef\calcet@path{(\calcet@xh,\calcet@y)--(\calcet@xs,\calcet@ys)--(\calcet@x,\calcet@ys)}\else
+  \ifx\calcet@d\calcet@dn\edef\calcet@path{(\calcet@x,\calcet@y)--(\calcet@xs,\calcet@y)--(\calcet@xh,\calcet@ys)}\else
+  \ifx\calcet@d\calcet@l \edef\calcet@path{(\calcet@xs,\calcet@y)--(\calcet@xs,\calcet@ys)--(\calcet@x,\calcet@yh)}\else
+                         \edef\calcet@path{(\calcet@x,\calcet@y)--(\calcet@xs,\calcet@yh)--(\calcet@x,\calcet@ys)}\fi\fi\fi
+  \edef\calcet@tmp{\noexpand\calcetlayer{#1}{\noexpand\fill[#5]\calcet@path--cycle;}}\calcet@tmp}
+
+%% ---- debug grid (option grid=on) on top of everything ----
+\newcommand\calcet@gridcode{%
+  \put(0,0){\begin{tikzpicture}[overlay,x=\calcettok{GR-02/bp},y=-\calcettok{GR-02/bp}]
+    \edef\calcet@st{\calcetnum{GRID/step}}%
+    \foreach \gx in {0,\calcet@st,...,612}{\draw[calcet-k40,line width=\calcettok{GRID/line}](\gx,0)--(\gx,738);}
+    \foreach \gy in {0,\calcet@st,...,738}{\draw[calcet-k40,line width=\calcettok{GRID/line}](0,\gy)--(612,\gy);}
+    \edef\calcet@bl{\calcetblockleft}\edef\calcet@c0{\calcetcolzero}
+    \draw[calcet-blue,line width=\calcettok{GRID/line-strong}](\calcet@bl,0)rectangle(\fpeval{\calcet@bl+\calcetnum{GEO-02/block-width}},738);
+    \draw[calcet-red,line width=\calcettok{GRID/line-strong}](\calcet@c0,0)--(\calcet@c0,738)
+      (\fpeval{\calcet@c0+\calcetnum{GEO-03/col-width}},0)--(\fpeval{\calcet@c0+\calcetnum{GEO-03/col-width}},738);
+    \foreach \gy in {\calcetnum{GEO-04/header-baseline},\calcetnum{GEO-04/first-baseline},\calcetnum{GEO-04/last-baseline},\calcetnum{GEO-04/footer-baseline-front},\calcetnum{GEO-04/footer-baseline-chapter}}
+      {\draw[calcet-teal,line width=\calcettok{GRID/line-strong}](0,\gy)--(612,\gy);}
+  \end{tikzpicture}}}
+\AddToHook{shipout/foreground}{\ifdefstring\calcet@opt@grid{on}{\calcet@gridcode}{}}
+%% ---- trim=crop: crop marks outside the trim box (CMP-01 slug is not reproduced) ----
+%% \calcet@yorigin: what a \savepos y coordinate is measured against to get "bp from the top of the trim box"
+\newdimen\calcet@yorigin
+\AtBeginDocument{\calcet@yorigin=\paperheight}
+\ifdefstring\calcet@opt@trim{crop}{%
+  \RequirePackage[center,noinfo,width=\calcettok{STR-04/stock-w},height=\calcettok{STR-04/stock-h}]{crop}%
+  \newcommand\calcet@mark[2]{% #1 = x direction (-1|1), #2 = y direction (-1|1), origin = a corner of the trim box
+    \begin{picture}(0,0)\setlength\unitlength{\calcettok{STR-04/unit}}\linethickness{\calcettok{STR-04/thickness}}%
+      \edef\calcet@o{\calcettok{STR-04/offset}}\edef\calcet@n{\calcettok{STR-04/length}}%
+      \put(\fpeval{#1*\calcet@o},0){\line(#1,0){\calcet@n}}%
+      \put(0,\fpeval{#2*\calcet@o}){\line(0,#2){\calcet@n}}%
+    \end{picture}}%
+  \newcommand*\calcet@markTL{\calcet@mark{-1}{1}}\newcommand*\calcet@markTR{\calcet@mark{1}{1}}%
+  \newcommand*\calcet@markBL{\calcet@mark{-1}{-1}}\newcommand*\calcet@markBR{\calcet@mark{1}{-1}}%
+  \cropdef\calcet@markTL\calcet@markTR\calcet@markBL\calcet@markBR{calcet}%
+  \crop[calcet]%
+  \AtBeginDocument{\calcet@yorigin=\dimexpr\calcettok{STR-04/stock-h}-\calcettok{STR-04/margin}\relax}%
+}{}
+\makeatother
+\endinput

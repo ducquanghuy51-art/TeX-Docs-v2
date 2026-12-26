@@ -1,0 +1,13 @@
+%% BUG-49: public API of Blueprint II.3
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\makeatletter
+\typeout{APICHECK calcetcol: \ifcsname calcetcol\endcsname present\else missing\fi}
+\typeout{APICHECK calcetoverlay: \ifcsname calcetoverlay\endcsname present\else missing\fi}
+\typeout{APICHECK calcetrule: \ifcsname calcetrule\endcsname present\else missing\fi}
+\typeout{APICHECK frontmattertitle: \ifcsname frontmattertitle\endcsname present\else missing\fi}
+\typeout{APICHECK widefigure: \ifcsname widefigure\endcsname present\else missing\fi}
+\typeout{APICHECK calcetfig: \ifcsname calcetfig\endcsname present\else missing\fi}
+\makeatother x
+\end{document}

@@ -1,0 +1,41 @@
+% !TEX program = lualatex
+% B3: verify actual regular/bold/italic faces and independent mathematical fonts.
+\documentclass[10pt,twoside,openany]{book}
+\usepackage{pearson-cp1}
+\begin{document}
+\setcounter{chapter}{1}\chaptermark{Complex numbers}
+\section{Imaginary and complex numbers}
+REGULAR: Complex numbers contain a real and an imaginary part.
+
+\textbf{BOLD: An imaginary number has the form bi.}
+
+\textit{ITALIC: You can multiply brackets in the usual way.}
+
+\textbf{\textit{BOLD ITALIC: Keep the real and imaginary parts separate.}}
+
+\emph{EMPHASIS: Solve the equation.}
+
+{\cpAnnotationFont ANNOTATION: Add real parts and add imaginary parts.}
+
+{\cpNavigationFont NAVIGATION: Pure Year 1, Chapter 2.}
+
+{\cpLabelFont LABEL: Example 1.}
+
+{\rmfamily EXPLICIT ROMAN: Complex numbers.}
+
+MATH: $z=a+b\mathrm{i}$, $\mathrm{i}^2=-1$, $\alpha+\beta$,
+$\mathbf{A}=\begin{pmatrix}3&2&p\\0&2&-1\end{pmatrix}$.
+\[
+ z=\frac{-b\pm\sqrt{b^2-4ac}}{2a},\qquad
+ \int_0^1 x^2\,\mathrm{d}x=\frac13,\qquad
+ \sum_{k=1}^n k=\frac{n(n+1)}2.
+\]
+\begin{WorkedExample}
+\begin{ExProblem}Solve $z^2+9=0$.\end{ExProblem}
+\begin{ExSolution}
+\extextstep{Solve the equation using complex numbers.}{Use the fact that $\mathrm{i}^2=-1$.}
+\exstep{z^2=-9}{}
+\exstep{z=+3\mathrm{i},\quad z=-3\mathrm{i}}{}
+\end{ExSolution}
+\end{WorkedExample}
+\end{document}

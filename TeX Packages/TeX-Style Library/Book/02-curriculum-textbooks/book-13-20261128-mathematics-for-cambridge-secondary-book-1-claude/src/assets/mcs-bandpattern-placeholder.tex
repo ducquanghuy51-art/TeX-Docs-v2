@@ -1,0 +1,7 @@
+% Hoạ tiết GIỮ CHỖ trên dải đầu trang của chương: hình tự vẽ, không lấy từ sách gốc.
+% Được \input bên trong tikzpicture đã cắt theo dải (toạ độ theo U, y đi xuống).
+% Bước lặp ngang ≈70U theo ước lượng; thay bằng asset thật của từng chương khi có.
+\foreach \mcsx in {72,142,...,1052}{%
+  \draw[mcsPattern,line width=\dimexpr 7\mcsU\relax,rounded corners=\dimexpr 9\mcsU\relax]
+    (\mcsx,32) rectangle ++(40,36);
+}

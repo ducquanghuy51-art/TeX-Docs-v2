@@ -1,0 +1,411 @@
+% apm-exercises.sty -- Exercise, End-of-chapter Review, Cross-topic, marker,
+% điểm, trích dẫn, rule lặp (M6a). Hai hồ sơ thụt tách riêng (GR-16).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apm-exercises}[2026/11/27 v0.2 APM exercises (M6)]
+
+\apm@require{GEOelevennum}    \apm@require{GEOeleventxt}  \apm@require{GEOelevensub}
+\apm@require{GEOthirteennum}  \apm@require{GEOthirteentxt}
+\apm@require{GEOthirteenfirst}\apm@require{GEOthirteenhang}
+\apm@require{GEOthirteenstem}
+\apm@require{SPCsevenpart}    \apm@require{SPCsevenquestion}
+\apm@require{SPCsevenfrac}    \apm@require{SPCsevenafterfrac}
+\apm@require{SPCsevenpower}   \apm@require{SPCtwelvefirst}
+\apm@require{SPCtwelvecont}   \apm@require{STReightlabelH}
+\apm@require{STReightlabelW}  \apm@require{STReightrule}
+\apm@require{STRfifteenrule}  \apm@require{STRfifteenY}
+\apm@require{STRelevenmarker}
+\apm@require{EXEfirst} \apm@require{REVlabelW}
+\apm@require{TYPex} \apm@require{TYPitem} \apm@require{TYPmark}
+\apm@require{TYPcite} \apm@require{TYPlabel}
+
+%=============================================================================
+% 1. NHỊP DỌC: mọi đơn vị là một đoạn văn; đặt theo baseline -> baseline.
+% \lineskiplimit = -\maxdimen nên khoảng baseline không phụ thuộc nét chữ.
+%=============================================================================
+\newlength\apm@textx      % mép trái cột chữ câu hỏi, tính từ lề cột
+\newlength\apm@subfirst   % nhãn ý -> nội dung dòng đầu
+\newlength\apm@subhang    % nhãn ý -> dòng nối tiếp
+\newlength\apm@markrise
+\newlength\apm@gap
+\newlength\apm@override
+\newif\ifapm@inex         % đang trong khối bài tập
+\newif\ifapm@prevtall     % hàng ý ngay trước có phân số
+\newif\ifapm@prevcite
+\newif\ifapm@firstitem
+
+% \apmrowgap{độ dài}: ghi đè khoảng baseline cho ĐƠN VỊ KẾ TIẾP (câu hoặc hàng ý).
+\newcommand\apmrowgap[1]{\global\apm@override=#1\relax}
+
+% Không ngắt trang bên trong một câu; chỉ được ngắt giữa các câu.
+\AddToHook{para/after}{\ifapm@inex\ifinner\else\nobreak\fi\fi}
+
+\newcommand\apm@exreset{%
+  \normalfont\apmTYPex\frenchspacing\raggedright\apm@nohyphens\apm@rigidmath
+  \lineskiplimit=-\maxdimen \lineskip=0bp
+  \interlinepenalty=\@M
+  \apm@inextrue}
+
+% Trước mỗi \item: đặt khoảng giữa hai câu theo trạng thái câu trước.
+\newcommand\apm@beforeitem{%
+  \par
+  \ifapm@firstitem
+    \global\apm@firstitemfalse
+  \else
+    \addpenalty{\z@}%
+    \setlength\apm@gap{\apmSPCsevenquestion}%
+    \ifapm@prevtall \setlength\apm@gap{\apmSPCsevenafterfrac}\fi
+    \ifapm@prevcite \setlength\apm@gap{\apmREVciteafter}\fi
+    \ifdim\apm@override>0bp
+      \setlength\apm@gap{\apm@override}\global\apm@override=0bp
+    \fi
+    % enumitem tự thêm \parsep (5,67) trước \item.
+    \vskip\dimexpr\apm@gap-\apmLEADex-\apmgap\relax
+  \fi
+  \global\apm@prevtallfalse
+  \global\apm@prevcitefalse}
+
+\newlist{apm@exlist}{enumerate}{1}
+\newlist{apm@revlist}{enumerate}{1}
+\setlist[apm@exlist]{label=\apmTYPitem\arabic*, align=left,
+  labelindent=\apmGEOelevennum, leftmargin=\apmGEOeleventxt,
+  labelwidth=\dimexpr\apmGEOeleventxt-\apmGEOelevennum\relax, labelsep=0bp,
+  itemindent=0bp, itemsep=0bp, parsep=\apmgap, topsep=0bp, partopsep=0bp}
+\setlist[apm@revlist]{label=\apmTYPitem\arabic*, align=left,
+  labelindent=\apmGEOthirteennum, leftmargin=\apmGEOthirteentxt,
+  labelwidth=\dimexpr\apmGEOthirteentxt-\apmGEOthirteennum\relax, labelsep=0bp,
+  itemindent=0bp, itemsep=0bp, parsep=\apmgap, topsep=0bp, partopsep=0bp}
+% enumitem đặt \parsep thành \parskip trong list.
+\AddToHook{cmd/item/before}[apm@ex]{\ifapm@inex\apm@beforeitem\fi}
+
+%=============================================================================
+% 2. Ý a, b, c / i, ii (CMP-17)
+%=============================================================================
+\newsavebox\apm@partbox
+\newif\ifapm@partroman
+\newcount\apm@partcols
+\newcount\apm@partno
+\ExplSyntaxOn
+\seq_new:N \l__apm_parts_seq
+\seq_new:N \l__apm_xs_seq
+\clist_new:N \l__apm_xs_clist
+\int_new:N \l__apm_col_int
+\keys_define:nn { apm/parts }
+  {
+    cols .int_set:N = \l__apm_cols_int ,
+    cols .initial:n = 1 ,
+    xs .clist_set:N = \l__apm_xs_clist ,
+    start .int_set:N = \l__apm_start_int ,
+    start .initial:n = 1 ,
+    roman .bool_set:N = \l__apm_roman_bool ,
+    roman .default:n = true ,
+  }
+% xs: vị trí nhãn từng cột, tính từ LỀ CỘT CHỮ (không phải toạ độ trang).
+\NewDocumentEnvironment { apmparts } { O{} +b }
+  {
+    \par
+    \group_begin:
+    \keys_set:nn { apm/parts } { cols=1, start=1, roman=false, xs={}, #1 }
+    \seq_set_split:Nnn \l__apm_parts_seq { \item } {#2}
+    \seq_pop_left:NN \l__apm_parts_seq \l_tmpa_tl
+    \int_set:Nn \l__apm_col_int { 0 }
+    \seq_map_indexed_function:NN \l__apm_parts_seq \apm_part:nn
+    \int_compare:nNnF { \l__apm_col_int } = { 0 } { \apm_flush_row: }
+    \group_end:
+  }
+  { }
+\tl_new:N \l__apm_row_tl
+\cs_new_protected:Npn \apm_label:n #1
+  {
+    \bool_if:NTF \l__apm_roman_bool
+      { \int_to_roman:n { #1 } }
+      { \int_to_alph:n { #1 } }
+  }
+% #1 chỉ số (từ 1), #2 nội dung
+\cs_new_protected:Npn \apm_part:nn #1#2
+  {
+    \tl_set:Nn \l_tmpa_tl {#2}
+    \tl_trim_spaces:N \l_tmpa_tl
+    \int_compare:nNnTF { \l__apm_cols_int } = { 1 }
+      {
+        \apm@partpara
+          { \apm_label:n { #1 + \l__apm_start_int - 1 } }
+          { \tl_use:N \l_tmpa_tl }
+          {#1}
+      }
+      {
+        \int_incr:N \l__apm_col_int
+        \clist_if_empty:NTF \l__apm_xs_clist
+          {
+            \dim_set:Nn \l_tmpa_dim
+              {
+                \linewidth / \l__apm_cols_int * ( \l__apm_col_int - 1 )
+              }
+          }
+          {
+            \dim_set:Nn \l_tmpa_dim
+              {
+                \clist_item:Nn \l__apm_xs_clist { \l__apm_col_int }
+                - \dim_use:N \apm@textx
+              }
+          }
+        \tl_put_right:Nx \l__apm_row_tl
+          {
+            \exp_not:N \apm@cellpart { \dim_use:N \l_tmpa_dim }
+              { \apm_label:n { #1 + \l__apm_start_int - 1 } }
+              { \exp_not:V \l_tmpa_tl }
+          }
+        \int_compare:nNnT { \l__apm_col_int } = { \l__apm_cols_int }
+          { \apm_flush_row: }
+      }
+  }
+\cs_new_protected:Npn \apm_flush_row:
+  {
+    \apm@partrow { \tl_use:N \l__apm_row_tl }
+    \tl_clear:N \l__apm_row_tl
+    \int_zero:N \l__apm_col_int
+  }
+\ExplSyntaxOff
+
+\newcommand\apm@cellpart[3]{%
+  \rlap{\kern#1\relax
+    \makebox[\apm@subfirst][l]{\apmTYPitem #2}#3}}
+\newif\ifapm@firstrow
+\newlength\apm@rowspan
+% Hàng ý nhiều cột. Khoảng baseline: sau dòng chữ 18,67; hàng phân số sau hàng
+% phân số 30,0; hàng phân số sau hàng thường 24,35; còn lại 18,67.
+\newcommand\apm@partrow[1]{%
+  \sbox\apm@partbox{#1\strut}%
+  \apm@testtallrow
+  \setlength\apm@gap{\apmSPCsevenpart}%
+  \ifnum\apm@partno>0
+    \if@apm@thistall
+      \ifapm@prevtall \setlength\apm@gap{\apmSPCsevenfrac}%
+      \else \setlength\apm@gap{\apmSPCsevenpower}\fi
+    \fi
+  \fi
+  \ifdim\apm@override>0bp
+    \setlength\apm@gap{\apm@override}\global\apm@override=0bp
+  \fi
+  \par
+  \ifdim\prevdepth>-1000pt
+    \vskip\dimexpr\apm@gap-\apmLEADex-\parskip\relax
+  \fi
+  \noindent\hbox to\linewidth{\usebox\apm@partbox\hss}\par
+  \global\advance\apm@partno\@ne
+  \if@apm@thistall\global\apm@prevtalltrue\else\global\apm@prevtallfalse\fi}
+\newif\if@apm@thistall
+% Hộp chứa các ô \rlap có bề rộng 0 nhưng giữ ht/dp: dùng để nhận phân số.
+\newcommand\apm@testtallrow{%
+  \ifdim\dimexpr\ht\apm@partbox+\dp\apm@partbox\relax>\apmEXEtall
+    \@apm@thistalltrue \else \@apm@thistallfalse \fi}
+% Một cột: nhãn + nội dung gập dòng với hang indent.
+\newcommand\apm@partpara[3]{%
+  \par
+  \ifdim\apm@override>0bp
+    \vskip\dimexpr\apm@override-\apmLEADex-\parskip\relax
+    \global\apm@override=0bp
+  \fi
+  \noindent\hangindent=\apm@subhang \hangafter=1
+  \makebox[\apm@subfirst][l]{\apmTYPitem #1}\ignorespaces#2\par
+  \global\apm@prevtallfalse}
+% \apmfirstpart{i}: ý đầu nằm CÙNG dòng với số câu ("12 i ...").
+\newcommand\apmfirstpart[1]{%
+  \leavevmode\hangindent=\apm@subhang \hangafter=1
+  \makebox[\apm@subfirst][l]{\apmTYPitem #1}\ignorespaces}
+% \apmstem: đoạn dẫn không nhãn trong câu nhiều cấp (+46,6).
+\newcommand\apmstem{%
+  \par\noindent\kern\dimexpr\apmGEOthirteenstem-\apmGEOthirteentxt\relax
+  \hangindent=\dimexpr\apmGEOthirteenstem-\apmGEOthirteentxt\relax
+  \hangafter=1 \ignorespaces}
+
+%=============================================================================
+% 3. ĐIỂM VÀ TRÍCH DẪN (GEO-14, GR-19): căn phải mép ngoài vùng chữ 518,7
+%=============================================================================
+\newsavebox\apm@markbox
+\newcommand\apm@outeredge[1]{%
+  \rlap{\hbox to\dimexpr\apmfullwidth-\apmmaincol\relax{\hss#1}}}
+\newcommand\apmmark[1]{%
+  \sbox\apm@markbox{\apmTYPmark[#1]}%
+  \ifdim\wd\apm@markbox>\dimexpr\apmfullwidth-\apmmaincol\relax
+    \apm@warn{W11}{Mark '[#1]' does not fit in the outer margin}%
+  \fi
+  \unskip\nobreak\hfill\apm@outeredge{\usebox\apm@markbox}}
+\newcommand\apmcite[1]{%
+  \par\noindent\hfill\apm@outeredge{\apmTYPcite\frenchspacing#1}\par
+  \global\apm@prevcitetrue}
+
+%=============================================================================
+% 4. MARKER Ở LỀ CÂU HỎI (CMP-23, STR-11 khe): một khe, một marker (ADR-18)
+%=============================================================================
+\def\apm@mk@ps{%
+  \fill[COL17] (0,0) circle[radius=.5\apmSTRelevenmarker];
+  \node[inner sep=0bp] at (0,0) {\apmTYPlabel\fontsize{\apmMKpsfont}{\apmMKpsfont}\selectfont PS};}
+\def\apm@mk@past{%
+  \fill[COL08] (0,0) circle[radius=.5\apmSTRelevenmarker];
+  \begin{scope}[x=\apmICONunit, y=\apmICONunit]
+  \fill[COL03] (-3.9,-4.3) rectangle (2.4,4.3);
+  \foreach \y in {2.4,.6,-1.2} {\draw[COL08, line width=.7\apmICONunit]
+    (-2.7,\y) -- (1.2,\y);}
+  \draw[COL08, line width=2.6\apmICONunit] (.2,-3.4) -- (4.9,1.3);
+  \draw[COL03, line width=1.5\apmICONunit] (.6,-3.0) -- (4.7,1.1);
+  \end{scope}}
+\def\apm@mk@name@past{past}
+\def\apm@mk@name@ps{ps}
+% \gdef (không \newcommand): \ifx với \@empty đòi macro không \long.
+\gdef\apm@mktype{}
+\newcommand\apmmarker[1]{%
+  \def\apm@tmp{#1}%
+  \ifx\apm@mktype\@empty
+    \gdef\apm@mktype{#1}%
+  \else
+    \ifx\apm@tmp\apm@mk@name@past \gdef\apm@mktype{past}\fi
+    \apm@warn{W12}{Two markers for one question; only one fits the slot
+      (past-paper wins)}%
+  \fi
+  \futurelet\apm@next\apm@mkpeek}
+\def\apm@mkpeek{%
+  \ifx\apm@next\apmmarker \expandafter\@gobble \else \expandafter\@firstofone
+  \fi{\apm@mkdraw}}
+% Mép trái đĩa = mép trái cột chữ; tâm cao hơn baseline 4,0 (Review: 4,4).
+\def\apm@mkdraw{%
+  \ifx\apm@mktype\@empty\else
+    \leavevmode
+    \rlap{\kern-\apm@textx
+      \smash{\raise\apm@markrise\hbox{%
+        \begin{tikzpicture}[baseline=0bp]
+          \useasboundingbox (-.5\apmSTRelevenmarker,0bp)
+            rectangle (.5\apmSTRelevenmarker,0bp);
+          \csname apm@mk@\apm@mktype\endcsname
+        \end{tikzpicture}}}%
+      \kern-.5\apmSTRelevenmarker}%
+    \gdef\apm@mktype{}%
+  \fi
+  \ignorespaces}
+
+%=============================================================================
+% 5. EXERCISE (CMP-17, STR-08)
+%=============================================================================
+\newsavebox\apm@exlabel
+\newlength\apm@exlabelW
+\newcommand\apm@exrule{%
+  {\color{COL11}\hrule height\apmSTReightrule width\apmSTReightlength}}
+\newcommand\apm@exhead[1]{%
+  \sbox\apm@exlabel{\apmTYPlabel\frenchspacing EXERCISE #1}%
+  \setlength\apm@exlabelW{\apmSTReightlabelW}%
+  \ifdim\dimexpr\wd\apm@exlabel+\apmEXElabelx+\apmEXElabelx\relax
+      >\apm@exlabelW
+    \setlength\apm@exlabelW{\dimexpr\wd\apm@exlabel+\apmEXElabelx
+      +\apmEXElabelx\relax}%
+  \fi
+  \hbox{\rlap{\color{COL11}\vrule width\apm@exlabelW
+      height\apmEXElabelbase
+      depth\dimexpr\apmSTReightlabelH-\apmEXElabelbase\relax}%
+    \vrule width0bp height\apmEXElabelbase
+      depth\dimexpr\apmSTReightlabelH-\apmEXElabelbase\relax
+    \kern\apmEXElabelx \usebox\apm@exlabel}%
+  \nobreak\nointerlineskip
+  \kern\dimexpr\apmEXErulebelow-\apmSTReightlabelH-.5\apmSTReightrule\relax
+  \apm@exrule
+  \nobreak\nointerlineskip}
+\newlength\apm@rulegap
+\NewDocumentEnvironment{apmexercise}{m}{%
+  \par
+  \ifdim\prevdepth>-1000pt
+    \addpenalty{-\@medpenalty}%
+    \vskip\dimexpr\apmBOXskip-\prevdepth\relax
+  \fi
+  \nointerlineskip
+  \setlength\apm@textx{\apmGEOeleventxt}%
+  \setlength\apm@subfirst{\apmEXEsubwidth}%
+  \setlength\apm@subhang{\apmEXEsubwidth}%
+  \setlength\apm@markrise{\apmEXEmarkrise}%
+  \apm@exhead{#1}%
+  % Baseline câu 1 = đỉnh nhãn + 40,57.
+  \kern\dimexpr\apmEXEfirst-\apmEXErulebelow-.5\apmSTReightrule
+    -\apmLEADex\relax
+  \prevdepth=0pt
+  \global\apm@firstitemtrue \global\apm@prevtallfalse
+  \global\apm@prevcitefalse \global\apm@override=0bp
+  \begingroup
+  \apm@exreset \parskip=0bp
+  \apm@partno=0
+  \begin{apm@exlist}%
+}{%
+  \end{apm@exlist}%
+  \par
+  % Giữ giá trị qua \endgroup.
+  \xdef\apm@tmpgap{\the\dimexpr\apmEXEclose-.5\apmSTReightrule
+    -\prevdepth\relax}%
+  \endgroup
+  \apm@rulegap=\apm@tmpgap\relax
+  \apm@inexfalse
+  \nobreak\nointerlineskip \kern\apm@rulegap
+  \apm@exrule
+  \prevdepth=0pt
+  % Tiêu đề mục ngay sau: 26,0 từ đáy rule (SPC-06).
+  \apmsectionbefore{\apmSPCsixbeforerule}%
+  \par}
+% \apm@partno đếm hàng ý trong MỘT câu.
+\AddToHook{cmd/item/after}[apm@exno]{\ifapm@inex\global\apm@partno=0 \fi}
+
+%=============================================================================
+% 6. END-OF-CHAPTER REVIEW (CMP-22) VÀ CROSS-TOPIC (ADR-15)
+%=============================================================================
+\newcommand\apm@reviewcolor{COL15}
+% Rule lặp: mép bleed -> mép bleed tại y = 91,6 trim, trên mọi trang của khối.
+\g@addto@macro\apm@page@overlay{%
+  \ifapm@reviewrule
+    \apm@rect{\apm@xmin}{\apmSTRfifteenY-.5\apmSTRfifteenrule}%
+      {\apm@xmax}{\apmSTRfifteenY+.5\apmSTRfifteenrule}{\apm@reviewcolor}%
+  \fi}
+\newlength\apm@savedtopskip
+\newcommand\apm@reviewbegin[2]{% #1 màu, #2 chữ nhãn
+  \clearpage
+  \gdef\apm@reviewcolor{#1}%
+  \global\apm@reviewruletrue
+  \global\apm@savedtopskip=\topskip
+  \setlength\apm@textx{\apmGEOthirteentxt}%
+  \setlength\apm@subfirst{\dimexpr\apmGEOthirteenfirst
+    -\apmGEOthirteentxt\relax}%
+  \setlength\apm@subhang{\dimexpr\apmGEOthirteenhang
+    -\apmGEOthirteentxt\relax}%
+  \setlength\apm@markrise{\apmREVmarkrise}%
+  \hbox{\rlap{\color{#1}\vrule width\apmREVlabelW
+      height\apmREVlabelbase
+      depth\dimexpr\apmREVlabelH-\apmREVlabelbase\relax}%
+    \vrule width0bp height\apmREVlabelbase
+      depth\dimexpr\apmREVlabelH-\apmREVlabelbase\relax
+    \kern\apmREVlabelx\apmTYPlabel\frenchspacing#2}%
+  \nobreak\nointerlineskip
+  % Baseline câu 1 = tâm rule + 19,2.
+  \kern\dimexpr\apmSTRfifteenY-\apmGEOseventop+\apmSPCtwelvefirst
+    -\apmREVlabelH-\apmLEADex\relax
+  \prevdepth=0pt
+  % Trang tiếp: baseline dòng đầu = tâm rule + 20,4. Đặt qua \topskip.
+  \global\topskip=\dimexpr\apmSTRfifteenY-\apmGEOseventop
+    +\apmSPCtwelvecont\relax
+  \global\apm@firstitemtrue \global\apm@prevtallfalse
+  \global\apm@prevcitefalse \global\apm@override=0bp
+  \begingroup
+  \apm@exreset \parskip=0bp
+  \apm@partno=0
+  \begin{apm@revlist}}
+\newcommand\apm@reviewend{%
+  \end{apm@revlist}%
+  \clearpage
+  \endgroup
+  \apm@inexfalse
+  % Tắt cờ SAU khi trang cuối đã xuất (M6.4 #3).
+  \global\apm@reviewrulefalse
+  \global\topskip=\apm@savedtopskip}
+\NewDocumentEnvironment{apmreview}{O{\thechapter}}{%
+  \apm@reviewbegin{COL15}{END-OF-CHAPTER REVIEW EXERCISE #1}%
+}{\apm@reviewend}
+\newcounter{apmcrosstopic}
+\NewDocumentEnvironment{apmcrosstopic}{O{}}{%
+  \stepcounter{apmcrosstopic}%
+  \def\apm@tmp{#1}%
+  \edef\apm@ctno{\ifx\apm@tmp\@empty\theapmcrosstopic\else#1\fi}%
+  \apm@reviewbegin{COL21}{CROSS-TOPIC REVIEW EXERCISE \apm@ctno}%
+}{\apm@reviewend}
+\endinput

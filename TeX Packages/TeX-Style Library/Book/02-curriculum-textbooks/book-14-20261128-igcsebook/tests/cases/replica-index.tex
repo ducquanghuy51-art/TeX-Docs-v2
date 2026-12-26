@@ -1,0 +1,16 @@
+%% replica-index.tex -- the six index pages, folios 544-549 (M7). The entries are made up:
+%% the comparison is of the page furniture, the columns and their first baselines.
+\documentclass{igcsebook}
+\begin{document}
+\mainmatter
+\ExplSyntaxOn
+\clist_map_inline:nn { A,B,C,D,E,F,G,H,I,K,L,M,N,O,P,Q,R,S,T,U,V,X,Y }
+  {
+    \int_step_inline:nn { 40 }
+      { \exp_args:Ne \idx { #1 term ~ \int_to_alph:n {##1} } }
+  }
+\ExplSyntaxOff
+\idx{2-D shapes}
+\clearpage\setcounter{page}{544}
+\printbookindex
+\end{document}

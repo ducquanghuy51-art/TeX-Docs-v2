@@ -1,0 +1,59 @@
+% test-m6-content.tex -- Milestone 6.
+% Truoc do (tu igcse/tests): python gen_m6_fixture.py ; gen_header.py ; gen_corner.py
+% Dat $env:TEXINPUTS="..;" roi:
+%   lualatex "\def\igcFontPath{D:/duong/dan/font/}\input{test-m6-content.tex}"
+\documentclass{igcsemath}
+\begin{document}
+% ---- Ca 1: dung lai p.2, p.4, p.5 (trang PDF 1..3) ----
+\IfFileExists{out/m6-fixture.tex}
+  {\input{out/m6-fixture.tex}}
+  {\typeout{IGC-NOTE|khong co fixture, bo qua ca 1}}
+
+\newcommand\filler{The quick brown fox jumps over the lazy dog while the
+  five boxing wizards jump quickly past a row of numbered tiles. }
+
+% ---- Ca 2 (trang 4, 5): hop 5 dong giai thich, o chua hinh, hop sat day ----
+\clearpage
+\igcSetPageContext[chapter=1,unit=1]{body}\setcounter{chapter}{1}
+\setcounter{page}{20}\setcounter{igcWE}{4}
+\begin{workedexample}
+  \westem{A stem of one line.}
+  \wecell{answer}{one\igcbr two\igcbr three\igcbr four\igcbr five}
+\end{workedexample}
+\begin{workedexample}[cellgap=11bp]
+  \westem{A box whose cell holds a small tree drawing.}
+  \wecell[minh=75bp]{\tikz[baseline=0bp]{\draw (0bp,0bp)--(20bp,-30bp)
+    (0bp,0bp)--(-20bp,-30bp);}}{The tree cell keeps its minimum height.}
+\end{workedexample}
+\noindent\filler\par
+\vspace{300bp}
+\noindent\filler\par
+% hop nay khong con vua phan con lai: phai sang trang sau, khong ngat
+\begin{workedexample}
+  \westem{This box does not fit and must move to the next page as one piece.}
+  \wecell[(a)]{first}{one\igcbr two\igcbr three\igcbr four\igcbr five\igcbr six}
+  \wecell[(b)]{second}{one\igcbr two\igcbr three}
+\end{workedexample}
+
+% ---- Ca 3 (trang 6): 15 muc con 5 cot, cau so 10+, hop so, phim ----
+\clearpage\setcounter{page}{22}\setcounter{igcExercise}{9}
+\begin{exercise}
+\numberbox{23,65,92,10,104,70,500,21,64,798,1223}
+\item Look at the box of numbers above.
+\begin{subparts}[cols=5]
+  \item 4 \item 5 \item 8 \item 11 \item 18 \item 12 \item 35 \item 40
+  \item 57 \item 90 \item 100 \item 132 \item 160 \item 153 \item 360
+\end{subparts}
+\item second \item third \item fourth \item fifth \item sixth \item seventh
+\item eighth \item ninth \item tenth question has two digits
+\end{exercise}
+\noindent Keys: \calckey{1}\calckey{3}\calckey{=} and a key term
+\keyword{prime number}, F\igcsub{12} and 5\igcsup{2}.\par
+
+% ---- Ca 4 (trang 7): option column cho hop ----
+\clearpage\setcounter{page}{23}
+\begin{workedexample}[column]
+  \westem{A box limited to the main column.}
+  \wecell{left}{right}
+\end{workedexample}
+\end{document}

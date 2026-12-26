@@ -1,0 +1,321 @@
+{
+  "sty-default": {
+    "passed": true,
+    "expected_body": 11,
+    "actual_body_leading_option": [
+      11.0,
+      13.2,
+      11.0
+    ],
+    "small": [
+      9.9,
+      12.1
+    ],
+    "footnote": [
+      8.8,
+      10.45
+    ],
+    "exit_code": 0
+  },
+  "sty-book11-default": {
+    "passed": true,
+    "expected_body": 11,
+    "actual_body_leading_option": [
+      11.0,
+      13.2,
+      11.0
+    ],
+    "small": [
+      9.9,
+      12.1
+    ],
+    "footnote": [
+      8.8,
+      10.45
+    ],
+    "exit_code": 0
+  },
+  "sty-book12-default": {
+    "passed": true,
+    "expected_body": 11,
+    "actual_body_leading_option": [
+      11.0,
+      13.2,
+      11.0
+    ],
+    "small": [
+      9.9,
+      12.1
+    ],
+    "footnote": [
+      8.8,
+      10.45
+    ],
+    "exit_code": 0
+  },
+  "sty-10": {
+    "passed": true,
+    "expected_body": 10,
+    "actual_body_leading_option": [
+      10.0,
+      12.0,
+      10.0
+    ],
+    "small": [
+      9.0,
+      11.0
+    ],
+    "footnote": [
+      8.0,
+      9.5
+    ],
+    "exit_code": 0
+  },
+  "sty-10p5": {
+    "passed": true,
+    "expected_body": 10.5,
+    "actual_body_leading_option": [
+      10.5,
+      12.6,
+      10.5
+    ],
+    "small": [
+      9.45,
+      11.55
+    ],
+    "footnote": [
+      8.4,
+      9.975
+    ],
+    "exit_code": 0
+  },
+  "sty-11": {
+    "passed": true,
+    "expected_body": 11,
+    "actual_body_leading_option": [
+      11.0,
+      13.2,
+      11.0
+    ],
+    "small": [
+      9.9,
+      12.1
+    ],
+    "footnote": [
+      8.8,
+      10.45
+    ],
+    "exit_code": 0
+  },
+  "sty-12": {
+    "passed": true,
+    "expected_body": 12,
+    "actual_body_leading_option": [
+      12.0,
+      14.4,
+      12.0
+    ],
+    "small": [
+      10.8,
+      13.2
+    ],
+    "footnote": [
+      9.6,
+      11.4
+    ],
+    "exit_code": 0
+  },
+  "cls-default": {
+    "passed": true,
+    "expected_body": 11,
+    "actual_body_leading_option": [
+      11.0,
+      13.2,
+      11.0
+    ],
+    "small": [
+      9.9,
+      12.1
+    ],
+    "footnote": [
+      8.8,
+      10.45
+    ],
+    "exit_code": 0
+  },
+  "cls-10": {
+    "passed": true,
+    "expected_body": 10,
+    "actual_body_leading_option": [
+      10.0,
+      12.0,
+      10.0
+    ],
+    "small": [
+      9.0,
+      11.0
+    ],
+    "footnote": [
+      8.0,
+      9.5
+    ],
+    "exit_code": 0
+  },
+  "cls-10p5": {
+    "passed": true,
+    "expected_body": 10.5,
+    "actual_body_leading_option": [
+      10.5,
+      12.6,
+      10.5
+    ],
+    "small": [
+      9.45,
+      11.55
+    ],
+    "footnote": [
+      8.4,
+      9.975
+    ],
+    "exit_code": 0
+  },
+  "cls-11": {
+    "passed": true,
+    "expected_body": 11,
+    "actual_body_leading_option": [
+      11.0,
+      13.2,
+      11.0
+    ],
+    "small": [
+      9.9,
+      12.1
+    ],
+    "footnote": [
+      8.8,
+      10.45
+    ],
+    "exit_code": 0
+  },
+  "cls-12": {
+    "passed": true,
+    "expected_body": 12,
+    "actual_body_leading_option": [
+      12.0,
+      14.4,
+      12.0
+    ],
+    "small": [
+      10.8,
+      13.2
+    ],
+    "footnote": [
+      9.6,
+      11.4
+    ],
+    "exit_code": 0
+  },
+  "cls-key-10p5": {
+    "passed": true,
+    "expected_body": 10.5,
+    "actual_body_leading_option": [
+      10.5,
+      12.6,
+      10.5
+    ],
+    "small": [
+      9.45,
+      11.55
+    ],
+    "footnote": [
+      8.4,
+      9.975
+    ],
+    "exit_code": 0
+  },
+  "cls-last-key": {
+    "passed": true,
+    "expected_body": 10.5,
+    "actual_body_leading_option": [
+      10.5,
+      12.6,
+      10.5
+    ],
+    "small": [
+      9.45,
+      11.55
+    ],
+    "footnote": [
+      8.4,
+      9.975
+    ],
+    "exit_code": 0
+  },
+  "cls-last-alias": {
+    "passed": true,
+    "expected_body": 12,
+    "actual_body_leading_option": [
+      12.0,
+      14.4,
+      12.0
+    ],
+    "small": [
+      10.8,
+      13.2
+    ],
+    "footnote": [
+      9.6,
+      11.4
+    ],
+    "exit_code": 0
+  },
+  "sty-a4-review": {
+    "passed": true,
+    "expected_body": 11,
+    "actual_body_leading_option": [
+      11.0,
+      13.2,
+      11.0
+    ],
+    "small": [
+      9.9,
+      12.1
+    ],
+    "footnote": [
+      8.8,
+      10.45
+    ],
+    "exit_code": 0
+  },
+  "cls-a4-review": {
+    "passed": true,
+    "expected_body": 11,
+    "actual_body_leading_option": [
+      11.0,
+      13.2,
+      11.0
+    ],
+    "small": [
+      9.9,
+      12.1
+    ],
+    "footnote": [
+      8.8,
+      10.45
+    ],
+    "exit_code": 0
+  },
+  "sty-invalid": {
+    "passed": true,
+    "expected_rejection": true,
+    "exit_code": 1
+  },
+  "cls-invalid": {
+    "passed": true,
+    "expected_rejection": true,
+    "exit_code": 1
+  },
+  "components-class": {
+    "passed": true
+  }
+}

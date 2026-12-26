@@ -1,0 +1,69 @@
+\documentclass{article}
+\usepackage{cornellnote}
+
+% Minimal olympcalc v2 contract adapter mock for AC-4 verification
+\ExplSyntaxOn
+\cs_new_protected:Npn \olympcalc_function_new:n #1 { }
+\cs_new_protected:Npn \olympcalc_get_curve_path:nN #1#2
+  {
+    \prop_clear:N #2
+    \prop_put:Nnn #2 { points }
+      { -2.2/-3.048, -1.8/-0.432, -1.4/2.456, -1.0/3.0, -0.5/2.375, 0.0/1.0, 0.5/-0.375, 1.0/-1.0, 1.4/-0.456, 1.8/1.432, 2.2/5.048 }
+  }
+\cs_new_protected:Npn \olympcalc_get_asymptotes:nN #1#2
+  { \prop_clear:N #2 }
+\cs_new_protected:Npn \olympcalc_get_special_points:nN #1#2
+  {
+    \prop_clear:N #2
+    \prop_put:Nnn #2 { extrema } { -1.0/3.0, 1.0/-1.0 }
+  }
+\cs_new_protected:Npn \olympcalc_get_variation_table:nN #1#2
+  {
+    \prop_clear:N #2
+    \prop_put:Nnn #2 { x_values } { -\infty, -1, 1, +\infty }
+    \prop_put:Nnn #2 { fprime_signs } { +, -, + }
+    \prop_put:Nnn #2 { f_values } { -\infty, 3, -1, +\infty }
+  }
+\ExplSyntaxOff
+
+\begin{document}
+
+\CornellHeader{Hệ sinh thái olympcalc \& fastgeo}{Kiểm thử AC-4}
+
+\CornellSection{1. Đồ thị chuẩn THPT \& Vi đồ thị olympcalc}
+\noindent
+\CSQuarticCurve{+}{-} \enspace
+\CSQuarticCurve{-}{+} \enspace
+\CSRationalCurve{+} \enspace
+\CSRationalCurve{-} \enspace
+\CSQuadLinearCurve{+}{+} \enspace
+\CSQuadLinearCurve{-}{-} \enspace
+\CSMicroGraph[func=f, domain=-2.5:2.5, yrange=-3:5]{}
+
+\CornellSection{2. Chế độ Student (gợi ý cực trị + bảng biến thiên khuyết)}
+\CornellSetup{mode=student}
+\begin{center}
+  \CornellGraphSketchPad[width=7cm, height=5cm, plot-func=f, domain=-2.5:2.5, yrange=-3:5, show-extrema=true, label={Student Hint}]
+\end{center}
+\CornellVariationCard[title={Bảng biến thiên (Student)}, func=f, domain=-2.5:2.5, student-blank=true]
+
+\CornellSection{3. Chế độ Teacher (đồ thị đầy đủ + bảng biến thiên hoàn chỉnh)}
+\CornellSetup{mode=teacher}
+\begin{center}
+  \CornellGraphSketchPad[width=7cm, height=5cm, plot-func=f, domain=-2.5:2.5, yrange=-3:5, show-extrema=true, label={Teacher Full}]
+\end{center}
+\CornellVariationCard[title={Bảng biến thiên (Teacher)}, func=f, domain=-2.5:2.5, student-blank=true]
+
+\CornellSection{4. Khung hình học GeoPad \& GeoSplit}
+\GeoSplit[label={Hình chóp S.ABC}]{
+  \draw[cnPrimary,line width=0.8pt] (-1.5,-1) -- (1.5,-1) -- (0.5,-1.7) -- cycle;
+  \draw[cnPrimary,line width=0.8pt] (-1.5,-1) -- (0,1.4) -- (1.5,-1) (0,1.4) -- (0.5,-1.7);
+  \draw[cnWarn,dashed] (0,1.4) -- (0,-1.2);
+  \node[font=\scriptsize] at (0,1.65) {$S$};
+}{
+  \textbf{Chứng minh:}\par
+  Gọi $H$ là hình chiếu của $S$ lên $(ABC)$.\par
+  Ta có $SH \perp (ABC) \Rightarrow SH \perp BC$.
+}
+
+\end{document}

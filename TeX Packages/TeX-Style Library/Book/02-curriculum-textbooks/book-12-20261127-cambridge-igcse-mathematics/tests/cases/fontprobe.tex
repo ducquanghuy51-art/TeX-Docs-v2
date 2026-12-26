@@ -1,0 +1,26 @@
+% fontprobe.tex -- ADR-02 + oracle do rong chuoi (plan, PHAN III).
+% Chay tu thu muc igcse/tests (PowerShell):
+%   $env:TEXINPUTS="..;"
+%   lualatex "\def\igcFontPath{D:/duong/dan/font/}\input{fontprobe.tex}"
+\documentclass{igcsemath}
+\pagestyle{empty}
+\begin{document}
+\igcFontProbe
+\setlength{\parindent}{0bp}
+\setlength{\fboxsep}{0bp}
+\newcommand\oracle[3]{\igcFontMeasure{#1}{#2}{#3}\par\vskip6bp}
+\oracle{TTL}{Contents}{92.69}
+\oracle{TTL}{Summary}{101.6}
+\oracle{TTL}{Examination practice}{222.8}
+\oracle{UNIT}{Unit 1}{31.24}
+\oracle{SEC1}{Different types of numbers}{174.46}
+\oracle{SEC2}{Using symbols to link numbers}{165.67}
+\oracle{SEC2}{Past paper questions}{112.4}
+\oracle{SEC2}{Exam-style questions}{114.5}
+\oracle{EXH}{Exercise 1.1}{67.55}
+\oracle{WET}{Worked example 1}{102.79}
+\oracle{FOOT}{Unit 1: Number}{62.3}
+\oracle{FOOT}{Reviewing number concepts}{113.4}
+\oracle{SUMH}{Do you know the following?}{128.5}
+\oracle{SUMH}{Are you able to . . . ?}{91.5}
+\end{document}

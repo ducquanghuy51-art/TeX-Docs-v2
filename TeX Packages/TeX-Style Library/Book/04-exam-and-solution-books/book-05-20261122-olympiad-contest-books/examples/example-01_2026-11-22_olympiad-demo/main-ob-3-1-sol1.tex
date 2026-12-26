@@ -1,0 +1,18 @@
+Gọi $x_1,\dots,x_k$ là các số đang có trên bảng và $T=\prod_{i=1}^{k}(x_i+1)$.
+\begin{claim}\label{cl:inv}
+Đại lượng $T$ không đổi sau mỗi lần thực hiện.
+\end{claim}
+\begin{proofofclaim}
+Thay $a,b$ bằng $a+b+ab$ thì thừa số $(a+1)(b+1)$ trong $T$ được thay bằng $(a+b+ab)+1$. Vì
+$(a+1)(b+1)=a+b+ab+1$ nên hai thừa số bằng nhau và $T$ giữ nguyên.
+\end{proofofclaim}
+\score{3.0}
+\begin{claim}
+Số cuối cùng $S$ thoả mãn $S+1=(n+1)!$.
+\end{claim}
+\begin{proofofclaim}
+Ban đầu $T=(1+1)(2+1)\cdots(n+1)=(n+1)!$. Khi chỉ còn một số $S$ thì $T=S+1$. Theo Khẳng định~\ref{cl:inv}
+hai giá trị này bằng nhau.
+\end{proofofclaim}
+\score{2.0}
+Vậy số cuối cùng bằng $S=(n+1)!-1$, không phụ thuộc cách chọn.\score{2.0}

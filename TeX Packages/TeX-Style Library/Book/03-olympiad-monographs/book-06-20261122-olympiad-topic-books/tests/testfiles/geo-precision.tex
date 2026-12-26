@@ -1,0 +1,39 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo]{vnolympiad}
+\input{assert.tex}
+\makeatletter
+% khẳng định |giá trị - đúng| < ngưỡng (cm), đọc từ toạ độ TikZ của điểm #1
+\newcommand{\assertpt}[4]{%
+  \pgfpointanchor{#1}{center}\pgfgetlastxy{\ol@ax}{\ol@ay}%
+  \pgfmathparse{abs(\ol@ax/1cm-(#2))<#4 && abs(\ol@ay/1cm-(#3))<#4 ? 1 : 0}%
+  \ifnum\pgfmathresult=1\else
+    \pgfmathparse{\ol@ax/1cm}\edef\ol@vx{\pgfmathresult}\pgfmathparse{\ol@ay/1cm}\edef\ol@vy{\pgfmathresult}%
+    \errmessage{ASSERT-FAIL: #1 = (\ol@vx,\ol@vy), mong doi (#2,#3)}%
+  \fi}
+\makeatother
+\begin{document}
+\olympsection{Độ chính xác của backend fastgeo}
+% tam giác gần thẳng hàng: A=(0,0) B=(4,h) C=(8,0): O=(4,(h^2-16)/(2h))
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);\coordinate (B) at (4,0.5);\coordinate (C) at (8,0);
+  \olympcircumcenter{O1}{A}{B}{C}\assertpt{O1}{4}{-15.75}{0.001}
+\end{tikzpicture}
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);\coordinate (B) at (4,0.05);\coordinate (C) at (8,0);
+  % nhập từ \coordinate: sai số 1,5e-5 pt bị khuếch đại ở h=0,05 cm (còn ≈ 9e-3; bản calc sai 0,30)
+  \olympcircumcenter{O2}{A}{B}{C}\assertpt{O2}{4}{-159.975}{0.02}
+\end{tikzpicture}
+% chân đường cao và trực tâm tam giác thường
+\begin{tikzpicture}
+  \coordinate (A) at (1.5,4.6);\coordinate (B) at (0,0);\coordinate (C) at (6,0);
+  \olympfoot{D}{A}{B}{C}\assertpt{D}{1.5}{0}{0.0001}
+  \olymporthocenter{H}{A}{B}{C}\assertpt{H}{1.5}{1.4673913043}{0.0001}
+  \olympcircumcenter{O}{A}{B}{C}\assertpt{O}{3}{1.5663043478}{0.0001}
+\end{tikzpicture}
+% dùng chính các điểm do fastgeo tạo (không qua \coordinate của người dùng)
+\GeoPoint{id=P,pos={0,0}}\GeoPoint{id=Q,pos={4,0.05}}\GeoPoint{id=R2,pos={8,0}}
+\begin{tikzpicture}
+  \olympcircumcenter{OO}{P}{Q}{R2}\assertpt{OO}{4}{-159.975}{0.001}
+\end{tikzpicture}
+Các khẳng định độ chính xác đã chạy.
+\end{document}

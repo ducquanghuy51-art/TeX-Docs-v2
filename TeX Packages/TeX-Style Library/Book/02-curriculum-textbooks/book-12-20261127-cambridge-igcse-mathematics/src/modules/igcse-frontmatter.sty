@@ -1,0 +1,219 @@
+%% igcse-frontmatter.sty -- CMP-03..10, RUL-UNIT, GEO-03..05, BR-01..09.
+%% Muc luc la DU LIEU TINH (ADR-20): moi ngat dong la \igcbr tuong minh, cot
+%% gan tay; khong dung \tableofcontents, khong tu ngat dong, khong can bang cot.
+%% Moi dong duoc dat tuyet doi theo baseline tinh tu mep tren trang.
+%% Gia dinh: hai cot cua mot Unit bat dau cung baseline (3B muc 8: khong mo
+%% phong do lech 0.22-0.39 cua mau). CMP-19 (Acknowledgements) o igcse-body.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{igcse-frontmatter}[2026-11-27 v0.1 IGCSE frontmatter (M4)]
+
+\RequirePackage{igcse-tokens}
+\RequirePackage{igcse-colors}
+\RequirePackage{igcse-fonts}
+\RequirePackage{igcse-geometry}
+\RequirePackage{igcse-pagestyles}
+\RequirePackage{igcse-body}
+
+\providecommand\igcTOCData{data/toc-data.tex}
+% CMP-03: tieu de mo dau phan (cai dat o igcse-body)
+\NewDocumentCommand\igcFrontTitle{sm}{%
+  \IfBooleanTF{#1}{\igcPartTitle*{#2}}{\igcPartTitle{#2}}}
+
+% ---------------- trang thai ----------------
+\newdimen\igc@tocy      % baseline hien tai (tu mep tren trang)
+\newdimen\igc@toctop    % baseline phan tu dau trang
+\newdimen\igc@unity     % baseline nhan Unit
+\newdimen\igc@unitmax   % baseline thap nhat cua cot cao nhat
+\newdimen\igc@headgap
+\newdimen\igc@toclead  % leading muc cua trang
+\newdimen\igc@chaplead % leading muc cua chuong hien hanh
+\newcount\igc@tocchap   % chuong hien hanh (quyet dinh hang 21/26)
+\newbox\igc@tocbox      % cac dong cua trang
+\newbox\igc@toctmp
+% phan tu truoc do: top|title|front|unit|colstart|chap|sec|back|backsub|exam
+\def\igc@tocprev{top}
+\def\igc@tocis#1{\ifdefstring\igc@tocprev{#1}}
+
+% ---------------- dat dong ----------------
+% \igc@tocput{x}{baseline}{noi dung} : them vao hop cua trang
+\newcommand\igc@tocput[3]{%
+  \global\setbox\igc@tocbox\hbox{%
+    \unhbox\igc@tocbox
+    \rlap{\kern\dimexpr#1-\igcDim{main.x.\igcPageSide}\relax
+      \lower\dimexpr#2-\igcDim{fm.vii.base}\relax\hbox{#3}}}}
+% mot dong chu, canh bao neu rong hon #4 (khong tu ngat)
+\newcommand\igc@tocline[4]{%
+  \setbox\igc@toctmp\hbox{#3}%
+  \ifdim\wd\igc@toctmp>\dimexpr#4+\igcDim{toc.line.slop}\relax
+    \PackageWarning{igcse-frontmatter}
+      {TOC line is \the\wd\igc@toctmp\space wide; add \string\igcbr}%
+  \fi
+  \igc@tocput{#1}{#2}{\copy\igc@toctmp}}
+
+\newcommand\igc@tocx{\igcDim{toc.x.\igcPageSide}}
+% x cua cot hien tai
+\newif\ifigc@secondcol
+\newcommand\igc@colx{%
+  \dimexpr\igc@tocx\ifigc@secondcol+\igcDim{toc.col.pitch}\fi\relax}
+
+% tach tieu de tai \igcbr: goi #2 cho dong dau, #3 cho dong tiep
+\long\def\igc@tocsplit#1#2#3{%
+  \def\igc@firstdo{#2}\def\igc@nextdo{#3}%
+  \igc@splitfirst#1\igcbr\igc@end\igcbr}
+\long\def\igc@splitfirst#1\igcbr{%
+  \igc@firstdo{#1}\igc@splitnext}
+\long\def\igc@splitnext#1\igcbr{%
+  \ifx\igc@end#1\expandafter\@gobble\else\expandafter\@firstofone\fi
+  {\igc@nextdo{#1}\igc@splitnext}}
+\def\igc@end{\igc@end}
+
+% ---------------- dau trang ----------------
+% \begin{igctocpage}[lead] ... \end{igctocpage} : mot trang muc luc
+\newenvironment{igctocpage}[1][\igcDim{toc.lead.iv}]
+  {\par\global\setbox\igc@tocbox\hbox{}%
+   \igc@toclead=\dimexpr#1\relax
+   \global\igc@chaplead=\igc@toclead
+   \global\def\igc@tocprev{top}%
+   \igc@toctop=\dimexpr\igcDim{toc.top.\igcPageSide}\relax}
+  {\par\begingroup\parskip=\z@\noindent
+   \hbox{\smash{\box\igc@tocbox}}\par\endgroup}
+
+% CMP-03: "Contents", baseline 120.49
+\newcommand\igcTOCTitle[1]{%
+  \global\igc@tocy=\dimexpr\igcDim{toc.title.base}\relax
+  \igc@tocput{\igc@tocx}{\igc@tocy}{\color{COL01}\igcTypTTL #1}%
+  \gdef\igc@tocprev{title}}
+
+% CMP-04: Introduction, Acknowledgements
+\newcommand\igcTOCFront[1]{%
+  \igc@tocis{title}
+    {\global\advance\igc@tocy\dimexpr\igcDim{toc.gap.contents.intro}\relax}
+    {\global\advance\igc@tocy\dimexpr\igcDim{toc.gap.intro.ack}\relax}%
+  \igc@tocput{\igc@tocx}{\igc@tocy}{\color{COL01}\igcTypFRONT #1}%
+  \gdef\igc@tocprev{front}}
+
+% ---------------- CMP-05, CMP-08: khoi Unit ----------------
+\newcommand\igc@unitcolour[1]{%
+  \ifnum#1>6
+    \PackageWarning{igcse-frontmatter}
+      {Unit #1: the design has 6 units (BR-03); using COL01}%
+    \def\igc@ucol{COL01}%
+  \else
+    \edef\igc@ucol{\igcUnitColor{#1}}%
+  \fi}
+\newcommand\igc@unitlabel[1]{%
+  \igc@tocis{top}{\global\igc@tocy=\igc@toctop}{%
+    \igc@tocis{front}
+      {\global\advance\igc@tocy\dimexpr\igcDim{toc.gap.ack.unit}\relax}
+      {\global\advance\igc@tocy\dimexpr\igcDim{toc.gap.unit}\relax}}%
+  \igc@unitcolour{#1}%
+  \global\igc@unity=\igc@tocy
+  \setbox\igc@toctmp\hbox{\color{\igc@ucol}\igcTypUNIT Unit #1}%
+  \@tempdima=\dimexpr\igc@tocx+\wd\igc@toctmp
+    +\igcDim{rul.unit.x.gap}\relax
+  \igc@tocput{\igc@tocx}{\igc@unity}{\copy\igc@toctmp}%
+  % RUL-UNIT: tam net = baseline - 1.0, den le phai khoi
+  \igc@tocput{\@tempdima}
+    {\dimexpr\igc@unity-\igcDim{rul.unit.drop}+\igcRulUNIT/2\relax}
+    {\color{\igc@ucol}\vrule
+      \@width\dimexpr\igcDim{toc.x1.\igcPageSide}-\@tempdima\relax
+      \@height\igcRulUNIT\@depth\z@}}
+
+% \igcUnitBlock[headgap]{n}{cot trai \igcColumnBreak cot phai}
+\NewDocumentCommand\igcUnitBlock{O{\igcDim{toc.gap.unit.chapter}}m+m}{%
+  \igc@unitlabel{#2}%
+  \igc@headgap=\dimexpr#1\relax
+  \global\igc@unitmax=\igc@unity
+  \igc@secondcolfalse
+  \gdef\igc@tocprev{colstart}%
+  #3%
+  \igc@endcolumn
+  \global\igc@tocy=\igc@unitmax
+  \gdef\igc@tocprev{unit}}
+\newcommand\igc@endcolumn{%
+  \ifdim\igc@tocy>\igc@unitmax \global\igc@unitmax=\igc@tocy \fi}
+\newcommand\igcColumnBreak{%
+  \igc@endcolumn\global\igc@secondcoltrue\gdef\igc@tocprev{colstart}}
+
+% ---------------- CMP-06: dong dau chuong ----------------
+% leading dong chuong luon 11 (ca trang iv). Tuy chon, vi muc luc dan tay:
+%   gap=<kt>  : khoang truoc chuong nay thay cho 16.67
+%   lead=<kt> : leading cac muc cua chuong nay thay cho leading cua trang
+\pgfqkeys{/igc/toc}{
+  gap/.code={\def\igc@chapgap{#1}},
+  lead/.code={\global\igc@chaplead=\dimexpr#1\relax}}
+\NewDocumentCommand\igcChapLine{O{}mm}{%
+  \global\igc@tocchap=#2\relax
+  \def\igc@chapgap{\igcDim{toc.gap.chapter}}%
+  \global\igc@chaplead=\igc@toclead
+  \pgfqkeys{/igc/toc}{#1}%
+  \igc@tocis{colstart}
+    {\global\igc@tocy=\dimexpr\igc@unity+\igc@headgap\relax}
+    {\global\advance\igc@tocy\dimexpr\igc@chapgap\relax}%
+  \edef\igc@ccol{\igcChapterColor{#2}}%
+  \igc@tocsplit{#3}
+    {\igc@chapfirst{#2}}{\igc@chapnext}%
+  \gdef\igc@tocprev{chap}}
+\newcommand\igc@chaptext[1]{\color{\igc@ccol}\igcTypCHAP#1}
+\newcommand\igc@chapfirst[2]{%
+  \igc@tocline{\igc@colx}{\igc@tocy}
+    {\igc@chaptext{Chapter #1:\ \ #2}}{\igcDim{toc.col.w}}}
+\newcommand\igc@chapnext[1]{%
+  \global\advance\igc@tocy\dimexpr\igcDim{typ.CHAP.lead}\relax
+  \igc@tocline{\igc@colx}{\igc@tocy}
+    {\igc@chaptext{#1}}{\igcDim{toc.col.w}}}
+
+% ---------------- CMP-07: dong muc, hang 21.0 / 26.0 (GEO-04) -------------
+\newcommand\igc@hang{%
+  \igcDim{toc.hang.\ifnum\igc@tocchap<10 1\else 10\fi}}
+% cot phai co the bat dau bang mot muc (chuong bi tach cot, CMP-08)
+\newcommand\igcSecLine[2]{%
+  \igc@tocis{colstart}
+    {\global\igc@tocy=\dimexpr\igc@unity+\igc@headgap\relax}
+    {\global\advance\igc@tocy\igc@chaplead}%
+  \igc@tocsplit{#2}
+    {\igc@secfirst{#1}}{\igc@secnext}%
+  \gdef\igc@tocprev{sec}}
+\newcommand\igc@secbody[1]{%
+  \igc@tocline{\dimexpr\igc@colx+\igc@hang\relax}{\igc@tocy}
+    {\color{COL01}\igcTypSEC#1}
+    {\dimexpr\igcDim{toc.col.w}-\igc@hang\relax}}
+\newcommand\igc@secfirst[2]{%
+  \igc@tocput{\igc@colx}{\igc@tocy}{\color{COL01}\igcTypSEC #1}%
+  \igc@secbody{#2}}
+\newcommand\igc@secnext[1]{%
+  \global\advance\igc@tocy\igc@chaplead
+  \igc@secbody{#1}}
+
+% so mu trong tieu de (TYP-SUP): \textit{x}\igcSup{2}
+\newcommand\igcSup[1]{%
+  \raisebox{\igcDim{typ.SUP.raise}}[0bp][0bp]{\igcTypSUP#1}}
+
+% ---------------- CMP-09: dong "Examination practice" cuoi trang iii -------
+\newcommand\igcTOCExam[1]{%
+  \global\advance\igc@tocy\dimexpr\igcDim{toc.gap.exam}\relax
+  \igc@tocput{\igc@tocx}{\igc@tocy}{\color{COL01}\igcTypSEC #1}%
+  \gdef\igc@tocprev{exam}}
+
+% ---------------- CMP-10: danh sach backmatter (trang v) ----------------
+\newcommand\igcTOCBack[1]{%
+  \igc@tocis{top}{\global\igc@tocy=\igc@toctop}
+    {\global\advance\igc@tocy\dimexpr\igcDim{toc.gap.bm}\relax}%
+  \igc@tocput{\igc@tocx}{\igc@tocy}{\color{COL01}\igcTypBM #1}%
+  \gdef\igc@tocprev{back}}
+\newcommand\igcTOCBackSub[1]{%
+  \global\advance\igc@tocy\dimexpr\igcDim{toc.gap.bm.sub}\relax
+  \igc@tocput{\dimexpr\igc@tocx+\igcDim{toc.hang.sub}\relax}{\igc@tocy}
+    {\color{COL01}\igcTypBMSUB #1}%
+  \gdef\igc@tocprev{backsub}}
+% phan Medium nam giua dong Bold ("4-6")
+\newcommand\igcTOCMedium[1]{{\igcTypBMSUB#1}}
+
+% ---------------- dung ca muc luc tu file du lieu ----------------
+\newcommand\igcTOC{%
+  \igcSetPageContext{front}%
+  \igcFooterLabel{Contents}\igcRunningHead{}%
+  \input{\igcTOCData}%
+  \clearpage}
+
+\endinput

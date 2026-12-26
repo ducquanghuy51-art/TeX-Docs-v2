@@ -1,0 +1,115 @@
+% ibp-pagestyle.sty -- CMP-11 (header chay), CMP-12 (rule), CMP-13 (folio)
+% Khong dung footer (GR-19). Khong can fancyhdr: header la mot hop dat tuyet doi.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-pagestyle}[2026-11-28 v0.1 IB Physics: running heads]
+\RequirePackage{ibp-core}
+\RequirePackage{ibp-colors}
+\RequirePackage{ibp-geometry}
+\RequirePackage{ibp-fonts}
+
+% ---- hang so do tren anh goc (px) ----
+% Rule GEO-01: y 137.3 -> 142.5, baseline header y 130.
+\newcommand*\ib@ruletoppx{137.3}
+\newcommand*\ib@ruleheightpx{5.2}
+% Folio neo mep ngoai: khoang tu mep giay den mep ngoai HOP folio.
+% Hieu chuan theo muc: verso muc o 107-109 px, recto muc het o 1458-1461 px.
+\newcommand*\ib@folioversopx{107}      % mep trai hop, tinh tu mep trai giay
+\newcommand*\ib@foliorectopx{108}      % mep phai hop, tinh tu mep phai giay
+% L0 theo px (khop ibInner / ibOuter)
+\newcommand*\ib@Lzerorectopx{132.0}
+\newcommand*\ib@Lzeroversopx{165.1}
+\newcommand*\ib@blockpx{1271.1}
+
+% ---- rule: ve tu baseline, khong chiem chieu cao ----
+\newcommand\ib@headrule{%
+  \rlap{\color{ibRuleColor}%
+    \vrule width\ibBlockW
+      height -\ibpx{\fpeval{\ib@ruletoppx-130}}
+      depth \ibpx{\fpeval{\ib@ruletoppx+\ib@ruleheightpx-130}}}}
+
+% +20 phan nghin em: bu chenh be rong cua font thay the (so "550" hep 3 px)
+\newcommand\ib@foliofont{\ibType{HDR-FOLIO}\ibtrack{20}\color{ibRuleColor}}
+\newcommand\ib@titlefont{\ibType{HDR}}
+
+% Folio verso: mep trai tai ib@folioversopx, no vao trong.
+\newcommand\ib@foliover{%
+  \llap{\rlap{\ib@foliofont\thepage}%
+    \hskip\ibpx{\fpeval{\ib@Lzeroversopx-\ib@folioversopx}}}}
+% Folio recto: mep phai tai (1569 - ib@foliorectopx), no vao trong.
+\newcommand\ib@foliorec{%
+  \rlap{\hskip\ibpx{\fpeval{1569-\ib@foliorectopx-\ib@Lzerorectopx-\ib@blockpx}}%
+    \llap{\ib@foliofont\thepage}}}
+
+% #1 = chu chay (co the rong)
+\newcommand\ib@headverso[1]{%
+  \hb@xt@\textwidth{%
+    \hskip\ibHeadShift
+    \ib@foliover
+    \ib@headrule
+    \rlap{\ib@titlefont #1}%
+    \hss}}
+\newcommand\ib@headrecto[1]{%
+  \hb@xt@\textwidth{%
+    \hskip\ibHeadShift
+    \ib@headrule
+    \hb@xt@\ibBlockW{\hss{\ib@titlefont #1}}%
+    \ib@foliorec
+    \hss}}
+
+% ---- pagestyle ----
+% ibmain: verso = \leftmark (cap tren), recto = \rightmark (cap hien hanh), GR-25
+\newcommand\ps@ibmain{%
+  \let\@oddfoot\@empty \let\@evenfoot\@empty
+  \def\@evenhead{\ib@headverso{\leftmark}}%
+  \def\@oddhead{\ib@headrecto{\rightmark}}%
+  \let\chaptermark\ib@chaptermark
+  \let\sectionmark\ib@sectionmark}
+% ibfm: verso chi co folio (ngoai le cua frontmatter)
+\newcommand\ps@ibfm{%
+  \ps@ibmain
+  \def\@evenhead{\ib@headverso{}}}
+% ibfmdouble: tai tao loi trang v cua ban goc (R-08): hai bo tren mot trang recto
+\newcommand\ps@ibfmdouble{%
+  \ps@ibfm
+  \def\@oddhead{\ib@headdouble{\rightmark}}}
+% bo trai cua ban goc: folio tai muc x=74, chu bat dau x=133
+\newcommand\ib@headdouble[1]{%
+  \hb@xt@\textwidth{%
+    \hskip\ibHeadShift
+    \llap{\rlap{\ib@foliofont\thepage}\hskip\ibpx{\fpeval{\ib@Lzerorectopx-73}}}%
+    \ib@headrule
+    \rlap{\ib@titlefont #1}%
+    \hbox to0pt{\hb@xt@\ibBlockW{\hss{\ib@titlefont #1}}\hss}%
+    \hskip\ibBlockW \ib@foliorec
+    \hss}}
+
+% ---- mark ----
+% Khe giua so va ten: do ~12 px muc tren ban goc.
+\newcommand\ib@marksep{\hskip\ibpx{8}\relax}
+% So "1" cua font goc co dem trai rong hon font thay the ~4 px (muc o x=170
+% so voi L0=165). Chi bu khi so chuong BAT DAU bang 1 (1, 10..16).
+% Robust: \markboth khai trien doi so, phai bao ve \edef ben trong.
+\DeclareRobustCommand\ib@chnum[1]{%
+  \begingroup\edef\ib@num{#1}%
+  \expandafter\ib@leadone\ib@num\@nil\endgroup}
+\def\ib@leadone#1#2\@nil{\ifx1#1\hskip\ibpx{4}\relax\fi#1#2}
+\newcommand\ib@chaptermark[1]{\markboth{\ib@chnum{\thechapter}\ib@marksep #1}{}}
+\newcommand\ib@sectionmark[1]{\markright{\thesection\ib@marksep #1}}
+
+% ---- giao dien theo ngu canh ----
+% Goi SAU \clearpage: mau duoc doc luc xuat trang.
+\newcommand\ibFrontMatterHeads[1]{%
+  \ibSetNeutralColors\pagestyle{ibfm}\markboth{}{#1}}
+% #1 = chu verso, #2 = chu recto
+\newcommand\ibBackMatterHeads[2]{%
+  \ibSetNeutralColors\pagestyle{ibmain}\markboth{#1}{#2}}
+% #1 = so chuong, #2 = ten chuong (Giai doan 8 se goi tu \ibchapter)
+\newcommand\ibChapterHeads[2]{%
+  \ibSetChapterColors{#1}\pagestyle{ibmain}%
+  \markboth{\ib@chnum{#1}\ib@marksep #2}{}}
+\newcommand\ibSectionHead[2]{\markright{#1\ib@marksep #2}}
+% phan thi: chi doi chu recto, verso giu ten chuong
+\newcommand\ibExamHead{\markright{Examination questions}}
+% trang v cua ban goc; chi co tac dung khi bat compat-source
+\newcommand\ibCompatDoubledHead{\IfIbCompatTF{\thispagestyle{ibfmdouble}}{}}
+\endinput

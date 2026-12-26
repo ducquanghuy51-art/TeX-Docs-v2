@@ -1,0 +1,191 @@
+%% calcet-unified-api.sty -- Unified Book* API adapter for calcet (book-09)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-unified-api}[2026/12/01 v1.0 Unified API adapter for calcet]
+
+\ExplSyntaxOn
+\int_new:N \g__book_chap_int
+\int_new:N \g__book_sec_int
+\tl_new:N \g__book_title_tl
+\tl_new:N \g__book_subtitle_tl
+\tl_new:N \g__book_author_tl
+\tl_new:N \g__book_year_tl
+
+\keys_define:nn { book/setup }
+  {
+    title    .tl_gset:N = \g__book_title_tl ,
+    subtitle .tl_gset:N = \g__book_subtitle_tl ,
+    author   .tl_gset:N = \g__book_author_tl ,
+    year     .tl_gset:N = \g__book_year_tl ,
+    theme    .code:n    = { } ,
+  }
+
+\NewDocumentCommand \BookSetup { m }
+  { \keys_set:nn { book/setup } {#1} }
+
+\tl_new:N \l__book_tp_sub_tl
+\tl_new:N \l__book_tp_auth_tl
+\tl_new:N \l__book_tp_year_tl
+\keys_define:nn { book/titlepage }
+  {
+    subtitle .tl_set:N = \l__book_tp_sub_tl ,
+    author   .tl_set:N = \l__book_tp_auth_tl ,
+    year     .tl_set:N = \l__book_tp_year_tl ,
+  }
+
+\NewDocumentCommand \BookTitlePage { O{} m }
+  {
+    \tl_set_eq:NN \l__book_tp_sub_tl \g__book_subtitle_tl
+    \tl_set_eq:NN \l__book_tp_auth_tl \g__book_author_tl
+    \tl_set_eq:NN \l__book_tp_year_tl \g__book_year_tl
+    \keys_set:nn { book/titlepage } {#1}
+    \frontmatter
+    \begin{center}
+      \vspace*{2cm}
+      {\Huge\bfseries #2\par}
+      \tl_if_empty:NF \l__book_tp_sub_tl { \vspace{0.5cm}{\Large\l__book_tp_sub_tl\par} }
+      \tl_if_empty:NF \l__book_tp_auth_tl { \vspace{1cm}{\large\l__book_tp_auth_tl\par} }
+      \tl_if_empty:NF \l__book_tp_year_tl { \vspace{0.3cm}{\normalsize\l__book_tp_year_tl\par} }
+    \end{center}
+    \clearpage
+    \tableofcontents
+    \mainmatter
+  }
+
+\tl_new:N \l__book_ch_num_tl
+\tl_new:N \l__book_ch_short_tl
+\tl_new:N \l__book_ch_intro_tl
+\tl_new:N \l__book_ch_sum_tl
+\tl_new:N \l__book_ch_img_tl
+\keys_define:nn { book/chapter }
+  {
+    number  .tl_set:N = \l__book_ch_num_tl ,
+    short   .tl_set:N = \l__book_ch_short_tl ,
+    intro   .tl_set:N = \l__book_ch_intro_tl ,
+    summary .tl_set:N = \l__book_ch_sum_tl ,
+    image   .tl_set:N = \l__book_ch_img_tl ,
+  }
+
+\NewDocumentCommand \BookChapter { O{} m }
+  {
+    \int_gincr:N \g__book_chap_int
+    \int_gzero:N \g__book_sec_int
+    \tl_clear:N \l__book_ch_intro_tl
+    \tl_clear:N \l__book_ch_sum_tl
+    \keys_set:nn { book/chapter } {#1}
+    \tl_if_empty:NF \l__book_ch_intro_tl { \chapternote { \l__book_ch_intro_tl } }
+    \tl_if_empty:NF \l__book_ch_sum_tl { \chaptersummary { \l__book_ch_sum_tl } }
+    \chapter {#2}
+  }
+
+\tl_new:N \l__book_sec_num_tl
+\tl_new:N \l__book_sec_short_tl
+\tl_new:N \l__book_sec_intro_tl
+\keys_define:nn { book/section }
+  {
+    number .tl_set:N = \l__book_sec_num_tl ,
+    short  .tl_set:N = \l__book_sec_short_tl ,
+    intro  .tl_set:N = \l__book_sec_intro_tl ,
+  }
+
+\NewDocumentCommand \BookSection { O{} m }
+  {
+    \int_gincr:N \g__book_sec_int
+    \tl_clear:N \l__book_sec_intro_tl
+    \keys_set:nn { book/section } {#1}
+    \section {#2}
+    \tl_if_empty:NF \l__book_sec_intro_tl { \sectionintro { \l__book_sec_intro_tl } }
+  }
+
+\NewDocumentCommand \BookItem { m } { \item #1 }
+
+\keys_define:nn { book/objectives } { title .tl_set:N = \l__book_obj_title_tl }
+\NewDocumentEnvironment { BookObjectives } { O{} }
+  {
+    \tl_set:Nn \l__book_obj_title_tl { Mục~tiêu~bài~học }
+    \keys_set:nn { book/objectives } {#1}
+    \par\medskip\noindent\textbf{\l__book_obj_title_tl}\begin{itemize}
+  }
+  { \end{itemize}\medskip }
+
+\tl_new:N \l__book_con_title_tl
+\tl_new:N \l__book_con_kind_tl
+\keys_define:nn { book/concept }
+  {
+    title .tl_set:N = \l__book_con_title_tl ,
+    kind  .tl_set:N = \l__book_con_kind_tl ,
+  }
+\NewDocumentEnvironment { BookConcept } { O{} +b }
+  {
+    \tl_set:Nn \l__book_con_title_tl { Kiến~thức~trọng~tâm }
+    \tl_set:Nn \l__book_con_kind_tl { theorem }
+    \keys_set:nn { book/concept } {#1}
+    \str_if_eq:VnTF \l__book_con_kind_tl { definition }
+      { \begin{definition}[ \l__book_con_title_tl ] #2 \end{definition} }
+      { \begin{theorem}[title={ \l__book_con_title_tl }, accent=blue] #2 \end{theorem} }
+  }
+  { }
+
+\tl_new:N \l__book_ex_title_tl
+\keys_define:nn { book/example } { title .tl_set:N = \l__book_ex_title_tl }
+\NewDocumentEnvironment { BookExample } { O{} }
+  {
+    \tl_clear:N \l__book_ex_title_tl
+    \keys_set:nn { book/example } {#1}
+    \begin{example}
+    \tl_if_empty:NF \l__book_ex_title_tl { \textbf{\l__book_ex_title_tl}\par\smallskip }
+  }
+  { \end{example} }
+
+\keys_define:nn { book/solution } { title .tl_set:N = \l__book_sol_title_tl }
+\NewDocumentEnvironment { BookSolution } { O{} }
+  { \keys_set:nn { book/solution } {#1} \solution~ }
+  { \par }
+
+\tl_new:N \l__book_exer_title_tl
+\tl_new:N \l__book_exer_lead_tl
+\keys_define:nn { book/exercise }
+  {
+    title .tl_set:N = \l__book_exer_title_tl ,
+    lead  .tl_set:N = \l__book_exer_lead_tl ,
+  }
+\NewDocumentCommand \BookQuestion { +m } { \exercise #1 }
+\NewDocumentEnvironment { BookExercise } { O{} }
+  {
+    \tl_clear:N \l__book_exer_title_tl
+    \tl_clear:N \l__book_exer_lead_tl
+    \keys_set:nn { book/exercise } {#1}
+    \begin{exerciseset}
+    \tl_if_empty:NF \l__book_exer_lead_tl { \exgroup{}{\l__book_exer_lead_tl} }
+  }
+  { \end{exerciseset} }
+
+\tl_new:N \l__book_note_title_tl
+\tl_new:N \l__book_note_kind_tl
+\keys_define:nn { book/note }
+  {
+    title .tl_set:N = \l__book_note_title_tl ,
+    kind  .tl_set:N = \l__book_note_kind_tl ,
+  }
+\NewDocumentCommand \BookNote { O{} +m }
+  {
+    \tl_clear:N \l__book_note_title_tl
+    \keys_set:nn { book/note } {#1}
+    \tl_if_empty:NTF \l__book_note_title_tl
+      { \marginbox {#2} }
+      { \marginbox { \textbf{\l__book_note_title_tl}\textbf{:}~#2 } }
+  }
+
+\tl_new:N \l__book_sum_title_tl
+\keys_define:nn { book/summary } { title .tl_set:N = \l__book_sum_title_tl }
+\NewDocumentEnvironment { BookSummary } { O{} }
+  {
+    \tl_set:Nn \l__book_sum_title_tl { Tóm~tắt~chương }
+    \keys_set:nn { book/summary } {#1}
+    \begin{chapterreview}
+    \noindent\textbf{\l__book_sum_title_tl}\par\smallskip
+  }
+  { \end{chapterreview} }
+
+\NewDocumentCommand \BookPrintSolutions { } { \relax }
+\ExplSyntaxOff
+\endinput

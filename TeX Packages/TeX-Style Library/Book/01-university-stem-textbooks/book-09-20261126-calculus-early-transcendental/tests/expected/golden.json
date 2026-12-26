@@ -1,0 +1,151 @@
+{
+  "tolerance": 0.2,
+  "G-01": {
+    "header": 42.9,
+    "first": 67.0,
+    "opener_folio": 709.8
+  },
+  "G-02": {
+    "recto": [
+      206.7,
+      565.4
+    ],
+    "verso": [
+      190.6,
+      549.3
+    ]
+  },
+  "G-03": {
+    "number": 78.0,
+    "name": 126.9,
+    "section": 436.5,
+    "intro": 460.4
+  },
+  "G-04": {
+    "title": 128.8,
+    "body": 179.0,
+    "block": [
+      206.7,
+      278.4,
+      -10.7,
+      96.9
+    ]
+  },
+  "G-05": {
+    "square_x": [
+      63.3,
+      87.2
+    ],
+    "square_top": 422.5,
+    "rule_dy": 5.5
+  },
+  "G-06": {
+    "baselines": [
+      128.8,
+      242.4,
+      257.3,
+      271.2,
+      351.4
+    ],
+    "pages": 5
+  },
+  "G-07": {
+    "before": 19.3,
+    "after": 19.4,
+    "pitch": 17.9
+  },
+  "G-07-short": {
+    "range": [
+      7.0,
+      7.4
+    ]
+  },
+  "G-08": {
+    "x": [
+      190.6,
+      549.3
+    ],
+    "height": 33.6,
+    "number_dx": 7.0
+  },
+  "G-09": {
+    "wrap_x": 89.0,
+    "line7_x": 53.1,
+    "frame_x": [
+      35.2,
+      85.2
+    ]
+  },
+  "G-10": {
+    "height": 188.4,
+    "lines": 16,
+    "tol": 0.4
+  },
+  "G-11": {
+    "num1_x": 51.8,
+    "col2_x": 310.1
+  },
+  "G-12": {
+    "head": 69.0
+  },
+  "G-13": {
+    "x": [
+      -16.6,
+      631.4
+    ],
+    "top": 79.9
+  },
+  "compile": {
+    "known_failures": []
+  },
+  "hardcode_max": 0,
+  "masks_max": {
+    "calcet-toc.sty:hfuzz": 1
+  },
+  "box_warnings": {
+    "t2-grid": {
+      "max": 4,
+      "why": "Underfull vbox on text pages: \flushbottom with only rigid glue (M2). Hidden by \u000bbadness=10000 until BUG-28; recorded, not fixed in batch 2"
+    },
+    "t2-oneside": {
+      "max": 3,
+      "why": "Underfull vbox on text pages: \flushbottom with only rigid glue (M2). Hidden by \u000bbadness=10000 until BUG-28; recorded, not fixed in batch 2"
+    },
+    "t2-pagestyles": {
+      "max": 8,
+      "why": "Underfull vbox on text pages: \flushbottom with only rigid glue (M2). Hidden by \u000bbadness=10000 until BUG-28; recorded, not fixed in batch 2"
+    },
+    "t3-hierarchy": {
+      "max": 3,
+      "why": "Underfull vbox on text pages: \flushbottom with only rigid glue (M2). Hidden by \u000bbadness=10000 until BUG-28; recorded, not fixed in batch 2. Batch 3: one more page is affected because the two-line section title now takes its real height (BUG-06)"
+    },
+    "t3-opener": {
+      "max": 1,
+      "why": "Underfull vbox on text pages: \flushbottom with only rigid glue (M2). Hidden by \u000bbadness=10000 until BUG-28; recorded, not fixed in batch 2"
+    },
+    "t5-boxes": {
+      "max": 1,
+      "why": "Underfull vbox on text pages: \flushbottom with only rigid glue (M2). Hidden by \u000bbadness=10000 until BUG-28; recorded, not fixed in batch 2"
+    },
+    "t5-counters": {
+      "max": 2,
+      "why": "Underfull vbox on text pages: \flushbottom with only rigid glue (M2). Hidden by \u000bbadness=10000 until BUG-28; recorded, not fixed in batch 2"
+    },
+    "t5-hard": {
+      "max": 2,
+      "why": "Underfull vbox on text pages: \flushbottom with only rigid glue (M2). Hidden by \u000bbadness=10000 until BUG-28; recorded, not fixed in batch 2"
+    },
+    "t6-floats": {
+      "max": 1,
+      "why": "Underfull vbox on text pages: \flushbottom with only rigid glue (M2). Hidden by \u000bbadness=10000 until BUG-28; recorded, not fixed in batch 2"
+    },
+    "t6-math": {
+      "max": 1,
+      "why": "Underfull vbox on text pages: \flushbottom with only rigid glue (M2). Hidden by \u000bbadness=10000 until BUG-28; recorded, not fixed in batch 2"
+    },
+    "h3_subsection_page_bottom": {
+      "max": 1,
+      "why": "Underfull vbox on text pages: \flushbottom with only rigid glue (M2). Hidden by \u000bbadness=10000 until BUG-28; recorded, not fixed in batch 2"
+    }
+  }
+}

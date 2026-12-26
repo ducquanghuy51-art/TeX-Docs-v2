@@ -1,0 +1,12 @@
+%% igcse-counters.sty -- BR-22 (khung; dung o M6).
+%% exercise = chapter.N tuan tu; workedexample chi reset theo chuong, khong
+%% theo muc. Cau hoi reset theo exercise (M6).
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{igcse-counters}[2026-11-27 v0.1 IGCSE counters (M3)]
+
+\newcounter{igcExercise}[chapter]
+\newcounter{igcWE}[chapter]
+\renewcommand\theigcExercise{\thechapter.\arabic{igcExercise}}
+\renewcommand\theigcWE{\arabic{igcWE}}
+
+\endinput

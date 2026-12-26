@@ -1,0 +1,6 @@
+%% BUG-22: cleveref names
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\begin{definition}\label{d}A.\end{definition}\begin{theorem}\label{t}B.\end{theorem}\begin{example}\label{e}C.\end{example}X: \cref{d}; \cref{t}; \cref{e}.
+\end{document}

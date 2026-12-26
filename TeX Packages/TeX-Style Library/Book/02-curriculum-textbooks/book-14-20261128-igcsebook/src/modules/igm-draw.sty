@@ -1,0 +1,293 @@
+%% igm-draw.sty -- drawing primitives: dotted lines, chamfered shapes, shadows, gradient.
+%% All commands are used INSIDE a pgfpicture or tikzpicture.
+%% Coordinates are dimension expressions measured from the picture origin, x to the right,
+%% y DOWNWARDS (the convention of the specification). No page measurements live here.
+\ProvidesExplPackage{igm-draw}{2026-11-28}{0.1-m1b}{Drawing primitives}
+\RequirePackage{igm-tokens}
+\RequirePackage{tikz}
+
+\msg_new:nnn { igm-draw } { shadow-unmeasured }
+  { Shadow~preset~'#1'~has~no~measured~geometry~(SHD-04,~WL-31). }
+\msg_new:nnn { igm-draw } { shadow-unknown } { Unknown~shadow~preset~'#1'. }
+
+%% ================================================================ coordinates
+\cs_new:Npn \__igm_bp:n #1 { \dim_to_decimal_in_bp:n { \dim_eval:n {#1} } }
+%% #1 #2 are plain numbers in bp (y downwards)
+\cs_new_protected:Npn \__igm_moveto:nn #1#2 { \pgfpathmoveto { \pgfpoint { #1 bp } { \fp_eval:n { - (#2) } bp } } }
+\cs_new_protected:Npn \__igm_lineto:nn #1#2 { \pgfpathlineto { \pgfpoint { #1 bp } { \fp_eval:n { - (#2) } bp } } }
+
+%% ================================================================ dotted line (GR-10)
+%% N = round_half_up(S / 2w), p = S / N, N + 1 dots of diameter w.
+%% l3fp round() rounds ties to even (104.5 -> 104), so floor(x + 0.5) is required.
+%% Every dot is an explicit zero-length segment with a round cap: no dash drift.
+\int_new:N  \g_igm_dot_n_int
+\fp_new:N   \g_igm_dot_pitch_fp
+\fp_new:N   \l__igm_xa_fp   \fp_new:N \l__igm_ya_fp
+\fp_new:N   \l__igm_xb_fp   \fp_new:N \l__igm_yb_fp
+\fp_new:N   \l__igm_s_fp    \fp_new:N \l__igm_w_fp
+
+%% \IgmDotLine{x1}{y1}{x2}{y2}{width}{colour}
+\NewDocumentCommand \IgmDotLine { m m m m m m }
+  {
+    \fp_set:Nn \l__igm_xa_fp { \__igm_bp:n {#1} }
+    \fp_set:Nn \l__igm_ya_fp { \__igm_bp:n {#2} }
+    \fp_set:Nn \l__igm_xb_fp { \__igm_bp:n {#3} }
+    \fp_set:Nn \l__igm_yb_fp { \__igm_bp:n {#4} }
+    \fp_set:Nn \l__igm_w_fp  { \__igm_bp:n {#5} }
+    \fp_set:Nn \l__igm_s_fp
+      { sqrt( (\l__igm_xb_fp - \l__igm_xa_fp)^2 + (\l__igm_yb_fp - \l__igm_ya_fp)^2 ) }
+    \int_gset:Nn \g_igm_dot_n_int
+      { \int_max:nn { 1 } { \fp_eval:n { floor( \l__igm_s_fp / (2 * \l__igm_w_fp) + 0.501 ) } } }  %% 0.001: sp rounding must not break a tie
+    \fp_gset:Nn \g_igm_dot_pitch_fp { \l__igm_s_fp / \g_igm_dot_n_int }
+    \pgfscope
+      \pgfsetstrokecolor {#6}
+      \pgfsetlinewidth { \dim_eval:n {#5} }
+      \pgfsetroundcap
+      \pgfsetdash { } { \c_zero_dim }
+      \int_step_inline:nnn { 0 } { \g_igm_dot_n_int } { \__igm_dot:n {##1} }
+      \pgfusepath { stroke }
+    \endpgfscope
+  }
+\cs_new_protected:Npn \__igm_dot:n #1
+  {
+    \tl_set:Nx \l_tmpa_tl
+      { \fp_eval:n { round( \l__igm_xa_fp + (\l__igm_xb_fp - \l__igm_xa_fp) * #1 / \g_igm_dot_n_int , 4 ) } }
+    \tl_set:Nx \l_tmpb_tl
+      { \fp_eval:n { round( \l__igm_ya_fp + (\l__igm_yb_fp - \l__igm_ya_fp) * #1 / \g_igm_dot_n_int , 4 ) } }
+    \exp_args:NVV \__igm_moveto:nn \l_tmpa_tl \l_tmpb_tl
+    \exp_args:NVV \__igm_lineto:nn \l_tmpa_tl \l_tmpb_tl
+  }
+\cs_new:Npn \IgmDotCount { \int_eval:n { \g_igm_dot_n_int + 1 } }
+\cs_new:Npn \IgmDotPitch { \fp_eval:n { round( \g_igm_dot_pitch_fp , 3 ) } }
+
+%% ================================================================ chamfered shape
+%% keys: x0 y0 x1 y1, corner = br|bl|tr|tl, cx cy, open = none|top|bottom,
+%%       fill = colour, draw = colour, line = width
+\tl_new:N \l__igm_left_tl \tl_new:N \l__igm_top_tl \tl_new:N \l__igm_right_tl \tl_new:N \l__igm_bottom_tl
+\tl_new:N \l__igm_cx_tl \tl_new:N \l__igm_cy_tl \tl_new:N \l__igm_line_tl
+\tl_new:N \l__igm_fill_tl \tl_new:N \l__igm_draw_tl
+\str_new:N \l__igm_corner_str \str_new:N \l__igm_open_str
+\keys_define:nn { igm/shape }
+  {
+    x0 .tl_set:N = \l__igm_left_tl , y0 .tl_set:N = \l__igm_top_tl ,
+    x1 .tl_set:N = \l__igm_right_tl , y1 .tl_set:N = \l__igm_bottom_tl ,
+    cx .tl_set:N = \l__igm_cx_tl , cy .tl_set:N = \l__igm_cy_tl ,
+    corner .str_set:N = \l__igm_corner_str ,
+    open .str_set:N = \l__igm_open_str ,
+    fill .tl_set:N = \l__igm_fill_tl , draw .tl_set:N = \l__igm_draw_tl ,
+    line .tl_set:N = \l__igm_line_tl ,
+  }
+\cs_new_protected:Npn \__igm_shape_read:n #1
+  {
+    \tl_set:Nn \l__igm_cx_tl { \c_zero_dim } \tl_set:Nn \l__igm_cy_tl { \c_zero_dim }
+    \str_set:Nn \l__igm_corner_str { br } \str_set:Nn \l__igm_open_str { none }
+    \tl_clear:N \l__igm_fill_tl \tl_clear:N \l__igm_draw_tl \tl_clear:N \l__igm_line_tl
+    \keys_set:nn { igm/shape } {#1}
+    \fp_set:Nn \l__igm_xa_fp { \__igm_bp:n { \l__igm_left_tl } }
+    \fp_set:Nn \l__igm_ya_fp { \__igm_bp:n { \l__igm_top_tl } }
+    \fp_set:Nn \l__igm_xb_fp { \__igm_bp:n { \l__igm_right_tl } }
+    \fp_set:Nn \l__igm_yb_fp { \__igm_bp:n { \l__igm_bottom_tl } }
+    \fp_set:Nn \l__igm_cut_x_fp { \__igm_bp:n { \l__igm_cx_tl } }
+    \fp_set:Nn \l__igm_cut_y_fp { \__igm_bp:n { \l__igm_cy_tl } }
+  }
+\fp_new:N \l__igm_cut_x_fp \fp_new:N \l__igm_cut_y_fp
+
+%% vertex lists, one per corner, in clockwise screen order: tl, tr, br, bl
+\seq_new:N \l__igm_tl_seq \seq_new:N \l__igm_tr_seq \seq_new:N \l__igm_br_seq \seq_new:N \l__igm_bl_seq
+\seq_new:N \l__igm_path_seq
+\cs_new_protected:Npn \__igm_vertex:Nnn #1#2#3
+  { \seq_put_right:Nx #1 { { \fp_eval:n { round(#2, 4) } } { \fp_eval:n { round(#3, 4) } } } }
+%% #1 list, #2 corner name, #3 sharp x, #4 sharp y, then the two chamfer points {xa}{ya}{xb}{yb}
+\cs_new_protected:Npn \__igm_corner:Nnnnnnnn #1#2#3#4#5#6#7#8
+  {
+    \seq_clear:N #1
+    \bool_lazy_all:nTF
+      { { \str_if_eq_p:Vn \l__igm_corner_str {#2} }
+        { \fp_compare_p:n { \l__igm_cut_x_fp > 0 } }
+        { \fp_compare_p:n { \l__igm_cut_y_fp > 0 } } }
+      { \__igm_vertex:Nnn #1 {#5} {#6} \__igm_vertex:Nnn #1 {#7} {#8} }
+      { \__igm_vertex:Nnn #1 {#3} {#4} }
+  }
+\cs_new_protected:Npn \__igm_shape_vertices:
+  {
+    \__igm_corner:Nnnnnnnn \l__igm_tl_seq { tl } { \l__igm_xa_fp } { \l__igm_ya_fp }
+      { \l__igm_xa_fp } { \l__igm_ya_fp + \l__igm_cut_y_fp } { \l__igm_xa_fp + \l__igm_cut_x_fp } { \l__igm_ya_fp }
+    \__igm_corner:Nnnnnnnn \l__igm_tr_seq { tr } { \l__igm_xb_fp } { \l__igm_ya_fp }
+      { \l__igm_xb_fp - \l__igm_cut_x_fp } { \l__igm_ya_fp } { \l__igm_xb_fp } { \l__igm_ya_fp + \l__igm_cut_y_fp }
+    \__igm_corner:Nnnnnnnn \l__igm_br_seq { br } { \l__igm_xb_fp } { \l__igm_yb_fp }
+      { \l__igm_xb_fp } { \l__igm_yb_fp - \l__igm_cut_y_fp } { \l__igm_xb_fp - \l__igm_cut_x_fp } { \l__igm_yb_fp }
+    \__igm_corner:Nnnnnnnn \l__igm_bl_seq { bl } { \l__igm_xa_fp } { \l__igm_yb_fp }
+      { \l__igm_xa_fp + \l__igm_cut_x_fp } { \l__igm_yb_fp } { \l__igm_xa_fp } { \l__igm_yb_fp - \l__igm_cut_y_fp }
+  }
+%% #1 = order of the four corner lists; #2 = bool: close the path
+\cs_new_protected:Npn \__igm_trace:nN #1#2
+  {
+    \seq_clear:N \l__igm_path_seq
+    \clist_map_inline:nn {#1} { \seq_concat:ccc { l__igm_path_seq } { l__igm_path_seq } { l__igm_ ##1 _seq } }
+    \seq_pop_left:NN \l__igm_path_seq \l_tmpa_tl
+    \exp_after:wN \__igm_moveto:nn \l_tmpa_tl
+    \seq_map_inline:Nn \l__igm_path_seq { \__igm_lineto:nn ##1 }
+    \bool_if:NT #2 { \pgfpathclose }
+  }
+%% \IgmShapePath{keys}: append the closed outline to the current path (for fills and clips).
+\NewDocumentCommand \IgmShapePath { m }
+  { \__igm_shape_read:n {#1} \__igm_shape_vertices: \__igm_trace:nN { tl , tr , br , bl } \c_true_bool }
+%% \IgmShape{keys}: fill the closed outline, then stroke it leaving the 'open' edge undrawn.
+\NewDocumentCommand \IgmShape { m }
+  {
+    \__igm_shape_read:n {#1} \__igm_shape_vertices:
+    \tl_if_empty:NF \l__igm_fill_tl
+      { \pgfscope \pgfsetfillcolor { \l__igm_fill_tl }
+        \__igm_trace:nN { tl , tr , br , bl } \c_true_bool \pgfusepath { fill } \endpgfscope }
+    \tl_if_empty:NF \l__igm_draw_tl
+      {
+        \pgfscope
+          \pgfsetstrokecolor { \l__igm_draw_tl }
+          \pgfsetlinewidth { \dim_eval:n { \l__igm_line_tl } }
+          \pgfsetmiterjoin \pgfsetbuttcap
+          \str_case:Vn \l__igm_open_str
+            {
+              { none }   { \__igm_trace:nN { tl , tr , br , bl } \c_true_bool }
+              { top }    { \__igm_trace:nN { tr , br , bl , tl } \c_false_bool }
+              { bottom } { \__igm_trace:nN { bl , tl , tr , br } \c_false_bool }
+            }
+          \pgfusepath { stroke }
+        \endpgfscope
+      }
+  }
+
+%% ================================================================ shadows (ADR-11)
+%% A Gaussian edge profile is built from stacked black layers. For pure black, normal
+%% blending gives the same result as Multiply (backdrop * (1 - alpha)), so no blend mode
+%% is needed. The Gaussian sigma follows from the measured 10-90 per cent width.
+\fp_const:Nn \c__igm_width_per_sigma_fp { 2.563103 } %% z(0.9) - z(0.1), mathematics
+%% standard normal CDF, Abramowitz and Stegun 26.2.17
+\cs_new:Npn \__igm_phi:n #1
+  { \fp_eval:n { (#1) >= 0 ? 1 - \__igm_phi_tail:n {#1} : \__igm_phi_tail:n { - (#1) } } }
+\cs_new:Npn \__igm_phi_tail:n #1
+  { ( exp( -(#1)^2 / 2 ) / sqrt( 2 * pi ) ) * \__igm_phi_poly:n { 1 / ( 1 + 0.2316419 * abs(#1) ) } }
+\cs_new:Npn \__igm_phi_poly:n #1
+  { ( (#1) * ( 0.319381530 + (#1) * ( -0.356563782 + (#1) * ( 1.781477937
+      + (#1) * ( -1.821255978 + (#1) * 1.330274429 ) ) ) ) ) }
+
+\fp_new:N \l__igm_sigma_fp \fp_new:N \l__igm_alpha_fp \fp_new:N \l__igm_trans_fp
+\fp_new:N \l__igm_prev_fp  \fp_new:N \l__igm_off_fp
+\fp_new:N \l__igm_bleft_fp \fp_new:N \l__igm_btop_fp \fp_new:N \l__igm_bright_fp \fp_new:N \l__igm_bbottom_fp
+\fp_new:N \l__igm_bcx_fp \fp_new:N \l__igm_bcy_fp
+
+%% preset -> {token prefix}{opacity token}{blur token}
+\prop_const_from_keyval:Nn \c__igm_shadow_prop
+  {
+    panel     = { {panel}     {panel-opacity} {blur-soft} } ,
+    card      = { {card}      {card-opacity}  {blur-soft} } ,
+    chap      = { {chap}      {chap-opacity}  {blur-soft} } ,
+    idx-verso = { {idx-verso} {idx-opacity}   {blur-tight} } ,
+    idx-recto = { {idx-recto} {idx-opacity}   {blur-tight} } ,
+  }
+%% \IgmShadow{preset}{shape keys}: draw the shadow only; draw the shape afterwards.
+\NewDocumentCommand \IgmShadow { m m }
+  {
+    \bool_lazy_and:nnF
+      { \cs_if_exist_p:N \IgmOption }
+      { \str_if_eq_p:ee { \IgmOption { draft } } { true } }
+      {
+        \str_if_eq:nnTF {#1} { icon }
+          { \msg_error:nnn { igm-draw } { shadow-unmeasured } {#1} }
+          { \prop_get:NnNTF \c__igm_shadow_prop {#1} \l_tmpa_tl
+              { \exp_last_unbraced:NV \__igm_shadow:nnnn \l_tmpa_tl {#2} }
+              { \msg_error:nnn { igm-draw } { shadow-unknown } {#1} } }
+      }
+  }
+\cs_new_protected:Npn \__igm_shadow:nnnn #1#2#3#4
+  {
+    \__igm_shape_read:n {#4}
+    \fp_set:Nn \l__igm_bleft_fp { \l__igm_xa_fp + \__igm_bp:n { \IgmDim { shd/ #1 -dx } } }
+    \fp_set:Nn \l__igm_bright_fp { \l__igm_xb_fp + \__igm_bp:n { \IgmDim { shd/ #1 -dx } } }
+    \fp_set:Nn \l__igm_btop_fp { \l__igm_ya_fp + \__igm_bp:n { \IgmDim { shd/ #1 -dy } } }
+    \fp_set:Nn \l__igm_bbottom_fp { \l__igm_yb_fp + \__igm_bp:n { \IgmDim { shd/ #1 -dy } } }
+    \fp_set_eq:NN \l__igm_bcx_fp \l__igm_cut_x_fp
+    \fp_set_eq:NN \l__igm_bcy_fp \l__igm_cut_y_fp
+    \fp_set:Nn \l__igm_sigma_fp { \__igm_bp:n { \IgmDim { shd/ #3 } } / \c__igm_width_per_sigma_fp }
+    \fp_set:Nn \l__igm_alpha_fp { \IgmNum { shd/ #2 } }
+    \fp_set_eq:NN \l__igm_prev_fp \c_one_fp
+    \int_step_inline:nn { \IgmNum { shd/layers } } { \__igm_shadow_layer:n {##1} }
+  }
+%% layer k of K: outline offset d_k, from +3 sigma (outermost) towards -3 sigma
+\cs_new_protected:Npn \__igm_shadow_layer:n #1
+  {
+    \fp_set:Nn \l__igm_off_fp { \l__igm_sigma_fp * ( 3 - 6 * (#1 - 0.5) / \IgmNum { shd/layers } ) }
+    %% target transmission in the band just inside this outline; innermost band = full opacity
+    \int_compare:nNnTF {#1} = { \IgmNum { shd/layers } }
+      { \fp_set:Nn \l__igm_trans_fp { 1 - \l__igm_alpha_fp } }
+      { \fp_set:Nn \l__igm_trans_fp
+          { 1 - \l__igm_alpha_fp *
+              \__igm_phi:n { - ( \l__igm_off_fp / \l__igm_sigma_fp - 3 / \IgmNum { shd/layers } ) } } }
+    \fp_set:Nn \l__igm_xa_fp { \l__igm_bleft_fp - \l__igm_off_fp }
+    \fp_set:Nn \l__igm_xb_fp { \l__igm_bright_fp + \l__igm_off_fp }
+    \fp_set:Nn \l__igm_ya_fp { \l__igm_btop_fp - \l__igm_off_fp }
+    \fp_set:Nn \l__igm_yb_fp { \l__igm_bbottom_fp + \l__igm_off_fp }
+    \fp_set:Nn \l__igm_cut_x_fp
+      { \l__igm_bcx_fp > 0 ? max( 0 , \l__igm_bcx_fp + (2 - sqrt(2)) * \l__igm_off_fp ) : 0 }
+    \fp_set:Nn \l__igm_cut_y_fp
+      { \l__igm_bcy_fp > 0 ? max( 0 , \l__igm_bcy_fp + (2 - sqrt(2)) * \l__igm_off_fp ) : 0 }
+    \bool_lazy_and:nnT
+      { \fp_compare_p:n { \l__igm_xb_fp > \l__igm_xa_fp } }
+      { \fp_compare_p:n { \l__igm_yb_fp > \l__igm_ya_fp } }
+      {
+        \pgfscope
+          \pgfsetfillcolor { igmInk }
+          \pgfsetfillopacity { \fp_eval:n { round( max( 0 , 1 - \l__igm_trans_fp / \l__igm_prev_fp ) , 5 ) } }
+          \fp_compare:nNnT { \l__igm_off_fp } > { 0 }
+            { \pgfsetcornersarced { \pgfpoint { \fp_use:N \l__igm_off_fp bp } { \fp_use:N \l__igm_off_fp bp } } }
+          \__igm_shape_vertices:
+          \__igm_trace:nN { tl , tr , br , bl } \c_true_bool
+          \pgfusepath { fill }
+        \endpgfscope
+        \fp_set_eq:NN \l__igm_prev_fp \l__igm_trans_fp
+      }
+  }
+
+%% ================================================================ gradient GRD-01
+%% pgf maps the 25..75 range of a shading onto the bounding box of the shaded path.
+%% The numbers below are positions in that shading space (t = 0, .1 ... 1), not page sizes.
+\ExplSyntaxOff
+\pgfdeclarehorizontalshading{igmGradient}{100bp}{% lint-ok: shading space
+  color(0bp)=(igmGrad0); color(25bp)=(igmGrad0); % lint-ok: shading space
+  color(30bp)=(igmGrad1); color(35bp)=(igmGrad2); color(40bp)=(igmGrad3); % lint-ok: shading space
+  color(45bp)=(igmGrad4); color(50bp)=(igmGrad5); color(55bp)=(igmGrad6); % lint-ok: shading space
+  color(60bp)=(igmGrad7); color(65bp)=(igmGrad8); color(70bp)=(igmGrad9); % lint-ok: shading space
+  color(75bp)=(igmGrad10); color(100bp)=(igmGrad10)} % lint-ok: shading space
+\ExplSyntaxOn
+
+%% \IgmGradientFill{gx0}{gx1}{ymin}{ymax}{path code}
+%% Fills the path built by 'path code' (even-odd, so two outlines make a frame ring).
+%% Colour runs from gx0 to gx1 and stays flat outside that range.
+\NewDocumentCommand \IgmGradientFill { m m m m +m }
+  {
+    \pgfscope
+      \pgfseteorule
+      #5
+      \pgfusepath { clip }
+      \pgfscope
+        \__igm_flat:nnnnn { \__igm_bp:n {#1} - 1000 } {#3} { \__igm_bp:n {#1} } {#4} { igmGrad0 }
+        \__igm_flat:nnnnn { \__igm_bp:n {#2} } {#3} { \__igm_bp:n {#2} + 1000 } {#4} { igmGrad10 }
+      \endpgfscope
+      \__igm_rect:nnnn { \__igm_bp:n {#1} } { \__igm_bp:n {#3} } { \__igm_bp:n {#2} } { \__igm_bp:n {#4} }
+      \pgfshadepath { igmGradient } { 0 }
+      \pgfusepath { discard }
+    \endpgfscope
+  }
+\cs_new_protected:Npn \__igm_rect:nnnn #1#2#3#4
+  {
+    \exp_args:Nee \__igm_moveto:nn { \fp_eval:n {#1} } { \fp_eval:n {#2} }
+    \exp_args:Nee \__igm_lineto:nn { \fp_eval:n {#3} } { \fp_eval:n {#2} }
+    \exp_args:Nee \__igm_lineto:nn { \fp_eval:n {#3} } { \fp_eval:n {#4} }
+    \exp_args:Nee \__igm_lineto:nn { \fp_eval:n {#1} } { \fp_eval:n {#4} }
+    \pgfpathclose
+  }
+\cs_new_protected:Npn \__igm_flat:nnnnn #1#2#3#4#5
+  {
+    \pgfsetfillcolor {#5}
+    \__igm_rect:nnnn {#1} { \__igm_bp:n {#2} } {#3} { \__igm_bp:n {#4} }
+    \pgfusepath { fill }
+  }

@@ -1,0 +1,1 @@
+# Cảnh báo ĐÃ BIẾT của v2.0 được bỏ qua. Cú pháp:  test-id | engine | regex-trên-chuỗi-phát-hiện   # lý do

@@ -1,0 +1,23 @@
+%! expect-error: Degenerate construction
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo]{vnolympiad}
+\input{assert.tex}
+\makeatletter
+\newcommand{\assertpt}[4]{%
+  \pgfpointanchor{#1}{center}\pgfgetlastxy{\ol@ax}{\ol@ay}%
+  \pgfmathparse{abs(\ol@ax/1cm-(#2))<#4 && abs(\ol@ay/1cm-(#3))<#4 ? 1 : 0}%
+  \ifnum\pgfmathresult=1\else
+    \errmessage{ASSERT-FAIL: #1 sai sau loi o hinh truoc}%
+  \fi}
+\makeatother
+\begin{document}
+\olympsection{Lỗi giữa hình không rò sang hình sau}
+\begin{olympgeofigure}[olympscale=1cm]
+  \coordinate (A) at (0,0);\coordinate (B) at (3,0);\coordinate (C) at (6,0);
+  \olympcircumcenter{O}{A}{B}{C}   % thẳng hàng: lỗi suy biến
+\end{olympgeofigure}
+\begin{olympgeofigure}[olympscale=1cm]
+  \coordinate (A) at (0,0);\coordinate (B) at (6,0);\coordinate (C) at (3,2);
+  \olympcircumcenter{O}{A}{B}{C}\assertpt{O}{3}{-1.25}{0.0001}
+\end{olympgeofigure}
+\end{document}

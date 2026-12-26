@@ -1,0 +1,15 @@
+% Sinh tu tests/gen_floats.py -- khong sua tay
+\documentclass{ib-physics}
+\input{rhythm-body}
+
+\begin{document}
+\setcounter{page}{13}\thispagestyle{empty}
+\ibSetChapterColors{1}\setcounter{chapter}{1}
+\null\par\nointerlineskip\vbox to0pt{\kern\dimexpr\ibpx{960}-\ibTopMargin-\topskip\relax\nointerlineskip\vbox{%
+\hsize=\textwidth \linewidth=\textwidth
+\ibfigure{Showing a short description of the graph}{%
+\begin{tikzpicture}\begin{axis}[ibplot, ibsize={583}{478}, xmin=0,xmax=11,ymin=0,ymax=45, xtick distance=1, ytick distance=5, minor tick num=4, xlabel={Time/s}, ylabel={Distance/m}, xtick={0,1,2,3,4,5,6,7,8,9,10,11}, xticklabels={0,1,2,3,4,5,6,7,8,9,10,{}}, ytick={0,5,10,15,20,25,30,35,40,45}, yticklabels={0,5,10,15,20,25,30,35,40,{}}]
+\addplot[ibdata,domain=0:5] {x*x/2};
+\end{axis}\end{tikzpicture}}}\vss}
+\null
+\end{document}

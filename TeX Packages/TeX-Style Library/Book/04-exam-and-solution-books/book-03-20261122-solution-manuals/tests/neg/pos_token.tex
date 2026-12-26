@@ -1,0 +1,14 @@
+%EXPECT: NONE
+%LOG: TOKEN-DONE
+%% \smsettoken doi token hop le; look=classic bo qua token (giu gia tri cu)
+\documentclass{article}
+\usepackage{vnsolmanual}
+\smsettoken{R@m}{8pt}\smsettoken{S@3}{10pt}\smsettoken{T@1}{8}
+\begin{document}
+\smheader{101}{A}{x}{}
+\begin{smsolution}[mucdo=NB, phan=1]{1}{De bai}
+  \smstep{1}{Buoc}{Noi dung.}
+  \smfinalmcq{A}{Giai thich}
+\end{smsolution}
+\typeout{TOKEN-DONE}
+\end{document}

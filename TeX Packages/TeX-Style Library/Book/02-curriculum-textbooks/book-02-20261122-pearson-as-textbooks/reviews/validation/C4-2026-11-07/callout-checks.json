@@ -1,0 +1,20 @@
+{
+  "pages": {
+    "components": 11,
+    "pagination": 20,
+    "typography": 1,
+    "section-headings": 6,
+    "labels": 1,
+    "knowledge": 4,
+    "callouts": 3
+  },
+  "sample_before_pages": 11,
+  "sample_after_pages": 11,
+  "all_10_markers_once": true,
+  "all_role_labels_and_custom_label": true,
+  "hint_italic_font": [
+    "TeXGyreHeros-Italic"
+  ],
+  "warning_exclamation_present": true,
+  "strategy_dashed_edges": 1
+}

@@ -1,0 +1,52 @@
+%% igm-compat.sty -- integration: PDF bookmarks, packages that clash with the class, and
+%% changes of the page layout from the preamble (blueprint II.2, III-M7).
+\ProvidesExplPackage{igm-compat}{2026-11-28}{0.1-m7}{Integration guards}
+
+\msg_new:nnn { igm-compat } { clash-error }
+  { The~package~'#1'~cannot~be~used~with~igcsebook:~#2 }
+\msg_new:nnn { igm-compat } { clash }
+  { The~package~'#1'~clashes~with~igcsebook:~#2~Positions~are~no~longer~checked. }
+\msg_new:nnn { igm-compat } { layout-changed }
+  { The~page~layout~was~changed~after~the~class~was~loaded~(\token_to_str:N \geometry \ or~a~
+    length).~Every~measured~position~assumes~the~layout~of~the~class~(GEO-01,~GEO-02). }
+
+%% ================================================================ clashing packages (II.2)
+\cs_new_protected:Npn \__igm_compat_clash:nnn #1#2#3   %% error or warning, package, reason
+  { \AddToHook { package/ #2 /before } { \use:c { msg_ #1 :nnnn } { igm-compat } { clash \str_if_eq:nnT {#1} { error } { -error } } {#2} {#3} } }
+\__igm_compat_clash:nnn { error } { amssymb }
+  { unicode-math~already~gives~its~symbols;~remove~the~package. }
+\__igm_compat_clash:nnn { warning } { titlesec }
+  { headings~are~set~on~measured~baselines~by~the~class. }
+\__igm_compat_clash:nnn { warning } { fancyhdr }
+  { running~heads~and~tabs~are~drawn~by~the~class. }
+\__igm_compat_clash:nnn { warning } { microtype }
+  { protrusion~and~expansion~change~the~line~breaks. }
+
+%% ================================================================ the layout stays
+%% geometry is already loaded, so a hook on the package would never run: the lengths set by
+%% the class are noted here and compared when the document starts.
+\tl_new:N \g__igm_compat_layout_tl
+\cs_new:Npn \__igm_compat_layout:
+  {
+    \dim_use:N \textwidth / \dim_use:N \textheight / \dim_use:N \oddsidemargin /
+    \dim_use:N \evensidemargin / \dim_use:N \topmargin
+  }
+\AtEndOfClass { \tl_gset:Nx \g__igm_compat_layout_tl { \__igm_compat_layout: } }
+\AddToHook { begindocument/end }
+  {
+    \str_if_eq:eeF { \__igm_compat_layout: } { \g__igm_compat_layout_tl }
+      { \msg_warning:nn { igm-compat } { layout-changed } }
+  }
+
+%% ================================================================ bookmarks (links=true)
+%% Topic, then chapter and investigation, then section; front and back titles at the top.
+\ExplSyntaxOff
+\AddToHook{package/hyperref/after}{%
+  \def\toclevel@igmtopic{0}%
+  \def\toclevel@igmfront{0}%
+  \def\toclevel@igmback{0}%
+  \def\toclevel@chapter{1}%
+  \def\toclevel@igminvestigation{1}%
+  \def\toclevel@section{2}%
+}
+\ExplSyntaxOn

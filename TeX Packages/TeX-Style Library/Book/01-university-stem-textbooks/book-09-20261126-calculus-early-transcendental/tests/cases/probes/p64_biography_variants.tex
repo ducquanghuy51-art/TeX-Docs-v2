@@ -1,0 +1,13 @@
+%% U-10: a biography on a recto page, and one too long for the rest of its page
+\documentclass{calcet}
+\usepackage{lipsum}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\newpage\null\newpage
+RECTOMARK text before.\par
+\begin{biography}\bioname{R. Ecto} \bioyears{(1800--1860)} \lipsum[4]\end{biography}
+\newpage
+\lipsum[1-6]
+\begin{biography}\bioname{L. Ong} \bioyears{(1850--1910)} \lipsum[4-7]\end{biography}
+AFTERBIO text after.
+\end{document}

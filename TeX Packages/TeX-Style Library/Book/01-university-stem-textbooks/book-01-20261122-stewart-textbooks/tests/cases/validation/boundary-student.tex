@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage[mode=student]{stewartvn}
+\newlength{\reviewheight}\setlength{\reviewheight}{2cm}
+\renewcommand{\stMarginFigH}{\reviewheight}
+\stsetsupportsans{9.5}{12.5}
+\stsetlabelserif{8}{8}
+\begin{document}
+\stsection{1.1}{Valid boundary input}
+\stmarginfig{}{Valid length register.}
+\stexercises{1.1}
+\newcommand{\shortmacro}{2026}
+\begin{stmcq}[id=q:valid]One answer.\choices{A}{B}{\True C}{D}\loigiai{Correct: C.}\end{stmcq}
+\begin{sttfq}All false is valid.\tfchoices{A}{B}{C}{D}\loigiai{All false.}\end{sttfq}
+\begin{sttfq}All true is valid.\tfchoices{\True A}{\True B}{\True C}{\True D}\loigiai{All true.}\end{sttfq}
+\begin{stsaq}{0}Boundary answer.\loigiai{Boundary solution.}\end{stsaq}
+\begin{stsaq}{9999}Boundary answer.\loigiai{Boundary solution.}\end{stsaq}
+\begin{stsaq}{-123}Boundary answer.\loigiai{Boundary solution.}\end{stsaq}
+\begin{stsaq}{0,5}Boundary answer.\loigiai{Boundary solution.}\end{stsaq}
+\begin{stsaq}{-1,5}Boundary answer.\loigiai{Boundary solution.}\end{stsaq}
+\begin{stsaq}{ 2026 }Boundary answer.\loigiai{Boundary solution.}\end{stsaq}
+\begin{stsaq}{\shortmacro}Boundary answer.\loigiai{Boundary solution.}\end{stsaq}
+\begin{stessay}[diem=0,mucdo=NB]Zero score is valid.\loigiai{Solution.}\end{stessay}
+\begin{stmodeling}[linhvuc=Vật lý]{Valid field}Text.\end{stmodeling}
+\begin{stgraph}[xmin=-1.5,xmax=2.5,ymin=-1.5,ymax=2.5,ticks=false,unit=0.4]\end{stgraph}
+\immini[ratio=0,gap=0,align=t]{Text.}{\rule{1cm}{1cm}}
+\stbbt[colw=1.2,lw=1]{$0$,$1$,$2$}{+,-}{$0$,$1$,$0$}
+\stprintsolutions
+
+\end{document}

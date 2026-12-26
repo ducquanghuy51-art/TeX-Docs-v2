@@ -1,0 +1,67 @@
+\documentclass{article}
+\usepackage[mode=teacher]{cornellnote}
+\makeatletter
+\ifPDFTeX
+  \edef\actual{\encodingdefault}\def\expected{T5}
+  \ifx\actual\expected\else\PackageError{cornellnote-test}{Expected T5 encoding}{}\fi
+\fi
+\let\originalBubble\cn@sbub
+\def\cn@sbub#1#2#3#4{%
+  \ifnum\cn@q>4
+    % For Đ-S-Đ-S, the row's selected bubble alternates by column.
+    \ifodd\cn@j\def\expected{0}\else\def\expected{1}\fi
+    \def\labelS{S}\def\actualLabel{#3}%
+    \ifx\actualLabel\labelS\edef\expected{\number\numexpr1-\expected\relax}\fi
+    \ifnum#4=\expected\relax\else
+      \PackageError{cornellnote-test}{Incorrect UTF-8 bubble in column \cn@j}{}%
+    \fi
+  \fi
+  \originalBubble{#1}{#2}{#3}{#4}}
+\ExplSyntaxOn
+\int_new:N \g__cn_test_checked_cells_int
+\tl_new:N \g__cn_test_cells_tl
+\cs_new_eq:NN \__cn_test_original_sheet_cell:nn \__cornell_qc_sheet_cell:nn
+\cs_new_eq:NN \__cn_test_original_inline_cell:nn \__cornell_qc_inline_cell:nn
+\cs_new_protected:Npn \__cn_test_check_cell:nn #1#2
+  {
+    \str_if_eq:eeF {#2} { \int_case:nn {#1} { {0}{$-$} {1}{1} {2}{,} {3}{5} } }
+      { \PackageError{cornellnote-test}{Incorrect~short~answer~cell}{} }
+    \int_gincr:N \g__cn_test_checked_cells_int
+  }
+\cs_set_protected:Npn \__cornell_qc_sheet_cell:nn #1#2
+  {
+    \__cn_test_check_cell:nn {#1}{#2}
+    \__cn_test_original_sheet_cell:nn {#1}{#2}
+  }
+\cs_set_protected:Npn \__cornell_qc_inline_cell:nn #1#2
+  {
+    \__cn_test_check_cell:nn {#1}{#2}
+    \__cn_test_original_inline_cell:nn {#1}{#2}
+  }
+\cs_new_protected:Npn \__cn_test_collect_cell:nn #1#2
+  { \tl_gput_right:Ne \g__cn_test_cells_tl {#2} }
+
+\__cornell_qc_render_short_ans:nn { ~-1,5~ } { \__cn_test_collect_cell:nn }
+\__cornell_qc_render_short_ans:nn { \frac{1}{2} } { \__cn_test_collect_cell:nn }
+\__cornell_qc_render_short_ans:nn { {12} } { \__cn_test_collect_cell:nn }
+\__cornell_qc_render_short_ans:nn { 12345 } { \__cn_test_collect_cell:nn }
+\str_if_eq:VnF \g__cn_test_cells_tl {$-$1,5}
+  { \PackageError{cornellnote-test}{Unexpected~short~answer~cells}{} }
+\cs_new_eq:NN \checkedCells \g__cn_test_checked_cells_int
+\ExplSyntaxOff
+\AddToHook{enddocument/afterlastpage}{%
+  \ifnum\checkedCells=8\relax\else
+    \PackageError{cornellnote-test}{Expected four cells in each answer display}{}%
+  \fi}
+\makeatother
+\begin{document}
+\begin{CornellQuickCheck}[cols=1]
+  \QCChoice{Chọn số nguyên.}{$1$}{$0,5$}{$0,1$}{$0,2$}[A]
+  \QCSetNumber{5}
+  \QCTrueFalse{Xác định đúng hoặc sai.}{$1>0$}{$2<0$}{$3>0$}{$4<0$}[Đ-S-Đ-S]
+  \QCTrueFalse{Kiểm tra các chữ viết tắt.}{$1>0$}{$2<0$}{$3>0$}{$4<0$}[d-s-đ-S]
+  \QCShortAnswer{Viết đáp số âm.}[-1,5]
+  \QCShortAnswer{Đáp án dạng phân số.}[$\frac{1}{2}$]
+\end{CornellQuickCheck}
+\CornellPrintAnswerKey[cols=1]
+\end{document}

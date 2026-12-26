@@ -1,0 +1,265 @@
+%% igcse-sidenotes.sty -- CMP-12..16 (+34, 35, 36): Rewind, Fast forward,
+%% Hint, Tip. Co che xep hang: igcse-sidenotes.lua (ADR-11).
+%% Cach dung: dat lenh NGAY TRUOC chu cua dong muon neo. Dinh hop = baseline
+%% dong neo - offset; hop de len nhau bi day xuong, khe 12.7.
+%% Gia dinh: mui ten cuoi ghi chu ve bang TikZ (ADR-17), kich thuoc [Es].
+%% Theo CMP-13/14, chu Rewind o x 48.52, Fast forward o x 48.19.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{igcse-sidenotes}[2026-11-27 v0.1 IGCSE side notes (M3)]
+
+\RequirePackage{igcse-tokens}
+\RequirePackage{igcse-colors}
+\RequirePackage{igcse-fonts}
+\RequirePackage{igcse-geometry}
+\RequirePackage{igcse-art}
+\RequirePackage{igcse-body}
+\RequirePackage{igcse-lists}
+
+\directlua{igcse_side = dofile(kpse.find_file("igcse-sidenotes.lua", "tex"))}
+
+\newbox\igc@sidebox
+\newbox\igc@textbox
+\newdimen\igc@h       % chieu cao chiem cho
+\newdimen\igc@lastbase % tu dinh hop den baseline dong chu cuoi
+
+% do dai tinh san, dung duoc trong toa do TikZ (pgfmath khong doc \dimexpr)
+\newcommand\igc@len[1]{\the\dimexpr#1\relax}
+% x tuong doi so voi mep trai cot le (so do tren mat VERSO)
+\newcommand\igc@rel[1]{\dimexpr\igcDim{#1}-\igcDim{sidebar.x.verso}\relax}
+% x tuong doi so voi mep trai hop Tip (so do tren mat RECTO)
+\newcommand\igc@tiprel[1]{\dimexpr\igcDim{#1}-\igcDim{tip.x0.recto}\relax}
+
+% ve trong he toa do cua hop: goc = (mep trai cot le, dinh hop), y xuong
+\newcommand\igc@put[3]{%
+  \rlap{\kern\dimexpr#1\relax\lower\dimexpr#2\relax\hbox{#3}}}
+
+% khoi chu cua ghi chu: #1 rong, #2 font + mau, #3 noi dung
+% -> \igc@textbox la vbox co baseline = baseline DONG DAU
+\newcommand\igc@settext[3]{%
+  \setbox\igc@textbox\vtop{%
+    \igc@insidenotetrue
+    \hsize=\dimexpr#1+\igcDim{note.fit}\relax \linewidth=\hsize
+    \parindent=\z@ \parskip=\z@
+    \igc@ragged
+    \rightskip=\z@ \@plus \igcDim{note.rag}\relax
+    % \leavevmode TRUOC #2: \color o che do doc tao whatsit dung truoc dong
+    % dau, lam \vtop tinh sai baseline
+    % \color@begingroup: lenh tra mau phai nam TRONG hop, neu khong lenh doi
+    % mau di theo hop con lenh tra mau o lai than bai (mau bi ro)
+    \color@begingroup
+    \leavevmode#2\strut\ignorespaces#3\unskip\par
+    \xdef\igc@lastdepth{\the\prevdepth}%
+    \color@endgroup}%
+  % baseline dong cuoi (tinh tu baseline dong dau)
+  \igc@lastbase=\dimexpr\dp\igc@textbox-\igc@lastdepth\relax}
+
+% mui ten ◄ / ► 9pt
+\newcommand\igc@arrowleft{%
+  \tikz[baseline=0bp]\fill[COL14]
+    (0bp,\igcDim{arw.mid}) -- (\igcDim{arw.w},\igcDim{arw.mid}+\igcDim{arw.half})
+    -- (\igcDim{arw.w},\igcDim{arw.mid}-\igcDim{arw.half}) -- cycle;}
+\newcommand\igc@arrowright{%
+  \tikz[baseline=0bp]\fill[COL14]
+    (\igcDim{arw.w},\igcDim{arw.mid}) -- (0bp,\igcDim{arw.mid}+\igcDim{arw.half})
+    -- (0bp,\igcDim{arw.mid}-\igcDim{arw.half}) -- cycle;}
+% mui ten dinh vao tu cuoi bang mot dau cach
+\newcommand\igc@arrow[1]{%
+  \unskip\ \hbox to\igcDim{arw.adv}{\csname igc@arrow#1\endcsname\hss}}
+
+% giu cho trong cot le cho chu da ve cung dong (so muc): vung tu #1 tren den
+% #2 duoi baseline hien tai
+\newcommand\igc@sidereserve[2]{%
+  \directlua{igcse_side.mark(igcse_side.reserve(
+    \number\dimexpr\igcDim{#1}+\igcDim{#2}\relax,
+    \number\dimexpr\igcDim{#1}\relax))}}
+
+% khoi toan khung (cao #1, dinh tai baseline hien tai) chiem ca cot le
+\newcommand\igc@sideblock[1]{%
+  \directlua{igcse_side.mark(igcse_side.block(
+    \number\dimexpr#1\relax, \number\dimexpr\igcDim{side.gap}\relax))}}
+
+% \igcSideAt{y}: hop le KE TIEP dat dinh dung tai y (tu mep tren trang), khong
+% bi day va khong doi theo dong neo (dan tay nhu mau, khe co the < 12.7)
+\def\igc@sideat{-1}
+\newcommand\igcSideAt[1]{\xdef\igc@sideat{\number\dimexpr#1\relax}}
+
+% hop da dung (\igc@sidebox, chua noi dung) -> luu + de moc neo
+\newcommand\igc@commit[2]{% #1 loai, #2 token offset
+  \edef\igc@noteid{\directlua{tex.sprint(igcse_side.store("#1",
+    \number\igc@sidebox, \number\igc@h,
+    \number\dimexpr\igcDim{#2}\relax, \igc@sideat))}}%
+  \gdef\igc@sideat{-1}%
+  \ifvmode
+    \ifnum\directlua{tex.sprint(igcse_side.placed_by_hand(\igc@noteid))}=\@ne
+      % dinh tuyet doi: vi tri moc khong quan trong, chi can dung trang
+      \directlua{igcse_side.mark(\igc@noteid)}%
+    \else
+      % giua hai doan: neo vao dong dau cua doan van ke tiep cua THAN BAI
+      \xdef\igc@pending{\unexpanded\expandafter{\igc@pending}%
+        \noexpand\directlua{igcse_side.mark(\igc@noteid)}}%
+    \fi
+  \else
+    \directlua{igcse_side.mark(\igc@noteid)}%
+  \fi}
+% doan van ben trong chinh mot hop le (\igc@insidenote) khong duoc nhan moc
+\gdef\igc@pending{}
+\newif\ifigc@insidenote
+\AddToHook{para/begin}{%
+  \ifigc@insidenote\else
+    \ifx\igc@pending\@empty\else
+      \igc@pending\gdef\igc@pending{}%
+    \fi
+  \fi}
+
+% \igcSideAnchor{<lenh hop le>}: neo hop le vao DONG dang viet, ke ca khi lenh
+% dung giua hai doan (mac dinh se neo vao doan ke tiep)
+\NewDocumentCommand\igcSideAnchor{+m}{\leavevmode#1}
+
+% bao quanh moi lenh hop le: khong de lai khoang trang thua
+\newcommand\igc@sidecmd[1]{\ifhmode\@bsphack\fi#1\ifhmode\@esphack\fi}
+
+% ---------------- CMP-13 Rewind / CMP-14 Fast forward ----------------
+\newcommand\igc@notebody[5]{% #1 x chu, #2 rong, #3 gap, #4 huong, #5 chu
+  \igc@settext{#2}{\color{COL01}\igcTypNOTE}{#5\igc@arrow{#4}}%
+  \dimen@=\dimexpr\igcDim{rw.bar.h}+\igcDim{#3}\relax % baseline dong dau
+  \igc@h=\dimexpr\dimen@+\igc@lastbase+\igcDim{note.rule.gap}\relax}
+
+\newcommand\igc@noterule[1]{%
+  \igc@put{#1}{\igc@h+\igcRulNOTE/2}{\color{COL14}%
+    \vrule\@width\dimexpr\igcDim{sidebar.w}-#1\relax
+      \@height\igcRulNOTE\@depth\z@}}
+
+% mau ep ngang nhan trong thanh: REWIND 85%, FAST FORWARD 90% (do ma tran chu)
+\newcommand\igc@barlabel[2]{\scalebox{#1}[1]{%
+  \color{COL13}\igcTypNOTEL\MakeUppercase{#2}}}
+
+\NewDocumentCommand\rewind{+m}{\igc@sidecmd{%
+  \igc@notebody{rw.text.x}
+    {\dimexpr\igcDim{rw.bar.x1}-\igcDim{rw.text.x}\relax}
+    {rw.text.gap}{left}{#1}%
+  \setbox\igc@sidebox\hbox{%
+    \igc@put{\igc@rel{rw.tri.x}}{\igcDim{rw.tri.h}}{%
+      \tikz[baseline=0bp]\fill[COL14]
+        (0bp,\igcDim{rw.tri.h}/2) -- (\igcDim{rw.tri.w},\igcDim{rw.tri.h})
+        -- (\igcDim{rw.tri.w},0bp) -- cycle;}%
+    \igc@put{\igc@rel{rw.bar.x0}}{\igcDim{rw.bar.h}}{%
+      \tikz[baseline=0bp]\shade[left color=COL14,right color=COL14!5]
+        (0bp,0bp) rectangle
+        (\igc@len{\igcDim{rw.bar.x1}-\igcDim{rw.bar.x0}},\igcDim{rw.bar.h});}%
+    \igc@put{\igc@rel{rw.label.x}}{\igcDim{ff.label.base}}
+      {\igc@barlabel{0.85}{Rewind}}%
+    \igc@put{\igc@rel{rw.text.x}}{\dimen@}{\box\igc@textbox}%
+    \igc@noterule{\igc@rel{rw.text.x}}}%
+  \igc@commit{rewind}{side.anchor.rewind}}}
+
+\NewDocumentCommand\fastforward{+m}{\igc@sidecmd{%
+  \igc@notebody{sidebar.x.verso}{\igcDim{sidebar.w}}
+    {ff.text.gap}{right}{#1}%
+  \setbox\igc@sidebox\hbox{%
+    \igc@put{0bp}{\igcDim{rw.bar.h}}{%
+      \tikz[baseline=0bp]\shade[left color=COL14!2,right color=COL14]
+        (0bp,0bp) rectangle
+        (\igc@len{\igcDim{ff.tri.x0}-\igcDim{rw.tri.sep}
+          -\igcDim{sidebar.x.verso}},\igcDim{rw.bar.h});}%
+    \igc@put{\igc@rel{ff.tri.x0}}{\igcDim{rw.tri.h}}{%
+      \tikz[baseline=0bp]\fill[COL14]
+        (0bp,0bp) -- (0bp,\igcDim{rw.tri.h})
+        -- (\igcDim{ff.tri.w},\igcDim{rw.tri.h}/2) -- cycle;}%
+    \sbox\@tempboxa{\igc@barlabel{0.9}{Fast forward}}%
+    \igc@put{\igc@rel{ff.label.x1}-\wd\@tempboxa}{\igcDim{ff.label.base}}
+      {\usebox\@tempboxa}%
+    \igc@put{0bp}{\dimen@}{\box\igc@textbox}%
+    \igc@noterule{0bp}}%
+  \igc@commit{fastforward}{side.anchor.ff}}}
+
+% ---------------- CMP-15 Hint (+CMP-34) ----------------
+% cao = 14.85 + 10 (n-1) + 8.49
+\NewDocumentCommand\hint{+m}{\igc@sidecmd{%
+  \igc@settext
+    {\dimexpr\igcDim{sidebar.w}-\igcDim{hint.pad.left}
+      -\igcDim{hint.pad.right}\relax}
+    {\color{COL16}\igcTypHINT\igc@innotetrue}{#1}%
+  \igc@h=\dimexpr\igcDim{hint.pad.top}+\igc@lastbase
+    +\igcDim{hint.pad.bottom}\relax
+  \setbox\igc@sidebox\hbox{%
+    \igc@put{0bp}{\igc@h}{\color{COL15}%
+      \vrule\@width\igcDim{sidebar.w}\@height\igc@h\@depth\z@}%
+    \igc@put{\igcDim{hint.pad.left}}{\igcDim{hint.pad.top}}
+      {\box\igc@textbox}}%
+  \igc@commit{hint}{side.anchor.hint}}}
+
+% ---------------- CMP-16 Tip (+CMP-36) ----------------
+% cao = 18.35 + 12 + 12 (n-1) + 5.11 + 1.74  (97.3 voi 6 dong)
+\NewDocumentCommand\tip{+m}{\igc@sidecmd{%
+  \igc@settext{\igcDim{tip.text.w}}{\color{COL01}\igcTypBODY}{#1}%
+  \dimen@=\dimexpr\igcDim{tip.title.base}+\igcDim{tip.text.gap}\relax
+  \igc@h=\dimexpr\dimen@+\igc@lastbase+\igcDim{tip.text.bottom}
+    +\igcRulTIP\relax
+  % canh duoi (dinh net) va chan canh phai
+  \dimen@ii=\dimexpr\igc@h-\igcRulTIP\relax
+  \@tempdima=\dimexpr\igc@h-\igcDim{tip.right.up}\relax
+  \ifdim\@tempdima<\igcDim{tip.bang.h}\relax
+    \@tempdima=\igcDim{tip.bang.h}\relax\fi
+  \@tempdimb=\igcDim{tip.left.dy}\relax
+  \ifdim\@tempdimb>\dimexpr\dimen@ii-\igcDim{tip.left.min}\relax
+    \@tempdimb=\dimexpr\dimen@ii-\igcDim{tip.left.min}\relax\fi
+  \setbox\igc@sidebox\hbox{%
+    \kern\igc@tiprel{sidebar.x.recto}%
+    \igc@put{0bp}{0bp}{\igc@tiptop{\@tempdima}}%
+    % TikZ lay mep trai hinh lam goc ngang, baseline = tam
+    \igc@put{\igc@tiprel{tip.dot.x0}}{\igcDim{tip.dot.cy}}
+      {\tikz[baseline=0bp]\fill[COL17](0bp,0bp)circle(\igcDim{tip.dot.d}/2);}%
+    \igc@put{\igc@tiprel{tip.left.x0}}{\igc@h}
+      {\igc@tiplow{\dimexpr\igc@h-\@tempdimb\relax}}%
+    \igc@put{\igc@tiprel{tip.title.x}}{\igcDim{tip.title.base}}
+      {\color{COL01}\igcTypTIPT Tip}%
+    \igc@put{\igc@tiprel{tip.text.x}}{\dimen@}{\box\igc@textbox}}%
+  \igc@commit{tip}{side.anchor.tip}}}
+
+% nem "!" lien voi canh tren va canh phai (toa do dinh do tu mau);
+% y TikZ huong len nen cac do sau mang dau am; #1 = do sau chan canh phai
+\newcommand\igc@tiptop[1]{%
+  \edef\igc@R{\igc@len{\igc@tiprel{tip.x1.recto}}}%
+  \edef\igc@Ri{\igc@len{\igc@tiprel{tip.x1.recto}-\igcRulTIP}}%
+  \edef\igc@T{\igc@len{\igcRulTIP}}%
+  \edef\igc@D{\igc@len{#1}}%
+  \tikz[baseline=0bp]\fill[COL17]
+    (0bp,0bp) -- (\igc@R,0bp) -- (\igc@R,-\igc@D) -- (\igc@Ri,-\igc@D)
+    -- (\igc@Ri,-\igc@T) -- (\igcDim{tip.bang.top.w},-\igc@T)
+    -- (\igcDim{tip.bang.low.x1},-\igcDim{tip.bang.h})
+    -- (\igcDim{tip.bang.low.x0},-\igcDim{tip.bang.h}) -- cycle;}
+
+% khung duoi hinh "L" (mot hinh lien nhu mau); goc = goc duoi-trai
+\newcommand\igc@tiplow[1]{%
+  \edef\igc@R{\igc@len{\igcDim{tip.bottom.x1}-\igcDim{tip.left.x0}}}%
+  \edef\igc@T{\igc@len{\igcRulTIP}}%
+  \edef\igc@D{\igc@len{#1}}%
+  \tikz[baseline=0bp]\fill[COL17]
+    (0bp,0bp) -- (\igc@R,0bp) -- (\igc@R,\igc@T) -- (\igc@T,\igc@T)
+    -- (\igc@T,\igc@D) -- (0bp,\igc@D) -- cycle;}
+
+% ---------------- dat hop luc xuat trang ----------------
+\newcommand\igcSidePut[2]{%
+  \directlua{igcse_side.load(#1, \number\igc@sidebox)}%
+  \igc@at{\igcDim{sidebar.x.\igcPageSide}}{#2}{\box\igc@sidebox}}
+
+\AddToHook{shipout/before}[igcse/sidenotes]{%
+  \directlua{igcse_side.arrange(\number\ShipoutBox,
+    \number\dimexpr 1in\relax,
+    \number\dimexpr\igcDim{fm.vii.base}\relax,
+    \number\dimexpr\igcDim{side.gap}\relax,
+    \number\dimexpr\igcDim{frame.bottom}\relax,
+    "\thepage")}}
+\AddToHook{shipout/foreground}[igcse/sidenotes]{%
+  \directlua{igcse_side.emit()}}
+
+% con hop bi day sang trang sau luc het tai lieu: them trang
+\AtEndDocument{%
+  \clearpage
+  \ifnum\directlua{igcse_side.pending()}>0
+    \PackageWarningNoLine{igcse-sidenotes}
+      {Side notes left over: adding a page at end of document}%
+    \null\clearpage
+  \fi}
+
+\endinput

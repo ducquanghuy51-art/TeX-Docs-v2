@@ -1,0 +1,87 @@
+%% test-m3-hierarchy.tex -- M3-B: openers, headings, rhythm. All text is made up.
+%% Lines and headings that are measured start with a unique key (letters-digits).
+\documentclass{igcsebook}
+\newcount\fillcount
+\newcommand\fillparas[2]{\fillcount=1
+  \loop\par #1-\the\fillcount\ filler paragraph.\ifnum\fillcount<#2\relax\advance\fillcount1\repeat\par}
+\begin{document}
+%% open the .toc stream without printing a contents list
+\expandafter\newwrite\csname tf@toc\endcsname
+\immediate\openout\csname tf@toc\endcsname=\jobname.toc
+\typeout{REPORT|cap|\the\fontcharht\font`H}
+\mainmatter
+\topic{Numbers and operations}
+% ================ page 1 (recto): chapter 1, rhythm
+\chapter{Number and language}
+\section{ha-1 Vocabulary for sets of numbers}
+ra-1 first paragraph under the first heading.
+
+ra-2 second paragraph.
+\section{ha-2 Natural numbers}
+ra-3 text under the second heading, long enough to wrap onto a second line of the body column
+so that the leading is exercised as well.\\ra-4 forced line.
+\begin{itemize}
+\item rb-1 first bullet.
+\item rb-2 second bullet.
+\end{itemize}
+\section{ha-3 Integers}
+ra-5 text under the third heading.
+\section{ha-4 Prime numbers}
+\section{ha-5 Square numbers}
+ra-6 the last line of the chapter.
+% ================ page 2 (verso): two-line title, no blank page before it
+\chapter{Integers, fractions, decimals and percentages}
+tx-1 a chapter that starts with text instead of a heading.
+
+tx-2 more text.
+\clearpage
+% ================ page 3 (recto): heading at the top of a page, asked for
+\section{hb-1 A heading at the top of the page}
+rc-1 text under it.
+
+\fillparas{fa}{26}
+\clearpage
+% ================ the heading itself does not fit: TeX breaks the page in front of it
+\fillparas{fb}{31}
+\section{hc-1 A heading that does not fit at the foot}
+rd-1 the line that must stay with its heading.
+\clearpage
+% ================ the heading would fit but its first line would not: both move
+\fillparas{fc}{30}
+\vspace{6bp}
+\section{hi-1 A heading that must not be left alone}
+rj-1 the line that goes with it.
+\clearpage
+% ================ long headings, Vietnamese capitals and fractions in titles
+\section{hd-1 Một tiêu đề mục rất dài bằng tiếng Việt có dấu chồng như ẦẾỖỂ để kiểm tra việc xuống
+dòng thành ba dòng mà không tràn ra ngoài cột thân của trang sách}
+re-1 text after the three-line heading.
+
+\section[Halves]{hd-2 Halves such as \bookfrac{1}{2} in a heading}
+re-2 text after it.
+% ================ chapter with three title lines: must warn
+\chapter[short=Three lines]{Số tự nhiên, số nguyên,\\ phân số, số thập phân\\ và phần trăm}
+\section{he-1 First section of the long chapter}
+rf-1 text.
+% ================ topic 3; chapters 9, 10 and 37
+\setcounter{igmtopic}{2}
+\topic{Coordinate geometry}
+\setcounter{chapter}{8}
+\chapter{Graphs in practical situations}
+\section{hf-1 Conversion graphs}
+rg-1 last line of chapter nine.
+\chapter[coverage=extended]{Graphs of functions}
+\section{hg-1 Quadratic functions}
+rh-1 last line of chapter ten.
+\setcounter{chapter}{36}
+\chapter{Transformations}
+\section{hh-1 Reflection}
+ri-1 a first page of the chapter.
+\clearpage
+ri-2 a second page without a section of its own.
+
+ri-3 last line of the book body.
+\backmatter
+\chapter{Mt-1 Back matter title}
+bm-1 text after a back matter title.
+\end{document}

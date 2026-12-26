@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage{stewartvn}
+\usepackage{makeidx}\makeindex
+\newcounter{visits}\newcount\rawvisits\newcount\finalvisits
+\def\customstate{before}
+\stregistertrialcount{\rawvisits}
+\stregistertrialmacro{\customstate}
+\newwrite\recordstream
+\immediate\openout\recordstream=guard-events.txt
+\newcommand{\Action}{\stepcounter{visits}\global\advance\rawvisits1\gdef\customstate{after}\immediate\write\recordstream{ACTION}\index{ActionEntry}}
+\begin{document}
+\stsection{1.1}{Guarded trial test}
+\begin{stexample}{Single evaluation}
+\begin{stsolution}
+\sttwocolsol[Analysis]{\Action WorkMarker.\begin{equation}\label{eq:once}x=1\end{equation}}{ReasonMarker.\footnote{TrialFootnoteMarker.}}
+\stexplain{x=1}{\Action SupportMarker.}
+\sttwocolsol{\stfinalonly{\global\advance\finalvisits1}FinalOnlyMarker.}{Reason.}
+\sttwocolsol{\stmeasureas{Placeholder.}{\Action ActualReplacementMarker.}}{Reason.}
+\sttwocolsol[No trial][trial=false]{\Action NoTrialMarker.}{Reason.}
+\end{stsolution}\end{stexample}
+\stexercises{1.1}
+\begin{stmcq}[id=q:once]\Action QuestionMarker.\footnote{FirstFootnoteMarker.}
+\choices{\True \Action ChoiceMarker.}{B}{C}{D}\loigiai{AnswerMarker.}\end{stmcq}
+\begin{sttfq}\tfchoices{\True \Action StatementMarker.}{B}{C}{D}\loigiai{TrueFalseAnswer.}\end{sttfq}
+\begin{stessay}FootnoteQuestion.\footnote{SecondFootnoteMarker.}\loigiai{Answer.}\end{stessay}
+\stprintsolutions
+\typeout{GUARD-VISITS=\arabic{visits}}
+\typeout{GUARD-RAW=\the\rawvisits}
+\typeout{GUARD-FINAL=\the\finalvisits}
+\typeout{GUARD-STATE=\customstate}
+\typeout{GUARD-FOOTNOTES=\arabic{footnote}}
+\immediate\closeout\recordstream
+\end{document}

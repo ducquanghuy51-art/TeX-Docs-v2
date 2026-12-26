@@ -1,0 +1,18 @@
+\documentclass{calcet}
+\begin{document}
+\mainmatter
+\chapter{Graphics}
+\section{Panels}
+\noindent Panels with the style kit.\par\medskip
+\begin{graphpanel}[width=120,height=90,step=6.78]
+\draw[calcet curve](10,10)..controls(40,100)and(80,-10)..(110,80);
+\node[calcet dot]at(60,45){};\node[calcet open dot]at(90,60){};
+\end{graphpanel}\hspace{1em}
+\begin{graphpanel}[width=100,height=100,step=14.84,frame=1]
+\draw[calcet guide](20,0)--(20,60)--(0,60);
+\draw[calcet secant](10,10)--(90,80);
+\end{graphpanel}\par\medskip
+\techicon{graph}\ \techicon{cas}\par
+\marginfigure{\fbox{\rule{0pt}{40bp}\rule{80bp}{0pt}}}{A long caption for the margin figure that wraps onto three lines at least.}
+\noindent Text beside the margin figure whose caption is purposely long so that it wraps onto three lines in the margin.\par
+\end{document}

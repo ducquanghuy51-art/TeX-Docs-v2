@@ -1,0 +1,32 @@
+{
+  "stable": true,
+  "passes": [
+    {
+      "pass": 1,
+      "exit_code": 0,
+      "reference_hashes": {
+        "sample.aux": "c5fd8901814a03c156ef6422becedb556c375585ab714c8dd3ec19cf071fc72e"
+      },
+      "rerun_requested": true,
+      "references_stable": false
+    },
+    {
+      "pass": 2,
+      "exit_code": 0,
+      "reference_hashes": {
+        "sample.aux": "2af6a5f18179db340ce19da2749ec42361a052ed2404e475395ff344eef6f13c"
+      },
+      "rerun_requested": true,
+      "references_stable": false
+    },
+    {
+      "pass": 3,
+      "exit_code": 0,
+      "reference_hashes": {
+        "sample.aux": "2af6a5f18179db340ce19da2749ec42361a052ed2404e475395ff344eef6f13c"
+      },
+      "rerun_requested": false,
+      "references_stable": true
+    }
+  ]
+}

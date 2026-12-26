@@ -1,0 +1,176 @@
+%% igm-layout.sty -- trim size, mirrored margins, vertical grid, screen/print output.
+%% No measurements here: everything comes from igm-tokens.sty.
+\ProvidesExplPackage{igm-layout}{2026-11-28}{0.2-m2a}{Page layout}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-draw}
+
+\str_new:N \l__igm_mode_str
+\str_new:N \l__igm_group_str
+\str_new:N \l__igm_frame_str
+\cs_new_protected:Npn \__igm_read_option:Nnn #1#2#3
+  { \cs_if_exist:NTF \IgmOption { \str_set:Nx #1 { \IgmOption {#2} } } { \str_set:Nn #1 {#3} } }
+\__igm_read_option:Nnn \l__igm_mode_str  { mode }      { screen }
+\__igm_read_option:Nnn \l__igm_group_str { pagegroup } { none }
+\__igm_read_option:Nnn \l__igm_frame_str { showframe } { false }
+
+%% ================================================================ geometry
+%% screen: the sheet IS the trim. print: the sheet adds the print offset on every side
+%% and the trim sits inside it as the geometry "layout".
+\dim_new:N \g_igm_trim_x_dim     %% trim top-left, measured from the sheet's top-left
+\dim_new:N \g_igm_trim_y_dim
+\str_if_eq:VnT \l__igm_mode_str { print }
+  { \dim_gset:Nn \g_igm_trim_x_dim { \IgmDim { print/offset } }
+    \dim_gset:Nn \g_igm_trim_y_dim { \IgmDim { print/offset } } }
+
+\RequirePackage { geometry }
+\cs_new_protected:Npn \__igm_geometry:n #1 { \geometry {#1} }
+\str_if_eq:VnTF \l__igm_mode_str { print }
+  {
+    \exp_args:Nx \__igm_geometry:n
+      { paperwidth   = \dim_eval:n { \IgmDim { print/sheet-w } } ,
+        paperheight  = \dim_eval:n { \IgmDim { print/sheet-h } } ,
+        layoutwidth  = \dim_eval:n { \IgmDim { page/trim-w } } ,
+        layoutheight = \dim_eval:n { \IgmDim { page/trim-h } } ,
+        layouthoffset = \dim_use:N \g_igm_trim_x_dim ,
+        layoutvoffset = \dim_use:N \g_igm_trim_y_dim }
+  }
+  {
+    \exp_args:Nx \__igm_geometry:n
+      { paperwidth = \dim_eval:n { \IgmDim { page/trim-w } } ,
+        paperheight = \dim_eval:n { \IgmDim { page/trim-h } } }
+  }
+%% GEO-02 and ADR-07. Running furniture is drawn by hooks, so LaTeX's own head and foot take no room.
+\exp_args:Nx \__igm_geometry:n
+  { inner = \dim_eval:n { \IgmDim { margin/inner } } ,
+    textwidth = \dim_eval:n { \IgmDim { text/width } } ,
+    top = \dim_eval:n { \IgmDim { text/top } } ,
+    textheight = \dim_eval:n { \IgmDim { text/height } + \IgmDim { text/height-slack } } ,
+    headheight = \dim_eval:n { \c_zero_dim } ,
+    headsep = \dim_eval:n { \c_zero_dim } ,
+    footskip = \dim_eval:n { \c_zero_dim } ,
+    marginparwidth = \dim_eval:n { \c_zero_dim } ,
+    marginparsep = \dim_eval:n { \c_zero_dim } }
+\setlength \topskip { \IgmDim { text/topskip } }
+\AtBeginDocument { \raggedbottom }
+
+%% ================================================================ parity helpers
+%% Reliable inside shipout hooks, where the page counter is that of the page being shipped.
+\cs_new:Npn \IgmIfRecto #1#2 { \int_if_odd:nTF { \c@page } {#1} {#2} }
+%% L = left edge of the text frame of the current page (GEO-02)
+\cs_new:Npn \IgmFrameLeft
+  { \IgmIfRecto { \IgmDim { margin/L-recto } } { \IgmDim { margin/L-verso } } }
+
+%% M0-BLEED: clip for full-bleed art: bleed above, below and outside, none at the spine.
+%% Use inside a picture whose origin is the trim top-left (see \IgmPageOverlay).
+\NewDocumentCommand \IgmBleedClipPath { }
+  {
+    \__igm_bleed_path:ee
+      { \IgmIfRecto { \dim_eval:n { \c_zero_dim } } { \dim_eval:n { - \IgmDim { page/bleed } } } }
+      { \IgmIfRecto { \dim_eval:n { \IgmDim { page/trim-w } + \IgmDim { page/bleed } } }
+                    { \dim_eval:n { \IgmDim { page/trim-w } } } }
+  }
+\cs_new_protected:Npn \__igm_bleed_path:nn #1#2
+  { \IgmShapePath { x0 = {#1} , x1 = {#2} , y0 = { - \IgmDim { page/bleed } } ,
+                    y1 = { \IgmDim { page/trim-h } + \IgmDim { page/bleed } } } }
+\cs_generate_variant:Nn \__igm_bleed_path:nn { ee }
+
+%% ================================================================ page-anchored drawing
+%% \IgmPageOverlay{content}: a zero-size picture, for use in shipout hooks, whose origin is
+%% the TRIM top-left corner of the sheet (y downwards in the igm-draw convention).
+\NewDocumentCommand \IgmPageOverlay { +m }
+  {
+    \put ( 0 , 0 )
+      {
+        \begin { tikzpicture } [ overlay ]
+          \pgftransformshift
+            { \pgfpoint { \dim_use:N \g_igm_trim_x_dim } { - \dim_use:N \g_igm_trim_y_dim } }
+          #1
+        \end { tikzpicture }
+      }
+  }
+
+%% ================================================================ page boxes and page group
+\fp_new:N \l__igm_box_fp
+\cs_new:Npn \__igm_boxnum:n #1 { \fp_eval:n { round( \dim_to_decimal_in_bp:n { \dim_eval:n {#1} } , 3 ) } }
+\tl_new:N \g__igm_pageattr_tl
+\str_if_eq:VnT \l__igm_mode_str { print }
+  {
+    %% PDF coordinates run upwards from the bottom-left corner of the sheet
+    \tl_gset:Nx \g__igm_pageattr_tl
+      {
+        /TrimBox ~ [ \__igm_boxnum:n { \g_igm_trim_x_dim } \c_space_tl
+          \__igm_boxnum:n { \IgmDim { print/sheet-h } - \g_igm_trim_y_dim - \IgmDim { page/trim-h } } \c_space_tl
+          \__igm_boxnum:n { \g_igm_trim_x_dim + \IgmDim { page/trim-w } } \c_space_tl
+          \__igm_boxnum:n { \IgmDim { print/sheet-h } - \g_igm_trim_y_dim } ]
+        \c_space_tl
+        /BleedBox ~ [ \__igm_boxnum:n { \g_igm_trim_x_dim - \IgmDim { page/bleed } } \c_space_tl
+          \__igm_boxnum:n { \IgmDim { print/sheet-h } - \g_igm_trim_y_dim - \IgmDim { page/trim-h } - \IgmDim { page/bleed } } \c_space_tl
+          \__igm_boxnum:n { \g_igm_trim_x_dim + \IgmDim { page/trim-w } + \IgmDim { page/bleed } } \c_space_tl
+          \__igm_boxnum:n { \IgmDim { print/sheet-h } - \g_igm_trim_y_dim + \IgmDim { page/bleed } } ]
+      }
+  }
+\str_if_eq:VnT \l__igm_group_str { cmyk }  %% lint-ok: option value, not a colour
+  { \tl_gput_right:Nn \g__igm_pageattr_tl { ~ /Group ~ <</Type/Group/S/Transparency/CS/DeviceCMYK>> } }
+\cs_new_protected:Npn \__igm_set_pageattr:n #1 { \pdfvariable pageattr {#1} }
+\tl_if_empty:NF \g__igm_pageattr_tl
+  { \exp_args:NV \__igm_set_pageattr:n \g__igm_pageattr_tl }
+
+%% ================================================================ crop marks (print only, GEO-01)
+%% Eight marks: each a black hairline over a wider white line, starting one gap outside the trim.
+\cs_new_protected:Npn \__igm_mark:nnnn #1#2#3#4
+  { \pgfpathmoveto { \pgfpoint {#1} { - (#2) } } \pgfpathlineto { \pgfpoint {#3} { - (#4) } } }
+\cs_generate_variant:Nn \__igm_mark:nnnn { eeee }
+\cs_new_protected:Npn \__igm_marks_path:
+  {
+    \clist_map_inline:nn { { \c_zero_dim } , { \IgmDim { page/trim-h } } }
+      {
+        \__igm_mark:eeee { \dim_eval:n { - \IgmDim { mark/gap } - \IgmDim { mark/length } } } { \dim_eval:n {##1} }
+                         { \dim_eval:n { - \IgmDim { mark/gap } } } { \dim_eval:n {##1} }
+        \__igm_mark:eeee { \dim_eval:n { \IgmDim { page/trim-w } + \IgmDim { mark/gap } } } { \dim_eval:n {##1} }
+                         { \dim_eval:n { \IgmDim { page/trim-w } + \IgmDim { mark/gap } + \IgmDim { mark/length } } } { \dim_eval:n {##1} }
+      }
+    \clist_map_inline:nn { { \c_zero_dim } , { \IgmDim { page/trim-w } } }
+      {
+        \__igm_mark:eeee { \dim_eval:n {##1} } { \dim_eval:n { - \IgmDim { mark/gap } - \IgmDim { mark/length } } }
+                         { \dim_eval:n {##1} } { \dim_eval:n { - \IgmDim { mark/gap } } }
+        \__igm_mark:eeee { \dim_eval:n {##1} } { \dim_eval:n { \IgmDim { page/trim-h } + \IgmDim { mark/gap } } }
+                         { \dim_eval:n {##1} } { \dim_eval:n { \IgmDim { page/trim-h } + \IgmDim { mark/gap } + \IgmDim { mark/length } } }
+      }
+  }
+\cs_new_protected:Npn \__igm_crop_marks:
+  {
+    \IgmPageOverlay
+      {
+        \pgfsetstrokecolor { igmPaper } \pgfsetlinewidth { \IgmDim { mark/halo } }
+        \__igm_marks_path: \pgfusepath { stroke }
+        \pgfsetstrokecolor { igmInk } \pgfsetlinewidth { \IgmDim { mark/line } }
+        \__igm_marks_path: \pgfusepath { stroke }
+      }
+  }
+\str_if_eq:VnT \l__igm_mode_str { print }
+  { \AddToHook { shipout/foreground } [ igm/cropmarks ] { \__igm_crop_marks: } }
+
+%% ================================================================ showframe
+\cs_new_protected:Npn \__igm_vguide:n #1
+  { \IgmShapePath { x0 = {#1} , x1 = {#1} , y0 = { \IgmDim { text/top } } , y1 = { \IgmDim { text/bottom } } } }
+\cs_new_protected:Npn \__igm_showframe:
+  {
+    \IgmPageOverlay
+      {
+        \pgfsetstrokecolor { igmDebug } \pgfsetlinewidth { \IgmDim { mark/line } }
+        \IgmShapePath { x0 = { \c_zero_dim } , y0 = { \c_zero_dim } ,
+                        x1 = { \IgmDim { page/trim-w } } , y1 = { \IgmDim { page/trim-h } } }
+        \IgmBleedClipPath
+        \IgmShapePath { x0 = { \IgmFrameLeft } , x1 = { \IgmFrameLeft + \IgmDim { text/width } } ,
+                        y0 = { \IgmDim { text/top } } , y1 = { \IgmDim { text/top } + \IgmDim { text/height } } }
+        \__igm_vguide:n { \IgmFrameLeft + \IgmDim { col/margin-w } }
+        \__igm_vguide:n { \IgmFrameLeft + \IgmDim { col/body-x } }
+        %% the three index columns (GEO-09)
+        \int_step_inline:nnn { 0 } { 2 }
+          { \__igm_vguide:n { \IgmFrameLeft + \IgmDim { idx/col-pitch } * ##1 }
+            \__igm_vguide:n { \IgmFrameLeft + \IgmDim { idx/col-pitch } * ##1 + \IgmDim { idx/col-w } } }
+        \pgfusepath { stroke }
+      }
+  }
+\str_if_eq:VnT \l__igm_frame_str { true }
+  { \AddToHook { shipout/foreground } [ igm/showframe ] { \__igm_showframe: } }

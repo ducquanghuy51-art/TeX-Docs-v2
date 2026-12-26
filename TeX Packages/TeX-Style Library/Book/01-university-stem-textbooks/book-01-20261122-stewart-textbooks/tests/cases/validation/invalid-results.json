@@ -1,0 +1,267 @@
+[
+  {
+    "case": "mcq-none",
+    "error": "STV-MCQ-TRUE",
+    "passed": true
+  },
+  {
+    "case": "mcq-missing",
+    "error": "STV-MCQ-MISSING",
+    "passed": true
+  },
+  {
+    "case": "mcq-two",
+    "error": "STV-MCQ-TRUE",
+    "passed": true
+  },
+  {
+    "case": "tf-missing",
+    "error": "STV-TF-MISSING",
+    "passed": true
+  },
+  {
+    "case": "saq-long",
+    "error": "STV-SAQ-LENGTH",
+    "passed": true
+  },
+  {
+    "case": "mcq-duplicate",
+    "error": "STV-MCQ-DUPLICATE",
+    "passed": true
+  },
+  {
+    "case": "saq-long-negative",
+    "error": "STV-SAQ-LENGTH",
+    "passed": true
+  },
+  {
+    "case": "saq-empty",
+    "error": "STV-SAQ-FORMAT",
+    "passed": true
+  },
+  {
+    "case": "saq-point",
+    "error": "STV-SAQ-FORMAT",
+    "passed": true
+  },
+  {
+    "case": "saq-comma",
+    "error": "STV-SAQ-FORMAT",
+    "passed": true
+  },
+  {
+    "case": "saq-letters",
+    "error": "STV-SAQ-FORMAT",
+    "passed": true
+  },
+  {
+    "case": "saq-minus",
+    "error": "STV-SAQ-FORMAT",
+    "passed": true
+  },
+  {
+    "case": "saq-plus",
+    "error": "STV-SAQ-FORMAT",
+    "passed": true
+  },
+  {
+    "case": "level-example",
+    "error": "STV-CHOICE",
+    "passed": true
+  },
+  {
+    "case": "level-question",
+    "error": "STV-CHOICE",
+    "passed": true
+  },
+  {
+    "case": "mode",
+    "error": "STV-MODE",
+    "passed": true
+  },
+  {
+    "case": "theme",
+    "error": "STV-THEME",
+    "passed": true
+  },
+  {
+    "case": "inner-negative",
+    "error": "STV-DIMENSION",
+    "passed": true
+  },
+  {
+    "case": "outer-small",
+    "error": "STV-GRID",
+    "passed": true
+  },
+  {
+    "case": "inner-nounit",
+    "error": "STV-DIMENSION",
+    "passed": true
+  },
+  {
+    "case": "binding-negative",
+    "error": "STV-DIMENSION",
+    "passed": true
+  },
+  {
+    "case": "grid-no-width",
+    "error": "STV-GRID",
+    "passed": true
+  },
+  {
+    "case": "font-zero",
+    "error": "STV-POSITIVE",
+    "passed": true
+  },
+  {
+    "case": "font-bad",
+    "error": "STV-NUMBER",
+    "passed": true
+  },
+  {
+    "case": "font-leading",
+    "error": "STV-LEADING",
+    "passed": true
+  },
+  {
+    "case": "ratio-one",
+    "error": "STV-RATIO",
+    "passed": true
+  },
+  {
+    "case": "ratio-negative",
+    "error": "STV-NONNEGATIVE",
+    "passed": true
+  },
+  {
+    "case": "gap-negative",
+    "error": "STV-NONNEGATIVE",
+    "passed": true
+  },
+  {
+    "case": "align-bad",
+    "error": "STV-CHOICE",
+    "passed": true
+  },
+  {
+    "case": "ratio-sum",
+    "error": "STV-RATIO",
+    "passed": true
+  },
+  {
+    "case": "graph-unit",
+    "error": "STV-POSITIVE",
+    "passed": true
+  },
+  {
+    "case": "graph-range",
+    "error": "STV-RANGE",
+    "passed": true
+  },
+  {
+    "case": "graph-number",
+    "error": "STV-NUMBER",
+    "passed": true
+  },
+  {
+    "case": "graph-ticks",
+    "error": "STV-TICKS",
+    "passed": true
+  },
+  {
+    "case": "graph-bool",
+    "error": "STV-CHOICE",
+    "passed": true
+  },
+  {
+    "case": "bbt-width",
+    "error": "STV-POSITIVE",
+    "passed": true
+  },
+  {
+    "case": "bbt-sign",
+    "error": "STV-BBT-SIGN",
+    "passed": true
+  },
+  {
+    "case": "bbt-y-count",
+    "error": "STV-BBT-LIST",
+    "passed": true
+  },
+  {
+    "case": "bbt-x-count",
+    "error": "STV-BBT-LIST",
+    "passed": true
+  },
+  {
+    "case": "bbt-coefficient",
+    "error": "STV-CHOICE",
+    "passed": true
+  },
+  {
+    "case": "score-negative",
+    "error": "STV-NONNEGATIVE",
+    "passed": true
+  },
+  {
+    "case": "score-text",
+    "error": "STV-NUMBER",
+    "passed": true
+  },
+  {
+    "case": "essay-icon",
+    "error": "STV-CHOICE",
+    "passed": true
+  },
+  {
+    "case": "icon-scale",
+    "error": "STV-POSITIVE",
+    "passed": true
+  },
+  {
+    "case": "icon-name",
+    "error": "STV-CHOICE",
+    "passed": true
+  },
+  {
+    "case": "model-field",
+    "error": "STV-CHOICE",
+    "passed": true
+  },
+  {
+    "case": "project-height",
+    "error": "STV-DIMENSION",
+    "passed": true
+  },
+  {
+    "case": "margin-height",
+    "error": "STV-DIMENSION",
+    "passed": true
+  },
+  {
+    "case": "mcq-empty",
+    "error": "STV-EMPTY",
+    "passed": true
+  },
+  {
+    "case": "mcq-marker-only",
+    "error": "STV-EMPTY",
+    "passed": true
+  },
+  {
+    "case": "tf-empty",
+    "error": "STV-EMPTY",
+    "passed": true
+  },
+  {
+    "case": "tf-duplicate",
+    "error": "STV-TF-DUPLICATE",
+    "passed": true
+  },
+  {
+    "case": "grid-too-narrow",
+    "error": "STV-GRID",
+    "passed": true
+  }
+]

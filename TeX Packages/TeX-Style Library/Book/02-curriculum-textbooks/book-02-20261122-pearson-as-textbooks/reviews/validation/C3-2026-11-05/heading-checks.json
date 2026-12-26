@@ -1,0 +1,93 @@
+{
+  "targeted_pages": 6,
+  "first_page_heading_groups": [
+    [
+      {
+        "x": 106.78900146484375,
+        "y": 66.26458740234375,
+        "bottom": 88.86271667480469,
+        "text": "Complex numbers"
+      }
+    ],
+    [
+      {
+        "x": 106.78900146484375,
+        "y": 166.86962890625,
+        "bottom": 189.46775817871094,
+        "text": "Understand and use the definitions of imaginary and"
+      },
+      {
+        "x": 106.78900146484375,
+        "y": 186.59564208984375,
+        "bottom": 209.1937713623047,
+        "text": "complex numbers and solve quadratic equations that"
+      },
+      {
+        "x": 106.78900146484375,
+        "y": 206.32159423828125,
+        "bottom": 228.9197235107422,
+        "text": "have complex roots"
+      }
+    ],
+    [
+      {
+        "x": 51.02399826049805,
+        "y": 303.6356201171875,
+        "bottom": 326.2337646484375,
+        "text": "Understand and use the definitions of imaginary and complex"
+      },
+      {
+        "x": 51.02399826049805,
+        "y": 323.3616027832031,
+        "bottom": 345.9597473144531,
+        "text": "numbers and solve quadratic equations that have complex"
+      },
+      {
+        "x": 51.02399826049805,
+        "y": 343.0876159667969,
+        "bottom": 365.6857604980469,
+        "text": "roots"
+      }
+    ],
+    [
+      {
+        "x": 106.78900146484375,
+        "y": 437.03961181640625,
+        "bottom": 459.63775634765625,
+        "text": "Complex numbers"
+      },
+      {
+        "x": 106.78900146484375,
+        "y": 456.765625,
+        "bottom": 479.36376953125,
+        "text": "and their geometric interpretation"
+      }
+    ]
+  ],
+  "marker_pages": {
+    "BODY-SHORT": 1,
+    "BODY-LONG": 1,
+    "BODY-STAR:": 1,
+    "BODY-FORCED": 1,
+    "BODY-EDGE": 3,
+    "BODY-STAR-EDGE": 5
+  },
+  "aligned_continuations": true,
+  "numbered_and_star_edge_cases_move_with_body": true,
+  "labels_and_short_toc_titles": true,
+  "fixtures": {
+    "components": {
+      "C2_pages": 11,
+      "C3_pages": 11
+    },
+    "pagination": {
+      "C2_pages": 20,
+      "C3_pages": 20
+    },
+    "typography": {
+      "C2_pages": 1,
+      "C3_pages": 1
+    }
+  },
+  "sample_pages": 11
+}

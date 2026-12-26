@@ -1,0 +1,219 @@
+%% igcse-headings.sty -- CMP-21..23 (so chuong, tieu de), CMP-27 (Extended),
+%% CMP-28, 29 (tieu de muc). BR-19, BR-20. CMP-30 (Exercise) thuoc M6.
+%% Cung cap ham dat tuyet doi cho boxes/figures (nap sau file nay, II.2).
+%% Cach dung:
+%%   \igcUnit{1}{Number}
+%%   \chapter{Reviewing number concepts}     % mo trang moi, ve so + tieu de
+%%   \begin{chapteropener}
+%%     \keywords{\item ...}  \learnbox{\item ...}
+%%     \chapterfigure[w=..,h=..]{tep hoac de trong}{chu thich}  % LUON cuoi
+%%     Doan mo dau...
+%%   \end{chapteropener}
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{igcse-headings}[2026-11-27 v0.1 IGCSE headings (M5)]
+
+\RequirePackage{igcse-tokens}
+\RequirePackage{igcse-colors}
+\RequirePackage{igcse-fonts}
+\RequirePackage{igcse-geometry}
+\RequirePackage{igcse-pagestyles}
+\RequirePackage{igcse-body}
+\RequirePackage{igcse-sidenotes}
+
+% ---------------- dat tuyet doi ----------------
+% \igc@abs{x}{y tu mep tren}{noi dung} : chi dung ben trong \igc@absblock
+\newcommand\igc@abs[3]{%
+  \rlap{\kern\dimexpr#1-\igcDim{main.x.\igcPageSide}\relax
+    \lower\dimexpr#2-\igcDim{fm.vii.base}\relax\hbox{#3}}}
+% khoi khong chiem cho, goc tai baseline dong dau trang (78.14). Dung sau
+% \igc@topline (dong moc) tren cung mot trang.
+\newbox\igc@absbox
+\newcommand\igc@absblock[1]{%
+  \par\setbox\igc@absbox\hbox{#1}%
+  \ht\igc@absbox=\z@ \dp\igc@absbox=\z@ \wd\igc@absbox=\z@
+  \nointerlineskip\copy\igc@absbox\prevdepth=\z@}
+\newcommand\igc@topline{%
+  \par\nointerlineskip
+  \hbox{\vrule\@width\z@\@height\igcDim{text.topskip}\@depth\z@}%
+  \prevdepth=\z@}
+% sau cac khoi tuyet doi: baseline dong chu ke tiep = #1 (tu mep tren trang)
+\newcommand\igc@nextbaseline[1]{%
+  \par\vskip\dimexpr#1-\igcDim{fm.vii.base}-\igcDim{base}-\parskip\relax
+  \prevdepth=\z@}
+% x cot le / cot chinh cua trang hien tai
+\newcommand\igc@sbx{\igcDim{sidebar.x.\igcPageSide}}
+\newcommand\igc@mnx{\igcDim{main.x.\igcPageSide}}
+
+% ---------------- Unit va chuong ----------------
+\gdef\igc@unitnum{}
+\NewDocumentCommand\igcUnit{mm}{%
+  \gdef\igc@unitnum{#1}\gdef\igc@unittopic{#2}}
+
+% CMP-22: so chuong rong ruot = net 2.0 muc COL-01 truoc, ruot trang de sau
+\newcommand\igc@chapternum[1]{%
+  \hbox{%
+    \rlap{%
+      \pdfextension literal page
+        {1 Tr \strip@pt\dimexpr\igcDim{num.stroke}*7200/7227\relax\space
+         w 1 j 0 0 0 1 K}%
+      \color{COL01}\igcTypNUM #1%
+      \pdfextension literal page{0 Tr 1 w}}%
+    \color{COL13}\igcTypNUM #1}}
+
+\newdimen\igc@titlelast % baseline dong tieu de chuong cuoi cung
+\newbox\igc@titlebox
+% CMP-23: ngat dong tham lam theo cot chinh (rightskip fil: hoa -> lay dong
+% truoc dai nhat); \igcbr de ep ngat
+\newcommand\igc@chaptertitle[1]{%
+  \setbox\igc@titlebox\vtop{%
+    \hsize=\igcDim{main.w}\relax\linewidth=\hsize
+    \parindent=\z@ \parskip=\z@ \igc@ragged
+    \rightskip=\z@ \@plus 1fil\relax
+    \color@begingroup
+    \leavevmode\color{COL01}\igcTypCHT\strut\ignorespaces#1\unskip\par
+    \xdef\igc@titlelines{\the\prevgraf}%
+    \color@endgroup}%
+  \global\igc@titlelast=\dimexpr\igcDim{title.base1}
+    +\numexpr\igc@titlelines-1\relax\dimexpr\igcDim{title.lead}\relax\relax}
+
+\RenewDocumentCommand\chapter{somm}{}% (ghi de ben duoi)
+\RenewDocumentCommand\chapter{som}{%
+  \clearpage
+  \refstepcounter{chapter}%
+  \edef\igc@ctxargs{chapter=\arabic{chapter}%
+    \ifdefempty\igc@unitnum{}{,unit=\igc@unitnum}}%
+  \expandafter\igc@setchapterctx\expandafter{\igc@ctxargs}%
+  \edef\igc@tmp{\noexpand\igcRunningHead[\arabic{chapter}]}%
+  \igc@tmp{#3}%
+  \ifdefempty\igc@unitnum{}{%
+    \edef\igc@tmp{\noexpand\igcFooterLabel{Unit \igc@unitnum:
+      \unexpanded\expandafter{\igc@unittopic}}}\igc@tmp}%
+  \igc@topline
+  \igc@chaptertitle{#3}%
+  % ADR-08: canh trai tai sidebar + 35.09. So qua rong (hai chu so, rong ~130)
+  % se de len tieu de -> lui sang trai vua du de khong vuot mep phai cot le
+  \sbox\@tempboxa{\igc@chapternum{\arabic{chapter}}}%
+  \@tempdima=\dimexpr\igc@sbx+\igcDim{num.x.off}\relax
+  \@tempdimb=\dimexpr\igc@sbx+\igcDim{sidebar.w.chapter}-\wd\@tempboxa\relax
+  \ifdim\@tempdima>\@tempdimb \@tempdima=\@tempdimb \fi
+  \edef\igc@numx{\the\@tempdima}%
+  \igc@absblock{%
+    \igc@abs{\igc@numx}{\igcDim{num.base}}
+      {\igc@chapternum{\arabic{chapter}}}%
+    \igc@abs{\igc@mnx}{\igcDim{title.base1}}{\box\igc@titlebox}}%
+  \@afterheading}
+\newcommand\igc@setchapterctx[1]{\igcSetPageContext[#1]{chapter}}
+
+% moi truong mo dau chuong: parskip than 5.67; \chapterfigure dat nhip
+\newenvironment{chapteropener}
+  {\par\parskip=\igcDim{parskip.body}\relax}
+  {\par}
+
+% ---------------- CMP-27: dau hieu Extended ----------------
+% \igc@extmark{dinh dai}{day dai} (tu mep tren trang); dung trong \igc@absblock.
+% x do tren mat verso, recto cong 5.67.
+\newcommand\igc@extshift[1]{%
+  \dimexpr\igcDim{#1}-\igcDim{sidebar.x.verso}+\igc@sbx\relax}
+\newcommand\igc@extvline[3]{%
+  \igc@abs{\dimexpr#1-\igcRulEXT/2\relax}{#3}{\vrule
+    \@width\igcRulEXT\@height\dimexpr#3-(#2)\relax\@depth\z@}}
+\newcommand\igc@exthline[3]{%
+  \igc@abs{#1}{\dimexpr#3+\igcRulEXT/2\relax}{\vrule
+    \@width\dimexpr#2-(#1)\relax\@height\igcRulEXT\@depth\z@}}
+\newcommand\igc@extmark[2]{%
+  \begingroup\color{igcAccent}%
+  % ngoac tren: chan vao 5.53, canh 20.08, chan ra 5.10, re xuong 8.5
+  \@tempdima=\dimexpr#1-\igcDim{ext.arm.gap}\relax
+  \@tempdimb=\dimexpr\@tempdima-\igcDim{ext.arm}\relax
+  \igc@exthline{\igc@extshift{ext.bracket.x}}{\igc@extshift{ext.foot.x1}}
+    {\@tempdima}%
+  \igc@extvline{\igc@extshift{ext.bracket.x}}{\@tempdimb}{\@tempdima}%
+  \igc@exthline{\igc@extshift{ext.foot.x0}}{\igc@extshift{ext.bracket.x}}
+    {\@tempdimb}%
+  \igc@extvline{\igc@extshift{ext.foot.x0}}{\@tempdimb}
+    {\dimexpr\@tempdimb+\igcDim{ext.leg}\relax}%
+  % ngoac duoi (guong)
+  \@tempdima=\dimexpr#2+\igcDim{ext.arm.gap}\relax
+  \@tempdimb=\dimexpr\@tempdima+\igcDim{ext.arm}\relax
+  \igc@exthline{\igc@extshift{ext.bracket.x}}{\igc@extshift{ext.foot.x1}}
+    {\@tempdima}%
+  \igc@extvline{\igc@extshift{ext.bracket.x}}{\@tempdima}{\@tempdimb}%
+  \igc@exthline{\igc@extshift{ext.foot.x0}}{\igc@extshift{ext.bracket.x}}
+    {\@tempdimb}%
+  \igc@extvline{\igc@extshift{ext.foot.x0}}
+    {\dimexpr\@tempdimb-\igcDim{ext.leg}\relax}{\@tempdimb}%
+  % nhan doc, doc tu duoi len; can giua theo giua dai
+  \sbox\@tempboxa{\igcTypEXT EXTENDED}%
+  % rotatebox dat mep trai hop tai diem goc: lui them chieu cao chu
+  \igc@abs{\dimexpr\igc@extshift{ext.label.x}-\ht\@tempboxa\relax}
+    {\dimexpr(#1+#2)/2+\wd\@tempboxa/2+\igcDim{ext.label.off}\relax}
+    {\rlap{\rotatebox[origin=lB]{90}{\copy\@tempboxa}}}%
+  \endgroup}
+% \extendedmark{dinh}{day}: danh dau mot dai bat ky tren trang hien tai
+\newcommand\extendedmark[2]{\igc@absblock{\igc@extmark{#1}{#2}}}
+
+% ---------------- CMP-28, 29: tieu de muc (ADR-12, ADR-22) ----------------
+\newdimen\igc@skipbefore \igc@skipbefore=-\maxdimen
+% \igcSkipBefore{d}: khoang baseline truoc tieu de KE TIEP
+\newcommand\igcSkipBefore[1]{\global\igc@skipbefore=\dimexpr#1\relax}
+\newdimen\igc@headgapv
+% \igcTopShift{d}: ha tieu de KE TIEP them d khi no dung dau trang
+\newdimen\igc@topshift
+\newcommand\igcTopShift[1]{\global\igc@topshift=\dimexpr#1\relax}
+\newbox\igc@headbox
+% #1 khoang truoc mac dinh, #2 baseline khi dau trang, #3 khoang sau;
+% hop mot dong da dung san trong \igc@headbox
+\newcommand\igc@heading[3]{%
+  \par
+  \ifdim\pagegoal=\maxdimen
+    \igc@topline
+    \igc@headgapv=\dimexpr#2-\igcDim{fm.vii.base}+\igc@topshift\relax
+    \global\igc@topshift=\z@
+  \else
+    \addpenalty{-\@highpenalty}%
+    \ifdim\igc@skipbefore>-\maxdimen
+      \igc@headgapv=\igc@skipbefore
+    \else
+      \igc@headgapv=\dimexpr#1\relax
+    \fi
+    \advance\igc@headgapv-\prevdepth
+  \fi
+  \global\igc@skipbefore=-\maxdimen
+  \nointerlineskip\vskip\igc@headgapv
+  \ht\igc@headbox=\z@ \dp\igc@headbox=\z@
+  \copy\igc@headbox
+  \nobreak
+  \vskip\dimexpr#3-\igcDim{base}-\parskip\relax
+  \prevdepth=\z@
+  \@nobreaktrue
+  \everypar{\if@nobreak\global\@nobreakfalse\clubpenalty\@M\everypar{}\fi}}
+\newcommand\igc@subcolour{\color{igcAccent!60!white}}
+
+% L1: so Formata-BoldCondensed 18 canh phai vao cot le, baseline thap hon 1.0
+\RenewDocumentCommand\section{som}{%
+  \refstepcounter{section}%
+  % \color@begingroup: lenh tra mau phai nam trong hop (neu khong, mau tieu de
+  % lan sang than bai)
+  \setbox\igc@headbox\hbox to\z@{\color@begingroup
+    % so muc nam trong cot le: giu cho de hop le ne (nhu tieu de Exercise)
+    \igc@sidereserve{side.sec.rise}{side.sec.clear}%
+    \sbox\@tempboxa{\color{igcAccent}\igcTypSECN\thesection}%
+    \rlap{\kern\dimexpr\igcDim{secn.x1.\igcPageSide}-\igc@mnx
+        -\wd\@tempboxa\relax
+      \lower\igcDim{secn.base.drop}\copy\@tempboxa}%
+    \color{igcAccent}\igcTypSECOne\ignorespaces#3\color@endgroup\hss}%
+  \igc@heading{\igcDim{sec.before.l1}}{\igcDim{sec.top.base}}
+    {\igcDim{title.to.text}}}
+\RenewDocumentCommand\subsection{som}{%
+  \setbox\igc@headbox\hbox to\z@{\color@begingroup
+    \igc@subcolour\igcTypSECTwo#3\color@endgroup\hss}%
+  \igc@heading{\igcDim{sec.before.sub}}{\igcDim{sec.top.sub}}
+    {\igcDim{sec.after.l2}}}
+\RenewDocumentCommand\subsubsection{som}{%
+  \setbox\igc@headbox\hbox to\z@{\color@begingroup
+    \igc@subcolour\igcTypSECThree#3\color@endgroup\hss}%
+  \igc@heading{\igcDim{sec.before.sub}}{\igcDim{sec.top.sub}}
+    {\igcDim{sec.after.l3}}}
+\newcommand\livingmaths{\subsubsection{Living maths}}
+
+\endinput

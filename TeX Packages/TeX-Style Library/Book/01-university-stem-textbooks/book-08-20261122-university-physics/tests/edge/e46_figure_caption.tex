@@ -1,0 +1,10 @@
+% GAP-06: figure caption command tied to the Phase 5 figure counter; BUG-36: no silent shrinking.
+\documentclass{article}
+\usepackage{pearson_physics_pages}
+\begin{document}
+\PTSetChapter{1}
+\PGRow{main}{\FigIn{figures/fig_1_12.tikz}\par \PTFigCaption{}{CAPAUTO adds two vectors.}\label{f:a}}
+\PTFigCaption[Figure ]{1.33}{CAPMANUAL Exercises 1.31 and 1.38.}\label{f:m}
+\PTFigCaption{}{CAPNEXT.}\label{f:n}
+R[a=\ref{f:a}] R[m=\ref{f:m}] R[n=\ref{f:n}]
+\end{document}

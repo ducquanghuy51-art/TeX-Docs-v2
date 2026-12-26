@@ -1,0 +1,3882 @@
+{
+ "description": "Diem do tren trang goc, don vi U (anh rong 1104 px). expect = tri so trong design/master-spec.md (hoac file phan ghi o truong spec). Khong chua anh hay van ban cua sach.",
+ "pages": {
+  "3": {
+   "probes": [
+    {
+     "id": "band-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 30,
+     "to": 80,
+     "side": "first",
+     "color": "#FFDE2F",
+     "tol": 60,
+     "expect": 55,
+     "spec": "CMP-01 x=55",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 1020,
+     "to": 1075,
+     "side": "last",
+     "color": "#FFDE2F",
+     "tol": 60,
+     "expect": 1049,
+     "spec": "CMP-01 x=1049",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 552,
+     "from": 20,
+     "to": 90,
+     "side": "last",
+     "color": "#FFDE2F",
+     "tol": 60,
+     "expect": 54,
+     "spec": "CMP-01 y=54",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      200,
+      8,
+      240,
+      18
+     ],
+     "spec": "COL-01",
+     "expect": "#FFDE2F",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "hero-box-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 135,
+     "from": 60,
+     "to": 100,
+     "side": "first",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 84,
+     "spec": "CMP-02 mep trai khoi chu",
+     "thin_stroke": true
+    },
+    {
+     "id": "hero-bar-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 130,
+     "from": 960,
+     "to": 1035,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 1004,
+     "spec": "CMP-02 o ToC: thanh den 1004"
+    },
+    {
+     "id": "hero-box-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 400,
+     "from": 85,
+     "to": 112,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 101,
+     "spec": "CMP-02 y=101"
+    },
+    {
+     "id": "hero-box-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 400,
+     "from": 135,
+     "to": 175,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 158,
+     "spec": "CMP-02 y=158"
+    },
+    {
+     "id": "hero-bar-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 800,
+     "from": 100,
+     "to": 130,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 117,
+     "spec": "CMP-02 thanh y=117"
+    },
+    {
+     "id": "hero-bar-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 800,
+     "from": 128,
+     "to": 165,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 141,
+     "spec": "CMP-02 thanh y=141"
+    },
+    {
+     "id": "toc-first-baseline",
+     "metric": "A3",
+     "kind": "baseline",
+     "box": [
+      70,
+      188,
+      330,
+      212
+     ],
+     "spec": "M01: ToC trang dau baseline 205",
+     "expect": 205
+    },
+    {
+     "id": "toc-about-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      70,
+      190,
+      200,
+      209
+     ],
+     "spec": "CMP-08 +0",
+     "expect": 84
+    },
+    {
+     "id": "toc-about-width",
+     "metric": "A6",
+     "kind": "line_width",
+     "box": [
+      70,
+      188,
+      330,
+      212
+     ],
+     "spec": "TYP-TOC-CH"
+    },
+    {
+     "id": "toc-ch1-title-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      120,
+      240,
+      300,
+      262
+     ],
+     "spec": "CMP-05 +47",
+     "expect": 131
+    },
+    {
+     "id": "toc-ch1-title-baseline",
+     "metric": "A3",
+     "kind": "baseline",
+     "box": [
+      120,
+      238,
+      495,
+      266
+     ],
+     "spec": "VR-G: 205 + 2G",
+     "expect": 257
+    },
+    {
+     "id": "toc-ch1-title-width",
+     "metric": "A6",
+     "kind": "line_width",
+     "box": [
+      120,
+      238,
+      495,
+      266
+     ],
+     "spec": "TYP-TOC-CH"
+    },
+    {
+     "id": "toc-sec-number-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      70,
+      266,
+      120,
+      288
+     ],
+     "spec": "CMP-06 so tai +0",
+     "expect": 84
+    },
+    {
+     "id": "toc-sec-title-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      122,
+      266,
+      250,
+      288
+     ],
+     "spec": "CMP-06 ten +47",
+     "expect": 131
+    },
+    {
+     "id": "toc-sec-title-width",
+     "metric": "A5",
+     "kind": "line_width",
+     "box": [
+      122,
+      264,
+      330,
+      290
+     ],
+     "spec": "TYP-TOC-SEC"
+    },
+    {
+     "id": "toc-wrap-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      140,
+      450,
+      300,
+      469
+     ],
+     "spec": "CMP-06 dong noi +69",
+     "expect": 153
+    }
+   ],
+   "source_sha256": "3450fa2a68406a275d54263476bdceeb1866439c740301b754d3b9d0002486a9"
+  },
+  "4": {
+   "probes": [
+    {
+     "id": "band-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 30,
+     "to": 80,
+     "side": "first",
+     "color": "#FFDE2F",
+     "tol": 60,
+     "expect": 55,
+     "spec": "CMP-01 x=55",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 1020,
+     "to": 1075,
+     "side": "last",
+     "color": "#FFDE2F",
+     "tol": 60,
+     "expect": 1049,
+     "spec": "CMP-01 x=1049",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 552,
+     "from": 20,
+     "to": 90,
+     "side": "last",
+     "color": "#FFDE2F",
+     "tol": 60,
+     "expect": 54,
+     "spec": "CMP-01 y=54",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      200,
+      8,
+      240,
+      18
+     ],
+     "spec": "COL-01",
+     "expect": "#FFDE2F",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 55,
+     "from": 80,
+     "to": 112,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 102,
+     "spec": "CMP-03 front-even",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 55,
+     "from": 500,
+     "to": 560,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 531,
+     "spec": "CMP-03 front-even",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 400,
+     "from": 20,
+     "to": 52,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 37,
+     "spec": "CMP-03 front-even",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 400,
+     "from": 55,
+     "to": 90,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 73,
+     "spec": "CMP-03 front-even",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "toc-cont-baseline",
+     "metric": "A3",
+     "kind": "baseline",
+     "box": [
+      95,
+      95,
+      300,
+      121
+     ],
+     "spec": "M01: ToC trang tiep baseline 113",
+     "expect": 113
+    },
+    {
+     "id": "toc-ch9-title-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      138,
+      97,
+      300,
+      119
+     ],
+     "spec": "CMP-05 +46 trang chan",
+     "expect": 148
+    },
+    {
+     "id": "tab-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      400,
+      45,
+      440,
+      65
+     ],
+     "expect": "#015584",
+     "spec": "CMP-03 nen accent COL-02",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-halo-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 400,
+     "from": 20,
+     "to": 40,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 40,
+     "expect": 33,
+     "spec": "STR-02 quang trang 4U",
+     "groups": [
+      "frame"
+     ]
+    }
+   ],
+   "source_sha256": "6065447ecdd7ab46909ac4af612e9bdc799cefbf1c27d95d41f9f5c0c9320848"
+  },
+  "5": {
+   "probes": [
+    {
+     "id": "band-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 30,
+     "to": 80,
+     "side": "first",
+     "color": "#FFDE2F",
+     "tol": 60,
+     "expect": 55,
+     "spec": "CMP-01 x=55",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 1020,
+     "to": 1075,
+     "side": "last",
+     "color": "#FFDE2F",
+     "tol": 60,
+     "expect": 1049,
+     "spec": "CMP-01 x=1049",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 552,
+     "from": 20,
+     "to": 90,
+     "side": "last",
+     "color": "#FFDE2F",
+     "tol": 60,
+     "expect": 54,
+     "spec": "CMP-01 y=54",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      200,
+      8,
+      240,
+      18
+     ],
+     "spec": "COL-01",
+     "expect": "#FFDE2F",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 55,
+     "from": 545,
+     "to": 600,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 571,
+     "spec": "CMP-03 front-odd",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 55,
+     "from": 990,
+     "to": 1030,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 999,
+     "spec": "CMP-03 front-odd",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 700,
+     "from": 20,
+     "to": 52,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 37,
+     "spec": "CMP-03 front-odd",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 700,
+     "from": 55,
+     "to": 90,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 73,
+     "spec": "CMP-03 front-odd",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      1015,
+      1345,
+      1098,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#015584",
+     "expect": {
+      "cx": 1055.5,
+      "cy": 1386.5,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "intro-heading-baseline",
+     "metric": "A3",
+     "kind": "baseline",
+     "box": [
+      75,
+      92,
+      300,
+      124
+     ],
+     "spec": "CMP-11A baseline 116",
+     "expect": 116
+    },
+    {
+     "id": "intro-heading-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      70,
+      96,
+      200,
+      120
+     ],
+     "spec": "CMP-11A x=84",
+     "expect": 84
+    },
+    {
+     "id": "intro-heading-width",
+     "metric": "A6",
+     "kind": "line_width",
+     "box": [
+      70,
+      92,
+      300,
+      124
+     ],
+     "spec": "p02: rong 184",
+     "expect": 184
+    },
+    {
+     "id": "intro-body-baseline",
+     "metric": "A3",
+     "kind": "baseline",
+     "box": [
+      75,
+      128,
+      480,
+      156
+     ],
+     "spec": "p02: dong than dau 146",
+     "expect": 146
+    },
+    {
+     "id": "intro-body-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      70,
+      130,
+      200,
+      152
+     ],
+     "spec": "GEO-TEXT trang le 84",
+     "expect": 84
+    },
+    {
+     "id": "intro-body-width",
+     "metric": "A5",
+     "kind": "line_width",
+     "box": [
+      70,
+      128,
+      480,
+      156
+     ],
+     "spec": "TYP-BODY"
+    },
+    {
+     "id": "intro-col2-baseline",
+     "metric": "A3",
+     "kind": "baseline",
+     "box": [
+      586,
+      94,
+      1015,
+      125
+     ],
+     "spec": "M01: baseline dau ca hai cot 116",
+     "expect": 116
+    },
+    {
+     "id": "intro-col2-text-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      582,
+      98,
+      700,
+      122
+     ],
+     "spec": "CMP-13: cot 562 + 29",
+     "expect": 591
+    },
+    {
+     "id": "intro-signature-width",
+     "metric": "A6",
+     "kind": "line_width",
+     "box": [
+      550,
+      1216,
+      760,
+      1248
+     ],
+     "spec": "p02: chu ky rong 139",
+     "expect": 139
+    },
+    {
+     "id": "q16a-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1163,
+     "from": 335,
+     "to": 360,
+     "side": "first",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 345,
+     "spec": "p02 CMP-16",
+     "thin_stroke": true
+    },
+    {
+     "id": "q16a-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1163,
+     "from": 360,
+     "to": 378,
+     "side": "last",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 373,
+     "spec": "p02 CMP-16",
+     "thin_stroke": true
+    },
+    {
+     "id": "q16a-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 349,
+     "from": 1135,
+     "to": 1155,
+     "side": "first",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 1143,
+     "spec": "p02 CMP-16",
+     "thin_stroke": true
+    },
+    {
+     "id": "q16a-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 349,
+     "from": 1155,
+     "to": 1176,
+     "side": "last",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 1165,
+     "spec": "p02 CMP-16",
+     "thin_stroke": true
+    },
+    {
+     "id": "q16b-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1217,
+     "from": 380,
+     "to": 400,
+     "side": "first",
+     "color": "#015584",
+     "tol": 90,
+     "expect": 391,
+     "spec": "p02 CMP-16"
+    },
+    {
+     "id": "q16b-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1217,
+     "from": 405,
+     "to": 430,
+     "side": "last",
+     "color": "#015584",
+     "tol": 90,
+     "expect": 419,
+     "spec": "p02 CMP-16"
+    },
+    {
+     "id": "q16b-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 396,
+     "from": 1186,
+     "to": 1206,
+     "side": "first",
+     "color": "#015584",
+     "tol": 90,
+     "expect": 1196,
+     "spec": "p02 CMP-16"
+    },
+    {
+     "id": "q16b-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 396,
+     "from": 1210,
+     "to": 1232,
+     "side": "last",
+     "color": "#015584",
+     "tol": 90,
+     "expect": 1219,
+     "spec": "p02 CMP-16"
+    },
+    {
+     "id": "tab-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      650,
+      45,
+      690,
+      65
+     ],
+     "expect": "#015584",
+     "spec": "CMP-03 nen accent COL-02",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-halo-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 700,
+     "from": 20,
+     "to": 40,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 40,
+     "expect": 33,
+     "spec": "STR-02 quang trang 4U",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      1048,
+      1366,
+      1062,
+      1374
+     ],
+     "expect": "#015584",
+     "spec": "CMP-10 nen accent",
+     "groups": [
+      "frame"
+     ]
+    }
+   ],
+   "source_sha256": "4d30df378e9d03d5ebbb5ffb8956ca623e189aada29870abb0a30d3c186b762e"
+  },
+  "7": {
+   "masks": [{"box": [0, 0, 1104, 66], "reason": "Hoạ tiết nền chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [0, 80, 66, 1444], "reason": "Hoạ tiết nền chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [1030, 80, 1104, 1340], "reason": "Hoạ tiết nền chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [66, 1388, 1000, 1444], "reason": "Hoạ tiết nền chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [130, 106, 188, 234], "reason": "Hình số chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [524, 704, 942, 968], "reason": "Ảnh dán (asset giữ chỗ)", "until": "có asset thật"}],
+   "probes": [
+    {"id": "bys-tab-left", "metric": "A1", "kind": "edge", "axis": "x", "at": 1009, "from": 100, "to": 126, "side": "first", "color": "#015584", "tol": 60, "expect": 117, "spec": "CMP-22A tab cua Before you start"},
+    {"id": "bys-tab-right", "metric": "A1", "kind": "edge", "axis": "x", "at": 1009, "from": 420, "to": 470, "side": "last", "color": "#015584", "tol": 60, "expect": 443, "spec": "CMP-22A tab rong 326"},
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      1015,
+      1345,
+      1098,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#015584",
+     "expect": {
+      "cx": 1055.5,
+      "cy": 1386.5,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "card-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 700,
+     "from": 70,
+     "to": 100,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 30,
+     "expect": 84,
+     "spec": "CMP-19 x=84"
+    },
+    {
+     "id": "card-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 700,
+     "from": 985,
+     "to": 1022,
+     "side": "last",
+     "color": "#FFFFFF",
+     "tol": 30,
+     "expect": 1003,
+     "spec": "CMP-19 x=1003"
+    },
+    {
+     "id": "card-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 600,
+     "from": 68,
+     "to": 100,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 30,
+     "expect": 83,
+     "spec": "CMP-19 y=83"
+    },
+    {
+     "id": "card-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 600,
+     "from": 1340,
+     "to": 1385,
+     "side": "last",
+     "color": "#FFFFFF",
+     "tol": 30,
+     "expect": 1361,
+     "spec": "CMP-19 y=1361"
+    },
+    {
+     "id": "objectives-tab-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 318,
+     "from": 100,
+     "to": 128,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 117,
+     "spec": "CMP-22A tab x=117"
+    },
+    {
+     "id": "objectives-tab-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 318,
+     "from": 425,
+     "to": 470,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 443,
+     "spec": "CMP-22A tab x=443"
+    },
+    {
+     "id": "objectives-frame-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 500,
+     "from": 112,
+     "to": 148,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 130,
+     "spec": "CMP-22A khung x=130"
+    },
+    {
+     "id": "objectives-frame-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 500,
+     "from": 955,
+     "to": 992,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 975,
+     "spec": "CMP-22A khung x=975"
+    },
+    {
+     "id": "objectives-tint",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      548,
+      420,
+      562,
+      432
+     ],
+     "spec": "TINT-PANEL",
+     "expect": "#D9E8AF"
+    },
+    {
+     "id": "folio-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      1048,
+      1366,
+      1062,
+      1374
+     ],
+     "expect": "#015584",
+     "spec": "CMP-10 nen accent",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-halo-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1388,
+     "from": 1018,
+     "to": 1031,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 40,
+     "expect": 1026,
+     "spec": "CMP-10 quang trang",
+     "groups": [
+      "M9"
+     ]
+    },
+    {
+     "id": "folio-halo-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1388,
+     "from": 1079,
+     "to": 1092,
+     "side": "last",
+     "color": "#FFFFFF",
+     "tol": 40,
+     "expect": 1084,
+     "spec": "CMP-10 quang trang",
+     "groups": [
+      "M9"
+     ]
+    }
+   ],
+   "source_sha256": "67598c61387f0bad0071b1576affdc2dd1adce4e05809dd27dde869d49d22eed"
+  },
+  "8": {
+   "masks": [{"box": [382, 780, 460, 856], "reason": "Tranh nhân vật (asset giữ chỗ)", "until": "có asset thật"}, {"box": [298, 980, 410, 1062], "reason": "Tranh nhân vật (asset giữ chỗ)", "until": "có asset thật"}],
+   "position_only": [{"box": [372, 712, 521, 778], "reason": "Bóng thoại CMP-31 thuộc M7: chỉ chấm A3, A4"}, {"box": [379, 1065, 514, 1161], "reason": "Bóng thoại CMP-31 thuộc M7: chỉ chấm A3, A4"}],
+   "probes": [
+    {"id": "byscont-frame-left", "metric": "A1", "kind": "edge", "axis": "x", "at": 300, "from": 76, "to": 116, "side": "first", "color": "#015584", "tol": 60, "expect": 101, "spec": "CMP-22 manh tiep"},
+    {"id": "byscont-frame-right", "metric": "A1", "kind": "edge", "axis": "x", "at": 300, "from": 940, "to": 975, "side": "last", "color": "#015584", "tol": 60, "expect": 955, "spec": "CMP-22 manh tiep rong 854"},
+    {"id": "byscont-frame-bottom", "metric": "A1", "kind": "edge", "axis": "y", "at": 300, "from": 395, "to": 435, "side": "last", "color": "#015584", "tol": 60, "expect": 420, "spec": "CMP-22 day"},
+    {"id": "byscont-panel-color", "metric": "A7", "kind": "color", "box": [300, 190, 340, 210], "expect": "#D9E8AF", "spec": "TINT-PANEL"},
+    {"id": "byscont-check-color", "metric": "A7", "kind": "color", "box": [880, 190, 920, 210], "expect": "#EAF3D4", "spec": "TINT-CHECK"},
+    {
+     "id": "band-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 30,
+     "to": 80,
+     "side": "first",
+     "color": "#A8CF3E",
+     "tol": 90,
+     "expect": 55,
+     "spec": "CMP-01 x=55",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 1020,
+     "to": 1075,
+     "side": "last",
+     "color": "#A8CF3E",
+     "tol": 90,
+     "expect": 1049,
+     "spec": "CMP-01 x=1049",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 552,
+     "from": 20,
+     "to": 90,
+     "side": "last",
+     "color": "#A8CF3E",
+     "tol": 90,
+     "expect": 54,
+     "spec": "CMP-01 y=54",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 52,
+     "from": 80,
+     "to": 112,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 102,
+     "spec": "CMP-03 chap-even",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 52,
+     "from": 480,
+     "to": 530,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 503,
+     "spec": "CMP-03 chap-even",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 450,
+     "from": 20,
+     "to": 52,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 34,
+     "spec": "CMP-03 chap-even",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 450,
+     "from": 55,
+     "to": 90,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 70,
+     "spec": "CMP-03 chap-even",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      10,
+      1345,
+      92,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#015584",
+     "expect": {
+      "cx": 50,
+      "cy": 1386,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      440,
+      45,
+      480,
+      60
+     ],
+     "expect": "#015584",
+     "spec": "CMP-03 nen accent COL-02",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-halo-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 450,
+     "from": 20,
+     "to": 40,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 40,
+     "expect": 30,
+     "spec": "STR-02 quang trang 4U",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      43,
+      1366,
+      57,
+      1374
+     ],
+     "expect": "#015584",
+     "spec": "CMP-10 nen accent",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      560,
+      4,
+      1030,
+      26
+     ],
+     "expect": "#A8CF3E",
+     "spec": "COL-05 (trung vi vung rong)",
+     "groups": [
+      "frame"
+     ]
+    }
+   ],
+   "source_sha256": "167fcc8b410bb985cfb86ef251804a74002619276b7ca4ff89d2c2d6cc7686c8"
+  },
+  "9": {
+      "position_only": [
+        {"box": [101, 364, 266, 405], "reason": "Bóng thoại CMP-31 thuộc M7: chỉ chấm A3, A4"},
+        {"box": [430, 330, 511, 376], "reason": "Bóng thoại CMP-31 thuộc M7: chỉ chấm A3, A4"},
+        {"box": [374, 623, 494, 688], "reason": "Bóng thoại CMP-31 thuộc M7: chỉ chấm A3, A4"}
+      ],
+      "masks": [
+        {"box": [97, 408, 205, 518], "reason": "Tranh nhân vật (asset giữ chỗ)", "until": "có asset thật"},
+        {"box": [385, 380, 488, 494], "reason": "Tranh nhân vật (asset giữ chỗ)", "until": "có asset thật"},
+        {"box": [325, 692, 482, 801], "reason": "Tranh nhân vật (asset giữ chỗ)", "until": "có asset thật"},
+        {"box": [611, 193, 989, 453], "reason": "Ảnh chụp (asset giữ chỗ)", "until": "có asset thật"}
+      ],
+   "probes": [
+    {
+     "id": "band-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 30,
+     "to": 80,
+     "side": "first",
+     "color": "#A8CF3E",
+     "tol": 90,
+     "expect": 55,
+     "spec": "CMP-01 x=55",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 1020,
+     "to": 1075,
+     "side": "last",
+     "color": "#A8CF3E",
+     "tol": 90,
+     "expect": 1049,
+     "spec": "CMP-01 x=1049",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 552,
+     "from": 20,
+     "to": 90,
+     "side": "last",
+     "color": "#A8CF3E",
+     "tol": 90,
+     "expect": 54,
+     "spec": "CMP-01 y=54",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 52,
+     "from": 545,
+     "to": 600,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 571,
+     "spec": "CMP-03 chap-odd",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 52,
+     "from": 990,
+     "to": 1030,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 999,
+     "spec": "CMP-03 chap-odd",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 700,
+     "from": 20,
+     "to": 52,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 34,
+     "spec": "CMP-03 chap-odd",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 700,
+     "from": 55,
+     "to": 90,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 70,
+     "spec": "CMP-03 chap-odd",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      1015,
+      1345,
+      1098,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#015584",
+     "expect": {
+      "cx": 1055.5,
+      "cy": 1386.5,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "example-frame-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 400,
+     "from": 66,
+     "to": 96,
+     "side": "first",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 84,
+     "spec": "CMP-22C rong mot cot",
+     "thin_stroke": true
+    },
+    {
+     "id": "example-frame-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 400,
+     "from": 512,
+     "to": 545,
+     "side": "last",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 526,
+     "spec": "CMP-22C 84+442",
+     "thin_stroke": true
+    },
+    {
+     "id": "example-tab-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 285,
+     "from": 62,
+     "to": 83,
+     "side": "first",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 75,
+     "spec": "CMP-22C tab nho trai 9",
+     "thin_stroke": true
+    },
+    {
+     "id": "example-tab-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 285,
+     "from": 215,
+     "to": 250,
+     "side": "last",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 231,
+     "spec": "CMP-22C tab rong 156",
+     "thin_stroke": true
+    },
+    {
+     "id": "sec-number-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      70,
+      96,
+      143,
+      126
+     ],
+     "spec": "CMP-32 so tai dau cot",
+     "expect": 84
+    },
+    {
+     "id": "sec-title-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      143,
+      96,
+      300,
+      126
+     ],
+     "spec": "CMP-32 ten +72..73",
+     "expect": 156.5
+    },
+    {
+     "id": "tab-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      620,
+      45,
+      660,
+      60
+     ],
+     "expect": "#015584",
+     "spec": "CMP-03 nen accent COL-02",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-halo-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 700,
+     "from": 20,
+     "to": 40,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 40,
+     "expect": 30,
+     "spec": "STR-02 quang trang 4U",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      1048,
+      1366,
+      1062,
+      1374
+     ],
+     "expect": "#015584",
+     "spec": "CMP-10 nen accent",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      80,
+      4,
+      540,
+      26
+     ],
+     "expect": "#A8CF3E",
+     "spec": "COL-05 (trung vi vung rong)",
+     "groups": [
+      "frame"
+     ]
+    }
+   ],
+   "source_sha256": "f6704df1a2366a936982f991029a9d44ef2c678df2aec89cac1d6f8a0d060b7f"
+  },
+  "15": {
+      "position_only": [
+        {"box": [789, 605, 989, 677], "reason": "Bóng thoại CMP-31 thuộc M7: chỉ chấm A3, A4"}
+      ],
+      "masks": [
+        {"box": [798, 679, 906, 752], "reason": "Tranh nhân vật (asset giữ chỗ)", "until": "có asset thật"}
+      ],
+   "probes": [
+    {
+     "id": "sec-number-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      70,
+      448,
+      143,
+      478
+     ],
+     "spec": "CMP-32",
+     "expect": 84
+    },
+    {
+     "id": "sec-title-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      143,
+      448,
+      300,
+      478
+     ],
+     "spec": "CMP-32 +72..73",
+     "expect": 156.5
+    },
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      1015,
+      1345,
+      1098,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#015584",
+     "expect": {
+      "cx": 1055.5,
+      "cy": 1386.5,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    }
+   ],
+   "source_sha256": "40be666c5b0c9f5104228153296c3c3fbf6a70f7775e2818cd87a8491c395ec4"
+  },
+  "19": {
+      "masks": [
+        {"box": [82, 125, 509, 316], "reason": "Tranh minh hoạ hoặc nhân vật (asset giữ chỗ)", "until": "có asset thật"},
+        {"box": [610, 113, 856, 255], "reason": "Tranh minh hoạ hoặc nhân vật (asset giữ chỗ)", "until": "có asset thật"},
+        {"box": [668, 616, 897, 860], "reason": "Ảnh chụp (asset giữ chỗ)", "until": "có asset thật"},
+        {"box": [851, 1166, 998, 1264], "reason": "Tranh minh hoạ hoặc nhân vật (asset giữ chỗ)", "until": "có asset thật"}
+      ],
+   "probes": [
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      1015,
+      1345,
+      1098,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#015584",
+     "expect": {
+      "cx": 1055.5,
+      "cy": 1386.5,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "callout-tab-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 384,
+     "from": 815,
+     "to": 865,
+     "side": "last",
+     "color": "#352065",
+     "tol": 60,
+     "expect": 839,
+     "spec": "CMP-33 tab 278"
+    },
+    {
+     "id": "callout-body-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 500,
+     "from": 545,
+     "to": 576,
+     "side": "first",
+     "color": "#CBC8DD",
+     "tol": 18,
+     "expect": 561,
+     "spec": "CMP-33 mot cot"
+    },
+    {
+     "id": "callout-body-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 500,
+     "from": 985,
+     "to": 1022,
+     "side": "last",
+     "color": "#CBC8DD",
+     "tol": 18,
+     "expect": 1003,
+     "spec": "CMP-33 mot cot 442"
+    },
+    {
+     "id": "callout-body-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      945,
+      532,
+      985,
+      545
+     ],
+     "spec": "COL-16",
+     "expect": "#CBC8DD"
+    },
+    {
+     "id": "callout-tab-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      805,
+      362,
+      825,
+      370
+     ],
+     "spec": "COL-15",
+     "expect": "#352065"
+    }
+   ],
+   "source_sha256": "c08fdc27c782216854beeb54d5c14c3e83cc4a434ece5d233507219e9502a7c8"
+  },
+  "23": {
+      "masks": [
+        {"box": [226, 1000, 303, 1116], "reason": "Tranh minh hoạ hoặc nhân vật (asset giữ chỗ)", "until": "có asset thật"},
+        {"box": [836, 652, 956, 727], "reason": "Tranh minh hoạ hoặc nhân vật (asset giữ chỗ)", "until": "có asset thật"}
+      ],
+   "probes": [
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      1015,
+      1345,
+      1098,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#015584",
+     "expect": {
+      "cx": 1055.5,
+      "cy": 1386.5,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "callout-body-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      470,
+      640,
+      510,
+      680
+     ],
+     "spec": "COL-18",
+     "expect": "#D0E6F1"
+    }
+   ],
+   "source_sha256": "fdbccfdc5b172dee3e2551431a3a54f49edc64b33260b9fd346f3d656ac13248"
+  },
+  "24": {
+      "masks": [
+        {"box": [658, 464, 957, 875], "reason": "Tranh minh hoạ hoặc nhân vật (asset giữ chỗ)", "until": "có asset thật"}
+      ],
+   "probes": [
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      10,
+      1345,
+      92,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#015584",
+     "expect": {
+      "cx": 50,
+      "cy": 1386,
+      "d": 50.5
+     }
+    },
+    {
+     "id": "tech-tab-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 684,
+     "from": 350,
+     "to": 400,
+     "side": "last",
+     "color": "#352065",
+     "tol": 18,
+     "expect": 379,
+     "spec": "CMP-33 tab rong 278"
+    },
+    {
+     "id": "tech-body-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 780,
+     "from": 85,
+     "to": 116,
+     "side": "first",
+     "color": "#CBC8DD",
+     "tol": 18,
+     "expect": 101,
+     "spec": "CMP-33 mot cot"
+    },
+    {
+     "id": "tech-body-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 780,
+     "from": 528,
+     "to": 558,
+     "side": "last",
+     "color": "#CBC8DD",
+     "tol": 18,
+     "expect": 543,
+     "spec": "CMP-33 mot cot"
+    },
+    {
+     "id": "invest-body-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1052,
+     "from": 528,
+     "to": 558,
+     "side": "last",
+     "color": "#D0E6F1",
+     "tol": 18,
+     "expect": 543,
+     "spec": "CMP-33 mot cot"
+    },
+    {
+     "id": "tech-body-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      480,
+      820,
+      520,
+      835
+     ],
+     "expect": "#CBC8DD",
+     "spec": "COL-16"
+    },
+    {
+     "id": "invest-body-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      490,
+      1052,
+      520,
+      1064
+     ],
+     "expect": "#D0E6F1",
+     "spec": "COL-18"
+    }
+   ],
+   "source_sha256": "6d566cc12c8cdf8a9eb9b46f142c976012ff9c8611085767d578d939962aaa5b"
+  },
+  "28": {
+   "probes": [
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      10,
+      1345,
+      92,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#015584",
+     "expect": {
+      "cx": 50,
+      "cy": 1386,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "callout-full-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 660,
+     "from": 85,
+     "to": 116,
+     "side": "first",
+     "color": "#F6DCCF",
+     "tol": 18,
+     "expect": 101,
+     "spec": "CMP-33 toan khoi"
+    },
+    {
+     "id": "callout-full-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 660,
+     "from": 1005,
+     "to": 1040,
+     "side": "last",
+     "color": "#F6DCCF",
+     "tol": 18,
+     "expect": 1020,
+     "spec": "CMP-33 rong 919"
+    },
+    {
+     "id": "callout-body-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      900,
+      400,
+      940,
+      430
+     ],
+     "spec": "COL-20",
+     "expect": "#F6DCCF"
+    },
+    {
+     "id": "sec-number-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      85,
+      727,
+      170,
+      757
+     ],
+     "spec": "CMP-32 trang chan",
+     "expect": 101
+    },
+    {
+     "id": "sec-title-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      170,
+      727,
+      300,
+      757
+     ],
+     "spec": "CMP-32 +72..73",
+     "expect": 173.5
+    }
+   ],
+   "source_sha256": "c1b7346289dc013bd903f4f468b31df6987fdb4d4d49c3e7c99170c6ae7604dc"
+  },
+  "32": {
+   "masks": [{"box": [597, 187, 1001, 533], "reason": "Ảnh chụp (asset giữ chỗ)", "until": "có asset thật"}],
+   "probes": [
+    {
+     "id": "band-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 30,
+     "to": 80,
+     "side": "first",
+     "color": "#A8CF3E",
+     "tol": 90,
+     "expect": 55,
+     "spec": "CMP-01 x=55",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 1020,
+     "to": 1075,
+     "side": "last",
+     "color": "#A8CF3E",
+     "tol": 90,
+     "expect": 1049,
+     "spec": "CMP-01 x=1049",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 552,
+     "from": 20,
+     "to": 90,
+     "side": "last",
+     "color": "#A8CF3E",
+     "tol": 90,
+     "expect": 54,
+     "spec": "CMP-01 y=54",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 52,
+     "from": 80,
+     "to": 112,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 102,
+     "spec": "CMP-03 chap-even",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 52,
+     "from": 480,
+     "to": 530,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 503,
+     "spec": "CMP-03 chap-even",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 450,
+     "from": 20,
+     "to": 52,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 34,
+     "spec": "CMP-03 chap-even",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 450,
+     "from": 55,
+     "to": 90,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 70,
+     "spec": "CMP-03 chap-even",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      10,
+      1345,
+      92,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#015584",
+     "expect": {
+      "cx": 50,
+      "cy": 1386,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "block1-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1255,
+     "from": 76,
+     "to": 116,
+     "side": "first",
+     "color": "#E3DEDB",
+     "tol": 24,
+     "expect": 101,
+     "spec": "GEO-TEXT / GEO-PCOL"
+    },
+    {
+     "id": "block1-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1255,
+     "from": 531,
+     "to": 559,
+     "side": "last",
+     "color": "#E3DEDB",
+     "tol": 24,
+     "expect": 543,
+     "spec": "GEO-PCOL cot 442"
+    },
+    {
+     "id": "block2-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1255,
+     "from": 562,
+     "to": 590,
+     "side": "first",
+     "color": "#E3DEDB",
+     "tol": 24,
+     "expect": 578,
+     "spec": "GEO-PCOL khe 35"
+    },
+    {
+     "id": "block2-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1255,
+     "from": 1005,
+     "to": 1045,
+     "side": "last",
+     "color": "#E3DEDB",
+     "tol": 24,
+     "expect": 1020,
+     "spec": "GEO-TEXT rong 919"
+    },
+    {
+     "id": "block1-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 400,
+     "from": 164,
+     "to": 190,
+     "side": "first",
+     "color": "#E3DEDB",
+     "tol": 24,
+     "expect": 172,
+     "spec": "CMP-27 duoi CMP-02: y=172"
+    },
+    {
+     "id": "hero-box-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 135,
+     "from": 80,
+     "to": 112,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 101,
+     "spec": "CMP-02 mep trai khoi chu"
+    },
+    {
+     "id": "hero-bar-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 128,
+     "from": 990,
+     "to": 1045,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 1020,
+     "spec": "CMP-02 thanh den mep khoi chu"
+    },
+    {
+     "id": "hero-box-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 400,
+     "from": 85,
+     "to": 112,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 101,
+     "spec": "CMP-02 y=101"
+    },
+    {
+     "id": "hero-box-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 400,
+     "from": 135,
+     "to": 166,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 158,
+     "spec": "CMP-02 y=158"
+    },
+    {
+     "id": "tab-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      440,
+      45,
+      480,
+      60
+     ],
+     "expect": "#015584",
+     "spec": "CMP-03 nen accent COL-02",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-halo-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 450,
+     "from": 20,
+     "to": 40,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 40,
+     "expect": 30,
+     "spec": "STR-02 quang trang 4U",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      43,
+      1366,
+      57,
+      1374
+     ],
+     "expect": "#015584",
+     "spec": "CMP-10 nen accent",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      560,
+      4,
+      1030,
+      26
+     ],
+     "expect": "#A8CF3E",
+     "spec": "COL-05 (trung vi vung rong)",
+     "groups": [
+      "frame"
+     ]
+    }
+   ],
+   "source_sha256": "511cc4c227975a31164b969671f6f2d00741f7bdbbd304b52c8a69398a405742"
+  },
+  "33": {
+   "probes": [
+    {
+     "id": "band-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 30,
+     "to": 80,
+     "side": "first",
+     "color": "#A8CF3E",
+     "tol": 90,
+     "expect": 55,
+     "spec": "CMP-01 x=55",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 1020,
+     "to": 1075,
+     "side": "last",
+     "color": "#A8CF3E",
+     "tol": 90,
+     "expect": 1049,
+     "spec": "CMP-01 x=1049",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 552,
+     "from": 20,
+     "to": 90,
+     "side": "last",
+     "color": "#A8CF3E",
+     "tol": 90,
+     "expect": 54,
+     "spec": "CMP-01 y=54",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 52,
+     "from": 545,
+     "to": 600,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 571,
+     "spec": "CMP-03 chap-odd",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 52,
+     "from": 990,
+     "to": 1030,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 999,
+     "spec": "CMP-03 chap-odd",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 700,
+     "from": 20,
+     "to": 52,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 34,
+     "spec": "CMP-03 chap-odd",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 700,
+     "from": 55,
+     "to": 90,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 70,
+     "spec": "CMP-03 chap-odd",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      1015,
+      1345,
+      1098,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#015584",
+     "expect": {
+      "cx": 1055.5,
+      "cy": 1386.5,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "block1-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1180,
+     "from": 59,
+     "to": 99,
+     "side": "first",
+     "color": "#E3DEDB",
+     "tol": 24,
+     "expect": 84,
+     "spec": "GEO-TEXT / GEO-PCOL"
+    },
+    {
+     "id": "block1-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1180,
+     "from": 514,
+     "to": 542,
+     "side": "last",
+     "color": "#E3DEDB",
+     "tol": 24,
+     "expect": 526,
+     "spec": "GEO-PCOL cot 442"
+    },
+    {
+     "id": "block2-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1180,
+     "from": 545,
+     "to": 573,
+     "side": "first",
+     "color": "#E3DEDB",
+     "tol": 24,
+     "expect": 561,
+     "spec": "GEO-PCOL khe 35"
+    },
+    {
+     "id": "block2-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1180,
+     "from": 988,
+     "to": 1028,
+     "side": "last",
+     "color": "#E3DEDB",
+     "tol": 24,
+     "expect": 1003,
+     "spec": "GEO-TEXT rong 919"
+    },
+    {
+     "id": "block1-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 300,
+     "from": 80,
+     "to": 115,
+     "side": "first",
+     "color": "#E3DEDB",
+     "tol": 24,
+     "expect": 100,
+     "spec": "GEO-BODY y=100"
+    },
+    {
+     "id": "block-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      300,
+      1285,
+      340,
+      1294
+     ],
+     "spec": "COL-10",
+     "expect": "#E3DEDB"
+    },
+    {
+     "id": "q-stem-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      127,
+      114,
+      300,
+      138
+     ],
+     "spec": "CMP-28 +50..51",
+     "expect": 134.5
+    },
+    {
+     "id": "q-stem-baseline",
+     "metric": "A3",
+     "kind": "baseline",
+     "box": [
+      127,
+      112,
+      340,
+      138
+     ],
+     "spec": "CMP-27"
+    },
+    {
+     "id": "q-sublabel-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      126,
+      139,
+      155,
+      160
+     ],
+     "spec": "CMP-28 +51",
+     "expect": 135
+    },
+    {
+     "id": "q-subtext-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      160,
+      246,
+      215,
+      269
+     ],
+     "spec": "CMP-28 +85",
+     "expect": 169
+    },
+    {
+     "id": "q-stem-width",
+     "metric": "A5",
+     "kind": "line_width",
+     "box": [
+      127,
+      112,
+      340,
+      138
+     ],
+     "spec": "TYP-BODY"
+    },
+    {
+     "id": "tab-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      620,
+      45,
+      660,
+      60
+     ],
+     "expect": "#015584",
+     "spec": "CMP-03 nen accent COL-02",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "tab-halo-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 700,
+     "from": 20,
+     "to": 40,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 40,
+     "expect": 30,
+     "spec": "STR-02 quang trang 4U",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      1048,
+      1366,
+      1062,
+      1374
+     ],
+     "expect": "#015584",
+     "spec": "CMP-10 nen accent",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      80,
+      4,
+      540,
+      26
+     ],
+     "expect": "#A8CF3E",
+     "spec": "COL-05 (trung vi vung rong)",
+     "groups": [
+      "frame"
+     ]
+    }
+   ],
+   "source_sha256": "c86a9c5833c19536f0cc91e8a2c96f4ec8f1865256c17b671ce84f8234c3fbeb"
+  },
+  "34": {
+   "probes": [
+    {
+     "id": "summary-frame-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 900,
+     "from": 76,
+     "to": 116,
+     "side": "first",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 101,
+     "spec": "CMP-22B khung ngoai",
+     "thin_stroke": true
+    },
+    {
+     "id": "summary-frame-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 900,
+     "from": 1010,
+     "to": 1049,
+     "side": "last",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 1024,
+     "spec": "CMP-22B khung ngoai",
+     "thin_stroke": true
+    },
+    {
+     "id": "summary-divider",
+     "metric": "A1",
+     "kind": "run_center",
+     "axis": "x",
+     "at": 900,
+     "from": 720,
+     "to": 756,
+     "color": "#015584",
+     "tol": 90,
+     "expect": 738,
+     "spec": "CMP-23 panel trai 637"
+    },
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      10,
+      1345,
+      92,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#015584",
+     "expect": {
+      "cx": 50,
+      "cy": 1386,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "summary-tab-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 136,
+     "from": 80,
+     "to": 108,
+     "side": "first",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 100,
+     "spec": "CMP-22B tab x=100"
+    },
+    {
+     "id": "summary-tab-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 136,
+     "from": 281,
+     "to": 320,
+     "side": "last",
+     "color": "#015584",
+     "tol": 60,
+     "expect": 293,
+     "spec": "CMP-22B tab x=293"
+    },
+    {
+     "id": "summary-panel-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      600,
+      880,
+      640,
+      920
+     ],
+     "spec": "TINT-PANEL ch.1",
+     "expect": "#D9E8AF"
+    },
+    {
+     "id": "summary-check-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      950,
+      880,
+      990,
+      920
+     ],
+     "spec": "TINT-CHECK ch.1",
+     "expect": "#EAF3D4"
+    }
+   ],
+   "source_sha256": "6fcbb2e080e8be7e58cb19b08e4f149fdc2a0863e0b6fb70956077b2f91cab9e"
+  },
+  "35": {
+      "masks": [{"box": [284, 1086, 362, 1160], "reason": "Tranh nhân vật (asset giữ chỗ)", "until": "có asset thật"}],
+      "position_only": [{"box": [361, 1072, 468, 1119], "reason": "Bóng thoại CMP-31 thuộc M7: chỉ chấm A3, A4"}],
+   "probes": [
+    {
+     "id": "summary-frame-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 900,
+     "from": 59,
+     "to": 99,
+     "side": "first",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 84,
+     "spec": "CMP-22B khung ngoai",
+     "thin_stroke": true
+    },
+    {
+     "id": "summary-frame-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 900,
+     "from": 992,
+     "to": 1031,
+     "side": "last",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 1006,
+     "spec": "CMP-22B khung ngoai",
+     "thin_stroke": true
+    },
+    {
+     "id": "summary-divider",
+     "metric": "A1",
+     "kind": "run_center",
+     "axis": "x",
+     "at": 900,
+     "from": 703,
+     "to": 739,
+     "color": "#015584",
+     "tol": 90,
+     "expect": 721,
+     "spec": "CMP-23 panel trai 637"
+    },
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      1015,
+      1345,
+      1098,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#015584",
+     "expect": {
+      "cx": 1055.5,
+      "cy": 1386.5,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    }
+   ],
+   "source_sha256": "78f76327357f653576754ff4f2db06e33b8e1bcdfd2667b5922339f1611e6043"
+  },
+  "36": {
+   "probes": [
+    {
+     "id": "summary-frame-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 900,
+     "from": 76,
+     "to": 116,
+     "side": "first",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 101,
+     "spec": "CMP-22B khung ngoai",
+     "thin_stroke": true
+    },
+    {
+     "id": "summary-frame-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 900,
+     "from": 1010,
+     "to": 1049,
+     "side": "last",
+     "color": "#015584",
+     "tol": 275,
+     "expect": 1024,
+     "spec": "CMP-22B khung ngoai",
+     "thin_stroke": true
+    },
+    {
+     "id": "summary-divider",
+     "metric": "A1",
+     "kind": "run_center",
+     "axis": "x",
+     "at": 900,
+     "from": 720,
+     "to": 756,
+     "color": "#015584",
+     "tol": 90,
+     "expect": 738,
+     "spec": "CMP-23 panel trai 637"
+    },
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      10,
+      1345,
+      92,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#015584",
+     "expect": {
+      "cx": 50,
+      "cy": 1386,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    }
+   ],
+   "source_sha256": "f48520feb828d2d1907f1132803a32422144512f84e6e9370e0a8ece8f87cec3"
+  },
+  "37": {
+   "masks": [{"box": [0, 0, 1104, 66], "reason": "Hoạ tiết nền chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [0, 80, 66, 1444], "reason": "Hoạ tiết nền chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [1030, 80, 1104, 1340], "reason": "Hoạ tiết nền chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [66, 1388, 1000, 1444], "reason": "Hoạ tiết nền chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [132, 106, 226, 234], "reason": "Hình số chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [516, 552, 942, 888], "reason": "Ảnh dán (asset giữ chỗ)", "until": "có asset thật"}],
+   "probes": [
+    {"id": "bys-tab-left", "metric": "A1", "kind": "edge", "axis": "x", "at": 938, "from": 100, "to": 126, "side": "first", "color": "#234CA2", "tol": 60, "expect": 117, "spec": "CMP-22A tab cua Before you start"},
+    {"id": "bys-tab-right", "metric": "A1", "kind": "edge", "axis": "x", "at": 938, "from": 420, "to": 470, "side": "last", "color": "#234CA2", "tol": 60, "expect": 443, "spec": "CMP-22A tab rong 326"},
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      1015,
+      1345,
+      1098,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#234CA2",
+     "expect": {
+      "cx": 1055.5,
+      "cy": 1386.5,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "card-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 700,
+     "from": 70,
+     "to": 100,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 30,
+     "expect": 84,
+     "spec": "CMP-19 x=84"
+    },
+    {
+     "id": "card-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 700,
+     "from": 985,
+     "to": 1022,
+     "side": "last",
+     "color": "#FFFFFF",
+     "tol": 30,
+     "expect": 1003,
+     "spec": "CMP-19 x=1003"
+    },
+    {
+     "id": "card-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 600,
+     "from": 68,
+     "to": 100,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 30,
+     "expect": 83,
+     "spec": "CMP-19 y=83"
+    },
+    {
+     "id": "card-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 600,
+     "from": 1340,
+     "to": 1385,
+     "side": "last",
+     "color": "#FFFFFF",
+     "tol": 30,
+     "expect": 1361,
+     "spec": "CMP-19 y=1361"
+    },
+    {
+     "id": "objectives-tab-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 318,
+     "from": 100,
+     "to": 128,
+     "side": "first",
+     "color": "#234CA2",
+     "tol": 60,
+     "expect": 117,
+     "spec": "CMP-22A tab x=117"
+    },
+    {
+     "id": "objectives-tab-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 318,
+     "from": 425,
+     "to": 470,
+     "side": "last",
+     "color": "#234CA2",
+     "tol": 60,
+     "expect": 443,
+     "spec": "CMP-22A tab x=443"
+    },
+    {
+     "id": "objectives-frame-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 500,
+     "from": 112,
+     "to": 148,
+     "side": "first",
+     "color": "#234CA2",
+     "tol": 60,
+     "expect": 130,
+     "spec": "CMP-22A khung x=130"
+    },
+    {
+     "id": "objectives-frame-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 500,
+     "from": 955,
+     "to": 992,
+     "side": "last",
+     "color": "#234CA2",
+     "tol": 60,
+     "expect": 975,
+     "spec": "CMP-22A khung x=975"
+    },
+    {
+     "id": "objectives-tint",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      548,
+      420,
+      562,
+      432
+     ],
+     "spec": "TINT-PANEL",
+     "expect": "#FED9A2"
+    },
+    {
+     "id": "folio-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      1048,
+      1366,
+      1062,
+      1374
+     ],
+     "expect": "#234CA2",
+     "spec": "CMP-10 nen accent",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-halo-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1388,
+     "from": 1018,
+     "to": 1031,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 40,
+     "expect": 1026,
+     "spec": "CMP-10 quang trang",
+     "groups": [
+      "M9"
+     ]
+    },
+    {
+     "id": "folio-halo-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1388,
+     "from": 1079,
+     "to": 1092,
+     "side": "last",
+     "color": "#FFFFFF",
+     "tol": 40,
+     "expect": 1084,
+     "spec": "CMP-10 quang trang",
+     "groups": [
+      "M9"
+     ]
+    }
+   ],
+   "source_sha256": "ce9bb203b1f6f1c20a593e8dd0be322e4ed30c6b8a99565187ce53882f304c65"
+  },
+  "49": {
+   "masks": [{"box": [0, 0, 1104, 66], "reason": "Hoạ tiết nền chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [0, 80, 66, 1444], "reason": "Hoạ tiết nền chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [1030, 80, 1104, 1340], "reason": "Hoạ tiết nền chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [66, 1388, 1000, 1444], "reason": "Hoạ tiết nền chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [128, 106, 222, 234], "reason": "Hình số chương (asset giữ chỗ)", "until": "có asset thật"}, {"box": [517, 732, 942, 1042], "reason": "Ảnh dán (asset giữ chỗ)", "until": "có asset thật"}],
+   "probes": [
+    {"id": "bys-tab-left", "metric": "A1", "kind": "edge", "axis": "x", "at": 1094, "from": 100, "to": 126, "side": "first", "color": "#B83135", "tol": 60, "expect": 120, "spec": "CMP-22A tab cua Before you start"},
+    {"id": "bys-tab-right", "metric": "A1", "kind": "edge", "axis": "x", "at": 1094, "from": 420, "to": 470, "side": "last", "color": "#B83135", "tol": 60, "expect": 443, "spec": "CMP-22A tab rong 326"},
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      1015,
+      1345,
+      1098,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#B83135",
+     "expect": {
+      "cx": 1055.5,
+      "cy": 1386.5,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "card-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 700,
+     "from": 70,
+     "to": 100,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 30,
+     "expect": 84,
+     "spec": "CMP-19 x=84"
+    },
+    {
+     "id": "card-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 700,
+     "from": 985,
+     "to": 1022,
+     "side": "last",
+     "color": "#FFFFFF",
+     "tol": 30,
+     "expect": 1003,
+     "spec": "CMP-19 x=1003"
+    },
+    {
+     "id": "card-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 600,
+     "from": 68,
+     "to": 100,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 30,
+     "expect": 83,
+     "spec": "CMP-19 y=83"
+    },
+    {
+     "id": "card-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 600,
+     "from": 1340,
+     "to": 1385,
+     "side": "last",
+     "color": "#FFFFFF",
+     "tol": 30,
+     "expect": 1361,
+     "spec": "CMP-19 y=1361"
+    },
+    {
+     "id": "objectives-tab-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 318,
+     "from": 100,
+     "to": 128,
+     "side": "first",
+     "color": "#B83135",
+     "tol": 60,
+     "expect": 117,
+     "spec": "CMP-22A tab x=117"
+    },
+    {
+     "id": "objectives-tab-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 318,
+     "from": 425,
+     "to": 470,
+     "side": "last",
+     "color": "#B83135",
+     "tol": 60,
+     "expect": 443,
+     "spec": "CMP-22A tab x=443"
+    },
+    {
+     "id": "objectives-frame-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 500,
+     "from": 112,
+     "to": 148,
+     "side": "first",
+     "color": "#B83135",
+     "tol": 60,
+     "expect": 130,
+     "spec": "CMP-22A khung x=130"
+    },
+    {
+     "id": "objectives-frame-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 500,
+     "from": 955,
+     "to": 992,
+     "side": "last",
+     "color": "#B83135",
+     "tol": 60,
+     "expect": 975,
+     "spec": "CMP-22A khung x=975"
+    },
+    {
+     "id": "objectives-tint",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      548,
+      420,
+      562,
+      432
+     ],
+     "spec": "TINT-PANEL",
+     "expect": "#BFE5E6"
+    },
+    {
+     "id": "folio-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      1048,
+      1366,
+      1062,
+      1374
+     ],
+     "expect": "#B83135",
+     "spec": "CMP-10 nen accent",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-halo-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1388,
+     "from": 1018,
+     "to": 1031,
+     "side": "first",
+     "color": "#FFFFFF",
+     "tol": 40,
+     "expect": 1026,
+     "spec": "CMP-10 quang trang",
+     "groups": [
+      "M9"
+     ]
+    },
+    {
+     "id": "folio-halo-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 1388,
+     "from": 1079,
+     "to": 1092,
+     "side": "last",
+     "color": "#FFFFFF",
+     "tol": 40,
+     "expect": 1084,
+     "spec": "CMP-10 quang trang",
+     "groups": [
+      "M9"
+     ]
+    }
+   ],
+   "source_sha256": "d3cdca67cb9b94370ff0bd5ccf9fd6b5c61d180065b7ceb9552dab9077a56f4c"
+  },
+  "319": {
+   "probes": [
+    {"id": "hero-title-baseline", "metric": "A3", "kind": "baseline", "box": [100, 112, 230, 148], "expect": 141, "spec": "CMP-02B chu trang"},
+    {"id": "hero-title-start", "metric": "A4", "kind": "line_start", "box": [100, 112, 230, 148], "expect": 105, "spec": "CMP-02B chu trang"},
+    {"id": "hero-title-width", "metric": "A6", "kind": "line_width", "box": [100, 112, 230, 148], "expect": 93, "spec": "CMP-02B chu trang"},
+    {
+     "id": "band-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 30,
+     "to": 80,
+     "side": "first",
+     "color": "#9DB5BE",
+     "tol": 60,
+     "expect": 55,
+     "spec": "CMP-01 x=55",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 1020,
+     "to": 1075,
+     "side": "last",
+     "color": "#9DB5BE",
+     "tol": 60,
+     "expect": 1049,
+     "spec": "CMP-01 x=1049",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 552,
+     "from": 20,
+     "to": 90,
+     "side": "last",
+     "color": "#9DB5BE",
+     "tol": 60,
+     "expect": 54,
+     "spec": "CMP-01 y=54",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      1015,
+      1345,
+      1098,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#01265A",
+     "expect": {
+      "cx": 1055.5,
+      "cy": 1386.5,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      200,
+      8,
+      240,
+      18
+     ],
+     "spec": "COL-22",
+     "expect": "#9DB5BE",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "hero-box-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 135,
+     "from": 60,
+     "to": 100,
+     "side": "first",
+     "color": "#9DB5BE",
+     "tol": 40,
+     "expect": 84,
+     "spec": "CMP-02B khung ngoai 84"
+    },
+    {
+     "id": "hero-bar-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 128,
+     "from": 975,
+     "to": 1035,
+     "side": "last",
+     "color": "#9DB5BE",
+     "tol": 40,
+     "expect": 1003,
+     "spec": "CMP-02B thanh den 1003"
+    },
+    {
+     "id": "hero-box-top",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 400,
+     "from": 85,
+     "to": 112,
+     "side": "first",
+     "color": "#9DB5BE",
+     "tol": 40,
+     "expect": 101,
+     "spec": "CMP-02 y=101"
+    },
+    {
+     "id": "hero-box-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 400,
+     "from": 140,
+     "to": 175,
+     "side": "last",
+     "color": "#9DB5BE",
+     "tol": 40,
+     "expect": 158,
+     "spec": "CMP-02 y=158"
+    },
+    {
+     "id": "hero-fill-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      400,
+      115,
+      440,
+      125
+     ],
+     "spec": "COL-23",
+     "expect": "#01265A"
+    },
+    {
+     "id": "idx-first-baseline",
+     "metric": "A3",
+     "kind": "baseline",
+     "box": [
+      75,
+      188,
+      230,
+      214
+     ],
+     "spec": "M01: Index trang dau 207",
+     "expect": 207
+    },
+    {
+     "id": "idx-last-baseline",
+     "metric": "A3",
+     "kind": "baseline",
+     "box": [
+      75,
+      1324,
+      220,
+      1346
+     ],
+     "spec": "M01: Index day 1339",
+     "expect": 1339
+    },
+    {
+     "id": "idx-col1-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      70,
+      192,
+      200,
+      212
+     ],
+     "spec": "GEO-IDX 84",
+     "expect": 84
+    },
+    {
+     "id": "idx-col2-sub-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      316,
+      192,
+      440,
+      212
+     ],
+     "spec": "GEO-IDX 322 + CMP-37 muc phu 16",
+     "expect": 338
+    },
+    {
+     "id": "idx-col2-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      310,
+      253,
+      460,
+      273
+     ],
+     "spec": "GEO-IDX 322",
+     "expect": 322
+    },
+    {
+     "id": "idx-col3-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      548,
+      192,
+      700,
+      212
+     ],
+     "spec": "GEO-IDX 561",
+     "expect": 561
+    },
+    {
+     "id": "idx-col4-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      788,
+      333,
+      900,
+      353
+     ],
+     "spec": "GEO-IDX 800",
+     "expect": 800
+    },
+    {
+     "id": "idx-line-width",
+     "metric": "A5",
+     "kind": "line_width",
+     "box": [
+      70,
+      232,
+      290,
+      253
+     ],
+     "spec": "TYP-INDEX"
+    },
+    {
+     "id": "folio-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      1048,
+      1366,
+      1062,
+      1374
+     ],
+     "expect": "#01265A",
+     "spec": "CMP-10 nen accent",
+     "groups": [
+      "frame"
+     ]
+    }
+   ],
+   "source_sha256": "f39dbb179ab079a0780d2302855300cc34e423de193965ae8ce21bb35cd79994"
+  },
+  "320": {
+   "probes": [
+    {
+     "id": "band-left",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 30,
+     "to": 80,
+     "side": "first",
+     "color": "#9DB5BE",
+     "tol": 60,
+     "expect": 55,
+     "spec": "CMP-01 x=55",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-right",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "x",
+     "at": 15,
+     "from": 1020,
+     "to": 1075,
+     "side": "last",
+     "color": "#9DB5BE",
+     "tol": 60,
+     "expect": 1049,
+     "spec": "CMP-01 x=1049",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-bottom",
+     "metric": "A1",
+     "kind": "edge",
+     "axis": "y",
+     "at": 552,
+     "from": 20,
+     "to": 90,
+     "side": "last",
+     "color": "#9DB5BE",
+     "tol": 60,
+     "expect": 54,
+     "spec": "CMP-01 y=54",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "folio-disc",
+     "metric": "A2",
+     "kind": "disc",
+     "box": [
+      10,
+      1345,
+      92,
+      1430
+     ],
+     "spec": "CMP-10",
+     "color": "#01265A",
+     "expect": {
+      "cx": 50,
+      "cy": 1386,
+      "d": 50.5
+     },
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "band-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      200,
+      8,
+      240,
+      18
+     ],
+     "spec": "COL-22",
+     "expect": "#9DB5BE",
+     "groups": [
+      "frame"
+     ]
+    },
+    {
+     "id": "idx-cont-baseline",
+     "metric": "A3",
+     "kind": "baseline",
+     "box": [
+      88,
+      93,
+      250,
+      118
+     ],
+     "spec": "M01: Index trang tiep 111",
+     "expect": 111
+    },
+    {
+     "id": "idx-col1-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      88,
+      96,
+      208,
+      116
+     ],
+     "spec": "GEO-IDX trang chan",
+     "expect": 101
+    },
+    {
+     "id": "idx-col2-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      326,
+      96,
+      446,
+      116
+     ],
+     "spec": "GEO-IDX trang chan",
+     "expect": 339
+    },
+    {
+     "id": "idx-col3-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      565,
+      96,
+      685,
+      116
+     ],
+     "spec": "GEO-IDX trang chan",
+     "expect": 578
+    },
+    {
+     "id": "idx-col4-start",
+     "metric": "A4",
+     "kind": "line_start",
+     "box": [
+      804,
+      96,
+      924,
+      116
+     ],
+     "spec": "GEO-IDX trang chan",
+     "expect": 817
+    },
+    {
+     "id": "folio-color",
+     "metric": "A7",
+     "kind": "color",
+     "box": [
+      43,
+      1366,
+      57,
+      1374
+     ],
+     "expect": "#01265A",
+     "spec": "CMP-10 nen accent",
+     "groups": [
+      "frame"
+     ]
+    }
+   ],
+   "source_sha256": "6a526a58f7c811701ac7d1323f32786ddb576d83ed4b13260de229bebddf47e2"
+  }
+ }
+}

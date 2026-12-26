@@ -1,0 +1,295 @@
+% mcs-math-figures.sty — toán (GR-14: số âm), ô cần điền, CMP-29 (bảng), CMP-30, 31, 35, 36.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mcs-math-figures}[2026/11/29 v0.1 mcs math and tables]
+
+\RequirePackage{mcs-core}
+\RequirePackage{amsmath}
+\RequirePackage{unicode-math}
+% Cùng họ với chữ thân nên chữ số trong toán và ngoài toán trùng nhau.
+\setmathfont{texgyretermes-math.otf}
+% Dấu phép tính của bản gốc rộng và mảnh hơn hẳn dấu của Termes: lấy riêng năm dấu này từ
+% Latin Modern Math (+ − × ÷ =), và nới khoảng cách hai bên cho đúng bước chữ đo trên trang gốc.
+\setmathfont{latinmodern-math.otf}[range={\mathplus,\minus,\times,\div,\equal,\rightarrow},Scale=0.95]
+% Dấu nhân của bản gốc to ngang dấu cộng: phóng riêng hình chữ, hạ xuống để tâm vẫn nằm
+% trên trục toán. (Khai thêm một \setmathfont với tỉ lệ khác sẽ đổi cả đơn vị mu.)
+\RequirePackage{graphicx}
+\newcommand\mcs@bigtimes{%
+  \mathbin{\kern-\mcsD{math/times-trim}%
+    \lower\mcsD{math/times-drop}\hbox{\scalebox{\mcsM{math/times-scale}}{$\m@th\mcs@times$}}%
+    \kern-\mcsD{math/times-trim}}}
+\AtBeginDocument{%
+  \let\mcs@times\times \let\times\mcs@bigtimes
+  \medmuskip=6mu\relax \thickmuskip=6.5mu\relax
+  % Dấu gạch gõ từ bàn phím phải trỏ cùng họ phông với \minus vừa thay.
+  \Umathcodenum`\-=\Umathcodenum"2212\relax}
+\RequirePackage{tabularray}
+
+% ---------------------------------------------------------------- số âm
+% \ng: dấu trừ ngắn viết cao đứng trước số âm, khác hẳn phép trừ. Dùng trong và ngoài toán.
+\DeclareRobustCommand\ng{%
+  \ifmmode\mathord{\mcs@ngmark}\else\mcs@ngmark\fi}
+\newcommand\mcs@ngmark{%
+  \leavevmode
+  \kern\mcsD{math/ng-before}%
+  % Trên bản gốc gạch này nhạt hơn chữ.
+  % Gạch không tính vào chiều cao dòng, để không đẩy lệch hàng bảng hay dòng chữ.
+  \smash{\color{black!65}%
+   \vrule width\mcsD{math/ng-width} height\dimexpr\mcsD{math/ng-raise}+\mcsD{math/ng-thick}\relax
+    depth-\mcsD{math/ng-raise}}%
+  \kern\mcsD{math/ng-after}}
+
+% ---------------------------------------------------------------- ô cần điền
+\DeclareRobustCommand\mcsBlank{%
+  \ifmmode\mathord{\mcs@blank}\else\mcs@blank\fi}
+\newcommand\mcs@blank{%
+  \leavevmode
+  \kern\mcsD{math/blank-side}%
+  \lower\mcsD{math/blank-depth}\hbox{%
+    \fboxsep=0pt \fboxrule=\mcsD{math/blank-rule}%
+    % Nét ô trên bản gốc mảnh và nhạt hơn chữ.
+    \color{black!75}%
+    \fbox{\rule{0pt}{\dimexpr\mcsD{math/blank-height}-2\fboxrule\relax}%
+      \kern\dimexpr\mcsD{math/blank-width}-2\fboxrule\relax}}%
+  \kern\mcsD{math/blank-side}}
+
+% ---------------------------------------------------------------- CMP-29
+% 29A, bảng dữ liệu: kẻ đủ lưới, tô xen theo CỘT.
+% \begin{mcsdatatable}[cỡ chữ]{<colspec tabularray>}{<cao mỗi hàng, U>}
+% tabularray không bung macro trong khoá kích thước: đổi sẵn thành chuỗi pt rồi
+% chèn bằng \edef trước khi mở tblr.
+% Bảng đặt như một khối: đỉnh cách baseline trước ex-block/top, dòng kế tiếp cách đáy một nhịp.
+% \leftskip đang có hiệu lực quyết định độ thụt của bảng.
+\newbox\mcs@tblbox
+\newcommand\mcs@placetable{\mcs@placeblock{\kern\leftskip\box\mcs@tblbox}}
+% Trong bảng dữ liệu, dấu âm của bản gốc ngắn hơn trong chữ thân (thay đổi cục bộ trong hộp bảng).
+\newcommand\mcs@localmetric[2]{\expandafter\edef\csname mcs@m@#1\endcsname{#2}}
+\newcommand\mcs@tablesign{%
+  \mcs@localmetric{math/ng-before}{0}\mcs@localmetric{math/ng-width}{\mcsM{math/ng-table-width}}%
+  \mcs@localmetric{math/ng-after}{1}\mcs@localmetric{math/ng-raise}{\mcsM{math/ng-table-raise}}}
+\newcommand\mcs@tbllengths[1]{%
+  \edef\mcs@trule{\the\dimexpr\mcsD{str/table}\relax}%
+  \edef\mcs@tpad{\the\dimexpr\mcsD{table/pad}\relax}%
+  \edef\mcs@tht{\the\dimexpr#1\mcsU-\mcsD{str/table}\relax}}
+\NewDocumentEnvironment{mcsdatatable}{O{table}mm+b}{%
+  \par\mcs@colcomp
+  \setbox\mcs@tblbox=\hbox\bgroup\mcsType{#1}\color{black}%
+  \mcs@tbllengths{#3}\mcs@tablesign
+  \def\mcs@tcols{#2}%
+  \edef\mcs@tbegin{\noexpand\begin{tblr}{
+    colspec={\unexpanded\expandafter{\mcs@tcols}},
+    hlines={\mcs@trule, black!70}, vlines={\mcs@trule, black!70},
+    colsep=\mcs@tpad, rowsep=0pt, stretch=0,
+    rows={ht=\mcs@tht, m},
+    column{odd}={bg=mcs-col-11}, column{even}={bg=mcs-col-12}}}%
+  \mcs@tbegin
+  #4
+  \end{tblr}\egroup
+  \mcs@placetable}{}
+
+% 29B, bảng lưới trên nền trắng: chữ Times; hàng đầu và cột đầu đậm.
+\NewDocumentEnvironment{mcsgridtable}{mm+b}{%
+  \par\mcs@colcomp
+  \setbox\mcs@tblbox=\hbox\bgroup\mcsType{body}\color{black}%
+  \mcs@tbllengths{#2}%
+  \def\mcs@tcols{#1}%
+  \edef\mcs@tbegin{\noexpand\begin{tblr}{
+    colspec={\unexpanded\expandafter{\mcs@tcols}},
+    hlines={\mcs@trule, black}, vlines={\mcs@trule, black},
+    colsep=0pt, rowsep=0pt, stretch=0,
+    rows={ht=\mcs@tht, m},
+    row{1}={font=\noexpand\mcsType{body}\noexpand\bfseries},
+    column{1}={font=\noexpand\mcsType{body}\noexpand\bfseries}}}%
+  \mcs@tbegin
+  #3
+  \end{tblr}\egroup
+  \mcs@placetable}{}
+
+% ---------------------------------------------------------------- CMP-31, bóng thoại
+% \mcsbubble[<kiểu chữ>][<baseline dòng đầu dưới đỉnh, U>]{x0}{y0}{x1}{y1}{đuôi x}{đuôi y}{dòng\\dòng}
+% Toạ độ TRANG (U) của trang hiện tại: trang tĩnh, tác giả đặt tay (GR-12). Không chiếm chỗ.
+% Đuôi chĩa từ cạnh gần nhất của bóng tới điểm chỉ. Nhân vật là tranh, không thuộc class.
+\RequirePackage{tikz}
+\newbox\mcs@bubblebox
+\NewDocumentCommand\mcsbubble{O{hand}O{\mcsM{bubble/first}}mmmmmmm}{%
+  \AddToHookNext{shipout/foreground}{\put(0,0){%
+    \def\mcs@bubbletype{#1}\edef\mcs@bubblefirst{#2}%
+    \mcs@drawbubble{#3}{#4}{#5}{#6}{#7}{#8}{#9}}}}
+\newcommand\mcs@drawbubble[7]{%
+  % Đặt màu ngoài hộp: một lệnh màu đứng đầu \vtop làm điểm tham chiếu của hộp nằm ở đỉnh,
+  % thay vì ở baseline dòng đầu.
+  \color{black}%
+  \setbox\mcs@bubblebox=\vtop{\normalfont\mcsType{\mcs@bubbletype}%
+    \hsize=\dimexpr#3\mcsU-#1\mcsU\relax \parindent=0pt \parskip=0pt
+    \def\\{\par}%
+    \leftskip=0pt plus 1fil \rightskip=\leftskip \parfillskip=0pt #7\par}%
+  \begin{tikzpicture}[x=\mcsU,y=-\mcsU]
+    \useasboundingbox (0,0) rectangle (0,0);
+    \pgfmathsetmacro\mcs@basex{min(max(#5,#1+22),#3-22)}
+    \pgfmathsetmacro\mcs@edge{#6>#4 ? #4 : #2}
+    \draw[black,fill=white,line width=\mcsD{str/bubble},rounded corners=\mcsD{rad/bubble}]
+      (#1,#2) rectangle (#3,#4);
+    \fill[white] (\mcs@basex-8,\mcs@edge-1.6) -- (#5,#6) -- (\mcs@basex+8,\mcs@edge-1.6)
+      -- (\mcs@basex+8,\mcs@edge+1.6) -- (\mcs@basex-8,\mcs@edge+1.6) -- cycle;
+    \draw[black,line width=\mcsD{str/bubble}] (\mcs@basex-8,\mcs@edge) -- (#5,#6)
+      -- (\mcs@basex+8,\mcs@edge);
+    \node[anchor=base west,inner sep=0pt,outer sep=0pt] at (#1,#2+\mcs@bubblefirst)
+      {\box\mcs@bubblebox};
+  \end{tikzpicture}}
+
+% Chồng vài dòng ngắn theo nhịp 22U. Cột chữ đặt \lineskiplimit rất âm, nên \shortstack
+% sẽ chồng các dòng lên nhau: dùng mảng một cột với bước dòng cố định.
+\newcommand\mcs@stack[2]{%
+  \mcsType{body}\vbox{\def\\{\cr}\lineskiplimit=-\maxdimen \baselineskip=22\mcsU\relax
+    \ialign{\if c#1\hfil\fi##\unskip\hfil\cr#2\crcr}}}
+
+% ---------------------------------------------------------------- CMP-35, phím máy tính
+% \mcskey{chữ}: ô bo góc nằm trong dòng; không làm giãn dòng.
+\newsavebox\mcs@keybox
+\DeclareRobustCommand\mcskey[1]{%
+  \leavevmode
+  \sbox\mcs@keybox{\mcsType{body}#1}%
+  \smash{\tikz[x=\mcsU,y=\mcsU,baseline=0pt]{%
+    \draw[black!85,line width=\mcsD{str/key},rounded corners=\mcsD{rad/key}]
+      (\mcsM{str/key}/2,-\mcsM{key/depth})
+      rectangle (\mcsM{key/width}-\mcsM{str/key}/2,\mcsM{key/height});
+    \draw[black!55,line width=\mcsU,rounded corners=\dimexpr\mcsD{rad/key}-2\mcsU\relax]
+      (3,-\mcsM{key/depth}+2.6) rectangle (\mcsM{key/width}-3,\mcsM{key/height}-2.6);
+    \node[anchor=base,inner sep=0pt,outer sep=0pt] at (\mcsM{key/width}/2,0) {\usebox\mcs@keybox};}}}
+
+% ---------------------------------------------------------------- CMP-29C, bảng trục
+% \mcsaxistable{<tiêu đề cột, hai dòng bằng \\>}{<nhãn hàng, hai dòng>}{<cột>/<hàng>/<trị>, ...}
+% Gốc (0,0) là giao điểm hai đường trục, đặt tại vị trí hiện thời; cột, hàng đếm từ 0.
+\newsavebox\mcs@axishead
+\newsavebox\mcs@axisside
+\newcommand\mcsaxistable[3]{%
+  \leavevmode
+  \sbox\mcs@axishead{\mcs@stack{c}{#1}}%
+  \sbox\mcs@axisside{\mcs@stack{c}{#2}}%
+  \rlap{\smash{\tikz[x=\mcsU,y=-\mcsU,baseline=0pt]{%
+    \useasboundingbox (0,0) rectangle (0,0);
+    \draw[black,line width=\mcsD{str/axis}] (-\mcsM{axis/left},0) -- (\mcsM{axis/right},0)
+      (0,-\mcsM{axis/up}) -- (0,\mcsM{axis/down});
+    \node[inner sep=0pt,anchor=base] at (-26,-22) {\mcsType{body}--};
+    \node[inner sep=0pt] at (\mcsM{axis/head-x},-\mcsM{axis/head-y}) {\usebox\mcs@axishead};
+    \node[inner sep=0pt,rotate=90] at (-\mcsM{axis/side-x},\mcsM{axis/side-y}) {\usebox\mcs@axisside};
+    \foreach \c/\r/\v in {#3} {%
+      \node[inner sep=0pt,anchor=base] at (\mcsM{axis/col0}+\c*\mcsM{axis/colsep},
+        \mcsM{axis/row0}+\r*\mcsM{axis/rowsep}) {\mcsType{body}\v};}}}}}
+
+% ---------------------------------------------------------------- CMP-30, hình toán
+% \mcsnumberline{<khoảng hai vạch, U>}{<nhãn các vạch, ngăn bằng dấu phẩy>}{<bước nhảy>}
+% Gốc là vạch đầu trên trục, đặt tại vị trí hiện thời. Bước nhảy khai bằng \mcsjump.
+% \mcsjump{<vạch đi>}{<vạch đến>}{<cao, U; âm thì vẽ dưới>}{<nhãn>}
+\newcommand\mcsnumberline[3]{%
+  \leavevmode
+  \rlap{\smash{\begin{tikzpicture}[x=\mcsU,y=\mcsU,baseline=0pt]
+    \useasboundingbox (0,0) rectangle (0,0);
+    \def\mcs@step{#1}%
+    \foreach \label [count=\i from 0] in {#2} {%
+      \draw[black,line width=\mcsD{str/axis}] (\i*\mcs@step,0) -- (\i*\mcs@step,-\mcsM{numline/tick});
+      \node[inner sep=0pt,anchor=base] at (\i*\mcs@step,-\mcsM{numline/label}) {\mcsType{body}\label};
+      \xdef\mcs@lasttick{\i}}
+    \draw[black,line width=\mcsD{str/axis}] (-\mcsM{numline/over},0)
+      -- (\mcs@lasttick*\mcs@step+\mcsM{numline/over},0);
+    #3
+  \end{tikzpicture}}}}
+\newsavebox\mcs@jumpbox
+\newcommand\mcsjump[4]{%
+  \pgfmathsetmacro\mcs@a{#1*\mcs@step}
+  \pgfmathsetmacro\mcs@b{#2*\mcs@step}
+  \pgfmathsetmacro\mcs@mid{(\mcs@a+\mcs@b)/2}
+  \pgfmathsetmacro\mcs@start{#3>0 ? 0 : -\mcsM{numline/below}}
+  \pgfmathsetmacro\mcs@peak{#3}
+  \pgfmathsetmacro\mcs@ctrl{\mcs@start+(\mcs@peak-\mcs@start)*4/3}
+  \draw[black,line width=\mcsD{str/axis}] (\mcs@a,\mcs@start)
+    .. controls (\mcs@a+0.2*\mcs@b-0.2*\mcs@a,\mcs@ctrl) and (\mcs@b+0.2*\mcs@a-0.2*\mcs@b,\mcs@ctrl)
+    .. (\mcs@b,\mcs@start);
+  \pgfmathsetmacro\mcs@dir{\mcs@b>\mcs@a ? 1 : -1}
+  \fill[black] (\mcs@mid+7*\mcs@dir,\mcs@peak) -- (\mcs@mid-6*\mcs@dir,\mcs@peak+4)
+    -- (\mcs@mid-3*\mcs@dir,\mcs@peak) -- (\mcs@mid-6*\mcs@dir,\mcs@peak-4) -- cycle;
+  \pgfmathsetmacro\mcs@lab{#3>0 ? \mcs@peak+8 : \mcs@peak-20}
+  \node[inner sep=0pt,anchor=base] at (\mcs@mid,\mcs@lab) {\mcsType{body}#4};}
+
+% \mcscellgrid{<cột>}{<hàng>}{<cạnh ô, U>}{<màu nền>}: lưới ô vuông (khối trăm ô, ô đố).
+\newcommand\mcscellgrid[4]{%
+  \leavevmode
+  \tikz[x=\mcsU,y=\mcsU,baseline=0pt]{%
+    \fill[#4] (0,0) rectangle (#1*#3,#2*#3);
+    \draw[black,line width=\mcsD{str/axis},xstep=#3\mcsU,ystep=#3\mcsU] (0,0) grid (#1*#3,#2*#3);
+    \draw[black,line width=\mcsD{str/axis}] (0,0) rectangle (#1*#3,#2*#3);}}
+
+% ---------------------------------------------------------------- CMP-30, thang đo
+% Cả ba đặt gốc tại vị trí hiện thời và không chiếm chỗ (như \mcsnumberline).
+% \mcsdial{rx}{ry}{góc nhãn đầu}{độ giữa hai nhãn}{vạch nhỏ mỗi khoảng}{nhãn,...}{góc kim}{dài kim}
+% Mặt đồng hồ nửa elip; góc đo từ bán kính nằm ngang BÊN TRÁI, đi lên. Gốc là tâm.
+\newcommand\mcsdial[8]{%
+  \leavevmode
+  \rlap{\smash{\begin{tikzpicture}[x=\mcsU,y=\mcsU,baseline=0pt]
+    \useasboundingbox (0,0) rectangle (0,0);
+    \fill[mcs-col-13] (-#1,0) arc[start angle=180,end angle=0,x radius=#1\mcsU,y radius=#2\mcsU] -- cycle;
+    \draw[black,line width=\mcsD{str/axis}] (-#1,0)
+      arc[start angle=180,end angle=0,x radius=#1\mcsU,y radius=#2\mcsU];
+    \pgfmathsetmacro\mcs@tickstep{#4/#5}
+    \pgfmathtruncatemacro\mcs@first{-floor(#3/\mcs@tickstep)}
+    \pgfmathtruncatemacro\mcs@last{floor((180-#3)/\mcs@tickstep)}
+    \foreach \k in {\mcs@first,...,\mcs@last} {%
+      \pgfmathsetmacro\mcs@angle{180-#3-\k*\mcs@tickstep}
+      \pgfmathsetmacro\mcs@inner{mod(abs(\k),#5)==0 ? 0.84 : 0.91}
+      \draw[black,line width=\mcsD{str/axis}] ({#1*cos(\mcs@angle)},{#2*sin(\mcs@angle)})
+        -- ({\mcs@inner*#1*cos(\mcs@angle)},{\mcs@inner*#2*sin(\mcs@angle)});}
+    \foreach \label [count=\i from 0] in {#6} {%
+      \pgfmathsetmacro\mcs@angle{180-#3-\i*#4}
+      \node[inner sep=0pt] at ({0.72*#1*cos(\mcs@angle)},{0.72*#2*sin(\mcs@angle)}) {\mcsType{body}\label};}
+    \draw[black,line width=\mcsD{str/axis},->] (0,0) -- (180-#7:#8);
+    \fill[black] (0,0) circle[radius=2.2\mcsU];
+  \end{tikzpicture}}}}
+
+% \mcsthermometer{rộng}{U mỗi đơn vị}{vạch nhỏ mỗi đơn vị}{nhãn từ trên xuống}{mức, đơn vị trên nhãn cuối}
+% Gốc là vạch của nhãn trên cùng, tại mép trái thang.
+\newcommand\mcsthermometer[5]{%
+  \leavevmode
+  \rlap{\smash{\begin{tikzpicture}[x=\mcsU,y=\mcsU,baseline=0pt]
+    \useasboundingbox (0,0) rectangle (0,0);
+    \foreach \label [count=\i from 0] in {#4} {\xdef\mcs@units{\i}}
+    \pgfmathsetmacro\mcs@low{-\mcs@units*#2}
+    \fill[mcs-col-13] (0,6) rectangle (#1,\mcs@low-6);
+    \draw[black,line width=\mcsD{str/axis}] (0,6) -- (0,\mcs@low-6) (#1,6) -- (#1,\mcs@low-6);
+    \pgfmathtruncatemacro\mcs@ticks{\mcs@units*#3}
+    \foreach \k in {0,...,\mcs@ticks} {%
+      \pgfmathsetmacro\mcs@len{mod(2*\k,#3)==0 ? 18 : 9}
+      \draw[black,line width=\mcsD{str/axis}] (0,-\k*#2/#3) -- ++(\mcs@len,0);}
+    \foreach \label [count=\i from 0] in {#4}
+      {\node[anchor=base west,inner sep=0pt] at (19,-\i*#2-5) {\mcsType{body}\label};}
+    \fill[mcs-col-14] (#1-16,\mcs@low-6) rectangle (#1-6.5,\mcs@low+#5*#2);
+  \end{tikzpicture}}}}
+
+% \mcsruler{U mỗi khoảng nhãn}{vạch nhỏ mỗi khoảng}{nhãn,...}{vị trí kim, khoảng}{đuôi kim x}{đuôi kim y}
+% Gốc là vạch đầu trên đường thang; vạch dài ở mỗi nửa khoảng. Đuôi kim tính từ gốc, y âm đi xuống.
+\newcommand\mcsruler[6]{%
+  \leavevmode
+  \rlap{\smash{\begin{tikzpicture}[x=\mcsU,y=\mcsU,baseline=0pt]
+    \useasboundingbox (0,0) rectangle (0,0);
+    \foreach \label [count=\i from 0] in {#3} {\xdef\mcs@spans{\i}}
+    \draw[black,line width=\mcsD{str/axis}] (-4,0) -- (\mcs@spans*#1+6,0);
+    \pgfmathtruncatemacro\mcs@ticks{\mcs@spans*#2}
+    \foreach \k in {0,...,\mcs@ticks} {%
+      \pgfmathsetmacro\mcs@len{mod(2*\k,#2)==0 ? 10 : 4.5}
+      \draw[black,line width=\mcsD{str/axis}] (\k*#1/#2,0) -- ++(0,-\mcs@len);}
+    \foreach \label [count=\i from 0] in {#3}
+      {\node[anchor=base,inner sep=0pt] at (\i*#1,-26.5) {\mcsType{body}\label};}
+    \draw[mcs-col-14,line width=\mcsD{str/axis},->] (#5,#6) -- (#4*#1,-6);
+    \fill[mcs-col-14] (#5,#6) circle[radius=2.4\mcsU];
+  \end{tikzpicture}}}}
+
+% ---------------------------------------------------------------- CMP-36, hộp chú thích
+% \mcsnote[<mũi tên: độ dài lên trên, U>]{chữ}: nền xanh nhạt, viền đen mảnh, mũi tên đỏ.
+\newsavebox\mcs@notebox
+\NewDocumentCommand\mcsnote{O{20}m}{%
+  \leavevmode
+  \sbox\mcs@notebox{\mcs@stack{l}{#2}}%
+  \tikz[x=\mcsU,y=\mcsU,baseline=(note.base)]{%
+    \node[draw=black,fill=mcs-col-18,line width=\mcsD{str/axis},inner sep=\mcsD{note/pad}] (note)
+      {\usebox\mcs@notebox};
+    \draw[mcs-col-14,line width=2\mcsU,->] (note.north) -- ++(0,#1);}}
+
+\endinput

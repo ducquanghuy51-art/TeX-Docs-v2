@@ -1,0 +1,286 @@
+{
+  "components": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "components.aux": "198627426637b35a5ecceaa4136438c827863f3f44306c246481422e8065cb88"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "components.aux": "faea6693601d90a4336f54f2287fb911b26a9991aae3b77db6b03f6eb05be37a"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 3,
+        "exit_code": 0,
+        "reference_hashes": {
+          "components.aux": "faea6693601d90a4336f54f2287fb911b26a9991aae3b77db6b03f6eb05be37a"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands",
+      "Underfull \\hbox (badness 1024) in paragraph at lines 45--45"
+    ]
+  },
+  "pagination": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "pagination.aux": "74b712e779185bf8b43069eab874dbe2d336228eeba8b8536f50e27628700021"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "pagination.aux": "829a3926d0baa2026d106a486df14f45c56e2e4bcfd093860178f420ed5355df"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 3,
+        "exit_code": 0,
+        "reference_hashes": {
+          "pagination.aux": "829a3926d0baa2026d106a486df14f45c56e2e4bcfd093860178f420ed5355df"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands",
+      "Underfull \\hbox (badness 1024) in paragraph at lines 134--134"
+    ]
+  },
+  "typography": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "typography.aux": "cf5c0331b859464ff18b083e34559a18c9b3457b8179bfb3b98de9581595cfe3"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "typography.aux": "a179fb93665a20a8e97557228efb3a602c98a7488f94e575518525cab923ee81"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 3,
+        "exit_code": 0,
+        "reference_hashes": {
+          "typography.aux": "a179fb93665a20a8e97557228efb3a602c98a7488f94e575518525cab923ee81"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands"
+    ]
+  },
+  "section-headings": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "section-headings.aux": "64dc4d5fb4cd4e509d2663c1fcce4141f5a11f7fd21802c8fc8ae44d723232da",
+          "section-headings.toc": "c6b14d28f652ea6e01c4a21c2f63951bcc9dc6ff9d61107c9003ce8357deabce"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "section-headings.aux": "86a9b54c74934c25cd2dc6508f7e98e061335a31a9cde58a5056e460a8bd247f",
+          "section-headings.toc": "c6b14d28f652ea6e01c4a21c2f63951bcc9dc6ff9d61107c9003ce8357deabce"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 3,
+        "exit_code": 0,
+        "reference_hashes": {
+          "section-headings.aux": "86a9b54c74934c25cd2dc6508f7e98e061335a31a9cde58a5056e460a8bd247f",
+          "section-headings.toc": "c6b14d28f652ea6e01c4a21c2f63951bcc9dc6ff9d61107c9003ce8357deabce"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands",
+      "Overfull \\hbox (2.22195pt too wide) detected at line 1",
+      "Overfull \\hbox (2.22195pt too wide) detected at line 2",
+      "Overfull \\hbox (2.22195pt too wide) detected at line 3",
+      "Overfull \\hbox (2.22195pt too wide) detected at line 4"
+    ]
+  },
+  "labels": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "labels.aux": "5c1b8bcceefd0a18b56061596ccbceff63bf376fcbc58728b1d9c157ab29875c"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "labels.aux": "42aab8b6cc75c7c4ec0fa51015ac9ace9f6097bf16ecf2ffb9cefad8b35fc9d7"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 3,
+        "exit_code": 0,
+        "reference_hashes": {
+          "labels.aux": "42aab8b6cc75c7c4ec0fa51015ac9ace9f6097bf16ecf2ffb9cefad8b35fc9d7"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands"
+    ]
+  },
+  "knowledge": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "knowledge.aux": "d872f9a9949842c615e278b28287c88185e42edba2851da163d59466d050ec78"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "knowledge.aux": "4775867c730563b7ed780c582ad3bb45164cda3c39809957e10a4173ec3434b3"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 3,
+        "exit_code": 0,
+        "reference_hashes": {
+          "knowledge.aux": "4775867c730563b7ed780c582ad3bb45164cda3c39809957e10a4173ec3434b3"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands"
+    ]
+  },
+  "callouts": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "callouts.aux": "78b84530da23a9d4c85901d24883e51dbb67a304300aadf4608508db318e06b8"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "callouts.aux": "a1ccf175d83bc2f2dfdbcc5ddb8197a6aed631b995e00a0c98917ee3f9bba72d"
+        },
+        "rerun_requested": true,
+        "stable": false
+      },
+      {
+        "pass": 3,
+        "exit_code": 0,
+        "reference_hashes": {
+          "callouts.aux": "a1ccf175d83bc2f2dfdbcc5ddb8197a6aed631b995e00a0c98917ee3f9bba72d"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands"
+    ]
+  },
+  "input_sha256": {
+    "pearson-cp1.sty": "7073813352150f5f6eb19c4135133817014fee0db0c9f2831ec1ffa78e3a0281",
+    "pearson-cp1.cls": "595522644515030cdcdb82cded0c346e310a7780281072bfdfea9457f9781bea",
+    "sample.tex": "32b7eef5e0bae80870d62804a6b073707537e7212f2e1f818a227ab94f5c3cdb",
+    "sample.pdf": "d931d0c63c2d3edb03d42aadc7fb8647fa9198310390e27d49e6f7a592cab40a",
+    "modules/cp-badges.sty": "44bcba50930c93ddca68117dafb5adfc60f72c4fbecec59c89884716983d02fe",
+    "modules/cp-boxes.sty": "b80827bae3c160fde94a6413af6dfa4482740cc3cdbf8e4094df01c9e61146f7",
+    "modules/cp-chapter.sty": "c437e1f7e8d84910b1a7741824c6e479d8ca7c85ca42ad2585387a46b84905ac",
+    "modules/cp-core.sty": "5c330ed1c8d221b8369347ceb4d24b1ca4c584e0ce639a156a58466f43c6a383",
+    "modules/cp-example.sty": "a8689e77c50625477bf94930f5fac9e74a7e45e5fea92913858077468dd45ea8",
+    "modules/cp-exercise.sty": "df9c82b6484230e1b02db2eadc3a2689c1175db3aa253c43b92c967a5cfb9a5f",
+    "modules/cp-pagestyle.sty": "bbf59da9f170f47a60ec7d0ff3b3407b7288a2b6609a76749496f27281ae51c5",
+    "modules/cp-review.sty": "1e6141cde502acd6d61f47fed482cb555c958e0f5963892705078204020d93c4",
+    "tests/visual/callouts.tex": "06639a7fe95d09f7bc859bd03ba6171eb77e32ab093fecf566522a460c6137cf",
+    "tests/visual/components.tex": "d83f540e38b8bf03571ed1a24ab48a7df9a25e0896f40d2493be17170d355bc0",
+    "tests/visual/fixtures/sample-body.tex": "450747b37a61f0a96cd7cfe6d541e3cb04ce1adf39b2fa10903118c7444aaa99",
+    "tests/visual/fixtures/shared-content.tex": "e502844005fb3ad73e70bde9615dd629270d86453b4f6645f3c0c88f84d24a92",
+    "tests/visual/knowledge.tex": "258c6ef4276490b20744fbe6a17a4a1a701094009608e12d797b50ed0f2308bc",
+    "tests/visual/labels.tex": "98efc0b1c7d1c02067627b34f9e16c2aa48fb4d9bdd455db67595f3e9b500678",
+    "tests/visual/pagination.tex": "726f4f6a679f4189ff506646b91c814facb27a0168f74c21add5e4623f248130",
+    "tests/visual/section-headings.tex": "f24ddec66a6d4e913827745a5789a63ff5229028816ed70b8d92fb93fedf0197",
+    "tests/visual/typography.tex": "a485bdbf90ea9480f4eb032e508f5ce4a49056da771681754684458722aca390"
+  }
+}

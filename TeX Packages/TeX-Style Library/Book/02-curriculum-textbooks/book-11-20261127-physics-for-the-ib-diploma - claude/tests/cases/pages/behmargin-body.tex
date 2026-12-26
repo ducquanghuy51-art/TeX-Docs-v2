@@ -1,0 +1,31 @@
+% Noi dung dung chung cho kiem hanh vi Giai doan 4.
+% \ibWithIcons co/khong de so sanh: vat the le KHONG duoc day chu.
+\providecommand\M[1]{#1}
+\newcommand\ibBehMargin{%
+  \ibType{BODY}\ibRagged
+  \M{\ibglobe}Qa1 an indented first paragraph with an icon beside it, long enough to wrap
+  onto a second line of the column so that line breaking can be compared exactly.
+  % gian doan de cac icon khong de len nhau (phep do dem tung icon)
+  \par\vskip\ibbp{24}
+  \noindent\M{\ibglobe}Qa2 a paragraph without indent.
+  \par\vskip\ibbp{24}
+  \begin{ibbullets}
+  \item \M{\ibglobe}Qa3 a list item with an icon.
+  \end{ibbullets}
+  \vskip\ibbp{24}
+  Qa4 text in the middle \M{\ibglobe}of a line.
+  \par\vskip\ibbp{24}
+
+  \M{\ibgears}Qa5 gears here.
+
+  Qa6 filler.\par Qa7 filler.\par Qa8 filler.\par Qa9 filler.
+
+  \M{\ibhand}Qb1 hand here.
+
+  \ibWithMarginCaption{figure}{First picture with a description that is long enough to
+  wrap onto several lines in the margin column}{\hbox{\rule{0pt}{\ibbp{60}}Object one}}
+  \ibWithCaptionBelow{figure}{Second picture}{\hbox to\ibbp{200}{Object two\hss}}
+  \ibWithMarginCaption{table}{A table}{\hbox{\rule{0pt}{\ibbp{30}}Object three}}
+  Qb2 paragraph after the objects.\label{lab:after}
+  \ibWithCaptionBelow{figure}{Labelled picture\label{fig:x}}{\hbox{Object four}}
+  Qb3 see figure \ref{fig:x}.}

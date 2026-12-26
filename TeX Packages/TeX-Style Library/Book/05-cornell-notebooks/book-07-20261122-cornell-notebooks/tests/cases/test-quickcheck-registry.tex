@@ -1,0 +1,102 @@
+\documentclass{article}
+\usepackage{listings}
+\providecommand\QCMode{teacher}
+\edef\LoadCornell{\noexpand\usepackage[mode=\QCMode]{cornellnote}}
+\LoadCornell
+\ExplSyntaxOn
+\NewDocumentCommand \CheckField { m m m }
+  {
+    \str_if_eq:eeF { \__cornell_question_field:nn {#1}{#2} } {#3}
+      { \PackageError{cornellnote-test}{Incorrect~field~#1/#2}{} }
+  }
+\NewDocumentCommand \CheckPageAnswer { m m }
+  {
+    \str_if_eq:eeF { \prop_item:Nn \g__cornell_qc_page_answers_prop {#1} } {#2}
+      { \PackageError{cornellnote-test}{Incorrect~page~answer~#1}{} }
+  }
+\NewDocumentCommand \CheckReset { }
+  {
+    \bool_if:nF
+      {
+        \prop_if_empty_p:N \g__cornell_qc_page_answers_prop &&
+        \prop_if_empty_p:N \g__cornell_qc_page_forced_prop
+      }
+      { \PackageError{cornellnote-test}{Stale~answers~from~preceding~quiz}{} }
+  }
+\NewDocumentCommand \CheckISBN { }
+  {
+    \group_begin:
+      \int_zero:N \l_tmpa_int
+      \cs_set_protected:cpn { cn@bits } ##1 {\int_incr:N \l_tmpa_int}
+      \__cornell_barcode_draw:n {ISBN~0-8044-2957-X}
+      \int_compare:nNnF { \l_tmpa_int } = { 12 }
+        { \PackageError{cornellnote-test}{ISBN~should~render~ten~symbols~and~two~guards}{} }
+    \group_end:
+  }
+\ExplSyntaxOff
+
+\newcommand\CheckCounter[2]{%
+  \ifnum\value{#1}=#2\relax\else
+    \PackageError{cornellnote-test}{Unexpected counter #1}{}%
+  \fi}
+
+\begin{document}
+\CheckISBN
+\setcounter{equation}{12}
+\setcounter{figure}{5}
+\setcounter{table}{7}
+\begin{CornellQuickCheck}[cols=1]
+  \QCFillBubble{3}{B}
+  \QCFillBubble[1]{4}{C}
+  \QCFillBubble{1}{15}{D}
+  \QCSetNumber{15}
+  \QCChoice{First statement}{One}{Two}{Three}{Four}[A]
+  \CheckPageAnswer{3}{B}
+  \CheckPageAnswer{4}{C}
+  \CheckPageAnswer{15}{D}
+  \CheckField{1}{uid}{0:1:15}
+  \CheckField{1}{answer}{A}
+  \CheckField{1}{optD}{Four}
+  \begin{QCExplanation*}
+    \CheckCounter{equation}{12}
+    \CheckCounter{figure}{5}
+    \CheckCounter{table}{7}
+    \refstepcounter{figure}
+    \refstepcounter{table}
+    Inline code: \verb|a_b%#{}|.
+\begin{verbatim}
+raw_name = "# % { }";
+\end{verbatim}
+\begin{lstlisting}
+int value = 42;
+\end{lstlisting}
+    \begin{equation}
+      1+1=2\label{eq:qc-verbatim}
+    \end{equation}
+  \end{QCExplanation*}
+\end{CornellQuickCheck}
+
+\setcounter{equation}{20}
+\begin{CornellQuickCheck}[cols=1]
+  \CheckReset
+  \QCShortAnswer{Second statement}[2]
+  \begin{QCExplanation}
+    \CheckCounter{equation}{20}
+    \begin{equation}
+      4/2=2\label{eq:qc-ordinary}
+    \end{equation}
+  \end{QCExplanation}
+\end{CornellQuickCheck}
+
+\CheckField{2}{uid}{0:2:1}
+\CheckField{1}{equation_cnt}{12}
+\CheckField{2}{equation_cnt}{20}
+\setcounter{equation}{30}
+\setcounter{figure}{8}
+\setcounter{table}{9}
+\CornellPrintAnswerKey[cols=1]
+\CheckCounter{equation}{30}
+\CheckCounter{figure}{8}
+\CheckCounter{table}{9}
+Equation references: \ref{eq:qc-verbatim}, \ref{eq:qc-ordinary}.
+\end{document}

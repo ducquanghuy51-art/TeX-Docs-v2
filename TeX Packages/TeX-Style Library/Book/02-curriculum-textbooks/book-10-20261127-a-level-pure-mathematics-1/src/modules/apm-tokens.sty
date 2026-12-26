@@ -1,0 +1,613 @@
+% apm-tokens.sty -- SSOT: mọi con số của Pha 3A/3B chỉ khai báo ở đây.
+% Đơn vị: bp (GR-2). Không nạp font, không vẽ.
+% Nhãn: E = [EXACT], S = [ESTIMATED], H = [HYPOTHESIS].
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apm-tokens}[2026/11/27 v0.1 APM design tokens]
+\RequirePackage{xcolor}
+
+% Công tắc: class đã khai báo; khai báo dự phòng khi nạp độc lập.
+\ifdefined\ifapm@bleed\else
+  \expandafter\newif\csname ifapm@bleed\endcsname \apm@bleedtrue \fi
+\ifdefined\ifapm@print\else
+  \expandafter\newif\csname ifapm@print\endcsname \fi
+\providecommand\apm@fontset{free}
+% Cờ furniture (dùng từ M2/M6).
+\newif\ifapm@furniture \apm@furnituretrue
+\newif\ifapm@checklistpage
+\newif\ifapm@reviewrule
+
+% --- Thông báo (II.3.a #10) ------------------------------------------------------
+\newcommand\apm@warn[2]{\PackageWarning{alevelpm1}{[APM-#1] #2}}
+\newcommand\apm@err[3]{\PackageError{alevelpm1}{[APM-#1] #2}{#3}}
+
+\directlua{
+  local p = kpse.find_file("apm-dumptokens.lua", "lua")
+  if not p then
+    for _, c in ipairs({ "lua/apm-dumptokens.lua", "../lua/apm-dumptokens.lua" }) do
+      if lfs.isfile(c) then p = c break end
+    end
+  end
+  dofile(p)
+}
+
+% #1 tên (không có tiền tố apm), #2 kind, #3 giá trị, #4 ID, #5 trạng thái
+\newcommand\apm@register[5]{%
+  \directlua{apm.register("\luaescapestring{#1}","\luaescapestring{#2}",
+    "\luaescapestring{\detokenize{#3}}","\luaescapestring{#4}","#5")}}
+
+% Độ dài: \apmdeflen{GEOsixinner}{56.70bp}{GEO-06}{E} -> \apmGEOsixinner
+\newcommand\apmdeflen[4]{%
+  \expandafter\newlength\csname apm#1\endcsname
+  \expandafter\setlength\csname apm#1\endcsname{#2}%
+  \apm@register{#1}{dim}{#2}{#3}{#4}}
+% Số thuần / hệ số: macro.
+\newcommand\apmdefnum[4]{%
+  \expandafter\newcommand\csname apm#1\endcsname{#2}%
+  \apm@register{#1}{num}{#2}{#3}{#4}}
+% Màu HTML.
+\newcommand\apmdefcolor[4]{%
+  \definecolor{#1}{HTML}{#2}%
+  \apm@register{#1}{color}{#2}{#3}{#4}}
+
+% --- \apm@require{token} (APM-E03) ------------------------------------------------
+\newcommand\apm@require[1]{%
+  \ifcsname apm#1\endcsname\else
+    \@ifundefinedcolor{#1}{%
+      \apm@err{E03}{Required token '#1' is not declared}%
+        {Tokens must be declared in apm-tokens.sty.}}{}%
+  \fi}
+
+%=============================================================================
+% 1. MÀU (COL-*)
+%=============================================================================
+\apmdefcolor{COL01}{187893}{COL-01}{E}
+\apmdefcolor{COL02}{001722}{COL-02}{E}
+\apmdefcolor{COL03}{FFFFFF}{COL-03}{E}
+% COL-04: RGB khi screen, K100 khi print (ADR-06).
+\ifapm@print
+  \definecolor{COL04}{cmyk}{0,0,0,1}
+  \apm@register{COL04}{color-cmyk}{0,0,0,1}{COL-04}{H}
+\else
+  \apmdefcolor{COL04}{231F20}{COL-04}{E}
+\fi
+% COL-05 là độ đục của lớp phủ trắng, không phải màu.
+\apmdefnum{COLfivealpha}{0.84}{COL-05}{S}
+% COL-06: ảnh nền (xem IMG-01) -- cố ý không định nghĩa màu.
+\apmdefcolor{COL07}{00B8CE}{COL-07}{E}
+\apmdefcolor{COL08}{00AEEF}{COL-08}{E}
+\apmdefcolor{COL09}{FED9B5}{COL-09}{E}
+\apmdefcolor{COL10}{40AD49}{COL-10}{E}
+\apmdefcolor{COL11}{F4A227}{COL-11}{E}
+\apmdefcolor{COL12}{743381}{COL-12}{E}
+\apmdefcolor{COL13}{F15A29}{COL-13}{E}
+\apmdefcolor{COL14}{FDDCC9}{COL-14}{E} % hex trực tiếp, không pha
+\apmdefcolor{COL15}{AF006E}{COL-15}{E}
+\apmdefcolor{COL16}{DDA7C2}{COL-16}{E} % hex trực tiếp
+\apmdefcolor{COL17}{D7182A}{COL-17}{E}
+\apmdefcolor{COL18}{EB1E3C}{COL-18}{E}
+\apmdefcolor{COL19}{6695AC}{COL-19}{E}
+\apmdefcolor{COL20}{E3EDEF}{COL-20}{E} % hex trực tiếp
+\apmdefcolor{COL21}{F47B20}{COL-21}{E}
+
+% Bí danh
+\colorlet{apm-teal}{COL01}      \colorlet{apm-navy}{COL02}
+\colorlet{apm-ink}{COL04}       \colorlet{apm-cyan}{COL07}
+\colorlet{apm-cyanlight}{COL08} \colorlet{apm-peach}{COL09}
+\colorlet{apm-green}{COL10}     \colorlet{apm-amber}{COL11}
+\colorlet{apm-purple}{COL12}    \colorlet{apm-red}{COL13}
+\colorlet{apm-magenta}{COL15}   \colorlet{apm-orange}{COL21}
+\colorlet{apm-steel}{COL19}
+% Ảnh tách khỏi cờ màu: ảnh luôn giữ không gian màu của tệp (M1.4 #6).
+\newcommand\apm@imagemodel{source}
+
+% GR-18 (gộp GR-22): màu theo loại khối.
+\newcommand\apm@defblockcolor[2]{%
+  \colorlet{apm@block@#1}{#2}%
+  \apm@register{block@#1}{blockcolor}{#2}{GR-18}{E}}
+\apm@defblockcolor{chapter}{COL01}
+\apm@defblockcolor{section}{COL01}
+\apm@defblockcolor{toc1}{COL01}
+\apm@defblockcolor{toc2}{COL04}
+\apm@defblockcolor{explore}{COL10}
+\apm@defblockcolor{worked}{COL07}
+\apm@defblockcolor{solution}{COL08}
+\apm@defblockcolor{pastpaper}{COL08}
+\apm@defblockcolor{tip}{COL11}
+\apm@defblockcolor{exercise}{COL11}
+\apm@defblockcolor{weblink}{COL12}
+\apm@defblockcolor{keypoint}{COL13}
+\apm@defblockcolor{prereq}{COL15}
+\apm@defblockcolor{review}{COL15}
+\apm@defblockcolor{eqlabel}{COL17}
+\apm@defblockcolor{ps}{COL17}
+\apm@defblockcolor{pillc}{COL18}
+\apm@defblockcolor{checklist}{COL19}
+\apm@defblockcolor{checklistpanel}{COL20}
+\apm@defblockcolor{crosstopic}{COL21}
+\newcommand\apmblockcolor[1]{apm@block@#1}
+
+%=============================================================================
+% 2. HÌNH HỌC (GEO-*), toạ độ trim, y hướng xuống
+%=============================================================================
+% GEO-01
+\apmdeflen{GEOonebleed}{8.504bp}{GEO-01}{E}
+\apmdeflen{GEOonetrimW}{620.787bp}{GEO-01}{E}
+\apmdeflen{GEOonetrimH}{782.362bp}{GEO-01}{E}
+\apmdeflen{GEOonemediaW}{637.795bp}{GEO-01}{E}
+\apmdeflen{GEOonemediaH}{799.370bp}{GEO-01}{E}
+% AUD-05: token kép, bằng 0 khi nobleed. Không đăng ký: giá trị suy ra.
+\newlength\apmbleed
+\ifapm@bleed \setlength\apmbleed{\apmGEOonebleed}\else \setlength\apmbleed{0bp}\fi
+% GEO-02..05 (opener)
+\apmdeflen{GEOtwoaxis}{56.70bp}{GEO-02}{E}
+\apmdeflen{GEOthreehang}{14.0bp}{GEO-03}{E}
+\apmdeflen{GEOthreetextx}{70.70bp}{GEO-03}{E}
+% 475,5 +- 1,3 (ước lượng). Với font của M4, ngắt dòng trang mẫu cần giới hạn trong
+% [474,44; 475,03): quá nhỏ thì mục 4 gập dòng, quá lớn thì "a" ở lại dòng 1 mục 1.
+\apmdeflen{GEOfourR}{474.75bp}{GEO-04}{S}
+\apmdeflen{GEOfivebandtop}{378.4bp}{GEO-05}{E}
+\apmdeflen{GEOfivepaneltop}{479.8bp}{GEO-05}{E}
+\apmdeflen{GEOfivepanelbottom}{652.0bp}{GEO-05}{E}
+% GEO-06
+\apmdeflen{GEOsixinner}{56.70bp}{GEO-06}{E}
+\apmdeflen{GEOsixouter}{45.40bp}{GEO-06}{E}
+\apmdeflen{GEOsixfull}{518.7bp}{GEO-06}{E}
+% GEO-07 (B = 261,0 mm, ADR-03)
+\apmdeflen{GEOseventop}{70.866bp}{GEO-07}{E}
+\apmdeflen{GEOsevenB}{739.84bp}{GEO-07}{S}
+\apmdeflen{GEOsevenasc}{70.196bp}{GEO-07}{E}
+\apmdefnum{GEOsevenslope}{0.77}{GR-23}{E}
+\apmdeflen{GEOseventopskipoff}{0.67bp}{AUD-04}{E}
+% GEO-08 (ghi chú luôn bên phải, AUD-01)
+\apmdeflen{GEOeightmain}{394.0bp}{GEO-08}{E}
+\apmdeflen{GEOeightnote}{103.0bp}{GEO-08}{E}
+\apmdeflen{GEOeightgap}{21.7bp}{GEO-08}{E}
+% GEO-09
+\apmdeflen{GEOninehdr}{39.0bp}{GEO-09}{E}
+\apmdeflen{GEOninehdrbase}{27.8bp}{GEO-09}{E}
+\apmdeflen{GEOninedarkF}{434.6bp}{GEO-09}{H}
+\apmdeflen{GEOninedarkM}{436.5bp}{GEO-09}{E}
+\apmdeflen{GEOnineoddtextR}{575.4bp}{GEO-09}{E}
+% GEO-10
+\apmdeflen{GEOtennarrow}{394.0bp}{GEO-10}{E}
+\apmdeflen{GEOtenwide}{518.7bp}{GEO-10}{E}
+\apmdeflen{GEOtenrule}{1.0bp}{GEO-10}{E}
+% GEO-11 (hồ sơ ex)
+\apmdeflen{GEOelevennum}{28.0bp}{GEO-11}{E}
+\apmdeflen{GEOeleventxt}{43.0bp}{GEO-11}{E}
+\apmdeflen{GEOelevensub}{58.5bp}{GEO-11}{E}
+% GEO-12
+\apmdeflen{GEOtwelveindent}{13.0bp}{GEO-12}{S}
+% GEO-13 (hồ sơ review)
+\apmdeflen{GEOthirteennum}{28.1bp}{GEO-13}{E}
+\apmdeflen{GEOthirteentxt}{45.3bp}{GEO-13}{E}
+\apmdeflen{GEOthirteenfirst}{60.3bp}{GEO-13}{E}
+\apmdeflen{GEOthirteenhang}{61.5bp}{GEO-13}{E}
+\apmdeflen{GEOthirteenstem}{46.6bp}{GEO-13}{E}
+% GEO-14: quy tắc căn phải mép vùng chữ (dùng \apmfullwidth).
+% GEO-15 / GEO-16 (Checklist)
+\apmdeflen{GEOfifteenW}{518.7bp}{GEO-15}{E}
+\apmdeflen{GEOfifteenH}{506.3bp}{GEO-15}{E}
+\apmdeflen{GEOfifteentop}{93.5bp}{GEO-15}{E}
+\apmdeflen{GEOfifteeninset}{12.7bp}{GEO-15}{E}
+\apmdeflen{GEOsixteentop}{39.0bp}{GEO-16}{E}
+% GEO-17..19 (Contents)
+\apmdeflen{GEOseventeen}{354.33bp}{GEO-17}{E}
+\apmdeflen{GEOeighteenchap}{14.0bp}{GEO-18}{E}
+\apmdeflen{GEOeighteensec}{22.0bp}{GEO-18}{E}
+\apmdeflen{GEOeighteennone}{0bp}{GEO-18}{E}
+\apmdeflen{GEOnineteengap}{38.0bp}{GEO-19}{S}
+
+% GR-20: bề rộng do thành phần quy định.
+\newlength\apmmaincol   \setlength\apmmaincol{\apmGEOeightmain}
+\newlength\apmfullwidth \setlength\apmfullwidth{\apmGEOsixfull}
+\newlength\apmtocwidth  \setlength\apmtocwidth{\apmGEOseventeen}
+
+%=============================================================================
+% 3. NHỊP DỌC (SPC-*) và LEADING
+%=============================================================================
+% Bảng leading duy nhất (TYP-LEAD)
+\apmdeflen{LEADbodyc}{15.0bp}{TYP-LEAD}{E}
+\apmdeflen{LEADbody}{13.5bp}{SPC-01}{E}
+\apmdeflen{LEADex}{13.0bp}{TYP-LEAD}{E}
+\apmdeflen{LEADnote}{13.0bp}{TYP-LEAD}{E}
+\apmdeflen{LEADck}{17.7bp}{SPC-10}{E}
+\apmdeflen{LEADtoctwo}{17.667bp}{SPC-13}{E}
+\apmdeflen{LEADtocone}{30.18bp}{SPC-14}{E}
+\apmdeflen{LEADchapter}{34.5bp}{SPC-03}{E}
+% Kiểu một dòng không có leading đo được: hệ số x cỡ chữ.
+\apmdefnum{LEADsingle}{1.2}{TYP-LEAD}{H}
+% SPC-02..04 (opener)
+\apmdeflen{SPCtwoitemsep}{1.4bp}{SPC-02}{S}
+\apmdeflen{SPCtwopitch}{14.9bp}{SPC-02}{E}
+\apmdeflen{SPCthreefirst}{49.5bp}{SPC-03}{E}
+\apmdeflen{SPCthreenext}{34.5bp}{SPC-03}{E}
+\apmdeflen{SPCthreebottom}{17.4bp}{SPC-03}{E}
+\apmdeflen{SPCfourhead}{22.3bp}{SPC-04}{E}
+\apmdeflen{SPCfourfirst}{19.5bp}{SPC-04}{E}
+\apmdeflen{SPCfourbottom}{15.3bp}{SPC-04}{E}
+% SPC-05 (ADR-07)
+\apmdeflen{SPCfivegap}{5.67bp}{SPC-05}{S}
+\newlength\apmgap \setlength\apmgap{\apmSPCfivegap}
+% SPC-06
+\apmdeflen{SPCsixafter}{16.4bp}{SPC-06}{E}
+\apmdeflen{SPCsixaftermid}{16.0bp}{SPC-06}{E}
+\apmdeflen{SPCsixbeforebox}{24.0bp}{SPC-06}{E}
+\apmdeflen{SPCsixbeforerule}{26.0bp}{SPC-06}{E}
+% SPC-07
+\apmdeflen{SPCsevenpart}{18.67bp}{SPC-07}{E}
+\apmdeflen{SPCsevenquestion}{24.34bp}{SPC-07}{E}
+\apmdeflen{SPCsevenfrac}{30.0bp}{SPC-07}{E}
+\apmdeflen{SPCsevenafterfrac}{27.17bp}{SPC-07}{E}
+\apmdeflen{SPCsevenpower}{24.35bp}{SPC-07}{E}
+\apmdeflen{SPCsevenpowerafter}{25.0bp}{SPC-07}{E}
+% SPC-08, 09
+\apmdeflen{SPCeighthdr}{19.0bp}{SPC-08}{E}
+\apmdeflen{SPCeightfirst}{14.6bp}{SPC-08}{E}
+\apmdeflen{SPCeightbottommin}{9.0bp}{SPC-08}{E}
+\apmdeflen{SPCeightbottommax}{9.4bp}{SPC-08}{E}
+\apmdeflen{SPCeightstack}{14.9bp}{SPC-08}{E}
+\apmdeflen{SPCnineleft}{12.3bp}{SPC-09}{E}
+\apmdeflen{SPCnineright}{11.3bp}{SPC-09}{E}
+% SPC-10, 11 (Checklist)
+\apmdeflen{SPCtengroup}{19.1bp}{SPC-10}{E}
+\apmdeflen{SPCtenfirst}{17.6bp}{SPC-10}{E}
+\apmdeflen{SPCtenpara}{18.7bp}{SPC-10}{E}
+\apmdeflen{SPCeleventop}{14.9bp}{SPC-11}{E}
+\apmdeflen{SPCeleventable}{15.1bp}{SPC-11}{E}
+\apmdeflen{SPCelevenbottom}{36.0bp}{SPC-11}{H}
+% SPC-12, 12b (+0,5 bỏ qua theo ADR-20)
+\apmdeflen{SPCtwelvefirst}{19.2bp}{SPC-12}{E}
+\apmdeflen{SPCtwelvecont}{20.4bp}{SPC-12}{E}
+% SPC-14, 15 (Contents). SPC-16 là quy tắc ngắt trang; SPC-17 không dùng.
+\apmdeflen{SPCfourteenbefore}{12.51bp}{SPC-14}{E}
+\apmdeflen{SPCfifteentitle}{30.03bp}{SPC-15}{E}
+
+%=============================================================================
+% 4. NÉT & HÌNH (STR-*)
+%=============================================================================
+\apmdeflen{STRoneradius}{0bp}{STR-01}{E}
+% STR-02 / CMP-04
+\apmdeflen{STRtabW}{34.0bp}{STR-02}{E}
+\apmdeflen{STRtabH}{25.5bp}{STR-02}{E}
+\apmdeflen{STRtabvisW}{25.5bp}{STR-02}{E}
+\apmdeflen{STRtabY}{378.4bp}{STR-02}{E}
+\apmdeflen{STRtabcx}{14.75bp}{CMP-04}{E}
+\apmdeflen{STRtabbase}{16.0bp}{CMP-04}{E}
+% STR-03
+\apmdeflen{STRthreesize}{5.5bp}{STR-03}{E}
+\apmdeflen{STRthreeoffset}{1.3bp}{STR-03}{E}
+\apmdeflen{STRthreedrop}{0.4bp}{STR-03}{E}
+\apmdeflen{STRthreegap}{7.2bp}{STR-03}{E}
+% STR-04: không padding (quy tắc). STR-05
+\apmdeflen{STRfiverule}{1.0bp}{STR-05}{E}
+% STR-06
+\apmdeflen{STRsixradius}{10.0bp}{STR-06}{E}
+\apmdeflen{STRsixheightA}{24.0bp}{STR-06}{E}
+\apmdeflen{STRsixwidthA}{141.0bp}{STR-06}{E}
+\apmdeflen{STRsixheightB}{20.4bp}{STR-06}{S}
+% STR-07
+\apmdeflen{STRsevengrid}{0.5bp}{STR-07}{E}
+\apmdeflen{STRsevencol}{163.6bp}{STR-07}{E}
+\apmdeflen{STRseveninset}{5.7bp}{STR-07}{E}
+\apmdeflen{STRsevenbase}{12.9bp}{STR-07}{E}
+% STR-08
+\apmdeflen{STReightlabelH}{20.5bp}{STR-08}{E}
+\apmdeflen{STReightlabelW}{69.2bp}{STR-08}{E}
+\apmdeflen{STReightrule}{0.5bp}{STR-08}{E}
+\apmdeflen{STReightlength}{394.0bp}{STR-08}{E}
+% STR-09
+\apmdeflen{STRninerule}{0.75bp}{STR-09}{E}
+\apmdeflen{STRnineon}{2.2bp}{STR-09}{E}
+\apmdeflen{STRnineoff}{2.25bp}{STR-09}{E}
+% STR-10
+\apmdeflen{STRtendot}{2.9bp}{STR-10}{E}
+\apmdeflen{STRtenstep}{6.05bp}{STR-10}{E}
+\apmdeflen{STRtenrise}{2.0bp}{STR-10}{E}
+\apmdeflen{STRtengapmin}{4.6bp}{STR-10}{E}
+\apmdeflen{STRtengapmax}{5.4bp}{STR-10}{E}
+\apmdeflen{STRtenunder}{1.6bp}{STR-10}{E}
+\apmdefnum{STRtenfadecount}{6}{STR-10}{S}
+\apmdefnum{STRtenfadefrom}{0.2}{STR-10}{S}
+\apmdefnum{STRtenfadeto}{1}{STR-10}{S}
+% STR-11: hai thành phần tách riêng (CF-14)
+\apmdeflen{STRelevenicon}{20.2bp}{STR-11}{E}
+\apmdeflen{STRelevenmarker}{14.1bp}{STR-11}{E}
+\apmdeflen{STRelevenstroke}{0.5bp}{STR-11}{E}
+\apmdeflen{STRelevenrise}{4.0bp}{STR-11}{E}
+% STR-12
+\apmdeflen{STRtwelveline}{1.0bp}{STR-12}{E}
+\apmdeflen{STRtwelveangle}{5.5bp}{STR-12}{E}
+\apmdeflen{STRtwelveanglerule}{0.5bp}{STR-12}{E}
+\apmdeflen{STRtwelvefrac}{0.5bp}{STR-12}{E}
+% STR-13
+\apmdeflen{STRthirteenglyph}{7.2bp}{STR-13}{E}
+\apmdeflen{STRthirteendot}{5.12bp}{STR-13}{E}
+\apmdeflen{STRthirteenrise}{2.44bp}{STR-13}{E}
+\apmdeflen{STRthirteenhang}{14.2bp}{STR-13}{E}
+% STR-14
+\apmdeflen{STRfourteengrid}{0.75bp}{STR-14}{E}
+\apmdeflen{STRfourteencolA}{73.9bp}{STR-14}{E}
+\apmdeflen{STRfourteencolB}{106.0bp}{STR-14}{E}
+\apmdeflen{STRfourteencolC}{177.1bp}{STR-14}{E}
+\apmdeflen{STRfourteentotal}{357.0bp}{STR-14}{E}
+\apmdeflen{STRfourteenheadH}{16.0bp}{STR-14}{E}
+\apmdeflen{STRfourteenrowH}{14.4bp}{STR-14}{E}
+\apmdeflen{STRfourteenindent}{27.3bp}{STR-14}{E}
+\apmdeflen{STRfourteenpad}{4.0bp}{STR-14}{E}
+\apmdeflen{STRfourteenrowbase}{10.4bp}{STR-14}{E}
+\apmdeflen{STRfourteenheadbase}{11.6bp}{STR-14}{E}
+% STR-15
+\apmdeflen{STRfifteenrule}{0.75bp}{STR-15}{E}
+\apmdeflen{STRfifteenY}{91.6bp}{STR-15}{E}
+
+%=============================================================================
+% 5. CỠ CHỮ (TYP-*)
+%=============================================================================
+\newcommand\apm@defsize[3]{\apmdeflen{TYPsize#1}{#2}{#3}{E}}
+\apm@defsize{chnum}{30bp}{TYP-CHNUM}
+\apm@defsize{chtitle}{30bp}{TYP-CHTITLE}
+\apm@defsize{tab}{8.5bp}{TYP-TAB}
+\apm@defsize{lohead}{10.5bp}{TYP-LOHEAD}
+\apm@defsize{body}{10bp}{TYP-BODY}
+\apm@defsize{bodyc}{10bp}{TYP-BODYC}
+\apm@defsize{ex}{10bp}{TYP-EX}
+\apm@defsize{note}{9bp}{TYP-NOTE}
+\apm@defsize{ck}{9bp}{TYP-CK}
+\apm@defsize{ckt}{17bp}{TYP-CKT}
+\apm@defsize{hdr}{12bp}{TYP-HDR}
+\apm@defsize{sec}{13bp}{TYP-SEC}
+\apm@defsize{label}{10bp}{TYP-LABEL}
+\apm@defsize{item}{10bp}{TYP-ITEM}
+\apm@defsize{ans}{10bp}{TYP-ANS}
+\apm@defsize{bi}{10bp}{TYP-BI}
+\apm@defsize{sol}{10bp}{TYP-SOL}
+\apm@defsize{comm}{10bp}{TYP-COMM}
+\apm@defsize{hand}{10bp}{TYP-HAND}
+\apm@defsize{term}{10bp}{TYP-TERM}
+\apm@defsize{fig}{8bp}{TYP-FIG}
+\apm@defsize{kp}{9bp}{TYP-KP}
+\apm@defsize{mark}{10bp}{TYP-MARK}
+\apm@defsize{cite}{10bp}{TYP-CITE}
+\apm@defsize{toct}{30bp}{TYP-TOCT}
+\apm@defsize{tocone}{14bp}{TYP-TOC1}
+\apm@defsize{toconex}{14bp}{TYP-TOC1X}
+\apm@defsize{toctwo}{11bp}{TYP-TOC2}
+\apm@defsize{math}{10bp}{TYP-MATH-I}
+\apm@defsize{tocmath}{11bp}{TYP-TOC-MATH}
+% TYP-SUP (dùng ở M4)
+\apmdefnum{TYPsupratio}{0.7}{TYP-SUP}{E}
+\apmdefnum{TYPsupraiseem}{0.37}{TYP-SUP}{E}
+\apmdeflen{TYPsupsup}{5bp}{TYP-SUP}{E}
+% MD-16: "Chapter  1", "N.M  Tiêu đề" dùng 2 dấu cách.
+\apmdefnum{MDdoublespace}{2}{MD-16}{E}
+
+%=============================================================================
+% 6. HIỆU CHỈNH FONT THAY THẾ (ADR-01) -- chỉ dùng khi fonts=free
+%=============================================================================
+% Chốt bằng tests/py/calibrate_fonts.py.
+% (a) Co giãn NGANG (FakeStretch) của TeX Gyre Termes so với TNR MT Std.
+%     TNR MT Std không cùng metric với Times: mỗi chuỗi cần 1,03..1,08 (Regular).
+\apmdefnum{CALstretchserif}{1.079}{WL-28}{S}      % Regular: thân (CAL-10)
+\apmdefnum{CALstretchserifbold}{0.966}{WL-28}{S}  % Bold, Bold Italic
+\apmdefnum{CALstretchserifital}{1.025}{WL-28}{S}  % Italic
+\apmdefnum{CALstretchserifbody}{1.048}{WL-28}{S}  % TYP-BODY (opener, CAL-04/05)
+\apmdefnum{CALstretchseriftoc}{1.072}{WL-28}{S}   % TYP-TOC2 (CAL-18/19)
+% (b) Tracking của Source Sans Pro (LetterSpace, % cỡ chữ). Đây là tracking của
+%     bản thiết kế gốc (khoảng trắng đo trên PDF mẫu), áp dụng cho cả hai fontset.
+\apmdefnum{CALtracklabel}{0.2}{TYP-LABEL}{S}
+\apmdefnum{CALtrackhdr}{-0.8}{TYP-HDR}{S}
+\apmdefnum{CALtrackckt}{-2.0}{TYP-CKT}{S}
+\apmdefnum{CALtracktoct}{-1.5}{TYP-TOCT}{S}
+
+%=============================================================================
+% 7. CHUỖI HIỆU CHUẨN CAL-01..21 (Pha 3B §7.2)
+%=============================================================================
+\apmdefnum{CALtolerance}{1.5}{GR-15}{E}
+% #1 số, #2 kiểu TYP, #3 độ rộng chuẩn, #4 chuỗi
+% CAL-01, 03, 04, 05 kết thúc bằng '\ ': số đo Phần 1 gồm advance của dấu cách
+% cuối (bbox trên PDF mẫu: 139,86 / 169,50 / 289,01 / 42,23 + một dấu cách).
+\newcommand\apm@defcal[4]{%
+  \expandafter\def\csname apm@cal@style@CAL-#1\endcsname{#2}%
+  \expandafter\def\csname apm@cal@width@CAL-#1\endcsname{#3}%
+  \expandafter\def\csname apm@cal@text@CAL-#1\endcsname{#4}%
+  \apm@register{CALstyle#1}{cal-style}{#2}{CAL-#1}{E}%
+  \apm@register{CALwidth#1}{cal-width}{#3}{CAL-#1}{E}%
+  \apm@register{CALtext#1}{cal-text}{#4}{CAL-#1}{E}}
+\apm@defcal{01}{chtitle}{146.0}{Quadratics\ }
+\apm@defcal{02}{chnum}{133.1}{Chapter\ \ 1}
+\apm@defcal{03}{lohead}{171.6}{In this chapter you will learn how to:\ }
+\apm@defcal{04}{body}{291.5}{solve quadratic equations, and quadratic inequalities, in one unknown\ }
+\apm@defcal{05}{body}{44.7}{equations.\ }
+\apm@defcal{06}{sec}{161.3}{Why do we study quadratics?}
+\apm@defcal{07}{label}{99.5}{WORKED EXAMPLE 1.1}
+\apm@defcal{08}{hdr}{109.5}{Chapter 1: Quadratics}
+\apm@defcal{09}{label}{56.5}{EXERCISE 1A}
+\apm@defcal{10}{bodyc}{384.0}{At IGCSE / O Level, you will have learnt about straight-line graphs and their properties.\ }
+\apm@defcal{11}{ckt}{285.6}{Checklist of learning and understanding}
+\apm@defcal{12}{label}{169.8}{END-OF-CHAPTER REVIEW EXERCISE 1}
+\apm@defcal{13}{ans}{157.6}{Quadratic equations can be solved by:}
+\apm@defcal{14}{ans}{297.3}{Solving simultaneous equations where one is linear and one is quadratic}
+\apm@defcal{15}{cite}{362.8}{Cambridge International AS \& A Level Mathematics 9709 Paper 11 Q9 November 2011}
+\apm@defcal{16}{toct}{113.2}{Contents}
+\apm@defcal{17}{toconex}{166.5}{Cross-topic review exercise 1}
+\apm@defcal{18}{toctwo}{153.4}{End-of-chapter review exercise 1}
+\apm@defcal{19}{toctwo}{209.6}{Solving quadratic equations by factorisation}
+\apm@defcal{20}{tocone}{109.9}{Series introduction}
+\apm@defcal{21}{tocone}{64.9}{Quadratics}
+
+%=============================================================================
+% 7b. TOÁN VÀ HÌNH (M4, ADR-14). Giá trị đo trên PDF mẫu, trang in 3-7.
+%=============================================================================
+% Khoảng toán tử, đơn vị mu (1 mu = 1/18 em của \textfont2), không co giãn.
+% 5 mu = 2,78 bp quanh + − ; 6,6 mu = 3,67 bp quanh =.
+\apmdefnum{MATHmedmu}{5}{ADR-14}{S}
+\apmdefnum{MATHthickmu}{6.6}{ADR-14}{S}
+% Chữ <-> toán inline: thêm mỗi bên; cộng dấu cách 2,5 thành 3,7 (spec 2,5..4,2).
+% Với 1,2: chữ sau công thức ở mục tiêu 1 trang opener lệch mẫu <= 0,3 bp.
+\apmdeflen{MATHsurround}{1.2bp}{MD-03}{S}
+% TYP-SUP: cỡ chỉ số cấp 2 = 0,5 x cỡ chữ.
+\apmdefnum{TYPsupsupratio}{0.5}{TYP-SUP}{E}
+% Phân số cỡ đầy đủ: baseline tử/mẫu so với baseline dòng, theo em.
+\apmdefnum{MATHfracnumem}{0.61}{CMP-19}{S}
+\apmdefnum{MATHfracdenem}{0.72}{CMP-19}{S}
+\apmdeflen{MATHfracpad}{0.65bp}{CMP-19}{S} % thanh dài hơn tử/mẫu mỗi bên
+% Công thức hiển thị (WL-09'): ba khoảng baseline -> baseline.
+\apmdeflen{MATHdisplaypitch}{16.6bp}{CMP-19}{S}  % giữa hai dòng công thức
+\apmdeflen{MATHdisplayabove}{20.6bp}{CMP-19}{S}  % văn bản -> công thức
+\apmdeflen{MATHdisplaybelow}{20.2bp}{CMP-19}{S}  % công thức -> văn bản
+% Mũi tên minh hoạ (CMP-19b).
+\apmdeflen{MATHarrowW}{20.2bp}{CMP-19b}{E}
+\apmdeflen{MATHarrowH}{6.5bp}{CMP-19b}{S}
+\apmdeflen{MATHarrowrule}{0.5bp}{CMP-19b}{S}
+% MD-06: ký hiệu ® cỡ 7, nâng 3,7.
+\apmdeflen{MDregsize}{7bp}{MD-06}{E}
+\apmdeflen{MDregraise}{3.7bp}{MD-06}{E}
+
+%=============================================================================
+% 7c. HỘP (M5). Đo trên trang in 2-7 (raw/*contents.pdf), bp.
+%=============================================================================
+% Khung chung và khoảng quanh hộp
+\apmdeflen{BOXlabelinset}{8.5bp}{CMP-12}{E}
+\apmdeflen{BOXpathdrop}{0.25bp}{STR-05}{S}
+\apmdeflen{BOXskip}{14.5bp}{CMP-11}{S}
+\apmdeflen{BOXlabelbase}{13.88bp}{CMP-13}{E}
+\apmdeflen{BOXfirstbase}{19.0bp}{CMP-13}{E}
+\apmdeflen{BOXlastbase}{11.9bp}{CMP-12}{E}
+\apmdeflen{BOXrowbottom}{8.5bp}{CMP-13}{S}
+% Explore (CMP-12, STR-06)
+\apmdeflen{BOXexplabelHa}{22.68bp}{CMP-12}{E}
+\apmdeflen{BOXexpinset}{8.5bp}{ADR-17}{S}
+\apmdeflen{BOXpilltopA}{12.45bp}{CMP-12}{E}
+\apmdeflen{BOXpilltopB}{9.0bp}{CMP-12}{E}
+\apmdeflen{BOXpillbaseA}{15.27bp}{CMP-12}{E}
+\apmdeflen{BOXpillbaseB}{13.98bp}{CMP-12}{S}
+\apmdeflen{BOXpillpad}{9.7bp}{STR-06}{E}
+\apmdeflen{BOXpillafter}{15.45bp}{CMP-12}{E}
+\apmdeflen{BOXhanddesc}{33.3bp}{CMP-12}{E}
+\apmdeflen{BOXhandeq}{264.9bp}{CMP-12}{S}
+\apmdeflen{BOXhandpitch}{21.0bp}{CMP-12}{S}
+\apmdeflen{BOXhandfirst}{20.4bp}{CMP-12}{S}
+% Worked Example (CMP-13)
+\apmdeflen{BOXwelabelW}{116.5bp}{CMP-13}{E}
+\apmdeflen{BOXwelabelH}{21.82bp}{CMP-13}{E}
+\apmdeflen{BOXcommentW}{210.46bp}{CMP-13}{E}
+\apmdeflen{BOXcommentH}{19.84bp}{CMP-13}{E}
+\apmdeflen{BOXcommentfracH}{28.84bp}{CMP-13}{E}
+\apmdeflen{BOXcommenttall}{11.5bp}{CMP-13}{S}
+\apmdeflen{BOXcommentbase}{14.1bp}{CMP-13}{E}
+\apmdeflen{BOXcommenttext}{3.0bp}{CMP-13}{E}
+\apmdeflen{BOXcommentrpad}{1.5bp}{CMP-13}{S}
+\apmdeflen{BOXcommentpad}{3.0bp}{CMP-13}{S}
+\apmdeflen{BOXsollabel}{26.5bp}{CMP-13}{E}
+\apmdeflen{BOXsoleq}{134.0bp}{CMP-13}{S}
+\apmdeflen{BOXrowpitch}{26.0bp}{CMP-13}{S}
+\apmdeflen{BOXrowfirst}{21.1bp}{CMP-13}{E}
+\apmdeflen{BOXanswerbase}{24.8bp}{CMP-13}{E}
+\apmdeflen{BOXfigtop}{14.3bp}{CMP-13}{E}
+\apmdeflen{BOXfigright}{33.55bp}{CMP-13}{S}
+\apmdeflen{BOXeqdash}{38.0bp}{STR-09}{S}
+% Key Point (CMP-14)
+\apmdeflen{BOXkphdr}{20.72bp}{CMP-14}{E}
+\apmdeflen{BOXkplabelx}{14.17bp}{CMP-14}{E}
+\apmdeflen{BOXkplabelbase}{14.11bp}{CMP-14}{E}
+\apmdeflen{BOXkpoverlap}{1.5bp}{CMP-14}{S}
+\apmdeflen{BOXkpfirst}{18.35bp}{CMP-14}{E}
+\apmdeflen{BOXkplast}{9.9bp}{CMP-14}{E}
+\apmdeflen{BOXkpindent}{19.8bp}{CMP-14}{E}
+% TIP / WEB LINK (CMP-15/16, SPC-08)
+\apmdeflen{BOXnotelabelx}{14.17bp}{CMP-15}{E}
+\apmdeflen{BOXnotelabelbase}{13.23bp}{CMP-15}{E}
+\apmdeflen{BOXnoteindent}{6.67bp}{CMP-15}{E}
+\apmdeflen{BOXnoterpad}{4.0bp}{CMP-15}{S}
+\apmdeflen{BOXnotelast}{9.7bp}{SPC-08}{E}
+\apmdeflen{BOXnotelift}{7.0bp}{ADR-11}{S}
+% Prerequisite (CMP-11)
+\apmdeflen{BOXprebar}{22.0bp}{CMP-11}{E}
+\apmdeflen{BOXprelabelx}{14.0bp}{CMP-11}{E}
+\apmdeflen{BOXprelabelbase}{14.3bp}{CMP-11}{E}
+\apmdeflen{BOXpreleft}{14.0bp}{CMP-11}{E}
+\apmdeflen{BOXpretop}{12.5bp}{CMP-11}{E}
+\apmdeflen{BOXprebottom}{15.3bp}{CMP-11}{E}
+\apmdeflen{BOXprecellbase}{12.84bp}{STR-07}{E}
+\apmdeflen{BOXprecellbottom}{5.67bp}{STR-07}{E}
+\apmdeflen{BOXprelead}{11.5bp}{CMP-11}{E}
+\apmdeflen{BOXpreitempitch}{19.2bp}{CMP-11}{E}
+\apmdeflen{BOXpreitemfirst}{16.3bp}{CMP-11}{E}
+\apmdeflen{BOXprecolsep}{5.42bp}{STR-07}{E}
+\apmdeflen{BOXpreitemhang}{14.0bp}{CMP-11}{E}
+
+%=============================================================================
+% 7d. BÀI TẬP VÀ CHECKLIST (M6), bp.
+%=============================================================================
+% Exercise (CMP-17). Toạ độ dọc đo từ đỉnh nhãn / baseline.
+\apmdeflen{EXElabelx}{5.67bp}{STR-08}{E}
+\apmdeflen{EXElabelbase}{13.74bp}{STR-08}{E}
+\apmdeflen{EXErulebelow}{20.75bp}{STR-08}{E}
+\apmdeflen{EXEfirst}{40.57bp}{CMP-17}{E}
+\apmdeflen{EXEclose}{8.24bp}{CMP-17}{E}
+\apmdeflen{EXEsubwidth}{15.5bp}{GEO-11}{E}
+\apmdeflen{EXEtall}{16.5bp}{SPC-07}{S}
+\apmdeflen{EXEmarkrise}{4.0bp}{STR-11}{E}
+% Review (CMP-22, GEO-13)
+\apmdeflen{REVlabelW}{187.08bp}{CMP-22}{E}
+\apmdeflen{REVlabelH}{21.2bp}{CMP-22}{E}
+\apmdeflen{REVlabelx}{8.5bp}{CMP-22}{E}
+\apmdeflen{REVlabelbase}{13.86bp}{CMP-22}{E}
+\apmdeflen{REVmarkrise}{4.4bp}{CMP-23}{E}
+\apmdeflen{REVciteafter}{24.8bp}{CMP-22}{E}
+% Checklist (CMP-21). Đo trên trang in 30.
+\apmdeflen{CKtitlebase}{12.63bp}{CMP-21}{E}
+\apmdeflen{CKpaneltop}{22.6bp}{GEO-15}{E}
+\apmdeflen{CKtableleading}{9bp}{STR-14}{S}
+
+% Lớp phủ gỡ lỗi (II.3.d)
+\apmdeflen{DBGstep}{5bp}{II.3.d}{E}
+\apmdeflen{DBGrule}{0.25bp}{II.3.d}{E}
+
+%=============================================================================
+% 7e. HÌNH VẼ VÀ ĐỆM NHỎ (M7, GR-2: không số trần ngoài tệp này)
+%=============================================================================
+% Hình vẽ và đệm trang trí: toạ độ icon trong các module tính theo \apmICONunit
+% (hình vẽ của lớp, không phải số đo của bản mẫu).
+\apmdeflen{ICONunit}{1bp}{STR-11}{S}
+\apmdeflen{MKpsfont}{8bp}{CMP-23}{S}
+\apmdeflen{BOXnoteoverlap}{0.75bp}{CMP-15}{S}
+\apmdeflen{BOXhandstrut}{10bp}{CMP-12}{S}
+\apmdeflen{BOXhanddepth}{4bp}{CMP-12}{S}
+\apmdeflen{BOXrowmingap}{2bp}{CMP-13}{S}
+\apmdeflen{BOXeqgap}{1bp}{STR-09}{S}
+\apmdeflen{CKbulletoffset}{0.3bp}{STR-13}{E}
+\apmdeflen{CKstrut}{7bp}{SPC-11}{S}
+\apmdeflen{FIGlabelsep}{1.5bp}{CMP-18}{S}
+\apmdeflen{MATHarrowtipL}{2.6bp}{CMP-19b}{S}
+\apmdeflen{MATHarrowtipW}{2.2bp}{CMP-19b}{S}
+
+%=============================================================================
+% 8. API thiết lập (II.3.b) -- module sau bổ sung khoá vào họ 'apm'
+%=============================================================================
+\ExplSyntaxOn
+\tl_new:N \apm@hdrdarkfront
+\tl_new:N \apm@hdrdarkmain
+\tl_new:N \apm@chapterimagefile
+\tl_new:N \apm@runninghead
+\keys_define:nn { apm }
+  {
+    bleed .choice: ,
+    bleed / true .code:n =
+      { \use:c { apm@bleedtrue } \dim_set_eq:NN \apmbleed \apmGEOonebleed } ,
+    bleed / false .code:n =
+      { \use:c { apm@bleedfalse } \dim_zero:N \apmbleed } ,
+    bleed .default:n = true ,
+    textbottom .code:n = { \dim_set:Nn \apmGEOsevenB {#1} } ,
+    hdrdark .code:n = { \keys_set:nn { apm / hdrdark } {#1} } ,
+    hdrdark / frontmatter .code:n = { \dim_set:Nn \apmGEOninedarkF {#1} } ,
+    hdrdark / mainmatter .code:n = { \dim_set:Nn \apmGEOninedarkM {#1} } ,
+    chapterimage .tl_set:N = \apm@chapterimagefile ,
+    runninghead .tl_set:N = \apm@runninghead ,
+  }
+\NewDocumentCommand \apmsetup { m } { \keys_set:nn { apm } {#1} }
+\ExplSyntaxOff
+
+\newcommand\apmdumptokens[1]{\directlua{apm.dumptokens("\luaescapestring{#1}")}}
+\endinput

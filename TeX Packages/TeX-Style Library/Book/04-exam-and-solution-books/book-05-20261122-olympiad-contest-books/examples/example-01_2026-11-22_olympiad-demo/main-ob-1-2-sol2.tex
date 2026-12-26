@@ -1,0 +1,11 @@
+Mọi số lẻ có dạng $8k\pm1$ hoặc $8k\pm3$. Ta có $(8k\pm1)^{2}\equiv1$ và
+$(8k\pm3)^{2}=64k^{2}\pm48k+9\equiv1\pmod 8$.\score{3.0} Mặt khác $p\equiv\pm1\pmod 3$
+nên $p^{2}\equiv1\pmod 3$.\score{2.0} Theo định lý số dư Trung Hoa, $p^{2}\equiv1\pmod{24}$.\score{2.0}
+
+Để kiểm tra nhanh, đoạn mã sau (viết bằng môi trường \texttt{verbatim}, chứa cả ký tự nhạy cảm như
+\verb|%|, \verb|#|, \verb|\|) in ra \verb|True| nếu khẳng định đúng với mọi số nguyên tố $5\le p<10^{5}$:
+\begin{verbatim}
+from sympy import primerange
+ok = all(p*p % 24 == 1 for p in primerange(5, 10**5))  # 100%
+print(ok)  # {True} \end{itemize}
+\end{verbatim}

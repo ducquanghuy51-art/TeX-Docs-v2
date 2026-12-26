@@ -1,0 +1,8 @@
+%% BUG-03: Chapter Review starts mid-page, 35.4 below the answers line
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+Text.
+\begin{quickcheckanswers}\qcanswer{1}{ANSWERLINE}\end{quickcheckanswers}
+\begin{chapterreview}\exercise one\end{chapterreview}
+\end{document}

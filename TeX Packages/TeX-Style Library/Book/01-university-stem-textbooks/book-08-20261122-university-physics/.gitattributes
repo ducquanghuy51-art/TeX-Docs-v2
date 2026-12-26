@@ -1,0 +1,2 @@
+# Giữ nguyên từng byte (hash trong archive/MANIFEST.txt phải khớp sau checkout)
+* -text

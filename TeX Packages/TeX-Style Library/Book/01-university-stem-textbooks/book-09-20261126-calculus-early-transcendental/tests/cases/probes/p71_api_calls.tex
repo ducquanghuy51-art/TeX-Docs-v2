@@ -1,0 +1,26 @@
+%% BUG-49: every name added in Batch 11 is called; the forms that existed keep their meaning
+\documentclass{calcet}
+\calcetsetlabel{writing}{OVERRIDDEN}
+\begin{document}
+\frontmatter\frontmattertitle{Foreword}
+\noindent FOREBODY.\par
+\mainmatter\chapter{Probe}\section{Alpha}
+\noindent COLVALUE=\calcetcol; see \hyperlink{calcet.chapter.0}{CHAPTERLINK}.\par
+\calcetrule{600}\calcetrule[toc]{620}
+\calcetoverlay{\fill[calcet-teal](300,640)rectangle++(40,20);}
+\calcetfig{\rule{60bp}{20bp}}{PLAINFIG}
+\widefigure{\rule{400bp}{20bp}}{WIDEFIG}
+\begin{definition}[title=Lemma,accent=red]KEYBOX.\end{definition}
+\begin{definition}[Case $a=b$]EQUALSBOX.\end{definition}
+\newpage
+\begin{exerciseset}[accent=blue,title=PRACTICE SET]
+\exercise \exwriting one.
+\end{exerciseset}
+\begin{exerciseset}
+[BRACKETTEXT] is text because it does not follow the begin directly.
+\exercise two.
+\end{exerciseset}
+\begin{quickcheck}[title=WARM UP]\exercise q.\end{quickcheck}
+\begin{chapterreview}[title=LOOKING BACK]\exercise three.\end{chapterreview}
+\begin{makingconnections}[title=BRIDGES,accent=teal]\exercise four.\end{makingconnections}
+\end{document}

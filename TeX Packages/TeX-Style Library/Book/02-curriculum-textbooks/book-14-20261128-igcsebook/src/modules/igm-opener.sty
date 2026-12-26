@@ -1,0 +1,107 @@
+%% igm-opener.sty -- the two-page topic spread: photograph, title panel, syllabus pieces and
+%% history card (GEO-05, RHY-02..04, CMP-09..14, MATH-04, 05, HR-01, 02, 09, 10, 12, 22;
+%% ADR-14, 15, 23). Every block is placed on its page by coordinates: nothing floats.
+%% No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-opener}{2026-11-28}{0.1-m5}{Topic openers}
+\RequirePackage{igm-opener-panel}
+\RequirePackage{igm-opener-text}
+\RequirePackage{igm-opener-draw}
+
+%% ================================================================ placing and checking
+\cs_new_protected:Npn \__igm_opener_place:
+  {
+    \bool_if:NT \g__igm_syl_verso_bool
+      {
+        \dim_gset:Nn \g__igm_syl_verso_top_dim
+          { \IgmDim { syl/verso-bottom } - \g__igm_syl_verso_h_dim }
+        \__igm_check:nnn { the~Syllabus~piece~on~the~left~page~overlaps~the~title~panel }
+          { \IgmDim { opener/top } + \g__igm_panel_h_dim } { \g__igm_syl_verso_top_dim }
+      }
+    \__igm_check:nnn { the~title~panel~runs~past~the~bottom~limit }
+      { \IgmDim { opener/top } + \g__igm_panel_h_dim } { \IgmDim { opener/limit } }
+    \bool_if:NT \g__igm_syl_recto_bool
+      {
+        \dim_gset:Nn \g__igm_syl_recto_top_dim { \IgmDim { opener/top } }
+        \__igm_check:nnn { the~Syllabus~piece~on~the~right~page~runs~past~the~bottom~limit }
+          { \g__igm_syl_recto_top_dim + \g__igm_syl_recto_h_dim } { \IgmDim { opener/limit } }
+      }
+    \bool_if:NT \g__igm_card_bool
+      {
+        \__igm_check:nnn { the~history~card~runs~above~the~top~of~the~text }
+          { \IgmDim { opener/top } } { \g__igm_card_top_dim }
+        \__igm_check:nnn { the~history~card~runs~past~the~bottom~limit }
+          { \g__igm_card_top_dim + \g__igm_card_h_dim } { \IgmDim { opener/limit } }
+        \bool_if:NT \g__igm_syl_recto_bool
+          {
+            \__igm_check:nnn { the~Syllabus~piece~on~the~right~page~and~the~history~card~overlap }
+              { \g__igm_syl_recto_top_dim + \g__igm_syl_recto_h_dim } { \g__igm_card_top_dim }
+          }
+      }
+    \__igm_log_blocks:
+  }
+%% the places of the blocks, in bp from the trim, for checking
+\cs_new:Npn \__igm_bpr:n #1 { \fp_eval:n { round( \dim_to_decimal_in_bp:n { \dim_eval:n {#1} } , 2 ) } }
+\cs_new_protected:Npn \__igm_log_blocks:
+  {
+    \iow_log:x { igm-opener:~topic~\l__igm_op_topic_tl\c_space_tl panel~
+      w~\__igm_bpr:n { \g__igm_panel_w_dim } ~ h~\__igm_bpr:n { \g__igm_panel_h_dim } }
+    \clist_map_inline:nn { verso , recto }
+      {
+        \bool_if:cT { g__igm_syl_ ##1 _bool }
+          { \iow_log:x { igm-opener:~topic~\l__igm_op_topic_tl\c_space_tl syllabus~##1~
+              top~\__igm_bpr:n { \dim_use:c { g__igm_syl_ ##1 _top_dim } } ~ bottom~
+              \__igm_bpr:n { \dim_use:c { g__igm_syl_ ##1 _top_dim } + \dim_use:c { g__igm_syl_ ##1 _h_dim } } } }
+      }
+    \bool_if:NT \g__igm_card_bool
+      { \iow_log:x { igm-opener:~topic~\l__igm_op_topic_tl\c_space_tl card~
+          top~\__igm_bpr:n { \g__igm_card_top_dim } ~ bottom~
+          \__igm_bpr:n { \g__igm_card_top_dim + \g__igm_card_h_dim } } }
+  }
+
+\tl_new:N \l__igm_op_name_tl
+\cs_new_protected:Npn \__igm_opener_finish:
+  {
+    \exp_args:NV \__igm_panel_build:n \l__igm_op_name_tl
+    \__igm_opener_place:
+    \tl_gset_eq:NN \g__igm_photo_tl \l__igm_op_photo_tl
+    \tl_gset:Nx \g__igm_photo_y_tl { \dim_eval:n { \l__igm_op_photo_y_tl } }
+    \__igm_photo_prepare:
+    \__igm_opener_page:n { verso }
+    \__igm_opener_page:n { recto }
+  }
+\cs_new_protected:Npn \__igm_opener_page:n #1
+  {
+    \thispagestyle { igmtopic }
+    \null
+    \tl_gset:Nn \g__igm_op_pending_tl {#1}
+    \clearpage
+  }
+
+%% ================================================================ the environment
+%% \begin{topicopener}[photo=, photo-y=, width=, height=, rule-right=]{Topic name}
+%%   \panelchapter[name]{codes} ...  syllabus ...  historycard ...
+%% \end{topicopener}
+%% Starts on an even page (HR-01) and always makes exactly two pages (HR-02). It does what
+%% \topic does (number, colour, contents line), so do not write \topic as well.
+\NewDocumentEnvironment { topicopener } { O{} m }
+  {
+    \__igm_close_chapter:
+    \IgmClearToVerso
+    \topic {#2}
+    \bool_set_true:N \l__igm_in_opener_bool
+    \tl_set:Nx \l__igm_op_topic_tl { \int_use:N \c@igmtopic }
+    \tl_clear:N \l__igm_op_photo_tl
+    \tl_set:Nn \l__igm_op_photo_y_tl { \IgmDim { photo/y } }
+    \tl_clear:N \l__igm_op_width_tl
+    \tl_clear:N \l__igm_op_height_tl
+    \tl_clear:N \l__igm_op_ruleright_tl
+    \keys_set:nn { igm / opener } {#1}
+    \int_set:Nn \l__igm_op_chapter_int { \value { chapter } }
+    \seq_clear:N \l__igm_op_chapters_seq
+    \bool_gset_false:N \g__igm_syl_verso_bool
+    \bool_gset_false:N \g__igm_syl_recto_bool
+    \bool_gset_false:N \g__igm_card_bool
+    \tl_set:Nn \l__igm_op_name_tl {#2}
+    \ignorespaces
+  }
+  { \__igm_opener_finish: }

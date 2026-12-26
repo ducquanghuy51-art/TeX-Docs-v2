@@ -1,0 +1,243 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modules/cp-example}[2026/11/05 Pearson CP1 Worked Example]
+
+\RequirePackage{modules/cp-badges}
+
+% ---------------------------------------------------------------------------
+% Styles (section 3.5).
+% cp/example: light-blue outer box, blue rules on the top and bottom edges
+%             only, "Example N" on the first fragment, "continued" thereafter.
+%             An optional orange title pill accompanies the first badge.
+% cp/annot:   cream annotation box. It is an inline \tcbox around a top-aligned
+%             \parbox, raised to its content baseline, so the first text line
+%             sits on the math baseline and longer annotations grow downwards.
+% ---------------------------------------------------------------------------
+% Reserve the measured problem and the first solution row before starting.
+% The solution is the lower part of this SAME breakable box, not a nested box.
+\newlength{\cp@ex@firstrowheight}
+\newlength{\cp@ex@startheight}
+\newsavebox{\cp@ex@rowbox}
+\newcommand{\cp@ex@reserve}{%
+  \par
+  \setlength{\cp@ex@startheight}{\dimexpr
+    \ht\tcb@upperbox+\dp\tcb@upperbox+\cp@ex@firstrowheight+32mm\relax}%
+  \ifdim\cp@ex@startheight<\textheight
+    \Needspace{\cp@ex@startheight}%
+  \else
+    \Needspace{0.7\textheight}%
+  \fi
+  \vspace{\cpBoxSep}%
+}
+% Keep the original inset white solution panel on each printed fragment.
+\newcommand{\cp@ex@solutionpanel}{%
+  \ifcase\tcbsegmentstate\relax
+  \or
+    \fill[white,rounded corners=2mm]
+      ([xshift=5mm,yshift=-1mm]segmentation.west)
+      rectangle ([xshift=-5mm,yshift=3.5mm]frame.south east);
+  \else
+    \fill[white,rounded corners=2mm]
+      ([xshift=5mm,yshift=-9mm]frame.north west)
+      rectangle ([xshift=-5mm,yshift=3.5mm]frame.south east);
+  \fi
+}
+\newcommand{\cp@ex@continued}{%
+  \node[anchor=north west,inner sep=0pt] at (frame.north west)
+    {\cpRectBadge[cpBlue]{Example \thecpexample\ -- continued}};%
+}
+
+\tcbset{
+  cp/example/.style={%
+    enhanced,
+    breakable,
+    colback=cpLightBlue,
+    boxrule=0pt,
+    frame hidden,
+    sharp corners,
+    borderline north={1pt}{0pt}{cpBlue},
+    borderline south={1pt}{0pt}{cpBlue},
+    left=\cpBoxPad,
+    right=\cpBoxPad,
+    top=8.5mm,
+    bottom=3.5mm,
+    leftlower=8.5mm,
+    rightlower=8.5mm,
+    middle=2mm,
+    segmentation hidden,
+    lines before break=3,
+    before={\cp@ex@reserve},
+    after skip=\cpBoxSep,
+    underlay={\cp@ex@solutionpanel},
+    overlay middle={\cp@ex@continued},
+    overlay last={\cp@ex@continued},
+    overlay unbroken and first={%
+      \node[anchor=north west, inner sep=0pt] (cpexbadge)
+        at (frame.north west) {\cpRectBadge[cpBlue]{Example \thecpexample}};
+      \ifdefempty{\cp@ex@title}{}{%
+        \node[anchor=west, inner sep=0pt]
+          at ([xshift=2mm]cpexbadge.east) {\cpPill[cpOrange]{\cp@ex@title}};
+      }%
+    }%
+  },
+  cp/annot/.style={%
+    colback=cpCream,
+    colframe=cpOrange,
+    boxrule=0.5pt,
+    arc=1.2mm,
+    boxsep=0pt,
+    left=2mm,
+    right=2mm,
+    top=1mm,
+    bottom=1mm,
+    nobeforeafter,
+    tcbox raise base%
+  },
+}
+
+% Column widths are fractions of the current inner width, so they are reset
+% at the start of every solution box and method block.
+\newcommand{\cp@ex@setcolumns}{%
+  \setlength{\cpExLeftW}{0.58\linewidth}%
+  \setlength{\cpExRightW}{0.38\linewidth}%
+}
+
+% ---------------------------------------------------------------------------
+% \begin{WorkedExample}[<title pill>][<label>] ... \end{WorkedExample}
+% ---------------------------------------------------------------------------
+\NewDocumentEnvironment{WorkedExample}{O{} O{}}{%
+  \global\cp@ex@firstrowheight=0pt
+  \refstepcounter{cpexample}%
+  \setcounter{cpannot}{0}%
+  \setcounter{cpmethod}{0}%
+  \ifstrempty{#2}{}{\label{#2}}%
+  \def\cp@ex@title{#1}%
+  \begin{tcolorbox}[cp/example]%
+}{%
+  \end{tcolorbox}%
+}
+
+% Problem statement, set directly on the light-blue background.
+\NewDocumentEnvironment{ExProblem}{}{%
+  \par
+}{%
+  \par\addvspace{2.5mm}%
+}
+
+% One solution region per example. Optional tcolorbox keys remain accepted;
+% text formatting is scoped to this region. The outer box owns pagination.
+\NewDocumentEnvironment{ExSolution}{O{} +b}{%
+  \gdef\cp@ex@solutionbody{%
+    \tcblower
+    \begingroup
+    \tcbset{#1}%
+    \cp@ex@setcolumns
+    #2\par
+    \endgroup
+  }%
+}{}
+% The lower-part switch must run after the environment group has closed.
+\AddToHook{env/ExSolution/after}{\cp@ex@solutionbody}
+
+% ---------------------------------------------------------------------------
+% Solution rows.
+% \exstep{<math>}{<annotation>}       display-style math row
+% \exstepcont{<math>}{<annotation>}   same, without the gap above (continuation)
+% \extextstep{<text>}{<annotation>}   row containing ordinary text
+% An empty annotation gives a full-width row with no connector. Otherwise the
+% row is math (left) + cream annotation box (right), joined by a horizontal
+% orange connector with a dot at the math end. Node ids contain the chapter,
+% example and annotation numbers, so they are unique; compile twice.
+% ---------------------------------------------------------------------------
+% Content width = column width minus left/right padding and both rules.
+\newlength{\cp@annot@textw}
+\newcommand{\cp@AnnotBox}[1]{%
+  \setlength{\cp@annot@textw}{\dimexpr\linewidth-4mm-1pt\relax}%
+  \tcbox[cp/annot]{%
+    \parbox[t]{\cp@annot@textw}{\footnotesize\sffamily\raggedright #1\strut}%
+  }%
+}
+
+\newcommand{\cp@exrow}[3]{%
+  \stepcounter{cpannot}%
+  \edef\cp@curr@id{\thechapter-\thecpexample-\thecpannot}%
+  \par\addvspace{#1}%
+  \setbox\cp@ex@rowbox=\vbox{\hsize=\linewidth
+  \noindent
+  \ifstrempty{#3}{%
+    \parbox[t]{\linewidth}{\raggedright #2\strut}%
+  }{%
+    \parbox[t]{\cpExLeftW}{%
+      \raggedright #2\hspace{4pt}\tikzmarknode{cpM-\cp@curr@id}{\strut}%
+    }%
+    \hfill
+    \parbox[t]{\cpExRightW}{%
+      \leavevmode\rlap{\tikzmarknode{cpA-\cp@curr@id}{\strut}}\cp@AnnotBox{#3}%
+    }%
+    \begin{tikzpicture}[remember picture, overlay]
+      \draw[cpOrange, line width=0.65pt]
+        ([yshift=0.6ex]cpM-\cp@curr@id.center)
+        -- ([yshift=0.6ex]cpM-\cp@curr@id.center -| cpA-\cp@curr@id.west);
+      \fill[cpOrange] ([yshift=0.6ex]cpM-\cp@curr@id.center) circle (\cpDotR);
+    \end{tikzpicture}%
+  }%
+  \par}%
+  \ifdim\cp@ex@firstrowheight=0pt
+    \global\cp@ex@firstrowheight=\dimexpr\ht\cp@ex@rowbox+\dp\cp@ex@rowbox\relax
+  \fi
+  \box\cp@ex@rowbox
+  \par
+}
+
+\NewDocumentCommand{\exstep}{m m}{\cp@exrow{2pt}{$\displaystyle #1$}{#2}}
+\NewDocumentCommand{\exstepcont}{m m}{\cp@exrow{0pt}{$\displaystyle #1$}{#2}}
+\NewDocumentCommand{\extextstep}{m m}{\cp@exrow{2pt}{#1}{#2}}
+
+% ---------------------------------------------------------------------------
+% Method blocks.
+% \cpMethodHeader{<text>}: full-width orange bar with white bold sans text.
+% ExMethodBlock{<title>}:  header bar followed by ordinary \exstep rows.
+% ExMethodPair:            two method blocks side by side, separated by
+%                          \exmethodnext.
+% ---------------------------------------------------------------------------
+\newlength{\cp@mh@width}
+
+\NewDocumentCommand{\cpMethodHeader}{m}{%
+  \setlength{\cp@mh@width}{\dimexpr\linewidth-4mm\relax}%
+  \tikz[baseline=(mh.base)]
+    \node[
+      fill=cpOrange,
+      text=white,
+      font=\bfseries\sffamily\small,
+      minimum height=\cpPillH,
+      inner xsep=2mm,
+      inner ysep=0pt,
+      text width=\cp@mh@width,
+      align=left
+    ] (mh) {#1};%
+}
+
+\NewDocumentEnvironment{ExMethodBlock}{m}{%
+  \stepcounter{cpmethod}%
+  \par\addvspace{3mm}%
+  \noindent\cpMethodHeader{#1}\par\nopagebreak[4]
+  \addvspace{1.5mm}%
+  \cp@ex@setcolumns
+}{%
+  \par
+}
+
+\NewDocumentEnvironment{ExMethodPair}{}{%
+  \par\noindent
+  \begin{minipage}[t]{0.485\linewidth}%
+}{%
+  \end{minipage}%
+  \par
+}
+
+\NewDocumentCommand{\exmethodnext}{}{%
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.485\linewidth}%
+}
+
+\endinput

@@ -1,0 +1,57 @@
+% Nghiệm thu M6b. Chạy trong alevelpm1/:
+%   latexmk tests/test-m6-checklist.tex
+%   python tests/py/measure_drawings.py m6
+% Trang 1: Checklist ở trang CHẴN (như trang mẫu 30); trang 2: ở trang LẺ;
+% trang 3: trang thường (không được còn nền). Nội dung ô bảng là chuỗi giả
+% (GAP-01: hồ sơ thiết kế chỉ có hình học của bảng).
+% \def\apmtestoverflow{} trước \input: checklist quá dài -> APM-E06.
+\documentclass{alevelpm1}
+\apmsetup{runninghead={Chapter 1: Quadratics}}
+\newcommand\apmtestchecklist{%
+\begin{apmchecklist}
+\apmckgroup{Quadratic equations can be solved by:}
+\apmckitem{factorisation}
+\apmckitem{completing the square}
+\apmckitem{using the quadratic formula $x=\apmfrac*{-b\pm\sqrt{b^2-4ac}}{2a}$.}
+\apmckgroup{Solving simultaneous equations where one is linear and one is quadratic}
+\apmckitem{Rearrange the linear equation to make either $x$ or $y$ the subject.}
+\apmckitem{Substitute this into the quadratic equation and then solve.}
+\apmckgroup{Maximum and minimum points and lines of symmetry}
+\apmckpara{For a quadratic function $f(x)=ax^2+bx+c$ written as
+  $f(x)=a(x-h)^2+k$:}
+\apmckitem{the line of symmetry is $x=h=-\apmfrac*{b}{2a}$}
+\apmckskip{2.8bp}
+\apmckitem{if $a>0$, there is a minimum point at $(h,k)$}
+\apmckitem{if $a<0$, there is a maximum point at $(h,k)$.}
+\apmckgroup{Quadratic equation \apmckvar{ax\textsuperscript{2} + bx + c = 0} and
+  its curve}
+\apmckitem{Discriminant $=b^2-4ac$.}
+\apmckitem{If $b^2-4ac>0$, there are two distinct real roots.}
+\apmckitem{If $b^2-4ac=0$, there are two equal real roots.}
+\apmckitem{If $b^2-4ac<0$, there are no real roots.}
+\apmckitem{The condition for real roots is $b^2-4ac\ge 0$.}
+\apmckgroup{Intersection of a line and a general quadratic curve}
+\apmckitem{If the line meets the curve at one point only, it is a tangent there.}
+\apmckitem{Solving the two equations together gives a quadratic equation.}
+\apmckitem{$b^2-4ac$ tells us how the line meets the curve.}
+\apmchecktable{Dummy A}{Dummy column B}{Dummy column C}{%
+  \apmckrow{$>0$}{dummy text one}{a longer dummy string in column C}
+  \apmckrow{$=0$}{dummy text two}{another dummy string}
+  \apmckrow{$<0$}{dummy text three}{a third dummy string}}
+\end{apmchecklist}}
+\begin{document}
+\setcounter{chapter}{1}
+\ifdefined\apmtestoverflow
+  \begin{apmchecklist}
+  \apmckgroup{A checklist that is far too long}
+  \count255=0
+  \loop \apmckitem{line} \advance\count255 by 1 \ifnum\count255<45 \repeat
+  \end{apmchecklist}
+\else
+  \setcounter{page}{30}
+  \apmtestchecklist
+  \setcounter{page}{33}
+  \apmtestchecklist
+  \noindent Ordinary page after the checklist: no full-page background.
+\fi
+\end{document}

@@ -1,0 +1,258 @@
+%% igcse-pagestyles.sty -- CMP-01, 02, 18; RUL-FOOT; BR-05, 10..13, 16..18, 28.
+%% Style (BR-11, 12, 28):
+%%   front   : header thap (olive), running header chi o recto, chan trang
+%%   chapter : trang MO DAU (phan hoac chuong): header cao, khong running header
+%%   body    : header thap, running header ca hai mat, chan trang
+%%   exam    : khong header art / ART-C / rule; giu running header, nhan, folio
+%%   empty   : khong co gi (plain = empty)
+%% Moi thay doi ngu canh phai qua \igcSetPageContext (co \clearpage) hoac goi
+%% sau \clearpage, vi header/footer duoc dung luc shipout.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{igcse-pagestyles}[2026-11-27 v0.1 IGCSE page styles (M2)]
+
+\RequirePackage{igcse-tokens}
+\RequirePackage{igcse-colors}
+\RequirePackage{igcse-fonts}
+\RequirePackage{igcse-geometry}
+\RequirePackage{igcse-art}
+
+% ---------------- page styles ----------------
+% \thispagestyle chi co hieu luc trong nhom dung hop trang cua LaTeX, nhom nay
+% dong TRUOC hook shipout. Vi vay "dau trang" rong ghi ten style (toan cuc)
+% ngay luc trang duoc dung.
+\gdef\igc@style{empty}
+\newcommand\igc@defstyle[2]{%
+  \@namedef{ps@#1}{%
+    \def\@oddhead{\gdef\igc@style{#2}}%
+    \let\@evenhead\@oddhead
+    \let\@oddfoot\@empty \let\@evenfoot\@empty
+    \let\@mkboth\@gobbletwo
+    \let\chaptermark\@gobble \let\sectionmark\@gobble}}
+\igc@defstyle{front}{front}
+\igc@defstyle{chapter}{chapter}
+\igc@defstyle{body}{body}
+\igc@defstyle{exam}{exam}
+\igc@defstyle{empty}{empty}
+\igc@defstyle{plain}{empty}
+
+% ---------------- noi dung dong ----------------
+\gdef\igc@footerlabel{}
+\gdef\igc@runtitle{}
+\gdef\igc@runnum{}
+\NewDocumentCommand\igcFooterLabel{m}{\gdef\igc@footerlabel{#1}}
+% \igcRunningHead[so chuong]{ten}
+\NewDocumentCommand\igcRunningHead{O{}m}{\gdef\igc@runnum{#1}\gdef\igc@runtitle{#2}}
+
+% ---------------- ngu canh ----------------
+\gdef\igc@tone{olive}
+\gdef\igc@cornercolor{COL12}
+\newif\ifigc@romanfolio
+\ExplSyntaxOn
+\int_new:N \g__igc_page_chapter_int
+\int_gset:Nn \g__igc_page_chapter_int { 1 }
+\int_new:N \g__igc_page_unit_int
+\int_gset:Nn \g__igc_page_unit_int { 1 }
+\int_new:N \l__igc_new_chapter_int
+\int_new:N \l__igc_new_unit_int
+\keys_define:nn { igcse / page }
+  {
+    chapter .int_set:N = \l__igc_new_chapter_int ,
+    unit    .int_set:N = \l__igc_new_unit_int ,
+  }
+% chapter moi -> unit mac dinh = ceil(n/4); khong truyen -> giu gia tri cu
+\cs_new_protected:Npn \__igc_page_keys:n #1
+  {
+    \group_begin:
+    \int_zero:N \l__igc_new_chapter_int
+    \int_zero:N \l__igc_new_unit_int
+    \keys_set:nn { igcse / page } {#1}
+    \int_compare:nNnF \l__igc_new_chapter_int = { 0 }
+      {
+        \int_gset_eq:NN \g__igc_page_chapter_int \l__igc_new_chapter_int
+        \int_gset:Nn \g__igc_page_unit_int
+          { \int_div_truncate:nn { \l__igc_new_chapter_int + 3 } { 4 } }
+      }
+    \int_compare:nNnF \l__igc_new_unit_int = { 0 }
+      { \int_gset_eq:NN \g__igc_page_unit_int \l__igc_new_unit_int }
+    \group_end:
+  }
+\cs_new_protected:Npn \__igc_page_colour:n #1
+  {
+    \use:e
+      {
+        \exp_not:N \igcSetContext
+          [ chapter = \int_use:N \g__igc_page_chapter_int ,
+            unit = \int_use:N \g__igc_page_unit_int ] {#1}
+      }
+    \str_if_eq:nnTF {#1} { front }
+      {
+        \tl_gset:cn { igc@tone } { olive }
+        \tl_gset:cn { igc@cornercolor } { COL12 }
+      }
+      {
+        \tl_gset:ce { igc@tone }
+          {
+            \str_case:en
+              { \igcChapterColor { \g__igc_page_chapter_int } }
+              { {COL08} {teal} {COL09} {purple}
+                {COL10} {orange} {COL11} {crimson} }
+          }
+        \tl_gset:ce { igc@cornercolor }
+          { \igcUnitColor { \g__igc_page_unit_int } }
+      }
+  }
+\cs_new_eq:NN \igc@pagekeys \__igc_page_keys:n
+\cs_new_eq:NN \igc@pagecolour \__igc_page_colour:n
+\ExplSyntaxOff
+
+% Roi frontmatter lan dau -> so A Rap bat dau tu 1 (BR-16)
+\newcommand\igc@arabicfolio{%
+  \ifigc@romanfolio
+    \pagenumbering{arabic}\global\igc@romanfoliofalse
+  \fi}
+% \igcSetPageContext[chapter=n,unit=u]{front|chapter|body|exam}
+%   front   : olive, so La Ma (khong dat lai bo dem), style front
+%   chapter : mo dau chuong n; trang ke tiep dung style chapter, sau do body
+%   body    : trang than cua chuong hien hanh
+%   exam    : trang Examination practice
+\NewDocumentCommand\igcSetPageContext{O{}m}{%
+  \clearpage
+  \csuse{igc@contexthook}{#2}% module sau (than sach) dat nhip theo ngu canh
+  \igc@pagekeys{#1}%
+  \ifstrequal{#2}{front}
+    {\igc@pagecolour{front}%
+     \gdef\thepage{\roman{page}}\global\igc@romanfoliotrue
+     \pagestyle{front}}
+    {\ifboolexpr{test {\ifstrequal{#2}{chapter}} or
+                 test {\ifstrequal{#2}{body}} or
+                 test {\ifstrequal{#2}{exam}}}
+       {\igc@arabicfolio
+        \igc@pagecolour{chapter}%
+        \ifstrequal{#2}{exam}{\pagestyle{exam}}{\pagestyle{body}}%
+        \ifstrequal{#2}{chapter}{\thispagestyle{chapter}}{}}
+       {\PackageError{igcse-pagestyles}{Unknown page context `#2'}
+          {Use front, chapter, body or exam.}}}}
+
+% ---------------- header art (CMP-01) ----------------
+\newcommand\igc@sideletter{\ifodd\c@page R\else V\fi}
+\newcommand\igc@drawtall{%
+  \igc@at{\igcDim{art.header.x.\igcPageSide}}
+    {\dimexpr\igcDim{art.header.y}+\igcDim{art.h1.h}\relax}
+    {\igcArt{H1}{\igc@tone}{\igc@sideletter}}}
+% #1 = x, #2 = y dinh, #3 = cao
+\newcommand\igc@drawlow[3]{%
+  \igc@needasset{H2-\igc@tone-\igc@sideletter}%
+  \igc@image{#1}{#2}{\igcDim{art.header.w}}{#3}
+    {\igc@assetfile{H2-\igc@tone-\igc@sideletter}}}
+\newcommand\igc@drawlowfront{%
+  \igc@drawlow{\igcDim{art.header.x.\igcPageSide}}
+    {\igcDim{art.header.y}}{\igcDim{art.h2.h}}%
+  \ifodd\c@page% ART-HL: chi recto frontmatter
+    \igc@at{\igcDim{art.hl.x}}
+      {\dimexpr\igcDim{art.hl.y}+\igcDim{art.hl.h}\relax}
+      {\igcArt{HL}{\igc@tone}{R}}%
+  \fi}
+\newcommand\igc@drawlowbody{%
+  \igc@drawlow{\igcDim{art.h2.body.x.\igcPageSide}}
+    {\igcDim{art.h2.body.y}}{\igcDim{art.h2.body.h}}}
+
+% ---------------- running header (CMP-18) ----------------
+\newcommand\igc@runfont{\color{COL01}\igcTypFOOT}
+\newcommand\igc@numfont{%
+  \fontsize{\igcDim{runhead.num.size}}{\igcDim{runhead.num.size}}\selectfont}
+\newsavebox\igc@numbox
+\newsavebox\igc@linebox
+\newcommand\igc@runhead{%
+  \ifdefempty\igc@runtitle{}{%
+    \sbox\igc@numbox{\igc@runfont\igc@numfont\igc@runnum}%
+    \ifodd\c@page%
+      % recto: ca cum canh phai
+      \sbox\igc@linebox{\igc@runfont
+        \ifdefempty\igc@runnum{}{{\igc@numfont\igc@runnum\space}}%
+        \igc@runtitle}%
+      \igc@at{\dimexpr\igcDim{runhead.x1.recto}-\wd\igc@linebox\relax}
+        {\igcDim{runhead.base}}{\usebox\igc@linebox}%
+    \else
+      \ifdefempty\igc@runnum
+        {\igc@at{\igcDim{runhead.x.verso}}{\igcDim{runhead.base}}
+           {\igc@runfont\igc@runtitle}}
+        {\igc@at{\igcDim{runhead.x.verso}}{\igcDim{runhead.base}}
+           {\usebox\igc@numbox}%
+         % chu bat dau tai 57.8; so chuong rong hon thi day sang phai
+         \sbox\igc@linebox{\igc@runfont\igc@numfont\igc@runnum\space}%
+         \@tempdima=\dimexpr\igcDim{runhead.title.x.verso}\relax
+         \@tempdimb=\dimexpr\igcDim{runhead.x.verso}+\wd\igc@linebox\relax
+         \ifdim\wd\igc@numbox>\dimexpr\@tempdima
+             -\igcDim{runhead.x.verso}-\fontdimen2\font\relax
+           \@tempdima=\@tempdimb
+         \fi
+         \igc@at{\@tempdima}{\igcDim{runhead.base}}
+           {\igc@runfont\igc@runtitle}}%
+    \fi}}
+
+% ---------------- chan trang (CMP-02) ----------------
+\newcommand\igc@corner{%
+  \igc@at{\igcDim{art.c.x.\igcPageSide}}
+    {\dimexpr\igcDim{art.c.y}+\igcDim{art.c.h}\relax}
+    {\igcArt{C}{\igc@cornercolor}{\igc@sideletter}}}
+\newcommand\igc@footrule{%
+  \igc@hrule{\igcDim{footer.rule.x0.\igcPageSide}}
+    {\igcDim{footer.rule.x1.\igcPageSide}}
+    {\igcDim{footer.rule.y}}{\igcRulFOOT}}
+\newcommand\igc@foottext{%
+  \sbox\igc@linebox{\color{COL01}\igcTypFOOT\igc@footerlabel}%
+  \sbox\igc@numbox{\color{COL01}\igcTypFOLIO\thepage}%
+  \ifodd\c@page%
+    \igc@at{\dimexpr\igcDim{footer.label.x1.recto}-\wd\igc@linebox\relax}
+      {\igcDim{footer.label.base.recto}}{\usebox\igc@linebox}%
+    \igc@at{\dimexpr\igcDim{folio.x1.recto}-\wd\igc@numbox\relax}
+      {\igcDim{folio.base.recto}}{\usebox\igc@numbox}%
+  \else
+    \igc@at{\igcDim{footer.label.x.verso}}
+      {\igcDim{footer.label.base.verso}}{\usebox\igc@linebox}%
+    \igc@at{\igcDim{folio.x.verso}}
+      {\igcDim{folio.base.verso}}{\usebox\igc@numbox}%
+  \fi}
+
+% ---------------- debuggrid ----------------
+\newcommand\igc@gridv[1]{%
+  \igc@vrule{#1}{0bp}{\igcDim{page.h}}{\igcDim{debug.rule}}}
+\newcommand\igc@gridh[1]{%
+  \igc@hrule{0bp}{\igcDim{page.w}}{#1}{\igcDim{debug.rule}}}
+\newcommand\igc@debuggrid{%
+  \begingroup\color{COL14}%
+  \igc@gridv{\igcSidebarX}%
+  \igc@gridv{\dimexpr\igcSidebarX+\igcDim{sidebar.w}\relax}%
+  \igc@gridv{\igcMainX}%
+  \igc@gridv{\igcDim{frame.x1.\igcPageSide}}%
+  \igc@gridh{\igcDim{text.top}}%
+  \igc@gridh{\dimexpr\igcDim{text.top}+\igcDim{text.topskip}\relax}%
+  \igc@gridh{\igcDim{frame.bottom}}%
+  \igc@gridh{\igcDim{footer.rule.y}}%
+  \endgroup}
+
+% ---------------- phan phoi theo style ----------------
+% nen: header art (truoc chu). option proof tat raster/asset.
+\newcommand\igc@background{%
+  \ifigc@proof\else
+    \ifdefstring\igc@style{chapter}{\igc@drawtall}{}%
+    \ifdefstring\igc@style{front}{\igc@drawlowfront}{}%
+    \ifdefstring\igc@style{body}{\igc@drawlowbody}{}%
+  \fi
+  \ifdefstring\igc@style{front}{\ifodd\c@page\igc@runhead\fi}{}%
+  \ifdefstring\igc@style{body}{\igc@runhead}{}%
+  \ifdefstring\igc@style{exam}{\igc@runhead}{}}
+% tien canh: ART-C, roi rule, roi chu (chu nam TREN anh)
+\newcommand\igc@foreground{%
+  \ifdefstring\igc@style{empty}{}{%
+    \ifdefstring\igc@style{exam}{}{%
+      \ifigc@proof\else\igc@corner\fi
+      \begingroup\color{igcRule}\igc@footrule\endgroup}%
+    \igc@foottext}%
+  \ifigc@debuggrid\igc@debuggrid\fi}
+\AddToHook{shipout/background}[igcse/pagestyles]{\igc@background}
+\AddToHook{shipout/foreground}[igcse/pagestyles]{\igc@foreground}
+
+\pagestyle{empty}
+
+\endinput

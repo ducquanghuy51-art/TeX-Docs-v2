@@ -1,0 +1,416 @@
+%% ============================== CHAPTER 1 ==============================
+\chapterimage[Wave pattern drawn for this demo]{figures/chapter-limits.png}
+\chapternote{The word \textit{limit} comes from the Latin for a boundary stone: a mark one may approach from either
+side.}
+\chaptersummary{This chapter introduces the idea on which the rest of calculus rests.  We first read limits from
+tables and graphs, then compute them with algebraic laws, and finally use them to say precisely what it means for a
+function to have no breaks.}
+\chapter{Limits and Continuity}\label{ch:limits}
+
+\section{An Intuitive Approach to Limits}\label{sec:intuitive}
+\sectionintro{The concept of a limit answers a simple question: where is a quantity heading?  The answer may differ
+from the value the quantity actually takes, and it may exist even when no value is taken at all.}
+
+\subsection{Two Problems That Lead to Limits}
+Much of calculus grew out of two geometric problems.  The \term{tangent line problem} asks for the line that touches a
+curve at a given point and has the same direction as the curve there.  The \term{area problem} asks for the area of a
+region whose boundary is curved.  Neither can be settled by a single algebraic computation, but each can be approached
+by a sequence of computations that come closer and closer to the answer.
+
+\marginbox{A \textbf{secant line} meets a curve at two or more points.  A tangent is obtained as a limiting position
+of secants.}
+Consider the parabola $y=x^2$ and the point $P(1,1)$ on it.  If $Q(x,x^2)$ is a second point of the curve, then the
+slope of the secant line through $P$ and $Q$ is
+\[
+  m_{\mathrm{sec}}=\frac{x^2-1}{x-1}=x+1\qquad(x\neq 1).
+\]
+As $Q$ slides along the curve toward $P$, the number $x$ approaches $1$ and the slope $x+1$ approaches $2$.  We take
+$2$ to be the slope of the tangent line at $P$, so that the tangent line has the equation $y=2x-1$.
+
+\calcetfigure[align=center]{%
+\begin{graphpanel}[width=200,height=140,step=10,ox=70,oy=25]
+  \draw[calcet curve] plot[domain=-1.75:2.35,samples=80] ({70+35*\x},{25+20*\x*\x});
+  \draw[calcet secant] (91,21) -- (147,117);% through P(105,45) and Q(140,105)
+  \draw[calcet guide] ({70+35*1},25) -- ({70+35*1},{25+20}) -- (70,{25+20});
+  \node[calcet dot] at ({70+35},{25+20}) {};
+  \node[calcet open dot] at ({70+35*2},{25+80}) {};
+  \node[calcet label,anchor=north west] at ({70+35+2},{25+20}) {$P(1,1)$};
+  \node[calcet label,anchor=east] at ({70+70-4},{25+82}) {$Q(x,x^2)$};
+  \node[calcet axisname,anchor=north] at (195,23) {x};
+  \node[calcet axisname,anchor=west] at (73,135) {y};
+\end{graphpanel}}{A secant line of the parabola $y=x^2$ through $P$ and a second point $Q$.}
+
+\subsection{The Informal Idea}
+\marginfigure{%
+\begin{graphpanel}[width=120,height=90,step=7.5,ox=30,oy=18]
+  \draw[calcet curve] (12,{18+14*(-0.6)+14}) -- (110,{18+14*3.7+14});
+  \node[calcet open dot] at ({30+25},{18+14*2}) {};
+\end{graphpanel}}{The graph of $y=(x^2-1)/(x-1)$ is a line with one point missing.}
+The pattern of the last computation is worth isolating.  A function may fail to be defined at a point and still settle
+down near it.  We care about the behaviour of $f(x)$ for $x$ close to $a$, and deliberately ignore what happens at $a$
+itself.
+
+\begin{definition}[Limit, informal view]\label{def:limit}
+If the values of $f(x)$ can be made as close as we like to a number $L$ by taking $x$ sufficiently close to $a$, on
+either side of $a$ but not equal to $a$, then we write $\lim_{x\to a}f(x)=L$ and say that the \term{limit} of $f(x)$
+as $x$ approaches $a$ is $L$.
+\end{definition}
+
+\begin{example}
+Use numerical evidence to make a conjecture about the value of $\displaystyle\lim_{x\to 1}\frac{x-1}{\sqrt{x}-1}$.
+
+\solution The function is not defined at $x=1$.  Table~\ref{tab:sqrt} lists values of $x$ approaching $1$ from both
+sides.  The entries suggest that the limit is $2$.
+
+\begin{calcettable}[align=center]{|c|c|c|c|c|c|c|}
+\hline
+\cellcolor{calcet-tablehead}$x$ & $0.9$ & $0.99$ & $0.999$ & $1.001$ & $1.01$ & $1.1$\\ \hline
+\cellcolor{calcet-tablehead}$f(x)$ & $1.94868$ & $1.99499$ & $1.99950$ & $2.00050$ & $2.00499$ & $2.04881$\\ \hline
+\end{calcettable}\label{tab:sqrt}
+\noindent Rationalizing confirms the conjecture, since for $x\neq1$ the quotient equals $\sqrt{x}+1$.
+\end{example}
+
+\begin{example}\label{ex:sinc}
+Estimate $\displaystyle\lim_{x\to 0}\frac{\sin x}{x}$, where $x$ is measured in radians.
+
+\solution The quotient is an even function of $x$, so it suffices to tabulate positive values.
+
+\begin{calcetopentable}[align=center]{cc}
+\toprule
+$x$ (radians) & $\sin x/x$\\ \midrule
+$1.0$ & $0.841471$\\
+$0.5$ & $0.958851$\\
+$0.1$ & $0.998334$\\
+$0.01$ & $0.999983$\\
+\calcetvdots & \calcetvdots\\
+\bottomrule
+\end{calcetopentable}
+\noindent The values rise toward $1$.  \cref{thm:squeeze} will turn this observation into a proof.
+\end{example}
+
+\begin{warning}
+A table can only sample a function.  For $f(x)=\sin(\pi/x)$ every sample $x=1/n$ gives $f(x)=0$, yet $f$ takes the
+values $1$ and $-1$ arbitrarily close to $0$.  The limit does not exist.
+\end{warning}
+
+\begin{remark}
+Numerical and graphical evidence suggests what is true; it does not establish it.  Rounding is a further hazard: when
+$x$ is very small, a calculator may evaluate $1-\cos x$ as exactly zero.
+\end{remark}
+
+\subsection{One-Sided Limits}
+Some functions approach different values from the two sides of a point.  We write $x\to a^{+}$ when $x$ approaches
+$a$ through values larger than $a$, and $x\to a^{-}$ when it approaches through smaller values.
+
+\begin{theorem}[title=the two-sided test]\label{thm:twosided}
+The two-sided limit of $f(x)$ at $a$ exists and equals $L$ if and only if both one-sided limits exist and
+\[
+  \lim_{x\to a^{-}}f(x)=L=\lim_{x\to a^{+}}f(x).
+\]
+\end{theorem}
+
+\begin{example}
+Explain why $\displaystyle\lim_{x\to 0}\frac{|x|}{x}$ does not exist.
+
+\solution Since $|x|=x$ for $x>0$ and $|x|=-x$ for $x<0$, the quotient is constant on each side of the origin.  By
+\cref{thm:twosided} the two-sided limit cannot exist, because
+\[
+  \lim_{x\to 0^{+}}\frac{|x|}{x}=1\qquad\text{while}\qquad\lim_{x\to 0^{-}}\frac{|x|}{x}=-1.
+\]
+\exampledisplayend
+\end{example}
+
+\calcetbulletrow{A limit looks only at nearby values.}{A value looks only at the point itself.}
+\calcetbulletrow{The limit may exist when $f(a)$ does not.}{The value may exist when the limit does not.}
+\calcetbulletrow{Both sides must agree.}{One point decides.}
+
+The two columns above are read row by row.  They summarize the difference that causes most early confusion: knowing
+$f(a)$ tells us nothing about $\lim_{x\to a}f(x)$ unless something further is known about $f$.
+
+\begin{quickcheck}
+\exercise We write $\lim_{x\to a}f(x)=L$ if the values of \exblank\ can be made as close to $L$ as we like by taking
+$x$ sufficiently close to \exblank.
+\exercise The limit $\lim_{x\to a}f(x)$ exists exactly when the two \exblank\ limits exist and are equal.
+\exercise Let $f(x)=(x^2-4)/(x-2)$.  Then $f(2)$ is \exblank\ and $\lim_{x\to2}f(x)=$ \exblank.
+\exercise For the greatest integer function $\lfloor x\rfloor$,
+\begin{exparts}
+\expart{(a)}{$\lim_{x\to3^-}\lfloor x\rfloor=$ \exblank}
+\expart{(b)}{$\lim_{x\to3^+}\lfloor x\rfloor=$ \exblank}
+\end{exparts}
+\end{quickcheck}
+\begin{quickcheckanswers}
+\qcanswer{1}{$f(x)$; $a$}
+\qcanswer{2}{one-sided}
+\qcanswer{3}{undefined; $4$}
+\qcanswer{4}{(a) $2$ (b) $3$}
+\end{quickcheckanswers}
+
+%% ----------------------------------------------------------------------
+\section{Computing Limits}\label{sec:laws}
+\sectionintro{Tables and graphs are slow and can mislead.  In this section we replace them with a small collection of
+laws from which the limits of most familiar functions follow.}
+
+\runin{Two basic limits.}For any constants $a$ and $k$ we have $\lim_{x\to a}k=k$ and $\lim_{x\to a}x=a$.  The first
+says that a constant function stays where it is; the second that $x$ goes where it is sent.
+
+\begin{theorem}[title=limit laws]\label{thm:laws}
+Suppose that $\lim_{x\to a}f(x)=L$ and $\lim_{x\to a}g(x)=M$.  Then the limit of a sum is $L+M$, the limit of a
+difference is $L-M$, the limit of a product is $LM$, and, provided that $M\neq0$, the limit of the quotient $f/g$
+is $L/M$.
+\end{theorem}
+
+\begin{proof}[title=proof of the sum law]
+Let $\varepsilon>0$.  There are positive numbers $\delta_1$ and $\delta_2$ such that $|f(x)-L|<\varepsilon/2$ when
+$0<|x-a|<\delta_1$, and $|g(x)-M|<\varepsilon/2$ when $0<|x-a|<\delta_2$.  Take $\delta=\min(\delta_1,\delta_2)$.
+If $0<|x-a|<\delta$, the triangle inequality gives
+\[
+  |(f(x)+g(x))-(L+M)|\le|f(x)-L|+|g(x)-M|<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon .
+\]
+\end{proof}
+
+\techmastery{Ask your graphing utility for $(x^2-1)/(x-1)$ at $x=1$, then zoom in on the graph there.  Does the missing
+point show?}
+The laws extend to any finite number of terms.  Applying them repeatedly shows that if $p$ is a polynomial, then
+$\lim_{x\to a}p(x)=p(a)$.  For a rational function the same substitution works at every point where the denominator
+does not vanish.\footnote{When both numerator and denominator vanish at $a$, they share the factor $x-a$.}
+
+\begin{example}
+Find $\displaystyle\lim_{x\to 3}\frac{x^2-6x+9}{x-3}$ and $\displaystyle\lim_{x\to -4}\frac{2x+8}{x^2+x-12}$.
+
+\solution[(a) and (b)] In each case the quotient has the form $0/0$, so we factor and cancel:
+\begin{align}
+  \lim_{x\to3}\frac{(x-3)^2}{x-3} &= \lim_{x\to3}(x-3)=0, \label{eq:first}\\
+  \lim_{x\to-4}\frac{2(x+4)}{(x+4)(x-3)} &= \lim_{x\to-4}\frac{2}{x-3}=-\frac{2}{7}. \label{eq:second}
+\end{align}
+The cancellation in \eqref{eq:first} and \eqref{eq:second} is legitimate because a limit never evaluates the quotient
+at the point itself.
+\end{example}
+
+\calcetsubheading{Limits involving radicals}
+When a radical produces the form $0/0$, multiplying by the conjugate usually removes it:
+\[
+  \lim_{t\to0}\frac{\sqrt{t^2+9}-3}{t^2}
+  =\lim_{t\to0}\frac{t^2}{t^2\bigl(\sqrt{t^2+9}+3\bigr)}
+  =\frac{1}{6}.
+\]
+
+\begin{theorem}[title=squeeze theorem]\label{thm:squeeze}
+Suppose that $g(x)\le f(x)\le h(x)$ for all $x$ in an open interval containing $a$, except possibly at $a$.  If $g$
+and $h$ both have the limit $L$ at $a$, then so does $f$.
+\end{theorem}
+
+\begin{proof*}
+Given $\varepsilon>0$, both $g(x)$ and $h(x)$ lie in $(L-\varepsilon,L+\varepsilon)$ when $x$ is close enough to
+$a$.  The value $f(x)$ is trapped between them, so it lies in the same interval.
+\end{proof*}
+
+Comparing the areas of two triangles and a circular sector shows that $\cos x<\sin x/x<1$ for $0<|x|<\pi/2$.  Since
+$\cos x\to1$, \cref{thm:squeeze} settles the question raised in \cref{ex:sinc}.  The identity below, annotated term
+by term, then yields a second important limit:
+\[
+  \frac{1-\cos x}{x}=\calcetann{\frac{\sin x}{x}}{tends to 1}\cdot\calcetann{\frac{\sin x}{1+\cos x}}{tends to 0}.
+\]
+Hence $(1-\cos x)/x$ tends to $0$ as $x$ tends to $0$.
+
+\begin{itemize}
+  \item Try direct substitution first.  If it gives a number and the function is built from continuous pieces, stop.
+  \item If it gives $0/0$, rewrite the expression: factor, rationalize, or use an identity.
+  \item If it gives a nonzero number over $0$, study the sign on each side; the limit does not exist as a real number.
+\end{itemize}
+
+\begin{note}
+The form $0/0$ is not a value.  It is a signal that more work is needed, and the limit may turn out to be any real
+number or may fail to exist.
+\end{note}
+
+%% ----------------------------------------------------------------------
+\section{Continuity}\label{sec:continuity}
+\sectionintro{A thrown ball does not jump from one height to another.  Continuity is the mathematical form of that
+statement.}
+
+\begin{definition}[Continuity at a point]\label{def:cont}
+A function $f$ is \term{continuous at $c$} if $f(c)$ is defined, $\lim_{x\to c}f(x)$ exists, and
+$\lim_{x\to c}f(x)=f(c)$.
+\end{definition}
+
+\marginphotoimage{figures/margin-bridge.png}
+\marginphoto{Pattern drawn for this demo}{The deck of a bridge is a model of a continuous quantity: its height changes,
+but never by a sudden step.}
+If one of the three conditions of \cref{def:cont} fails, then $f$ has a \term{discontinuity} at $c$.  The failure may
+be harmless, as for a single missing point, or severe, as for a function that oscillates without bound.
+\Cref{fig:three} shows three kinds.
+
+\calcetfigure[align=center]{%
+\subfig{(a)}{\begin{graphpanel}[width=96,height=78,step=6,ox=18,oy=16]
+  \draw[calcet curve] (8,20)--(88,66); \node[calcet open dot] at (50,44.15) {};
+\end{graphpanel}}\quad
+\subfig{(b)}{\begin{graphpanel}[width=96,height=78,step=6,ox=18,oy=16]
+  \draw[calcet curve] (8,28)--(48,36); \draw[calcet curve] (48,56)--(88,64);
+  \node[calcet open dot] at (48,36) {}; \node[calcet dot] at (48,56) {};
+\end{graphpanel}}\quad
+\subfig{(c)}{\begin{graphpanel}[width=96,height=78,step=6,ox=48,oy=16]
+  \draw[calcet curve] plot[domain=8:42,samples=40] (\x,{16+260/(48-\x)});
+  \draw[calcet curve] plot[domain=54:88,samples=40] (\x,{16+260/(\x-48)});
+  \draw[calcet guide] (48,2)--(48,76);
+\end{graphpanel}}}{Discontinuities: (a) removable, (b) jump, (c) infinite.}\label{fig:three}
+
+\begin{theorem}[title=intermediate value theorem]\label{thm:ivt}
+If $f$ is continuous on $[a,b]$ and $k$ is any number between $f(a)$ and $f(b)$, then there is at least one number
+$x$ in $[a,b]$ with $f(x)=k$.
+\end{theorem}
+
+\begin{example}
+Show that $x^3+x-1=0$ has a root in $(0,1)$ and locate it to one decimal place.
+
+\solution Let $f(x)=x^3+x-1$.  The polynomial is continuous, and $f(0)=-1<0<1=f(1)$.  By \cref{thm:ivt} there is a
+root between $0$ and $1$.  Repeatedly halving the interval gives \cref{tab:bisect}.
+
+\begin{calcettable}[align=center,width=300bp]{|c|c|c|c|}
+\hline
+\cellcolor{calcet-tablehead}Step & \cellcolor{calcet-tablehead}Midpoint $m$ & \cellcolor{calcet-tablehead}$f(m)$ & \cellcolor{calcet-tablehead}New interval\\ \hline
+1 & $0.5$ & $-0.375000$ & $(0.5,\,1)$\\ \hline
+2 & $0.75$ & $0.171875$ & $(0.5,\,0.75)$\\ \hline
+3 & $0.625$ & $-0.130859$ & $(0.625,\,0.75)$\\ \hline
+4 & $0.6875$ & $0.012451$ & $(0.625,\,0.6875)$\\ \hline
+\end{calcettable}\label{tab:bisect}
+\noindent Both ends of the last interval round to $0.6$ or $0.7$.  One more step gives $f(0.65625)\approx-0.0611$, so
+the root lies in $(0.65625,0.6875)$ and equals $0.7$ to one decimal place.
+\end{example}
+
+\calcetfigure[dir=l]{%
+\begin{graphpanel}[width=150,height=100,step=10,ox=20,oy=50]
+  \fill[calcet area] (20,50) -- plot[domain=0:0.682,samples=30] ({20+110*\x},{50+40*(\x*\x*\x+\x-1)}) -- cycle;
+  \draw[calcet curve] plot[domain=0:1.12,samples=60] ({20+110*\x},{50+40*(\x*\x*\x+\x-1)});
+  \node[calcet dot] at (95,50) {};
+  \node[calcet figtext,anchor=south] at (95,53) {root};
+  \draw[calcet arrow] (120,22) -- (98,46);
+\end{graphpanel}}{The graph of $f(x)=x^3+x-1$ crosses the axis once.}
+
+\calcetfigure[dir=r,align=right]{%
+\begin{graphpanel}[width=150,height=100,step=10]
+  \draw[calcet curve] plot[domain=-6.2:6.2,samples=120] ({75+11*\x},{50+34*sin(\x r)});
+  \node[calcet figtext rotated,anchor=south] at (8,50) {amplitude};
+\end{graphpanel}}{The sine function is continuous everywhere.}
+
+\widefigure[]{%
+\begin{graphpanel}[width=470,height=90,step=10,ox=24,oy=45]
+  \draw[calcet curve] plot[domain=0.05:1,samples=600] ({24+440*\x},{45+32*sin(deg(3.14159265/\x))});
+\end{graphpanel}}{Across the whole block: $y=\sin(\pi/x)$ on $[0.05,1]$ oscillates faster and faster near the origin.}
+
+\biographyimage{figures/portrait.png}
+\biographycredit{Neutral silhouette}
+\begin{biography}
+\bioname{Augustin-Louis Cauchy} \bioyears{(1789--1857)} French mathematician, born in Paris in the year the
+Revolution began.  Cauchy trained as an engineer and worked on harbour works at Cherbourg before turning wholly to
+mathematics.  The \textit{Cours d'analyse} of 1821, written for students at the \'Ecole Polytechnique, set out to give
+analysis the standard of rigour expected in geometry, and it made the notion of a limit the starting point for
+continuity and for the convergence of series.
+
+Cauchy's output was enormous: it reaches into complex analysis, differential equations, elasticity, optics and the
+theory of permutations.  Strong royalist convictions led to years abroad after the July Revolution of 1830.  After
+returning to France in 1838, Cauchy continued to publish at a remarkable pace until shortly before dying at Sceaux
+in 1857.
+\end{biography}
+
+\begin{quickcheck}
+\exercise A function $f$ is continuous at $c$ if $\lim_{x\to c}f(x)=$ \exblank.
+\exercise The function $f(x)=1/(x-5)$ is continuous except at $x=$ \exblank.
+\exercise If $f$ is continuous on $[1,4]$ with $f(1)=-2$ and $f(4)=7$, then the equation $f(x)=0$ has \exblank\
+solution in the interval.
+\end{quickcheck}
+\begin{quickcheckanswers}
+\qcanswer{1}{$f(c)$}
+\qcanswer{2}{$5$}
+\qcanswer{3}{at least one}
+\end{quickcheckanswers}
+
+\begin{exerciseset}
+\exgroup{1--4}{Find the limit, if it exists.}
+\exercise $\displaystyle\lim_{x\to 2}\bigl(3x^2-5x+4\bigr)$
+\exercise $\displaystyle\lim_{x\to -1}\frac{x^2-1}{x+1}$
+\exercise $\displaystyle\lim_{h\to 0}\frac{(2+h)^3-8}{h}$
+\exercise For $g(x)=\dfrac{x-9}{\sqrt{x}-3}$, find each limit.
+\begin{exparts}
+\expart{(a)}{$\lim_{x\to9}g(x)$}
+\expart{(b)}{$\lim_{x\to4}g(x)$}
+\expart{(c)}{$\lim_{x\to1}g(x)$}
+\expart{(d)}{$\lim_{x\to0^+}g(x)$}
+\end{exparts}
+
+\exgroup[graph]{5--6}{Use a graphing utility to estimate the limit, then confirm it algebraically.}
+\exercise[graph] $\displaystyle\lim_{x\to0}\frac{\sqrt{x+4}-2}{x}$
+\exercise[graph] $\displaystyle\lim_{x\to0}\frac{\tan 3x}{x}$
+
+\exercise[cas] Let $f(x)=x\sin(1/x)$ for $x\neq0$.
+\exroman{i}{Ask a computer algebra system for $\lim_{x\to0}f(x)$.}
+\exroman{ii}{Prove the result with the squeeze theorem.}
+\exroman{iii}{Can $f(0)$ be chosen so that $f$ is continuous?}
+
+\exercise The graph of a function $F$ is shown in the figure.  State each limit, or explain why it does not exist.
+\exfigure{\begin{graphpanel}[width=96,height=72,step=8,ox=48,oy=14]
+  \draw[calcet curve] (8,24)--(48,50); \draw[calcet curve] (48,30)--(90,62);
+  \node[calcet open dot] at (48,50) {}; \node[calcet dot] at (48,30) {};
+\end{graphpanel}}{}
+\begin{exparts}
+\expart{(a)}{$\lim_{x\to0^-}F(x)$}
+\expart{(b)}{$\lim_{x\to0^+}F(x)$}
+\end{exparts}
+
+\exercise Complete the table and use it to guess $\lim_{x\to0}(e^x-1)/x$.
+\begin{calcettable}{|c|c|c|c|c|}
+\hline
+\cellcolor{calcet-tablehead}$x$ & $-0.1$ & $-0.01$ & $0.01$ & $0.1$\\ \hline
+\cellcolor{calcet-tablehead}$f(x)$ & & & &\\ \hline
+\end{calcettable}
+
+\exercise Find the value of $k$ that makes the function continuous everywhere:
+\[
+  f(x)=\begin{cases} kx^2, & x\le 2,\\ 2x+k, & x>2.\end{cases}
+\]
+
+\exercise Show that the equation $\cos x=x$ has a solution in $(0,1)$.\footnote{Apply the theorem to
+$\cos x-x$.}
+
+\begin{focusonconcepts}
+\exercise True or false?  Justify the answer: if $\lim_{x\to a}f(x)$ exists, then $f(a)$ is defined.
+\exercise Sketch a function for which both one-sided limits exist at $0$ but are unequal, while $f(0)$ equals one of
+them.
+\exercise Give functions $f$ and $g$, neither of which has a limit at $0$, whose sum does have one.
+\exercise \exwriting In your own words, explain why a calculator cannot prove that a limit has a particular value.
+\end{focusonconcepts}
+
+\exercise Use the squeeze theorem to find $\lim_{x\to0}x^2\cos(20\pi x)$.
+\exercise A parking garage charges a fixed amount for each started hour.  Where is the cost function discontinuous,
+and why does that matter to a driver?
+\exercise Prove that if $f$ is continuous at $c$ and $f(c)>0$, then $f(x)>0$ for all $x$ in some open interval about
+$c$.
+\exercise Find all points of discontinuity of $\dfrac{x+2}{x^2-x-6}$ and classify each one.
+\end{exerciseset}
+
+\begin{chapterreview}
+\exercise Explain the difference between $f(a)=L$ and $\lim_{x\to a}f(x)=L$.
+\exercise Evaluate $\displaystyle\lim_{x\to5}\frac{x-5}{x^2-25}$.
+\exercise Evaluate $\displaystyle\lim_{x\to0}\frac{\sin 5x}{\sin 2x}$.
+\exercise The table gives values of a continuous function.  How many zeros must it have, at least?
+\begin{calcettable}{|c|c|c|c|c|c|}
+\hline
+\cellcolor{calcet-tablehead}$x$ & $0$ & $1$ & $2$ & $3$ & $4$\\ \hline
+\cellcolor{calcet-tablehead}$f(x)$ & $2$ & $-1$ & $-3$ & $4$ & $-2$\\ \hline
+\end{calcettable}
+\exercise For which constants $m$ is $g(x)=\begin{cases}x+m, & x<1\\ mx^2+3, & x\ge1\end{cases}$ continuous?
+\exercise[cas] Estimate $\lim_{x\to0}(1+x)^{1/x}$ to five decimal places.
+\exercise State the three conditions for continuity at a point and give an example that violates only the third.
+\exercise Prove that every polynomial of odd degree has at least one real zero.
+\end{chapterreview}
+
+\begin{makingconnections}
+\exercise A hiker climbs a trail from 7{:}00 to 11{:}00 one day and descends by the same trail from 7{:}00 to
+11{:}00 the next.  Use the intermediate value theorem to show that there is a time of day at which the hiker was at
+the same place on both days.
+\exercise Let $P_n$ be the perimeter of a regular $n$-sided polygon inscribed in a circle of radius $1$.
+\begin{exparts}
+\expart{(a)}{Show $P_n=2n\sin(\pi/n)$.}
+\expart{(b)}{Find $\lim P_n$.}
+\end{exparts}
+\exercise Archimedes bounded $\pi$ using polygons of $96$ sides.  How close is $P_{96}/2$ to $\pi$?
+\end{makingconnections}

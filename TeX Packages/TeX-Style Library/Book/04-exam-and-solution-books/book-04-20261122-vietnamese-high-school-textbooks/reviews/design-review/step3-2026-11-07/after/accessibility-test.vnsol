@@ -1,0 +1,7 @@
+\vnthptsolexambegin{1}
+\vnthptsolpart{1}{1}
+\vnthptsolentry{1}{1}{1}{\vnthptsolutiontext {auto}{ORDER-SOLUTION-ONE. Hai cộng ba bằng năm.}}
+\vnthptsolentry{1}{1}{2}{\vnthptsolutiontext {auto}{ORDER-SOLUTION-TWO. Ba nhân ba bằng chín.\pitfall {Lưu ý được nhận biết bằng tiêu đề, không chỉ bằng màu.}}}
+\vnthptsolpart{1}{2}
+\vnthptsolentry{1}{2}{1}{\vnthptsolutiontext {auto}{\begin {tfsol}\tfitem {Hai chia hết cho hai.}\tfitem {Hai không phải số lẻ.}\tfitem {Hai chỉ có hai ước dương.}\tfitem {Hai nhỏ hơn ba.}\end {tfsol}}}
+\vnthptsolexamend{1}

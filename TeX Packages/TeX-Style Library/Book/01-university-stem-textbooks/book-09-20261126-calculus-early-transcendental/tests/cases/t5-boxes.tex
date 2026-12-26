@@ -1,0 +1,43 @@
+\documentclass{calcet}
+\usepackage{lipsum}
+\begin{document}
+\mainmatter
+\chapter{Boxes}
+\section{Every box}
+Text before the definition.
+
+\begin{definition}
+A function is a rule that assigns to each element in a set exactly one element in another set, which is a longer sentence.
+\end{definition}
+Text after the definition.
+
+\begin{definition}[Limits (An Informal View)]
+Short.
+\end{definition}
+\begin{example}
+Find the limit of $f(x)=x^2$ as $x\to 2$ and discuss the result in a sentence that is long enough.
+\solution Since $x^2$ is continuous, the limit equals $f(2)=4$.
+\end{example}
+\begin{example}
+Evaluate the display.
+\solution We obtain
+\[ \int_0^1 x\,dx = \tfrac12. \]
+\exampledisplayend
+\end{example}
+\begin{remark}
+The remark explains the meaning of the example, in Formata 8/10, and is justified across the main column so that it wraps onto a second and third line of text here.
+\end{remark}
+\marginbox{A margin note of a few words for the first box on this page.}
+\marginbox{Second note stacked below the first one; it must not overlap it.}
+\techmastery{Technology note with a title above the bar and yellow background text.}
+\lipsum[1-2]
+\begin{theorem}[Intermediate Value]
+\label{thm:ivt}A continuous function takes every value between $f(a)$ and $f(b)$.
+\end{theorem}
+\lipsum[3]
+\vspace*{\fill}
+\biographycredit{Credit: Placeholder}
+\begin{biography}
+\bioname{Karl Weierstrass} \bioyears{(1815--1897)} was a German mathematician often cited as the father of modern analysis. \lipsum[4-5]
+\end{biography}
+\end{document}

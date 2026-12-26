@@ -1,0 +1,33 @@
+% C1: targeted heading cases; wording is deliberate test material.
+\documentclass[10pt,twoside,openany]{book}
+\usepackage{pearson-cp1}
+\newcommand{\Body}[1]{\noindent #1: The first paragraph belongs to the preceding heading.
+Its opening lines must remain on the same page as that heading.
+Complex numbers extend the real number system and allow quadratic equations
+with negative discriminants to be solved.\par}
+\newlength{\Room}
+\newcommand{\LeaveRoom}[1]{\par\penalty0\setlength{\Room}{\dimexpr\pagegoal-\pagetotal-#1\relax}\ifdim\Room>0pt\vspace*{\Room}\fi}
+\begin{document}
+\setcounter{chapter}{12}\setcounter{section}{9}
+\section[Short title]{Complex numbers}\label{c1:short}
+\Body{BODY-SHORT}
+\section[Long title]{Understand and use the definitions of imaginary and complex numbers and solve quadratic equations that have complex roots}\label{c1:long}
+\Body{BODY-LONG}
+\section*{Understand and use the definitions of imaginary and complex numbers and solve quadratic equations that have complex roots}
+\Body{BODY-STAR}
+\section[Forced line]{Complex numbers\\and their geometric interpretation}
+\Body{BODY-FORCED}
+\clearpage
+\noindent EDGE-SETUP: only 35 mm will remain below this spacer.\par
+\LeaveRoom{35mm}
+\section[Near bottom]{Use complex conjugates and algebraic properties to solve quadratic equations and interpret their roots in the complex plane}\label{c1:edge}
+\Body{BODY-EDGE}
+\clearpage
+\noindent STAR-SETUP: only 20 mm will remain below this spacer.\par
+\LeaveRoom{20mm}
+\section*{Understand imaginary and complex numbers and their algebraic properties}
+\Body{BODY-STAR-EDGE}
+\clearpage
+\tableofcontents
+\noindent Reference checks: \ref{c1:short}, \ref{c1:long}, \ref{c1:edge}.
+\end{document}

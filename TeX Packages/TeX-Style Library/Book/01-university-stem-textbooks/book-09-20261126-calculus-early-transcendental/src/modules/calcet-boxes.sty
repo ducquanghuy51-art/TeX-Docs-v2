@@ -1,0 +1,269 @@
+%% calcet-boxes.sty -- L2 boxes: definition (+theorem/warning/note derived, ADR-12), example/solution, remark,
+%% margin boxes (CMP-31/32, ADR-23), biography (CMP-42).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-boxes}[2026/11/26 v0.1.0 calcet boxes (M5)]
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{multicol}
+\makeatletter
+%% ---------- geometry lengths (computed once from the tokens) ----------
+\newdimen\calcet@dl \newdimen\calcet@dr \newdimen\calcet@dt \newdimen\calcet@db
+\AtBeginDocument{%
+  \calcet@dl=\dimexpr\calcettok{DEF/pad-left}-\calcettok{STR-08/thickness}\relax
+  \calcet@dr=\dimexpr\calcettok{DEF/pad-right}-\calcettok{STR-08/thickness}\relax
+  \calcet@dt=\dimexpr\calcettok{DEF/first-baseline}-\calcettok{STR-08/thickness}-\calcettok{DEF/strut-h}\relax
+  \calcet@db=\dimexpr\calcettok{DEF/last-baseline}-\calcettok{STR-08/thickness}-\calcettok{DEF/strut-d}\relax}
+\newif\ifcalcet@afterbox\AddToHook{para/begin}{\global\calcet@afterboxfalse}
+\newcommand\calcet@bpnum[1]{\fpeval{\number\dimexpr#1\relax/65781.76}}      % dimension -> number of bp
+\newcommand\calcet@ycur{\calcet@bpnum{\calcet@texttop+\pagetotal}}           % page y (from top) of the current point
+
+%% ---------- CMP-23 definition family ----------
+\tcbset{calcetdef/.style={enhanced jigsaw,breakable,sharp corners,colback=white,colframe=calcet-gray30,
+  boxrule=\calcettok{STR-08/thickness},boxsep=\z@,left=\calcet@dl,right=\calcet@dr,top=\calcet@dt,bottom=\calcet@db,
+  before skip=\z@,after skip=\z@}}
+\newcommand\calcet@sclabel[1]{\calcetscbf{#1}}   % the title is passed through untouched (BUG-09)
+%% [Title] as before, or [title=..., accent=red|blue|teal|orange]: keys only if the argument STARTS with one of them
+\pgfkeys{/calcet/box/.cd,title/.code={\def\calcet@lbl{#1}},accent/.store in=\calcet@boxaccent}
+\ExplSyntaxOn
+\cs_new_protected:Npn \calcet@boxarg #1
+  {
+    \regex_match:nnTF { \A \s* (title|accent) \s* = } {#1}
+      { \pgfkeys { /calcet/box/.cd, #1 } }
+      { \cs_set:cpn { calcet@lbl } {#1} }
+  }
+\ExplSyntaxOff
+\newcommand\calcet@boxcolour{\ifx\calcet@boxaccent\@empty\else\color{calcet-\calcet@boxaccent}\fi}
+\newcommand\calcet@defstart[2]{\par\calcet@vskipto{\calcettok{DEF/before}}%
+  \def\calcet@lbl{\calcetlabel{#1}}\def\calcet@boxaccent{}\IfValueT{#2}{\calcet@boxarg{#2}}\def\calcet@reftype{#1}%
+  \begin{tcolorbox}[calcetdef,before upper={\calcet@contentboxtrue\calcettyp{BODY}%
+     \crefalias{defn}{\calcet@reftype}\refstepcounter{defn}\leavevmode
+     \vrule width\z@ height\calcettok{DEF/strut-h} depth\z@
+     {\calcettyp{DEFLBL}\calcet@boxcolour\thedefn\kern\calcettok{DEF/num-gap}\calcet@sclabel{\calcet@lbl}%
+     \kern\calcettok{DEF/lbl-gap}}\ignorespaces}]}
+%% BUG-45: right after a display TeX is in an empty continuation of the paragraph.  A strut there would make a line of
+%% its own under the formula, so instead the space below the display is removed and the bottom padding is measured
+%% from the formula's last baseline: DEF/last-baseline, or more if the formula is deeper than that allows.
+\newdimen\calcet@fdp
+\newcommand\calcet@defclose{%
+  \ifhmode
+    \ifnum\lastnodetype=\m@ne \par\calcet@belowdisplay
+    \else\unskip\vrule width\z@ height\z@ depth\calcettok{DEF/strut-d}\fi
+  \fi}
+\newcommand\calcet@belowdisplay{\calcet@fdp=\prevdepth\unskip
+  \dimen@=\dimexpr\calcet@fdp+\calcettok{DEF/disp-clear}\relax
+  \ifdim\dimen@<\calcettok{DEF/last-baseline}\relax\dimen@=\calcettok{DEF/last-baseline}\fi
+  \kern\dimexpr\dimen@-\calcettok{DEF/last-baseline}+\calcettok{DEF/strut-d}-\calcet@fdp\relax}
+\newcommand\calcet@defend{\calcet@defclose
+  \end{tcolorbox}\par\nointerlineskip\vskip\dimexpr\calcettok{DEF/after}-\baselineskip\relax\prevdepth=\z@\global\calcet@afterboxtrue}
+\NewDocumentEnvironment{definition}{o}{\calcet@defstart{definition}{#1}}{\calcet@defend}
+\NewDocumentEnvironment{theorem}{o}{\calcet@defstart{theorem}{#1}}{\calcet@defend}
+\NewDocumentEnvironment{warning}{o}{\calcet@defstart{warning}{#1}}{\calcet@defend}
+\NewDocumentEnvironment{note}{o}{\calcet@defstart{note}{#1}}{\calcet@defend}
+%% proof (ADR-12): a member of the family (same frame, label and numbering; breakable).  proof* has no number.
+%% The book shows no mark that ends a proof (WL-12): \calcetproofend is empty and may be redefined.
+\newcommand\calcetproofend{}
+\NewDocumentEnvironment{proof}{o}{\calcet@defstart{proof}{#1}}{\calcetproofend\calcet@defend}
+\NewDocumentEnvironment{proof*}{o}{\par\calcet@vskipto{\calcettok{DEF/before}}%
+  \def\calcet@lbl{\calcetlabel{proof}}\def\calcet@boxaccent{}\IfValueT{#1}{\calcet@boxarg{#1}}%
+  \begin{tcolorbox}[calcetdef,before upper={\calcet@contentboxtrue\calcettyp{BODY}\leavevmode
+     \vrule width\z@ height\calcettok{DEF/strut-h} depth\z@
+     {\calcettyp{DEFLBL}\calcet@boxcolour\calcet@sclabel{\calcet@lbl}\kern\calcettok{DEF/lbl-gap}}\ignorespaces}]}
+  {\calcetproofend\calcet@defend}
+
+%% ---------- triangles inline (STR-17) ----------
+\newcommand\calcet@tri[1]{\begin{tikzpicture}[x=1bp,y=1bp,baseline=0pt]
+  \ifx r#1\fill[calcet-red](0,-0.5)--(5.8,2.4)--(0,5.3)--cycle;\else\fill[calcet-red](5.8,-0.5)--(0,2.4)--(5.8,5.3)--cycle;\fi
+  \end{tikzpicture}}
+
+%% ---------- CMP-27 example / solution ----------
+\newif\ifcalcet@exdisplay
+\newcommand\exampledisplayend{\global\calcet@exdisplaytrue}
+%% BUG-26 (CMP-27): an example that ends with a display gets its end mark at the end of the NEXT paragraph of text.
+%% The mark waits (\calcet@marktrue) until a paragraph ends that is part of the page: at the outer level or in an
+%% ordinary environment, or inside one of the boxes of this class.  Paragraphs of footnotes, margin items, trial or
+%% caption boxes and of the page being shipped are passed over.  A heading, a new example, a block of exercises or
+%% the end of the document cannot take it: then it stands on a line of its own, with a warning.
+\newif\ifcalcet@mark      % a mark is waiting
+\newif\ifcalcet@shipping  % the page is being put together
+\newif\ifcalcet@aside      % true while a footnote text is set
+\AddToHook{begindocument/end}{\let\calcet@fntext\@footnotetext
+  \long\def\@footnotetext#1{\global\calcet@asidetrue\calcet@fntext{#1}\global\calcet@asidefalse}}
+\newif\ifcalcet@contentbox % true inside a box of this class whose paragraphs are text of the book
+\newif\ifcalcet@nomark     % true inside a cell of \calcetbulletrow: its paragraphs never take the mark
+\newcommand\calcet@marktake{%
+  \ifcalcet@mark\ifcalcet@shipping\else
+    \@tempswafalse
+    \ifnum\currentgrouptype<2 \@tempswatrue\fi
+    \ifnum\currentgrouptype=14 \@tempswatrue\fi
+    \ifcalcet@contentbox\ifnum\currentgrouptype=11 \else\@tempswatrue\fi\fi
+    \ifx\calcetlayer\calcet@mgcollect\@tempswafalse\fi
+    \ifcalcet@aside\@tempswafalse\fi
+    \ifcalcet@nomark\@tempswafalse\fi
+    \ifnum\lastnodetype=\m@ne\@tempswafalse\fi   % nothing was set after a display: wait for the next paragraph
+    \if@tempswa\global\calcet@markfalse\unskip\nobreak\kern\calcettok{EX/end-gap}\calcet@tri{l}\fi
+  \fi\fi}
+\AddToHook{para/end}{\calcet@marktake}
+\newcommand\calcet@markflush{\ifcalcet@mark\global\calcet@markfalse
+    \PackageWarning{calcet-boxes}{No paragraph could take the end mark of an example: it stands on its own line}%
+    \par\noindent\calcet@tri{l}\par\fi}
+\AtBeginDocument{\pretocmd\@outputpage{\global\calcet@shippingtrue}{}{\PackageWarning{calcet-boxes}{could not patch the output page}}}
+\AddToHook{shipout/after}{\global\calcet@shippingfalse}
+\AtBeginDocument{%
+  \pretocmd\section{\calcet@markflush}{}{}\pretocmd\subsection{\calcet@markflush}{}{}\pretocmd\chapter{\calcet@markflush}{}{}}
+\AddToHook{env/quickcheck/before}{\calcet@markflush}\AddToHook{env/exerciseset/before}{\calcet@markflush}
+\AddToHook{env/chapterreview/before}{\calcet@markflush}\AddToHook{env/makingconnections/before}{\calcet@markflush}
+\AddToHook{enddocument}{\calcet@markflush}
+\newcommand\calcet@exstart{\calcet@markflush\par\refstepcounter{example}\ifcalcet@afterbox\calcet@gotext{\dimexpr\calcettok{EX/after-box}-\calcettok{DEF/after}\relax}\else\calcet@gotext{\calcettok{EX/before}}\fi%
+  \setbox\z@\hbox{\calcet@tri{r}\kern\calcettok{EX/tri-gap}{\calcettyp{EXLBL}\calcetlabel{example}~\theexample}}%
+  \noindent\rlap{\smash{\vrule width\dimexpr\wd\z@+\calcettok{EX/rule-extra}\relax height\dimexpr\calcettok{EX/rule-dy}+\calcettok{EX/rule-w}/2\relax
+     depth\dimexpr\calcettok{EX/rule-w}/2-\calcettok{EX/rule-dy}\relax}}\box\z@\kern\calcettok{EX/lbl-gap}\calcettyp{BODY}\ignorespaces}
+\newcommand\calcet@exend{\ifcalcet@exdisplay\par\global\calcet@exdisplayfalse\global\calcet@marktrue
+  \else\unskip\nobreak\kern\calcettok{EX/end-gap}\calcet@tri{l}\par\fi
+  \vskip\dimexpr\calcettok{EX/after}-\baselineskip\relax}
+\NewDocumentEnvironment{example}{}{\calcet@exstart}{\calcet@exend}
+%% TYP-SOL: bold italic; the parentheses of "(a) and (b)" are bold UPRIGHT
+\newcommand\calcet@solparen[1]{{\calcettyp{SOLPAREN}#1}}
+\ExplSyntaxOn
+\tl_new:N \l__calcet_parts_tl
+\cs_new_protected:Npn \calcet@solparts #1
+  {
+    \tl_set:Nn \l__calcet_parts_tl {#1}
+    \regex_replace_all:nnN { ( \( | \) ) } { \c{calcet@solparen} \cB\{ \1 \cE\} } \l__calcet_parts_tl
+    \tl_use:N \l__calcet_parts_tl
+  }
+\ExplSyntaxOff
+\NewDocumentCommand\solution{o}{\par\vskip\calcettok{EX/sol-skip}\noindent{\calcettyp{SOL}\calcetlabel{solution}\IfValueT{#1}{~\calcet@solparts{#1}}.}%
+  \kern\calcettok{EX/lbl-gap}\calcettyp{BODY}\ignorespaces}
+
+%% ---------- CMP-43 remark (vertical bar) ----------
+%% BUG-41 (TYP-EQN in a remark): math 8.5, equation number roman 8, closer displays.  All local to the box.
+\newcommand\calcet@remarkmath{\fontsize{8.001}{\calcettok{RM/lead}}\selectfont
+  \abovedisplayskip=\calcettok{RM/disp-above}\relax \belowdisplayskip=\calcettok{RM/disp-below}\relax
+  \abovedisplayshortskip=\calcettok{RM/disp-above}\relax \belowdisplayshortskip=\calcettok{RM/disp-below}\relax
+  \def\tagform@##1{\maketag@@@{\calcettyp{EQNRM}(\ignorespaces##1\unskip\@@italiccorr)}}}
+\tcbset{calcetremark/.style={blanker,breakable,boxsep=\z@,left=\z@,right=\z@,top=\z@,bottom=\z@,before skip=\z@,after skip=\z@,
+  borderline west={\calcettok{RM/bar}}{-\calcettok{RM/bar-dx}}{calcet-blue}}}
+\NewDocumentEnvironment{remark}{}{\par\calcet@vskipto{\calcettok{DEF/before}}%
+  \begin{tcolorbox}[calcetremark,before upper={\calcet@contentboxtrue\calcettyp{SIDEBAR}\calcet@remarkmath
+     \leavevmode\vrule width\z@ height\calcettok{RM/up}\relax}]}%
+  {\ifhmode\unskip\vrule width\z@ height\z@ depth\calcettok{RM/down}\fi\end{tcolorbox}\par\nointerlineskip
+   \vskip\dimexpr\calcettok{RM/after}-\baselineskip\relax\prevdepth=\z@}
+
+%% ---------- placing the margin items (ADR-23; M2 pitfall a) ----------
+%% An item is called between two paragraphs, before TeX has chosen the page break.  Its drawing code is stored
+%% relative to its own top left corner and placed when the page of the call is made up:
+%%   * something that followed the call is on this page, or the break was forced (\newpage, end of a chapter):
+%%     the item stays;
+%%   * the page ends at the call (or before it) by an ordinary break: the item moves on with what follows, and
+%%     takes the side, the height and the stacking of the next page.
+\newcount\calcet@mg \gdef\calcet@mglist{}
+\newbox\calcet@mgbox \newdimen\calcet@mgnatural
+\gdef\calcet@mbmin{-1000}
+\AddToHook{shipout/after}{\gdef\calcet@mbmin{-1000}}
+\let\calcet@reallayer\calcetlayer
+\newcommand\calcet@mgcollect[2]{\expandafter\g@addto@macro\csname calcet@mgc@\the\calcet@mg\endcsname{\calcet@mgpart{#1}{#2}}}
+%% start of an item: from here to \calcet@mgend{...} every \calcetlayer call is stored, not queued
+\newcommand\calcet@mgbegin{\par\global\advance\calcet@mg\@ne
+  \xdef\calcet@mgcall{\the\numexpr\ReadonlyShipoutCounter+1\relax}%
+  \ifnum\col@number>\@ne\gdef\calcet@mgtotal{-1000}\else\xdef\calcet@mgtotal{\calcet@bpnum{\pagetotal}}\fi
+  \xdef\calcet@mgy{\calcet@ycur}%
+  \expandafter\gdef\csname calcet@mgc@\the\calcet@mg\endcsname{}%
+  \let\calcetlayer\calcet@mgcollect}
+%% #1 height, #2 head room above the top (bp), #3 dy
+\newcommand\calcet@mgend[3]{\let\calcetlayer\calcet@reallayer
+  \expandafter\xdef\csname calcet@mgd@\the\calcet@mg\endcsname{{\calcet@mgcall}{\calcet@mgtotal}{\calcet@mgy}{#1}{#2}{#3}}%
+  \xdef\calcet@mglist{\unexpanded\expandafter{\calcet@mglist}\noexpand\calcet@mgdo{\the\calcet@mg}}}
+%% put item #1 on the page with page number #2, anchored at height #3
+\newcommand\calcet@mgplace[3]{\edef\calcet@mgargs{\csname calcet@mgd@#1\endcsname}%
+  \expandafter\calcet@mgplace@\calcet@mgargs{#1}{#2}{#3}}
+\newcommand\calcet@mgplace@[9]{% call page, total, y | height, head, dy | id, page number, anchor
+  \xdef\calcet@mgtop{\fpeval{max(#9+(#6),\calcet@mbmin+\calcetnum{MB/stack-gap}+#5)}}%
+  \ifdim\fpeval{\calcet@mgtop+(#4)} bp>\calcettok{MB/bottom}%
+    \PackageWarning{calcet-boxes}{margin item pushed above the page bottom (page #8)}%
+    \xdef\calcet@mgtop{\fpeval{\calcetnum{MB/bottom}-(#4)}}\fi
+  \xdef\calcet@mbmin{\fpeval{\calcet@mgtop+(#4)}}%
+  \edef\calcet@mgat{(\calcetblockleftof{#8},\calcet@mgtop)}%
+  \long\def\calcet@mgpart##1##2{\expandafter\calcet@mgscoped\expandafter{\calcet@mgat}{##1}{##2}}%
+  \csname calcet@mgc@#7\endcsname}
+\newcommand\calcet@mgscoped[3]{\calcet@reallayer{#2}{\begin{scope}[shift={#1}]#3\end{scope}}}
+%% the decision, taken when the column of a page is made up (\box255 still holds the page body)
+\newcommand\calcet@mgmakecol{\ifx\calcet@mglist\@empty\else
+    \setbox\calcet@mgbox\vbox{\unvcopy\@cclv}\global\calcet@mgnatural=\ht\calcet@mgbox\setbox\calcet@mgbox\box\voidb@x
+    \calcet@mgsweep\calcet@mgdecide
+  \fi}
+\newcommand\calcet@mgsweep[1]{\let\calcet@mgdo#1\let\calcet@mgold\calcet@mglist\gdef\calcet@mglist{}\calcet@mgold}
+\newcommand\calcet@mgkeep[1]{\xdef\calcet@mglist{\unexpanded\expandafter{\calcet@mglist}\noexpand\calcet@mgdo{#1}}}
+\newcommand\calcet@mgdecide[1]{%
+  \ifcsname calcet@mgto@#1\endcsname   % moved here from the page before
+    \calcet@mgplace{#1}{\the\c@page}{\csname calcet@mgbase@#1\endcsname}%
+  \else
+    \edef\calcet@mgargs{\csname calcet@mgd@#1\endcsname}\expandafter\calcet@mgdecide@\calcet@mgargs{#1}%
+  \fi}
+\newcommand\calcet@mgdecide@[7]{% call page, total, y | height, head, dy | id
+  \edef\calcet@mgstay{\fpeval{\calcet@bpnum{\calcet@mgnatural}>(#2)+\calcetnum{MB/follow-tol}?1:0}}%
+  \ifnum\outputpenalty>-\@M\else\def\calcet@mgstay{1}\fi
+  \ifnum\calcet@mgstay=\@ne
+    \calcet@mgplace{#7}{\the\c@page}{#3}%
+  \else   % what stayed ends at the call or before it; the rest of the way goes with the item to the next page
+    \expandafter\xdef\csname calcet@mgto@#7\endcsname{\the\numexpr\ReadonlyShipoutCounter+2\relax}%
+    \expandafter\xdef\csname calcet@mgbase@#7\endcsname{\fpeval{\calcet@bpnum{\calcet@texttop}+max(0,(#2)-\calcet@bpnum{\calcet@mgnatural})}}%
+    \calcet@mgkeep{#7}%
+  \fi}
+%% pages made up without \@makecol (multicols): place whatever is due
+\newcommand\calcet@mgdue[1]{%
+  \ifcsname calcet@mgto@#1\endcsname
+    \ifnum\csname calcet@mgto@#1\endcsname>\numexpr\ReadonlyShipoutCounter+1\relax\calcet@mgkeep{#1}%
+    \else\calcet@mgplace{#1}{\the\c@page}{\csname calcet@mgbase@#1\endcsname}\fi
+  \else
+    \edef\calcet@mgargs{\csname calcet@mgd@#1\endcsname}\expandafter\calcet@mgdue@\calcet@mgargs{#1}%
+  \fi}
+\newcommand\calcet@mgdue@[7]{\calcet@mgplace{#7}{\the\c@page}{#3}}
+\AddToHook{shipout/before}{\ifx\calcet@mglist\@empty\else\calcet@mgsweep\calcet@mgdue\fi}
+\AtBeginDocument{\pretocmd\@makecol{\calcet@mgmakecol}{}{\PackageWarning{calcet-boxes}{could not patch \string\@makecol}}}
+%% ---------- CMP-31/32 margin boxes: absolute layer, stacked, pushed down (ADR-23) ----------
+\newcount\calcet@mblines
+\newcommand\calcet@mbplace[4]{% #1 plain|tech  #2 dy (bp number)  #3 text
+  \calcet@mgbegin
+  \xdef\calcet@mbw{\fpeval{\calcetnum{MB/w}-\calcetnum{MB/pad-left}-\calcetnum{MB/pad-right}}}%
+  \setbox\z@\vbox{\hsize=\calcet@mbw bp\color@setgroup\calcettyp{MBOX}\raggedright#3\par\global\calcet@mblines=\prevgraf\color@endgroup}%
+  \xdef\calcet@mbh{\fpeval{\calcetnum{MB/first-baseline}+\calcetnum{MB/last-baseline}+\calcettok{TYP-MBOX/lead}*(\the\calcet@mblines-1)}}%
+  \xdef\calcet@mbhead{\fpeval{\calcetnum{MB/bar}+\calcetnum{MB/bar-gap}\ifx t#1+14\fi}}%   bar (+ title row for tech)
+  \ifx t#1\xdef\calcet@mbcol{calcet-techyellow}\else\xdef\calcet@mbcol{calcet-lightgreen}\fi
+  \edef\calcet@tmp{\noexpand\fill[\calcet@mbcol](0,0)rectangle++(\calcetnum{MB/w},\calcet@mbh);
+    \noexpand\fill[calcet-blue](0,\fpeval{-\calcetnum{MB/bar-gap}-\calcetnum{MB/bar}})
+       rectangle++(\calcetnum{MB/w},\calcetnum{MB/bar});}%
+  \expandafter\calcetlayer\expandafter4\expandafter{\calcet@tmp}%
+  \ifx t#1\edef\calcet@tmp{\noexpand\node[anchor=base west,inner sep=0]at(0,\fpeval{-\calcetnum{MB/bar-gap}-\calcetnum{MB/bar}/2-\calcetnum{TM/title-dy}})
+       {\noexpand\calcettyp{TMHEAD}\noexpand\calcetlabel{techmastery}};}\expandafter\calcetlayer\expandafter5\expandafter{\calcet@tmp}\fi
+  \calcet@textlayer{5}{\calcetnum{MB/pad-left}}{\calcetnum{MB/first-baseline}}{\calcet@mbw}{MBOX}{#3}{\@firstofone}%
+  \calcet@mgend{\calcet@mbh}{\calcet@mbhead}{#2}}
+\NewDocumentCommand\marginbox{O{0}m}{\calcet@mbplace{p}{#1}{#2}{}}
+\NewDocumentCommand\techmastery{O{0}m}{\calcet@mbplace{t}{#1}{#2}{}}
+
+%% ---------- CMP-42 biography ----------
+\newcommand\bioname[1]{{\bfseries\color{calcet-blue}#1}}
+\newcommand\bioyears[1]{{\bfseries #1}}
+\def\calcet@bio@image{}\def\calcet@bio@credit{}
+\newcommand\biographyimage[1]{\gdef\calcet@bio@image{#1}}
+\newcommand\biographycredit[1]{\gdef\calcet@bio@credit{#1}}
+\newcommand\calcet@bioimage{%
+  \edef\calcet@bt{\calcetnum{STR-27/thickness}}%
+  \edef\calcet@bw{\fpeval{\calcetnum{BIO/img-w}+2*\calcet@bt}}\edef\calcet@bh{\fpeval{\calcetnum{BIO/img-h}+2*\calcet@bt}}%
+  \fill[calcet-orange]([xshift=-\calcetnum{BIO/img-hang}bp,yshift=-\calcetnum{BIO/img-top}bp]frame.north west)rectangle++(\calcet@bw bp,-\calcet@bh bp);
+  \IfFileExists{\ifx\calcet@bio@image\@empty calcet-no-such-file\else\calcet@bio@image\fi}{%
+    \node[anchor=north west,inner sep=0]at([xshift=-\calcetnum{BIO/img-hang}bp+\calcet@bt bp,yshift=-\calcetnum{BIO/img-top}bp-\calcet@bt bp]frame.north west)
+      {\includegraphics[width=\calcettok{BIO/img-w},height=\calcettok{BIO/img-h}]{\calcet@bio@image}};}{%
+    \fill[calcet-gray30]([xshift=-\calcetnum{BIO/img-hang}bp+\calcet@bt bp,yshift=-\calcetnum{BIO/img-top}bp-\calcet@bt bp]frame.north west)
+      rectangle++(\calcettok{BIO/img-w},-\calcettok{BIO/img-h});}%
+  \ifx\calcet@bio@credit\@empty\else
+    \node[anchor=south east,inner sep=0]at([xshift=-\calcettok{BIO/pad},yshift=\calcettok{BIO/credit-up}]frame.south east){\calcettyp{BIOCRED}\calcet@bio@credit};\fi}
+\NewDocumentEnvironment{biography}{}{\par\calcet@vskipto{\calcettok{BIO/before}}%
+  \begin{tcolorbox}[enhanced,colback=calcet-paleyellow,colframe=calcet-paleyellow,boxrule=\z@,sharp corners,boxsep=\z@,
+     grow to left by=\calcetleftzone,left=\calcettok{BIO/pad},right=\calcettok{BIO/pad},top=\calcettok{BIO/pad-top},
+     bottom=\calcettok{BIO/pad-bottom},before skip=\z@,after skip=\z@,overlay={\calcet@bioimage}]%
+  \calcettyp{BIO}\setlength\columnsep{\calcettok{BIO/sep}}\begin{multicols}{2}\raggedcolumns
+  \hangindent=\calcettok{BIO/wrap-indent}\hangafter=-\calcettok{BIO/wrap-lines}\relax\noindent\ignorespaces}
+ {\end{multicols}\end{tcolorbox}\par\nointerlineskip\vskip\dimexpr\calcettok{BIO/after}-\baselineskip\relax\prevdepth=\z@
+  \gdef\calcet@bio@image{}\gdef\calcet@bio@credit{}}
+\makeatother
+\endinput

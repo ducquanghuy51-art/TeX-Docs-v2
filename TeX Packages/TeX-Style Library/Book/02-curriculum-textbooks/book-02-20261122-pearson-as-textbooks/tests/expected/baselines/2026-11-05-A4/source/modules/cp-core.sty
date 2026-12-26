@@ -1,0 +1,193 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modules/cp-core}[2026/11/05 Pearson CP1 Core]
+
+% ---------------------------------------------------------------------------
+% Package options (kvoptions, section 4.8).
+% Processed before the remaining packages so draft can be forwarded to graphicx
+% (pgf/tikz loads graphicx) and so a4 can select the page geometry.
+% ---------------------------------------------------------------------------
+\RequirePackage{kvoptions}
+\SetupKeyvalOptions{family=cp, prefix=cp@}
+\DeclareBoolOption[false]{a4}
+\DeclareBoolOption[false]{debug}
+\DeclareBoolOption[false]{draft}
+\DeclareBoolOption[false]{nocalc}
+\DeclareStringOption[cpReviewOrange]{reviewcolor}
+\DeclareStringOption[]{chapterimage}
+\ProcessKeyvalOptions*
+
+\ifcp@draft
+  \PassOptionsToPackage{draft}{graphicx}
+\fi
+
+% ---------------------------------------------------------------------------
+% Dependencies (section 1.2). Load order is significant:
+% xcolor options must be fixed before tikz/pgf, and amsmath must precede the
+% pdfTeX math fonts below.
+% ---------------------------------------------------------------------------
+\RequirePackage{geometry}
+\RequirePackage[table,dvipsnames]{xcolor}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{fancyhdr}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,positioning,shapes.misc,decorations.pathmorphing,tikzmark}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable,xparse,hooks}
+\RequirePackage{tasks}
+\RequirePackage{enumitem}
+\RequirePackage[explicit]{titlesec}
+\RequirePackage{environ}
+\RequirePackage{wrapfig}
+\RequirePackage{eso-pic}
+\RequirePackage{etoolbox,xparse,xfp}
+\RequirePackage{adjustbox,graphicx}
+\RequirePackage{pgfmath}
+\RequirePackage{needspace}
+\RequirePackage{zref-savepos}
+\RequirePackage{microtype}
+\RequirePackage{kvoptions}
+
+% ---------------------------------------------------------------------------
+% Font stack (section 1.3).
+% LuaTeX / XeTeX: OpenType text fonts, with a built-in fallback.
+% pdfTeX: Times-like text and math, Helvetica for sans (badges and headings).
+% ---------------------------------------------------------------------------
+\RequirePackage{ifluatex}
+\RequirePackage{ifxetex}
+
+\newcommand{\cp@setupunicodefonts}{%
+  \RequirePackage{fontspec}%
+  \IfFontExistsTF{TeX Gyre Termes}%
+    {\setmainfont{TeX Gyre Termes}}%
+    {\setmainfont{Latin Modern Roman}}%
+  \IfFontExistsTF{TeX Gyre Heros}%
+    {\setsansfont{TeX Gyre Heros}}%
+    {\setsansfont{Latin Modern Sans}}%
+  \RequirePackage{unicode-math}%
+  \IfFontExistsTF{TeX Gyre Termes Math}%
+    {\setmathfont{TeX Gyre Termes Math}}%
+    {\setmathfont{Latin Modern Math}}%
+}
+
+\ifluatex
+  \cp@setupunicodefonts
+\else
+  \ifxetex
+    \cp@setupunicodefonts
+  \else
+    \RequirePackage{newtxtext}
+    \RequirePackage{newtxmath}
+    \RequirePackage[scaled=0.92]{helvet}
+  \fi
+\fi
+
+% ---------------------------------------------------------------------------
+% Colour palette (section 2.1). HTML values are RRGGBB without '#'.
+% ---------------------------------------------------------------------------
+\definecolor{cpBlue}{HTML}{0072BC}
+\definecolor{cpLightBlue}{HTML}{EDF6FC}
+\definecolor{cpOrange}{HTML}{F39200}
+\definecolor{cpCream}{HTML}{FFF7D6}
+\definecolor{cpPurple}{HTML}{7030A0}
+\definecolor{cpPurpleFill}{HTML}{F4EEF8}
+\definecolor{cpReviewOrange}{HTML}{E35205}
+
+% ---------------------------------------------------------------------------
+% Dimension tokens (section 2.2).
+% Lengths that depend on \textwidth / \paperheight are set here and refreshed
+% at begindocument/end, after geometry has applied the final page layout
+% (the sample, or the a4 option, may still change it in the preamble).
+% ---------------------------------------------------------------------------
+\newlength{\cpPageW}
+\newlength{\cpPageH}
+\newlength{\cpMarginIn}
+\newlength{\cpMarginOut}
+\newlength{\cpMarginTop}
+\newlength{\cpMarginBot}
+\newlength{\cpRuleThick}
+\newlength{\cpBoxPad}
+\newlength{\cpBoxSep}
+\newlength{\cpPillH}
+\newlength{\cpPillRad}
+\newlength{\cpRectBadgeH}
+\newlength{\cpCalloutW}
+\newlength{\cpExLeftW}
+\newlength{\cpExRightW}
+\newlength{\cpDotR}
+\newlength{\cpPEEIndent}
+\newlength{\cpTabW}
+\newlength{\cpTabH}
+\newlength{\cpOpenerSplit}
+
+\setlength{\cpPageW}{195mm}
+\setlength{\cpPageH}{265mm}
+\setlength{\cpMarginIn}{18mm}
+\setlength{\cpMarginOut}{15mm}
+\setlength{\cpMarginTop}{22mm}
+\setlength{\cpMarginBot}{24mm}
+\setlength{\cpRuleThick}{1pt}
+\setlength{\cpBoxPad}{4mm}
+\setlength{\cpBoxSep}{3mm}
+\setlength{\cpPillH}{5.5mm}
+\setlength{\cpPillRad}{2.75mm}
+\setlength{\cpRectBadgeH}{6.5mm}
+\setlength{\cpCalloutW}{0.42\textwidth}
+\setlength{\cpExLeftW}{0.60\textwidth}
+\setlength{\cpExRightW}{0.40\textwidth}
+\setlength{\cpDotR}{0.9mm}
+\setlength{\cpPEEIndent}{8mm}
+\setlength{\cpTabW}{12mm}
+\setlength{\cpTabH}{7mm}
+\setlength{\cpOpenerSplit}{0.5\paperheight}
+
+% \ifcp@a4 cannot be written directly: TeX ends a control word at the digit.
+\newcommand{\cp@applypagegeometry}{%
+  \csname ifcp@a4\endcsname
+    \geometry{%
+      a4paper,
+      inner=\cpMarginIn,
+      outer=\cpMarginOut,
+      top=\cpMarginTop,
+      bottom=\cpMarginBot%
+    }%
+  \else
+    \geometry{%
+      paperwidth=\cpPageW,
+      paperheight=\cpPageH,
+      inner=\cpMarginIn,
+      outer=\cpMarginOut,
+      top=\cpMarginTop,
+      bottom=\cpMarginBot%
+    }%
+  \fi
+}
+\cp@applypagegeometry
+
+\AddToHook{begindocument/end}{%
+  \setlength{\cpCalloutW}{0.42\textwidth}%
+  \setlength{\cpExLeftW}{0.60\textwidth}%
+  \setlength{\cpExRightW}{0.40\textwidth}%
+  \setlength{\cpOpenerSplit}{0.5\paperheight}%
+}
+
+% ---------------------------------------------------------------------------
+% Counters (section 2.3).
+% chapter / section already exist (book class; \thesection is \thechapter.\arabic{section}).
+% cpexample resets each chapter.
+% cpexercise is a chapter letter: 1A, 1B, 1C, ...
+% cpquestion resets each exercise.
+% cpannot is the annotation id inside one example.
+% ---------------------------------------------------------------------------
+\newcounter{cpexample}[chapter]
+\newcounter{cpexercise}[chapter]
+\renewcommand{\thecpexercise}{\thechapter\Alph{cpexercise}}
+\newcounter{cpquestion}[cpexercise]
+\newcounter{cpannot}[cpexample]
+\newcounter{cpmethod}
+
+% ---------------------------------------------------------------------------
+% Style registry (section 2.4). Later components inherit cp/base.
+% ---------------------------------------------------------------------------
+\tcbset{cp/base/.style={enhanced, breakable, boxrule=0pt, frame hidden, sharp corners, left=0pt, right=0pt, parbox=false}}
+
+\endinput

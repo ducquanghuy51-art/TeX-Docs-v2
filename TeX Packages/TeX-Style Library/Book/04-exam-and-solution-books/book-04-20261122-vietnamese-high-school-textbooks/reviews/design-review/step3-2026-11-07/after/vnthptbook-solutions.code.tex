@@ -1,0 +1,392 @@
+% vnthptbook 3.1 — solutions
+\RequirePackage{multicol}
+
+\newcount\vnthpt@kn
+\newcount\vnthpt@kc
+\newcount\vnthpt@kcolsn
+\newcount\vnthpt@kpi
+\newlength{\vnthpt@kcw}
+\newlength{\vnthpt@kiw}
+\newlength{\vnthpt@kiwm}
+\newsavebox{\vnthpt@kbox}
+\newif\ifvnthpt@kon
+\newif\ifvnthpt@solstarted
+\newif\ifvnthpt@solmc
+\newif\ifvnthpt@solprevious
+\newcommand\vnthpt@solutionopenings{adaptive}
+% Only later screen solutions may share a page. Reserve a substantial opening;
+% print/recto and explicit page openings retain the original publication policy.
+\newcommand\vnthpt@nextsolutionpage{%
+ \ifvnthpt@solprevious
+  \ifdefstring{\vnthpt@solutionopenings}{adaptive}{%
+   \ifvnthpt@print\vnthptsolstart\else
+    \ifvnthpt@accessible\vnthptsolstart\else
+    \ifvnthpt@keyonly\vnthptsolstart\else
+    \ifvnthpt@recto\vnthptsolstart\else
+     \par\Needspace{\dimexpr.65\textheight+3\vnthpt@unit\relax}%
+     \addvspace{3\vnthpt@unit}%
+     \ifdim\pagetotal>0pt
+      \vnthpt@navexam{LỜI GIẢI}{\arabic{examcount}}%
+     \fi
+    \fi
+    \fi
+    \fi
+   \fi
+  }{\vnthptsolstart}%
+ \else\vnthptsolstart\fi
+ \vnthpt@solprevioustrue}
+\newcommand{\vnthptkeycols}{6}
+\newcommand{\vnthpttfcols}{2}
+\newcommand{\vnthptsaqcols}{3}
+\newcommand{\vnthptsolcols}{1}
+\newcommand\vnthpt@defaultsolcols{1}
+\newcommand\vnthpt@essaysolcols{1}
+\newcommand\vnthpt@targetsolcols{1}
+% Resolve design at a question boundary, before rendering its heading/hints.
+% Precedence: exam -> essay policy -> part -> question -> reading policy.
+\newcommand\vnthpt@selectsolutioncolumns[3]{%
+ \xdef\vnthpt@targetsolcols{\vnthptsolcols}%
+ \IfStrEq{\vnthptquestionmeta{#1}{#2}{#3}{type}}{essayq}{%
+  \ifdefstring{\vnthpt@essaysolcols}{inherit}{}{%
+   \xdef\vnthpt@targetsolcols{\vnthpt@essaysolcols}}}{}%
+ \ifcsdef{vnthpt@design@partcols@#1@#2}{%
+  \xdef\vnthpt@targetsolcols{\csuse{vnthpt@design@partcols@#1@#2}}}{}%
+ \ifcsdef{vnthpt@design@qcols@#1@#2@#3}{%
+  \xdef\vnthpt@targetsolcols{\csuse{vnthpt@design@qcols@#1@#2@#3}}}{}%
+ \ifvnthpt@accessible\gdef\vnthpt@targetsolcols{1}\fi}
+
+\newcommand{\vnthpt@ke}{0}
+\newcommand{\vnthpt@kp}{0}
+\newcommand{\vnthpt@kans}{}
+\newcommand{\vnthpt@lastspid}{}
+\newcommand{\vnthpt@lastsid}{}
+\newcommand{\vnthpt@setcw}[1]{%
+  \setlength{\vnthpt@kcw}{\dimexpr\linewidth/#1\relax}%
+  \setlength{\vnthpt@kiw}{\dimexpr\vnthpt@kcw-6pt-1.2pt\relax}%
+  \setlength{\vnthpt@kiwm}{\dimexpr\vnthpt@kcw-1.2pt\relax}%
+  \vnthpt@kcolsn=#1\relax}
+\newcommand{\vnthpt@cellbeg}{%
+  \ifnum\vnthpt@kc=0 \noindent\fi
+  \advance\vnthpt@kc by 1 }
+\newcommand{\vnthpt@cellend}{%
+  \ifnum\vnthpt@kc<\vnthpt@kcolsn\else
+    \vnthpt@kc=0 \par\nointerlineskip\vskip3pt
+  \fi}
+\newcommand{\vnthpt@bgcell}[1]{%
+  \sbox{\vnthpt@kbox}{#1}%
+  \ifdim\wd\vnthpt@kbox>\vnthpt@kiw
+    \sbox{\vnthpt@kbox}{\resizebox{\vnthpt@kiw}{!}{\usebox{\vnthpt@kbox}}}%
+  \fi
+  \begingroup
+    \setlength{\fboxsep}{3pt}%
+    \ifodd\vnthpt@kn \colorlet{vnthptkbg}{bglight}\else\colorlet{vnthptkbg}{subcolor!14}\fi
+    \colorbox{vnthptkbg}{\makebox[\vnthpt@kiw][c]{\usebox{\vnthpt@kbox}}}%
+  \endgroup
+  \kern1.2pt }
+\newcommand\vnthpt@keyhead[2]{\vnthpt@navexam{ĐÁP ÁN}{#1}%
+  \par\addvspace{8pt}\noindent
+  {\sffamily\bfseries\small\color{subcolor}%
+   \ifnum#2>0
+     \vnthptpartmeta{#1}{#2}{symbol}\ \ensuremath{\cdot}\ \vnthptpartmeta{#1}{#2}{name}%
+   \else
+     Đáp án%
+   \fi\par}%
+  \nobreak\vspace{3pt}}
+
+\newcommand{\vnthpt@mcqh}[1]{%
+  \advance\vnthpt@kn by 1 %
+  \vnthpt@cellbeg
+  \edef\vnthpt@kans{\vnthptgetkey{\vnthpt@ke}{\vnthpt@kp}{#1}}%
+  \vnthpt@mcqcell{#1}{\vnthpt@kans}%
+  \vnthpt@cellend}
+
+\newcommand{\vnthpt@tfbadge}[3]{%
+  \StrChar{#1}{#2}[\vnthpt@kch]%
+  \IfEqCase{\vnthpt@kch}{{D}{\vnthpt@kontrue}{T}{\vnthpt@kontrue}}%
+    [\vnthpt@konfalse]%
+  \begingroup
+    \setlength{\fboxsep}{2pt}%
+    \ifvnthpt@kon
+      \colorbox{maincolor}{\sffamily\bfseries\scriptsize\color{white}#3)~Đ}%
+    \else
+      \colorbox{black!10}{\sffamily\bfseries\scriptsize\color{black!55}#3)~S}%
+    \fi
+  \endgroup}
+
+\newcommand{\vnthpt@tfh}[1]{%
+  \advance\vnthpt@kn by 1 %
+  \vnthpt@cellbeg
+  \edef\vnthpt@kans{\vnthptgetkey{\vnthpt@ke}{\vnthpt@kp}{#1}}%
+  \vnthpt@bgcell{\vnthpt@tfcontent{#1}{\vnthpt@kans}}%
+  \vnthpt@cellend}
+
+\newcommand{\vnthpt@keygrid}[2]{%
+  \begingroup
+    \edef\vnthpt@ke{#1}\edef\vnthpt@kp{#2}%
+    % The responsive card renderer reserves space for the complete small group.
+    \IfEqCase{\vnthptpartmeta{#1}{#2}{type}}{%
+      {mcq}{\vnthpt@gridmcq}%
+      {tfq}{\vnthpt@gridtf}%
+      {saq}{\vnthpt@gridsaq}%
+    }[]%
+  \endgroup}
+\newcommand{\vnthptprintkeys}[1]{%
+  \begingroup
+    \vnthpt@kpi=0 %
+    \@whilenum\vnthpt@kpi<\numexpr\vnthptexammeta{#1}{nparts}+1\relax\do{%
+      \edef\vnthpt@kp{\the\vnthpt@kpi}%
+      \ifnum\vnthptnkeys{#1}{\vnthpt@kp}>0 \vnthpt@keygrid{#1}{\vnthpt@kp}\fi
+      \advance\vnthpt@kpi by 1 }%
+  \endgroup}
+\newcommand{\vnthpt@getmeta}[3]{%
+  \expandafter\let\expandafter#1\csname vnthpt@em@#2@#3\endcsname}
+\newcommand{\vnthpt@solword}{\ifvnthpt@keyonly Bảng đáp án\else Đáp án \& Lời giải\fi}
+\newcommand{\vnthpt@solribbon}[1]{%
+  \ifvnthpt@keyonly BẢNG ĐÁP ÁN\else ĐÁP ÁN \& LỜI GIẢI\fi\ \ensuremath{\cdot}\ ĐỀ \two@digits{#1}}
+
+% 2.6: wider gutters, one-pass short-solution handling and full-width equations.
+\newlength\vnthpt@colgap
+\setlength\vnthpt@colgap{2.2em}
+\newcommand\vnthpt@shortlines{8}
+
+\newbox\vnthpt@solutionbox
+\newbox\vnthpt@widebox
+\newcommand\vnthpt@pendingsolhead{}
+\newcommand\vnthpt@flushsolhead{%
+ \vnthpt@pendingsolhead\global\let\vnthpt@pendingsolhead\@empty}
+\long\def\vnthpt@renderrecord#1#2\@nil{%
+ \ifx#1\vnthptsolutiontext #1#2\else
+  \vnthpt@flushsolhead #1#2\fi}
+\long\def\vnthptsolutiontext#1#2{%
+ \ifvnthpt@solmc
+  \ifstrequal{#1}{flow}{\vnthpt@flushsolhead #2}{%
+   \setbox\vnthpt@solutionbox=\vbox{%
+    \hsize=\linewidth\parindent=0pt\relax
+    \vnthpt@flushsolhead #2\par}%
+   % Even an explicitly short solution must fit a usable page/column.
+   % Unbox oversized content rather than creating an unbreakable overflow.
+   \ifdim\dimexpr\ht\vnthpt@solutionbox+\dp\vnthpt@solutionbox\relax>.8\textheight
+    \unvbox\vnthpt@solutionbox
+   \else\ifstrequal{#1}{short}{\box\vnthpt@solutionbox}{%
+    \ifdim\dimexpr\ht\vnthpt@solutionbox+\dp\vnthpt@solutionbox\relax<\vnthpt@shortlines\baselineskip
+     \box\vnthpt@solutionbox
+    \else\unvbox\vnthpt@solutionbox\fi}%
+   \fi
+  }%
+ \else\vnthpt@flushsolhead #2\fi}
+% A command (not an environment): it can safely close and reopen multicols.
+\long\def\wideformula#1{%
+ \par
+ \ifvnthpt@solmc
+  \global\let\vnthpt@wide@label\@currentlabel
+  \global\let\vnthpt@wide@href\@currentHref
+  \global\vnthpt@solmcfalse\vnthpt@endmc
+  \setbox\vnthpt@widebox=\hbox{$\displaystyle #1$}%
+  % Include both display gaps and the actual minimum for resumed columns.
+  \Needspace{\dimexpr\ht\vnthpt@widebox+\dp\vnthpt@widebox+4\vnthpt@unit+\abovedisplayskip+\belowdisplayskip+4\baselineskip\relax}%
+  \par\addvspace{2\vnthpt@unit}%
+  \[\box\vnthpt@widebox\]
+  \par\addvspace{2\vnthpt@unit}%
+  \global\vnthpt@solmctrue\vnthpt@beginmc[2]%
+  \let\@currentlabel\vnthpt@wide@label\let\@currentHref\vnthpt@wide@href
+ \else\[#1\]\fi}
+
+\newcommand{\vnthpt@beginmc}[1][\vnthpt@shortlines]{\setlength\columnsep{\vnthpt@colgap}\setlength\premulticols{\dimexpr#1\baselineskip+2\baselineskip\relax}\begin{multicols}{2}\raggedcolumns}
+\newcommand{\vnthpt@endmc}{\end{multicols}}
+\newcommand\vnthpt@solsubhead{\vnthpt@navexam{LỜI GIẢI}{\arabic{examcount}}
+\phantomsection\label{exam:detail:\arabic{examcount}}\vnthpt@navtarget{vnthpt.nav.detail.\arabic{examcount}}
+\pdfbookmark[1]{Lời giải}{vnthpt.detail.\arabic{examcount}}%
+  % Reserve the heading, part bar, question label and opening lines together.
+  \Needspace{12\baselineskip}%
+  \par\addvspace{3\vnthpt@unit}\noindent
+  {\vnthpt@fontsection\color{maincolor}HƯỚNG DẪN \& LỜI GIẢI CHI TIẾT\par}%
+  \nobreak\vspace{2pt}{\color{accentcolor}\hrule height 1.2pt}%
+  \nobreak\addvspace{4pt}}
+\newcommand{\vnthpt@dostart}{%
+  \global\vnthpt@solstartedtrue
+  \vnthpt@solsubhead
+  \ifnum\vnthptsolcols>1 \global\vnthpt@solmctrue\expandafter\vnthpt@beginmc\fi}
+\newcommand{\vnthpt@ensurestarted}{%
+  \ifvnthpt@solstarted\expandafter\@gobble\else\expandafter\@firstofone\fi
+  {\vnthpt@dostart}}
+\newcommand{\vnthpt@solanswer}[3]{%
+  \ifcsdef{vnthpt@key@#1@#2@#3}{%
+    \edef\vnthpt@kans{\vnthptgetkey{#1}{#2}{#3}}%
+    \IfEqCase{\vnthptpartmeta{#1}{#2}{type}}{%
+      {mcq}{\ \ensuremath{\cdot}\ Đáp án: \textbf{\vnthpt@kans}}%
+      {tfq}{\ \ensuremath{\cdot}\ Đáp án: \vnthptformattf{\vnthpt@kans}}%
+      {saq}{\ \ensuremath{\cdot}\ Đáp số: \textbf{\vnthpt@kans}}%
+    }[]}{}}
+
+\newcommand{\vnthpt@sol@exambegin}[1]{%
+  \edef\vnthptsolcols{\vnthpt@defaultsolcols}%
+  \ifcsdef{vnthpt@design@solcols@#1}{\edef\vnthptsolcols{\csuse{vnthpt@design@solcols@#1}}}{}%
+  \ifvnthpt@accessible\def\vnthptsolcols{1}\fi
+  \vnthpt@semanticparagraphs
+  \setlength\parskip{2pt plus .5pt minus .5pt}%
+  \vnthpt@nextsolutionpage
+  \setcounter{examcount}{#1}\setcounter{partinexam}{0}\setcounter{question}{0}%
+  \global\vnthpt@solstartedfalse\global\vnthpt@solmcfalse
+  \gdef\vnthpt@lastspid{}\gdef\vnthpt@lastsid{}%
+  \vnthpt@solbanner{#1}%
+  \vnthpt@readablekeys{#1}}
+\newcommand{\vnthpt@sol@part}[2]{\setcounter{partinexam}{#2}}
+
+\newcommand{\vnthpt@sol@examend}[1]{%
+  \par
+  \ifvnthpt@solmc\global\vnthpt@solmcfalse\expandafter\vnthpt@endmc\fi
+  \par}
+\newcommand{\printallsolutions}{%
+  \begingroup
+    \edef\vnthpt@defaultsolcols{\vnthptsolcols}%
+    \vnthpt@solpreviousfalse
+    \edef\vnthpt@savedexam{\the\value{examcount}}%
+    \renewcommand{\vnthpt@anchorprefix}{S}%
+    \let\vnthptsolexambegin\vnthpt@sol@exambegin
+    \let\vnthptsolexamend\vnthpt@sol@examend
+    \let\vnthptsolpart\vnthpt@sol@part
+    \let\vnthptsolentry\vnthpt@sol@entry
+    \vnthptinputsolutions
+    \setcounter{examcount}{\vnthpt@savedexam}%
+  \endgroup
+  \vnthptclearexam}
+\def\R{\ensuremath{\mathbb{R}}}
+\def\Z{\ensuremath{\mathbb{Z}}}
+\def\N{\ensuremath{\mathbb{N}}}
+\def\Q{\ensuremath{\mathbb{Q}}}
+\def\C{\ensuremath{\mathbb{C}}}
+\ifvnthpt@legacyvec\renewcommand{\vec}[1]{\overrightarrow{#1}}\fi
+\newcommand{\heva}[1]{\ensuremath{\left\{\begin{array}{@{}l@{}}#1\end{array}\right.}}
+\newcommand{\hebpt}[1]{\heva{#1}}
+\newcommand{\hoac}[1]{\ensuremath{\left[\begin{array}{@{}l@{}}#1\end{array}\right.}}
+\providecommand{\Oxy}{\ensuremath{Oxy}}
+\providecommand{\Oxyz}{\ensuremath{Oxyz}}
+% =============================================================
+
+
+\newcommand\vnthpt@pro@back[4]{\hyperlink{question.P.#1.#2.#3}{#4}}
+\newcommand\vnthpt@qlabel{{\vnthpt@fontlabel\color{maincolor}%
+  \ifdefstring{\vnthpt@anchorprefix}{P}{\vnthpt@pro@dest{\arabic{examcount}}{\arabic{partinexam}}{\arabic{question}}{Câu~\thequestion.}}{Câu~\thequestion.}}%
+  \ifdefempty{\vnthpt@q@diem}{}{\ {\sffamily\bfseries\small\color{subcolor}[\vnthpt@q@diem\ điểm]}}%
+  \ifvnthpt@teacher\vnthpt@teachertags\fi}
+
+\newcommand\vnthpt@mcqcell[2]{\begingroup
+  \setlength\fboxsep{0pt}\ifodd\vnthpt@kn\colorlet{vnthptktop}{maincolor}\colorlet{vnthptkbg}{bglight}\else\colorlet{vnthptktop}{subcolor}\colorlet{vnthptkbg}{subcolor!14}\fi
+  \vtop{\offinterlineskip\hbox{\colorbox{vnthptktop}{\makebox[\vnthpt@kiwm][c]{\rule[-.14cm]{0pt}{.46cm}\vnthpt@fontmeta\bfseries\color{white}\vnthpt@pro@keylink{#1}{\textcolor{white}{Câu~#1}}}}}%
+  \hbox{\colorbox{vnthptkbg}{\makebox[\vnthpt@kiwm][c]{\rule[-.2cm]{0pt}{.68cm}\vnthpt@fontlabel\color{maincolor}#2}}}}\endgroup\kern1.2pt}
+\newcommand\vnthpt@tfcontent[2]{{\sffamily\bfseries\small\color{maincolor}\vnthpt@pro@keylink{#1}{Câu~#1:}}\hspace{.5em}\vnthpt@tfbadge{#2}{1}{a}\,\vnthpt@tfbadge{#2}{2}{b}\,\vnthpt@tfbadge{#2}{3}{c}\,\vnthpt@tfbadge{#2}{4}{d}}
+\newcommand\vnthpt@saqh[1]{\advance\vnthpt@kn by 1 \vnthpt@cellbeg\edef\vnthpt@kans{\vnthptgetkey{\vnthpt@ke}{\vnthpt@kp}{#1}}\vnthpt@bgcell{{\sffamily\bfseries\small\color{maincolor}\vnthpt@pro@keylink{#1}{Câu~#1:}}\hspace{.5em}\drawsaqbox{\vnthpt@kans}}\vnthpt@cellend}
+\newcommand\vnthpt@solhead[3]{\par\addvspace{\vnthpt@solspace}\Needspace{4\baselineskip}\noindent\refstepcounter{question}%
+ {\vnthpt@fontlabel\color{maincolor}\vnthpt@pro@back{#1}{#2}{#3}{Câu~#3.}}{\sffamily\small\color{black!80}\vnthpt@solanswer{#1}{#2}{#3}}\par\nobreak\addvspace{2pt}\vnthpt@destwrite{question.S.#1.#2.#3}}
+\ExplSyntaxOn
+\cs_generate_variant:Nn \regex_match:nnTF {nV}
+\cs_new:Npn \vnthptKeyRows #1#2 {\int_div_truncate:nn {#1+#2-1}{#2}}
+\cs_new_protected:Npn \vnthptKeyText #1
+ {
+  \tl_set:No \l_tmpa_tl {#1}
+  \regex_match:nVTF {\A[0-9.,/\-+]+\Z} \l_tmpa_tl
+   {\tl_map_inline:Nn \l_tmpa_tl {##1\allowbreak}}
+   {#1}
+ }
+\ExplSyntaxOff
+% 2.7: consistent answer cards; no scaling of answer contents.
+\newlength\vnthpt@keygap
+\setlength\vnthpt@keygap{.7\vnthpt@unit}
+\newlength\vnthpt@keyminwidth
+\newlength\vnthpt@keymaxwidth
+\newcommand\vnthpt@keygroup{}
+\newcommand\vnthpt@keycontent[2]{%
+ \IfStrEq{#1}{tfq}{\vnthptformattf{#2}}{\vnthptKeyText{#2}}}
+\newcommand\vnthpt@keycard[1]{%
+ \edef\vnthpt@kans{\vnthptgetkey{\vnthpt@ke}{\vnthpt@kp}{#1}}%
+ \begin{minipage}[t]{\vnthpt@kcw}\vspace{0pt}\vnthpt@navtarget{vnthpt.key.\vnthpt@ke.\vnthpt@kp.#1}%
+  \begin{tcolorbox}[enhanced,colback=bglight!55!white,colframe=\vnthpt@keyoutline,
+   boxrule=\vnthpt@hairline,arc=1pt,boxsep=0pt,left=1.5\vnthpt@unit,right=1.5\vnthpt@unit,
+   top=.75\vnthpt@unit,bottom=.75\vnthpt@unit,before skip=0pt,after skip=0pt,
+   equal height group=\vnthpt@keygroup,minimum for current equal height group=1.15cm,
+   valign=top]
+   {\vnthpt@fontmeta\color{subcolor}\vnthpt@pro@keylink{#1}{Câu~#1}\par}%
+   \nobreak\vspace{1pt}%
+   {\vnthpt@fontlabel\color{maincolor}\raggedright
+    \vnthpt@keycontent{\vnthpt@keytype}{\vnthpt@kans}\par}%
+  \end{tcolorbox}%
+ \end{minipage}}
+\newcommand\vnthpt@keyitem[1]{%
+ \ifnum\vnthpt@kc>0\hspace{\vnthpt@keygap}\fi
+ \vnthpt@keycard{#1}%
+ \advance\vnthpt@kc by1\relax
+ \ifnum\vnthpt@kc=\vnthpt@kcolsn
+  \vnthpt@kc=0\par\vspace{\vnthpt@unit}\noindent
+ \fi}
+\newcommand\vnthpt@measurekey[1]{%
+ \edef\vnthpt@kans{\vnthptgetkey{\vnthpt@ke}{\vnthpt@kp}{#1}}%
+ \sbox\vnthpt@kbox{\vnthpt@fontlabel\vnthpt@keycontent{\vnthpt@keytype}{\vnthpt@kans}}%
+ \ifdim\wd\vnthpt@kbox>\vnthpt@keymaxwidth\vnthpt@keymaxwidth=\wd\vnthpt@kbox\fi}
+\newcommand\vnthpt@keycards[1]{\begingroup
+ \edef\vnthpt@keytype{#1}%
+ \IfStrEq{#1}{mcq}{\vnthpt@kcolsn=\vnthptkeycols\relax\vnthpt@keyminwidth=1.8cm}%
+  {\IfStrEq{#1}{tfq}{\vnthpt@kcolsn=\vnthpttfcols\relax\vnthpt@keyminwidth=6cm}%
+   {\vnthpt@kcolsn=\vnthptsaqcols\relax\vnthpt@keyminwidth=3.5cm}}%
+ \vnthpt@keymaxwidth=0pt\relax
+ \vnthptforeachkey{\vnthpt@ke}{\vnthpt@kp}{\vnthpt@measurekey}%
+ \advance\vnthpt@keymaxwidth by 3\vnthpt@unit
+ \ifdim\vnthpt@keymaxwidth>\vnthpt@keyminwidth\vnthpt@keyminwidth=\vnthpt@keymaxwidth\fi
+ \ifnum\vnthpt@kcolsn<1\vnthpt@kcolsn=1\fi
+ \setlength\vnthpt@kcw{\dimexpr(\linewidth+\vnthpt@keygap)/\vnthpt@kcolsn-\vnthpt@keygap\relax}%
+ \@whiledim\vnthpt@kcw<\vnthpt@keyminwidth\do{%
+  \ifnum\vnthpt@kcolsn>1
+   \advance\vnthpt@kcolsn by-1\relax
+   \setlength\vnthpt@kcw{\dimexpr(\linewidth+\vnthpt@keygap)/\vnthpt@kcolsn-\vnthpt@keygap\relax}%
+  \else\vnthpt@keyminwidth=0pt\fi}%
+ \edef\vnthpt@keygroup{vnkey.\vnthpt@ke.\vnthpt@kp.\the\vnthpt@kcolsn}%
+ \@tempcnta=\vnthptKeyRows{\vnthptnkeys{\vnthpt@ke}{\vnthpt@kp}}{\the\vnthpt@kcolsn}\relax
+ \@tempdima=1.15cm\relax
+ \ifcsdef{tcb@ehg@height@\vnthpt@keygroup}{\@tempdima=\csuse{tcb@ehg@height@\vnthpt@keygroup}\relax}{}%
+ \@tempdimb=\dimexpr\@tempcnta\@tempdima+\@tempcnta\vnthpt@unit+3\baselineskip\relax
+ \ifnum\@tempcnta<5\relax
+  \ifdim\@tempdimb<.7\textheight\Needspace{\@tempdimb}\fi
+ \fi
+ \vnthpt@keyhead{\vnthpt@ke}{\vnthpt@kp}%
+ \vnthpt@kc=0\relax\par\noindent
+ \vnthptforeachkey{\vnthpt@ke}{\vnthpt@kp}{\vnthpt@keyitem}%
+ \par\endgroup}
+\newcommand\vnthpt@gridmcq{\vnthpt@keycards{mcq}}
+\newcommand\vnthpt@gridtf{\vnthpt@keycards{tfq}}
+\newcommand\vnthpt@gridsaq{\vnthpt@keycards{saq}}
+
+% Preserve solution identities while allowing continuous column flow.
+\newcommand\vnthpt@sol@entry[4]{\ifvnthpt@keyonly\else
+ \ifvnthpt@solstarted\else\global\vnthpt@solstartedtrue\vnthpt@solsubhead\fi
+ \setcounter{examcount}{#1}\setcounter{partinexam}{#2}%
+ \vnthpt@selectsolutioncolumns{#1}{#2}{#3}%
+ \ifnum\vnthpt@targetsolcols=1\relax
+  \ifvnthpt@solmc\par\vnthpt@endmc\global\vnthpt@solmcfalse\fi
+ \fi
+ \edef\vnthpt@spid{#1.#2}%
+ \ifx\vnthpt@spid\vnthpt@lastspid\else
+  \global\let\vnthpt@lastspid\vnthpt@spid
+  \ifvnthpt@flowsections\else
+   \ifvnthpt@solmc\par\vnthpt@endmc\global\vnthpt@solmcfalse\fi
+  \fi
+  \ifnum\vnthpt@targetsolcols=2\relax
+   \ifvnthpt@flowsections
+    \ifvnthpt@solmc\else\global\vnthpt@solmctrue\vnthpt@beginmc\fi
+   \else
+    \Needspace{\dimexpr\vnthpt@shortlines\baselineskip+6\baselineskip\relax}%
+   \fi
+  \fi
+  \ifnum#2>0\relax
+   \vnthpt@partbar{\vnthptpartmeta{#1}{#2}{symbol}}{\vnthptpartmeta{#1}{#2}{name}}{}%
+  \fi
+ \fi
+ \ifnum\vnthpt@targetsolcols=2\relax
+  \ifvnthpt@solmc\else\global\vnthpt@solmctrue\vnthpt@beginmc\fi
+ \fi
+ \edef\vnthpt@sid{#1.#2.#3}%
+ \ifx\vnthpt@sid\vnthpt@lastsid\else
+  \global\let\vnthpt@lastsid\vnthpt@sid
+  \setcounter{question}{\numexpr#3-1\relax}%
+  \gdef\vnthpt@pendingsolhead{\vnthpt@solhead{#1}{#2}{#3}}%
+ \fi
+ \par\vnthpt@renderrecord#4\relax\@nil\par\fi}
+% =============================================================

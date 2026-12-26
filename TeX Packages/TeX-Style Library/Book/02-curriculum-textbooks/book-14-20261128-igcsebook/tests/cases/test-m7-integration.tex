@@ -1,0 +1,109 @@
+%% test-m7-integration.tex -- M7 stress test 1 (blueprint III-M7, 5): a whole small book that
+%% uses every module together: front matter, three topics with their opening spreads, six
+%% chapters, investigations and the index. All text is made up; all pictures are ours.
+\documentclass{igcsebook}
+\newcount\fillc
+\newcommand\filltext[2]{\fillc=0 \loop \advance\fillc1
+  \par #1-\the\fillc\ a made up paragraph about numbers and shapes, long enough to run on to a
+  second line of the body column so that pages fill in the ordinary way.\par
+  \ifnum\fillc<#2\repeat}
+%% one chapter: every component once
+\newcommand\wholechapter[3][]{%
+  \chapter[#1]{#2}
+  \section{#3 first heading}
+  #3 text with a \keyterm{term}\idx{#3 term} and a fraction \bookfrac{3}{4} in the line,
+  a set $x \in \Nset$ and a recurring decimal $0.\recur{3}$.
+  \begin{itemize}\item #3 first point\idx{points!of #3}\item #3 second point\end{itemize}
+  \filltext{#3a}{16}
+  \begin{extended}
+    #3 text for the Extended part only.\idx{extended work!in #3}
+    \filltext{#3b}{8}
+  \end{extended}
+  \marginfig{assets/figure.png}
+  #3 the diagram to the left shows a made up shape, with a note\calloutanchor{#3pin} here.
+  \callout[to=#3pin]{a short note}
+  \filltext{#3c}{14}
+  \begin{exercise}
+    \question Evaluate each of these.
+    \begin{parts}{3}
+      \task $2+3$ \task $4+5$ \task $6+7$ \task \bookfrac{1}{2} \task $8-1$ \task $9-2$
+    \end{parts}
+    \question Write down the answer to a question that is long enough to turn onto a second
+    line of the column.
+    \question Look at the drawings.
+    \begin{questionfigure}
+      \figitem[width=80bp,height=60bp]{assets/figure.png}{first}
+      \figitem[width=80bp,height=60bp]{assets/figure.png}{second}
+    \end{questionfigure}
+    \question One \question Two \question Three \question Four \question Five
+    \question Six \question Seven \question Eight \question Nine \question Ten
+    \question Eleven \question Twelve \question Thirteen \question Fourteen
+    \question Fifteen \question Sixteen \question Seventeen \question Eighteen
+  \end{exercise}
+  \section{#3 second heading}
+  \begin{workedexample}[plural]
+    \example #3 the first example, worked out in a few words.\par
+    $3 + 4 = 7$
+    \example #3 the second example.\par
+    $7 - 4 = 3$
+  \end{workedexample}
+  \filltext{#3d}{16}
+  \begin{dottedtable}[xy]
+    $x$ & 1 & 2 & 3 & 4 \\ $y$ & 2 & 4 & 6 & 8
+  \end{dottedtable}
+  \begin{factorladder} & 36 \\ 2 & 18 \\ 2 & 9 \\ 3 & 3 \\ 3 & 1 \end{factorladder}
+  \filltext{#3e}{18}
+  \begin{assessment}
+    \question A made up question for the end of the chapter.
+    \begin{parts}{2} \task one \task two \task three \task four \end{parts}
+    \question Another made up question.
+  \end{assessment}
+}
+\newcommand\opening[4]{%
+  \begin{topicopener}[photo=assets/photo-spread.png]{#1}
+    \panelchapter{#2}\panelchapter{#3}
+    \begin{syllabus}
+      \sylentry{#2}{A made up aim of the first chapter of this topic.}
+      \sylcolumnbreak
+      \sylentry{#3}{A made up aim of the second chapter of this topic.}
+    \end{syllabus}
+    \begin{historycard}{A made up story}
+      \portrait{assets/portrait.png}{a made up portrait\\(1000--1050)}
+      #4 a made up paragraph of the story, long enough to need two or even three lines
+      beside the picture, and then a little more of it.
+    \end{historycard}
+  \end{topicopener}}
+
+\begin{document}
+\frontmatter
+\tableofcontents
+\tocfront{Introduction}{v}
+\tocfront{How to use this book}{v}
+\mainmatter
+
+\opening{Counting}{E1.1}{E1.2}{sa}
+\wholechapter{Numbers and the way we name them}{aa}
+\wholechapter[coverage=extended]{A chapter for the Extended course}{bb}
+\investigation
+cc-1 a made up investigation.
+\begin{invquestions}\item first \item second \end{invquestions}
+\filltext{cc}{10}
+
+\opening{Shapes}{E2.1}{E2.2}{sb}
+\wholechapter{Lines and angles}{dd}
+\wholechapter{Solids}{ee}
+\investigation
+ff-1 a second made up investigation.
+\filltext{ff}{14}
+
+\opening{Data}{E3.1}{E3.2}{sc}
+\wholechapter{Averages}{gg}
+\wholechapter{Một tiêu đề chương rất dài bằng tiếng Việt có dấu}{hh}
+\investigation
+ii-1 a third made up investigation.
+\filltext{ii}{6}
+
+\backmatter
+\tocback{Index}{}
+\printbookindex
+\end{document}

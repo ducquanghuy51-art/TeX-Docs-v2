@@ -1,0 +1,43 @@
+% Figure 1.14 — constructing the vector difference A - B (full text width, 174 mm).
+% Left (48%): method 1 — the picture of A - B = A + (-B), then head to tail.
+% Right (52%): method 2 — tail-to-tail triangle. Three lines of explanation each.
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \useasboundingbox (0,0) rectangle (174,62);
+  \node[labelsans, anchor=north west] at (0,62) {\PTSetSizeTikz\textbf{1.14} To construct the vector difference $\vec A-\vec B$};
+  \draw[line width=0.5pt, draw=PTRuleLight] (83.5,2) -- (83.5,54);
+
+  % ---------- left: method 1 ----------
+  \node[labelsans, anchor=north west] at (2,56) {\PTSetSizeTikz Method 1: $\vec A-\vec B=\vec A+(-\vec B)$};
+  % row 1: [A] - [B] = [A] + [-B]  (half scale)
+  \draw[vbase] (4,43) -- (22,43);
+  \node[labelsans] at (25.5,43) {\PTSetSizeTikz $-$};
+  \draw[vbase] (29,43) -- (38,43);
+  \node[labelsans] at (42,43) {\PTSetSizeTikz $=$};
+  \draw[vbase] (46,43) -- (64,43);
+  \node[labelsans] at (67.5,43) {\PTSetSizeTikz $+$};
+  \draw[vaux] (80,43) -- (71,43);
+  \node[labelsans, anchor=south] at (13,44.2) {\PTSetSizeTikz $\vec A$};
+  \node[labelsans, anchor=south] at (33.5,44.2) {\PTSetSizeTikz $\vec B$};
+  \node[labelsans, anchor=south] at (55,44.2) {\PTSetSizeTikz $\vec A$};
+  \node[labelsans, anchor=south] at (75.5,44.2) {\PTSetSizeTikz $-\vec B$};
+  % row 2: head to tail, -B on its own line
+  \draw[vbase] (4,31) -- (40,31);                 % A
+  \node[labelsans, anchor=south] at (22,32) {\PTSetSizeTikz $\vec A$};
+  \draw[refdash] (40,31) -- (40,26.5);
+  \draw[vaux] (40,26.5) -- (22,26.5);             % -B from the tip of A
+  \node[labelsans, anchor=west] at (42,26.5) {\PTSetSizeTikz $-\vec B$};
+  \draw[refdash] (22,26.5) -- (22,19.5);
+  \draw[vres] (4,19.5) -- (22,19.5);              % A - B
+  \node[labelsans, anchor=west] at (24,19.5) {\PTSetSizeTikz $\vec A-\vec B$};
+  \node[labelsans, anchor=north west, align=left] at (2,14) {\PTSetSizeTikz Reverse $\vec B$ to get $-\vec B$.\\Put its tail at the tip of $\vec A$.\\The red vector is $\vec A-\vec B$.};
+
+  % ---------- right: method 2 ----------
+  \node[labelsans, anchor=north west] at (88,56) {\PTSetSizeTikz Method 2: common origin};
+  \draw[vbase] (100,28) -- (146,47);              % A
+  \draw[vbase] (100,28) -- (158,18);              % B
+  \node[labelsans, anchor=south east] at (122,37.6) {\PTSetSizeTikz $\vec A$};
+  \node[labelsans, anchor=north] at (127,22) {\PTSetSizeTikz $\vec B$};
+  \draw[vres] (158,18) -- (146,47);               % A - B: tip of B to tip of A
+  \node[labelsans, anchor=west] at (154.5,34) {\PTSetSizeTikz $\vec A-\vec B$};
+  \node[labelsans, anchor=north west, align=left] at (88,14) {\PTSetSizeTikz Draw $\vec A$ and $\vec B$ from one point.\\$\vec A-\vec B$ starts at the tip of $\vec B$\\and ends at the tip of $\vec A$.};
+\end{tikzpicture}%

@@ -1,0 +1,26 @@
+% Hành vi chỉ mục (CMP-37, CMP-02B), nội dung tự viết.
+% Kiểm tự động bằng tests/scripts/verify_index.py. Trang 1 lẻ (cột đầu 84), trang 2 chẵn (101).
+\documentclass{mcs}
+\begin{document}
+\mcsTheme{back}
+\setcounter{page}{9}\pagestyle{mcs-index}
+\mcsHero[filled]{HHHH}
+\mcsIndexPage[top=207,bottom=607]
+  {\mcsentry{HHH}                                         % 207
+   \mcsentry[1]{HHH}                                      % +16
+   \mcsentry[2]{HHH}                                      % +32
+   \mcsentry[1]{HHH HHH HHH HHH HHH HHH HHH HHH}          % tự xuống dòng: dòng nối +49
+   \mcsindexgap
+   \mcsentry{HHH}\mcsentry{HHH}
+   \mcsindexgap
+   \mcsentry{HHH}}                                        % phải nằm đúng 607
+  {\mcsentry{HHH}\mcsindexgap\mcsentry{HHH}}              % một khoảng ngăn: dòng cuối ở 607
+  {\mcsentry{HHH}\mcsentry{HHH}}                          % không khoảng ngăn: giữ nhịp thường
+  {\mcsindexragged\mcsentry{HHH}\mcsindexgap\mcsseealso{HHH}}   % không bằng đáy
+\clearpage
+\mcsIndexPage
+  {\mcsentry{HHH}\mcsentry{HHH\\HHH}\mcsindexgap\mcsentry{HHH}}
+  {\mcsentry{HHH}}
+  {\mcsentry{HHH}}
+  {\mcsentry{HHH}}
+\end{document}

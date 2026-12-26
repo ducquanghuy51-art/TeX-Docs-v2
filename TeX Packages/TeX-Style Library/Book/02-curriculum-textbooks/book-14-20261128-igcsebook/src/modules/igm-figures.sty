@@ -1,0 +1,286 @@
+%% igm-figures.sty -- images with a safe placeholder, margin figures, figures in questions
+%% (CMP-27, CMP-28, COL-17). Graphs and drawings are image files.
+%% No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-figures}{2026-11-28}{0.1-m5}{Figures}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-fonts}
+\RequirePackage{igm-draw}
+\RequirePackage{igm-text}
+\RequirePackage{igm-exercise}
+\RequirePackage{graphicx}
+
+\msg_new:nnn { igm-figures } { missing }
+  { Image~'#1'~was~not~found:~a~placeholder~of~the~same~size~is~set~instead. }
+\msg_new:nnn { igm-figures } { no-item }
+  { No~\token_to_str:N \figitem \ found~in~'questionfigure'. }
+
+%% ================================================================ draft and missing files
+\bool_new:N \l__igm_fig_stub_bool
+\prg_new_protected_conditional:Npnn \__igm_if_stub:n #1 { TF }
+  {
+    \bool_set_false:N \l__igm_fig_stub_bool
+    \file_if_exist:nF {#1}
+      { \bool_set_true:N \l__igm_fig_stub_bool
+        \msg_warning:nnn { igm-figures } { missing } {#1} }
+    \cs_if_exist:NT \IgmOption
+      { \str_if_eq:eeT { \IgmOption { draft } } { true } { \bool_set_true:N \l__igm_fig_stub_bool } }
+    \bool_if:NTF \l__igm_fig_stub_bool { \prg_return_true: } { \prg_return_false: }
+  }
+
+%% a frame with its two diagonals, exactly #1 wide and #2 high, standing on the baseline
+\cs_new_protected:Npn \__igm_stub:nn #1#2
+  {
+    \hbox_to_wd:nn { \dim_eval:n {#1} }
+      {
+        \begin { pgfpicture }
+          \pgfsetstrokecolor { igmNeutral }
+          \pgfsetlinewidth { \IgmDim { fig/stub-line } }
+          \IgmShapePath { x0 = { \c_zero_dim } , y0 = { \c_zero_dim - ( #2 ) } , x1 = {#1} , y1 = { \c_zero_dim } }
+          \__igm_stub_diagonal:ee { \dim_eval:n {#1} } { \dim_eval:n {#2} }
+          \pgfusepath { stroke }
+        \end { pgfpicture }
+        \tex_hss:D
+      }
+  }
+\cs_new_protected:Npn \__igm_stub_diagonal:nn #1#2
+  {
+    \pgfpathmoveto { \pgfpointorigin } \pgfpathlineto { \pgfpoint {#1} {#2} }
+    \pgfpathmoveto { \pgfpoint { \c_zero_dim } {#2} } \pgfpathlineto { \pgfpoint {#1} { \c_zero_dim } }
+  }
+\cs_generate_variant:Nn \__igm_stub_diagonal:nn { ee }
+
+%% \IgmImage{file}{width}{height}: both sizes are always honoured, so that the layout is
+%% the same with the real file, in draft mode and when the file is missing.
+\box_new:N \l__igm_image_box
+\cs_new_protected:Npn \__igm_include:nnn #1#2#3
+  { \includegraphics [ width = #2 , height = #3 ] {#1} }
+\cs_generate_variant:Nn \__igm_include:nnn { nee }
+\NewDocumentCommand \IgmImage { m m m }
+  {
+    \__igm_if_stub:nTF {#1}
+      { \__igm_stub:nn {#2} {#3} }
+      { \__igm_include:nee {#1} { \dim_eval:n {#2} } { \dim_eval:n {#3} } }
+  }
+
+%% height of a figure: the key if given, else the file's own proportions, else the stub ratio
+\dim_new:N \l__igm_fig_w_dim
+\dim_new:N \l__igm_fig_h_dim
+\tl_new:N \l__igm_fig_h_tl
+\cs_new_protected:Npn \__igm_fig_height:n #1
+  {
+    \tl_if_empty:NTF \l__igm_fig_h_tl
+      {
+        \file_if_exist:nTF {#1}
+          {
+            \hbox_set:Nn \l__igm_image_box { \__igm_natural:ne {#1} { \dim_use:N \l__igm_fig_w_dim } }
+            \dim_set:Nn \l__igm_fig_h_dim { \box_ht:N \l__igm_image_box }
+          }
+          { \dim_set:Nn \l__igm_fig_h_dim
+              { \fp_to_dim:n { \IgmNum { fig/stub-ratio } * \dim_to_fp:n { \l__igm_fig_w_dim } } } }
+      }
+      { \dim_set:Nn \l__igm_fig_h_dim { \l__igm_fig_h_tl } }
+  }
+\cs_new_protected:Npn \__igm_natural:nn #1#2 { \includegraphics [ width = #2 ] {#1} }
+\cs_generate_variant:Nn \__igm_natural:nn { ne }
+
+\keys_define:nn { igm / figure }
+  {
+    width .tl_set:N = \l__igm_fig_wkey_tl ,
+    height .tl_set:N = \l__igm_fig_h_tl ,
+    x .tl_set:N = \l__igm_fig_x_tl ,
+    shift .tl_set:N = \l__igm_fig_shift_tl ,
+  }
+
+%% ================================================================ CMP-27 margin figures
+%% \marginfig[width=, height=, x=, shift=]{file}, written just before the paragraph or
+%% heading it belongs to (or at its very start). Its top is level with the capitals of that
+%% first line. x is measured from L (negative: outside the text frame); by default the right
+%% edge stands at the right of the margin column. Nothing floats and no text moves.
+\box_new:N \g__igm_marg_box
+\bool_new:N \g__igm_marg_pending_bool
+\NewDocumentCommand \marginfig { O{} m }
+  {
+    \group_begin:
+      \tl_clear:N \l__igm_fig_wkey_tl \tl_clear:N \l__igm_fig_h_tl
+      \tl_clear:N \l__igm_fig_x_tl \tl_clear:N \l__igm_fig_shift_tl
+      \keys_set:nn { igm / figure } {#1}
+      \dim_set:Nn \l__igm_fig_w_dim
+        { \tl_if_empty:NTF \l__igm_fig_wkey_tl { \IgmDim { col/margin-w } } { \l__igm_fig_wkey_tl } }
+      \__igm_fig_height:n {#2}
+      \hbox_gset:Nn \g__igm_marg_box
+        {
+          %% from L: the key, or right-aligned in the margin column
+          \skip_horizontal:n
+            { \tl_if_empty:NTF \l__igm_fig_x_tl
+                { \IgmDim { col/margin-w } - \l__igm_fig_w_dim } { \l__igm_fig_x_tl } }
+          \box_move_down:nn
+            { \l__igm_fig_h_dim - \IgmDim { fig/marg-rise }
+              + \tl_if_empty:NTF \l__igm_fig_shift_tl { \c_zero_dim } { \l__igm_fig_shift_tl } }
+            { \hbox:n { \IgmImage {#2} { \l__igm_fig_w_dim } { \l__igm_fig_h_dim } } }
+        }
+      \box_gset_wd:Nn \g__igm_marg_box { \c_zero_dim }
+      \box_gset_ht:Nn \g__igm_marg_box { \c_zero_dim }
+      \box_gset_dp:Nn \g__igm_marg_box { \c_zero_dim }
+    \group_end:
+    \bool_gset_true:N \g__igm_marg_pending_bool
+    \mode_if_horizontal:T { \__igm_marg_place: }
+  }
+%% at the start of a line: step back to L. A heading is set in its own box of the body
+%% column's width, which is moved right as a whole.
+\cs_new_protected:Npn \__igm_marg_place:
+  {
+    \bool_if:NT \g__igm_marg_pending_bool
+      {
+        \bool_gset_false:N \g__igm_marg_pending_bool
+        \hbox_overlap_right:n
+          {
+            \skip_horizontal:n
+              { - \leftskip - \parindent
+                - \bool_lazy_and:nnTF
+                    { \dim_compare_p:n { \hsize = \IgmDim { col/body-w } } }
+                    { \dim_compare_p:n { \leftskip = \c_zero_dim } }
+                    { \IgmDim { col/body-x } } { \c_zero_dim } }
+            \box_use_drop:N \g__igm_marg_box
+          }
+      }
+  }
+\AddToHook { para/begin } { \__igm_marg_place: }
+
+%% ================================================================ CMP-28 figures in a question
+%% \begin{questionfigure}[columns=2, labels=true]
+%%   \figitem[width=, height=]{file}{caption} ...
+%% \end{questionfigure}
+%% Cells fill the parts grid along the rows: letter at the top left, figure beside it,
+%% caption below the figure. Letters continue the numbering of 'parts'.
+\int_new:N \l__igm_qf_columns_int
+\bool_new:N \l__igm_qf_labels_bool
+\keys_define:nn { igm / questionfigure }
+  {
+    columns .int_set:N = \l__igm_qf_columns_int ,
+    columns .initial:n = 2 ,
+    labels .bool_set:N = \l__igm_qf_labels_bool ,
+    labels .initial:n = true ,
+  }
+\seq_new:N \l__igm_qf_seq
+\box_new:N \l__igm_qf_cell_box
+\box_new:N \l__igm_qf_row_box
+\dim_new:N \l__igm_qf_pitch_dim
+\dim_new:N \l__igm_qf_indent_dim
+\dim_new:N \l__igm_qf_last_dim
+\dim_new:N \l__igm_qf_deep_dim
+\dim_new:N \g__igm_qf_cell_last_dim
+\int_new:N \l__igm_qf_column_int
+
+\NewDocumentEnvironment { questionfigure } { O{} +b }
+  {
+    \par
+    \keys_set:nn { igm / questionfigure } {#1}
+    \dim_set:Nn \l__igm_qf_pitch_dim
+      { ( \l__igm_grid_w_dim + \IgmDim { parts/gutter } ) / \l__igm_qf_columns_int }
+    \dim_set:Nn \l__igm_qf_indent_dim
+      { \bool_if:NTF \l__igm_qf_labels_bool { \IgmDim { q/label-gap } } { \c_zero_dim } }
+    \seq_set_split:Nnn \l__igm_qf_seq { \figitem } {#2}
+    \seq_pop_left:NN \l__igm_qf_seq \l_tmpa_tl
+    \seq_if_empty:NTF \l__igm_qf_seq
+      { \msg_error:nn { igm-figures } { no-item } }
+      {
+        \skip_vertical:n { \IgmDim { fig/before } }
+        \__igm_qf_row_start:
+        \seq_map_inline:Nn \l__igm_qf_seq
+          {
+            \int_compare:nNnT { \l__igm_qf_column_int } = { \l__igm_qf_columns_int }
+              { \__igm_qf_row_end: \skip_vertical:n { \IgmDim { fig/row-gap } }
+                \__igm_qf_row_start: }
+            \int_incr:N \l__igm_qf_column_int
+            \__igm_qf_item ##1 \q_stop
+          }
+        \__igm_qf_row_end:
+      }
+  }
+  { }
+\cs_new_protected:Npn \__igm_qf_row_start:
+  {
+    \int_zero:N \l__igm_qf_column_int
+    \hbox_set:Nn \l__igm_qf_row_box { \__igm_line_prefix:n { \l__igm_grid_x_dim } }
+    \dim_zero:N \l__igm_qf_deep_dim
+    \dim_zero:N \l__igm_qf_last_dim
+  }
+\NewDocumentCommand \__igm_qf_item { O{} m m u { \q_stop } } { \__igm_qf_cell:nnn {#1} {#2} {#3} }
+\cs_new_protected:Npn \__igm_qf_cell:nnn #1#2#3   %% keys, file, caption
+  {
+    \tl_clear:N \l__igm_fig_wkey_tl \tl_clear:N \l__igm_fig_h_tl
+    \keys_set:nn { igm / figure } {#1}
+    \dim_set:Nn \l__igm_fig_w_dim
+      { \tl_if_empty:NTF \l__igm_fig_wkey_tl
+          { \l__igm_qf_pitch_dim - \IgmDim { parts/gutter } - \l__igm_qf_indent_dim }
+          { \l__igm_fig_wkey_tl } }
+    \__igm_fig_height:n {#2}
+    \bool_if:NT \l__igm_qf_labels_bool { \stepcounter { igmpart } }
+    \vbox_set_top:Nn \l__igm_qf_cell_box
+      {
+        \bool_set_true:N \l__igm_in_cell_bool
+        \dim_set:Nn \hsize { \l__igm_qf_pitch_dim - \IgmDim { parts/gutter } }
+        \IgmFont { fig }
+        \skip_zero:N \leftskip \skip_zero:N \rightskip \skip_zero:N \parskip \dim_zero:N \parindent
+        \noindent \IgmLineLead { \c_zero_dim }
+        \bool_if:NT \l__igm_qf_labels_bool
+          { \hbox_to_wd:nn { \l__igm_qf_indent_dim }
+              { \IgmFont { ex-num } \color { \l__igm_qcolour_tl } \theigmpart \tex_hss:D } }
+        %% the picture hangs from a line as high as the capitals beside it
+        \hbox_set:Nn \l__igm_image_box
+          { \IgmImage {#2} { \l__igm_fig_w_dim } { \l__igm_fig_h_dim } }
+        \box_move_down:nn { \l__igm_fig_h_dim - \IgmDim { fig/marg-rise } }
+          { \box_use_drop:N \l__igm_image_box }
+        \par
+        \tl_if_blank:nF {#3}
+          {
+            %% a box of its own: its first baseline is then exactly caption-gap below the picture
+            \vbox_set_top:Nn \l__igm_image_box
+              {
+                \dim_set:Nn \hsize { \l__igm_qf_pitch_dim - \IgmDim { parts/gutter } - \l__igm_qf_indent_dim }
+                \skip_set:Nn \rightskip { \c_zero_dim plus 1fil }
+                \noindent \color { \IgmRoleColour { fig } } \IgmLineLead { \c_zero_dim } #3 \par
+                \dim_gset:Nn \g__igm_qf_cell_last_dim { \prevdepth }
+              }
+            \nointerlineskip
+            \skip_vertical:n { \IgmDim { fig/caption-gap } - \box_ht:N \l__igm_image_box }
+            \moveright \l__igm_qf_indent_dim \box_use_drop:N \l__igm_image_box
+            \dim_set_eq:NN \prevdepth \g__igm_qf_cell_last_dim
+          }
+        \dim_gset:Nn \g__igm_qf_cell_last_dim { \prevdepth }
+      }
+    \dim_compare:nNnT { \box_dp:N \l__igm_qf_cell_box } > { \l__igm_qf_deep_dim }
+      {
+        \dim_set:Nn \l__igm_qf_deep_dim { \box_dp:N \l__igm_qf_cell_box }
+        \dim_set_eq:NN \l__igm_qf_last_dim \g__igm_qf_cell_last_dim
+      }
+    \hbox_set:Nn \l__igm_qf_row_box
+      {
+        \hbox_unpack:N \l__igm_qf_row_box
+        \hbox_to_wd:nn { \l__igm_qf_pitch_dim }
+          { \box_use_drop:N \l__igm_qf_cell_box \tex_hss:D }
+      }
+  }
+\cs_new_protected:Npn \__igm_qf_row_end:
+  {
+    \hbox_set:Nn \l__igm_image_box { \hbox_unpack_drop:N \l__igm_qf_row_box }
+    \moveright \l__igm_grid_x_dim
+    \tex_hbox:D attr ~ \c__igm_rowattr_tl \c_space_tl = 1 \c_space_tl
+      { \box_use_drop:N \l__igm_image_box }
+    \dim_set_eq:NN \prevdepth \l__igm_qf_last_dim
+  }
+
+%% ================================================================ COL-17 figure colours
+%% tikz styles 'igm figure a' ... 'igm figure h' for drawings made in the document
+\ExplSyntaxOff
+\tikzset{
+  igm figure a/.style={draw=igmFigaLine, fill=igmFigaFill, line width=\IgmDim{fig/stroke-a}},
+  igm figure b/.style={draw=igmFigbLine, fill=igmFigbFill, line width=\IgmDim{fig/stroke-b}},
+  igm figure c/.style={draw=igmFigcLine, fill=igmFigcFill, line width=\IgmDim{fig/stroke}},
+  igm figure d/.style={draw=igmFigdLine, fill=igmFigdFill, line width=\IgmDim{fig/stroke}},
+  igm figure e/.style={draw=igmFigeLine, fill=igmFigeFill, line width=\IgmDim{fig/stroke}},
+  igm figure f/.style={draw=igmFigfLine, fill=igmFigfFill, line width=\IgmDim{fig/stroke}},
+  igm figure g/.style={draw=igmFiggLine, fill=igmFiggFill, line width=\IgmDim{fig/stroke}},
+  igm figure h/.style={draw=igmFighLine, fill=igmFighFill, line width=\IgmDim{fig/stroke}},
+}
+\ExplSyntaxOn

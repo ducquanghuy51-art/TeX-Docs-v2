@@ -1,0 +1,120 @@
+% mcs-lists.sty — CMP-12 (hai cột), CMP-13/14A (dấu đầu dòng), CMP-15 (nhãn đầu mục),
+% CMP-17 (lời tác giả). Trang tĩnh: tác giả tự chia cột và chỉnh khoảng cách (GR-12).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mcs-lists}[2026/11/29 v0.1 mcs columns and lists]
+
+\RequirePackage{mcs-core}
+\RequirePackage{tikz}
+
+% ---------------------------------------------------------------- nhịp dọc của khối chữ
+% \mcs@leading phải bằng baselineskip của chữ thân đang dùng: cột dựa vào nó để đặt dòng đầu.
+\def\mcs@leading{\mcsD{vr/body}}
+% Nhịp của trang giới thiệu: baseline và khoảng cách đoạn khác thân chương (VR-BODY, VR-PAR).
+\newcommand\mcsIntroRhythm{%
+  \def\mcs@leading{\mcsD{vr/body-intro}}%
+  \renewcommand\normalsize{\mcsType{body-intro}}\normalsize
+  \setlength\parskip{\mcsD{vr/par-intro}}}
+
+% Chỉnh tay một khoảng đứng, đơn vị U.
+\newcommand\mcsAdjust[1]{\par\vskip\dimexpr#1\mcsU\relax}
+
+% ---------------------------------------------------------------- CMP-12
+\newbox\mcs@colleft
+\newbox\mcs@colright
+
+% \mcsColumns[<baseline dòng đầu, U>]{<cột trái>}{<cột phải>}
+\newcommand\mcsColumns[3][\mcsM{geo/first-baseline}]{%
+  \par
+  \setbox\mcs@colleft=\mcs@buildcolumn{#2}%
+  \setbox\mcs@colright=\mcs@buildcolumn{#3}%
+  \mcs@checkcolumn{\mcs@colleft}{#1}{trái}%
+  \mcs@checkcolumn{\mcs@colright}{#1}{phải}%
+  \noindent\vbox to 0pt{%
+    \kern\dimexpr#1\mcsU-\mcsD{geo/first-baseline}-\mcs@leading\relax
+    \hbox{\box\mcs@colleft\kern\mcsD{geo/gutter}\box\mcs@colright}%
+    \vss}%
+  \par}
+
+% Mỗi cột mở đầu bằng một hộp rỗng; khoảng cách đoạn của khối đầu tiên được bù lại để
+% baseline dòng đầu luôn thấp hơn điểm tham chiếu đúng một \mcs@leading.
+\newcommand\mcs@buildcolumn[1]{%
+  \vtop{%
+    \hsize=\mcsD{geo/column}\relax \linewidth=\hsize
+    \normalsize \lineskiplimit=-\maxdimen
+    \rightskip=0pt plus 1fil \parfillskip=0pt plus 1fil
+    \hyphenpenalty=10000 \exhyphenpenalty=10000
+    \hbox{}%
+    \vskip-\parskip
+    \global\mcs@colstarttrue
+    \everypar{\global\mcs@colstartfalse}%
+    #1\par}}
+
+\newcommand\mcs@checkcolumn[3]{%
+  \ifdim\dimexpr#2\mcsU-\mcs@leading+\dp#1\relax>\mcsD{geo/body-bottom}
+    \ClassWarning{mcs}{Cột #3 tràn quá vùng thân (trang \thepage)}%
+  \fi}
+
+% ---------------------------------------------------------------- CMP-13, CMP-14A
+\newcount\mcs@bulletdepth
+
+% Dấu đầu dòng vẽ tại toạ độ tính từ mép trái chữ, không chiếm chỗ và không đổi chiều cao dòng.
+\newcommand\mcs@ring{%
+  \tikz[x=\mcsU,y=\mcsU,baseline=0pt]{%
+    \useasboundingbox (0,0) rectangle (0,0);
+    \draw[mcsAccent,line width=\mcsD{str/ring}]
+      (\mcsM{list/ring-x},\mcsM{list/ring-y}) circle [radius=\mcsD{list/ring-r}];}}
+\newcommand\mcs@disc{%
+  \tikz[x=\mcsU,y=\mcsU,baseline=0pt]{%
+    \useasboundingbox (0,0) rectangle (0,0);
+    \fill[black] (\mcsM{list/disc-x},\mcsM{list/disc-y}) circle [radius=\mcsD{list/disc-r}];}}
+
+% Cấp 1: vòng màu accent. Cấp 2 (lồng bên trong): đĩa đen.
+\newenvironment{mcsbullets}{%
+  \par
+  \advance\mcs@bulletdepth1
+  \ifnum\mcs@bulletdepth>2
+    \PackageError{mcs-lists}{Chỉ hỗ trợ hai cấp dấu đầu dòng}{}%
+  \fi
+  \ifnum\mcs@bulletdepth=1
+    \ifmcs@colstart
+      % Cột đã trừ khoảng cách đoạn thường; item chỉ cộng khoảng cách item.
+      \vskip\dimexpr\parskip-\mcsD{vr/item}\relax
+    \else
+      \vskip\dimexpr\mcsD{vr/prelist}-\mcsD{vr/item}\relax
+    \fi
+    \advance\leftskip\mcsD{list/indent1}\relax
+    \let\mcs@marker\mcs@ring
+  \else
+    \advance\leftskip\mcsD{list/indent2}\relax
+    \let\mcs@marker\mcs@disc
+  \fi
+  \parskip=\mcsD{vr/item}%
+  \def\item{\par\noindent\mcs@marker\ignorespaces}%
+}{\par}
+
+% ---------------------------------------------------------------- CMP-14C
+\newcommand\mcs@dot{%
+  \tikz[x=\mcsU,y=\mcsU,baseline=0pt]{%
+    \useasboundingbox (0,0) rectangle (0,0);
+    \fill[mcsAccent] (\mcsM{list/dot-x},\mcsM{list/dot-y}) circle [radius=\mcsD{list/dot-r}];}}
+% Danh sách trong văn xuôi chương: chấm accent, các item liền nhau.
+\newenvironment{mcsdots}{%
+  \par
+  \advance\leftskip\mcsD{list/indent-dot}\relax
+  \def\item{\par\noindent\mcs@dot\ignorespaces\parskip=0pt }%
+}{\par}
+
+% ---------------------------------------------------------------- CMP-15
+% Item mở đầu bằng nhãn đậm và gạch ngang: "Nhãn -- mô tả".
+% Chỉ nhãn đổi họ chữ (kiểu runin); cỡ và nhịp dòng của đoạn giữ nguyên.
+\newcommand\mcsFeature[1]{\item\mcsRunIn{#1}~--\space\ignorespaces}
+\newcommand\mcsRunIn[1]{{\mcsType{runin}\bfseries #1}}
+
+% ---------------------------------------------------------------- CMP-17
+\newcommand\mcsNoteLabel[1]{%
+  \par\vskip\mcsD{vr/note-extra}%
+  \textbf{#1}\par}
+\newcommand\mcsSignature[1]{%
+  \par{\mcsType{sign}\baselineskip=\mcs@leading\relax #1\par}}
+
+\endinput

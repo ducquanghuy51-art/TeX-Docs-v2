@@ -1,0 +1,26 @@
+% Sinh tu tests/gen_toc.py -- khong sua tay
+\documentclass{ib-physics}
+\begin{document}
+\pagenumbering{roman}\setcounter{page}{6}
+\ibFrontMatterHeads{Contents}
+\begin{ibtoclist}
+\makeatletter\gdef\ib@tocfirstdelta{}\ib@tocmetricsnext\global\ib@toctoptrue\makeatother
+\makeatletter\ib@tocoptionline{D}\makeatother
+\contentsline{chapter}{\numberline{16}Dummy chapter name}{}{}
+\contentsline{section}{\numberline{16.1}Dummy section name}{}{}
+\contentsline{section}{\numberline{16.2}Dummy section name}{}{}
+\contentsline{section}{\numberline{16.3}Dummy section name}{}{}
+\contentsline{section}{\numberline{16.4}Dummy section name}{}{}
+\contentsline{section}{\numberline{16.5}Dummy section name}{}{}
+\makeatletter\ib@tocappline{Appendix}\makeatother
+\makeatletter\ib@tocplainline{Dummy appendix entry}\makeatother
+\makeatletter\ib@tocplainline{Another dummy appendix entry}\makeatother
+\makeatletter\ib@tocgroupline{68}{Answers, glossary and index}\makeatother
+\makeatletter\ib@tocnoteline{Dummy note first line that explains where the answers are\newline dummy note second line about the options and the website\newline third line: \iburl{www.example.org/dummy}.}\makeatother
+\contentsline{ibfm}{Answers to a dummy long entry that\newline wraps once}{548}{}
+\contentsline{ibfm}{Answers to another long entry that\newline wraps once}{561}{}
+\contentsline{ibfm}{Glossary}{565}{}
+\contentsline{ibfm}{Acknowledgements}{581}{}
+\contentsline{ibfm}{Index}{583}{}
+\end{ibtoclist}
+\end{document}

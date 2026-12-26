@@ -1,0 +1,12 @@
+% Sinh tu tests/gen_margin.py -- khong sua tay
+\documentclass{ib-physics}
+\input{rhythm-body}
+\begin{document}
+\setcounter{page}{5}\thispagestyle{empty}
+\ibSetChapterColors{1}\setcounter{chapter}{1}
+\null\par\nointerlineskip\vbox to0pt{\kern\dimexpr\ibpx{1381}-\ibTopMargin-\topskip\relax\nointerlineskip\vbox{%
+\hsize=\textwidth \linewidth=\textwidth
+\begin{ibFullBlock}\leftskip=\ibpx{16}\ibWithCaptionBelow{table}{A description below the table}{\hbox{\color{ibCyan}\rule{\ibpx{611}}{\ibpx{2}}}}\end{ibFullBlock}
+}\vss}
+\null
+\end{document}

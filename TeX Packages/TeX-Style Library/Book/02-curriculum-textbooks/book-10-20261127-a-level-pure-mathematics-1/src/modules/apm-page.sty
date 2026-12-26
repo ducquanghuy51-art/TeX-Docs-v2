@@ -1,0 +1,239 @@
+% apm-page.sty -- khổ giấy, TrimBox/BleedBox, lề gương, header, tab (M2).
+% Mọi số lấy từ apm-tokens. Toạ độ vẽ là toạ độ TRIM, gốc trên-trái, y xuống (GR-3).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apm-page}[2026/11/27 v0.2 APM page layout (M2)]
+\RequirePackage{eso-pic}
+
+\apm@require{GEOonebleed}  \apm@require{GEOonetrimW}  \apm@require{GEOonetrimH}
+\apm@require{GEOonemediaW} \apm@require{GEOonemediaH}
+\apm@require{GEOsixinner}  \apm@require{GEOsixouter}
+\apm@require{GEOseventop}  \apm@require{GEOsevenB}
+\apm@require{GEOeightmain} \apm@require{GEOeightnote} \apm@require{GEOeightgap}
+\apm@require{GEOninehdr}   \apm@require{GEOninehdrbase}
+\apm@require{GEOninedarkF} \apm@require{GEOninedarkM}
+\apm@require{GEOnineoddtextR}
+\apm@require{STRtabW}      \apm@require{STRtabH}      \apm@require{STRtabvisW}
+\apm@require{STRtabY}      \apm@require{STRtabcx}     \apm@require{STRtabbase}
+\apm@require{TYPtab}       \apm@require{TYPhdr}
+
+%=============================================================================
+% 1. KHỔ GIẤY (GEO-01, ADR-02)
+%=============================================================================
+\newlength\apm@paperW
+\newlength\apm@paperH
+\newcommand\apm@page@setpaper{%
+  \ifapm@bleed
+    \setlength\apm@paperW{\apmGEOonemediaW}%
+    \setlength\apm@paperH{\apmGEOonemediaH}%
+  \else
+    \setlength\apm@paperW{\apmGEOonetrimW}%
+    \setlength\apm@paperH{\apmGEOonetrimH}%
+  \fi}
+\apm@page@setpaper
+% geometry chỉ đặt khổ giấy; lề đặt trực tiếp ở mục 2 (ADR-10).
+\edef\apm@tmp{\noexpand\RequirePackage[driver=luatex,
+  paperwidth=\the\apm@paperW, paperheight=\the\apm@paperH]{geometry}}
+\apm@tmp
+
+%=============================================================================
+% 2. LỀ GƯƠNG VÀ VÙNG CHỮ (GEO-06..08, ADR-03, ADR-10, AUD-01, AUD-03)
+%=============================================================================
+\newlength\apm@applied@bleed
+\newlength\apm@applied@B
+\newcommand\apm@page@applylayout{%
+  \apm@page@setpaper
+  \setlength\paperwidth{\apm@paperW}%
+  \setlength\paperheight{\apm@paperH}%
+  \global\pagewidth=\apm@paperW
+  \global\pageheight=\apm@paperH
+  % Gốc tuyệt đối ở góc trên-trái tờ giấy.
+  \setlength\hoffset{-1in}%
+  \setlength\voffset{-1in}%
+  \setlength\headheight{0bp}%
+  \setlength\headsep{0bp}%
+  \setlength\footskip{0bp}%
+  % Đỉnh vùng chữ = 25 mm dưới mép trim (GEO-07).
+  \setlength\topmargin{\dimexpr\apmbleed+\apmGEOseventop\relax}%
+  % Lẻ: trái = lề trong. Chẵn: trái = lề ngoài.
+  \setlength\oddsidemargin{\dimexpr\apmbleed+\apmGEOsixinner\relax}%
+  \setlength\evensidemargin{\dimexpr\apmbleed+\apmGEOsixouter\relax}%
+  \setlength\textwidth{\apmGEOeightmain}%
+  \setlength\textheight{\dimexpr\apmGEOsevenB-\apmGEOseventop\relax}%
+  \setlength\columnwidth{\textwidth}%
+  \setlength\hsize{\textwidth}%
+  \setlength\linewidth{\textwidth}%
+  \setlength\marginparwidth{\apmGEOeightnote}%
+  \setlength\marginparsep{\apmGEOeightgap}%
+  \setlength\apm@applied@bleed{\apmbleed}%
+  \setlength\apm@applied@B{\apmGEOsevenB}}
+\apm@page@applylayout
+% AUD-01: cột ghi chú LUÔN ở bên phải, không đổi bên theo chẵn/lẻ.
+\@mparswitchfalse
+\normalmarginpar
+% marginnote (nạp sau) không đọc \if@mparswitch: với twoside nó luôn đặt ghi chú
+% trang chẵn sang trái. Ép bài kiểm tra bên của nó về "phải" (\reversemarginnote
+% vẫn đảo được như bình thường).
+\AddToHook{package/marginnote/after}{%
+  \let\apm@mn@margintest\@mn@margintest
+  \def\@mn@margintest{\apm@mn@margintest\@tempswatrue}}
+% marginnote chọn lề trái (lẻ/chẵn) theo bộ đếm riêng mn@abspage, chỉ đối chiếu
+% ngay sau khi xuất trang; \pagenumbering hay \setcounter{page} đặt sau đó làm
+% lệch một trang. Đồng bộ tính chẵn lẻ ngay trước khi xuất.
+\AddToHook{shipout/before}{%
+  \ifdefined\c@mn@abspage
+    \ifodd\numexpr\c@mn@abspage+\c@page\relax
+      \global\advance\c@mn@abspage\@ne
+    \fi
+  \fi}
+
+% Áp lại chỉ khi \apmsetup đổi bleed/textbottom trong preamble.
+\AddToHook{begindocument/before}{%
+  \ifdim\apm@applied@bleed=\apmbleed
+    \ifdim\apm@applied@B=\apmGEOsevenB\else\apm@page@applylayout\fi
+  \else\apm@page@applylayout\fi}
+\AddToHook{begindocument/before}{\@mparswitchfalse\apm@page@pdfboxes}
+
+% TrimBox / BleedBox (đơn vị PDF = bp; hộp đối xứng nên không phụ thuộc gốc y).
+\newcommand\apm@page@pdfboxes{%
+  \directlua{
+    local bp = 65536 * 72.27 / 72
+    local b = \number\dimexpr\apmbleed\relax / bp
+    local w = \number\dimexpr\apm@paperW\relax / bp
+    local h = \number\dimexpr\apm@paperH\relax / bp
+    local function box(name, a)
+      return string.format("/\@percentchar s [\@percentchar .3f \@percentchar .3f \@percentchar .3f \@percentchar .3f]",
+        name, a, a, w - a, h - a)
+    end
+    pdf.setpageattributes(box("TrimBox", b) .. " " .. box("BleedBox", 0))
+  }}
+
+%=============================================================================
+% 3. TOẠ ĐỘ VẼ
+%=============================================================================
+% \apmat{x}{y}{nội dung}: đặt điểm tham chiếu của nội dung tại (x, y) trim.
+% Chỉ dùng trong lớp furniture (gốc hiện hành = góc trên-trái tờ giấy).
+\newcommand\apmat[3]{%
+  \rlap{\kern\dimexpr#1+\apmbleed\relax
+    \smash{\lower\dimexpr#2+\apmbleed\relax\hbox{#3}}}}
+% \apm@rect{x0}{y0}{x1}{y1}{màu}: hình chữ nhật đặc theo hai góc trim.
+\newcommand\apm@rect[5]{%
+  \apmat{#1}{#2}{\color{#5}%
+    \vrule width\dimexpr#3-(#1)\relax height0bp depth\dimexpr#4-(#2)\relax}}
+% Toạ độ tràn: bằng mép trim khi nobleed (AUD-05).
+\newcommand\apm@xmin{-\apmbleed}
+\newcommand\apm@xmax{\apmGEOonetrimW+\apmbleed}
+\newcommand\apm@ymin{-\apmbleed}
+
+%=============================================================================
+% 4. HEADER (CMP-07, ADR-13) -- không đường kẻ, không footer (HR-07)
+%=============================================================================
+\ExplSyntaxOn
+\tl_new:N \apm@booktitle
+\tl_set:Nn \apm@booktitle
+  { Cambridge~International~AS~\&~A~Level~Mathematics:~Pure~Mathematics~1 }
+\keys_define:nn { apm } { booktitle .tl_set:N = \apm@booktitle }
+\ExplSyntaxOff
+
+% Điểm kết thúc dải navy trang chẵn, theo phần (\frontmatter/\mainmatter).
+\newcommand\apm@hdrdarkend{\apmGEOninedarkM}
+
+\newsavebox\apm@hdrbox
+\newcommand\apm@page@warnedhead{}
+% Running head dài hơn cột chính: cảnh báo một lần, không gập dòng, không cắt.
+\newcommand\apm@page@checkhead{%
+  \ifdim\wd\apm@hdrbox>\apmmaincol
+    \edef\apm@tmp{\detokenize\expandafter{\apm@runninghead}}%
+    \ifx\apm@tmp\apm@page@warnedhead\else
+      \global\let\apm@page@warnedhead\apm@tmp
+      \apm@warn{W05}{Running head is wider than the main column
+        (\the\wd\apm@hdrbox)}%
+    \fi
+  \fi}
+
+\newcommand\apm@page@drawhdr{%
+  \ifodd\value{page}%
+    \apm@rect{\apm@xmin}{\apm@ymin}{\apm@xmax}{\apmGEOninehdr}{COL01}%
+    \sbox\apm@hdrbox{\apmTYPhdr\frenchspacing\apm@runninghead}%
+    \apm@page@checkhead
+    \apmat{\apmGEOnineoddtextR}{\apmGEOninehdrbase}{\llap{\usebox\apm@hdrbox}}%
+  \else
+    \apm@rect{\apm@xmin}{\apm@ymin}{\apm@hdrdarkend}{\apmGEOninehdr}{COL02}%
+    \apm@rect{\apm@hdrdarkend}{\apm@ymin}{\apm@xmax}{\apmGEOninehdr}{COL01}%
+    \apmat{\apmGEOsixouter}{\apmGEOninehdrbase}{%
+      \apmTYPhdr\frenchspacing\apm@booktitle}%
+  \fi}
+
+%=============================================================================
+% 5. TAB SỐ TRANG (CMP-04, STR-02, IMG-03, TYP-TAB)
+%=============================================================================
+% x trim của tâm số trong tab ở trang hiện hành: 14,75 bp từ mép NGOÀI trim.
+\newcommand\apm@pagecentre{%
+  \ifodd\value{page}\dimexpr\apmGEOonetrimW-\apmSTRtabcx\relax
+  \else\apmSTRtabcx\fi}
+\newcommand\apmtab{%
+  \ifodd\value{page}%
+    \apm@rect{\apmGEOonetrimW-\apmSTRtabvisW}{\apmSTRtabY}%
+      {\apm@xmax}{\apmSTRtabY+\apmSTRtabH}{COL01}%
+  \else
+    \apm@rect{\apm@xmin}{\apmSTRtabY}%
+      {\apmSTRtabvisW}{\apmSTRtabY+\apmSTRtabH}{COL01}%
+  \fi
+  \apmat{\apm@pagecentre}{\apmSTRtabY+\apmSTRtabbase}{%
+    \makebox[0bp][c]{\apmTYPtab\thepage}}}
+
+%=============================================================================
+% 6. LỚP FURNITURE (ADR-08): một cơ chế duy nhất qua eso-pic
+%=============================================================================
+% Opener: ẩn header, tab vẫn hiện. Cờ có hiệu lực cho đúng một trang xuất.
+\gdef\apm@opener{0}
+\newcommand\apm@setopener{\gdef\apm@opener{1}}
+% Điểm neo cho module sau, vẽ DƯỚI header và tab: ảnh opener (M3),
+% nền Checklist (M6). Rule Review (M6) nối vào \apm@page@overlay.
+\newcommand\apm@page@underlay{}
+\newcommand\apm@page@overlay{}
+
+\newcommand\apm@page@furniture{%
+  \ifapm@furniture
+    \hbox to0bp{%
+      \normalfont
+      \apm@page@underlay
+      \if0\apm@opener\apm@page@drawhdr\fi
+      \apmtab
+      \apm@page@overlay
+      \hss}%
+  \fi
+  \gdef\apm@opener{0}}
+% Gốc của eso-pic dịch theo \hoffset/\voffset (= -1in): bù lại để (0,0) của
+% lớp furniture đúng là góc trên-trái tờ giấy.
+\AddToShipoutPictureBG{\AtPageUpperLeft{%
+  \hbox to0bp{\kern-\hoffset\smash{\raise\voffset
+    \hbox{\apm@page@furniture}}\hss}}}
+
+% Không dùng pagestyle của book: không footer, không số trang ở chân.
+\let\ps@plain\ps@empty
+\pagestyle{empty}
+
+%=============================================================================
+% 7. PHẦN SÁCH (GR-21): \clearpage, không \cleardoublepage
+%=============================================================================
+\renewcommand\frontmatter{%
+  \clearpage\@mainmatterfalse
+  \gdef\apm@hdrdarkend{\apmGEOninedarkF}%
+  \pagenumbering{roman}}
+\renewcommand\mainmatter{%
+  \clearpage\@mainmattertrue
+  \gdef\apm@hdrdarkend{\apmGEOninedarkM}%
+  \pagenumbering{arabic}}
+\renewcommand\backmatter{%
+  \clearpage\@mainmatterfalse
+  \gdef\apm@hdrdarkend{\apmGEOninedarkM}}
+
+%=============================================================================
+% 8. API
+%=============================================================================
+% \apmsettextbottom{261mm}: đáy B tính từ đỉnh trim (ADR-03). Chỉ trong preamble.
+\newcommand\apmsettextbottom[1]{\apmsetup{textbottom={#1}}}
+\@onlypreamble\apmsettextbottom
+% \apmsethdrdark{frontmatter=153.3mm,mainmatter=154mm} (ADR-13)
+\newcommand\apmsethdrdark[1]{\apmsetup{hdrdark={#1}}}
+\endinput

@@ -1,0 +1,15 @@
+\ifdefined\olopts\else\def\olopts{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[\olopts]{vnolympiad}
+\input{assert.tex}
+\begin{document}
+\def\olTest{USER}\def\olCx{USER}\def\olCy{USER}
+\olympsection{Mạng nhện}
+\begin{olympplot}[xmin=0,xmax=2,ymin=0,ymax=2,declare function={f(\x)=sqrt(\x+1)/1.2;}]
+\addplot[olympcurve,domain=0:2]{f(x)};\olympcobweb{f}{0.2}{4}
+\end{olympplot}
+\begin{olympplot}[xmin=0,xmax=2,ymin=0,ymax=2,declare function={f(\x)=0.5*\x+0.5;}]
+\addplot[olympcurve,domain=0:2]{f(x)};\olympcobweb{f}{1.8}{3}
+\end{olympplot}
+\olassertmacro\olCx\olTest\olassertmacro\olCy\olTest
+\end{document}

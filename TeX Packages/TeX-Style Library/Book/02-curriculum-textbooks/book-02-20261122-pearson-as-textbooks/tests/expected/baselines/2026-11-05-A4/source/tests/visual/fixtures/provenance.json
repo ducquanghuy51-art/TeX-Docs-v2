@@ -1,0 +1,40 @@
+{
+  "source": "sample.tex",
+  "source_sha256": "32b7eef5e0bae80870d62804a6b073707537e7212f2e1f818a227ab94f5c3cdb",
+  "body": "Complete document body, without abridgment.",
+  "excerpts": [
+    {
+      "command": "VTShortExample",
+      "sample_start_line": 101,
+      "sample_end_line": 112,
+      "adaptation": "Remove original ex:surds label for safe repetition; math unchanged."
+    },
+    {
+      "command": "VTTwoMethods",
+      "sample_start_line": 249,
+      "sample_end_line": 276,
+      "adaptation": "None."
+    },
+    {
+      "command": "VTProductExample",
+      "sample_start_line": 342,
+      "sample_end_line": 368,
+      "adaptation": "None."
+    },
+    {
+      "command": "VTMatrixReview",
+      "sample_start_line": 539,
+      "sample_end_line": 595,
+      "adaptation": "None."
+    }
+  ],
+  "summary_lines": [
+    519,
+    534
+  ],
+  "stress_policy": "Only pagination.tex repeats or recombines genuine source material; stress-only headings and identifiers are labelled.",
+  "fixture_sha256": {
+    "sample-body.tex": "450747b37a61f0a96cd7cfe6d541e3cb04ce1adf39b2fa10903118c7444aaa99",
+    "shared-content.tex": "e502844005fb3ad73e70bde9615dd629270d86453b4f6645f3c0c88f84d24a92"
+  }
+}

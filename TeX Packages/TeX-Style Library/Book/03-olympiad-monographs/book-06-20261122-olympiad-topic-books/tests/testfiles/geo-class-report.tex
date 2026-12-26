@@ -1,0 +1,23 @@
+\ifdefined\olopts\else\def\olopts{geo=fastgeo}\fi
+\documentclass[12pt,a4paper]{report}
+\usepackage[\olopts]{vnolympiad}
+\begin{document}
+\chapter{Hình hình học trong lớp tài liệu và khung hình}
+\begin{olympfigure}{Tam giác và các tâm}
+\begin{tikzpicture}[olympscale=0.6cm]
+  \coordinate (A) at (1.5,4.6);\coordinate (B) at (0,0);\coordinate (C) at (6,0);
+  \olympcircumcenter{O}{A}{B}{C}\olymporthocenter{H}{A}{B}{C}\olympfoot{D}{A}{B}{C}
+  \olympcircumcircle{A}{B}{C}
+  \draw[olympline] (A)--(B)--(C)--cycle;\draw[olympaux] (A)--(D);
+  \olympright{A}{D}{C}\olympangle[2]{B}{A}{C}{5mm}
+  \olymppoint{A}{A}{above}\olymppoint{B}{B}{below left}\olymppoint{C}{C}{below right}
+  \olymppoint{O}{O}{right}\olymppoint{H}{H}{left}\olymppoint{D}{D}{below}
+\end{tikzpicture}
+\end{olympfigure}
+\olympimmini[0.4]{Trong khung nhỏ cạnh văn bản: tam giác với tâm ngoại tiếp.}{%
+\begin{tikzpicture}[olympscale=0.4cm]
+  \coordinate (A) at (1,3);\coordinate (B) at (0,0);\coordinate (C) at (5,0);
+  \olympcircumcenter{O}{A}{B}{C}\olympcircumcircle{A}{B}{C}
+  \draw[olympline] (A)--(B)--(C)--cycle;\olymppoint{O}{O}{right}
+\end{tikzpicture}}
+\end{document}

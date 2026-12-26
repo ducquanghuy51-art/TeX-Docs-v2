@@ -1,0 +1,38 @@
+% mcs-colors.def — token màu (design/master-spec.md, mục 4).
+% Trị HEX là giá trị đo trên điểm ảnh của trang mẫu, không phải trị thiết kế gốc.
+\ProvidesFile{mcs-colors.def}[2026/11/29 v0.1 mcs color tokens]
+
+\definecolor{mcs-col-01}{HTML}{FFDE2F} % base frontmatter
+\definecolor{mcs-col-02}{HTML}{015584} % accent frontmatter, chương 1
+\definecolor{mcs-col-03}{HTML}{000000} % chữ
+\definecolor{mcs-col-04}{HTML}{FFFFFF} % nền, quầng
+\definecolor{mcs-col-05}{HTML}{A8CF3E} % base chương 1
+\definecolor{mcs-col-06}{HTML}{FAA725} % base chương 2
+\definecolor{mcs-col-07}{HTML}{234CA2} % accent chương 2
+\definecolor{mcs-col-08}{HTML}{5AC6C8} % base chương 3
+\definecolor{mcs-col-09}{HTML}{B83135} % accent chương 3
+\definecolor{mcs-col-10}{HTML}{E3DEDB} % khối bài tập
+\definecolor{mcs-col-11}{HTML}{8AC5DD} % bảng, cột đậm
+\definecolor{mcs-col-12}{HTML}{C2DFED} % bảng, cột nhạt
+\definecolor{mcs-col-13}{HTML}{B7DDC8} % vùng tô hình toán
+\definecolor{mcs-col-14}{HTML}{BD2934} % đỏ nhấn (ước lượng)
+\definecolor{mcs-col-15}{HTML}{352065} % Technology, tab
+\definecolor{mcs-col-16}{HTML}{CBC8DD} % Technology, nền
+\definecolor{mcs-col-17}{HTML}{008FBA} % Investigation, tab
+\definecolor{mcs-col-18}{HTML}{D0E6F1} % Investigation, nền
+\definecolor{mcs-col-19}{HTML}{D22C30} % Activity, tab
+\definecolor{mcs-col-20}{HTML}{F6DCCF} % Activity, nền
+\definecolor{mcs-col-21}{HTML}{E9E5E4} % mẩu báo
+\definecolor{mcs-col-22}{HTML}{9DB5BE} % base backmatter
+\definecolor{mcs-col-23}{HTML}{01265A} % accent backmatter
+\definecolor{mcs-col-24}{HTML}{3DA3B4} % xanh lơ nhấn (ước lượng)
+\definecolor{mcs-col-25}{HTML}{7A3775} % tím nhấn (ước lượng)
+
+% Bộ màu theo ngữ cảnh: \mcs@declaretheme{tên}{base}{accent}{hoạ tiết trên dải: 0|1}
+\mcs@declaretheme{front}{mcs-col-01}{mcs-col-02}{0}
+\mcs@declaretheme{ch1}{mcs-col-05}{mcs-col-02}{1}
+\mcs@declaretheme{ch2}{mcs-col-06}{mcs-col-07}{1}
+\mcs@declaretheme{ch3}{mcs-col-08}{mcs-col-09}{1}
+\mcs@declaretheme{back}{mcs-col-22}{mcs-col-23}{0}
+
+\endinput

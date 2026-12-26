@@ -1,0 +1,11 @@
+%EXPECT: NONE
+%LOG: OKHYP
+%% Nguoi dung nap hyperref/geometry TRUOC goi voi tuy chon rieng: khong duoc bi option clash
+\documentclass{article}
+\usepackage[a5paper]{geometry}
+\usepackage[colorlinks]{hyperref}
+\usepackage{vnsolmanual}
+\begin{document}
+\typeout{OKHYP}
+\smheader{101}{A}{x}{}
+\end{document}

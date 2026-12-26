@@ -1,0 +1,80 @@
+% ibp-captions.sty -- CMP-26: chu thich chung cho bang va hinh (CF-12)
+% Nhan va mo ta la MOT doan tu ngat dong. Ba vi tri:
+%   \ibWithMarginCaption  le trai, DINH o vuong = DINH vat the
+%   \ibWithCaptionBelow   duoi vat the, o vuong cach day 24.5 px
+%   \ibMarginCaptionAtBaseline  le trai, DONG CUOI trung baseline dong than vua xong
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-captions}[2026-11-28 v0.1 IB Physics: captions]
+\RequirePackage{ibp-core}
+\RequirePackage{ibp-colors}
+\RequirePackage{ibp-fonts}
+\RequirePackage{ibp-geometry}
+\RequirePackage{ibp-spacing}
+\RequirePackage{ibp-margin}
+
+% hinh hoc do tren anh goc (px)
+\newcommand*\ib@capleft{16.4}      % mep trai chu thich le, tu L0
+\newcommand*\ib@capwidth{214.6}    % toi L0+231
+\newcommand*\ib@capgap{10.6}       % o vuong 15 px -> chu bat dau +26 px
+\newcommand*\ib@capdrop{15}        % dinh o vuong -> baseline dong dau
+\newcommand*\ib@capbelow{39.5}     % day vat the -> baseline (khe 24.5 + o 15)
+
+\newcommand*\ibCaptionColor{ibCapRed}   % doi trong hop (COL-24, cyan)
+
+% \ib@capbox{hop}{be rong}{figure|table}{mo ta}; tang bo dem DUNG MOT lan
+\newsavebox\ib@cap
+\long\def\ib@capbox#1#2#3#4{%
+  \refstepcounter{#3}%
+  \setbox#1=\vtop{%
+    \color@begingroup   % bao toan bo noi dung: mau khong tran ra ngoai \vtop
+    \hsize=#2\relax \linewidth=\hsize
+    \parindent\z@ \parskip\z@ \leftskip\z@
+    \raggedright \hyphenpenalty\@M \exhyphenpenalty\@M
+    \ibType{CAP-DESC}\baselineskip=\ibLead
+    % moc la mot baseline rong: baseline dong dau = moc + \ibLead, KHONG phu
+    % thuoc chieu cao chu (neu khong, glue dau doan dua moc len dinh dong)
+    \hbox{}%
+    \noindent
+    \textcolor{\ibCaptionColor}{\rule{\ibbp{5.85}}{\ibbp{5.85}}}%
+    \kern\ibpx{\ib@capgap}%
+    {\ibType{CAP-LABEL}\baselineskip=\ibLead
+      \csname #3name\endcsname~\csname the#3\endcsname}%
+    \ #4\par\color@endgroup}}
+
+\newsavebox\ib@obj
+
+% #1 figure|table, #2 mo ta, #3 vat the (be rong tu nhien)
+\NewDocumentCommand\ibWithMarginCaption{m +m +m}{%
+  \par
+  \setbox\ib@obj=\vbox{#3}%
+  \ib@capbox\ib@cap{\ibpx{\ib@capwidth}}{#1}{#2}%
+  \setbox\z@=\hbox{%
+    \rlap{\kern-\dimexpr\ibTextOff-\ibpx{\ib@capleft}\relax
+      \raise\dimexpr\ibLead-\ibpx{\ib@capdrop}\relax\copy\ib@cap}%
+    \vtop{\kern\z@\box\ib@obj}}%
+  % chu thich cao hon vat the thi vung doc phai du cho no
+  \ifdim\dimexpr\ibpx{\ib@capdrop}+\dp\ib@cap-\ibLead\relax>\dp\z@
+    \dp\z@=\dimexpr\ibpx{\ib@capdrop}+\dp\ib@cap-\ibLead\relax\fi
+  \ht\z@=\z@
+  \nointerlineskip\box\z@\par}
+
+\NewDocumentCommand\ibWithCaptionBelow{m +m +m}{%
+  \par
+  \setbox\ib@obj=\vbox{#3}%
+  % rong bang vat the, nhung khong hep hon cot chu thich (vat the nho)
+  \ib@capbox\ib@cap{\ifdim\wd\ib@obj<\ibpx{\ib@capwidth} \ibpx{\ib@capwidth}%
+    \else\wd\ib@obj\fi}{#1}{#2}%
+  % hop dat theo chieu doc KHONG theo le cua list/adjustwidth: dich bang tay
+  \nointerlineskip\moveright\dimexpr\@totalleftmargin+\leftskip\relax\box\ib@obj
+  \nobreak\nointerlineskip
+  \kern\dimexpr\ibpx{\ib@capbelow}-\ibLead\relax
+  \setbox\z@=\hbox{\box\ib@cap}\ht\z@=\z@
+  \moveright\dimexpr\@totalleftmargin+\leftskip\relax\box\z@\par}
+
+% Dung ngay sau doan than: dong cuoi chu thich trung baseline dong than cuoi
+\NewDocumentCommand\ibMarginCaptionAtBaseline{m +m}{%
+  \ib@capbox\ib@cap{\ibpx{\ib@capwidth}}{#1}{#2}%
+  \ib@atlastbaseline{%
+    \llap{\vbox{\unvcopy\ib@cap}%
+      \kern\dimexpr\ibTextOff-\ibpx{\ib@capleft}-\ibpx{\ib@capwidth}\relax}}}
+\endinput

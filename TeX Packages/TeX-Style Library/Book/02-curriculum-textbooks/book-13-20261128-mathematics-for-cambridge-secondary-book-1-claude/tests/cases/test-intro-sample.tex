@@ -1,0 +1,32 @@
+% Hành vi hai cột, dấu đầu dòng, tiêu đề, lời tác giả và hộp số câu, dùng nội dung tự viết.
+% Kiểm tự động bằng tests/scripts/verify_intro.py. Baseline mong đợi ghi bên phải.
+\documentclass{mcs}
+\begin{document}
+\mcsTheme{front}
+\mcsRunningTitle{Introduction}
+\setcounter{page}{5}\pagestyle{mcs-front}
+\mcsIntroRhythm
+\mcsColumns{%
+  \mcsUnitHeading{HHH}                  % 116
+  HHH\\ HHH                             % 146, 170
+  \par HHH                              % 209
+  \begin{mcsbullets}
+    \item HHH\\ HHH                     % 245, 269
+    \item HHH \mcsQBox{1} HHH           % 299
+    \begin{mcsbullets}
+      \item HHH \mcsQBox*{1} HHH        % 329
+      \item HHH                         % 359
+    \end{mcsbullets}
+    \item HHH                           % 389
+  \end{mcsbullets}
+  HHH                                   % 428
+}{%
+  \begin{mcsbullets}
+    \item HHH                           % 116
+    \mcsFeature{HHH} HHH                % 146
+  \end{mcsbullets}
+  \mcsNoteLabel{HHH}                    % 210
+  HHH                                   % 249
+  \mcsSignature{HHH}                    % 288
+}
+\end{document}

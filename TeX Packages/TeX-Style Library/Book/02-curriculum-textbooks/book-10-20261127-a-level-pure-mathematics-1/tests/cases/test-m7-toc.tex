@@ -1,0 +1,20 @@
+% Nghiệm thu M7a (mục lục). Chạy trong alevelpm1/:
+%   latexmk tests/test-m7-toc.tex
+%   python tests/py/measure_spans.py toc
+% Trang 1-3: mục lục iii-v từ dữ liệu sách (BK).
+% \def\apmtestwl{} trước \input: biến thể số 2 chữ số và tiêu đề gập dòng (WL-34).
+\documentclass{alevelpm1}
+\apmsetup{autotoc=false}
+\begin{document}
+\frontmatter
+\setcounter{page}{3}
+\tableofcontents
+\ifdefined\apmtestwl
+  \apmaddtoc{chapter}{\protect\numberline{10}A tenth chapter}[320]
+  \apmaddtoc{section}{\protect\numberline{1.10}A tenth section with a title so
+    long that it has to wrap onto a second line inside the contents block}[321]
+\else
+  \input{tests/test-m7-bkdata.tex}
+\fi
+\null
+\end{document}

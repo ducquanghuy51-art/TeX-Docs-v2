@@ -1,0 +1,177 @@
+--- step4/vnthptbook-foundation.code.tex
++++ step5/vnthptbook-foundation.code.tex
+@@ -172,6 +172,7 @@
+   \definecolor{bglight}{HTML}{#3}%
+   \definecolor{accentcolor}{HTML}{#4}}
+ \newcommand{\vnthptsettheme}[1]{%
++  \edef\vnthpt@theme{#1}%
+   \IfEqCase{#1}{%
+     {ocean}{\vnthpt@deftheme{183D50}{456B79}{F3F6F7}{AA793E}}%
+     {crimson}{\vnthpt@deftheme{7F1D2D}{B34A5C}{FAECEE}{C9A227}}%
+@@ -179,7 +180,9 @@
+     {monochrome}{\vnthpt@deftheme{1A1A1A}{5C5C5C}{EFEFEF}{8C8C8C}}%
+   }[\PackageError{vnthptbook}{Theme `#1' không hợp lệ}%
+     {Chỉ chấp nhận ocean, crimson, forest hoặc monochrome.}]%
+-  \ifvnthpt@print\vnthpt@deftheme{101010}{333333}{FFFFFF}{333333}\fi}
++  \ifvnthpt@print\vnthpt@deftheme{101010}{333333}{FFFFFF}{333333}\fi
++  \ifcsdef{vnthpt@supportpalette}{\vnthpt@supportpalette}{}% 
++}
+ \vnthptsettheme{\vnthpt@theme}
+ \newcommand{\vnthpt@booktitle}{Tuyển tập Đề thi THPT Quốc gia Việt Nam}
+ \newcommand{\vnthpt@booksubtitle}{}
+--- step4/vnthptbook-config.code.tex
++++ step5/vnthptbook-config.code.tex
+@@ -5,6 +5,9 @@
+  rule/.code={\setlength\vnthpt@rule{#1}},
+  emphasis/.code={\setlength\vnthpt@emphasis{#1}},
+  scorecard-notes/.is if=vnthpt@scnotes,
++ tf-label-style/.is choice,
++ tf-label-style/plain/.code={\def\vnthpt@tflabelstyle{plain}},
++ tf-label-style/softbadge/.code={\def\vnthpt@tflabelstyle{softbadge}},
+  solution-sections/.is choice,
+  solution-sections/flow/.code={\vnthpt@flowsectionstrue},
+  solution-sections/fullwidth/.code={\vnthpt@flowsectionsfalse},
+--- step4/vnthptbook-support.code.tex
++++ step5/vnthptbook-support.code.tex
+@@ -10,12 +10,38 @@
+   \@tempcntb=\zref@extractdefault{\vnthpt@tfpreviouslabel}{abspage}{0}\relax
+   \ifnum\@tempcnta>\@tempcntb\relax
+    \ifnum\@tempcntb>0\relax
+-    {\vnthpt@fontmeta\color{subcolor}Câu~\thequestion\space (tiếp)\par}\nobreak
++    {\vnthpt@fontmeta\color{maincolor!75!black}Câu~\thequestion\space (tiếp)\par}\nobreak
+    \fi
+   \fi}}
+-\colorlet{vnthptprotrue}{green!45!black}
+-\colorlet{vnthptprofalse}{red!70!black}
+-\colorlet{vnthptprowarn}{orange!85!black}
++\newcommand\vnthpt@supportpalette{%
++ \ifvnthpt@print
++  \colorlet{vnthptprotrue}{black!80}\colorlet{vnthptprofalse}{black!65}\colorlet{vnthptprowarn}{black!70}%
++ \else\ifdefstring{\vnthpt@theme}{monochrome}{%
++  \colorlet{vnthptprotrue}{black!80}\colorlet{vnthptprofalse}{black!65}\colorlet{vnthptprowarn}{black!70}%
++ }{\colorlet{vnthptprotrue}{green!25!black}\colorlet{vnthptprofalse}{red!40!black}\colorlet{vnthptprowarn}{orange!55!black}}\fi}
++\vnthpt@supportpalette
++\newcommand\vnthpt@tflabelstyle{plain}
++% One family: common text inset, vertical padding, spacing and title rhythm.
++% Open feedback stays white; warning and calculator roles retain their cues.
++\tcbset{vnthpt support/.style={enhanced,breakable,frame hidden,boxrule=0pt,
++ boxsep=0pt,arc=0pt,left=2\vnthpt@unit,right=2\vnthpt@unit,
++ top=1.5\vnthpt@unit,bottom=1.5\vnthpt@unit,
++ before skip=\vnthpt@spaceblockbefore,after skip=\vnthpt@spaceblockafter},
++ vnthpt support open/.style={colback=white},
++ vnthpt support warning/.style={colback=vnthptprowarn!3!white,
++ borderline west={2\vnthpt@rule}{0pt}{vnthptprowarn}},
++ vnthpt support calculator/.style={colback=bglight!60!white,
++ borderline west={\vnthpt@rule}{0pt}{maincolor!65!black}},
++ vnthpt support truth/.style={colback=vnthpt@pro@edge!2!white,
++ top=\vnthpt@unit,bottom=\vnthpt@unit,
++ before skip=\vnthpt@spacerelated,after skip=\vnthpt@spacerelated,
++ borderline west={\vnthpt@rule}{0pt}{vnthpt@pro@edge}}}
++\newcommand\vnthpt@tflabel[1]{%
++ \ifdefstring{\vnthpt@tflabelstyle}{softbadge}{%
++  \tcbox[on line,boxsep=0pt,colback=vnthpt@pro@edge!7!white,colframe=white,
++   colupper=vnthpt@pro@edge,boxrule=0pt,arc=1pt,left=\vnthpt@unit,right=\vnthpt@unit,
++   top=.25\vnthpt@unit,bottom=.25\vnthpt@unit]{\vnthpt@fontmeta\bfseries #1)~\vnthpt@pro@word}%
++ }{{\vnthpt@fontmeta\bfseries\color{vnthpt@pro@edge}#1)~\vnthpt@pro@word}}}
+ \newcounter{vnthpttfsolitem}
+ \newcommand\vnthpt@pro@tfkey{}
+ \newcommand\vnthpt@pro@tfchar{}
+@@ -28,9 +54,10 @@
+  \vnthpt@tfcontinuation
+  \begingroup\vnthpt@pro@checktruth{#2}%
+  \ifvnthpt@pro@truth\colorlet{vnthpt@pro@edge}{vnthptprotrue}\def\vnthpt@pro@word{ĐÚNG}\else\colorlet{vnthpt@pro@edge}{vnthptprofalse}\def\vnthpt@pro@word{SAI}\fi
+- \begin{tcolorbox}[enhanced,breakable,colback=vnthpt@pro@edge!3!white,colframe=vnthpt@pro@edge!25!white,boxrule=\vnthpt@hairline,arc=2pt,left=2\vnthpt@unit,right=2\vnthpt@unit,top=\vnthpt@unit,bottom=\vnthpt@unit,before skip=\vnthpt@spacerelated,after skip=\vnthpt@spacerelated,borderline west={\vnthpt@emphasis}{0pt}{vnthpt@pro@edge},title after break={Câu~\thequestion\space (tiếp) · ý #1},fonttitle=\vnthpt@fontmeta,coltitle=subcolor,colbacktitle=white]
++ \begin{tcolorbox}[vnthpt support,vnthpt support truth,
++ title after break={Câu~\thequestion\space (tiếp) · ý #1},fonttitle=\vnthpt@fontmeta,coltitle=maincolor!75!black,colbacktitle=white]
+  \zref@labelbyprops{\vnthpt@tfrowlabel}{abspage}%
+- \tcbox[on line,colback=vnthpt@pro@edge,colframe=vnthpt@pro@edge,colupper=white,boxrule=0pt,arc=2pt,left=5pt,right=5pt,top=2pt,bottom=2pt]{\sffamily\bfseries\scriptsize #1)~\vnthpt@pro@word}\par\nobreak\vspace{\vnthpt@spacelabel}#3\par\nobreak
++ \vnthpt@tflabel{#1}\par\nobreak\vspace{\vnthpt@spacelabel}#3\par\nobreak
+  \zref@labelbyprops{\vnthpt@tfrowlabel.end}{abspage}%
+  \end{tcolorbox}\endgroup
+  \edef\vnthpt@tfpreviouslabel{\vnthpt@tfrowlabel.end}}
+@@ -43,40 +70,35 @@
+  \vnthpt@pro@tfrow{\alph{vnthpttfsolitem}}{\vnthpt@pro@tfchar}{#1}%
+  }{\IfNoValueTF{#3}{\PackageError{vnthptbook}{tfitem needs explanation}{Use \string\tfitem{a}{D}{explanation}}}{\stepcounter{vnthpttfsolitem}\vnthpt@pro@tfrow{#1}{#2}{#3}}}}
+ \newcommand\vnthpt@pro@calcicon{\tikz[baseline=-.5ex,x=1pt,y=1pt]{\draw[rounded corners=1pt,line width=.8pt](0,0)rectangle(11,15);\draw(2,10)rectangle(9,13);\foreach \x in {3,5.5,8}{\foreach \y in {2,4.5,7}{\fill(\x,\y)circle[radius=.7pt];}}}}
+-\newcommand\vnthpt@pro@callout[4]{\par\begin{tcolorbox}[enhanced,breakable,colback=#2,colframe=#1!35!white,boxrule=\vnthpt@rule,arc=2pt,left=2\vnthpt@unit,right=2\vnthpt@unit,top=1.5\vnthpt@unit,bottom=1.5\vnthpt@unit,before skip=\vnthpt@spaceblockbefore,after skip=\vnthpt@spaceblockafter,borderline west={\vnthpt@emphasis}{0pt}{#1}]
+- {\vnthpt@fontlabel\color{#1}#3\par}\nobreak\vspace{\vnthpt@spacelabel}#4\end{tcolorbox}\par}
+-
+-% 2.6: four visual roles; feedback is an open typographic container.
++% Capture the caller's paragraph spacing before tcolorbox restores its parbox.
++\newcommand\vnthpt@pro@support[4]{\par\begingroup
++ \edef\vnthpt@supportparskip{\the\parskip}%
++ \begin{tcolorbox}[vnthpt support,#1]
++ \setlength\parskip{\vnthpt@supportparskip}%
++ \vnthpt@supportparagraph{\vnthpt@fontmeta\bfseries\color{#2}#3\par}\nobreak
++ \vspace{\vnthpt@spacelabel}\vnthpt@supportparagraph #4\par
++ \end{tcolorbox}\endgroup\par}
++\newcommand\vnthpt@pro@callout[4]{%
++ \vnthpt@pro@support{colback=#2,borderline west={\vnthpt@rule}{0pt}{#1}}{#1}{#3}{#4}}
++
++% Teacher feedback uses the same base, with a flush inset at its parent level.
+ \newtcolorbox{vnthptfeedback}[2]{%
+- enhanced,breakable,lines before break=4,frame hidden,colback=white,boxrule=0pt,
+- boxsep=0pt,left=0pt,right=0pt,top=\vnthpt@unit,bottom=0pt,
+- before skip=\vnthpt@spaceblockbefore,after skip=\vnthpt@spaceblockafter,
++ vnthpt support,vnthpt support open,lines before break=4,
++ left=0pt,right=0pt,top=\vnthpt@unit,bottom=0pt,
+  before upper={{\vnthpt@fontlabel\color{#1}#2\par}%
+   \nobreak\vspace{\vnthpt@spacelabel}\nobreak\noindent}}
+ \newcommand\vnthptsolhintbox[1]{%
+- \par\addvspace{\vnthpt@spaceblockbefore}\vnthpt@supportparagraph
+- {\vnthpt@fontmeta\bfseries\color{subcolor}\ensuremath{\rightarrow}\enspace HƯỚNG DẪN}\par\nobreak
+- \vspace{\vnthpt@spacelabel}\vnthpt@supportparagraph{\itshape #1\par}\addvspace{\vnthpt@spaceblockafter}}
++ \vnthpt@pro@support{vnthpt support open}{maincolor!75!black}
++  {\ensuremath{\rightarrow}\enspace HƯỚNG DẪN}{\itshape #1}}
+ \NewDocumentCommand\guidance{+m}{\vnthptsolhintbox{#1}}
+ \newcommand\remarkbox[1]{%
+- \par\addvspace{\vnthpt@spaceblockbefore}\vnthpt@supportparagraph
+- {\vnthpt@fontmeta\bfseries\color{subcolor}NHẬN XÉT}\par\nobreak
+- \vspace{\vnthpt@spacelabel}\vnthpt@supportparagraph #1\par\addvspace{\vnthpt@spaceblockafter}}
++ \vnthpt@pro@support{vnthpt support open}{maincolor!75!black}{NHẬN XÉT}{#1}}
+ \newcommand\pitfall[1]{%
+- \par\begin{tcolorbox}[enhanced,breakable,frame hidden,boxrule=0pt,
+- colback=vnthptprowarn!5!white,boxsep=0pt,arc=0pt,
+- left=2\vnthpt@unit,right=2\vnthpt@unit,top=1.5\vnthpt@unit,bottom=1.5\vnthpt@unit,
+- before skip=\vnthpt@spaceblockbefore,after skip=\vnthpt@spaceblockafter,
+- borderline west={\vnthpt@emphasis}{0pt}{vnthptprowarn}]
+- {\vnthpt@fontmeta\bfseries\color{vnthptprowarn}\ensuremath{\triangle}\enspace LƯU Ý}\par\nobreak
+- \vspace{\vnthpt@spacelabel}#1\end{tcolorbox}\par}
++ \vnthpt@pro@support{vnthpt support warning}{vnthptprowarn}
++  {\ensuremath{\triangle}\enspace LƯU Ý}{#1}}
+ \newcommand\casio[1]{%
+- \par\begin{tcolorbox}[enhanced,breakable,frame hidden,boxrule=0pt,
+- colback=bglight,boxsep=0pt,arc=2pt,
+- left=2\vnthpt@unit,right=2\vnthpt@unit,top=1.5\vnthpt@unit,bottom=1.5\vnthpt@unit,
+- before skip=\vnthpt@spaceblockbefore,after skip=\vnthpt@spaceblockafter]
+- {\vnthpt@fontmeta\bfseries\color{maincolor}\vnthpt@pro@calcicon\enspace MẸO MÁY TÍNH}\par\nobreak
+- \vspace{\vnthpt@spacelabel}#1\end{tcolorbox}\par}
++ \vnthpt@pro@support{vnthpt support calculator}{maincolor}
++  {\vnthpt@pro@calcicon\enspace MẸO MÁY TÍNH}{#1}}
+ 
+ % =============================================================
+ 
+--- step4/README.md
++++ step5/README.md
+@@ -110,6 +110,21 @@
+ 
+ `design-review/step4-2026-11-07/REVIEW.md` lưu bản đối chiếu, phép đo trực tiếp trên PDF và các kiểm tra hồi quy của bước này.
+ 
++### Đúng/Sai và họ hộp hỗ trợ
++
++Lời giải Đúng/Sai mặc định dùng nhãn chữ đậm màu trầm trên nền rất nhạt, thay cho nhãn nền đặc. Chữ ĐÚNG/SAI và ký hiệu ý luôn hiện rõ; đường nhấn bên dùng nét chung `rule`, không dùng nét nhấn lớn của tiêu đề. Cỡ nhãn theo vai trò `meta` (mặc định 9 pt), cùng hệ chữ với tiêu đề hỗ trợ.
++
++```tex
++\vnthptsetup{tf-label-style=plain}     % Mặc định: nhãn chữ
++\vnthptsetup{tf-label-style=softbadge} % Nhãn có nền nhạt, chữ đậm màu trầm
++```
++
++Hướng dẫn, Nhận xét, Lưu ý và Mẹo máy tính dùng chung cách dựng: lề chữ trái/phải 2 đơn vị, đệm trên/dưới 1,5 đơn vị, khoảng tiêu đề–nội dung 0,75 đơn vị và nhịp trước/sau 2/1 đơn vị. Hướng dẫn/Nhận xét giữ nền trắng và hình thức mở; Lưu ý có nền nhẹ và nét bên gấp đôi `rule`; Mẹo máy tính giữ biểu tượng và nền nhẹ với nét bên `rule`. Các ý Đúng/Sai dùng cùng lề chữ nhưng đệm đứng 1 đơn vị và nhịp nhóm nhỏ riêng. Đoạn thứ hai trở đi trong hộp giữ khoảng cách đoạn của ngữ cảnh gọi hộp.
++
++Các màu trạng thái và cảnh báo được làm trầm hơn. Khi dùng bản in hoặc theme monochrome, các vai trò này dùng xám; đổi theme bằng `\vnthptsetup` hoặc `\vnthptsettheme` cập nhật cả bảng màu hỗ trợ. Nội dung vẫn phân biệt được bằng chữ, biểu tượng và kiểu nhấn. Khối lời giải giáo viên dùng cùng kiểu cơ sở nhưng giữ lề riêng của cấp nội dung mẹ.
++
++`design-review/step5-2026-11-07/REVIEW.md` có ảnh hai kiểu nhãn, bản màu/đen trắng, phép đo căn chỉnh và tương phản, cùng kết quả kiểm tra.
++
+ Các cỡ chữ/leading trên dùng số pt, không thêm hậu tố. Cỡ chữ cần nằm trong 8–96 pt; leading không nhỏ hơn cỡ chữ. Khi tăng cỡ chữ, đặt cả hai khóa trong cùng lần cấu hình. Số cột lựa chọn: `auto`, `1`, `2`, `4`; số cột lời giải: `1`, `2`.
+ 
+ Khổ giấy, chế độ, chính sách in và lề gáy là tùy chọn lúc nạp gói. Chính sách `accessibility` chỉ đổi trong preamble. `accessibility=enhanced` ưu tiên bố cục tuyến tính, nên phương án và lời giải giữ một cột ngay cả khi nguồn cũ chọn nhiều cột. Các API `SetBook...`, `examtest`, `mcq`, `tfq`, `saq`, `essayq`, `solution` và các tùy chọn trước vẫn dùng được.

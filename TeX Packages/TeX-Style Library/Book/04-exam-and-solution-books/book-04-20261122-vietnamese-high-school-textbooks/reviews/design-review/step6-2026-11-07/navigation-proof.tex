@@ -1,0 +1,34 @@
+% !TeX program = xelatex
+\documentclass[11pt,oneside]{book}
+\usepackage{vnthptbook}
+\SetBookTitle{Navigation and label proof}
+\vnthptomrfalse\vnthptscorecardfalse
+\providecommand\NavProofTOC{\tableofcontents}
+\makeatletter
+\newcommand\NavProofBreak{\ifvnthpt@teacher\else\newpage\fi}
+\makeatother
+\newcommand\NavProofQuestion[1]{%
+\begin{mcq}[mucdo=#1,nguon={Tài liệu tham khảo}]
+SECOND-QUESTION. Choose one.\choices{\True 1}{2}{3}{4}
+\begin{solution}SECOND-STEP. The answer is one.\end{solution}
+\end{mcq}}
+\begin{document}
+\NavProofTOC
+\begin{examtest}[maso=MX-2026-A]{First navigation context}
+\exampart[type=mcq]{I}{Multiple choice}{}
+\begin{mcq}[mucdo=NB,nguon={Biên soạn minh họa}]
+FIRST-QUESTION. Choose one.\choices{\True 1}{2}{3}{4}
+\begin{solution}[flow]FIRST-STEP. A short argument.
+\NavProofBreak MIXED-TAIL. End of the first solution.\end{solution}
+\end{mcq}\end{examtest}
+\begin{examtest}[maso=MX-2026-B]{Second navigation context}
+\exampart[type=mcq]{I}{Multiple choice}{}
+\NavProofQuestion{NB}
+\NavProofQuestion{TH}
+\NavProofQuestion{VD}
+\NavProofQuestion{VDC}
+\SetBookNavigation{Trang chuyển tiếp}
+GENERIC-NAV. This page ends in a general navigation context.
+\end{examtest}
+\printallsolutions
+\end{document}

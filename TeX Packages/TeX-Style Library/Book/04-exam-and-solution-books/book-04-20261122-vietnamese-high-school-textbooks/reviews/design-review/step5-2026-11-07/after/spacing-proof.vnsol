@@ -1,0 +1,4 @@
+\vnthptsolexambegin{1}
+\vnthptsolpart{1}{1}
+\vnthptsolentry{1}{1}{1}{\vnthptsolutiontext {flow}{\noindent SOL-A. A single line of solution text.\par \noindent SOL-B. A single line of solution text.\par \vnthptsetup {density=relaxed} \noindent LIVE-A. A single line after changing density.\par \noindent LIVE-B. A single line after changing density.}}
+\vnthptsolexamend{1}

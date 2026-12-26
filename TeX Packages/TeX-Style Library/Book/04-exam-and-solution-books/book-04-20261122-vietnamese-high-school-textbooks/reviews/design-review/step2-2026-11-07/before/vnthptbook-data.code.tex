@@ -1,0 +1,261 @@
+% vnthptbook 3.1 — data
+\newif\ifvnthpt@inexam
+\newcounter{examcount}
+\newcounter{partinexam}
+\newcounter{question}
+\newcommand{\vnthpt@anchorprefix}{P}
+\def\theHexamcount{\arabic{examcount}}
+\def\theHpartinexam{\theexamcount.\arabic{partinexam}}
+
+\newcommand{\vnthpt@defcont}{false}
+\newcommand{\vnthptcontinuous}[1]{\renewcommand{\vnthpt@defcont}{#1}}
+
+
+\newcommand{\vnthpt@padthree}[1]{\ifnum#1<100 0\fi\ifnum#1<10 0\fi\number#1}
+\newwrite\vnthpt@solout
+\newif\ifvnthpt@solopen
+\newcommand{\vnthpt@solfilename}{\jobname.vnsol}
+\AtBeginDocument{%
+  \immediate\openout\vnthpt@solout=\vnthpt@solfilename\relax
+  \vnthpt@solopentrue}
+\newcommand{\vnthptclosesolutions}{%
+  \ifvnthpt@solopen
+    \immediate\closeout\vnthpt@solout
+    \vnthpt@solopenfalse
+  \fi}
+\AtEndDocument{\vnthptclosesolutions\let\vnthpt@omr@auxitem\@gobblefour}
+\newcommand{\vnthpt@iwrite}[1]{%
+  \ifvnthpt@solopen\immediate\write\vnthpt@solout{#1}\fi}
+\newcommand{\vnthptwritesol}[4]{%
+  \ifvnthpt@solopen
+    \begingroup
+      \long\def\vnthpt@tmpbody{#4}%
+      \immediate\write\vnthpt@solout{%
+        \string\vnthptsolentry{#1}{#2}{#3}%
+        {\expandafter\unexpanded\expandafter{\vnthpt@tmpbody}}}%
+    \endgroup
+  \fi}
+\newcommand{\vnthptregistersol}[1]{%
+  \vnthptwritesol{\theexamcount}{\thepartinexam}{\thequestion}{#1}}
+\newcommand{\vnthpt@incr}[1]{%
+  \ifcsdef{#1}{}{\csgdef{#1}{0}}%
+  \csnumgdef{#1}{\csuse{#1}+1}}
+\newcommand\vnthpt@cachedkey[4]{\csgdef{vnthpt@cachekey@#1@#2@#3}{#4}}
+\newcommand{\vnthptgetkey}[3]{\csuse{vnthpt@key@#1@#2@#3}}
+\newcommand{\vnthptnkeys}[2]{\ifcsdef{vnthpt@nq@#1@#2}{\csuse{vnthpt@nq@#1@#2}}{0}}
+\newcommand{\vnthptexammeta}[2]{\csuse{vnthpt@em@#1@#2}}
+\newcommand{\vnthptpartmeta}[3]{\csuse{vnthpt@pm@#1@#2@#3}}
+\newcommand{\vnthptforeachkey}[3]{%
+  \ifcsdef{vnthpt@keylist@#1@#2}{\forlistcsloop{#3}{vnthpt@keylist@#1@#2}}{}}
+\newcommand{\vnthptanschar}[2]{\StrChar{#1}{#2}}
+\newcommand{\vnthptdisptf}[1]{%
+  \IfEqCase{#1}{{D}{Đ}{T}{Đ}{S}{S}{F}{S}}[?]}
+\pgfkeys{%
+  /vnthpt/exam/maso/.store in=\vnthpt@e@maso,
+  /vnthpt/exam/nam/.store in=\vnthpt@e@nam,
+  /vnthpt/exam/thoigian/.store in=\vnthpt@e@thoigian,
+  /vnthpt/exam/cachthuc/.store in=\vnthpt@e@cachthuc,
+  /vnthpt/exam/truong/.store in=\vnthpt@e@truong,
+  /vnthpt/exam/mon/.store in=\vnthpt@e@mon,
+  /vnthpt/exam/mota/.store in=\vnthpt@e@mota,
+  /vnthpt/exam/format/.store in=\vnthpt@e@format,
+  /vnthpt/exam/lientuc/.store in=\vnthpt@e@lientuc,
+}
+\newcommand{\vnthpt@e@init}{%
+  \def\vnthpt@e@maso{}%
+  \edef\vnthpt@e@nam{\vnthpt@bookyear}%
+  \def\vnthpt@e@thoigian{90 phút}%
+  \def\vnthpt@e@cachthuc{}%
+  \def\vnthpt@e@truong{}%
+  \def\vnthpt@e@mon{Toán}%
+  \def\vnthpt@e@mota{}%
+  \def\vnthpt@e@format{new}%
+  \edef\vnthpt@e@lientuc{\vnthpt@defcont}}
+\newcommand{\vnthpt@tocdesc}{}
+\newcommand{\vnthpt@joinadd}[1]{%
+  \ifdefempty{#1}{}{%
+    \ifdefempty{\vnthpt@tocdesc}{}{\appto\vnthpt@tocdesc{\space·\space}}%
+    \expandafter\appto\expandafter\vnthpt@tocdesc\expandafter{#1}}}
+\newcommand{\vnthpt@storemeta}[2]{%
+  \csxdef{vnthpt@em@\theexamcount @#1}{\unexpanded\expandafter{#2}}}
+
+\newcommand\vnthptregisterkey[1]{%
+ \vnthpt@dataevent{\noexpand\VNAnswerData{\theexamcount}{\thepartinexam}{\thequestion}{#1}}
+  \ifcsdef{vnthpt@key@\theexamcount @\thepartinexam @\thequestion}%
+    {\PackageWarning{vnthptbook}%
+      {Trùng đáp án: đề \theexamcount, phần \thepartinexam, câu \thequestion}}%
+    {\csxdef{vnthpt@key@\theexamcount @\thepartinexam @\thequestion}{#1}%
+     \listcsxadd{vnthpt@keylist@\theexamcount @\thepartinexam}{\thequestion}%
+     \vnthpt@incr{vnthpt@nq@\theexamcount @\thepartinexam}%
+     \if@filesw\begingroup
+       \edef\vnthpt@cachevalue{#1}%
+       \immediate\write\@auxout{\string\vnthpt@cachedkey{\theexamcount}{\thepartinexam}{\thequestion}{\vnthpt@cachevalue}}%
+     \endgroup\fi}}
+
+\def\theHquestion{\vnthpt@anchorprefix.\arabic{examcount}.\arabic{partinexam}.\arabic{question}}
+
+\newcommand\vnthpt@setdeftype{%
+  \ifdefstring{\vnthpt@e@format}{old}{\def\vnthpt@p@type{mcq}}{%
+    \ifcase\value{partinexam}\def\vnthpt@p@type{mcq}\or\def\vnthpt@p@type{mcq}%
+    \or\def\vnthpt@p@type{tfq}\or\def\vnthpt@p@type{saq}%
+    \or\def\vnthpt@p@type{essayq}\else\def\vnthpt@p@type{mcq}\fi}}
+
+\newcommand\vnthpt@mx@init[1]{\forcsvlist{\vnthpt@mx@initone{#1}}{NB,TH,VD,VDC,NONE}}
+
+\newcommand\vnthpt@mx@initone[2]{\csxdef{vnthpt@mx@#1@#2}{0}}
+
+\newcommand\vnthpt@mx@get[2]{\ifcsdef{vnthpt@mx@#1@#2}{\csuse{vnthpt@mx@#1@#2}}{0}}
+
+\newcommand\vnthptmatrixcount[2]{\vnthpt@mx@get{#1}{#2}}
+
+\newcommand\vnthpt@mx@increase[2]{\ifcsdef{vnthpt@mx@#1@#2}{}{\csxdef{vnthpt@mx@#1@#2}{0}}\csxdef{vnthpt@mx@#1@#2}{\number\numexpr\csuse{vnthpt@mx@#1@#2}+1\relax}}
+
+\newcommand\vnthpt@mx@record{\ifnum\value{examcount}>0\relax
+ \ifboolexpr{test {\ifdefstring{\vnthpt@q@mucdo}{NB}} or test {\ifdefstring{\vnthpt@q@mucdo}{TH}} or test {\ifdefstring{\vnthpt@q@mucdo}{VD}} or test {\ifdefstring{\vnthpt@q@mucdo}{VDC}}}{\vnthpt@mx@increase{\arabic{examcount}}{\vnthpt@q@mucdo}}{\vnthpt@mx@increase{\arabic{examcount}}{NONE}}\fi}
+
+\newcommand\vnthptmatrixtotal[1]{\number\numexpr\vnthpt@mx@get{#1}{NB}+\vnthpt@mx@get{#1}{TH}+\vnthpt@mx@get{#1}{VD}+\vnthpt@mx@get{#1}{VDC}+\vnthpt@mx@get{#1}{NONE}\relax}
+
+\newcommand\vnthpt@omr@init[1]{\forcsvlist{\vnthpt@omr@initone{#1}}{mcq,tfq,saq}}
+
+\newcommand\vnthpt@omr@initone[2]{\csxdef{vnthpt@omr@live@#1@#2@n}{0}}
+
+\newcommand\vnthpt@omr@store[5]{%
+ \ifcsdef{vnthpt@omr@#1@#2@#3@n}{}{\csxdef{vnthpt@omr@#1@#2@#3@n}{0}}%
+ \edef\vnthpt@omr@next{\number\numexpr\csuse{vnthpt@omr@#1@#2@#3@n}+1\relax}%
+ \csxdef{vnthpt@omr@#1@#2@#3@n}{\vnthpt@omr@next}%
+ \csxdef{vnthpt@omr@#1@#2@#3@\vnthpt@omr@next @part}{#4}%
+ \csxdef{vnthpt@omr@#1@#2@#3@\vnthpt@omr@next @question}{#5}}
+
+\newcommand\vnthpt@omr@auxitem[4]{\vnthpt@omr@store{cache}{#1}{#2}{#3}{#4}}
+
+\newcommand\vnthpt@omr@record{%
+ \ifnum\value{examcount}>0\relax
+ \ifboolexpr{test {\ifdefstring{\vnthpt@qtype}{mcq}} or test {\ifdefstring{\vnthpt@qtype}{tfq}} or test {\ifdefstring{\vnthpt@qtype}{saq}}}{%
+  \vnthpt@omr@store{live}{\arabic{examcount}}{\vnthpt@qtype}{\arabic{partinexam}}{\arabic{question}}%
+  \if@filesw\immediate\write\@auxout{\string\vnthpt@omr@auxitem{\arabic{examcount}}{\vnthpt@qtype}{\arabic{partinexam}}{\arabic{question}}}\fi
+ }{}\fi}
+
+\newcommand\vnthpt@omr@getcount[2]{\ifcsdef{vnthpt@omr@\vnthpt@omr@source @#1@#2@n}{\csuse{vnthpt@omr@\vnthpt@omr@source @#1@#2@n}}{0}}
+
+\newcommand\vnthpt@omr@itempart[3]{\csuse{vnthpt@omr@\vnthpt@omr@source @#1@#2@#3@part}}
+
+\newcommand\vnthpt@omr@itemquestion[3]{\csuse{vnthpt@omr@\vnthpt@omr@source @#1@#2@#3@question}}
+
+\ExplSyntaxOn
+\int_new:N \l__vnmx_total_int
+\int_new:N \l__vnmx_count_int
+\int_new:N \l__vnmx_floor_int
+\int_new:N \l__vnmx_left_int
+\int_new:N \l__vnmx_best_int
+\tl_new:N \l__vnmx_best_tl
+\cs_new_protected:Npn \vnthptMatrixPrepare #1
+ {
+  \int_set:Nn \l__vnmx_total_int {\vnthptmatrixtotal{#1}}
+  \int_set:Nn \l__vnmx_left_int {1000}
+  \clist_map_inline:nn {NB,TH,VD,VDC,NONE}
+   {
+    \int_set:Nn \l__vnmx_count_int {\vnthpt@mx@get{#1}{##1}}
+    \int_zero:N \l__vnmx_floor_int
+    \int_compare:nNnT {\l__vnmx_total_int}>{0}
+     {\int_set:Nn \l__vnmx_floor_int {\int_div_truncate:nn {1000*\l__vnmx_count_int}{\l__vnmx_total_int}}}
+    \cs_set:cpx {vnthpt@mx@tenths@##1}{\int_use:N \l__vnmx_floor_int}
+    \cs_set:cpx {vnthpt@mx@remainder@##1}{\int_eval:n {1000*\l__vnmx_count_int-\l__vnmx_floor_int*\l__vnmx_total_int}}
+    \int_sub:Nn \l__vnmx_left_int {\l__vnmx_floor_int}
+   }
+  \int_compare:nNnT {\l__vnmx_total_int}>{0}
+   {
+    \int_step_inline:nn {\l__vnmx_left_int}
+     {
+      \int_set:Nn \l__vnmx_best_int {-1}\tl_clear:N \l__vnmx_best_tl
+      \clist_map_inline:nn {NB,TH,VD,VDC,NONE}
+       {
+        \int_compare:nNnT {\use:c{vnthpt@mx@remainder@####1}}>{\l__vnmx_best_int}
+         {\int_set:Nn \l__vnmx_best_int {\use:c{vnthpt@mx@remainder@####1}}\tl_set:Nn \l__vnmx_best_tl {####1}}
+       }
+      \cs_set:cpx {vnthpt@mx@tenths@\l__vnmx_best_tl}{\int_eval:n {\use:c{vnthpt@mx@tenths@\l__vnmx_best_tl}+1}}
+      \cs_set:cpn {vnthpt@mx@remainder@\l__vnmx_best_tl}{-1}
+     }
+   }
+ }
+\cs_new:Npn \vnthptMatrixNumber #1
+ {\int_eval:n {\int_div_truncate:nn{\use:c{vnthpt@mx@tenths@#1}}{10}},\int_mod:nn{\use:c{vnthpt@mx@tenths@#1}}{10}}
+\ExplSyntaxOff
+\pgfkeys{%
+  /vnthpt/part/type/.store in=\vnthpt@p@type,
+  /vnthpt/part/lientuc/.store in=\vnthpt@p@lientuc,
+}
+\pgfkeys{%
+  /vnthpt/q/mucdo/.store in=\vnthpt@q@mucdo,
+  /vnthpt/q/nguon/.store in=\vnthpt@q@nguon,
+  /vnthpt/q/diem/.store in=\vnthpt@q@diem,
+}
+\newcommand\vnthpt@databeginexam[2]{  \vnthpt@inexamtrue
+  \stepcounter{examcount}%
+  \setcounter{partinexam}{0}%
+  \setcounter{question}{0}%
+  \vnthpt@e@init
+  \pgfqkeys{/vnthpt/exam}{#1}%
+  \ifdefempty{\vnthpt@e@maso}%
+    {\edef\vnthpt@e@maso{\vnthpt@padthree{\value{examcount}}}}{}%
+  \def\vnthpt@curtype{mcq}%
+  \edef\vnthpt@solref{exam:sol:\theexamcount}%
+  \csgdef{vnthpt@em@\theexamcount @name}{#2}%
+  \vnthpt@storemeta{code}{\vnthpt@e@maso}%
+  \vnthpt@storemeta{school}{\vnthpt@e@truong}%
+  \vnthpt@storemeta{year}{\vnthpt@e@nam}%
+  \vnthpt@storemeta{time}{\vnthpt@e@thoigian}%
+  \vnthpt@storemeta{mode}{\vnthpt@e@cachthuc}%
+  \vnthpt@storemeta{subject}{\vnthpt@e@mon}%
+  \vnthpt@storemeta{format}{\vnthpt@e@format}%
+  \csgdef{vnthpt@em@\theexamcount @nparts}{0}%
+  \csgdef{vnthpt@pm@\theexamcount @0@type}{mcq}%
+  \def\vnthpt@tocdesc{}%
+  \ifdefempty{\vnthpt@e@mota}{%
+    \vnthpt@joinadd{\vnthpt@e@truong}%
+    \vnthpt@joinadd{\vnthpt@e@nam}%
+    \vnthpt@joinadd{\vnthpt@e@thoigian}%
+    \vnthpt@joinadd{\vnthpt@e@cachthuc}}%
+    {\let\vnthpt@tocdesc\vnthpt@e@mota}%
+  \csxdef{vnthpt@em@\theexamcount @desc}{\unexpanded\expandafter{\vnthpt@tocdesc}}%
+\vnthpt@dataevent{\noexpand\VNExamData{\theexamcount}{\unexpanded{#2}}{\vnthpt@e@maso}{\vnthpt@e@format}}
+\vnthpt@mx@init{\arabic{examcount}}\vnthpt@iwrite{\string\vnthptsolexambegin{\theexamcount}}}
+\newcommand\vnthpt@dataendexam{\vnthpt@iwrite{\string\vnthptsolexamend{\theexamcount}}}
+\newcommand\vnthpt@databeginpart[4]{%
+  \ifvnthpt@inexam\else
+    \PackageError{vnthptbook}{\string\exampart\space dùng ngoài môi trường examtest}%
+      {Hãy đặt \string\exampart\space bên trong \string\begin{examtest}...\string\end{examtest}.}%
+  \fi
+  \stepcounter{partinexam}%
+  \def\vnthpt@p@type{}%
+  \edef\vnthpt@p@lientuc{\vnthpt@e@lientuc}%
+  \pgfqkeys{/vnthpt/part}{#1}%
+  \ifdefempty{\vnthpt@p@type}{\vnthpt@setdeftype}{}%
+  \edef\vnthpt@curtype{\vnthpt@p@type}%
+  \ifdefstring{\vnthpt@p@lientuc}{true}{}{\setcounter{question}{0}}%
+  \csgdef{vnthpt@pm@\theexamcount @\thepartinexam @symbol}{#2}%
+  \csgdef{vnthpt@pm@\theexamcount @\thepartinexam @name}{#3}%
+  \csgdef{vnthpt@pm@\theexamcount @\thepartinexam @desc}{#4}%
+  \csxdef{vnthpt@pm@\theexamcount @\thepartinexam @type}{\vnthpt@curtype}%
+  \csxdef{vnthpt@em@\theexamcount @nparts}{\thepartinexam}%
+  \vnthpt@iwrite{\string\vnthptsolpart{\theexamcount}{\thepartinexam}}%
+}
+\newcommand\vnthpt@databeginquestion[2]{  \ifvnthpt@inexam\else
+    \PackageError{vnthptbook}{Question outside examtest}{Place questions inside the examtest environment.}%
+  \fi
+  \global\let\vnthpt@pending\relax
+  \def\vnthpt@qtype{#1}%
+  \def\vnthpt@q@mucdo{}\def\vnthpt@q@nguon{}\def\vnthpt@q@diem{}%
+  \pgfqkeys{/vnthpt/q}{#2}%
+\refstepcounter{question}
+\vnthpt@dataquestionfield{type}{\vnthpt@qtype}\vnthpt@dataquestionfield{level}{\vnthpt@q@mucdo}
+\vnthpt@dataquestionfield{source}{\vnthpt@q@nguon}\vnthpt@dataquestionfield{points}{\vnthpt@q@diem}
+\vnthpt@dataevent{\noexpand\VNQuestionData{\theexamcount}{\thepartinexam}{\thequestion}{\vnthpt@qtype}{\vnthpt@q@mucdo}{\vnthpt@q@diem}{\vnthpt@q@nguon}}
+\vnthpt@mx@record\vnthpt@omr@record}
+
+% Persistent semantic metadata and a text-only event stream for external tools.
+\newcommand\vnthptquestionmeta[4]{\csuse{vnthpt@qm@#1@#2@#3@#4}}
+\newcommand\vnthpt@dataquestionfield[2]{\csxdef{vnthpt@qm@\theexamcount @\thepartinexam @\thequestion @#1}{\unexpanded\expandafter{#2}}}
+\newwrite\vnthpt@dataout
+\AtBeginDocument{\immediate\openout\vnthpt@dataout=\jobname.vndata\relax}
+\AtEndDocument{\immediate\closeout\vnthpt@dataout}
+\newcommand\vnthpt@dataevent[1]{\begingroup\protected@edef\vnthpt@event{#1}\immediate\write\vnthpt@dataout{\unexpanded\expandafter{\vnthpt@event}}\endgroup}

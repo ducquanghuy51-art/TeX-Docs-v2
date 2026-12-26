@@ -1,0 +1,53 @@
+{
+  "source": "design/design_12 (CHECKPOINT v7): RHY-05, GEO-06, CMP-26, CMP-29, MATH-06, MATH-07, MATH-13; ADR-17",
+  "tolerance_bp": 0.25,
+  "pages": 4,
+  "settings": { "parskip": 6, "parindent": 0, "baselineskip": 12, "leftskip": 0, "abovedisplay": 12, "belowdisplay": 6 },
+  "page1": {
+    "deltas": [
+      ["leading inside a paragraph (pa-2 is line 4)", "pa-1", "pa-2", 36],
+      ["leading, forced line", "pa-2", "pb-1", 18],
+      ["18 before the first bullet", "pb-1", "bi-1", 18],
+      ["12 between bullets", "bi-1", "bi-2", 12],
+      ["18 after the list", "bi-2", "pc-1", 18],
+      ["18 above a lead-in", "pc-1", "pd-1", 18],
+      ["18 below a lead-in", "pd-1", "pe-1", 18],
+      ["plain paragraphs", "pe-1", "pf-1", 18],
+      ["display: 24 above + 18 below", "pf-1", "pg-1", 42],
+      ["display then a new paragraph: still 18 below", "ph-1", "pi-1", 42],
+      ["spacing returns to normal", "pi-1", "pj-1", 18]
+    ],
+    "left": [["pb-1", 164.0], ["pg-1", 164.0], ["pi-1", 164.0], ["fw-1", 56.0], ["mp-1", 164.0], ["tb-1", 171.84],
+             ["fn-1", 71.47]]
+  },
+  "page2": { "left": [["va-1", 167.75], ["vc-1", 59.75]] },
+  "page4": {
+    "deltas": [
+      ["a tall object: previous depth + 40 + 3, plus parskip", "ec-1", "ed-1", [49, 52.5]],
+      ["after a tall object, normal spacing", "ed-1", "ee-1", 18],
+      ["before a deep object, normal spacing", "ef-1", "eg-1", 18],
+      ["a deep object: 30 + next line height + 3, plus parskip", "eg-1", "eh-1", [45, 47]]
+    ],
+    "left": [["er-1", 185.75]]
+  },
+  "bullets": [["bi-1", 12, 164.0], ["bi-2", 12, 164.0], ["vb-1", 12, 167.75]],
+  "fraction": {
+    "axis": 2.5, "rule": 0.375, "thin": 0.22, "num": 1.81, "den": 6.53, "size": 8, "face_stretch": 1.078, "overhang": 0.2,
+    "pitch": [
+      ["plain lines", "la-1", "lb-1", 12],
+      ["a line with a fraction gets 3 extra", "lb-1", "lc-1", 15],
+      ["the line below stays on 12", "lc-1", "ld-1", 12],
+      ["two fractions still add 3 once", "ld-1", "le-1", 15],
+      ["thin bar, same leading", "le-1", "lf-1", 15],
+      ["nolead adds nothing", "lf-1", "lg-1", 12],
+      ["plain", "lg-1", "lh-1", 12],
+      ["\\IgmLineLead overrides with 5", "lh-1", "li-1", 17],
+      ["plain after", "li-1", "lj-1", 12]
+    ]
+  },
+  "radical_rule": 0.4,
+  "log_allow": [
+    "unicode-math Warning: I'm going to overwrite the following commands",
+    "unicode-math Warning: Using \\\\overbracket and \\\\underbracket from"
+  ]
+}

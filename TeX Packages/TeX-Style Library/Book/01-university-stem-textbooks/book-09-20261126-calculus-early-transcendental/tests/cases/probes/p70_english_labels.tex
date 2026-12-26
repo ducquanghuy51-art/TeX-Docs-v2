@@ -1,0 +1,21 @@
+%% BUG-39: the same document as p69 in English
+\documentclass{calcet}
+\begin{document}
+\tableofcontents
+\mainmatter\chapter{Probe}\section{Alpha}
+\begin{definition}\label{d}A.\end{definition}\begin{theorem}\label{t}B.\end{theorem}\begin{warning}C.\end{warning}
+\begin{note}D.\end{note}\begin{proof}E.\end{proof}
+\begin{example}\label{e}F.\solution[(a)] G.\end{example}
+\techmastery{H.}\noindent I \cref{d}; \cref{t,e}; \Cref{f}.\par
+\calcetfigure{\rule{60bp}{20bp}}\label{f}
+\begin{calcettable}{|c|c|}\hline x&y\\\hline\end{calcettable}
+\begin{quickcheck}\exercise q.\end{quickcheck}
+\begin{exerciseset}\exercise[graph] \exwriting r.\exfigure{\rule{40bp}{15bp}}
+\begin{calcettable}{|c|c|}\hline x&y\\\hline\end{calcettable}
+\begin{focusonconcepts}\exercise s.\end{focusonconcepts}\end{exerciseset}
+\begin{quickcheckanswers}\qcanswer{1}{2}\end{quickcheckanswers}
+\begin{chapterreview}\exercise t.\end{chapterreview}
+\newpage x\newpage
+\begin{makingconnections}\exercise u.\end{makingconnections}
+\newpage y\newpage z
+\end{document}

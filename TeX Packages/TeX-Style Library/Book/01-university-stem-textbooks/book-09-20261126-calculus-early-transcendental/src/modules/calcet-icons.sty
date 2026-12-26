@@ -1,0 +1,34 @@
+%% calcet-icons.sty -- L2 STR-06 pre-matter icons (mouse on red square, sunrise).  ADR-18: TikZ approximations.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-icons}[2026/11/26 v0.1.0 calcet icons (M4)]
+\makeatletter
+%% \calcetiicon{mouse|sunrise}: TikZ fragment, y-up, top-left corner of the 23.9 bp icon box at the current origin.
+\newcommand\calcetiicon[1]{\csname calcet@icon@#1\endcsname}
+\expandafter\def\csname calcet@icon@mouse\endcsname{%
+  \fill[calcet-red](0,0)rectangle(\calcetnum{ICON/size},-\calcetnum{ICON/size});
+  \draw[white,line width=1bp,line cap=round,line join=round]
+     (7.9,-13.5)..controls(7.9,-8.5)and(10.2,-7.2)..(12,-7.2)..controls(13.8,-7.2)and(16.0,-8.5)..(16.0,-13.5)
+     ..controls(16.0,-18.2)and(14.2,-20.6)..(12,-20.6)..controls(9.8,-20.6)and(7.9,-18.2)..(7.9,-13.5);   % body
+  \draw[white,line width=0.75bp](12,-7.2)--(12,-12.8)(7.9,-12.8)--(16.0,-12.8);                               % buttons
+  \draw[white,line width=0.75bp,line cap=round](12,-7.2)..controls(12,-4.6)and(15.6,-4.4)..(17.6,-3.4);}       % cable
+\expandafter\def\csname calcet@icon@sunrise\endcsname{%
+  \begin{scope}[yshift=-\calcetnum{ICON/size}bp]
+  \fill[calcet-orange](5.2,3.6)arc(180:0:6.8)--cycle;                                        % sun
+  \draw[calcet-orange,line width=1bp,line cap=round]
+    (12,12.4)--(12,15.6)(2.7,9.0)--(5.1,10.4)(21.3,9.0)--(18.9,10.4)(5.4,15.0)--(7.2,13.2)(18.6,15.0)--(16.8,13.2);
+  \draw[calcet-black,line width=1bp,line cap=round](1.6,3.6)--(22.3,3.6);                       % horizon
+  \draw[calcet-black,line width=0.75bp,line cap=round](5.0,1.4)--(19.0,1.4);
+  \end{scope}}
+%% ---- STR-24 / CMP-40 technology icons: 8.8 x 9.0 bp, 0.5 bp border, COL-20 (graph) / COL-21 (CAS) ----
+\newcommand\techicon[1]{\begin{tikzpicture}[x=1bp,y=1bp,baseline=0pt]
+  \csname calcet@techicon@#1\endcsname\end{tikzpicture}}
+\expandafter\def\csname calcet@techicon@graph\endcsname{%
+  \fill[calcet-iconyellow](0,0)rectangle(\calcetnum{STR-24/w},\calcetnum{STR-24/h});
+  \draw[calcet-curve,line width=0.5bp](1.0,1.2)..controls(3.0,8.6)and(5.6,0.4)..(7.8,7.8);
+  \draw[calcet-black,line width=\calcetnum{STR-24/line}bp](0,0)rectangle(\calcetnum{STR-24/w},\calcetnum{STR-24/h});}
+\expandafter\def\csname calcet@techicon@cas\endcsname{%
+  \fill[calcet-iconblue](0,0)rectangle(\calcetnum{STR-24/w},\calcetnum{STR-24/h});
+  \node[inner sep=0]at(\fpeval{\calcetnum{STR-24/w}/2},\fpeval{\calcetnum{STR-24/h}/2}){\csname calcet@fam@icon\endcsname\bfseries\fontsize{6}{6}\selectfont C};
+  \draw[calcet-black,line width=\calcetnum{STR-24/line}bp](0,0)rectangle(\calcetnum{STR-24/w},\calcetnum{STR-24/h});}
+\makeatother
+\endinput

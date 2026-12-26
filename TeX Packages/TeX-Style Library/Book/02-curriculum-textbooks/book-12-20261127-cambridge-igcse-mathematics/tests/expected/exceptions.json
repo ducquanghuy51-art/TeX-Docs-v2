@@ -1,0 +1,50 @@
+{
+  "_note": "Tiêu chí hoàn thành 2: MỌI ngoại lệ so với trang mẫu phải thuộc đúng một nhóm dưới đây, kèm bằng chứng. audit_dod.py đối chiếu hai chiều với reference.json. Không có nhóm 'lỗi của lớp': lỗi của lớp phải được sửa, không được miễn.",
+  "classes": {
+    "FONT": "Dax Regular/Medium/Black đang dùng là TTF chuyển đổi (người dùng duyệt miễn, M1).",
+    "ADR05": "Mẫu dùng SymbolStd / MT-Extra; máy không có nên lớp dùng glyph Minion Pro hoặc vẽ vector (ADR-05, đã duyệt phương án mặc định).",
+    "VIMO": "Sai lệch vi mô của mẫu mà 3B mục 8 yêu cầu KHÔNG mô phỏng.",
+    "MAUTAY": "Mẫu đặt tay riêng tại chỗ này: cùng cấu trúc ở chỗ khác lớp khớp, hoặc chính mẫu không nhất quán.",
+    "NGAT": "Khác thuật toán ngắt dòng: TeX tối ưu cả đoạn, mẫu nhồi đầy từng dòng. Nới khung không đổi chỗ ngắt.",
+    "TRICH": "Lỗi do cách trích chữ từ PDF mẫu, không có trên bản in."
+  },
+  "items": [
+    {"class": "FONT", "evidence": "Nhãn FAST FORWARD hẹp/rộng đều 0.72-0.78 ở mọi trang (nhãn canh phải, Dax Medium TTF).",
+     "keys": ["m6:2@196.57@124", "m6:2@427.45@124", "m6:4@684.56@124", "m6:5@597.89@129", "m8:6@270.08@124", "m8:9@169.24@129", "m9:16@466.50@124", "m11:18@201.67@124", "m12:7@658.34@129", "m12:13@488.92@129"]},
+    {"class": "VIMO", "evidence": "3B mục 8: lệch 0.33 giữa Rewind (48.52) và Fast forward (48.19). p.10 mẫu đặt hộp Rewind ở 48.19; lớp giữ 48.52 theo checklist M3.",
+     "keys": ["m9:10@604.69@63", "m9:10@618.29@48", "m9:10@630.29@48", "m9:10@642.29@48", "m9:10@654.29@48"]},
+    {"class": "VIMO", "evidence": "3B mục 8: cột phải Unit 3 ở 366.99 thay 366.61.",
+     "keys": ["m4:iii@553.68", "m4:iii@565.68", "m4:iii@582.35", "m4:iii@594.35", "m4:iii@606.35", "m4:iii@618.35", "m4:iii@630.34", "m4:iii@642.34", "m4:iii@654.34", "m4:iii@666.34", "m4:iii@678.34"]},
+    {"class": "VIMO", "evidence": "3B mục 8: nhãn 'Unit 4' lệch +0.48; rule Unit 1 bắt đầu cách nhãn 4.18 (khác 5.05-5.08).",
+     "keys": ["m4:iv@79.17", "m4:iii#0", "m4:iv#0"]},
+    {"class": "VIMO", "evidence": "3B mục 8: trang v mép trái 128.50 thay 128.98.",
+     "keys": ["m4:v@*"]},
+    {"class": "MAUTAY", "evidence": "Mẫu chỉ để MỘT dấu cách sau 'Chapter 8:' (đặc tả: hai); đo khoảng trắng trên dòng.",
+     "keys": ["m4:iii@439.45"]},
+    {"class": "MAUTAY", "evidence": "Tiêu đề hộp Key words p.22 lệch 0.11; cùng thành phần ở p.1 khớp.",
+     "keys": ["m5:22@212.83L"]},
+    {"class": "MAUTAY", "evidence": "Gạch phân số của mẫu rộng 3.75-4.09 cho cùng một chữ số 2.78: giãn tay; chữ đứng sau lệch theo.",
+     "keys": ["m6:2@572.05@475", "m6:2@572.05@403", "m6:2@413.55@360"]},
+    {"class": "MAUTAY", "evidence": "Dòng của mẫu giãn khoảng trắng 2.63 thay 2.27 chuẩn.",
+     "keys": ["m6:4@106.36@192", "m6:4@198.77@193"]},
+    {"class": "MAUTAY", "evidence": "Hộp lề một dòng của mẫu cao 24.68, hơn công thức đặc tả (23.34) vì nới tay cho chỉ số dưới.",
+     "keys": ["m6:shape:5@54,206"]},
+    {"class": "MAUTAY", "evidence": "Một hàng của mẫu dùng HAI baseline khác nhau (đo trên PDF mẫu); lớp đặt cả hàng trên một baseline.",
+     "keys": ["m8:3@513.69@380", "m9:10@320.01@109", "m9:12@236.18@443", "m9:12@522.69@433", "m9:12@522.69@453", "m9:12@536.64@450", "m12:13@650.03@422", "m10:15@144.17@205"]},
+    {"class": "MAUTAY", "evidence": "p.12 câu 9: hai hàng dùng chung cột tab nhưng mẫu đặt lệch nhau tới 0.86 (343.93/343.51, 408.37/409.23).",
+     "keys": ["m9:12@677.23@344", "m9:12@677.23@409", "m9:12@677.23@474"]},
+    {"class": "MAUTAY", "evidence": "Hộp ví dụ khớp mẫu trong 0.05, nhưng mẫu đặt thanh tiêu đề cách mép hộp 4.89 / 5.39 / 5.70 (lớp 5.45).",
+     "keys": ["m10:15@475.77@214", "m10:15@588.95@214", "m11:18@449.58@58"]},
+    {"class": "ADR05", "evidence": "Dấu '=' của SymbolStd rộng 4.94, glyph Minion dự phòng 5.22 (đo từng glyph); chữ quanh dấu dịch theo.",
+     "keys": ["m6:5@251.11@252", "m6:5@321.38@252", "m6:5@367.65@255", "m11:18@540.60@196", "m13:11@412.31@256"]},
+    {"class": "ADR05", "evidence": "Dấu căn, dấu 'vì vậy' và dấu trừ này trên mẫu là SymbolStd/hình vẽ; lớp vẽ vector.",
+     "keys": ["m9:10@667.66@364", "m9:10@667.66@490", "m8:3@382.60@59", "m12:13@608.48@261"]},
+    {"class": "TRICH", "evidence": "PDF mẫu trích ra 'Workedexampple' (K-9); trên bản in là 'Worked example'. Vị trí khớp (dx 0.00, dy 0.02).",
+     "keys": ["m6:4@549.23@58"]},
+    {"class": "NGAT", "evidence": "p.viii: dòng mẫu vừa khít bề rộng khung (583.93/583.94); nới ack.fit từ 0.6 xuống -0.2 không đổi chỗ ngắt.",
+     "keys": ["m3:viii@213.39", "m3:viii@225.39"]}
+  ],
+  "tolerances": {
+    "m4:width_medium": {"class": "FONT", "evidence": "Bề rộng dòng Dax Medium nới 1.3 vì TTF chuyển đổi thiếu kerning; Bold/Black (OTF) vẫn khớp."}
+  }
+}

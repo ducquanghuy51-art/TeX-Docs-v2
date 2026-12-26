@@ -1,0 +1,31 @@
+{
+ "exceptions": [
+  {
+   "page": 5,
+   "column": 1,
+   "slot": 24,
+   "segment": "title",
+   "metric": "A5",
+   "max_abs_gap": 4.8,
+   "reason": "Dòng mở đầu bằng nhãn đậm, hẹp hơn 1,31%: độ co của chữ đậm trong bản gốc dao động giữa các nhãn (0,947-0,986) còn class dùng một hệ số. Người dùng chấp nhận ngày 2026-11-29."
+  },
+  {
+   "page": 5,
+   "column": 1,
+   "slot": 34,
+   "segment": "title",
+   "metric": "A5",
+   "max_abs_gap": 4.22,
+   "reason": "Dòng Times thường, hẹp hơn 1,03%, vượt ngưỡng 0,13U. Cả trang hẹp hơn trung vị 0,42%; không tăng cỡ chữ thân riêng cho trang này. Người dùng chấp nhận ngày 2026-11-29."
+  },
+  {
+   "page": 5,
+   "column": 2,
+   "slot": 0,
+   "segment": "title",
+   "metric": "A5",
+   "max_abs_gap": 5.63,
+   "reason": "Dòng mở đầu bằng nhãn đậm, hẹp hơn 1,41%: nhãn này trong bản gốc co ít hơn hệ số chung. Người dùng chấp nhận ngày 2026-11-29."
+  }
+ ]
+}

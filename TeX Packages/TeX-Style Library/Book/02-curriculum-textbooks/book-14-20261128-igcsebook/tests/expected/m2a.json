@@ -1,0 +1,32 @@
+{
+  "source": "design/design_09 (CHECKPOINT v6): GEO-01, 02, 06, 08; CMP-07, 07R, 08, 08R, 30, 31, 32, 38",
+  "tolerance_bp": 0.25,
+  "draw_tolerance_bp": 0.3,
+  "colour_tolerance": 0.002,
+  "pages": 23,
+  "dimensions": { "paperwidth": 535.748, "paperheight": 697.323, "textwidth": 420, "textheight": 571.17,
+                  "topskip": 7.15 },
+  "lines_per_full_page": 48,
+  "L": { "recto": 56.0, "verso": 59.75 },
+  "first_baseline": 81.15,
+  "folio": { "base": 667.22, "centre": { "recto": 466.08, "verso": 69.67 }, "size": 8 },
+  "tab": { "recto": [456.16, 476.0], "verso": [59.75, 79.59], "top": 657.62, "bottom": 705.83 },
+  "head": { "base": 44.3, "rule_y": 52.3, "rule_from_L": 1, "rule_to_L": 419, "dots": 106,
+            "num_from_L": 1, "title_from_L": 21, "recto_right_from_L": 420, "size": 10, "face_stretch": 1.058 },
+  "colours": { "neutral": [0.434, 0.441, 0.438], "T1": [0.652, 0.782, 0.0], "T3": [0.0, 0.663, 0.576] },
+  "side": {
+    "label": { "verso": { "x": 27.22, "y": 122.74, "dir": [0, -1] }, "recto": { "x": 508.53, "y": 100.05, "dir": [0, 1] }, "size": 10 },
+    "rule": { "verso": 35.22, "recto": 500.53, "top": 101.05, "bottom": 644.0, "dots": 137 },
+    "block_vertices": {
+      "verso": [[-8.5, 36.52], [36.38, 36.52], [44.32, 44.46], [44.32, 87.8], [-8.5, 87.8]],
+      "recto": [[499.37, 36.52], [544.25, 36.52], [544.25, 87.8], [491.43, 87.8], [491.43, 44.46]]
+    }
+  },
+  "print": { "sheet": [582.756, 744.331], "offset": 23.5,
+             "trimbox_size": [535.748, 697.323], "bleed": 8.504, "box_tolerance": 0.01,
+             "mark_length": 15, "mark_gap": 8.5 },
+  "log_allow": [
+    "unicode-math Warning: I'm going to overwrite the following commands",
+    "unicode-math Warning: Using \\\\overbracket and \\\\underbracket from"
+  ]
+}

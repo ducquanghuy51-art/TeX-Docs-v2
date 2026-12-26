@@ -1,0 +1,10 @@
+% Hành vi ba thang đo CMP-30, đặt tại toạ độ trang biết trước. Kiểm bằng tests/scripts/verify_showcase.py.
+\documentclass{mcs}
+\newcommand\putat[3]{\AddToHookNext{shipout/foreground}{\put(0,0){\kern#1\mcsU\lower#2\mcsU\hbox{#3}}}}
+\begin{document}
+\mcsTheme{ch1}\pagestyle{mcs-blank}
+\putat{300}{400}{\mcsdial{100}{100}{0}{60}{6}{0,1,2,3}{90}{70}}
+\putat{600}{300}{\mcsthermometer{70}{80}{10}{39,38,37,36}{2.5}}
+\putat{200}{800}{\mcsruler{100}{10}{2.0,2.1,2.2}{0.5}{100}{-90}}
+\null
+\end{document}

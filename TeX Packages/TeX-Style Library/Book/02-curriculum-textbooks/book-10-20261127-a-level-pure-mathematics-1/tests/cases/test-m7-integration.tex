@@ -1,0 +1,62 @@
+% Nghiệm thu M7b (tích hợp). Chạy trong alevelpm1/ (ba lượt):
+%   latexmk tests/test-m7-integration.tex
+%   python tests/py/measure_spans.py integration
+% Mục lục TỰ SINH từ \chapter, \section, apmreview, apmcrosstopic; chương mở ở
+% trang chẵn; tiền truyện La Mã, thân Ả Rập; hậu truyện không đánh số mục.
+% Option: \def\apmtestopts{print,nobleed} trước \input.
+\providecommand\apmtestopts{}
+\expandafter\documentclass\expandafter[\apmtestopts]{alevelpm1}
+\apmsetup{chapterimage=assets/chapter-placeholder.jpg}
+\title{Integration test}
+\author{APM}
+\begin{document}
+\frontmatter
+\tableofcontents
+\apmstubpage{Series introduction}
+\apmstubpage{How to use this book}
+
+\mainmatter
+\chapter{Quadratics}\label{ch:quad}
+\begin{apmobjectives}
+\item carry out the first objective
+\item finish the list with a full stop.
+\end{apmobjectives}
+\section{Solving quadratic equations by factorisation}\label{sec:fact}
+Body text, with a link to Chapter~\ref{ch:quad} on page~\pageref{ch:quad}.
+\begin{apmworked}\label{we:one}
+\apmsolrow{x^2 &= 1}{Take square roots.}
+\end{apmworked}
+\section{Angles between \texorpdfstring{0\textdegree}{0°} and
+  \texorpdfstring{90\textdegree}{90°}}
+See Worked example~\ref{we:one} and Section~\ref{sec:fact}.
+\begin{apmreview}
+\item A question.\apmmark{3}
+\end{apmreview}
+
+\chapter{Series}
+\section{Binomial expansion of \texorpdfstring{$(a+b)^n$}{(a + b)n}}
+Body of a chapter that opens on an even page.\apmtip{A note.}
+\begin{apmkeypoint}
+$(a+b)^2=a^2+2ab+b^2$
+\end{apmkeypoint}
+\section{A section about \apmterm{terms}}
+More text.
+\begin{apmchecklist}
+\apmckgroup{A group}
+\apmckitem{an item}
+\end{apmchecklist}
+\begin{apmreview}
+\item Another question.\apmmark{2}
+\end{apmreview}
+\begin{apmcrosstopic}
+\item A mixed question.\apmmark{5}
+\end{apmcrosstopic}
+
+\backmatter
+\apmstubpage{Practice exam-style paper}
+\chapter{Answers}
+\section{An unnumbered back-matter section}
+Answers go here.
+\apmstubpage{Glossary}
+\apmstubpage{Index}
+\end{document}

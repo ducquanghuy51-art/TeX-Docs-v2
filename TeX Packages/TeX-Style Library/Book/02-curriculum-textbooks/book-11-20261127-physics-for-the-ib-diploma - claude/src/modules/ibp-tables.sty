@@ -1,0 +1,139 @@
+% ibp-tables.sty -- CMP-27: bang du lieu. GEO-10, GEO-14.
+% Khong nen, khong duong doc. Rule tren va duoi hang tieu de DAM, con lai manh.
+% Dung array + rule tu ve: moi hang co strut rieng nen khoang tam rule - tam rule
+% = pitch, hang nhieu dong cao them dung 26 px moi dong.
+%
+%   \begin{ibtable}[dense=compact|relaxed|exam, width=natural|column|full|pair|<px>]
+%     {cot}{o tieu de & o tieu de}
+%     o & o \\          <- MOI hang than ket thuc bang \\, ke ca hang cuoi
+%   \end{ibtable}
+% Cot:  q  k  v        trai / giua / phai, rong theo noi dung
+%       L{px} C{px} R{px}   rong co dinh (tinh ca le trong), tu ngat dong
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-tables}[2026-11-29 v0.1 IB Physics: tables]
+\RequirePackage{ibp-core}
+\RequirePackage{ibp-colors}
+\RequirePackage{ibp-fonts}
+\RequirePackage{ibp-geometry}
+\RequirePackage{ibp-spacing}
+\RequirePackage{array}
+
+% ---- hinh hoc (px anh goc) ----
+% preset: pitch tieu de, pitch hang, baseline tieu de, baseline hang (tinh tu tam
+% rule phia tren), rule dam, rule manh
+\newcommand\ib@tabpreset[1]{%
+  \def\ib@tfx{0}\def\ib@theadname{TAB-HEAD}\def\ib@tbodyname{TAB-BODY}%
+  \csname ib@tabset@#1\endcsname}
+\def\ib@tabset@compact{%
+  \def\ib@thp{31.2}\def\ib@trp{31.17}\def\ib@thb{23.6}\def\ib@trb{23.5}%
+  \def\ib@theavy{2.75}\def\ib@tthin{1.45}}
+\def\ib@tabset@relaxed{%
+  \def\ib@thp{36.3}\def\ib@trp{36.35}\def\ib@thb{25.6}\def\ib@trb{26}%
+  \def\ib@theavy{2.75}\def\ib@tthin{1.45}}
+% exam (CMP-27, GEO-14), do tren trang 20 (GD10): hang du lieu DAU cao hon cac
+% hang sau 4.6 px; chu theo TYP-EXAM-TAB
+\def\ib@tabset@exam{%
+  \def\ib@thp{46.8}\def\ib@trp{52}\def\ib@thb{32.3}\def\ib@trb{36}%
+  \def\ib@theavy{2.4}\def\ib@tthin{1.1}\def\ib@tfx{4.6}%
+  \def\ib@theadname{EXAM-TABH}\def\ib@tbodyname{EXAM-TAB}}
+
+\newcommand*\ib@tabpad{17}                 % mep trai o -> goc chu
+\newcommand*\ibTabColumnPx{1013}           % du cot chu
+\newcommand*\ibTabFullPx{1255}             % toan khoi
+\newcommand*\ibTabPairPx{613}              % mot ben cua cap song song
+
+\newcommand\ib@cellfont{}
+% \\ phai duoc gan trong TUNG o: gan o ngoai bang khong den duoc cac o
+\newcommand\ib@cellsetup{\ib@cellfont\let\\\ib@endrow}
+\newcolumntype{q}{>{\ib@cellsetup\kern\ibpx{\ib@tabpad}}l<{\kern\ibpx{\ib@tabpad}}}
+\newcolumntype{k}{>{\ib@cellsetup\kern\ibpx{8.5}}c<{\kern\ibpx{8.5}}}
+\newcolumntype{v}{>{\ib@cellsetup\kern\ibpx{8.5}}r<{\kern\ibpx{\ib@tabpad}}}
+% \leavevmode TRUOC lenh doi mau: neu whatsit mau nam dau \vtop thi baseline cua
+% o p roi len dinh hop va cot p lech xuong mot dong
+\newcommand\ib@pcell{%
+  \leavevmode\ib@cellsetup
+  \hyphenpenalty\@M \exhyphenpenalty\@M}
+\newcolumntype{L}[1]{>{\ib@pcell\leftskip=\ibpx{\ib@tabpad}\relax
+  \rightskip=0pt plus 1fil\relax}p{\ibpx{#1}}}
+\newcolumntype{C}[1]{>{\ib@pcell\leftskip=0pt plus 1fil\relax
+  \rightskip=0pt plus 1fil\relax\parfillskip=0pt\relax}p{\ibpx{#1}}}
+\newcolumntype{R}[1]{>{\ib@pcell\leftskip=0pt plus 1fil\relax
+  \rightskip=\ibpx{\ib@tabpad}\relax\parfillskip=0pt\relax}p{\ibpx{#1}}}
+
+% E{px}: rong co dinh, KHONG le; A{px}: cot chu cai phuong an (dam, co than)
+\newcolumntype{E}[1]{>{\ib@pcell\rightskip=0pt plus 1fil\relax}p{\ibpx{#1}}}
+\newcolumntype{A}[1]{>{\ib@pcell\ibType{EXAM-LABEL}\relax
+  \rightskip=0pt plus 1fil\relax}p{\ibpx{#1}}}
+% dich chu trong o (tieu de cot dat rong hon gia tri); dung O DAU o
+\newcommand\ibhshift[1]{\kern\ibpx{#1}}
+% ten token duoc khai trien NGAY (ham nay goi ca trong \noalign)
+\newcommand\ib@setcellfont[1]{%
+  \xdef\ib@cellname{#1}%
+  \gdef\ib@cellfont{\ibType{\ib@cellname}\baselineskip=\ibbp{\ibBoxLeadValue}\relax}}
+
+% #1 pitch, #2 baseline, #3 rule tren, #4 rule duoi (px) -> strut cua hang
+\newcommand\ib@rowstrut[4]{%
+  \global\setbox\@arstrutbox=\hbox{\vrule
+    height\ibpx{\fpeval{(#2) - (#3)/2}}
+    depth\ibpx{\fpeval{(#1) - (#2) - (#4)/2}}
+    width\z@}}
+\newcommand\ib@tabrule[1]{%
+  \begingroup\color{ibURL}\hrule height\ibpx{#1}depth\z@\endgroup}
+
+\newcount\ib@trow
+\newcommand\ib@endrow{%
+  \cr\noalign{%
+    \global\advance\ib@trow\@ne
+    \ifnum\ib@trow=\@ne                   % vua xong hang tieu de
+      \ib@tabrule{\ib@theavy}%
+      \ib@setcellfont{\ib@tbodyname}%
+      \ib@rowstrut{\fpeval{\ib@trp+\ib@tfx}}{\fpeval{\ib@trb+\ib@tfx}}%
+        {\ib@theavy}{\ib@tthin}%
+    \else
+      \ib@tabrule{\ib@tthin}%
+      \ib@rowstrut{\ib@trp}{\ib@trb}{\ib@tthin}{\ib@tthin}%
+    \fi}}
+
+\newcommand\ib@tabbegin{%
+  \noalign{%
+    \global\ib@trow=\z@
+    \ib@tabrule{\ib@theavy}%
+    \ib@rowstrut{\ib@thp}{\ib@thb}{\ib@theavy}{\ib@theavy}}}
+
+\define@key{ibtab}{dense}{\def\ib@tdense{#1}}
+\define@key{ibtab}{width}{\def\ib@twidth{#1}}
+\RequirePackage{keyval}
+
+\newif\ifib@tstar
+\newcommand\ib@tabsetwidth{%
+  \ib@tstartrue
+  \def\ib@a{natural}\ifx\ib@twidth\ib@a\ib@tstarfalse\else
+  \def\ib@a{column}\ifx\ib@twidth\ib@a\edef\ib@twpx{\ibTabColumnPx}\else
+  \def\ib@a{full}\ifx\ib@twidth\ib@a\edef\ib@twpx{\ibTabFullPx}\else
+  \def\ib@a{pair}\ifx\ib@twidth\ib@a\edef\ib@twpx{\ibTabPairPx}\else
+    \edef\ib@twpx{\ib@twidth}\fi\fi\fi\fi}
+
+\newcommand\ib@tabopen[2]{% #1 cot, #2 tieu de
+  \setlength\tabcolsep{0pt}\setlength\arrayrulewidth{0pt}%
+  \setlength\extrarowheight{0pt}\renewcommand\arraystretch{1}%
+  \ib@setcellfont{\ib@theadname}%
+  \ifib@tstar
+    \def\ib@next{\begin{tabular*}{\ibpx{\ib@twpx}}[t]{@{\extracolsep{\fill}}#1@{}}}%
+  \else
+    \def\ib@next{\begin{tabular}[t]{@{}#1@{}}}%
+  \fi
+  \ib@next
+  \ib@tabbegin
+  #2\ib@endrow}
+
+\newenvironment{ibtable}[1][]
+  {\def\ib@tdense{relaxed}\def\ib@twidth{natural}%
+   \setkeys{ibtab}{#1}%
+   \ib@tabpreset{\ib@tdense}\ib@tabsetwidth
+   \ib@tabargs}
+  {\ifib@tstar\end{tabular*}\else\end{tabular}\fi
+   \egroup}
+% dat ca bang trong mot \hbox de dung lam vat the cho chu thich
+\newcommand\ib@tabargs[2]{%
+  \hbox\bgroup\ib@tabopen{#1}{#2}\ignorespaces}
+\endinput

@@ -1,0 +1,24 @@
+\documentclass{calcet}
+\begin{document}
+\chapter*{M1 -- font test}
+\makeatletter
+%% 1. every TYP role sampled
+\newcommand\tsamp[1]{\par\noindent{\calcettyp{#1}TYP-#1: Hxg fi 0 \calcetepsilon}}
+\tsamp{BODY}\tsamp{IT}\tsamp{BF}\tsamp{BI}\tsamp{INTRO}\tsamp{MNOTE}\tsamp{EXBODY}\tsamp{BIO}
+\tsamp{OPEN}\tsamp{SEC}\tsamp{SUBSEC}\tsamp{RUNIN}\par\noindent{\calcettyp{CHNUM}0}\tsamp{TOCCH}\tsamp{TOCSEC}
+\tsamp{TOCLT}\tsamp{EXLBL}\tsamp{SOL}\tsamp{MBOX}\tsamp{SIDEBAR}\tsamp{FOLIO}
+\par\medskip
+%% 2. width calibration against the SCL samples (ADR-03)
+\calcetmeasure{\calcettok{CAL-1/typ}}{\calcettok{CAL-1/text}}{\calcettok{CAL-1/bp}}
+\calcetmeasure{\calcettok{CAL-2/typ}}{\calcettok{CAL-2/text}}{\calcettok{CAL-2/bp}}
+\calcetmeasure{\calcettok{CAL-3/typ}}{\calcettok{CAL-3/text}}{\calcettok{CAL-3/bp}}
+\calcetmeasure{\calcettok{CAL-4/typ}}{\calcettok{CAL-4/text}}{\calcettok{CAL-4/bp}}
+\calcetmeasure{\calcettok{CAL-5/typ}}{\calcettok{CAL-5/text}}{\calcettok{CAL-5/bp}}
+\calcetmeasure{\calcettok{CAL-6/typ}}{\calcettok{CAL-6/text}}{\calcettok{CAL-6/bp}}
+%% 3. ligatures, small caps, math
+\par\noindent ligatures: fi fl ffi --- ``quotes'' ---  \calcetscbf{definition} \calcetsc{Example}\par
+\[ \varepsilon > 0,\quad f(x)=\frac{x^2}{\sqrt{2}},\quad \lim_{x\to a} f(x)=L,\quad \calcetepsilon \]
+%% 4. Vietnamese coverage (20 stacked-diacritic words)
+\par\noindent\calcettyp{BODY} Nguy\^{e}̃n Việt Nam, ngữ nghĩa, tượng trưng, thuyết phục, ước lượng, kiểm nghiệm, nghiêng, lược đồ, ứng dụng, mệnh đề, phương trình, đạo hàm, tích phân, giới hạn, liên tục, ệ ữ ợ ặ ầ ẫ.
+\par\noindent\calcettyp{OPEN} Nguyễn ệ ữ ợ
+\end{document}

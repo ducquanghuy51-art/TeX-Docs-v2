@@ -1,0 +1,123 @@
+% mcs-pagedeco.sty — khung trang: CMP-01 (dải), CMP-03 (tab chạy), CMP-10 (folio), page style.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mcs-pagedeco}[2026/11/29 v0.1 mcs page decorations]
+
+\RequirePackage{mcs-core}
+\RequirePackage{tikz}
+
+% ---------------------------------------------------------------- nội dung tab chạy
+\def\mcs@tabfront{}
+\def\mcs@tabnumber{}
+\def\mcs@tabtitle{}
+% Cũng là ranh giới trang, cùng lý do với \mcsTheme.
+\newcommand\mcsRunningTitle[1]{\clearpage\gdef\mcs@tabfront{#1}}
+% Sang chương khác thì mục, Example và Exercise đánh lại từ đầu.
+\newcommand\mcsRunningChapter[2]{%
+  \clearpage
+  \def\mcs@newnumber{#1}%
+  \ifx\mcs@newnumber\mcs@tabnumber\else\mcs@resetchapter\fi
+  \gdef\mcs@tabnumber{#1}\gdef\mcs@tabtitle{#2}}
+\newcommand\mcs@resetchapter{%
+  \@for\mcs@counter:=mcssection,mcsexample,mcsexercise\do{%
+    \ifcsname c@\mcs@counter\endcsname\setcounter{\mcs@counter}{0}\fi}}
+
+% ---------------------------------------------------------------- page style
+% \mcs@declarestyle{tên}{dải 0|1}{tab: none|front|chapter}{folio 0|1}
+\def\mcs@declarestyle#1#2#3#4{%
+  \expandafter\def\csname ps@mcs-#1\endcsname{%
+    \def\mcs@decoband{#2}\def\mcs@decotab{#3}\def\mcs@decofolio{#4}%
+    \let\@oddhead\@empty\let\@evenhead\@empty
+    \let\@oddfoot\@empty\let\@evenfoot\@empty}}
+\mcs@declarestyle{toc-first}{1}{none}{0}
+\mcs@declarestyle{toc-cont}{1}{front}{0}
+\mcs@declarestyle{front}{1}{front}{1}
+\mcs@declarestyle{opener}{0}{none}{1}
+\mcs@declarestyle{chapter}{1}{chapter}{1}
+\mcs@declarestyle{index}{1}{none}{1}
+\mcs@declarestyle{blank}{0}{none}{0}
+% Khung trang vẽ lúc shipout nên \pagestyle{empty} chuẩn phải tắt cả khung.
+\expandafter\let\expandafter\ps@empty\csname ps@mcs-blank\endcsname
+\def\mcs@decoband{0}
+\def\mcs@decotab{none}
+\def\mcs@decofolio{0}
+\def\mcs@str@none{none}
+\def\mcs@str@chapter{chapter}
+
+% ---------------------------------------------------------------- CMP-01
+\newcommand\mcs@drawband{%
+  \begin{scope}
+    % Kéo lên trên mép giấy để hai góc trên vuông.
+    \clip[rounded corners=\mcsD{rad/band}]
+      (\mcsM{band/left},-60) rectangle (\mcsM{band/right},\mcsM{band/bottom});
+    \fill[mcsBase] (0,-80) rectangle (1104,\mcsM{band/bottom});
+    \ifmcs@bandpattern
+      \ifx\mcs@decotab\mcs@str@chapter
+        \input{mcs-bandpattern-placeholder}%
+      \fi
+    \fi
+  \end{scope}}
+
+% ---------------------------------------------------------------- CMP-03
+\newsavebox\mcs@tabbox
+% Hộp chữ phải dựng NGOÀI tikzpicture: trong đó TikZ vô hiệu việc chọn font.
+\newcommand\mcs@preparetab{%
+  \edef\mcs@preset{tab/\mcs@decotab-\ifodd\value{page}odd\else even\fi}%
+  \sbox\mcs@tabbox{\normalfont\color{white}%
+    \ifx\mcs@decotab\mcs@str@chapter
+      {\mcsType{runch-num}\mcs@tabnumber}%
+      \ifx\mcs@tabtitle\@empty\else{\mcsType{runch}~\mcs@tabtitle}\fi
+    \else
+      \mcsType{toc-tab}\mcs@tabfront
+    \fi}%
+  \ifdim\wd\mcs@tabbox>\dimexpr\mcsD{\mcs@preset/x1}-\mcsD{\mcs@preset/x0}
+      -2\dimexpr\mcsD{\mcs@preset/pad}\relax\relax
+    \ClassWarning{mcs}{Chữ trên tab chạy dài hơn bề rộng tab (trang \thepage)}%
+  \fi}
+\newcommand\mcs@drawtab{%
+  % Quầng trắng (STR-02) rồi nền accent.
+  \fill[white,rounded corners=\dimexpr\mcsD{rad/tab}+\mcsD{str/halo}\relax]
+    (\mcsM{\mcs@preset/x0}-\mcsM{str/halo},\mcsM{\mcs@preset/y0}-\mcsM{str/halo})
+    rectangle (\mcsM{\mcs@preset/x1}+\mcsM{str/halo},\mcsM{\mcs@preset/y1}+\mcsM{str/halo});
+  \fill[mcsAccent,rounded corners=\mcsD{rad/tab}]
+    (\mcsM{\mcs@preset/x0},\mcsM{\mcs@preset/y0})
+    rectangle (\mcsM{\mcs@preset/x1},\mcsM{\mcs@preset/y1});
+  % Chữ căn về phía ngoài: trái ở trang chẵn, phải ở trang lẻ.
+  \ifodd\value{page}%
+    \node[anchor=base east,inner sep=0pt,outer sep=0pt]
+      at (\mcsM{\mcs@preset/x1}-\mcsM{\mcs@preset/pad},\mcsM{\mcs@preset/base}) {\usebox\mcs@tabbox};
+  \else
+    \node[anchor=base west,inner sep=0pt,outer sep=0pt]
+      at (\mcsM{\mcs@preset/x0}+\mcsM{\mcs@preset/pad},\mcsM{\mcs@preset/base}) {\usebox\mcs@tabbox};
+  \fi}
+
+% ---------------------------------------------------------------- CMP-10
+\newcommand\mcs@drawfolio{%
+  \edef\mcs@side{\ifodd\value{page}odd\else even\fi}%
+  \fill[white] (\mcsM{folio/\mcs@side-x},\mcsM{folio/\mcs@side-y})
+    circle [radius=\dimexpr\mcsD{folio/radius}+\mcsD{folio/halo}\relax];
+  \fill[mcsAccent] (\mcsM{folio/\mcs@side-x},\mcsM{folio/\mcs@side-y})
+    circle [radius=\mcsD{folio/radius}];
+  \node[anchor=base,inner sep=0pt,outer sep=0pt,text=white]
+    at (\mcsM{folio/\mcs@side-x},\mcsM{folio/\mcs@side-y}+\mcsM{folio/digit-drop})
+    {\mcsType{folio}\thepage};}
+
+% ---------------------------------------------------------------- vẽ lúc shipout
+\global\let\mcs@underlay\relax
+% Gốc toạ độ ở góc trên trái trang, trục y đi xuống, 1 đơn vị = 1U.
+\newcommand\mcs@drawdeco{%
+  \ifx\mcs@decotab\mcs@str@none\else\mcs@preparetab\fi
+  \begin{tikzpicture}[x=\mcsU,y=-\mcsU]
+    \useasboundingbox (0,0) rectangle (0,0);
+    % lớp nền riêng của một trang (mở chương) phải nằm dưới khung trang
+    \mcs@underlay
+    \global\let\mcs@underlay\relax
+    \ifnum\mcs@decoband=1 \mcs@drawband\fi
+    \ifx\mcs@decotab\mcs@str@none\else\mcs@drawtab\fi
+    \ifnum\mcs@decofolio=1 \mcs@drawfolio\fi
+  \end{tikzpicture}}
+\AddToHook{shipout/background}{\put(0,0){\mcs@drawdeco}}
+
+\pagenumbering{arabic}
+\pagestyle{mcs-front}
+
+\endinput

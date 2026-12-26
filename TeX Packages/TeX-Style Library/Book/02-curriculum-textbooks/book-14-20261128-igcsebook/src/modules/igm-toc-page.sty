@@ -1,0 +1,186 @@
+%% igm-toc-page.sty -- the spacing and the pages of the contents (RHY-01, GEO-04, CMP-01,
+%% CMP-03, HR-05, HR-07). Part of igm-toc, split off so that no module passes 350 lines.
+%% No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-toc-page}{2026-11-28}{0.1-m6a}{Contents: pages}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-fonts}
+\RequirePackage{igm-furniture}
+\RequirePackage{igm-chapter}
+
+%% ================================================================ RHY-01
+%% distance from the last baseline of entry #1 to the first baseline of entry #2 (types)
+\cs_new:Npn \__igm_toc_gap:nn #1#2
+  {
+    \str_case:nn {#2}
+      {
+        { igmtopic }
+          { \str_if_eq:nnTF {#1} { igmfront }
+              { \IgmDim { toc/front-topic } } { \IgmDim { toc/topic-topic } } }
+        { chapter } { \__igm_toc_child_gap:n {#1} }
+        { igminvestigation } { \__igm_toc_child_gap:n {#1} }
+        { igmfront }
+          { \str_if_eq:nnTF {#1} { igmfront }
+              { \IgmDim { toc/lead } } { \IgmDim { toc/front-topic } } }
+        { igmback }
+          { \str_if_eq:nnTF {#1} { igmback } { \IgmDim { toc/child } } { \IgmDim { toc/to-index } } }
+      }
+  }
+\cs_new:Npn \__igm_toc_child_gap:n #1
+  {
+    \str_case:nnF {#1}
+      { { igmtopic } { \IgmDim { toc/topic-child } } { igmfront } { \IgmDim { toc/front-topic } } }
+      { \IgmDim { toc/child } }
+  }
+
+%% ================================================================ pages
+%% A block is a topic line with its chapters and investigation, or one front or back line.
+%% CMP-03 (hypothesis): a block is not split between two pages.
+\bool_new:N \l__igm_tp_end_bool
+\int_new:N \g__igm_toc_page_int         %% contents pages made so far
+\int_new:N \l__igm_tp_first_int         %% first entry of the block being placed
+\int_new:N \l__igm_tp_last_int
+\int_new:N \l__igm_tp_k_int
+\int_new:N \l__igm_tp_on_page_int       %% entries on the page being filled
+\dim_new:N \l__igm_tp_y_dim             %% last baseline on the page
+\dim_new:N \l__igm_tp_try_dim
+\tl_new:N \l__igm_tp_prev_tl
+\box_new:N \l__igm_tp_page_box
+\cs_new:Npn \__igm_toc_type:n #1 { \tl_use:c { g__igm_toc_ \int_eval:n {#1} _type_tl } }
+
+%% where the last baseline would fall if the block started below 'y'
+\cs_new_protected:Npn \__igm_toc_measure:
+  {
+    \dim_set_eq:NN \l__igm_tp_try_dim \l__igm_tp_y_dim
+    \tl_set_eq:NN \l_tmpa_tl \l__igm_tp_prev_tl
+    \int_step_inline:nnn { \l__igm_tp_first_int } { \l__igm_tp_last_int }
+      {
+        \int_compare:nNnTF { \l__igm_tp_on_page_int + ##1 - \l__igm_tp_first_int } = { 0 }
+          { \dim_set:Nn \l__igm_tp_try_dim { \__igm_toc_page_start: } }
+          { \dim_add:Nn \l__igm_tp_try_dim
+              { \exp_args:Nff \__igm_toc_gap:nn { \tl_use:N \l_tmpa_tl } { \__igm_toc_type:n {##1} } } }
+        \dim_add:Nn \l__igm_tp_try_dim { \tl_use:c { g__igm_toc_ ##1 _extra_tl } }
+        \tl_set:Nx \l_tmpa_tl { \__igm_toc_type:n {##1} }
+      }
+  }
+\cs_new:Npn \__igm_toc_page_start:
+  {
+    \int_compare:nNnTF { \g__igm_toc_page_int } = { 0 }
+      { \IgmDim { toc/first-open } } { \IgmDim { toc/first-cont } }
+  }
+\prg_new_conditional:Npnn \__igm_toc_if_too_low: { TF }
+  {
+    \dim_compare:nNnTF { \l__igm_tp_try_dim }
+      > { \IgmDim { toc/max-base } + \IgmDim { toc/limit-slack } }
+      { \prg_return_true: } { \prg_return_false: }
+  }
+
+%% the box of one page: everything is placed from a known first baseline
+\cs_new_protected:Npn \__igm_toc_put:Nn #1#2   %% box, baseline from the trim
+  {
+    \hbox_set:Nn \l__igm_tp_page_box
+      {
+        \hbox_unpack_drop:N \l__igm_tp_page_box
+        \hbox_overlap_right:n
+          { \box_move_down:nn { #2 - \IgmDim { base/first-10 } } { \box_use:N #1 } }
+      }
+  }
+\cs_new_protected:Npn \__igm_toc_ship:
+  {
+    \int_compare:nNnTF { \g__igm_toc_page_int } = { 0 }
+      %% HR-05: the opening page has neither head nor folio
+      { \thispagestyle { igmempty } }
+      { \thispagestyle { igmtoc } }
+    \box_set_wd:Nn \l__igm_tp_page_box { \c_zero_dim }
+    \box_set_ht:Nn \l__igm_tp_page_box { \c_zero_dim }
+    \box_set_dp:Nn \l__igm_tp_page_box { \c_zero_dim }
+    \hbox:n { \box_use_drop:N \l__igm_tp_page_box }
+    \clearpage
+    \int_gincr:N \g__igm_toc_page_int
+    \int_zero:N \l__igm_tp_on_page_int
+    \hbox_set:Nn \l__igm_tp_page_box { }
+  }
+\cs_new_protected:Npn \__igm_toc_place:n #1
+  {
+    \int_compare:nNnTF { \l__igm_tp_on_page_int } = { 0 }
+      { \dim_set:Nn \l__igm_tp_y_dim { \__igm_toc_page_start: } }
+      { \dim_add:Nn \l__igm_tp_y_dim
+          { \exp_args:Nff \__igm_toc_gap:nn { \tl_use:N \l__igm_tp_prev_tl } { \__igm_toc_type:n {#1} } } }
+    \exp_args:Nc \__igm_toc_put:Nn { g__igm_toc_ #1 _box } { \l__igm_tp_y_dim }
+    \dim_add:Nn \l__igm_tp_y_dim { \tl_use:c { g__igm_toc_ #1 _extra_tl } }
+    \tl_set:Nx \l__igm_tp_prev_tl { \__igm_toc_type:n {#1} }
+    \int_incr:N \l__igm_tp_on_page_int
+  }
+\cs_new_protected:Npn \__igm_toc_block:
+  {
+    \__igm_toc_measure:
+    \__igm_toc_if_too_low:TF
+      {
+        \int_compare:nNnT { \l__igm_tp_on_page_int } > { 0 } { \__igm_toc_ship: \__igm_toc_measure: }
+      }
+      { }
+    \int_step_inline:nnn { \l__igm_tp_first_int } { \l__igm_tp_last_int }
+      {
+        %% a block longer than a page is split between two of its lines
+        \int_set:Nn \l__igm_tp_first_int {##1}
+        \int_set_eq:NN \l__igm_tp_k_int \l__igm_tp_last_int
+        \int_set:Nn \l__igm_tp_last_int {##1}
+        \__igm_toc_measure:
+        \int_set_eq:NN \l__igm_tp_last_int \l__igm_tp_k_int
+        \__igm_toc_if_too_low:TF
+          {
+            \int_compare:nNnT { \l__igm_tp_on_page_int } > { 0 }
+              {
+                \msg_warning:nnx { igm-toc } { long-block }
+                  { \tl_to_str:c { g__igm_toc_ ##1 _name_tl } }
+                \__igm_toc_ship:
+              }
+          }
+          { }
+        \__igm_toc_place:n {##1}
+      }
+  }
+%% CMP-01: the title of the opening page stands at L, on its own measured baseline
+\box_new:N \l__igm_tp_title_box
+\cs_new_protected:Npn \__igm_toc_title:n #1
+  {
+    \hbox_set:Nn \l__igm_tp_title_box { \IgmStyle { ch } #1 }
+    \__igm_toc_put:Nn \l__igm_tp_title_box { \IgmDim { toc/title-base } }
+  }
+
+\RenewDocumentCommand \tableofcontents { }
+  {
+    \IgmEndChapter
+    \clearpage
+    \group_begin:
+      \seq_gclear:N \g__igm_toc_seq
+      \int_gzero:N \g__igm_toc_count_int
+      \int_gzero:N \g__igm_toc_page_int
+      \cs_set_eq:NN \contentsline \__igm_toc_keep:nnnn
+      \use:c { @starttoc } { toc }
+      \tl_clear:N \l__igm_te_accent_tl
+      \seq_map_inline:Nn \g__igm_toc_seq { \__igm_toc_prepare:nnnn ##1 }
+      \hbox_set:Nn \l__igm_tp_page_box { }
+      \int_zero:N \l__igm_tp_on_page_int
+      \tl_clear:N \l__igm_tp_prev_tl
+      \__igm_toc_title:n { \c_igm_string_contents_tl }
+      \int_set:Nn \l__igm_tp_first_int { 1 }
+      \int_step_inline:nn { \g__igm_toc_count_int }
+        {
+          %% the block ends here unless the next entry is a chapter or an investigation
+          \bool_set_true:N \l__igm_tp_end_bool
+          \int_compare:nNnT {##1} < { \g__igm_toc_count_int }
+            {
+              \str_case:en { \__igm_toc_type:n { ##1 + 1 } }
+                { { chapter } { \bool_set_false:N \l__igm_tp_end_bool }
+                  { igminvestigation } { \bool_set_false:N \l__igm_tp_end_bool } }
+            }
+          \bool_if:NT \l__igm_tp_end_bool
+            {
+              \int_set:Nn \l__igm_tp_last_int {##1}
+              \__igm_toc_block:
+              \int_set:Nn \l__igm_tp_first_int { ##1 + 1 }
+            }
+        }
+      \__igm_toc_ship:
+    \group_end:
+  }

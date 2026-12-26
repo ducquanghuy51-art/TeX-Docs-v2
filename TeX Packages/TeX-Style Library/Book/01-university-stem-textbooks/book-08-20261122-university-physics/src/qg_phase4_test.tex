@@ -1,0 +1,107 @@
+% QG-4.x verification: one page per template (placeholder content, no book text).
+% Build twice: pdflatex -interaction=nonstopmode qg_phase4_test.tex
+\documentclass[10pt,twoside]{article}
+\usepackage[allowpdftex]{pearson_physics_pages}
+\setlength{\parindent}{0pt}
+\begin{document}
+
+% ---- Page 1 — 4.1 Detailed contents (sample entries)
+\begin{DetailedContents}{vi}
+  \TOCPart{MECHANICS}
+  \TOCChapter{1}{Units, Physical Quantities and Vectors}{1}
+  \TOCSection{1.1}{The Nature of Physics}{2}
+  \TOCSection{1.2}{Solving Physics Problems}{3}
+  \TOCSection{*1.3}{Idealised Models}{4}
+  \TOCSection{1.4}{Standards and Units}{5}
+  \TOCSection{1.5}{Uncertainty and Significant Figures}{9}
+  \TOCSection{1.6}{Estimates and Orders of Magnitude}{11}
+  \TOCSection{1.7}{Vectors and Vector Addition}{12}
+  \TOCChapter{2}{Motion Along a Straight Line}{35}
+  \TOCSection{2.1}{Displacement, Time and Average Velocity}{36}
+  \TOCSection{2.2}{Instantaneous Velocity}{39}
+  \TOCSection{2.3}{Average and Instantaneous Acceleration}{43}
+  \TOCPart{OPTICS}
+  \TOCChapter{3}{Sample Chapter Title}{99}
+  \TOCSection{3.1}{Sample Section}{100}
+\end{DetailedContents}
+\clearpage
+
+% ---- Page 2 — 4.2 Chapter opener (even / verso)
+\ChapterOpenerPage[Units, Physical Quantities and Vectors]{1}{none}%
+  {\lettrine[lines=3]{S}{ample} intro text for the chapter opener. It is placeholder copy used to verify the drop cap and column split.}%
+  {Sample opening question?}%
+  {\item First sample learning goal.\item Second sample learning goal.}
+\clearpage
+
+% ---- Page 3 — 4.3 Body spread (odd / recto): main left, margin right
+\SectionHead{1.2}{Solving Physics Problems}
+\BodyRow{%
+  Sample body paragraph on a recto page. The main column holds the running text, and the margin column holds figures and notes.%
+}{%
+  \noindent Margin note placeholder.%
+}
+\FullSpan{\StrategyBox[2]{1.1}{Solving Physics Problems}%
+  {Identify the relevant concepts.}{Set up the problem.}{Execute the plan.}{Evaluate the answer.}}
+\BodyRow{%
+  Second main-column paragraph after the strategy box. It keeps the mirrored grid aligned.%
+}{%
+  \noindent\input{figures/fig_1_12.tikz}%
+}
+\clearpage
+
+% ---- Page 4 — 4.3 Body spread (even / verso): margin left, main right
+\BodyRow{%
+  Sample body paragraph on a verso page. The margin column is now on the left.%
+}{%
+  \noindent\input{figures/fig_1_2.tikz}%
+}
+\CautionBox{Sample heading}{Sample caution text for the verso page.}
+\TestYourUnderstanding{1.2}{(i) Sample question? (ii) Sample question? (iii) Sample question? (iv) Sample question? (v) Sample question?}
+\clearpage
+
+% ---- Page 5 — 4.4 Chapter summary (odd / recto), cream background
+\begin{ChapterSummary}{1}
+  \SummaryRow{Physical quantities and units: sample theory text for row one.}{$\displaystyle a+b=c \quad (1.10)$}
+  \SummaryRow{Significant figures: sample text with \SigFig{424} and \SigFig{6750} highlighted.}{$\displaystyle x=\SigFig{3.14}\,r \quad (1.16)$}
+  \SummaryRow{Vector components: sample theory text.}{\SummaryFig{figures/fig_sum_2_components.tikz} \quad (1.18)}
+  \SummaryRow{Unit vectors: sample theory text.}{\SummaryFig{figures/fig_sum_3_unit_vectors.tikz} \quad (1.21)}
+  \SummaryRow{Dot product: sample theory text.}{\SummaryFig{figures/fig_sum_4_dot_product.tikz} \quad (1.22)}
+  \SummaryRow{Cross product: sample theory text.}{\SummaryFig{figures/fig_sum_5_cross_product.tikz} \quad (1.27)}
+  \SummaryRow{Parallelogram rule: sample theory text.}{\SummaryFig{figures/fig_sum_1_parallelogram.tikz} \quad (1.10)}
+\end{ChapterSummary}
+\clearpage
+
+% ---- Page 6 — 4.5 Key terms & answers (even / verso), top half
+\KeyTermsBlock{%
+  \textbf{Term one:} sample definition.\par
+  \textbf{Term two:} sample definition.\par
+  \textbf{Term three:} sample definition.%
+}{%
+  \noindent\textcolor{PTVermilionText}{\bfseries ?}\ Sample answer to the chapter opening question.\par
+  \medskip
+  Sample multiple-choice answers: (a) one, (b) two, (c) three.%
+}
+\begin{ProblemsGrid}[\ProblemSectionSpan{Exercises}]
+  \ProblemItem{1.1}{Sample exercise text one.}
+  \ProblemItem{1.2}{Sample exercise text two.}
+  \ProblemItem{1.3}{Sample exercise text three.}
+  \ProblemItem{1.4}{Sample exercise text four.}
+  \ProblemItem{1.5}{Sample exercise text five.}
+  \ProblemItem{1.6}{Sample exercise text six.}
+  \ProblemItem{1.7}{Sample exercise text seven.}
+  \ProblemItem{1.8}{Sample exercise text eight.}
+  \ProblemItem{1.9}{Sample exercise text nine.}
+\end{ProblemsGrid}
+\clearpage
+
+% ---- Page 7 — 4.5 Problems continued (odd / recto)
+\begin{ProblemsGrid}[\ProblemSectionSpan{Problems}]
+  \ProblemItem{1.10}{Sample problem text ten.}
+  \ProblemItem{1.11}{Sample problem text eleven.}
+  \ProblemItem{1.12}{Sample problem text twelve.}
+  \ProblemItem{1.13}{Sample problem text thirteen.}
+  \ProblemItem{1.14}{Sample problem text fourteen.}
+  \ProblemItem{1.15}{Sample problem text fifteen.}
+\end{ProblemsGrid}
+
+\end{document}

@@ -1,0 +1,49 @@
+\documentclass{calcet}
+\usepackage{lipsum}
+\begin{document}
+\mainmatter
+\chapter{Functions}
+\chapterimage[\copyright\ Placeholder Credit]{missing.jpg}
+\chapternote{A short epigraph in italics sits in the left zone beside the summary box on the opener page.}
+\chaptersummary{This chapter reviews functions and their graphs. A function is a rule that assigns to each input a unique output.}
+\section{Limits}
+Text before the definition.\par
+\begin{definition}[Limit]
+A function $f$ has limit $L$ at $a$ if $f(x)$ gets arbitrarily close to $L$ as $x$ approaches $a$.
+\end{definition}
+\begin{example}
+Find the limit of $f(x)=x^2$ as $x\to 2$.
+\solution Since $x^2$ is continuous, the limit equals $f(2)=4$.
+\end{example}
+Display after the example:
+\[ \lim_{x\to a}\frac{f(x)-f(a)}{x-a}=f'(a) \tag{1} \]
+\marginfigure{\fbox{\rule{0pt}{50bp}\rule{90bp}{0pt}}}{A figure in the margin.}
+\begin{calcettable}[align=right]{|c|c|c|}
+\hline \cellcolor{calcet-tablehead}$x$ & \cellcolor{calcet-tablehead}$1$ & \cellcolor{calcet-tablehead}$2$\\ \hline
+$f(x)$ & $3$ & $5$\\ \hline
+\end{calcettable}
+\begin{quickcheck}
+\exercise Fill in the blank: $\lim_{x\to2}x^2=$ \exblank.
+\exercise Evaluate $\lim_{x\to1}(x+1)$.
+\end{quickcheck}
+\begin{exerciseset}
+\exgroup{1--4}{Find each limit.}
+\exercise $\lim_{x\to1}x^2$
+\exercise $\lim_{x\to2}x^3$
+\exercise[graph] Graph and estimate.
+\exercise \exwriting Explain why.
+\begin{focusonconcepts}
+\exercise Focus exercise one.
+\exercise Focus exercise two.
+\end{focusonconcepts}
+\end{exerciseset}
+\begin{quickcheckanswers}\qcanswer{1}{4}\qcanswer{2}{2}\end{quickcheckanswers}
+\begin{chapterreview}
+\exercise Review exercise one.
+\exercise Review exercise two.
+\end{chapterreview}
+\begin{makingconnections}
+\exercise Connection exercise one.
+\exercise Connection exercise two.
+\end{makingconnections}
+\end{document}

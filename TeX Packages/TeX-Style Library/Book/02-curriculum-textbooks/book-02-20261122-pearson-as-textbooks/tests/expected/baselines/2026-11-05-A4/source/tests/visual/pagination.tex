@@ -1,0 +1,155 @@
+% !TEX program = lualatex
+% Compile using: python tests/visual/build.py
+% Stress-only case IDs/headings, whitespace and repeated content are intentional.
+\documentclass[10pt,twoside,openany]{book}
+\usepackage{pearson-cp1}
+\newcommand{\qpart}[1]{\par\textbf{#1}\enspace}
+\input{tests/visual/fixtures/shared-content.tex}
+\newcommand{\VTCase}[2]{%
+  \clearpage\markright{#1: #2}%
+  \noindent{\sffamily\bfseries #1: #2}\par
+}
+% Reserve actual remaining space after a visible case label. This avoids
+% adding a fixed page-height spacer on top of existing content.
+\newlength{\VTSpacer}
+\newcommand{\VTLeaveRoom}[1]{%
+  \par\penalty0
+  \begingroup
+  % Do not use dimen0: LaTeX's vspace* internally reuses that scratch register.
+  \setlength{\VTSpacer}{\dimexpr\pagegoal-\pagetotal-#1\relax}%
+  \typeout{VT-SPACER: requested room=#1; spacer=\the\VTSpacer}%
+  \ifdim\VTSpacer>0pt\vspace*{\VTSpacer}\fi
+  \endgroup
+}
+\newcommand{\VTActualParagraph}{%
+  You can find solutions to the equation in all cases by extending the number
+  system to include $\sqrt{-1}$. Since there is no real number that squares to
+  produce $-1$, the number $\sqrt{-1}$ is called an \textbf{imaginary number}, and
+  is represented using the letter $\mathrm{i}$. Sums of real and imaginary numbers,
+  for example $3 + 2\mathrm{i}$, are known as \textbf{complex numbers}.\par
+}
+\begin{document}
+\setcounter{chapter}{1}\chaptermark{Complex numbers}
+
+\VTCase{P01}{Example with insufficient space}
+\VTLeaveRoom{32mm}
+\VTShortExample
+
+\VTCase{P02}{Two methods across a page break}
+\VTLeaveRoom{100mm}
+\VTTwoMethods
+
+\VTCase{P03}{A long first annotation}
+\VTLeaveRoom{70mm}
+\begin{WorkedExample}
+  \begin{ExProblem}
+    Express each of the following in the form $a+b\mathrm{i}$, where $a$ and
+    $b$ are real numbers: $(2+3\mathrm{i})(4+5\mathrm{i})$.
+  \end{ExProblem}
+  \begin{ExSolution}
+    % Three consecutive genuine explanations from sample Example 5,
+    % combined into one annotation solely to exercise wrapping and row height.
+    \exstep{(2+3\mathrm{i})(4+5\mathrm{i})=-7+22\mathrm{i}}
+      {Multiply the two brackets as you would with real numbers.
+       Use the fact that $\mathrm{i}^2=-1$.
+       Add real parts and add imaginary parts.}
+  \end{ExSolution}
+\end{WorkedExample}
+
+\VTCase{P04}{Short summary with insufficient space}
+\VTLeaveRoom{28mm}
+\begin{ChapterSummary}\VTSummaryItems\end{ChapterSummary}
+
+\VTCase{P05}{Summary longer than a page}
+% Five repetitions of the seven real summary points are intentional stress
+% material, not a new chapter summary. There are exactly 35 numbered items.
+\begin{ChapterSummary}
+  \VTSummaryItems\VTSummaryItems\VTSummaryItems\VTSummaryItems\VTSummaryItems
+\end{ChapterSummary}
+
+\VTCase{P06}{Long section heading near the page bottom}
+\VTLeaveRoom{36mm}
+% Stress-only title assembled from the genuine chapter objectives.
+\section[Imaginary and complex numbers]{Understand and use the definitions of imaginary and complex numbers and solve quadratic equations that have complex roots}
+\label{vt:long-section}
+\VTActualParagraph
+\subsection*{Imaginary numbers}
+\VTActualParagraph
+\section*{Understand and use the definitions of imaginary and complex numbers}
+\VTActualParagraph
+
+\VTCase{P07}{Wide mathematics and column layouts}
+\begin{ExerciseSet}[nocalc]
+\begin{cpQuestions}
+  \Q Simplify, giving your answers in the form $a+b\mathrm{i}$.
+  \cpTasks[3]{
+    \task $(5+2\mathrm{i})+(8+9\mathrm{i})$
+    \task $(4+10\mathrm{i})+(1-8\mathrm{i})$
+    \task $(7+6\mathrm{i})+(-3-5\mathrm{i})$
+  }
+  \Q Simplify, giving your answers in the form $a+b\mathrm{i}$.
+  \cpTasks[2]{
+    \task $\left(\frac12+\frac13\mathrm{i}\right)+\left(\frac52+\frac53\mathrm{i}\right)$
+    \task $\dfrac{-8+3\mathrm{i}}4-\dfrac{7-2\mathrm{i}}2$
+  }
+  \QEP Given that $z=a+b\mathrm{i}$, show that
+  $\dfrac{z}{z^*}=\left(\dfrac{a^2-b^2}{a^2+b^2}\right)
+  +\left(\dfrac{2ab}{a^2+b^2}\right)\mathrm{i}$.\cpMarks{4}
+\end{cpQuestions}
+\end{ExerciseSet}
+% Unabridged real Review 2 exercises, including wide 3x3 matrices in two columns.
+\VTMatrixReview
+
+\VTCase{P08}{Repeated methods in a long example}
+% Both real methods repeated three times: exercises continuation on several
+% pages and a method heading at a split, without invented algebra.
+\begin{WorkedExample}
+\begin{ExProblem}Solve the equation $z^2+6z+25=0$.\end{ExProblem}
+\begin{ExSolution}
+  \VTMethodOne\VTMethodTwo\VTMethodOne\VTMethodTwo\VTMethodOne\VTMethodTwo
+\end{ExSolution}
+\end{WorkedExample}
+
+% P09: two consecutive real chapter increments, no manual counter resets.
+% Long title/objective wording comes from the original objectives. Blank verso
+% pages inserted by cleardoublepage are expected and must not be deleted.
+\cpChapterOpener{
+ title={Imaginary and complex numbers and their algebraic properties},
+ objectives={
+   \item Understand and use the definitions of imaginary and complex numbers.
+   \item Add and subtract complex numbers.
+   \item Multiply complex numbers.
+   \item Understand the definition of a complex conjugate.
+   \item Divide complex numbers.
+   \item Solve quadratic equations that have complex roots.
+   \item Solve cubic or quartic equations that have complex roots.
+   \item Understand and use the definitions of imaginary and complex numbers
+     and solve quadratic equations that have complex roots.
+ },
+ context={Complex numbers contain a real and an imaginary part.
+ Engineers and physicists often describe quantities with two components using
+ a single complex number. This allows them to model complicated situations
+ such as air flow over a cyclist.},
+ prior={Simplify $\sqrt{50}$, $\sqrt{108}$ and $\sqrt{180}$.}
+}
+\section{Imaginary and complex numbers}\label{vt:chapter-two}
+\VTActualParagraph
+\VTShortExample
+\begin{ExerciseSet}\begin{cpQuestions}
+\Q Write $\sqrt{-9}$ in the form $b\mathrm{i}$ where $b$ is real.
+\end{cpQuestions}\end{ExerciseSet}
+\cpChapterOpener{
+ title={Multiplying complex numbers},
+ objectives={\item Multiply complex numbers.\item Solve quadratic equations that have complex roots.},
+ context={You can multiply complex numbers using the same technique that you
+ use for multiplying brackets in algebra.},
+ prior={Simplify $\mathrm{i}^3$, $\mathrm{i}^4$ and $(2\mathrm{i})^5$.}
+}
+\section{Multiplying complex numbers}\label{vt:chapter-three}
+\VTActualParagraph
+\VTProductExample
+\begin{ExerciseSet}\begin{cpQuestions}
+\Q Simplify $(5+\mathrm{i})(3+4\mathrm{i})$, giving your answer in the form $a+b\mathrm{i}$.
+\end{cpQuestions}\end{ExerciseSet}
+\noindent Reference checks: \ref{vt:long-section}, \ref{vt:chapter-two}, \ref{vt:chapter-three}.
+\end{document}

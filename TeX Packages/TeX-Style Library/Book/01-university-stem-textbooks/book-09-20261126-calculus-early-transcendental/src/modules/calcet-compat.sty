@@ -1,0 +1,19 @@
+%% calcet-compat.sty -- L5 compatibility (M1 skeleton): hyperref/bookmark/cleveref, loaded LAST (II.2 rows 16-18).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-compat}[2026/11/26 v0.1.0 calcet compat (M1 skeleton)]
+\makeatletter
+%% web addresses: set in the surrounding font, may break after "/" (xurl: elsewhere too), thin space round "/"
+\RequirePackage{xurl}          % before hyperref
+\urlstyle{same}
+\g@addto@macro\UrlSpecials{\do\/{\mskip\calcettok{URL/slash-mu}\mathchar`\/\penalty\UrlBreakPenalty\mskip\calcettok{URL/slash-mu}}}
+\RequirePackage{hyperref}      % options queued by calcet.cls (ADR-22)
+\RequirePackage{bookmark}
+\RequirePackage[capitalise,noabbrev]{cleveref}
+%% the boxes share the counter `defn'; each environment sets its own reference type (\crefalias)
+\newcommand\calcet@refname[3]{\crefname{#1}{#2}{#3}\Crefname{#1}{#2}{#3}}
+\calcet@refname{definition}{Definition}{Definitions}\calcet@refname{theorem}{Theorem}{Theorems}
+\calcet@refname{warning}{Warning}{Warnings}\calcet@refname{note}{Note}{Notes}
+\calcet@refname{proof}{Proof}{Proofs}\calcet@refname{example}{Example}{Examples}
+\AtBeginDocument{\blockaccent{red}}
+\makeatother
+\endinput

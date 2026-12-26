@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "default",
+    "markers_once_in_order": true,
+    "unicode_actualtext_present": true,
+    "status_and_warning_words_present": true
+  },
+  {
+    "mode": "raw",
+    "markers_once_in_order": true,
+    "unicode_actualtext_present": true,
+    "status_and_warning_words_present": true
+  }
+]

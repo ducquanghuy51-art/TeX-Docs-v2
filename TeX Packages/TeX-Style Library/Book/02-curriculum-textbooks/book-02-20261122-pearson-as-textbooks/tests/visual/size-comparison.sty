@@ -1,0 +1,41 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tests/visual/size-comparison}[2026/11/05 B4 test-only size profiles]
+% Loaded by the comparison driver AFTER pearson-cp1, never by the main package.
+% Scale the book/10pt relative size ladder and its leading uniformly. Keep
+% display/list glue, page geometry, box dimensions and explicit fontsize calls.
+\providecommand{\VTBodySize}{10.5}
+\newcommand{\VTScaleSize}[3]{%
+  \csletcs{VToriginal#1}{#1}%
+  \expandafter\edef\csname #1\endcsname{%
+    \expandafter\noexpand\csname VToriginal#1\endcsname
+    \noexpand\fontsize{\fpeval{#2*\VTBodySize/10}}%
+                     {\fpeval{#3*\VTBodySize/10}}\noexpand\selectfont}%
+  \edef\VTMathSetup{\noexpand\DeclareMathSizes
+    {\fpeval{#2*\VTBodySize/10}}{\fpeval{#2*\VTBodySize/10}}%
+    {\fpeval{0.7*#2*\VTBodySize/10}}{\fpeval{0.5*#2*\VTBodySize/10}}}%
+  \VTMathSetup
+}
+% Run after the production size hook (B5), so comparison targets remain
+% independent of the package default. This also works with the earlier core.
+\newcommand{\VTApplySize}{%
+\VTScaleSize{normalsize}{10}{12}
+\VTScaleSize{small}{9}{11}
+\VTScaleSize{footnotesize}{8}{9.5}
+\VTScaleSize{scriptsize}{7}{8}
+\VTScaleSize{tiny}{5}{6}
+\VTScaleSize{large}{12}{14}
+\VTScaleSize{Large}{14.4}{18}
+\VTScaleSize{LARGE}{17.28}{22}
+\VTScaleSize{huge}{20.74}{25}
+\VTScaleSize{Huge}{24.88}{30}
+\normalsize
+}
+\AddToHook{begindocument/before}{\VTApplySize}
+\AtBeginDocument{%
+  \normalsize
+  \typeout{VT-PROFILE: body=\f@size pt; leading=\the\baselineskip}%
+  \typeout{VT-GEOMETRY: paper=\the\paperwidth,\the\paperheight;
+    text=\the\textwidth,\the\textheight; offset=\the\hoffset,\the\voffset;
+    margins=\the\oddsidemargin,\the\evensidemargin,\the\topmargin}%
+}
+\endinput

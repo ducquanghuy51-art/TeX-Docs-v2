@@ -1,0 +1,113 @@
+% Kiem HANH VI bang va hinh (Giai doan 7). Chu theo vong mau R, G, B; vat the gia
+% mau luc dam (tO). Script kiem tren anh: thu tu doc, khong de nhau, khong tran
+% day vung chu, ngat trang ca khoi, vi tri ngang theo trang chan/le, bo dem.
+\documentclass{ib-physics}
+\definecolor{tR}{RGB}{220,0,0}
+\definecolor{tG}{RGB}{0,150,0}
+\definecolor{tB}{RGB}{0,0,220}
+\definecolor{tO}{RGB}{0,110,110}
+\newcommand\R{\color{tR}}\newcommand\G{\color{tG}}\newcommand\B{\color{tB}}
+\newcommand\T{Highly typical text with gjpqy and bdfhkl.}
+\newcommand\Blk[2]{\textcolor{tO}{\rule{\ibpx{#1}}{\ibpx{#2}}}}
+\newcommand\Fill[1]{\foreach\ibi in {1,...,#1}{\noindent\T\par}}
+\begin{document}
+\setcounter{chapter}{4}
+\ibType{BODY}\ibRagged
+% ---- trang 1: thu tu doc, M1, M2, bang, M5 ngan chu / dai chu
+\thispagestyle{empty}
+{\R\noindent\T\par}
+\ibfigure{First figure\label{f:one}}{\Blk{600}{150}}
+{\G\noindent\T\par}
+\ibtablefloat{First table\label{t:one}}{%
+\begin{ibtable}[dense=compact]{q q}{Head & Head}
+cell & cell \\
+cell & cell \\
+\end{ibtable}}
+{\B\noindent\T\par}
+\ibfigure[mode=M2]{Second figure\label{f:two}}{\Blk{1255}{120}}
+{\R\noindent\T\par}
+\begin{ibfigureside}{Third, taller than its text}{\Blk{420}{200}}
+\G\noindent\T\par
+\end{ibfigureside}
+{\B\noindent\T\par}
+\begin{ibfigureside}{Fourth, shorter than its text}{\Blk{420}{40}}
+\R\noindent\T\ \T\ \T\ \T\ \T\ \T\ \T\ \T\ \T\ \T\par
+\end{ibfigureside}
+{\G\noindent\T\par}
+\newpage
+% ---- trang 2 (chan): M3, M4, margin caption
+{\R\noindent\T\par}
+\ibfigure{Verso in column}{\Blk{500}{100}}
+{\G\noindent\T\par}
+\ibfigure[mode=M3]{Verso margin figure}{\Blk{220}{120}}
+{\B\noindent\T\par}
+\vspace{\ibpx{260}}
+\begin{ibfigureside}[mode=M4]{Verso wide left}{\Blk{438}{200}}
+\R\noindent\T\ \T\par
+\end{ibfigureside}
+{\G\noindent\T\par}
+\newpage
+% ---- trang 3 (le): cung noi dung
+{\R\noindent\T\par}
+\ibfigure{Recto in column}{\Blk{500}{100}}
+{\G\noindent\T\par}
+\ibfigure[mode=M3]{Recto margin figure}{\Blk{220}{120}}
+{\B\noindent\T\par}
+\vspace{\ibpx{260}}
+\begin{ibfigureside}[mode=M4]{Recto wide left}{\Blk{438}{200}}
+\R\noindent\T\ \T\par
+\end{ibfigureside}
+{\G\noindent\T\par}
+\newpage
+% ---- trang 4, 5: khoi khong vua phai chuyen nguyen sang trang sau
+\typeout{PAGEBREAK-START \the\value{page}}
+\Fill{46}
+\ibfigure{Moves as a whole\label{f:move}}{\Blk{600}{500}}
+{\B\noindent\T\par}
+\newpage
+\Fill{46}
+\begin{ibfigureside}{Side block moves as a whole\label{f:side}}{\Blk{420}{380}}
+\R\noindent\T\par
+\end{ibfigureside}
+\newpage
+\Fill{46}
+\ibtablefloat{Table moves as a whole\label{t:move}}{%
+\begin{ibtable}{q q}{Head & Head}
+cell & cell \\
+cell & cell \\
+cell & cell \\
+cell & cell \\
+cell & cell \\
+cell & cell \\
+cell & cell \\
+cell & cell \\
+\end{ibtable}}
+\newpage
+% ---- chu thich le cho hinh trong hop (M6 le), hai parity
+\typeout{MARGINBOX-START \the\value{page}}
+\begin{ibPanel}{Additional\\Perspectives}{A panel title}
+Panel text before.\par
+\ibmargincaptionhere{figure}{Caption set in the margin}
+\centerline{\Blk{300}{150}}
+Panel text after.\par
+\end{ibPanel}
+\newpage
+\begin{ibPanel}{Additional\\Perspectives}{A panel title}
+Panel text before.\par
+\ibmargincaptionhere{figure}{Caption set in the margin}
+\centerline{\Blk{300}{150}}
+Panel text after.\par
+\end{ibPanel}
+\newpage
+% ---- tham chieu va bang nhieu dong, preset thi
+\noindent REFS \ref{f:one} \ref{t:one} \ref{f:two} \ref{f:move} \ref{f:side} \ref{t:move} ENDREFS\par
+\newsavebox\bx
+\newcommand\measure[2]{\setbox\bx=\vbox{\hsize=\textwidth\linewidth=\textwidth #2}%
+  \typeout{HEIGHT #1 \the\dimexpr\ht\bx+\dp\bx\relax}}
+\measure{compact1}{\begin{ibtable}[dense=compact]{L{300}}{Head}one \\ \end{ibtable}}
+\measure{compact3}{\begin{ibtable}[dense=compact]{L{300}}{Head}one\newline two\newline three \\ \end{ibtable}}
+\measure{relaxed1}{\begin{ibtable}{L{300}}{Head}one \\ \end{ibtable}}
+\measure{relaxed3}{\begin{ibtable}{L{300}}{Head}one\newline two\newline three \\ \end{ibtable}}
+\measure{exam2}{\begin{ibtable}[dense=exam]{q q}{Head & Head}a & b \\ c & d \\ \end{ibtable}}
+Done.
+\end{document}

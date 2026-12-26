@@ -1,0 +1,36 @@
+% ibp-spacing.sty -- hang so nhip doc VR-16..23, VR-29, VR-35, VR-38 (Blueprint 1.5-1.6)
+% GR-11: khoang cach CONG DON: delta baseline = leading + tong phan cong them.
+% Vi vay dung \vskip, KHONG dung \addvspace.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-spacing}[2026-11-28 v0.1 IB Physics: vertical rhythm]
+\RequirePackage{ibp-core}
+
+% Leading than bai. Hieu chuan GD3: 12.125bp. Khop binh phuong toi thieu tren 169
+% khoang cho 12.15; nhung sai so TICH LUY tren trang dai nho nhat o 12.12-12.13.
+% Dac ta cu 12bp lech ~0.35 px moi dong. Cac phan cong them ben duoi khop dac ta
+% (sai khac <= 0.25 bp) nen giu nguyen.
+\newcommand\ibLeadValue{12.125}
+\newlength\ibLead        \setlength\ibLead       {\ibbp{\ibLeadValue}}
+
+% Leading chu sans trong hop: do 25.94 px (n=63) = 10.12bp, dac ta 10bp
+\newcommand\ibBoxLeadValue{10.12}
+
+\newlength\ibListSkip    \setlength\ibListSkip   {\ibbp{3}}   % VR-17, VR-18
+\newlength\ibListAfter   \setlength\ibListAfter  {\ibbp{6}}   % VR-19
+\newlength\ibPreHtwo     \setlength\ibPreHtwo    {\ibbp{10}}  % VR-20
+\newlength\ibPreHthree   \setlength\ibPreHthree  {\ibbp{7}}   % VR-22
+\newlength\ibPreHfour    \setlength\ibPreHfour   {\ibbp{9}}   % VR-35
+\newlength\ibPostHead    \setlength\ibPostHead   {\ibbp{3}}   % VR-21, VR-23, VR-35
+% Tieu de muc: truoc = [HYPOTHESIS, khong co mau tong quat];
+% sau, khi theo ngay boi H2 = 1 mau (trang mo Ch 1, VR-30)
+\newlength\ibPreSection  \setlength\ibPreSection {\ibbp{24}}
+\newlength\ibPostSection \setlength\ibPostSection{\ibbp{2.6}}
+
+% Khoang doc cong them, cho phep ngat trang tai day
+\newcommand\ibVS[1]{\par\vskip#1\relax}
+
+% Bo thut dau dong cua doan KE TIEP (sau danh sach, hinh, hop...), khong cam
+% ngat trang (khac \@afterheading).
+\newcommand\ibNoIndentNext{%
+  \global\everypar{{\setbox\z@\lastbox}\global\everypar{}}}
+\endinput

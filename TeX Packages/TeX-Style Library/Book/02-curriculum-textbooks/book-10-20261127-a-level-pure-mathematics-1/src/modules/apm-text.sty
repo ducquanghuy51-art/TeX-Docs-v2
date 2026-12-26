@@ -1,0 +1,65 @@
+% apm-text.sty -- văn xuôi: leading, parskip, tắt ngắt từ, ragged-right, \topskip,
+% danh sách nền (M3). Không định nghĩa tiêu đề, không xử lý toán.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apm-text}[2026/11/27 v0.2 APM body text (M3)]
+
+\apm@require{LEADbodyc}  \apm@require{TYPsizebodyc} \apm@require{SPCfivegap}
+\apm@require{GEOsevenslope} \apm@require{GEOseventopskipoff}
+\apm@require{STRthirteendot} \apm@require{STRthirteenrise}
+\apm@require{STRthirteenhang} \apm@require{COL04}
+
+% --- Cỡ chuẩn: TYP-BODYC 10/15 (SPC-05) -----------------------------------------
+\renewcommand\normalsize{%
+  \@setfontsize\normalsize{\apmTYPsizebodyc}{\apmLEADbodyc}%
+  \let\@listi\apm@listi}
+% Khoảng quanh công thức hiển thị do apm-math đặt (nối vào \normalsize).
+\def\apm@listi{\leftmargin\leftmargini \parsep\z@ \topsep\apmgap \itemsep\z@}
+\normalsize
+
+% --- GR-14: tắt ngắt từ (0/39 dòng mẫu có gạch nối) -------------------------------
+\newcommand\apm@nohyphens{%
+  \hyphenpenalty\@M \exhyphenpenalty\@M}
+% Văn bản canh trái: khoảng trắng toán inline cũng không co giãn (khoảng trắng chữ
+% đã cố định ở apm-fonts). Giữ độ rộng tự nhiên của TeX; M4 hiệu chỉnh (ADR-14).
+\newcommand\apm@rigidmath{%
+  \medmuskip=4mu\relax \thickmuskip=5mu\relax}
+
+% --- \apmbody: kiểu thân (chỉ ở đây \parskip = 5,67 bp, ADR-07) --------------------
+\newcommand\apmbody{%
+  \normalsize
+  \raggedright
+  \apm@nohyphens
+  \apm@rigidmath
+  \setlength\parindent{0bp}%
+  \setlength\parskip{\apmgap}}
+% \apmboxreset thuộc M5; hộp và panel tự đặt \parskip=0.
+
+% --- GR-23 / AUD-04: baseline dòng đầu = đỉnh vùng chữ + 0,77*cỡ - 0,67 ------------
+% \apm@firstheight{cỡ}: chiều cao dòng đầu cần có.
+\newcommand\apm@firstheight[1]{%
+  \dimexpr\dimexpr#1\relax*\fpeval{\apmGEOsevenslope*100}/100
+    -\apmGEOseventopskipoff\relax}
+% \topskip lấy theo cỡ thân. Phần tử cỡ lớn hơn tự mang chiều cao
+% \apm@firstheight{cỡ} (> \topskip) nên đúng baseline dù rơi vào đầu trang
+% do ngắt trang tự động.
+\setlength\topskip{\apm@firstheight{\apmTYPsizebodyc}}
+\setlength\maxdepth{.5\topskip}
+% Không giãn dọc: nhịp 15,0 / 20,67 phải đúng (twoside mặc định \flushbottom).
+\raggedbottom
+
+% --- Màu chữ mặc định và kiểu thân -----------------------------------------------
+\AddToHook{begindocument}{%
+  \color{COL04}\global\let\default@color\current@color
+  \apmbody}
+
+% --- Danh sách nền (WL-15', ADR-18): chấm tròn STR-13 -----------------------------
+\newcommand\apm@dotbullet{%
+  \raisebox{\dimexpr\apmSTRthirteenrise-.5\dimexpr\apmSTRthirteendot\relax\relax}{%
+    \tikz[baseline=0pt]\fill[COL01]
+      (.5\apmSTRthirteendot,.5\apmSTRthirteendot)
+      circle[radius=.5\apmSTRthirteendot];}}
+\AddToHook{begindocument/before}{%
+  \setlist[itemize]{label=\apm@dotbullet, leftmargin=\apmSTRthirteenhang,
+    labelwidth=\apmSTRthirteenhang, labelsep=0bp, align=left,
+    itemsep=0bp, parsep=0bp, topsep=\apmgap, partopsep=0bp}}
+\endinput

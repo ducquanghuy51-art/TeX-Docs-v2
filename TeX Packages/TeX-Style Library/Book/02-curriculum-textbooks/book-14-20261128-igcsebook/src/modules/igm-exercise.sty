@@ -1,0 +1,334 @@
+%% igm-exercise.sty -- exercises, numbered questions and the lettered parts grid
+%% (CMP-21, CMP-22, RHY-06, STR-06, GR-15; CF-15, CF-19, CF-20, CF-21).
+%% No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-exercise}{2026-11-28}{0.5-m4a}{Exercises}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-fonts}
+\RequirePackage{igm-draw}
+\RequirePackage{igm-text}
+
+\msg_new:nnn { igm-exercise } { outside }
+  { \token_to_str:N \question \ belongs~inside~'exercise'~(or~a~box~that~sets~up~questions). }
+
+\msg_new:nnn { igm-exercise } { no-task }
+  { No~\token_to_str:N \task \ found~in~'parts'.~Write~every~\token_to_str:N \task \ directly~inside~the~
+    environment:~one~hidden~inside~a~macro~of~your~own~is~not~seen. }
+
+\newattribute \igmexerciseattr   %% lines of exercise number n of this document
+\newattribute \igmexrowattr      %% a row of the parts grid counts as a line
+\newattribute \igmexstartattr    %% carried by the first label of exercise n
+\lua_now:n { dofile ( assert ( kpse.find_file ( 'igm-exercise.lua' , 'tex' ) , 'igm-exercise.lua~not~found' ) ) }
+\lua_now:n { igm_exercise.setup ( ) }
+\tl_const:Nx \c__igm_rowattr_tl { \lua_now:e { tex.sprint ( luatexbase.attributes.igmexrowattr ) } }
+\tl_const:Nx \c__igm_startattr_tl { \lua_now:e { tex.sprint ( luatexbase.attributes.igmexstartattr ) } }
+
+\newcounter { igmexercise } [ chapter ]
+\newcounter { igmquestion }
+\newcounter { igmpart }
+\renewcommand \theigmexercise { \thechapter . \arabic { igmexercise } }
+\renewcommand \theigmquestion { \arabic { igmquestion } }
+\renewcommand \theigmpart { \alph { igmpart } }
+
+\int_new:N \g__igm_exercise_id_int    %% unique over the whole document
+\bool_new:N \g__igm_label_pending_bool
+\bool_new:N \g__igm_number_pending_bool
+\bool_new:N \l__igm_in_questions_bool
+\bool_new:N \l__igm_in_cell_bool
+\box_new:N \g__igm_exlabel_box
+\box_new:N \g__igm_contlabel_box
+\box_new:N \g__igm_number_box
+
+%% ================================================================ question context
+%% Where numbers and text stand (from L), where the parts grid starts and how wide it is.
+%% M4-B sets up the assessment with its own values through \IgmQuestionContext.
+\dim_new:N \l__igm_qnum_dim
+\dim_new:N \l__igm_qtext_dim
+\dim_new:N \l__igm_grid_x_dim
+\dim_new:N \l__igm_grid_w_dim
+\tl_new:N \l__igm_qcolour_tl
+%% #1 number x, #2 text x, #3 grid origin, #4 grid width, #5 label colour
+\NewDocumentCommand \IgmQuestionContext { m m m m m }
+  {
+    \bool_set_true:N \l__igm_in_questions_bool
+    \dim_set:Nn \l__igm_qnum_dim {#1}
+    \dim_set:Nn \l__igm_qtext_dim {#2}
+    \dim_set:Nn \l__igm_grid_x_dim {#3}
+    \dim_set:Nn \l__igm_grid_w_dim {#4}
+    \tl_set:Nn \l__igm_qcolour_tl {#5}
+  }
+%% outside exercises the grid uses the exercise values
+\IgmQuestionContext { \IgmDim { q/num-x } } { \IgmDim { q/text-x } }
+  { \IgmDim { parts/ex-origin } } { \IgmDim { parts/ex-width } } { igmExPurple }
+\bool_set_false:N \l__igm_in_questions_bool
+
+%% ================================================================ CMP-21 the margin label
+%% right edge at L+96, with the fixed dotted rule L+1 to L+95 (CF-20), 4 below the baseline
+\cs_new_protected:Npn \__igm_ex_label:Nn #1#2   %% box, text after the number
+  {
+    \hbox_gset:Nn #1
+      {
+        \hbox_overlap_left:n
+          {
+            \begin { tikzpicture } [ overlay ]
+              \IgmDotLine
+                { \IgmDim { str/ex-x0 } - \IgmDim { ex/label-right } } { \IgmDim { str/ex-drop } }
+                { \IgmDim { str/ex-x1 } - \IgmDim { ex/label-right } } { \IgmDim { str/ex-drop } }
+                { \IgmDim { str/ex-w } } { igmExPurple }
+            \end { tikzpicture }
+          }
+        \hbox_overlap_left:n
+          { \IgmFont { ex-label } \color { \IgmRoleColour { ex-label } }
+            \c_igm_string_exercise_tl \c_space_tl \theigmexercise #2 }
+      }
+    %% the taller label must not push its line down: at the head of a page the first
+    %% baseline of an exercise is measured (81.9)
+    \box_gset_ht:Nn #1 { \IgmDim { base/first-95 } - \IgmDim { text/top } }
+    \box_gset_dp:Nn #1 { \c_zero_dim }
+  }
+
+%% ================================================================ what the next line must carry
+%% The first line of an exercise gets the label, the first line of a question its number --
+%% whether that line is ordinary text or the first row of a parts grid.
+%% #1 = distance of the line's start from L
+\cs_new_protected:Npn \__igm_line_prefix:n #1
+  {
+    \bool_if:NT \g__igm_label_pending_bool
+      {
+        \bool_gset_false:N \g__igm_label_pending_bool
+        \hbox_overlap_left:n
+          {
+            \__igm_start_mark:n { \box_use_drop:N \g__igm_exlabel_box }
+            \skip_horizontal:n { #1 - \IgmDim { ex/label-right } }
+          }
+      }
+    \bool_if:NT \g__igm_number_pending_bool
+      {
+        \bool_gset_false:N \g__igm_number_pending_bool
+        \hbox_overlap_left:n
+          { \hbox_to_wd:nn { #1 - \l__igm_qnum_dim } { \box_use_drop:N \g__igm_number_box \tex_hss:D } }
+      }
+  }
+\cs_new_protected:Npn \__igm_start_mark:n #1
+  { \tex_hbox:D attr ~ \c__igm_startattr_tl \c_space_tl = \int_use:N \g__igm_exercise_id_int \c_space_tl {#1} }
+\AddToHook { para/begin }
+  {
+    \bool_lazy_and:nnT
+      { \l__igm_in_questions_bool } { ! \l__igm_in_cell_bool }
+      { \__igm_line_prefix:n { \leftskip } }
+  }
+
+%% ================================================================ the exercise
+\tl_new:N \l__igm_cont_tl
+\keys_define:nn { igm / exercise }
+  {
+    cont .choices:nn = { auto , always , never }
+      { \tl_set_eq:NN \l__igm_cont_tl \l_keys_choice_tl } ,
+    cont .initial:n = auto ,
+  }
+%% space above, so that the previous baseline is RHY-06 'before' away from the first line
+\cs_new_protected:Npn \__igm_ex_before:
+  {
+    \par
+    \bool_if:NTF \g__igm_after_opener_bool
+      {
+        %% an exercise straight below a chapter opener starts where body text would
+        \bool_gset_false:N \g__igm_after_opener_bool
+        \nobreak
+        \skip_vertical:n { \IgmDim { chap/first-text-base } - \IgmDim { base/first-10 }
+                           - \IgmDim { ex/lead } }
+      }
+      { \__igm_ex_before_space: }
+  }
+\cs_new_protected:Npn \__igm_ex_before_space:
+  {
+    \legacy_if:nTF { @nobreak }
+      {
+        %% straight after a heading: the measured distance of that case
+        \skip_vertical:n { - \tex_lastskip:D }
+        \skip_vertical:n { \IgmDim { base/first-ex } - \IgmDim { base/first-sec } - \IgmDim { ex/lead } }
+      }
+      {
+        \use:c { addpenalty } { - \use:c { @lowpenalty } }
+        %% a space already there (end of a list or of another exercise) is replaced, not added to
+        \skip_if_eq:nnF { \tex_lastskip:D } { \c_zero_skip }
+          { \skip_vertical:n { - \tex_lastskip:D } }
+        \skip_vertical:n { \IgmDim { ex/before } - \IgmDim { ex/lead } }
+      }
+  }
+\NewDocumentEnvironment { exercise } { O{} }
+  {
+    \__igm_ex_before:
+    \keys_set:nn { igm / exercise } {#1}
+    \refstepcounter { igmexercise }
+    \setcounter { igmquestion } { 0 }
+    \int_gincr:N \g__igm_exercise_id_int
+    \__igm_ex_label:Nn \g__igm_exlabel_box { }
+    %% the continuation label is prepared now and never counts for the margin rule
+    \group_begin:
+      \unsetattribute \igmcoverageattr
+      \__igm_ex_label:Nn \g__igm_contlabel_box { \c_space_tl \c_igm_string_cont_tl }
+      \lua_now:e { igm_exercise.store ( \int_use:N \g__igm_exercise_id_int ,
+        \int_use:N \g__igm_contlabel_box , ' \l__igm_cont_tl ' ) }
+    \group_end:
+    \bool_gset_true:N \g__igm_label_pending_bool
+    \bool_gset_false:N \g__igm_number_pending_bool
+    \IgmQuestionContext { \IgmDim { q/num-x } } { \IgmDim { q/text-x } }
+      { \IgmDim { parts/ex-origin } } { \IgmDim { parts/ex-width } } { igmExPurple }
+    \__igm_ex_text_settings:
+    \setattribute \igmexerciseattr { \int_use:N \g__igm_exercise_id_int }
+    %% text before the first question stands at the body column
+    \skip_set:Nn \leftskip { \IgmDim { q/num-x } }
+  }
+  {
+    \bool_if:NT \g__igm_label_pending_bool { \leavevmode }
+    \par
+    %% 20.5 to the next body line; a following heading adds its own 26, giving 28.5 (CF-15)
+    \skip_vertical:n { \IgmDim { ex/after-body } - \IgmDim { body/lead } - \IgmDim { body/parskip } }
+  }
+\cs_new_protected:Npn \__igm_ex_text_settings:
+  {
+    \IgmFont { ex-body }
+    \dim_set:Nn \baselineskip { \IgmDim { ex/lead } }
+    \skip_zero:N \parskip
+    \dim_zero:N \parindent
+  }
+
+%% \question: number at the number column, text at the text column. No full stop (CF-21).
+\NewDocumentCommand \question { }
+  {
+    \bool_if:NF \l__igm_in_questions_bool { \msg_error:nn { igm-exercise } { outside } }
+    \par
+    \int_compare:nNnT { \value { igmquestion } } > { 0 }
+      {
+        \use:c { addpenalty } { - \use:c { @medpenalty } }
+        \skip_vertical:n { \IgmDim { ex/question } - \IgmDim { ex/lead } }
+      }
+    \refstepcounter { igmquestion }
+    \setcounter { igmpart } { 0 }
+    \hbox_gset:Nn \g__igm_number_box
+      { \IgmFont { ex-num } \color { \l__igm_qcolour_tl } \theigmquestion }
+    \bool_gset_true:N \g__igm_number_pending_bool
+    \skip_set:Nn \leftskip { \l__igm_qtext_dim }
+    \ignorespaces
+  }
+
+%% ================================================================ CMP-22 the parts grid
+%% \begin{parts}{3} \task ... \task ... \end{parts}
+%% Filled along the rows. Column pitch = (W + 18) / n, column width = pitch - 18.
+%% Letters at the column start, text 12 further. \verb cannot be used inside.
+\seq_new:N \l__igm_items_seq
+\box_new:N \l__igm_cell_box
+\box_new:N \l__igm_row_box
+\dim_new:N \l__igm_pitch_dim
+\dim_new:N \l__igm_row_deep_dim
+\dim_new:N \g__igm_cell_last_dim
+\dim_new:N \l__igm_row_last_dim
+\int_new:N \l__igm_columns_int
+\int_new:N \l__igm_column_int
+
+\NewDocumentEnvironment { parts } { m +b }
+  {
+    \par
+    \int_set:Nn \l__igm_columns_int {#1}
+    \dim_set:Nn \l__igm_pitch_dim
+      { ( \l__igm_grid_w_dim + \IgmDim { parts/gutter } ) / \l__igm_columns_int }
+    \seq_set_split:Nnn \l__igm_items_seq { \task } {#2}
+    %% whatever stands before the first \task is not a part
+    \seq_pop_left:NN \l__igm_items_seq \l_tmpa_tl
+    \seq_if_empty:NTF \l__igm_items_seq
+      { \msg_error:nn { igm-exercise } { no-task } }
+      { \__igm_grid: }
+  }
+  { }
+\cs_new_protected:Npn \__igm_grid:
+  {
+    \__igm_row_start:
+    \seq_map_inline:Nn \l__igm_items_seq
+      {
+        \int_compare:nNnT { \l__igm_column_int } = { \l__igm_columns_int }
+          { \__igm_row_end: \__igm_row_start: }
+        \int_incr:N \l__igm_column_int
+        \__igm_cell:n {##1}
+      }
+    \__igm_row_end:
+  }
+\cs_new_protected:Npn \__igm_row_start:
+  {
+    \int_zero:N \l__igm_column_int
+    \hbox_set:Nn \l__igm_row_box { \__igm_line_prefix:n { \l__igm_grid_x_dim } }
+    \dim_zero:N \l__igm_row_deep_dim
+    \dim_zero:N \l__igm_row_last_dim
+  }
+\cs_new_protected:Npn \__igm_cell:n #1
+  {
+    \stepcounter { igmpart }
+    \vbox_set_top:Nn \l__igm_cell_box
+      {
+        \bool_set_true:N \l__igm_in_cell_bool
+        \dim_set:Nn \hsize { \l__igm_pitch_dim - \IgmDim { parts/gutter } }
+        \__igm_ex_text_settings:
+        \skip_zero:N \leftskip
+        \skip_set:Nn \rightskip { \c_zero_dim plus 1fil }
+        \dim_set:Nn \hangindent { \IgmDim { q/label-gap } }
+        \int_set:Nn \hangafter { 1 }
+        %% rows are spaced by their own height, so the first line asks for no extra lead
+        \noindent \IgmLineLead { \c_zero_dim }
+        \hbox_to_wd:nn { \IgmDim { q/label-gap } }
+          { \group_begin: \IgmFont { ex-num } \color { \l__igm_qcolour_tl } \theigmpart \group_end: \tex_hss:D }
+        \ignorespaces #1 \unskip \par
+        \dim_gset:Nn \g__igm_cell_last_dim { \prevdepth }
+      }
+    %% remember the cell that reaches lowest, and how deep its LAST line is
+    \dim_compare:nNnT { \box_dp:N \l__igm_cell_box } > { \l__igm_row_deep_dim }
+      {
+        \dim_set:Nn \l__igm_row_deep_dim { \box_dp:N \l__igm_cell_box }
+        \dim_set_eq:NN \l__igm_row_last_dim \g__igm_cell_last_dim
+      }
+    \hbox_set:Nn \l__igm_row_box
+      {
+        \hbox_unpack:N \l__igm_row_box
+        \hbox_to_wd:nn { \l__igm_pitch_dim } { \box_use_drop:N \l__igm_cell_box \tex_hss:D }
+      }
+  }
+\box_new:N \l__igm_line_box
+\cs_new_protected:Npn \__igm_row_end:
+  {
+    \hbox_set:Nn \l__igm_line_box { \hbox_unpack_drop:N \l__igm_row_box }
+    \__igm_row_open_up:
+    \moveright \l__igm_grid_x_dim
+    \tex_hbox:D attr ~ \c__igm_rowattr_tl \c_space_tl = 1 \c_space_tl { \box_use_drop:N \l__igm_line_box }
+    %% the next line is measured from the LAST baseline of the row, not from the row's depth
+    \dim_set_eq:NN \prevdepth \l__igm_row_last_dim
+  }
+
+%% Text rows keep 11. A row with tall material, or below a deep one (fractions, roots),
+%% is set a fixed clearance below the lowest ink above it, never closer than 11.
+\cs_new_protected:Npn \__igm_row_open_up:
+  {
+    \bool_lazy_and:nnT
+      { \dim_compare_p:n { \prevdepth > - \c_max_dim / 32 } }
+      { \bool_lazy_or_p:nn
+          { \dim_compare_p:n { \box_ht:N \l__igm_line_box > \IgmDim { parts/tall-height } } }
+          { \dim_compare_p:n { \prevdepth > \IgmDim { parts/tall-depth } } } }
+      {
+        \dim_compare:nNnT
+          { \prevdepth + \box_ht:N \l__igm_line_box + \IgmDim { parts/tall-gap } } > { \IgmDim { ex/lead } }
+          { \nointerlineskip \skip_vertical:n { \IgmDim { parts/tall-gap } } }
+      }
+  }
+
+%% ================================================================ hand-over to Lua
+\cs_new_protected:Npn \__igm_ex_page:
+  {
+    \lua_now:e
+      {
+        igm_exercise.page {
+          recto = \int_if_odd:nTF { \c@page } { true } { false } ,
+          folio = \int_use:N \c@page ,
+          trim_x = \dim_to_decimal_in_bp:n { \g_igm_trim_x_dim } ,
+          label_right = \dim_to_decimal_in_bp:n
+            { \int_if_odd:nTF { \c@page } { \IgmDim { margin/L-recto } } { \IgmDim { margin/L-verso } }
+              + \IgmDim { ex/label-right } } }
+      }
+  }
+\AddToHook { shipout/background } [ igm/exercise ] { \__igm_ex_page: }

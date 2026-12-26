@@ -1,0 +1,302 @@
+% Nghiệm thu M4. Chạy trong alevelpm1/:  latexmk tests/test-m4-math.tex
+% File tự đo: duyệt cây node của hộp đã dàn (toạ độ bp), in bảng "APM-M4 ..."
+% ra log và PDF. Dòng cuối log: "APM-M4 TỔNG: n/n đạt".
+% Số chuẩn của công thức mẫu là khoảng giữa glyph trên trang in 3
+% (raw/*contents.pdf).
+\documentclass{alevelpm1}
+\makeatletter
+\begingroup
+\catcode`\%=12 \catcode`\#=12 \catcode`\~=12
+\directlua{
+  apmt = { pass = 0, total = 0, rows = {} }
+  local bp = 65536 * 72.27 / 72
+  local ids = {}
+  for k, v in pairs(node.types()) do ids[v] = k end
+  local function walk(head, parent, x, y, out)
+    local n = head
+    while n do
+      local t = node.type(n.id)
+      if t == "glyph" then
+        local f = font.getfont(n.font)
+        table.insert(out, { kind = "g", c = n.char, x = (x + n.xoffset) / bp,
+          y = (y + n.yoffset) / bp, w = n.width / bp, size = f.size / bp,
+          font = f.psname or f.name })
+        x = x + n.width
+      elseif t == "hlist" then
+        walk(n.head, n, x, y - n.shift, out)
+        x = x + n.width
+      elseif t == "vlist" then
+        local top = y - n.shift + n.height
+        local m = n.head
+        local cur = top
+        while m do
+          local mt = node.type(m.id)
+          if mt == "hlist" or mt == "vlist" then
+            local base = cur - m.height
+            table.insert(out, { kind = "line", x = (x + m.shift) / bp, y = base / bp })
+            if mt == "hlist" then
+              walk(m.head, m, x + m.shift, base, out)
+            else
+              local one = node.copy(m)
+              one.shift = 0
+              one.next = nil
+              walk(one, n, x + m.shift, base, out)
+              node.free(one)
+            end
+            cur = base - m.depth
+          elseif mt == "rule" then
+            table.insert(out, { kind = "rule", x = x / bp, y = (cur - m.height) / bp,
+              w = (m.width > -1000000000 and m.width or n.width) / bp,
+              h = (m.height + m.depth) / bp })
+            cur = cur - m.height - m.depth
+          elseif mt == "glue" then
+            cur = cur - node.effective_glue(m, n)
+          elseif mt == "kern" then
+            cur = cur - m.kern
+          end
+          m = m.next
+        end
+        x = x + n.width
+      elseif t == "rule" then
+        if n.width > -1000000000 then x = x + n.width end
+      elseif t == "glue" then
+        x = x + node.effective_glue(n, parent)
+      elseif t == "kern" then
+        x = x + n.kern
+      elseif t == "math" then
+        x = x + (n.surround or 0) + (n.width or 0)
+      end
+      n = n.next
+    end
+    return x
+  end
+  function apmt.scan(boxnum)
+    local out = {}
+    local b = tex.box[boxnum]
+    local one = node.copy_list(b)
+    one.shift = 0
+    walk(one, nil, 0, 0, out)
+    node.flush_list(one)
+    return out
+  end
+  function apmt.len(t) return #t end
+  function apmt.glyphs(list)
+    local g = {}
+    for _, e in ipairs(list) do if e.kind == "g" then table.insert(g, e) end end
+    return g
+  end
+  function apmt.report(label, got, lo, hi)
+    apmt.total = apmt.total + 1
+    local ok = got ~= nil and got >= lo - 0.005 and got <= hi + 0.005
+    if ok then apmt.pass = apmt.pass + 1 end
+    local line = string.format("%s: %.2f [%.2f; %.2f] %s", label, got or -999, lo, hi,
+      ok and "DAT" or "SAI")
+    table.insert(apmt.rows, line)
+    texio.write_nl("APM-M4 " .. line)
+  end
+  function apmt.near(label, got, want, tol)
+    apmt.report(label, got, want - tol, want + tol)
+  end
+}
+\endgroup
+\newsavebox\mbx
+% \scanbox{nội dung hộp ngang}{mã Lua dùng biến L (mọi phần tử), G (glyph)}
+\begingroup\catcode`\#=6
+\gdef\scanbox#1#2{\sbox\mbx{#1}\directlua{local L = apmt.scan(\the\mbx)
+  local G = apmt.glyphs(L) #2}}
+\long\gdef\scanvbox#1#2{\setbox\mbx\vbox{\hsize=\apmmaincol\linewidth\hsize
+  \apmbody#1\par}\directlua{local L = apmt.scan(\the\mbx)
+  local G = apmt.glyphs(L) #2}}
+\endgroup
+\makeatother
+
+\begin{document}
+\section*{M4 --- toán, công thức, hình vẽ}
+
+% ---------------------------------------------------------------- Ca 1 ---------
+% So từng khoảng giữa hai hộp glyph với công thức mẫu "2x^2+3x-5=(x-1)(x-2)".
+% (Không so vị trí cộng dồn: chữ x nghiêng của TNR MT Std rộng hơn Times 1,1 bp.)
+Inline: $2x^2+3x-5=(x-1)(x-2)$ và $x^2+10x=(x+5)^2-5^2$.
+
+\scanbox{$2x^2+3x-5=(x-1)(x-2)$}{
+  local ref = { {3, 4, 3.72}, {4, 5, 2.76}, {6, 7, 2.96}, {7, 8, 2.54},
+    {8, 9, 3.44}, {9, 10, 3.57}, {11, 12, 2.96}, {12, 13, 2.13} }
+  for _, r in ipairs(ref) do
+    apmt.near("ca1 khoang glyph " .. r[1] .. "-" .. r[2] .. " so mau",
+      G[r[2]].x - (G[r[1]].x + G[r[1]].w), r[3], 1.5)
+  end
+  apmt.near("ca1 co mu", G[3].size, 7, 0.1)
+  apmt.near("ca1 nang mu", G[3].y - G[2].y, 3.7, 0.3)
+  apmt.near("ca1 mu sat bien", G[3].x - (G[2].x + G[2].w), 0.4, 0.4)
+  apmt.near("ca1 rong toan tu (Symbol 5.49)", G[4].w, 5.49, 0.3)
+}
+% Khoảng giữa hộp glyph: "10x+5=x-1" (không có mũ chen giữa).
+\scanbox{$10x+5x=x-1$}{
+  local function gap(a, b) return G[b].x - (G[a].x + G[a].w) end
+  apmt.report("ca1 khoang truoc +", gap(3, 4), 2.7, 3.2)
+  apmt.report("ca1 khoang sau +", gap(4, 5), 2.7, 3.2)
+  apmt.report("ca1 khoang truoc =", gap(6, 7), 3.6, 4.4)
+  apmt.report("ca1 khoang sau =", gap(7, 8), 3.6, 4.4)
+  apmt.report("ca1 khoang truoc tru", gap(8, 9), 2.7, 3.2)
+  apmt.report("ca1 khoang sau tru", gap(9, 10), 2.7, 3.2)
+}
+
+% Khoảng chữ <-> toán inline (MD-03): dấu cách + mathsurround.
+\scanbox{\apmTYPbodyc d $x$ d}{
+  apmt.report("ca1 khoang chu -> toan", G[2].x - (G[1].x + G[1].w), 2.5, 4.2)
+  apmt.report("ca1 khoang toan -> chu", G[3].x - (G[2].x + G[2].w), 2.5, 4.2)
+}
+
+% Khối hiển thị hai dòng căn "=" giữa hai đoạn văn (CMP-19).
+\scanvbox{To complete the square for $x^2+10x$, we can use the result:
+\apmdisplay{x^2+10x &= (x+5)^2-5^2\\ x^2+10x &= (x+5)^2-25}
+To complete the square for $x^2+8x-7$, we again use the first result.}{
+  local base, eq, first = {}, {}, {}
+  for _, g in ipairs(G) do
+    if g.size > 9.5 then
+      local key = math.floor(g.y * 10 + 0.5)
+      if not base[key] then base[key] = g.x end
+      base[key] = math.min(base[key], g.x)
+      if g.c == 61 then table.insert(eq, g.x) end
+    end
+  end
+  local ys = {}
+  for k in pairs(base) do table.insert(ys, k / 10) end
+  table.sort(ys, function(a, b) return a > b end)
+  apmt.near("ca1 so dong", apmt.len(ys), 4, 0)
+  apmt.near("ca1 van ban -> cong thuc", ys[1] - ys[2], 20.6, 0.3)
+  apmt.near("ca1 pitch cong thuc", ys[2] - ys[3], 16.6, 0.3)
+  apmt.near("ca1 cong thuc -> van ban", ys[3] - ys[4], 20.2, 0.3)
+  apmt.near("ca1 thut cong thuc (GEO-12)",
+    base[math.floor(ys[2] * 10 + 0.5)], 13.0, 0.6)
+  apmt.near("ca1 so dau =", apmt.len(eq), 2, 0)
+  apmt.near("ca1 dau = thang cot", eq[1] - eq[2], 0, 0.3)
+}
+Văn bản trước khối hiển thị:
+\apmdisplay{x^2+10x &= (x+5)^2-5^2\\ x^2+10x &= (x+5)^2-25}
+Văn bản sau khối hiển thị. Mũi tên minh hoạ (CMP-19b):
+\[ 10 \div 2 = \underset{\apmarrows}{5} \]
+
+% ---------------------------------------------------------------- Ca 2 ---------
+Mũ của mũ: $x^{2^n}$, $4^{(2x^2+x-6)}=1$.
+
+\scanbox{$x^{2^n}$}{
+  apmt.near("ca2 co goc", G[1].size, 10, 0.1)
+  apmt.near("ca2 co mu cap 1", G[2].size, 7, 0.1)
+  apmt.near("ca2 co mu cap 2", G[3].size, 5, 0.1)
+  apmt.report("ca2 mu cap 2 cao hon cap 1", G[3].y - G[2].y, 1.5, 4.5)
+}
+\scanbox{\apmTYPnote$x^{2}$}{
+  apmt.near("ca2 mu o co 9", G[2].size, 6.3, 0.1)
+  apmt.near("ca2 nang mu o co 9", G[2].y, 0.37 * 9, 0.3)
+}
+
+% ---------------------------------------------------------------- Ca 3 ---------
+% Công thức nghiệm trong dòng danh sách 9 bp (mô phỏng Checklist, pitch 17,7).
+{\apmTYPck
+\begin{itemize}
+  \item the line before the formula
+  \item the quadratic formula $x=\apmfrac*{-b\pm\sqrt{b^2-4ac}}{2a}$ in a line
+  \item the line after the formula
+\end{itemize}}
+
+\scanvbox{\apmTYPck line one\par
+line two $x=\apmfrac*{-b\pm\sqrt{b^2-4ac}}{2a}$ end\par
+line three}{
+  local ys, seen = {}, {}
+  for _, e in ipairs(L) do
+    if e.kind == "g" and e.c == 108 and e.size > 8.5 then
+      local k = math.floor(e.y * 100 + 0.5)
+      if not seen[k] then seen[k] = true table.insert(ys, e.y) end
+    end
+  end
+  table.sort(ys, function(a, b) return a > b end)
+  apmt.near("ca3 pitch dong 1-2", ys[1] - ys[2], 17.7 + 5.67, 0.1)
+  apmt.near("ca3 pitch dong 2-3", ys[2] - ys[3], 17.7 + 5.67, 0.1)
+}
+\scanbox{$\apmfrac{5}{2}$}{
+  local five, two, bar
+  for _, e in ipairs(L) do
+    if e.kind == "g" and e.c == 53 then five = e end
+    if e.kind == "g" and e.c == 50 then two = e end
+    if e.kind == "rule" and e.w > 3 then bar = e end
+  end
+  apmt.near("ca3 co chu tu", five.size, 10, 0.1)
+  apmt.near("ca3 baseline tu", five.y, 6.1, 0.3)
+  apmt.near("ca3 baseline mau", two.y, -7.2, 0.3)
+  apmt.near("ca3 be day thanh", bar and bar.h, 0.5, 0.02)
+  apmt.near("ca3 be dai thanh", bar and bar.w, 6.37, 0.5)
+}
+% Chiều rộng công thức nghiệm: thanh trên trang Checklist (chữ 9 bp) rộng 60,3
+% (MD-13; đo trên PDF mẫu: 60,37).
+\scanbox{\apmTYPck$\apmfrac{-b\pm\sqrt{b^2-4ac}}{2a}$}{
+  local w = 0
+  for _, e in ipairs(L) do if e.kind == "rule" and e.h < 0.55 and e.w > w then w = e.w end end
+  apmt.near("ca3 thanh cong thuc nghiem", w, 60.3, 1.5)
+}
+
+% ---------------------------------------------------------------- Ca 4 ---------
+Bất đẳng thức: $a<b$, $c>d$, $x\le 3$, $y\ge -2$; toạ độ $(-2, 13)$.
+Đơn vị 90\,cm$^2$; IGCSE\apmreg{} / O Level; thuật ngữ
+\apmterm{completing the square}.
+
+\scanbox{$a<b>c\le d\ge -2-e$}{
+  local want = { [60] = true, [62] = true, [8804] = true, [8805] = true, [8722] = true }
+  local found, hyphen, count = {}, 0, 0
+  for _, g in ipairs(G) do
+    if want[g.c] then found[g.c] = true end
+    if g.c == 45 then hyphen = hyphen + 1 end
+  end
+  for _ in pairs(found) do count = count + 1 end
+  apmt.near("ca4 du 5 ky hieu < > le ge tru U+2212", count, 5, 0)
+  apmt.near("ca4 khong co U+002D", hyphen, 0, 0)
+}
+
+\medskip
+% Hình mẫu: tam giác 100,2 x 55,1; hình thang 67,1 x 51,8; chữ nhật 83,8 x 32,2.
+\begin{apmfigure}
+  \draw (0,0) -- (0,55.1) -- (100.2,0) -- cycle;
+  \apmrightangle{(0,0)}
+  \node[left] at (0,27.5) {$2x$};
+  \node[above right] at (50,27.5) {29};
+  \node[below] at (50,0) {\textit{2x} + 1};
+\end{apmfigure}\quad
+\begin{apmfigure}
+  \draw (0,0) -- (67.1,0) -- (67.1,51.8) -- (0,31.5) -- cycle;
+  \apmrightangle{(0,0)}
+  \apmrightangle[90]{(67.1,0)}
+  \node[left] at (0,15.75) {\textit{x} -- 1};
+  \node[right] at (67.1,25.9) {\textit{x} + 3};
+  \node[below] at (33.5,0) {\textit{x}};
+\end{apmfigure}\quad
+\begin{apmfigure}
+  \draw (0,0) rectangle (83.8,32.2);
+  \node[right] at (83.8,16.1) {\textit{x}};
+  \node[below] at (41.9,0) {6\textit{x} -- 7};
+\end{apmfigure}
+
+\scanbox{\apmTYPfig 6\textit{x} -- 7}{
+  local dash, hyphen = 0, 0
+  for _, g in ipairs(G) do
+    if g.c == 8211 then dash = dash + 1 end
+    if g.c == 45 then hyphen = hyphen + 1 end
+  end
+  apmt.near("ca4 nhan hinh dung gach en", dash, 1, 0)
+  apmt.near("ca4 nhan hinh khong co U+002D", hyphen, 0, 0)
+  apmt.near("ca4 co chu nhan hinh", G[1].size, 8, 0.1)
+}
+
+% ---------------------------------------------------------------- Ca 5 ---------
+% Công thức rộng hơn cột: đúng một APM-W09, không lỗi, không Overfull.
+\apmdisplay{y &= a_1x+a_2x^2+a_3x^3+a_4x^4+a_5x^5+a_6x^6+a_7x^7+a_8x^8
+  +a_9x^9+a_{10}x^{10}+a_{11}x^{11}+a_{12}x^{12}}
+
+\clearpage
+\section*{Bảng đo M4}
+{\ttfamily\footnotesize\directlua{
+  for _, r in ipairs(apmt.rows) do
+    tex.print([[\noindent\detokenize{]] .. r .. [[}\par]])
+  end
+}}
+\directlua{texio.write_nl("APM-M4 TONG: " .. apmt.pass .. "/" .. apmt.total .. " dat")}
+\end{document}

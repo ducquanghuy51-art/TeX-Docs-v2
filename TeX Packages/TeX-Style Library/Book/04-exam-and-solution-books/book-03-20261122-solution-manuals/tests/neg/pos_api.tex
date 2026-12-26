@@ -1,0 +1,20 @@
+%EXPECT: NONE
+%LOG: GEO=OK
+%LOG: PAGE2=1
+%LOG: TXT=BAY
+%PAGES: 2
+%TITLE: Sach Toan
+%% Tuy chon goi (geometry, pdftitle, resetpage, thumbinset, minfontsize), \smsettext, \smsetcolor
+\documentclass{article}
+\usepackage[geometry={margin=2cm},pdftitle={Sach Toan},resetpage=true,
+  thumbinset=0.3cm,minfontsize=8]{vnsolmanual}
+\smsettext{trap}{BAY}
+\smsetcolor{smPrimary}{RGB}{200,0,0}
+\begin{document}
+\ifdim\textwidth<17.1cm\typeout{GEO=OK}\else\typeout{GEO=BAD}\fi
+\makeatletter\typeout{TXT=\smtxt@trap}\makeatother
+\smheader{101}{De A}{x}{}
+\clearpage
+\smheader{102}{De B}{x}{}
+\typeout{PAGE2=\thepage}
+\end{document}

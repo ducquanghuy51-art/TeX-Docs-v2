@@ -1,0 +1,11 @@
+\vnthptsolexambegin{1}
+\vnthptsolpart{1}{1}
+\vnthptsolentry{1}{1}{1}{\vnthptsolutiontext {flow}{FIRST-STEP. A short argument. \NavProofBreak MIXED-TAIL. End of the first solution.}}
+\vnthptsolexamend{1}
+\vnthptsolexambegin{2}
+\vnthptsolpart{2}{1}
+\vnthptsolentry{2}{1}{1}{\vnthptsolutiontext {auto}{SECOND-STEP. The answer is one.}}
+\vnthptsolentry{2}{1}{2}{\vnthptsolutiontext {auto}{SECOND-STEP. The answer is one.}}
+\vnthptsolentry{2}{1}{3}{\vnthptsolutiontext {auto}{SECOND-STEP. The answer is one.}}
+\vnthptsolentry{2}{1}{4}{\vnthptsolutiontext {auto}{SECOND-STEP. The answer is one.}}
+\vnthptsolexamend{2}

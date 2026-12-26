@@ -1,0 +1,18 @@
+\ifdefined\olopts\else\def\olopts{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[\olopts]{vnolympiad}
+\input{assert.tex}
+\begin{document}
+\olympsection{Một}
+\olympexercises
+\begin{olympex}[level=1] Đề A.
+\olympsol{Lời giải A: \begin{equation}x=1\label{eqA}\end{equation}}
+\end{olympex}
+\olympsection{Hai}
+\olympexercises
+\begin{olympex}[level=1] Đề B.
+\olympsol{Lời giải B: \begin{equation}y=2\label{eqB}\end{equation}}
+\end{olympex}
+\printolympguide
+\AtEndDocument{\olassertref{eqA}{1.1}\olassertref{eqB}{2.1}}
+\end{document}

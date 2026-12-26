@@ -1,0 +1,142 @@
+% Nghiệm thu M6a. Chạy trong alevelpm1/:
+%   latexmk tests/test-m6-exercises.tex
+%   python tests/py/measure_drawings.py m6
+% Trang 1: Exercise 1A (trang chẵn, như trang mẫu). Trang 2-3: Review 2 trang.
+% Trang 4: trang thường sau Review (không được còn rule). Trang 5-8: Cross-topic.
+% Trang 9: câu có cả hai marker (APM-W12).
+\documentclass{alevelpm1}
+\apmsetup{runninghead={Chapter 1: Quadratics}}
+\newcommand\F[2]{\apmfrac{#1}{#2}}
+\begin{document}
+\setcounter{chapter}{1}\setcounter{page}{6}
+% ------------------------------------------------------- Exercise 1A (Q1-Q7) ---
+\begin{apmexercise}{1A}
+\item Solve by factorisation.
+  \begin{apmparts}[cols=3, xs={43bp,176.3bp,309.6bp}]
+  \item $x^2+3x-10=0$ \item $x^2-7x+12=0$ \item $x^2-6x-16=0$
+  \item $5x^2+19x+12=0$ \item $20-7x=6x^2$ \item $x(10x-13)=3$
+  \end{apmparts}
+\item Solve:
+  \begin{apmparts}[cols=2, xs={43bp,242.8bp}]
+  \item $x-\F{6}{x-5}=0$ \item $\F{2}{x}+\F{3}{x+2}=1$
+  \item $\F{5x+1}{4}-\F{2x-1}{2}=x^2$ \item $\F{5}{x+3}+\F{3x}{x+4}=2$
+  \item $\F{3}{x+1}+\F{1}{x(x+1)}=2$ \item $\F{3}{x+2}+\F{1}{x-1}=\F{1}{(x+1)(x+2)}$
+  \end{apmparts}
+\item Solve:
+  \begin{apmparts}[cols=3, xs={43bp,169.2bp,299.5bp}]
+  \item $\F{3x^2+x-10}{x^2-7x+6}=0$ \item $\F{x^2+x-6}{x^2+5}=0$
+  \item $\F{x^2-9}{7x+10}=0$
+  \item $\F{x^2-2x-8}{x^2+7x+10}=0$ \item $\F{6x^2+x-2}{x^2+7x+4}=0$
+  \item $\F{2x^2+9x-5}{x^4+1}=0$
+  \end{apmparts}
+\item Find the real solutions of the following equations.
+  \begin{apmparts}[cols=3, xs={43bp,169.2bp,299.5bp}]
+  \item $8^{(x^2+2x-15)}=1$ \item $4^{(2x^2-11x+15)}=1$ \item $2^{(x^2-4x+6)}=8$
+  \item $3^{(2x^2+9x+2)}=\F{1}{9}$ \item $(x^2+2x-14)^5=1$ \item $(x^2-7x+11)^8=1$
+  \end{apmparts}
+\apmrowgap{25.0bp}
+\item The diagram shows a right-angled triangle with\\
+  sides $2x$\,cm, $(2x+1)$\,cm and 29\,cm.
+  \begin{apmparts}
+  \item Show that $2x^2+x-210=0$.
+  \item Find the lengths of the sides of the triangle.
+  \end{apmparts}
+\apmrowgap{29.0bp}
+\item The area of the trapezium is 35.75\,cm$^2$.\\
+  Find the value of $x$.
+\apmrowgap{54.3bp}
+\item\apmmarker{ps} Solve $(x^2-11x+29)^{(6x^2+x-2)}=1$.
+\end{apmexercise}
+\section{Completing the square}
+Another method we can use for solving quadratic equations is completing the
+square.
+% ------------------------------------------------ End-of-chapter Review (2 trang)
+\begin{apmreview}[1]
+\item A curve has equation $y=2xy+5$ and a line has equation $2x+5y=1$.\par
+  The line meets the curve at $A$ and $B$. Find the coordinates of the midpoint\\
+  of the line $AB$.\apmmark{4}
+\item\apmfirstpart{a}Express $9x^2-15x$ in the form $(3x-a)^2-b$.\apmmark{2}
+  \begin{apmparts}[start=2]
+  \item Find the values of $x$ that satisfy the inequality $9x^2-15x<6$.\apmmark{2}
+  \end{apmparts}
+\item Find the real roots of the equation $\F{36}{x^4}+4=\F{25}{x^2}$.\apmmark{4}
+\item Find the values of $k$ for which the line $y=kx-3$ meets the curve at two\\
+  distinct points.\apmmark{4}
+\item Find the set of values of the constant $k$ for which the line meets the
+  curve\\at two distinct points.\apmmark{5}
+\item\apmfirstpart{a}Find the coordinates of the vertex of the parabola
+  $y=4x^2-12x+7$.\apmmark{4}
+  \begin{apmparts}[start=2]
+  \item Find the values of the constant $k$ for which the line is a tangent to
+    the curve $y=4x^2-12x+7$ at one point only, giving each value of $k$ in an
+    exact form.\apmmark{3}
+  \end{apmparts}
+\item A curve has equation $y=5-2x+x^2$, where $k$ is a constant.
+  \begin{apmparts}
+  \item Show that the $x$-coordinates of the points of intersection are given by
+    the equation $x^2-4x+(5-k)=0$.\apmmark{1}
+  \item For one value of $k$, the line intersects the curve at two distinct
+    points, where the coordinates of one point are $(-2,13)$.\apmmark{3}
+  \item For the case where the line is a tangent to the curve at a point, find
+    the value of $k$ and the coordinates of that point.\apmmark{4}
+  \end{apmparts}
+\item A curve has equation $y=x^2-5x+7$ and a line has equation $y=2x-3$.
+  \begin{apmparts}
+  \item Show that the curve lies above the $x$-axis.\apmmark{3}
+  \item Find the coordinates of the points of intersection.\apmmark{3}
+  \item Write down the set of values of $x$ that satisfy the inequality.\apmmark{1}
+  \end{apmparts}
+\item A curve has equation $y=10x-x^2$.
+  \begin{apmparts}
+  \item Express $10x-x^2$ in the form $a-(x+b)^2$.\apmmark{3}
+  \item Write down the coordinates of the vertex of the curve.\apmmark{2}
+  \item Find the set of values of $x$ for which $y\le 9$.\apmmark{3}
+  \end{apmparts}
+\item\apmmarker{past}A line has equation $y=kx+6$, where $k$ is a constant.
+  \begin{apmparts}[roman]
+  \item For the case where $k=2$, the line meets the curve at two points.\par
+    Find the distance between them and the mid-point.\apmmark{5}
+  \item Find the two values of $k$ for which the line is a tangent.\apmmark{4}
+  \end{apmparts}
+  \apmcite{Cambridge International AS \& A Level Mathematics 9709 Paper 11 Q9
+    November 2011}
+\newpage
+\item\apmmarker{past}A curve has equation $y=x^2-4x+4$ and a line has the
+  equation $y=mx$.
+  \begin{apmparts}[roman]
+  \item For the case where $m=1$, the line meets the curve at two points.\par
+    Find the coordinates of the mid-point.\apmmark{4}
+  \item Find the non-zero value of $m$ for which the line is a tangent and\\
+    the point where the tangent touches the curve.\apmmark{5}
+  \end{apmparts}
+  \apmcite{Cambridge International AS \& A Level Mathematics 9709 Paper 12 Q7
+    June 2012}
+\item\apmmarker{past}\apmfirstpart{i}Express $2x^2-4x+1$ in the form
+  $a(x+b)^2+c$ and hence state the coordinates of the minimum point on the
+  curve $y=2x^2-4x+1$.\apmmark{4}
+  \apmstem The line $x-y+4=0$ intersects the curve at two points.
+  \apmstem It is given that the coordinates of one point are $(3,7)$.
+  \begin{apmparts}[roman, start=2]
+  \item Find the coordinates of the other point.\apmmark{3}
+  \item Find the equation of the line joining it to the mid-point.\apmmark{3}
+  \end{apmparts}
+  \apmcite{Cambridge International AS \& A Level Mathematics 9709 Paper 12 Q10
+    June 2011}
+\end{apmreview}
+% ------------------------------------------------- Trang thường sau Review ---
+\noindent Ordinary page after the review: it must not carry the repeated rule.
+% ------------------------------------------------------- Cross-topic: 4 trang ---
+\begin{apmcrosstopic}
+\item Solve the equation $x^4-5x^2+4=0$.\apmmark{4}
+\newpage
+\item A function is defined by $f(x)=x^2+2$.\apmmark{3}
+\newpage
+\item Find the area enclosed by the two graphs.\apmmark{5}
+\newpage
+\item Prove that the line is a tangent to the circle.\apmmark{6}
+\end{apmcrosstopic}
+% ------------------------------------------- Hai marker cho một câu (W12) ---
+\begin{apmexercise}{1B}
+\item\apmmarker{ps}\apmmarker{past}A question that carries both markers.
+\end{apmexercise}
+\end{document}

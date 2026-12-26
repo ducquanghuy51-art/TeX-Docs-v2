@@ -1,0 +1,49 @@
+%% calcet-pagestyles.sty -- L1 headers/footers: CMP-02, CMP-03a/b, CMP-24.  Own \ps@ styles (no fancyhdr):
+%% the header block (502.2 bp) is wider than \textwidth (358.7 bp), which fancyhdr's boxes cannot express.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-pagestyles}[2026/11/26 v0.1.0 calcet pagestyles (M2)]
+\makeatletter
+%% zero-width wrapper placing a 502.2 bp block at the left edge of the left zone
+\newcommand\calcet@hfblock[1]{\hbox to\z@{\hskip-\calcetleftzone\hbox to\calcetblockwidth{#1}\hss}\hfil}
+\newcommand\calcet@gap{\hskip\calcettok{GEO-04/head-gap}}
+\newcommand\calcet@folio[1]{{\calcettyp{#1}\thepage}}           % FOLIO (bold) / FOLIOF (medium)
+\newcommand\calcet@name[1]{{\calcettyp{RUNHEAD}#1}}
+\newcommand\calcet@raise{\dimexpr\calcettok{GEO-04/footer-baseline-front}-\calcettok{GEO-04/footer-baseline-chapter}\relax}
+%% marks (CMP-24): verso "Chapter n / Title", recto "n.m Title"; front matter: the title in both
+\renewcommand\chaptermark[1]{\if@mainmatter\markboth{Chapter \thechapter\ / #1}{}\else\markboth{#1}{#1}\fi}
+\renewcommand\sectionmark[1]{\markright{\thesection\ #1}}
+\newcommand\calcetfronttitle[1]{\markboth{#1}{#1}}
+
+\def\calcet@defps#1#2{\expandafter\def\csname ps@calcet-#1\endcsname{#2}}
+%% calcet-main (CMP-24)
+\calcet@defps{main}{%
+  \let\@mkboth\markboth
+  \def\@evenhead{\calcet@hfblock{\calcet@folio{FOLIO}\calcet@gap\calcet@name{\leftmark}\hfil}}%
+  \def\@oddhead{\calcet@hfblock{\hfil\calcet@name{\rightmark}\calcet@gap\calcet@folio{FOLIO}}}%
+  \let\@evenfoot\@empty\let\@oddfoot\@empty}
+%% calcet-front (CMP-02)
+\calcet@defps{front}{%
+  \let\@mkboth\markboth
+  \def\@evenhead{\calcet@hfblock{\calcet@folio{FOLIO}\calcet@gap\calcet@name{\leftmark}\hfil}}%
+  \def\@oddhead{\calcet@hfblock{\hfil\calcet@name{\leftmark}\calcet@gap\calcet@folio{FOLIO}}}%
+  \let\@evenfoot\@empty\let\@oddfoot\@empty}
+%% CMP-03a opener, front matter: folio Medium 9, baseline 719.0, outer corner
+\calcet@defps{open-front}{%
+  \let\@evenhead\@empty\let\@oddhead\@empty
+  \def\@evenfoot{\calcet@hfblock{\calcet@folio{FOLIOF}\hfil}}%
+  \def\@oddfoot{\calcet@hfblock{\hfil\calcet@folio{FOLIOF}}}}
+%% CMP-03b opener, main matter: folio Bold 9, baseline 709.8 (raised by 719.0-709.8)
+\calcet@defps{open-chapter}{%
+  \let\@evenhead\@empty\let\@oddhead\@empty
+  \def\@evenfoot{\calcet@hfblock{\raisebox{\calcet@raise}{\calcet@folio{FOLIO}}\hfil}}%
+  \def\@oddfoot{\calcet@hfblock{\hfil\raisebox{\calcet@raise}{\calcet@folio{FOLIO}}}}}
+%% \chapter / \chapter* call \thispagestyle{plain}: dispatch by matter
+\expandafter\def\csname ps@plain\endcsname{%
+  \if@mainmatter\csname ps@calcet-open-chapter\endcsname\else\csname ps@calcet-open-front\endcsname\fi}
+\newcommand\calcetpagestyle[1]{\pagestyle{calcet-#1}}
+\pagestyle{calcet-main}
+\AddToHook{cmd/frontmatter/after}{\pagestyle{calcet-front}}
+\AddToHook{cmd/mainmatter/after}{\pagestyle{calcet-main}}
+\AddToHook{cmd/backmatter/after}{\pagestyle{calcet-main}}
+\makeatother
+\endinput

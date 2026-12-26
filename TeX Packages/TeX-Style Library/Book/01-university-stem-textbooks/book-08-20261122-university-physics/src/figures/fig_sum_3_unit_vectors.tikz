@@ -1,0 +1,22 @@
+% Summary diagram 3 — A = A_x i-hat + A_y j-hat. Width 43 mm (scale 0.5 mm per unit; labels stay 7pt). Units: mm. Transparent background.
+\begin{tikzpicture}[x=0.5mm,y=0.5mm]
+  % bbox tự nhiên (nhãn nằm trong khung): \useasboundingbox (0,0) rectangle (86,36);
+  \draw[axis, -{Stealth[length=3pt,width=2pt]}] (4,4) -- (30,4) node[right] {\footnotesize $x$};
+  \draw[axis, -{Stealth[length=3pt,width=2pt]}] (4,4) -- (4,32) node[above] {\footnotesize $y$};
+  % unit vectors i-hat, j-hat
+  \draw[vorange] (4,-1) -- (12,-1);
+  \node[labelsans, anchor=north] at (8,-2) {\footnotesize $\hat{\imath}$};
+  \draw[vorange] (-1,4) -- (-1,12);
+  \node[labelsans, anchor=east] at (-2,8) {\footnotesize $\hat{j}$};
+  % components A_x i-hat and A_y j-hat, forming a right triangle with A
+  \draw[vbase] (4,4) -- (4,22);                 % A_y j
+  \draw[refdash] (4,22) -- (4,22);
+  \draw[vorange] (4,4) -- (24,4);               % A_x i
+  \draw[vbase] (4,4) -- (24,22);                % A
+  \draw[refdash] (24,22) -- (24,4);
+  \draw[refdash] (24,22) -- (4,22);
+  \node[labelsans, anchor=south east] at (14,13) {\footnotesize $\vec A$};
+  \node[labelsans, anchor=north] at (20,3) {\footnotesize $A_x\hat{\imath}$};
+  \node[labelsans, anchor=east] at (2,19) {\footnotesize $A_y\hat{j}$};
+  \node[labelsans, anchor=west] at (30,20) {\footnotesize $\vec A=A_x\hat{\imath}+A_y\hat{j}$};
+\end{tikzpicture}%

@@ -1,0 +1,490 @@
+% mcs-boxes.sty — hộp sư phạm: CMP-22B/C, 23, 24, 25 (panel đôi), CMP-33, CMP-34.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mcs-boxes}[2026/11/29 v0.1 mcs boxes]
+
+\RequirePackage{mcs-core}
+\RequirePackage{tikz}
+
+\newcounter{mcsexample}
+\newbox\mcs@exbody
+\newbox\mcs@extab
+\newif\ifmcs@insideexample
+
+% \begin{mcsexample}[<chiều cao khung, U>]
+% Đánh số liên tục trong chương. Không ngắt qua cột hay trang. Bỏ chiều cao thì khung tự co:
+% đáy cách baseline cuối một khoảng cố định.
+\NewDocumentEnvironment{mcsexample}{O{0}}{%
+  \par\mcs@colcomp
+  \stepcounter{mcsexample}%
+  \def\mcs@exheight{#1}%
+  \setbox\mcs@exbody=\vbox\bgroup
+    \hsize=\dimexpr\mcsD{geo/column}-\mcsD{ex/pad}-\mcsD{ex/pad}\relax \linewidth=\hsize
+    \parskip=0pt \mcsType{body}%
+    \mcs@insideexampletrue
+    % Hộp rỗng định mốc: dòng đầu nằm dưới đỉnh khung đúng ex/first.
+    \kern\dimexpr\mcsD{ex/first}-\mcsD{vr/body}\relax
+    \hbox{}%
+}{%
+    \par
+    \dimen0=\prevdepth
+    \kern-\dimen0
+  \egroup
+  \ifnum\mcs@exheight=0
+    \dimen2=\dimexpr\ht\mcs@exbody+\dp\mcs@exbody+\mcsD{ex/bottom}\relax
+  \else
+    \dimen2=\dimexpr\mcs@exheight\mcsU\relax
+    \ifdim\dimexpr\ht\mcs@exbody+\dp\mcs@exbody\relax>\dimen2
+      \ClassWarning{mcs}{Nội dung Example \themcsexample\space cao hơn khung đã khai}%
+    \fi
+  \fi
+  \mcs@drawexample{\dimen2}}
+
+\newcommand\mcs@drawexample[1]{%
+  % Giữ chiều cao trong macro: thanh ghi tạm có thể bị ghi đè khi vẽ.
+  \edef\mcs@frameht{\the#1}%
+  \sbox\mcs@extab{\normalfont\mcsType{extab}\color{mcsAccent}EXAMPLE\kern\mcsD{ex/tab-space}\themcsexample}%
+  \mcs@placeblock{\hbox to \mcsD{geo/column}{%
+    % Khung và tab không chiếm chỗ ngoài hình chữ nhật của khung; tab nhô lên và sang trái.
+    \rlap{\smash{\hbox{%
+      \begin{tikzpicture}[x=\mcsU,y=\mcsU,baseline=0pt]
+        \useasboundingbox (0,0) rectangle (0,0);
+        % pgfmath không đọc được thanh ghi \dimen: tính sẵn thành độ dài.
+        \edef\mcs@frametop{\the\dimexpr\mcs@frameht-\mcsD{str/frame}/2\relax}
+        \edef\mcs@tabtop{\the\dimexpr\mcs@frameht+\mcsM{ex/tab-up}\mcsU\relax}
+        \draw[mcsAccent,fill=white,line width=\mcsD{str/frame},rounded corners=\mcsD{rad/example}]
+          (\mcsM{str/frame}/2,\mcsM{str/frame}/2)
+          rectangle (\mcsM{geo/column}-\mcsM{str/frame}/2,\mcs@frametop);
+        \begin{scope}[shift={(-\mcsM{ex/tab-out},\mcs@tabtop)}]
+          \fill[white,rounded corners=\dimexpr\mcsD{rad/extab}+\mcsD{str/halo}\relax]
+            (-\mcsM{str/halo},\mcsM{str/halo}) rectangle
+            (\mcsM{ex/tab-width}+\mcsM{str/halo},-\mcsM{ex/tab-height}-\mcsM{str/halo});
+          \draw[mcsAccent,fill=white,line width=\mcsD{str/frame},rounded corners=\mcsD{rad/extab}]
+            (\mcsM{str/frame}/2,-\mcsM{str/frame}/2) rectangle
+            (\mcsM{ex/tab-width}-\mcsM{str/frame}/2,-\mcsM{ex/tab-height}+\mcsM{str/frame}/2);
+          \node[anchor=base west,inner sep=0pt,outer sep=0pt]
+            at (\mcsM{ex/tab-pad},-\mcsM{ex/tab-base}) {\usebox\mcs@extab};
+        \end{scope}
+      \end{tikzpicture}}}}%
+    \kern\mcsD{ex/pad}%
+    \vbox to #1{\box\mcs@exbody \vss}%
+    \hss}}}
+
+% \mcsSolution: đường chấm STR-05 ngăn đề bài với lời giải.
+\newcommand\mcsSolution{%
+  \par
+  \ifmcs@insideexample\else
+    \PackageError{mcs-boxes}{\string\mcsSolution\space chỉ dùng trong mcsexample}{}%
+  \fi
+  % Hàng chấm cao 2U, tâm nằm đúng ex/dots-above dưới baseline dòng trước.
+  \dimen0=\prevdepth
+  \kern\dimexpr\mcsD{ex/dots-above}-\mcsU-\dimen0\relax
+  \nointerlineskip
+  \hbox to \hsize{%
+    \kern\dimexpr\mcsD{ex/dots-left}-\mcsD{ex/pad}\relax
+    \color{mcsAccent}\mcsDotLeader
+    \kern\dimexpr\mcsD{ex/dots-right}-\mcsD{ex/pad}\relax}%
+  \prevdepth=0pt
+  \kern\dimexpr\mcsD{ex/dots-below}+\mcsU-\mcsD{vr/body}\relax}
+
+% STR-05: chấm 2U, chu kỳ 4U.
+\newcommand\mcsDotLeader{%
+  \leaders\hbox{\kern\mcsU\vrule width2\mcsU height2\mcsU depth0pt \kern\mcsU}\hfill}
+
+% ---------------------------------------------------------------- CMP-33, hộp chức năng
+% \begin{mcscallout}[column|full]{tech|invest|activity} ... \end{mcscallout}
+% Tab giữ bề rộng cố định; thân rộng một cột hoặc cả khối chữ. Hộp tự co, không ngắt trang.
+\newbox\mcs@callbody
+\newbox\mcs@calltitle
+\newif\ifmcs@insidecallout
+% Đúng cho tới đoạn đầu tiên của hộp: khoảng cách đoạn của đoạn đó đã được bù sẵn.
+\newif\ifmcs@callfirst
+\newcommand\mcs@callgap{\ifmcs@callfirst\vskip\parskip\global\mcs@callfirstfalse\fi}
+\def\mcs@callwidth@column{geo/column}
+\def\mcs@callwidth@full{geo/textwidth}
+\def\mcs@call@tech{{mcs-col-15}{mcs-col-16}{TECHNOLOGY}{laptop}}
+\def\mcs@call@invest{{mcs-col-17}{mcs-col-18}{INVESTIGATION}{arrows}}
+\def\mcs@call@activity{{mcs-col-19}{mcs-col-20}{ACTIVITY}{play}}
+\def\mcs@callset#1#2#3#4{%
+  \def\mcs@calltab{#1}\def\mcs@callfill{#2}\def\mcs@callname{#3}\def\mcs@callicon{#4}}
+
+\NewDocumentEnvironment{mcscallout}{O{column}m}{%
+  \par\mcs@colcomp
+  \ifcsname mcs@call@#2\endcsname\else
+    \PackageError{mcs-boxes}{Loại hộp '#2' không có}{Chọn tech, invest hoặc activity.}%
+  \fi
+  \ifcsname mcs@callwidth@#1\endcsname\else
+    \PackageError{mcs-boxes}{Bề rộng '#1' không có}{Chọn column hoặc full.}%
+  \fi
+  \edef\mcs@callwidthkey{\csname mcs@callwidth@#1\endcsname}%
+  \expandafter\expandafter\expandafter\mcs@callset\csname mcs@call@#2\endcsname
+  \setbox\mcs@callbody=\vbox\bgroup
+    \hsize=\dimexpr\mcsD{\mcs@callwidthkey}-\mcsD{call/pad}-\mcsD{call/pad}\relax \linewidth=\hsize
+    \parskip=\mcsD{call/par}\mcsType{call}\color{black}%
+    \rightskip=0pt plus 1fil
+    \mcs@insidecallouttrue
+    % hộp rỗng định mốc: dòng đầu cách đỉnh tab đúng call/first
+    \kern\dimexpr\mcsD{call/first}-\baselineskip\relax
+    \hbox{}\vskip-\parskip
+    \global\mcs@callfirsttrue
+    \everypar{\global\mcs@callfirstfalse}%
+}{%
+    \par
+    \dimen0=\prevdepth
+    \kern-\dimen0
+  \egroup
+  \dimen2=\dimexpr\ht\mcs@callbody+\dp\mcs@callbody+\mcsD{call/bottom}\relax
+  \mcs@drawcallout}
+
+\newcommand\mcs@drawcallout{%
+  \edef\mcs@callH{\the\dimen2}%
+  \edef\mcs@callHb{\the\dimexpr\dimen2-\mcsD{call/tab-height}\relax}%
+  \edef\mcs@callW{\mcsM{\mcs@callwidthkey}}%
+  \sbox\mcs@calltitle{\normalfont\mcsType{calltitle}\color{white}\mcs@callname}%
+  \mcs@placeblock{\hbox to \mcsD{\mcs@callwidthkey}{%
+    \rlap{\smash{\hbox{%
+      \begin{tikzpicture}[x=\mcsU,y=\mcsU,baseline=0pt]
+        \useasboundingbox (0,0) rectangle (0,0);
+        % FX-01: bóng đổ mềm, lệch xuống phải
+        \foreach \k in {0,1.2,2.4,3.6}{%
+          \fill[black,opacity=0.065,rounded corners=\mcsD{rad/callout}]
+            (4+1.5-\k,-5+1.5-\k) rectangle ([shift={(4-1.5+\k,-5-1.5+\k)}]\mcs@callW,\mcs@callHb);}
+        \fill[\mcs@callfill] (\mcs@callW/2,0) {[rounded corners=\mcsD{rad/callout}] -- (0,0)}
+          -- (0,\mcs@callHb) {[rounded corners=\mcsD{rad/callout}] -- (\mcs@callW,\mcs@callHb)
+          -- (\mcs@callW,0)} -- cycle;
+        \fill[\mcs@calltab] (0,\mcs@callHb) {[rounded corners=\mcsD{rad/callout}] -- (0,\mcs@callH)
+          -- (\mcsM{call/tab-width},\mcs@callH)} -- (\mcsM{call/tab-width},\mcs@callHb) -- cycle;
+        \begin{scope}[shift={(\mcsM{call/icon-x},\mcs@callH)},yshift=-\mcsD{call/icon-y}]
+          \fill[white] (0,0) circle [radius=\mcsD{call/icon-r}];
+          \fill[\mcs@calltab] (0,0) circle [radius=\dimexpr\mcsD{call/icon-r}-\mcsD{call/icon-ring}\relax];
+          \csname mcs@icon@\mcs@callicon\endcsname
+        \end{scope}
+        \node[anchor=base west,inner sep=0pt,outer sep=0pt]
+          at ([shift={(\mcsM{call/title-x},-\mcsM{call/title-base})}]0,\mcs@callH) {\usebox\mcs@calltitle};
+      \end{tikzpicture}}}}%
+    \kern\mcsD{call/pad}%
+    \vbox to \mcs@callH{\box\mcs@callbody\vss}%
+    \hss}}}
+
+% Biểu tượng vẽ đơn giản quanh gốc toạ độ (đơn vị U).
+\def\mcs@icon@laptop{%
+  \draw[white,line width=2\mcsU] (-10,-3) rectangle (10,10);
+  \fill[white] (-14,-9) rectangle (14,-6);}
+\def\mcs@icon@arrows{%
+  \draw[white,line width=2.6\mcsU] (-10,7) -- (-1,0) -- (-10,-7) (0,7) -- (9,0) -- (0,-7);
+  \draw[white,line width=2\mcsU] (-12,0) -- (6,0);}
+\def\mcs@icon@play{\fill[white] (-7,11) -- (12,0) -- (-7,-11) -- cycle;}
+
+% Ý con trong hộp: nhãn đậm màu của hộp, chữ treo.
+\newcommand\mcsboxpart[2]{%
+  \par\mcs@callgap{\def\\{\unskip\nobreak\hfil\break}\parskip=0pt \leftskip=\mcsD{call/part}\relax \parindent=-\leftskip
+  \indent\hbox to \mcsD{call/part}{{\mcsType{call-label}\color{mcsAccent}#1}\hss}#2\par}}
+% Tiêu đề nhỏ trong hộp (ví dụ phần luật chơi).
+\newcommand\mcsboxhead[1]{\par{\mcsType{call-label}\color{mcsAccent}#1\par}}
+% Địa chỉ web: màu COL-15, không gạch chân.
+\newcommand\mcsurl[1]{{\color{mcs-col-15}#1}}
+
+% ---------------------------------------------------------------- CMP-34, mẩu báo
+% Rộng một cột; nền COL-21; mép dưới như giấy xé (đường gấp khúc cố định, lặp được).
+\newbox\mcs@clipbody
+\NewDocumentEnvironment{mcsclipping}{}{%
+  \par\mcs@colcomp
+  \setbox\mcs@clipbody=\vbox\bgroup
+    \hsize=\dimexpr\mcsD{geo/column}-\mcsD{call/pad}-\mcsD{call/pad}\relax \linewidth=\hsize
+    \parskip=0pt \mcsType{panel-h}\color{black}\rightskip=0pt plus 1fil
+    \kern\mcsD{clip/top}%
+}{%
+    \par
+  \egroup
+  \edef\mcs@cliph{\the\dimexpr\ht\mcs@clipbody+\dp\mcs@clipbody+\mcsD{clip/bottom}\relax}%
+  \mcs@placeblock{\hbox to \mcsD{geo/column}{%
+    \rlap{\smash{\hbox{%
+      \begin{tikzpicture}[x=\mcsU,y=\mcsU,baseline=0pt]
+        \useasboundingbox (0,0) rectangle (0,0);
+        \fill[mcs-col-21] (0,\mcs@cliph) -- (\mcsM{geo/column},\mcs@cliph) -- (\mcsM{geo/column},6)
+          \foreach \x/\y in {420/2,398/9,371/1,340/7,312/0,286/8,255/3,229/10,196/2,170/7,141/1,
+            118/9,92/3,64/8,37/0,18/6,0/2} { -- (\x,\y)} -- cycle;
+      \end{tikzpicture}}}}%
+    \kern\mcsD{call/pad}%
+    \vbox to \mcs@cliph{\box\mcs@clipbody\vss}%
+    \hss}}}
+
+% ---------------------------------------------------------------- CMP-22B, 23, 24, 25: panel đôi
+% \begin{mcsdual}[khoá=trị,...]  \mcsPair{trái}{phải} ...  \end{mcsdual}
+% Hộp đặt theo toạ độ TRANG (trang tĩnh): không chiếm chỗ trong dòng chảy, nội dung sau nó tự
+% định vị. Hai bên chung dãy số; mỗi hàng cao theo bên dài hơn, nên mục cùng số luôn ngang nhau.
+% Chia hộp qua trang làm bằng tay, giữa các hàng. Hộp vượt quá vùng thân là LỖI, không tràn ngầm.
+% Khoá:
+%   part=only|first|middle|last   mảnh: quyết định nút ▷ ◁ và tab tên (mặc định only)
+%   top=<y>        đỉnh khung (mặc định 121)
+%   left=<x>       mép trái khung (mặc định theo trang chẵn/lẻ)
+%   width=<U>, split=<U>   bề rộng và vị trí vạch chia; mảnh middle, last kế thừa mảnh trước
+%   tab=<chữ>      tên trên tab (chỉ hiện ở mảnh only hoặc first)
+%   lefthead=<chữ>, righthead=<chữ>   tiêu đề hai panel
+%   bottom=<y>     cố định đáy khung; nội dung cao hơn là lỗi
+%   next=<U>       nút ▷ cao hơn đáy khung bao nhiêu
+%   righttext=<U>  chữ panel phải thụt bao nhiêu sau số mục (thường 29; tr.36 dùng 35)
+%   rightnum=<U>   số mục panel phải cách vạch chia (thường 26; tr.8 dùng 32)
+%   tabwidth=<U>, tabup=<U>, head=<U>  bề rộng tab, độ nhô của tab, baseline tiêu đề panel
+%   tabshift=<U>   mép trái tab so với mép trái khung (mặc định -1)
+%                  (hộp "Before you start" ở trang mở chương dùng tab rộng 326)
+%   norules        không vẽ nét chấm giữa các hàng (mảnh tiếp "Before you start" trên tr.8)
+\newcounter{mcsdualq}
+\newbox\mcs@dualtext
+\newbox\mcs@cellL
+\newbox\mcs@cellR
+\newsavebox\mcs@dualtab
+\newdimen\mcs@dualy
+\newdimen\mcs@dualnext
+\newcount\mcs@dualrows
+\newif\ifmcs@indual
+\newif\ifmcs@dualrules
+
+\ExplSyntaxOn
+\keys_define:nn { mcs / dual }
+  {
+    part      .tl_set:N = \l_mcs_part_tl,
+    top       .tl_set:N = \l_mcs_top_tl,
+    left      .tl_set:N = \l_mcs_left_tl,
+    width     .tl_set:N = \l_mcs_width_tl,
+    split     .tl_set:N = \l_mcs_split_tl,
+    tab       .tl_set:N = \l_mcs_tab_tl,
+    lefthead  .tl_set:N = \l_mcs_lefthead_tl,
+    righthead .tl_set:N = \l_mcs_righthead_tl,
+    bottom    .tl_set:N = \l_mcs_bottom_tl,
+    next      .tl_set:N = \l_mcs_next_tl,
+    righttext .tl_set:N = \l_mcs_righttext_tl,
+    rightnum  .tl_set:N = \l_mcs_rightnum_tl,
+    tabwidth  .tl_set:N = \l_mcs_tabwidth_tl,
+    tabup     .tl_set:N = \l_mcs_tabup_tl,
+    tabshift  .tl_set:N = \l_mcs_tabshift_tl,
+    head      .tl_set:N = \l_mcs_head_tl,
+    norules   .code:n   = { \use:c { mcs@dualrulesfalse } },
+  }
+\tl_new:N \g_mcs_dualwidth_tl
+\tl_new:N \g_mcs_dualsplit_tl
+\NewDocumentCommand \mcs@dualkeys { m }
+  {
+    \tl_set:Nn \l_mcs_part_tl { only }
+    \tl_set:Nx \l_mcs_top_tl { \mcsM { dual/top } }
+    \tl_clear:N \l_mcs_left_tl
+    \tl_clear:N \l_mcs_width_tl
+    \tl_clear:N \l_mcs_split_tl
+    \tl_clear:N \l_mcs_tab_tl
+    \tl_clear:N \l_mcs_lefthead_tl
+    \tl_clear:N \l_mcs_righthead_tl
+    \tl_set:Nn \l_mcs_bottom_tl { 0 }
+    \tl_set:Nx \l_mcs_next_tl { \mcsM { dual/next } }
+    \tl_set:Nx \l_mcs_righttext_tl { \mcsM { dual/right-text } }
+    \tl_set:Nx \l_mcs_rightnum_tl { \mcsM { dual/right-num } }
+    \tl_set:Nx \l_mcs_tabwidth_tl { \mcsM { dual/tab-width } }
+    \tl_set:Nx \l_mcs_tabup_tl { \mcsM { dual/tab-up } }
+    \tl_set:Nn \l_mcs_tabshift_tl { -1 }
+    \tl_set:Nx \l_mcs_head_tl { \mcsM { dual/head } }
+    \keys_set:nn { mcs / dual } { #1 }
+    \str_case:VnF \l_mcs_part_tl
+      { { only } { } { first } { } { middle } { } { last } { } }
+      { \PackageError { mcs-boxes } { Mảnh~'\l_mcs_part_tl'~không~có } { only,~first,~middle,~last } }
+    \bool_lazy_or:nnTF
+      { \str_if_eq_p:Vn \l_mcs_part_tl { middle } } { \str_if_eq_p:Vn \l_mcs_part_tl { last } }
+      {
+        % mảnh tiếp theo kế thừa bề rộng và tỉ lệ chia của mảnh trước
+        \tl_if_empty:NT \l_mcs_width_tl { \tl_set_eq:NN \l_mcs_width_tl \g_mcs_dualwidth_tl }
+        \tl_if_empty:NT \l_mcs_split_tl { \tl_set_eq:NN \l_mcs_split_tl \g_mcs_dualsplit_tl }
+        \tl_if_empty:NT \l_mcs_width_tl
+          { \PackageError { mcs-boxes } { Mảnh~tiếp~không~có~mảnh~đầu~để~kế~thừa } { } }
+      }
+      {
+        \tl_if_empty:NT \l_mcs_width_tl { \tl_set:Nx \l_mcs_width_tl { \mcsM { dual/width } } }
+        \tl_if_empty:NT \l_mcs_split_tl { \tl_set:Nx \l_mcs_split_tl { \mcsM { dual/split } } }
+      }
+    \tl_gset_eq:NN \g_mcs_dualwidth_tl \l_mcs_width_tl
+    \tl_gset_eq:NN \g_mcs_dualsplit_tl \l_mcs_split_tl
+    \tl_if_empty:NT \l_mcs_left_tl
+      { \tl_set:Nx \l_mcs_left_tl { \int_if_odd:nTF { \value{page} } { \mcsM { geo/inner } } { \mcsM { geo/outer } } } }
+  }
+% các trị dùng ngoài cú pháp expl3
+\cs_new:Npn \mcs@dpart { \l_mcs_part_tl }
+\cs_new:Npn \mcs@dtop { \l_mcs_top_tl }
+\cs_new:Npn \mcs@dleft { \l_mcs_left_tl }
+\cs_new:Npn \mcs@dwidth { \l_mcs_width_tl }
+\cs_new:Npn \mcs@dsplit { \l_mcs_split_tl }
+\cs_new:Npn \mcs@dbottom { \l_mcs_bottom_tl }
+\cs_new:Npn \mcs@dnext { \l_mcs_next_tl }
+\cs_new:Npn \mcs@drighttext { \l_mcs_righttext_tl }
+\cs_new:Npn \mcs@drightnum { \l_mcs_rightnum_tl }
+\cs_new:Npn \mcs@dtabwidth { \l_mcs_tabwidth_tl }
+\cs_new:Npn \mcs@dtabup { \l_mcs_tabup_tl }
+\cs_new:Npn \mcs@dtabshift { \l_mcs_tabshift_tl }
+\cs_new:Npn \mcs@dhead { \l_mcs_head_tl }
+\cs_new:Npn \mcs@dtab { \l_mcs_tab_tl }
+\cs_new:Npn \mcs@dlefthead { \l_mcs_lefthead_tl }
+\cs_new:Npn \mcs@drighthead { \l_mcs_righthead_tl }
+\NewDocumentCommand \mcs@ifdualfirst { mm }
+  { \bool_lazy_or:nnTF { \str_if_eq_p:Vn \l_mcs_part_tl { only } } { \str_if_eq_p:Vn \l_mcs_part_tl { first } } {#1} {#2} }
+\NewDocumentCommand \mcs@ifdualprev { m }
+  { \bool_lazy_or:nnT { \str_if_eq_p:Vn \l_mcs_part_tl { middle } } { \str_if_eq_p:Vn \l_mcs_part_tl { last } } {#1} }
+\NewDocumentCommand \mcs@ifdualmore { m }
+  { \bool_lazy_or:nnT { \str_if_eq_p:Vn \l_mcs_part_tl { first } } { \str_if_eq_p:Vn \l_mcs_part_tl { middle } } {#1} }
+\ExplSyntaxOff
+
+% đặt một hộp tại (x, y) tính từ góc trên trái khung, y là baseline của hộp
+\newcommand\mcs@dualput[3]{%
+  \global\setbox\mcs@dualtext=\hbox{\unhbox\mcs@dualtext
+    \rlap{\kern\dimexpr#1\relax\smash{\lower\dimexpr#2\relax\hbox{#3}}}}}
+
+\NewDocumentEnvironment{mcsdual}{O{}}{%
+  \par
+  \mcs@dualrulestrue
+  \mcs@dualkeys{#1}%
+  \mcs@indualtrue
+  \mcs@ifdualfirst{\setcounter{mcsdualq}{0}}{}%
+  \global\setbox\mcs@dualtext=\hbox{}%
+  \gdef\mcs@dualseps{}%
+  \mcs@dualrows=0
+  \mcs@dualy=0pt
+  % tiêu đề hai panel
+  \edef\mcs@tmphead{\mcs@dlefthead\mcs@drighthead}%
+  \ifx\mcs@tmphead\@empty\else
+    \mcs@dualput{\mcsD{dual/pad}}{\mcs@dhead\mcsU}{\normalfont\mcsType{panel-h}\color{black}\mcs@dlefthead}%
+    \mcs@dualput{\mcs@dsplit\mcsU+\mcs@drightnum\mcsU}{\mcs@dhead\mcsU}{\normalfont\mcsType{panel-h}\color{black}\mcs@drighthead}%
+  \fi
+  \ignorespaces
+}{%
+  \mcs@finishdual
+  \mcs@indualfalse
+  \par
+  % Hộp vẽ ở lớp phủ: một hộp rỗng không kích thước giữ cho trang được xuất.
+  \nointerlineskip\hbox{}\nointerlineskip}
+
+% \mcsPair[<chiều cao hàng, U>][<baseline đầu dưới đỉnh hàng, U>]{trái}{phải}
+% Dạng sao: không đánh số (hàng nối).
+\NewDocumentCommand\mcsPair{sO{0}O{}+m+m}{%
+  \ifmcs@indual\else\PackageError{mcs-boxes}{\string\mcsPair\space chỉ dùng trong mcsdual}{}\fi
+  \IfBooleanF{#1}{\stepcounter{mcsdualq}}%
+  % baseline đầu của hàng, tính từ đỉnh hàng
+  \def\mcs@rowfirst{#3}%
+  \ifx\mcs@rowfirst\@empty
+    \ifnum\mcs@dualrows=0
+      \edef\mcs@tmphead{\mcs@dlefthead\mcs@drighthead}%
+      \ifx\mcs@tmphead\@empty \edef\mcs@rowfirst{\mcsM{dual/first-plain}}%
+      \else \edef\mcs@rowfirst{\mcsM{dual/first-head}}\fi
+    \else \edef\mcs@rowfirst{\mcsM{dual/row-first}}\fi
+  \fi
+  \ifnum\mcs@dualrows>0 \ifmcs@dualrules
+    \xdef\mcs@dualseps{\unexpanded\expandafter{\mcs@dualseps}\noexpand\mcs@dualsep{\the\mcs@dualy}}%
+  \fi\fi
+  \advance\mcs@dualrows1
+  \mcs@dualcell\mcs@cellL{\dimexpr\mcs@dsplit\mcsU-\mcsD{dual/pad}-\mcsD{dual/left-text}-\mcsD{dual/inner}\relax}{#4}%
+  \mcs@dualcell\mcs@cellR{\dimexpr\mcs@dwidth\mcsU-\mcs@dsplit\mcsU-\mcs@drightnum\mcsU-\mcs@drighttext\mcsU-\mcsD{dual/inner}\relax}{#5}%
+  \edef\mcs@base{\the\dimexpr\mcs@dualy+\mcs@rowfirst\mcsU\relax}%
+  \IfBooleanF{#1}{%
+    \mcs@dualput{\mcsD{dual/pad}}{\mcs@base}{\normalfont\mcsType{q-number}\color{mcsAccent}\mcs@evendigits{\arabic{mcsdualq}}}%
+    \mcs@dualput{\mcs@dsplit\mcsU+\mcs@drightnum\mcsU}{\mcs@base}{\normalfont\mcsType{q-number}\color{mcsAccent}\mcs@evendigits{\arabic{mcsdualq}}}}%
+  \mcs@dualput{\mcsD{dual/pad}+\mcsD{dual/left-text}}{\mcs@base}{\copy\mcs@cellL}%
+  \mcs@dualput{\mcs@dsplit\mcsU+\mcs@drightnum\mcsU+\mcs@drighttext\mcsU}{\mcs@base}{\copy\mcs@cellR}%
+  % chiều cao hàng theo bên dài hơn; trị tác giả khai chỉ được phép làm hàng cao thêm
+  \dimen0=\dp\mcs@cellL
+  \ifdim\dp\mcs@cellR>\dimen0 \dimen0=\dp\mcs@cellR \fi
+  \dimen0=\dimexpr\mcs@rowfirst\mcsU+\dimen0+\mcsD{dual/row-bottom}\relax
+  \ifdim\dimexpr#2\mcsU\relax>\dimen0 \dimen0=\dimexpr#2\mcsU\relax \fi
+  \advance\mcs@dualy\dimen0
+  \ignorespaces}
+
+% ô chữ: \vtop, nên điểm tham chiếu là baseline dòng đầu. Không để lệnh màu đứng đầu hộp.
+\newcommand\mcs@dualcell[3]{%
+  {\color{black}%
+   \global\setbox#1=\vtop{\hsize=#2\relax \linewidth=\hsize
+     \normalfont\mcsType{body}\parskip=0pt \parindent=0pt \lineskiplimit=-\maxdimen
+     \rightskip=0pt plus 1fil \mcs@colstartfalse
+     % \\ chỉ ngắt dòng; chữ cái ý con bắt đầu lại ở mỗi ô
+     \def\\{\unskip\nobreak\hfil\break}\setcounter{mcspart}{0}%
+     #3\par}}}
+
+\newcommand\mcs@finishdual{%
+  \ifnum\mcs@dualrows=0 \PackageError{mcs-boxes}{mcsdual không có hàng nào}{}\fi
+  \edef\mcs@dh{\the\mcs@dualy}%
+  \ifdim\mcs@dbottom pt>0pt
+    \ifdim\dimexpr\mcs@dtop\mcsU+\mcs@dualy\relax>\dimexpr\mcs@dbottom\mcsU+0.5pt\relax
+      \PackageError{mcs-boxes}{Nội dung panel đôi cao quá đáy đã khai (trang \thepage)}%
+        {Bớt hàng hoặc chuyển hàng sang mảnh sau.}%
+    \fi
+    \edef\mcs@dh{\the\dimexpr\mcs@dbottom\mcsU-\mcs@dtop\mcsU\relax}%
+  \fi
+  \ifdim\dimexpr\mcs@dtop\mcsU+\mcs@dh\relax>\mcsD{geo/body-bottom}%
+    \PackageError{mcs-boxes}{Panel đôi tràn quá vùng thân (trang \thepage)}%
+      {Chia hộp giữa hai hàng: part=first rồi part=last.}%
+  \fi
+  \newbox\mcs@dualstore
+  \global\setbox\mcs@dualstore=\box\mcs@dualtext
+  \sbox\mcs@dualtab{\normalfont\mcsType{boxtab}\color{white}\mcs@dtab}%
+  \newbox\mcs@tabstore
+  \global\setbox\mcs@tabstore=\box\mcs@dualtab
+  \mcs@dualqueue}
+
+% Cờ tab, nút trước, nút sau: tính ngay (không bung được trong \edef).
+\newcommand\mcs@dualqueue{}
+\renewcommand\mcs@dualqueue{%
+  \def\mcs@ftab{0}\def\mcs@fprev{0}\def\mcs@fmore{0}%
+  \edef\mcs@tmphead{\mcs@dtab}%
+  \ifx\mcs@tmphead\@empty\else \mcs@ifdualfirst{\def\mcs@ftab{1}}{}\fi
+  \mcs@ifdualprev{\def\mcs@fprev{1}}%
+  \mcs@ifdualmore{\def\mcs@fmore{1}}%
+  \edef\mcs@dualcall{\noexpand\def\noexpand\mcs@tabw{\mcs@dtabwidth}\noexpand\def\noexpand\mcs@tabu{\mcs@dtabup}\noexpand\def\noexpand\mcs@tabs{\mcs@dtabshift}%
+    \noexpand\mcs@drawdual{\mcs@dleft}{\mcs@dtop}{\mcs@dwidth}{\mcs@dsplit}{\mcs@dh}%
+    {\the\mcs@dualstore}{\the\mcs@tabstore}{\mcs@ftab}{\mcs@fprev}{\mcs@fmore}{\mcs@dnext}%
+    {\unexpanded\expandafter{\mcs@dualseps}}}%
+  \expandafter\mcs@dualhook\expandafter{\mcs@dualcall}}
+\newcommand\mcs@dualhook[1]{\AddToHookNext{shipout/foreground}{\put(0,0){#1}}}
+
+% #1 trái, #2 đỉnh, #3 rộng, #4 vị trí vạch, #5 cao, #6 hộp chữ, #7 hộp chữ tab,
+% #8 có tab, #9 có nút trước; tham số còn lại đọc tiếp bên dưới.
+\newcommand\mcs@drawdual[9]{%
+  \def\mcs@X{#1}\def\mcs@Y{#2}\def\mcs@W{#3}\def\mcs@S{#4}\def\mcs@H{#5}%
+  \def\mcs@textreg{#6}\def\mcs@tabreg{#7}\def\mcs@hastab{#8}\def\mcs@hasprev{#9}%
+  \mcs@drawdualrest}
+\newcommand\mcs@drawdualrest[3]{% #1 có nút sau, #2 độ cao nút sau, #3 các nét ngăn
+  \begin{tikzpicture}[x=\mcsU,y=\mcsU]
+    \useasboundingbox (0,0) rectangle (0,0);
+    \begin{scope}[shift={(\mcs@X,-\mcs@Y)}]
+      \begin{scope}
+        \clip[rounded corners=\mcsD{rad/dual}] (0,0) rectangle ([shift={(\mcs@W,-\mcs@H)}]0,0);
+        \fill[mcsPanel] (0,0) rectangle ([shift={(\mcs@S,-\mcs@H)}]0,0);
+        \fill[mcsCheck] (\mcs@S,0) rectangle ([shift={(\mcs@W,-\mcs@H)}]0,0);
+      \end{scope}
+      \draw[mcsAccent,line width=\mcsD{str/dual},rounded corners=\dimexpr\mcsD{rad/dual}-\mcsD{str/dual}/2\relax]
+        (\mcsM{str/dual}/2,-\mcsM{str/dual}/2)
+        rectangle ([shift={(\mcs@W-\mcsM{str/dual}/2,-\mcs@H+\mcsM{str/dual}*\mcsU/2)}]0,0);
+      \draw[mcsAccent,line width=\mcsD{str/dual}] (\mcs@S,-\mcsM{str/dual}/2)
+        -- ([shift={(\mcs@S,-\mcs@H+\mcsM{str/dual}*\mcsU/2)}]0,0);
+      #3
+      \ifnum\mcs@hastab=1
+        \begin{scope}[shift={(\mcs@tabs,\mcs@tabu)}]
+          \fill[white,rounded corners=\dimexpr\mcsD{rad/dualtab}+\mcsD{str/halo}\relax]
+            (-\mcsM{str/halo},\mcsM{str/halo}) rectangle
+            (\mcs@tabw+\mcsM{str/halo},-\mcsM{dual/tab-height}-\mcsM{str/halo});
+          \fill[mcsAccent,rounded corners=\mcsD{rad/dualtab}] (0,0) rectangle
+            (\mcs@tabw,-\mcsM{dual/tab-height});
+          \node[anchor=base west,inner sep=0pt,outer sep=0pt]
+            at (\mcsM{dual/tab-pad},-\mcsM{dual/tab-base}) {\usebox\mcs@tabreg};
+        \end{scope}
+      \fi
+      \ifnum\mcs@hasprev=1 \mcs@button{\mcsM{str/dual}/2}{-\mcsM{dual/prev}}{-1}\fi
+      \ifnum#1=1
+        \begin{scope}[yshift=-\mcs@H] \mcs@button{\mcs@W-\mcsM{str/dual}/2}{#2}{1}\end{scope}
+      \fi
+      \node[anchor=base west,inner sep=0pt,outer sep=0pt] at (0,0) {\copy\mcs@textreg};
+    \end{scope}
+  \end{tikzpicture}}
+
+% sau mỗi hàng đã biết chiều cao: nét chấm giữa hai hàng, chạy qua cả hai panel
+\newcommand\mcs@dualsep[1]{%
+  \draw[mcsAccent,line width=\mcsD{str/dualdot},line cap=round,
+        dash pattern=on 0pt off \dimexpr4\mcsU\relax]
+    ([shift={(\mcsM{dual/sep-left},-#1)}]0,0) -- ([shift={(\mcs@W-\mcsM{dual/sep-right},-#1)}]0,0);}
+
+\newcommand\mcs@button[3]{% x, y, hướng: 1 phải, -1 trái
+  \fill[white] (#1,#2) circle [radius=\dimexpr\mcsD{dual/button-r}+\mcsD{str/halo}*3/4\relax];
+  \fill[mcsAccent] (#1,#2) circle [radius=\mcsD{dual/button-r}];
+  \fill[white] (#1+7*#3,#2) -- (#1-5*#3,#2+6) -- (#1-2*#3,#2) -- (#1-5*#3,#2-6) -- cycle;}
+
+\endinput

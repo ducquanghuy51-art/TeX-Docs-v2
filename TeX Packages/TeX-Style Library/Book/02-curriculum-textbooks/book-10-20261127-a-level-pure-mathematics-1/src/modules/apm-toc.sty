@@ -1,0 +1,168 @@
+% apm-toc.sty -- mục lục bằng titletoc (CMP-24), \apmaddtoc (M7a).
+% Không dùng tocloft. Không định nghĩa tiêu đề chương.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apm-toc}[2026/11/27 v0.2 APM contents (M7)]
+\RequirePackage{etoolbox}
+
+\apm@require{GEOseventeen}     \apm@require{GEOeighteenchap}
+\apm@require{GEOeighteensec}   \apm@require{LEADtoctwo}
+\apm@require{SPCfourteenbefore}\apm@require{SPCfifteentitle}
+\apm@require{LEADtocone}
+\apm@require{TYPtoct} \apm@require{TYPtocone} \apm@require{TYPtoconex}
+\apm@require{TYPtoctwo}
+
+\setcounter{tocdepth}{1}
+
+%=============================================================================
+% 1. NĂM LOẠI MỤC: front, chapter, section, apmeor, crosstopic
+%=============================================================================
+% Mọi mục dùng chung leading 17,667 (\lineskiplimit âm nên nhịp không phụ thuộc
+% nét chữ); mục cấp 1 chừa thêm 12,51 phía trên: 17,667 + 12,51 = 30,18.
+% titletoc chèn \strut vào mỗi dòng: làm rỗng \strutbox để baseline đầu trang đúng.
+\newcommand\apm@tocfont[1]{#1\fontsize{\f@size}{\apmLEADtoctwo}\selectfont
+  % Canh trái: tiêu đề dài gập dòng; số trang vẫn sát mép nhờ \hfill (WL-34).
+  \advance\rightskip 0bp plus 1fil\relax
+  \frenchspacing\setbox\strutbox\hbox{}}
+% Cấp 1: cho phép ngắt TRƯỚC mục; baseline đầu trang theo GR-23 (strut).
+\newlength\apm@tocheadH
+\setlength\apm@tocheadH{\apm@firstheight{\apmTYPsizetocone}}
+\newcommand\apm@toclevelone[1]{%
+  \penalty-\@medpenalty
+  \addvspace{\apmSPCfourteenbefore}%
+  \apm@tocfont{#1}\vrule width0bp height\apm@tocheadH depth0bp}
+% Cấp 2: gắn với mục phía trên -> khối chương không tách trang (SPC-16).
+% Lệnh màu tạo nút whatsit ở chế độ dọc, biến glue liên dòng đứng sau thành điểm
+% ngắt: cấm ngắt SAU nút đó.
+\newcommand\apm@tocleveltwo{%
+  \ifvmode\nobreak\fi\apm@tocfont{\apmTYPtoctwo}\ifvmode\nobreak\fi}
+\newcommand\apm@tocfill{\hfill\thecontentspage}
+
+\contentsmargin{0bp}
+% Số chương + 2 dấu cách, chữ bắt đầu +14,0 (GEO-18).
+\titlecontents{chapter}[\apmGEOeighteenchap]
+  {\apm@toclevelone{\apmTYPtocone}}
+  {\contentslabel[\rlap{\thecontentslabel\apmdblspace}]{\apmGEOeighteenchap}}
+  {\hspace*{-\apmGEOeighteenchap}}
+  {\apm@tocfill}
+% Tiền / hậu truyện: không số, thụt 0.
+\titlecontents{apmfront}[0bp]
+  {\apm@toclevelone{\apmTYPtocone}}{}{}{\apm@tocfill}
+\titlecontents{crosstopic}[0bp]
+  {\apm@toclevelone{\apmTYPtoconex}}{}{}{\apm@tocfill}
+% Mục x.y: tab cố định +22,0; dòng gập giữ hang (WL-34, ADR-17).
+\titlecontents{section}[\apmGEOeighteensec]
+  {\apm@tocleveltwo}
+  {\contentslabel[\rlap{\thecontentslabel}]{\apmGEOeighteensec}}
+  {\hspace*{-\apmGEOeighteensec}}
+  {\apm@tocfill}
+\titlecontents{apmeor}[0bp]
+  {\apm@tocleveltwo}{}{}{\apm@tocfill}
+% Cấp của titletoc (nếu thiếu, gói cảnh báo "Unknown TOC type").
+\def\ttll@apmfront{0}
+\def\ttll@crosstopic{0}
+\def\ttll@apmeor{1}
+% Cấp cho hyperref / bookmark.
+\def\toclevel@apmfront{0}
+\def\toclevel@crosstopic{0}
+\def\toclevel@apmeor{1}
+
+%=============================================================================
+% 2. TRANG CONTENTS
+%=============================================================================
+\newcommand\apm@contentsname{Contents}
+\newlength\apm@toctitleH
+\setlength\apm@toctitleH{\apm@firstheight{\apmTYPsizetoct}}
+\renewcommand\tableofcontents{%
+  \clearpage
+  \gdef\apm@runninghead{\apm@contentsname}%
+  \begingroup
+    % Khối 125,0 mm từ lề trong (GEO-17, GR-20).
+    \hsize=\apmtocwidth \linewidth\hsize \columnwidth\hsize
+    \parskip=0bp \parindent=0bp
+    \lineskiplimit=-\maxdimen \lineskip=0bp
+    \apm@nohyphens \apm@rigidmath
+    % titletoc chèn \addpenalty{0} giữa hai mục cùng cấp, khiến khối chương bị
+    % tách. Tắt trong trang mục lục; điểm ngắt chỉ đặt trước mục cấp 1.
+    \let\addpenalty\@gobble
+    \let\ttl@contentsstretch\relax
+    % Tiêu đề chỉ ở trang đầu.
+    \noindent\vrule width0bp height\apm@toctitleH depth0bp
+    {\apmTYPtoct\apm@contentsname}\par
+    \nobreak
+    % "Contents" -> mục đầu = 30,03 (mục đầu tự cộng 17,667 + 12,51).
+    \kern\dimexpr\apmSPCfifteentitle-\apmLEADtoctwo
+      -\apmSPCfourteenbefore\relax
+    \nobreak
+    \@starttoc{toc}%
+    \clearpage
+  \endgroup}
+
+%=============================================================================
+% 3. \apmaddtoc{loại}{chữ}[trang]
+%=============================================================================
+% Loại: front, chapter, section, review, crosstopic. Không đụng bộ đếm.
+% Có [trang]: ghi số trang cố định (dữ liệu sách); không có: trang hiện hành.
+\def\apm@toctype@front{apmfront}
+\def\apm@toctype@chapter{chapter}
+\def\apm@toctype@section{section}
+\def\apm@toctype@review{apmeor}
+\def\apm@toctype@crosstopic{crosstopic}
+\NewDocumentCommand\apmaddtoc{m +m o}{%
+  \ifcsname apm@toctype@#1\endcsname
+    \edef\apm@tmp{\csname apm@toctype@#1\endcsname}%
+    \IfNoValueTF{#3}{%
+      \phantomsection
+      \expandafter\apm@addline\expandafter{\apm@tmp}{#2}%
+    }{%
+      \expandafter\apm@addfixed\expandafter{\apm@tmp}{#2}{#3}%
+    }%
+  \else
+    \apm@err{E10}{Unknown contents entry type '#1'}%
+      {Use front, chapter, section, review or crosstopic.}%
+  \fi}
+\newcommand\apm@addline[2]{\addcontentsline{toc}{#1}{#2}}
+\newcommand\apm@addfixed[3]{%
+  \addtocontents{toc}{\protect\contentsline{#1}{#2}{#3}{}%
+    \protected@file@percent}}
+
+% autotoc=false: chặn mục tự sinh từ \chapter/\section (khi toàn bộ mục lục được
+% khai bằng \apmaddtoc, như tài liệu demo).
+\newif\ifapm@autotoc \apm@autotoctrue
+\ExplSyntaxOn
+\keys_define:nn { apm }
+  {
+    autotoc .choice: ,
+    autotoc / true .code:n = { \use:c { apm@autotoctrue } } ,
+    autotoc / false .code:n = { \use:c { apm@autotocfalse } } ,
+  }
+\ExplSyntaxOff
+\AddToHook{begindocument}{%
+  \let\apm@orig@addcontentsline\addcontentsline
+  \renewcommand\addcontentsline[3]{%
+    \def\apm@tmpa{#1}\def\apm@tmpb{toc}%
+    \ifx\apm@tmpa\apm@tmpb
+      \ifapm@autotoc
+        \apm@orig@addcontentsline{#1}{#2}{#3}%
+      \fi
+    \else
+      \apm@orig@addcontentsline{#1}{#2}{#3}%
+    \fi}}
+
+%=============================================================================
+% 4. REVIEW / CROSS-TOPIC TỰ VÀO MỤC LỤC (cấp 4 và 5 của CMP-24)
+%=============================================================================
+% Chèn BÊN TRONG hộp nhãn (sau \clearpage): đúng trang, không đổi nhịp dọc.
+\def\apm@color@cross{COL21}
+\newcommand\apm@tocreview{%
+  \ifapm@autotoc
+    \ifx\apm@reviewcolor\apm@color@cross
+      \apmaddtoc{crosstopic}{Cross-topic review exercise \apm@ctno}%
+    \else
+      \apmaddtoc{review}{End-of-chapter review exercise \thechapter}%
+    \fi
+  \fi}
+\patchcmd\apm@reviewbegin{\kern\apmREVlabelx}%
+  {\apm@tocreview\kern\apmREVlabelx}{}%
+  {\apm@err{E11}{Cannot hook the review label into the contents}%
+    {apm-exercises.sty changed; update apm-toc.sty.}}
+\endinput

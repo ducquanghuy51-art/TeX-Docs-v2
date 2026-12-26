@@ -1,0 +1,7 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo]{vnolympiad}
+\begin{document}
+\olympsection{tikz nạp trước (không hyperref)}
+\GeoPoint{id=A,pos={0,0}}\GeoPoint{id=B,pos={4,0}}\GeoPoint{id=C,pos={1,3}}
+\begin{olympgeofigure}[olympscale=0.6cm]\GeoExportTikZ{A,B,C}\GeoDrawPolygon{A,B,C}\end{olympgeofigure}
+\end{document}

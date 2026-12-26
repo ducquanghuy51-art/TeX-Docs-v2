@@ -1,0 +1,1386 @@
+2026
+
+TỦ SÁCH TOÁN HỌC
+
+TOÁN
+THPT
+Tư duy, phương pháp
+và luyện tập
+
+𝑦 = 𝑥2
+
+𝑇 (1; 1)
+
+Tài liệu minh họa
+Ấn bản tham khảo · 2026
+
+TỦ SÁCH TOÁN HỌC
+
+TOÁN
+THPT
+Tư duy, phương pháp
+và luyện tập
+
+Tài liệu minh họa
+Ấn bản tham khảo · 2026
+
+2026
+
+Toán THPT — Tư duy, phương pháp và luyện tập
+Tài liệu minh họa
+Ấn bản tham khảo · 2026
+
+Thiết kế và dàn trang Bản mẫu vnthptbook 3.1
+
+Hình học của bộ bìa
+Đồ thị 𝑓(𝑥) = 𝑥2 và họ tiếp tuyến 𝑦 = 2𝑡𝑥 − 𝑡2 . Đường nhấn ứng với 𝑡 = 1, tiếp xúc tại 𝑇 (1; 1), có
+hệ số góc 𝑓 ′ (1) = 2.
+Bản minh họa để kiểm tra dàn trang; chưa dùng để phát hành.
+
+MỤC LỤC
+
+PHẦN 1 Luyện tập có hệ thống
+
+1
+
+Đề 01 / Nền tảng và vận dụng
+Bộ câu minh họa · 2026 · 90 phút · Nhiều lựa chọn · Đúng/Sai · Trả lời ngắn
+Đề 2 Đáp án 9 Lời giải 10
+
+Đề 02 / Phương pháp và lập luận
+Bố cục thích ứng, hình học và tự luận
+Đề 6 Đáp án 14
+
+Lời giải 14
+
+PHẦN 2 Đáp án và lời giải
+
+8
+
+Đề 01 / Nền tảng và vận dụng
+Mã đề 101 · Đối chiếu kết quả và phương pháp
+Đề 2 Đáp án 9 Lời giải 10
+
+Đề 02 / Phương pháp và lập luận
+Mã đề 202 · Đối chiếu kết quả và phương pháp
+Đề 6 Đáp án 14
+
+Lời giải 14
+
+PHẦN 3 Sổ tay sử dụng
+
+16
+
+iii
+
+Hướng dẫn sử dụng
+
+Cách đọc bản mẫu
+Bản demo chính sử dụng chế độ học sinh. Đáp án được đặt ở cuối sách; bấm vào số câu
+để chuyển đến lời giải và bấm lần nữa để quay về đề.
+Đề 01 Có 12 câu nhiều lựa chọn, 4 câu Đúng/Sai và 6 câu trả lời ngắn. Phiếu trả lời và
+khung tự đánh giá xuất hiện sau đề.
+Đề 02 Minh họa dạng đề cũ, đánh số liên tục, bố cục lựa chọn một/hai/bốn cột, hình
+cạnh chữ và câu tự luận có điểm thành phần.
+Lời giải Đề 01 trình bày một cột; đề 02 trình bày hai cột. Có hướng dẫn, giải thích từng
+ý Đúng/Sai, mẹo máy tính, bẫy thường gặp và nhận xét mở rộng.
+Phụ lục Giới thiệu các lệnh toán, bảng màu, lệnh bìa và các tùy chọn xuất bản. Tệp
+FEATURES.md chỉ rõ nơi kiểm tra từng nhóm tính năng.
+NHẬN XÉT
+
+Các tệp teacher.tex, keyonly.tex, print.tex, a4.tex và omr-start.tex tạo các biến
+thể từ cùng một nội dung.
+
+Mục lục
+
+iv
+
+01
+PHẦN 01
+
+Luyện tập có hệ thống
+Đọc câu hỏi một cách chính xác, chọn một phương pháp ngắn gọn và kiểm tra lại kết quả.
+
+Toán THPT — Tư duy, phương pháp và luyện tập
+
+ĐỀ BÀI / Đề 01
+
+ĐỀ SỐ 01
+
+Mã đề 101
+
+/ 2026
+
+Nền tảng và vận dụng
+Bộ câu minh họa
+
+• Toán •
+
+90 phút •
+
+Nhiều lựa chọn · Đúng/Sai · Trả lời ngắn
+
+Mã đề 101
+
+Đáp án: trang 9
+
+I Nhiều lựa chọn
+Mỗi câu chọn một phương án đúng; mỗi câu đúng được 0,25 điểm.
+
+Câu 1. Nghiệm của phương trình
+A
+
+2
+
+B
+
+4
+
+C
+
+8
+
+D
+
+16
+
+là
+
+Câu 2. Đạo hàm của 𝑓(𝑥) = 𝑥3 − 3𝑥 + 2 là
+A
+
+3𝑥2 − 3
+
+B
+
+3𝑥2 + 3
+
+C
+
+𝑥2 − 3
+
+D
+
+3𝑥 − 3
+
+logarit cơ số hai của x bằng ba
+
+Câu 3. Cho cấp số cộng có 𝑢1 = 2, 𝑑 = 3. Khẳng định nào đúng?
+A
+
+Số hạng thứ mười bằng 26.
+
+B
+
+Tổng mười số hạng đầu bằng 155.
+
+C
+
+Tổng mười số hạng đầu bằng 145.
+
+D
+
+Số hạng thứ mười bằng 32.
+
+Câu 4. Môđun của số phức 𝑧 = 3 + 4𝑖 bằng
+A
+
+3
+
+B
+
+4
+
+C
+
+5
+
+D
+
+7
+
+Mục lục Đề bài Đáp án
+
+Lời giải
+
+2
+
+ĐỀ BÀI / Đề 01
+
+Mã đề 101
+2
+
+Câu 5. Giá trị của ∫ 𝑥 𝑑𝑥 bằng
+0
+
+A
+
+1
+
+B
+
+2
+
+C
+
+3
+
+D
+
+4
+
+Câu 6. Vectơ pháp tuyến của mặt phẳng 2𝑥 − 𝑦 + 3𝑧 = 4 là
+A
+
+(2, 1, 3)
+
+B
+
+(2, −1, −3)
+
+C
+
+(1, 2, 3)
+
+D
+
+(2, −1, 3)
+
+Câu 7. Gieo một con xúc xắc cân đối. Xác suất xuất hiện mặt có số chấm chẵn là
+1
+A
+2
+1
+B
+3
+1
+C
+6
+2
+D
+3
+Câu 8. Thể tích khối cầu có bán kính 𝑟 = 3 bằng
+A
+
+9𝜋
+
+B
+
+18𝜋
+
+C
+
+36𝜋
+
+D
+
+27𝜋
+
+Câu 9. Giá trị lớn nhất của 𝑓(𝑥) = −𝑥2 + 4𝑥 + 1 trên ℝ là
+A
+
+3
+
+B
+
+4
+
+C
+
+5
+
+D
+
+6
+
+Mục lục Đề bài Đáp án
+
+Lời giải
+
+3
+
+ĐỀ BÀI / Đề 01
+
+Mã đề 101
+
+Câu 10. Nghiệm của 3𝑥−1 = 9 là
+A
+
+1
+
+B
+
+2
+
+C
+
+3
+
+D
+
+4
+
+Câu 11. Trong mặt phẳng 𝑂𝑥𝑦, khoảng cách từ 𝑀 (1, 2) đến đường thẳng 3𝑥 + 4𝑦 − 1 =
+0 là
+A
+
+1
+
+B
+
+2
+
+C
+
+3
+
+D
+
+4
+
+Câu 12. Hệ số của 𝑥2 trong khai triển (1 + 𝑥)5 bằng
+A
+
+5
+
+B
+
+10
+
+C
+
+15
+
+D
+
+20
+
+II
+
+Đúng / Sai
+
+Mỗi câu gồm bốn ý. Đúng 1, 2, 3, 4 ý lần lượt được 0,1; 0,25; 0,5; 1 điểm.
+
+Câu 1. Cho 𝑓(𝑥) = 𝑥2 − 2𝑥 + 3 trên ℝ.
+a)
+
+𝑓 ′ (𝑥) = 2𝑥 − 2.
+
+Đ
+
+S
+
+b)
+
+𝑓 đồng biến trên (−∞, 1).
+
+Đ
+
+S
+
+c)
+
+Giá trị nhỏ nhất của 𝑓 là 2.
+
+Đ
+
+S
+
+d)
+
+𝑓(𝑥) = 0 có hai nghiệm thực.
+
+Đ
+
+S
+
+Câu 2. Cho cấp số nhân 𝑢1 = 2, công bội 𝑞 = 3.
+a)
+
+𝑢2 = 6.
+
+Đ
+
+S
+
+b)
+
+𝑢3 = 18.
+
+Đ
+
+S
+
+c)
+
+𝑢4 = 36.
+
+Đ
+
+S
+
+d)
+
+𝑢1 + 𝑢2 + 𝑢3 = 26.
+
+Đ
+
+S
+
+Mục lục Đề bài Đáp án
+
+Lời giải
+
+4
+
+ĐỀ BÀI / Đề 01
+
+Mã đề 101
+
+Câu 3. Cho 𝑧 = 1 + 𝑖.
+a)
+
+Đ
+
+S
+
+b)
+
+𝑧 = 1 − 𝑖.
+√
+|𝑧| = 2.
+
+Đ
+
+S
+
+c)
+
+𝑧2 = 2.
+
+Đ
+
+S
+
+d)
+
+𝑧𝑧 = 2.
+
+Đ
+
+S
+
+Câu 4. Cho 𝐴(0, 0, 0), 𝐵(1, 2, 2) trong không gian 𝑂𝑥𝑦𝑧.
+a)
+
+⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗
+𝐴𝐵 = (1, 2, 2).
+
+Đ
+
+S
+
+b)
+
+𝐴𝐵 = 3.
+
+Đ
+
+S
+
+c)
+
+Trung điểm của 𝐴𝐵 là (1, 1, 1).
+
+Đ
+
+S
+
+d)
+
+𝐵 thuộc mặt cầu tâm 𝐴, bán kính 3.
+
+Đ
+
+S
+
+III
+
+Trả lời ngắn
+
+Mỗi câu đúng được 0,5 điểm. Ghi mỗi ký tự vào một ô; dùng dấu phẩy thập phân.
+
+Câu 1. Tính 3 ⋅ 4.
+Đáp số:
+
+Câu 2. Tính −3 ∶ 2.
+Đáp số:
+
+Câu 3. Viết 3/4 dưới dạng số thập phân.
+Đáp số:
+
+Câu 4. Biết 𝑆 = 2000 + 26, tính 𝑆.
+Đáp số:
+
+Câu 5. Tính 23 .
+Đáp số:
+
+Câu 6. Tính trung bình cộng của 1, 2, 3, 4.
+Đáp số:
+
+Mục lục Đề bài Đáp án
+
+Lời giải
+
+5
+
+ĐỀ BÀI / Đề 02
+
+ĐỀ SỐ 02
+
+Mã đề 202
+
+/ 2026
+
+Phương pháp và lập luận
+Chuyên đề minh họa
+
+• Toán •
+
+30 phút •
+
+Mã đề 202
+
+Đáp án: trang 14
+
+A
+
+Lựa chọn và hình vẽ
+
+Minh họa bố cục một, hai và bốn cột; đánh số câu liên tục qua các phần.
+
+Câu 1. [0,25 điểm] Giá trị của 𝑖4 bằng
+A
+
+1
+
+B
+
+−1
+
+C
+
+𝑖
+
+D
+
+−𝑖
+
+Câu 2. Chọn khẳng định đúng về hàm số 𝑓(𝑥) = 𝑥2 .
+A
+
+Đồ thị nhận trục tung làm trục đối xứng.
+
+B
+
+Hàm số đồng biến trên toàn bộ tập số thực.
+
+C
+
+Đồ thị là một đường thẳng đi qua gốc tọa độ.
+
+D
+
+Giá trị nhỏ nhất của hàm số bằng −1.
+
+Câu 3. Khẳng định nào sau đây đúng?
+A
+
+Nếu 𝑎, 𝑏 > 0 thì ln(𝑎𝑏) = ln 𝑎 + ln 𝑏.
+
+B
+
+Với mọi 𝑎, 𝑏 > 0, luôn có ln(𝑎 + 𝑏) = ln 𝑎 + ln 𝑏.
+
+C
+
+Nếu 𝑎 > 0 thì ln(𝑎2 ) = ln 𝑎 + 2.
+
+D
+
+Với mọi 𝑎 > 0, luôn có ln 𝑎 > 0.
+
+Câu 4.
+Miền phẳng được giới hạn bởi 𝑦 = 𝑥2 , trục hoành và 𝑥 = 2. Diện tích miền bằng
+
+Mục lục Đề bài Đáp án
+
+Lời giải
+
+6
+
+ĐỀ BÀI / Đề 02
+
+A
+B
+C
+
+Mã đề 202
+
+4
+8
+3
+4
+3
+
+D
+
+8
+
+B
+
+Tự luận
+
+Đồ thị y bằng x bình phương đi qua gốc tọa độ. Đường thẳng x bằng hai cắt parabol tại điểm có tung độ bằng bốn. Miền cần tính diện tích nằm giữa parabol, trục hoành và đường thẳng x bằng hai.
+
+Tiếp tục đánh số từ phần A.
+
+⎧
+{𝑥 + 𝑦 = 3
+Câu 5. [1 điểm] Giải hệ phương trình ⎨
+.
+{
+𝑥
+−
+𝑦
+=
+1
+⎩
+
+Câu 6. [2 điểm] Cho 𝑎, 𝑏, 𝑐 > 0 và 𝑎 + 𝑏 + 𝑐 = 3. Chứng minh
+1
+1
+1
+3
++
++
+≥ .
+1+𝑎 1+𝑏 1+𝑐
+2
+
+Mục lục Đề bài Đáp án
+
+Lời giải
+
+7
+
+02
+PHẦN 02
+
+Đáp án và lời giải
+Đối chiếu kết quả, đọc lại cách lập luận và nhận ra những sai lầm thường gặp.
+
+Toán THPT — Tư duy, phương pháp và luyện tập
+
+ĐÁP ÁN / Đề 01
+
+Mã đề 101
+
+ĐÁP ÁN & LỜI GIẢI ⋅ ĐỀ 01
+
+Nền tảng và vận dụng
+Bộ câu minh họa
+
+• Mã đề 101
+
+Trở về đề: trang 2 Lời giải: trang 10
+
+Ma trận mức độ
+Mẫu số: toàn bộ 22 câu, kể cả câu chưa phân loại.
+Mã
+
+Mức độ
+
+Số câu
+
+Tỷ lệ
+
+NB
+
+Nhận biết
+
+6
+
+27,3%
+
+TH
+
+Thông hiểu
+
+9
+
+40,9%
+
+VD
+
+Vận dụng
+
+7
+
+31,8%
+
+VDC
+
+Vận dụng cao
+
+0
+
+0,0%
+
+CPL
+
+Chưa phân loại
+
+0
+
+0,0%
+
+22
+
+100,0%
+
+Tổng
+Tỷ lệ làm tròn đến 0,1%; phân bổ phần dư để tổng bằng 100,0%.
+
+Phần I
+Câu 1: C
+Câu 2: A
+Câu 3: B
+Câu 4: C
+Câu 5: B
+Câu 6: D
+Câu 7: A
+Câu 8: C
+Câu 9: C
+Câu 10: C
+Câu 11: B
+Câu 12: B
+Phần II
+Câu 1: a) Đ – b) S – c) Đ – d) S
+Câu 2: a) Đ – b) Đ – c) S – d) Đ
+Câu 3: a) Đ – b) Đ – c) S – d) Đ
+Câu 4: a) Đ – b) Đ – c) S – d) Đ
+Phần III
+Câu 1: 12
+Mục lục Đề bài Đáp án
+
+Lời giải
+
+9
+
+LỜI GIẢI / Đề 01
+
+Mã đề 101
+
+Câu 2: -1,5
+Câu 3: 0,75
+Câu 4: 2026
+Câu 5: 8
+Câu 6: 2,5
+
+HƯỚNG DẪN & LỜI GIẢI CHI TIẾT
+I Nhiều lựa chọn
+Câu 1. ⋅ Đáp án: C
+Điều kiện 𝑥 > 0. Ta có 𝑥 = 23 = 8.
+
+Câu 2. ⋅ Đáp án: A
+Lấy đạo hàm từng hạng tử: 𝑓 ′ (𝑥) = 3𝑥2 − 3.
+△ LƯU Ý
+
+Hằng số có đạo hàm bằng 0; đạo hàm của −3𝑥 là −3.
+
+Câu 3. ⋅ Đáp án: B
+𝑢10 = 2 + 9 ⋅ 3 = 29 nên 𝑆10 = 10(2 + 29)/2 = 155.
+
+Câu 4. ⋅ Đáp án: C
+√
+|𝑧| = 32 + 42 = 5.
+Câu 5. ⋅ Đáp án: B
+2
+
+∫0 𝑥 𝑑𝑥 = [𝑥2 /2]20 = 2.
+MẸO MÁY TÍNH
+
+Có thể dùng chức năng tích phân xác định để kiểm tra lại giá trị vừa tính.
+
+Câu 6. ⋅ Đáp án: D
+Các hệ số của 𝑥, 𝑦, 𝑧 tạo thành một vectơ pháp tuyến: ⃗⃗⃗⃗
+𝑛 = (2, −1, 3).
+
+Câu 7. ⋅ Đáp án: A
+Có ba kết quả thuận lợi là 2, 4, 6 trong sáu kết quả đồng khả năng; xác suất bằng 3/6 = 1/2.
+
+Câu 8. ⋅ Đáp án: C
+𝑉 = 43 𝜋𝑟3 = 43 𝜋 ⋅ 27 = 36𝜋.
+
+Câu 9. ⋅ Đáp án: C
+𝑓(𝑥) = 5 − (𝑥 − 2)2 ≤ 5; dấu bằng tại 𝑥 = 2.
+
+Mục lục Đề bài Đáp án
+
+Lời giải
+
+10
+
+LỜI GIẢI / Đề 01
+
+Mã đề 101
+
+Câu 10. ⋅ Đáp án: C
+Vì 9 = 32 nên 𝑥 − 1 = 2, suy ra 𝑥 = 3.
+
+Câu 11. ⋅ Đáp án: B
+
+√
+𝑑 = |3 ⋅ 1 + 4 ⋅ 2 − 1|/ 32 + 42 = 10/5 = 2.
+
+Câu 12. ⋅ Đáp án: B
+Theo nhị thức Newton, hệ số cần tìm là (52) = 10.
+
+II
+
+Đúng / Sai
+
+Câu 1. ⋅ Đáp án: a) Đ – b) S – c) Đ – d) S
+a) ĐÚNG
+
+Đạo hàm của đa thức là 𝑓 ′ (𝑥) = 2𝑥 − 2.
+b) SAI
+
+Với 𝑥 < 1 thì 𝑓 ′ (𝑥) < 0, nên 𝑓 nghịch biến.
+c) ĐÚNG
+
+Ta có 𝑓(𝑥) = (𝑥 − 1)2 + 2 ≥ 2; dấu bằng khi 𝑥 = 1.
+d) SAI
+
+Do 𝑓(𝑥) ≥ 2 > 0, phương trình không có nghiệm thực.
+
+Câu 2. ⋅ Đáp án: a) Đ – b) Đ – c) S – d) Đ
+a) ĐÚNG
+
+𝑢2 = 𝑢1 𝑞 = 6.
+b) ĐÚNG
+
+𝑢3 = 𝑢1 𝑞 2 = 18.
+c) SAI
+
+𝑢4 = 𝑢1 𝑞 3 = 54, khác 36.
+d) ĐÚNG
+
+2 + 6 + 18 = 26.
+
+Mục lục Đề bài Đáp án
+
+Lời giải
+
+11
+
+LỜI GIẢI / Đề 01
+
+Mã đề 101
+
+Câu 3. ⋅ Đáp án: a) Đ – b) Đ – c) S – d) Đ
+a) ĐÚNG
+
+Đổi dấu phần ảo được 𝑧 = 1 − 𝑖.
+b) ĐÚNG
+
+|𝑧| =
+
+√
+√
+12 + 12 = 2.
+
+c) SAI
+
+𝑧2 = 1 + 2𝑖 + 𝑖2 = 2𝑖, khác 2.
+d) ĐÚNG
+
+𝑧𝑧 = |𝑧|2 = 2.
+
+Câu 4. ⋅ Đáp án: a) Đ – b) Đ – c) S – d) Đ
+a) ĐÚNG
+
+Lấy tọa độ điểm cuối trừ tọa độ điểm đầu.
+b) ĐÚNG
+
+𝐴𝐵 =
+
+√
+1 + 4 + 4 = 3.
+
+c) SAI
+
+Trung điểm đúng là (1/2, 1, 1).
+d) ĐÚNG
+
+Vì 𝐴𝐵 = 3, điểm 𝐵 nằm trên mặt cầu đã cho.
+
+III
+
+Trả lời ngắn
+
+Câu 1. ⋅ Đáp số: 12
+3 ⋅ 4 = 12.
+
+Câu 2. ⋅ Đáp số: -1,5
+−3/2 = −1,5.
+
+Câu 3. ⋅ Đáp số: 0,75
+3/4 = 0,75.
+
+Mục lục Đề bài Đáp án
+
+Lời giải
+
+12
+
+LỜI GIẢI / Đề 01
+
+Mã đề 101
+
+Câu 4. ⋅ Đáp số: 2026
+𝑆 = 2026.
+
+Câu 5. ⋅ Đáp số: 8
+23 = 8.
+
+Câu 6. ⋅ Đáp số: 2,5
+Trung bình là (1 + 2 + 3 + 4)/4 = 2,5.
+
+Mục lục Đề bài Đáp án
+
+Lời giải
+
+13
+
+ĐÁP ÁN · LỜI GIẢI / Đề 02
+
+Mã đề 202
+
+ĐÁP ÁN & LỜI GIẢI ⋅ ĐỀ 02
+
+Phương pháp và lập luận
+Chuyên đề minh họa
+
+• Mã đề 202
+
+Trở về đề: trang 6 Lời giải: trang 14
+
+Ma trận mức độ
+Mẫu số: toàn bộ 6 câu, kể cả câu chưa phân loại.
+Mã
+
+Mức độ
+
+Số câu
+
+Tỷ lệ
+
+NB
+
+Nhận biết
+
+1
+
+16,7%
+
+TH
+
+Thông hiểu
+
+1
+
+16,7%
+
+VD
+
+Vận dụng
+
+2
+
+33,3%
+
+VDC
+
+Vận dụng cao
+
+1
+
+16,7%
+
+CPL
+
+Chưa phân loại
+
+1
+
+16,6%
+
+6
+
+100,0%
+
+Tổng
+Tỷ lệ làm tròn đến 0,1%; phân bổ phần dư để tổng bằng 100,0%.
+
+Phần A
+Câu 1: A
+Câu 2: A
+Câu 3: A
+Câu 4: B
+
+HƯỚNG DẪN & LỜI GIẢI CHI TIẾT
+A
+
+Lựa chọn và hình vẽ
+
+Câu 1. ⋅ Đáp án: A
+𝑖2 = −1 nên 𝑖4 = (−1)2 = 1.
+
+Câu 2. ⋅ Đáp án: A
+Vì 𝑓(−𝑥) = 𝑓(𝑥) với mọi 𝑥 ∈ ℝ, đồ thị đối xứng qua trục tung. Một hệ thức liên quan
+được trình bày toàn chiều ngang:
+
+(
+
+𝑥+𝑦 2
+𝑥 − 𝑦 2 𝑥2 + 2𝑥𝑦 + 𝑦2 + 𝑥2 − 2𝑥𝑦 + 𝑦2
+𝑥2 + 𝑦2
+) +(
+) =
+=
+.
+2
+2
+4
+2
+
+Sau công thức rộng, phần lời giải tiếp tục ở bố cục hai cột.
+
+Mục lục Đề bài Đáp án
+
+Lời giải
+
+14
+
+LỜI GIẢI / Đề 02
+
+Mã đề 202
+
+Câu 3. ⋅ Đáp án: A
+Lôgarit biến tích các số dương thành tổng các lôgarit.
+△ LƯU Ý
+
+Không có quy tắc phân phối tương tự cho ln(𝑎 + 𝑏).
+
+Câu 4. ⋅ Đáp án: B
+2
+
+𝑆 = ∫0 𝑥2 d𝑥 = [𝑥3 /3]20 = 8/3.
+MẸO MÁY TÍNH
+
+Đối chiếu kết quả bằng tích phân xác định trên máy tính.
+
+B
+
+Tự luận
+
+Câu 5.
+Cộng hai phương trình được 2𝑥 = 4, suy ra 𝑥 = 2.
+
+0,5 điểm
+
+Thay vào 𝑥 + 𝑦 = 3 được 𝑦 = 1.
+
+0,5 điểm
+
+Vậy nghiệm của hệ là (2, 1).
+
+Câu 6.
+→ HƯỚNG DẪN
+
+Áp dụng bất đẳng thức Cauchy–Schwarz cho ba phân số.
+Theo Cauchy–Schwarz,
+(
+
+1
+1
+1
++
++
+)
+1+𝑎 1+𝑏 1+𝑐
+⋅ (3 + 𝑎 + 𝑏 + 𝑐) ≥ 9.
+
+Do 𝑎 + 𝑏 + 𝑐 = 3, suy ra tổng không nhỏ hơn 9/6 = 3/2. Dấu bằng khi 𝑎 = 𝑏 = 𝑐 = 1.
+NHẬN XÉT
+𝑛
+
+𝑛
+
+Dạng tổng quát: với 𝑥𝑖 > 0, ta có ∑𝑖=1 1/𝑥𝑖 ≥ 𝑛2 /(∑𝑖=1 𝑥𝑖 ).
+
+Mục lục Đề bài Đáp án
+
+Lời giải
+
+15
+
+03
+PHẦN 03
+
+Sổ tay sử dụng
+Tra cứu nhanh các thành phần trình bày, lệnh toán và tùy chọn của gói.
+
+Toán THPT — Tư duy, phương pháp và luyện tập
+
+Sổ tay sử dụng
+
+Ngôn ngữ trình bày
+Các tập số và vectơ. Các lệnh ngắn tạo ra ℕ, ℤ, ℚ, ℝ, ℂ; các hệ trục 𝑂𝑥𝑦, 𝑂𝑥𝑦𝑧 và
+vectơ ⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗
+𝐴𝐵.
+Hệ và tuyển. Hai cách viết hệ cùng một cách viết tuyển:
+⎧
+{𝑥 + 𝑦 = 3
+⎨
+{
+⎩𝑥 − 𝑦 = 1
+
+⎧
+{𝑥 ≥ 0
+⎨
+{
+⎩𝑦 ≥ 0
+
+⎡𝑥 = 1 .
+⎢
+⎣𝑥 = −1
+
+Công thức nhiều dòng. Gói giữ các môi trường chuẩn của amsmath và mathtools:
+|𝑧1 + 𝑧2 |2 + |𝑧1 − 𝑧2 |2 = 2|𝑧1 |2 + 2|𝑧2 |2 ,
+|𝑧1 𝑧2 | = |𝑧1 | |𝑧2 |.
+Ô trả lời. Bốn ô có thể được gọi độc lập: − 1
+
+,
+
+5 .
+
+Dữ liệu đáp án. Đề 01 có 12 đáp án nhiều lựa chọn; câu 1 có đáp án C. Chuỗi Đúng/Sai
+câu 1 được trình bày thành a) Đ – b) S – c) Đ – d) S. Ký tự thứ hai của chuỗi ABCD là
+B. Hai mã T/F có thể hiển thị thành Đ/S.
+Ma trận. Đề 02 có 6 câu, trong đó 1 câu vận dụng cao. Mẫu ma trận được in dưới đây
+bằng lệnh gọi độc lập.
+
+Ma trận mức độ
+Mẫu số: toàn bộ 6 câu, kể cả câu chưa phân loại.
+Mã
+
+Mức độ
+
+Số câu
+
+Tỷ lệ
+
+NB
+
+Nhận biết
+
+1
+
+16,7%
+
+TH
+
+Thông hiểu
+
+1
+
+16,7%
+
+VD
+
+Vận dụng
+
+2
+
+33,3%
+
+VDC
+
+Vận dụng cao
+
+1
+
+16,7%
+
+CPL
+
+Chưa phân loại
+
+1
+
+16,6%
+
+6
+
+100,0%
+
+Tổng
+Tỷ lệ làm tròn đến 0,1%; phân bổ phần dư để tổng bằng 100,0%.
+
+Mục lục
+
+17
+
+Sổ tay sử dụng
+
+Typography toán học
+Chữ văn bản Latin Modern Roman được phối với Latin Modern Math. Phân số nội dòng
+𝑎+𝑏
+như 𝑐+𝑑
+giữ cỡ text; công thức phức tạp được đưa ra dòng riêng thay vì ép vào một dòng
+văn bản.
+(
+2
+
+2
+𝑥
+𝑎+𝑏
+𝑧
+⎜ ⎞
+⎟∥
+) + ∣ 1 ∣ + ∥⎛
+𝑐+𝑑
+𝑧2
+⎝𝑦 ⎠
+
+với 𝑐 + 𝑑 ≠ 0, 𝑧2 ≠ 0.
+
+𝑛
+
+Các chỉ số 𝑎𝑛+1 , 𝑥𝑛 , ∑𝑘=1 𝑘2 và căn thức √1 + √𝑥2 + 𝑦2 dùng các cỡ ký hiệu và khoảng
+cách của font toán.
+Một khối lập luận ngắn. Với 𝑥 > 0, ta có
+𝑥
+
+∫
+1
+
+1
+d𝑡 = ln 𝑥.
+𝑡
+
+Vậy nguyên hàm của 1/𝑥 trên (0, +∞) có dạng ln 𝑥 + 𝐶.
+NHẬN XÉT
+
+Khối lập luận ngắn giữ bước cuối và kết luận cùng nhau. Với lời giải dài, chỉ đánh dấu
+phần cuối cần gắn kết; không bọc cả nhiều trang trong một khối.
+
+Mục lục
+
+18
+
+Sổ tay sử dụng
+
+Phân cấp nội dung hỗ trợ
+Mỗi vai trò có một tín hiệu riêng. Chữ, biểu tượng và kiểu cạnh vẫn giúp phân biệt khi
+in xám; không cần đặt tất cả nội dung trong những khung giống nhau.
+→ HƯỚNG DẪN
+
+Bắt đầu bằng cách xác định điều kiện của biến, rồi chọn một phép biến đổi phù hợp.
+NHẬN XÉT
+
+Một kết quả có thể được nhìn theo nhiều cách. Hãy so sánh lập luận đại số với ý nghĩa
+hình học của nó.
+△ LƯU Ý
+
+Bình phương hai vế có thể sinh nghiệm ngoại lai. Cần đối chiếu với điều kiện ban đầu
+trước khi kết luận.
+
+MẸO MÁY TÍNH
+
+Dùng phép tính số để kiểm tra kết quả; phần trình bày vẫn cần nêu rõ công thức và
+điều kiện sử dụng.
+Trong bản giáo viên. Tiêu đề Lời giải đứng độc lập, không thêm một lớp khung bao
+quanh các lưu ý, nhận xét hoặc giải thích Đúng/Sai.
+
+Mục lục
+
+19
+
+Sổ tay sử dụng
+
+Màu sắc có tiết chế
+Các bảng màu dùng chung vai trò màu chính, màu phụ, nền nhẹ và màu nhấn; vì vậy các
+thành phần không cần viết lại khi đổi theme.
+NHẬN XÉT
+
+Ocean. Xanh mực và sắc nhấn ấm, là bảng màu dùng trong bản mẫu.
+NHẬN XÉT
+
+Forest. Xanh lá trầm, phù hợp các chuyên đề và sách tham khảo.
+NHẬN XÉT
+
+Crimson. Đỏ trầm, dùng cho một hệ ấn phẩm riêng.
+NHẬN XÉT
+
+Monochrome. Bảng màu xám; tùy chọn print còn chuyển toàn bộ màu vẽ sang xám.
+
+Các lệnh bìa mới
+SetBookTitle Tên sách trong metadata, đầu trang và nội dung.
+SetBookCoverTitle Tiêu đề bìa có thể ngắt dòng riêng; đối số tùy chọn đặt cỡ chữ.
+SetBookSubtitle Dòng phụ đề dưới tiêu đề bìa.
+SetBookAuthor Tác giả hoặc thông tin biên soạn; đồng thời cập nhật PDF author.
+SetBookSeries Tên tủ sách ở đầu bìa.
+SetBookEdition Thông tin ấn bản ở chân bìa.
+SetBookImprint Tên đơn vị xuất bản do tác giả cung cấp; mặc định để trống.
+makebookcover Tạo bìa vector theo đúng khổ giấy đang chọn.
+
+Mục lục
+
+20
+
+TỦ SÁCH TOÁN HỌC
+
+Từ kết quả đúng
+đến lập luận vững.
+Đọc kỹ giả thiết. Chọn phương pháp phù hợp. Kiểm tra từng bước lập luận. Một chu
+trình luyện tập giúp người học hiểu rõ hơn cách mình tư duy.
+01
+
+Luyện tập có hệ thống
+
+02
+
+Đối chiếu đáp án và phương pháp
+
+03
+
+Phân tích lỗi sai, lập kế hoạch ôn tập
+
+𝑦 = 𝑥2
+
+𝑦 = 2𝑥 − 1
+𝑇 (1; 1)
+
+𝑂
+
+Ấn bản tham khảo · 2026
+
+1
+
+𝑥
+
+

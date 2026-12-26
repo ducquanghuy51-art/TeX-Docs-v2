@@ -1,0 +1,319 @@
+% apm-headings.sty -- trang mở chương (CMP-01..06) và tiêu đề mục (CMP-09).
+% Header và tab thuộc apm-page. Mọi số lấy từ apm-tokens.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apm-headings}[2026/11/27 v0.2 APM headings and opener (M3)]
+\RequirePackage{graphicx}
+
+\apm@require{GEOtwoaxis}      \apm@require{GEOsixouter}
+\apm@require{GEOthreehang}    \apm@require{GEOfourR}
+\apm@require{GEOfivebandtop}  \apm@require{GEOfivepaneltop}
+\apm@require{GEOonemediaW}    \apm@require{GEOonemediaH}
+\apm@require{SPCtwoitemsep}   \apm@require{SPCthreefirst}
+\apm@require{SPCthreenext}    \apm@require{SPCthreebottom}
+\apm@require{SPCfourhead}     \apm@require{SPCfourfirst}
+\apm@require{SPCfourbottom}
+\apm@require{SPCsixafter}     \apm@require{SPCsixbeforebox}
+\apm@require{STRthreesize}    \apm@require{STRthreeoffset}
+\apm@require{STRthreedrop}    \apm@require{COLfivealpha}
+\apm@require{TYPchnum} \apm@require{TYPchtitle} \apm@require{TYPlohead}
+\apm@require{TYPbody}  \apm@require{TYPsec}
+
+%=============================================================================
+% 1. ẢNH CHƯƠNG (IMG-01, CMP-02, ADR-05)
+%=============================================================================
+% \gdef (không \newcommand): \ifx với \@empty đòi macro không \long; nếu không,
+% chương đầu tiên bỏ qua ảnh mặc định của \apmsetup.
+\gdef\apm@chapter@image{}
+% \chapterimage{tệp}: đặt trước \chapter hoặc giữa \chapter và apmobjectives.
+% Giá trị dùng cho đúng một chương; \apmsetup{chapterimage=...} là mặc định chung.
+\newcommand\chapterimage[1]{\gdef\apm@chapter@image{#1}}
+
+%=============================================================================
+% 2. TRẠNG THÁI OPENER
+%=============================================================================
+\newif\ifapm@openerpending
+\newif\ifapm@openerpage      % dữ liệu opener chờ vẽ ở trang đang xuất
+\newif\ifapm@inobjectives
+\newif\ifapm@hasobjectives
+\newsavebox\apm@objbox
+\newlength\apm@objstrut     % chiều cao strut cỡ TYP-BODY
+\newlength\apm@objspan       % baseline mục đầu -> baseline mục cuối
+\newcommand\apm@op@label{}
+\newcommand\apm@op@title{}
+\newcommand\apm@op@image{}
+
+\ExplSyntaxOn
+\tl_new:N \apm@objectiveshead
+\tl_set:Nn \apm@objectiveshead { In~this~chapter~you~will~learn~how~to: }
+\keys_define:nn { apm } { objectiveshead .tl_set:N = \apm@objectiveshead }
+\ExplSyntaxOff
+
+%=============================================================================
+% 3. DANH SÁCH MỤC TIÊU (CMP-06, SPC-01/02, STR-03, GEO-03/04)
+%=============================================================================
+\newlist{apm@objlist}{itemize}{1}
+\newcommand\apm@squarebullet{%
+  \kern\apmSTRthreeoffset
+  \raisebox{-\apmSTRthreedrop}{\textcolor{COL01}{%
+    \rule{\apmSTRthreesize}{\apmSTRthreesize}}}}
+\setlist[apm@objlist]{label=\apm@squarebullet, align=left,
+  leftmargin=\apmGEOthreehang, labelwidth=\apmGEOthreehang, labelsep=0bp,
+  labelindent=0bp, itemindent=0bp, itemsep=\apmSPCtwoitemsep, parsep=0bp,
+  topsep=0bp, partopsep=0bp, before={\apm@nohyphens\apm@rigidmath\raggedright}}
+
+% Cảnh báo APM-W07 khi một mục dài hơn 3 dòng.
+\newcommand\apm@obj@maxlines{3}
+\AddToHook{para/after}{%
+  \ifapm@inobjectives
+    \ifnum\prevgraf>\apm@obj@maxlines\relax
+      \edef\apm@obj@lines{\the\prevgraf}%
+      \apm@warn{W07}{An objective is longer than \apm@obj@maxlines\space lines
+        (\apm@obj@lines)}%
+    \fi
+  \fi}
+
+\newenvironment{apmobjectives}{%
+  \ifapm@openerpending\else
+    \apm@err{E08}{apmobjectives must follow \string\chapter}%
+      {Use it once, directly after \string\chapter.}%
+  \fi
+  \global\apm@hasobjectivestrue
+  \global\setbox\apm@objbox\vbox\bgroup
+    \apm@inobjectivestrue
+    \hsize=\dimexpr\apmGEOfourR-\apmGEOtwoaxis\relax
+    \linewidth\hsize \columnwidth\hsize
+    \apmTYPbody \frenchspacing
+    \parskip=0bp
+    % Strut ở đầu mỗi mục: chiều cao dòng đầu của hộp là xác định.
+    \AddToHook{cmd/item/after}[apm@obj]{\ifapm@inobjectives\strut\fi}%
+    \begin{apm@objlist}%
+}{%
+    \end{apm@objlist}%
+    \par
+    % Bỏ glue/penalty cuối danh sách để tham chiếu của \vbox là baseline dòng cuối.
+    \unskip\unpenalty\unskip\unpenalty\unskip
+    \global\apm@objstrut=\ht\strutbox
+  \egroup
+  \global\apm@objspan=\dimexpr\ht\apm@objbox-\apm@objstrut\relax
+  \aftergroup\apm@flushopener}
+
+%=============================================================================
+% 4. VẼ OPENER -- lớp dưới header/tab (z-order: ảnh, dải, panel, tab, chữ)
+%=============================================================================
+% Trục chữ: lẻ = 20,0 mm; chẵn = lề ngoài trái 16,0 mm (ADR-04, phương án A).
+\newcommand\apm@opener@axis{%
+  \ifodd\value{page}\apmGEOtwoaxis\else\apmGEOsixouter\fi}
+\newsavebox\apm@titlebox
+\newcount\apm@titlelines
+\newlength\apm@bandtop
+\newlength\apm@headbase
+\newlength\apm@panelbottom
+\newlength\apm@panelW
+\newlength\apm@panelH
+
+% \apm@ifimage{có}{không}: tên rỗng (chưa khai báo ảnh) cũng là "không có".
+\newcommand\apm@ifimage{%
+  \ifx\apm@op@image\@empty \expandafter\@secondoftwo
+  \else \expandafter\@firstoftwo \fi
+  {\IfFileExists{\apm@op@image}}%
+  {\@secondoftwo}}
+
+\newcommand\apm@opener@drawimage{%
+  \apm@ifimage{%
+    \apmat{-\apmGEOonebleed}{\dimexpr\apmGEOonemediaH-\apmGEOonebleed\relax}{%
+      \includegraphics[width=\apmGEOonemediaW,height=\apmGEOonemediaH]%
+        {\apm@op@image}}%
+  }{%
+    \apm@rect{\apm@xmin}{\apm@ymin}{\apm@xmax}%
+      {\apmGEOonetrimH+\apmbleed}{COL02}%
+  }}
+
+\newcommand\apm@opener@draw{%
+  % Tiêu đề: nhiều dòng thì dải mọc lên, đáy cố định (ADR-16, WL-04).
+  \setbox\apm@titlebox\vtop{%
+    \hsize=\apmfullwidth \linewidth\hsize \parindent=0bp \parskip=0bp
+    \leftskip=0bp \rightskip=0bp plus 1fil \parfillskip=0bp plus 1fil
+    \apm@nohyphens \frenchspacing
+    % \noindent trước \color: nếu không, nút màu đứng đầu \vtop và điểm tham
+    % chiếu không còn là baseline dòng đầu.
+    \noindent\apmTYPchtitle\apm@op@title\par
+    \global\apm@titlelines=\prevgraf}%
+  \setlength\apm@bandtop{\dimexpr\apmGEOfivebandtop
+    -\apmSPCthreenext*\numexpr\apm@titlelines-1\relax\relax}%
+  \apm@opener@drawimage
+  % Dải tối (CMP-03, IMG-02): không viền, không bo góc, không padding.
+  \apm@rect{\apm@xmin}{\apm@bandtop}{\apm@xmax}{\apmGEOfivepaneltop}{COL02}%
+  \apmat{\apm@opener@axis}{\apm@bandtop+\apmSPCthreefirst}{%
+    \apmTYPchnum\frenchspacing\apm@op@label}%
+  \apmat{\apm@opener@axis}{\apm@bandtop+\apmSPCthreefirst+\apmSPCthreenext}{%
+    \usebox\apm@titlebox}%
+  \ifapm@hasobjectives
+    \setlength\apm@headbase{\dimexpr\apmGEOfivepaneltop+\apmSPCfourhead\relax}%
+    \setlength\apm@panelbottom{\dimexpr\apm@headbase+\apmSPCfourfirst
+      +\apm@objspan+\apmSPCfourbottom\relax}%
+    % Panel mờ (CMP-05, IMG-04, GR-10): lớp trắng trong suốt trên ảnh.
+    % Tính trước: TikZ không nhận biểu thức có ngoặc trong toạ độ.
+    \setlength\apm@panelW{\dimexpr\apm@xmax+\apmbleed\relax}%
+    \setlength\apm@panelH{\dimexpr\apm@panelbottom-\apmGEOfivepaneltop\relax}%
+    \apmat{\apm@xmin}{\apmGEOfivepaneltop}{%
+      \begin{tikzpicture}[overlay]
+        \fill[COL03, fill opacity=\apmCOLfivealpha]
+          (0bp,0bp) rectangle (\apm@panelW,-\apm@panelH);
+      \end{tikzpicture}}%
+    \apmat{\apm@opener@axis}{\apm@headbase}{%
+      \apmTYPlohead\frenchspacing\apm@objectiveshead}%
+    % \vbox có tham chiếu ở baseline dòng cuối.
+    \apmat{\apm@opener@axis}{\apm@headbase+\apmSPCfourfirst+\apm@objspan}{%
+      \usebox\apm@objbox}%
+  \fi}
+
+\def\apm@opener@one{1}
+\renewcommand\apm@page@underlay{%
+  \ifapm@openerpage
+    \ifx\apm@opener\apm@opener@one
+      \apm@opener@draw
+      \global\apm@openerpagefalse
+    \fi
+  \fi}
+
+%=============================================================================
+% 5. \chapter (GR-4, GR-21): \clearpage, không \cleardoublepage
+%=============================================================================
+% Trang opener được xuất ở MỘT trong hai thời điểm, quyết định bằng cách xét lệnh
+% đứng sau \chapter: (1) hết môi trường apmobjectives; (2) ngay trước nội dung đầu
+% tiên nếu chương không có mục tiêu. \label, \chapterimage và dòng trống được xử
+% lý trước, nên nhãn của chương nằm đúng trên trang opener.
+\newcommand\apm@flushopener{%
+  \ifapm@openerpending
+    \global\apm@openerpendingfalse
+    \global\apm@openerpagetrue
+    \xdef\apm@op@image{\ifx\apm@chapter@image\@empty
+      \apm@chapterimagefile\else\apm@chapter@image\fi}%
+    \global\let\apm@chapter@image\@empty
+    \apm@ifimage{}{%
+      \apm@warn{W06}{Chapter image '\ifx\apm@op@image\@empty(none declared)%
+        \else\apm@op@image\fi' not found;
+        using a plain COL02 background}}%
+    \apm@setopener
+    \null
+    \clearpage
+    \global\apm@hasobjectivesfalse
+  \fi}
+\def\apm@peek{\futurelet\apm@next\apm@peek@i}
+\def\apm@peek@i{%
+  \ifx\apm@next\@sptoken\expandafter\apm@peek@space
+  \else\expandafter\apm@peek@ii\fi}
+\@firstofone{\def\apm@peek@space} {\apm@peek}
+\def\apm@peek@ii{%
+  \let\apm@do\apm@flushopener
+  \ifx\apm@next\par \let\apm@do\apm@peek@par \fi
+  \ifx\apm@next\label \let\apm@do\apm@peek@label \fi
+  \ifx\apm@next\chapterimage \let\apm@do\apm@peek@image \fi
+  \ifx\apm@next\begin \let\apm@do\apm@peek@begin \fi
+  \apm@do}
+\long\def\apm@peek@par#1{\apm@peek}
+\def\apm@peek@label#1#2{#1{#2}\apm@peek}
+\def\apm@peek@image#1#2{#1{#2}\apm@peek}
+\def\apm@objname{apmobjectives}
+\def\apm@peek@begin#1#2{%
+  \def\apm@envname{#2}%
+  \ifx\apm@envname\apm@objname\else\apm@flushopener\fi
+  \begin{#2}}
+
+\renewcommand\chapter{%
+  \apm@flushopener
+  \clearpage
+  \secdef\apm@chapter\apm@schapter}
+\def\apm@chapter[#1]#2{%
+  \if@mainmatter
+    \refstepcounter{chapter}%
+    \typeout{\@chapapp\space\thechapter.}%
+    \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}%
+    \gdef\apm@op@label{Chapter\ \thechapter}%
+    \xdef\apm@tmp{Chapter \thechapter}%
+    \expandafter\apm@chapter@set\expandafter{\apm@tmp}{#1}{#2}%
+  \else
+    % Mục không số cần đích riêng, nếu không bookmark trỏ về trang trước.
+    \phantomsection
+    \addcontentsline{toc}{chapter}{#1}%
+    \gdef\apm@op@label{}%
+    \apm@schapter@set{#1}{#2}%
+  \fi
+  \apm@peek}
+% #1 "Chapter N", #2 tên ngắn, #3 tên đầy đủ
+\newcommand\apm@chapter@set[3]{%
+  \gdef\apm@op@title{#3}%
+  % Running head của các trang sau; trang opener ẩn header.
+  \gdef\apm@runninghead{#1: #2}%
+  \global\apm@openerpendingtrue}
+\newcommand\apm@schapter@set[2]{%
+  \gdef\apm@op@title{#2}%
+  \gdef\apm@runninghead{#1}%
+  \global\apm@openerpendingtrue}
+\def\apm@schapter#1{%
+  \gdef\apm@op@label{}%
+  \apm@schapter@set{#1}{#1}%
+  \apm@peek}
+
+%=============================================================================
+% 6. TIÊU ĐỀ MỤC (CMP-09, SPC-06, ADR-18)
+%=============================================================================
+% Khoảng "đáy khối trên -> baseline tiêu đề": 24,0 sau hộp, 26,0 sau rule.
+% \apmsectionbefore{độ dài} đặt giá trị cho ĐÚNG tiêu đề kế tiếp.
+\newlength\apm@secbefore
+\setlength\apm@secbefore{\apmSPCsixbeforebox}
+% Gán trực tiếp: gói calc làm "\global\setlength" chỉ có tác dụng trong nhóm.
+\newcommand\apmsectionbefore[1]{\global\apm@secbefore=#1\relax}
+\newlength\apm@secheight
+% Chiều cao cố định của dòng tiêu đề theo GR-23 (0,77*13 - 0,67).
+\setlength\apm@secheight{\apm@firstheight{\apmTYPsizesec}}
+\newcommand\apm@secstrut{\vrule width0bp height\apm@secheight depth0bp}
+% titlesec chèn \strut (cao 0,7 x leading = 10,92 bp) đè lên chiều cao GR-23:
+% làm rỗng \strutbox trong nhóm của tiêu đề.
+\newcommand\apm@secfont{\apmTYPsec\setbox\strutbox\hbox{}\frenchspacing
+  \apm@nohyphens\raggedright}
+
+% Giữ tiêu đề cùng ít nhất 4 dòng thân (chống tiêu đề mồ côi).
+\newcommand\apm@needlines[1]{%
+  \par
+  \ifdim\pagegoal=\maxdimen\else
+    \ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr\apm@secbefore
+        +\apmLEADbodyc*#1\relax
+      \newpage
+    \fi
+  \fi}
+% Trước tiêu đề: đo từ đáy vật liệu phía trên (kể cả depth). Đầu trang: bỏ.
+\newcommand\apm@secpre{%
+  \apm@needlines{4}%
+  \ifdim\pagegoal=\maxdimen\else
+    \removelastskip
+    \vskip\dimexpr\apm@secbefore-\apm@secheight-\parskip\relax
+    \nointerlineskip
+  \fi
+  \global\apm@secbefore=\apmSPCsixbeforebox\relax}
+
+\titleformat{\section}[block]
+  {\apm@secfont}
+  {\thesection\apmdblspace}{0bp}{\apm@secstrut#1}
+\titleformat{name=\section,numberless}[block]
+  {\apm@secfont}
+  {}{0bp}{\apm@secstrut#1}
+\titleformat{\subsection}[block]
+  {\apm@secfont}
+  {\ifnum\c@secnumdepth>1 \thesubsection\apmdblspace\fi}{0bp}{\apm@secstrut#1}
+\titleformat{name=\subsection,numberless}[block]
+  {\apm@secfont}
+  {}{0bp}{\apm@secstrut#1}
+% Sau tiêu đề: baseline tiêu đề -> baseline thân đầu = 16,4.
+% = \baselineskip thân (15) + \parskip + khoảng 'after'.
+% titlespacing cần một thanh ghi độ dài, không nhận macro chứa \dimexpr.
+\newlength\apm@secafter
+\setlength\apm@secafter{\dimexpr\apmSPCsixafter-\apmLEADbodyc-\apmgap\relax}
+\titlespacing*{\section}{0bp}{0bp}{\apm@secafter}
+\titlespacing*{\subsection}{0bp}{0bp}{\apm@secafter}
+\AddToHook{cmd/section/before}{\apm@secpre}
+\AddToHook{cmd/subsection/before}{\apm@secpre}
+% \subsection* dùng cùng kiểu; chỉ \section được đánh số (N.M).
+\setcounter{secnumdepth}{1}
+\renewcommand\thesection{\thechapter.\arabic{section}}
+\endinput

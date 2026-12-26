@@ -1,0 +1,60 @@
+% test-m3-intro.tex -- Milestone 3.
+% Truoc do (tu igcse/tests): python gen_m3_fixture.py ; gen_header.py ; gen_corner.py
+% Dat $env:TEXINPUTS="..;" roi:
+%   lualatex "\def\igcFontPath{D:/duong/dan/font/}\input{test-m3-intro.tex}"
+% Ca 1 (p.vi-viii) dung fixture sinh tu PDF mau; cac ca 2-4 dung chu gia.
+\documentclass{igcsemath}
+\begin{document}
+\IfFileExists{out/m3-fixture.tex}
+  {\input{out/m3-fixture.tex}}
+  {\typeout{IGC-NOTE|khong co fixture, bo qua ca 1}}
+
+\newcommand\filler{The quick brown fox jumps over the lazy dog while the
+  five boxing wizards jump quickly past a row of numbered tiles. }
+
+% ---- Ca 2: 4 hop le cach nhau < 20 pt -> day xuong, khe 12.7 ----
+\typeout{IGC-CASE|2}
+\igcSetPageContext[chapter=1]{body}\setcounter{page}{2}
+\igcFooterLabel{Unit 1: Number}\igcRunningHead[1]{Reviewing number concepts}
+\noindent\rewind{First placeholder note with enough words for two lines.}%
+\filler\par
+\fastforward{Second placeholder note that is anchored very close to the first.}%
+\filler\par
+\hint{Third placeholder note: a hint with \textit{italic} words and a list:
+  \begin{igcbullet}\item first point\item second point\end{igcbullet}}%
+\filler\par
+\tip{Fourth placeholder note, a short tip.}\filler\par
+\filler\filler\par
+\runin{Hints}\filler\par
+\begin{igcnumlist}
+  \item \filler
+  \item Second numbered item with a \keyword{key term}.
+\end{igcnumlist}
+\filler
+
+% ---- Ca 3: Tip 3, 6, 10 dong tren trang recto ----
+\typeout{IGC-CASE|3}
+\newcommand\tiplines[1]{\count@=#1\relax\advance\count@-\@ne
+  line one\loop\ifnum\count@>\z@\igcbr next\advance\count@\m@ne\repeat}
+\makeatletter
+\newcommand\casetip[1]{\tip{\count@=#1\relax\def\igc@t{one}%
+  \loop\ifnum\count@>\@ne\appto\igc@t{\igcbr line}\advance\count@\m@ne\repeat
+  \igc@t}}
+\makeatother
+\clearpage\setcounter{page}{3}
+\noindent\casetip{3}\filler\par
+\vspace{150bp}\casetip{6}\filler\par
+\vspace{170bp}\casetip{10}\filler
+
+% ---- Ca 4: hop khong vua trang -> sang trang ke, khong tach doi ----
+\typeout{IGC-CASE|4}
+\clearpage\setcounter{page}{4}
+\noindent\filler\par
+\vspace*{580bp}%
+\hint{A tall placeholder hint placed near the bottom of the page. It keeps
+  going for several lines so that it cannot possibly fit above the bottom of
+  the text frame and must move to the following page in one piece.}%
+\filler
+\clearpage
+\noindent\filler
+\end{document}

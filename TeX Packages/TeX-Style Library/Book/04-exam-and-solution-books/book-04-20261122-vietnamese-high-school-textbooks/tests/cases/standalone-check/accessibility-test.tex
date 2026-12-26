@@ -1,0 +1,37 @@
+% !TeX program = xelatex
+\documentclass[11pt]{book}
+\usepackage[accessibility=enhanced]{vnthptbook}
+\SetBookTitle{Đọc tuyến tính và văn bản thay thế}
+\begin{document}
+\SetBookNavigation{Khả năng tiếp cận}
+{\sffamily\bfseries\Large Đọc và sao chép nội dung khoa học\par}
+\bigskip
+Cụm từ kiểm tra Unicode: \VNActualText{Tiếng Việt: phương pháp, căn bậc hai, nhận xét.}{Tiếng Việt: phương pháp, căn bậc hai, nhận xét.}
+\par\medskip
+Công thức có bản văn rõ nghĩa: \VNMathText{f(x) = x^2; đạo hàm f'(x) = 2x.}{f(x)=x^2,\quad f'(x)=2x\text{.}}
+\par\medskip
+\VNFigure{Parabol và miền giới hạn trên đoạn từ không đến hai.}
+{Đồ thị y bằng x bình phương đi qua gốc tọa độ. Đường thẳng x bằng hai cắt đồ thị tại điểm có tung độ bằng bốn. Miền được giới hạn bởi đồ thị, trục hoành và đường thẳng đó có diện tích bằng tám phần ba.}
+{\begin{tikzpicture}[x=1.4cm,y=.8cm]
+ \fill[bglight](0,0)--plot[domain=0:2,samples=40](\x,{\x*\x})--(2,0)--cycle;
+ \draw[->](-.3,0)--(2.6,0)node[right]{$x$};\draw[->](0,-.3)--(0,4.6)node[above]{$y$};
+ \draw[maincolor,thick,domain=0:2.1,samples=40]plot(\x,{\x*\x});\draw[dashed](2,0)node[below]{$2$}--(2,4);\node[below left]at(0,0){$O$};
+\end{tikzpicture}}
+\clearpage
+\begin{examtest}[maso=311]{Kiểm tra thứ tự đọc}
+\exampart[type=mcq]{I}{Nhiều lựa chọn}{Các phương án được xếp từ A đến D theo chiều dọc.}
+\begin{mcq}[mucdo=NB]
+ORDER-QUESTION-ONE. Tính hai cộng ba.
+\choices{ORDER-OPTION-A: Bốn.}{\True ORDER-OPTION-B: Năm.}{ORDER-OPTION-C: Sáu.}{ORDER-OPTION-D: Bảy.}
+\begin{solution}ORDER-SOLUTION-ONE. Hai cộng ba bằng năm.\end{solution}
+\end{mcq}
+\begin{mcq}[mucdo=TH]
+ORDER-QUESTION-TWO. Bình phương của ba bằng bao nhiêu?
+\choices{ORDER-TWO-A: Ba.}{ORDER-TWO-B: Sáu.}{\True ORDER-TWO-C: Chín.}{ORDER-TWO-D: Mười hai.}
+\begin{solution}ORDER-SOLUTION-TWO. Ba nhân ba bằng chín.\pitfall{Lưu ý được nhận biết bằng tiêu đề, không chỉ bằng màu.}\end{solution}
+\end{mcq}
+\exampart[type=tfq]{II}{Đúng hoặc sai}{Từng ý được ghi rõ tên và kết quả.}
+\begin{tfq}Cho số tự nhiên hai.\tfchoices{\True Là số chẵn.}{Là số lẻ.}{\True Là số nguyên tố.}{Lớn hơn ba.}\begin{solution}\begin{tfsol}\tfitem{Hai chia hết cho hai.}\tfitem{Hai không phải số lẻ.}\tfitem{Hai chỉ có hai ước dương.}\tfitem{Hai nhỏ hơn ba.}\end{tfsol}\end{solution}\end{tfq}
+\end{examtest}
+\printallsolutions
+\end{document}

@@ -1,0 +1,29 @@
+% C2 role specimen and real integration at the normal reading size.
+\documentclass[10pt,twoside,openany]{book}
+\usepackage{pearson-cp1}
+\begin{document}
+\setcounter{chapter}{1}
+\section{Label hierarchy}
+Structural labels identify the unit of study; secondary labels name supporting
+information; question badges classify a question without displacing its number.
+\par\medskip
+\cpStructureLabel{Example 12}\quad\cpStructureLabel{Exercise 1A}\par\medskip
+\cpSecondaryLabel{Links}\quad\cpSecondaryLabel[cpExplanationText]{Notation}\quad
+\cpSecondaryLabel[cpExplanationText]{Watch out}\par\medskip
+\cpSecondaryLabel[cpExplanationText]{Hint}\quad
+\cpSecondaryLabel[cpExplanationText]{Problem-solving}\quad
+\cpSecondaryLabel[cpPurple]{Challenge}\par\medskip
+\cpQuestionBadge{P}\quad\cpQuestionBadge{E}\quad\cpQuestionBadge{E/P}\par\medskip
+Legacy names and an explicit custom colour remain accepted:\par
+\cpRectBadge[cpPurple]{Custom structure}\quad\cpPill[cpPurple]{Custom secondary}\quad
+\cpMarginBadge[cpPurple]{E/P}\par
+\begin{ExerciseSet}\begin{cpQuestions}
+\Q Simplify $\mathrm{i}^2$.
+\QP Solve $z^2+1=0$.
+\QE Give the conjugate of $3+2\mathrm{i}$.\cpMarks{1}
+\QEP Show that $(a+b\mathrm{i})(a-b\mathrm{i})=a^2+b^2$.\cpMarks{2}
+\end{cpQuestions}\end{ExerciseSet}
+\begin{WatchOut}Remember that $\mathrm{i}^2=-1$, not $1$.\end{WatchOut}
+\begin{Links}Compare with the discriminant of a real quadratic equation.\end{Links}
+\begin{Challenge}Find both square roots of $-9$.\end{Challenge}
+\end{document}

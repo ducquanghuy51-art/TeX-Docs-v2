@@ -1,0 +1,24 @@
+% !TeX program = xelatex
+\documentclass[11pt,oneside]{book}
+\usepackage{vnthptbook}
+\SetBookTitle{Support family proof}
+\vnthptomrfalse\vnthptscorecardfalse
+\newcommand\SupportSheet{%
+\guidance{G-BODY. A shared text inset and paragraph rhythm.\par G-NEXT. A second paragraph remains readable.}
+\remarkbox{R-BODY. A shared text inset and paragraph rhythm.}
+\pitfall{P-BODY. A shared text inset and paragraph rhythm.}
+\casio{C-BODY. A shared text inset and paragraph rhythm.}
+\setcounter{question}{1}
+\begin{tfsol}
+\tfitem{a}{D}{TRUE-BODY. The statement is correct.}
+\tfitem{b}{S}{FALSE-BODY. The statement is incorrect.}
+\end{tfsol}}
+\begin{document}
+\SupportSheet
+\clearpage
+\vnthptsetup{theme=monochrome}
+\SupportSheet
+\clearpage
+\vnthptsettheme{forest}
+\SupportSheet
+\end{document}

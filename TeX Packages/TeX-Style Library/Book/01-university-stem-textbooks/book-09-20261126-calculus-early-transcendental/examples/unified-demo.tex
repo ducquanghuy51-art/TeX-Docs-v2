@@ -1,0 +1,69 @@
+% !TEX program = lualatex
+\documentclass[screen, twoside, solutions=on, lang=vietnamese]{calcet}
+
+\begin{document}
+\BookSetup{
+  title={Giải tích và Ứng dụng},
+  subtitle={Tài liệu thử nghiệm giao diện lệnh thống nhất},
+  author={Nhóm Biên soạn},
+  year={2026}
+}
+\BookTitlePage{Giải tích và Ứng dụng}
+
+\BookChapter[number=1, short={Giới hạn và Đạo hàm},
+  intro={Chương này trình bày khái niệm giới hạn hàm số và đạo hàm.},
+  summary={Nắm vững giới hạn, liên tục và quy tắc tính đạo hàm.}]{Giới hạn và Đạo hàm}
+
+\BookSection[intro={Khảo sát xu hướng của $f(x)$ khi $x$ tiến dần về $a$.}]{Giới hạn hàm số}
+
+\begin{BookObjectives}
+  \BookItem{Phát biểu được định nghĩa giới hạn hữu hạn của hàm số.}
+  \BookItem{Vận dụng quy tắc tính giới hạn vào dạng vô định cơ bản.}
+\end{BookObjectives}
+
+\begin{BookConcept}[title={Định nghĩa giới hạn}, kind=definition]
+  Ta viết $\lim_{x \to a} f(x) = L$ nếu $f(x)$ tiến gần tùy ý tới $L$ khi $x$ đủ gần $a$ ($x \neq a$).
+\end{BookConcept}
+
+\BookNote[title={Lưu ý}]{Luôn kiểm tra giới hạn trái và giới hạn phải đối với hàm ghép.}
+
+\begin{BookExample}[title={Khử dạng vô định $\frac{0}{0}$}]
+  Tính $I = \lim_{x \to 2} \frac{x^2 - 4}{x - 2}$.
+  \begin{BookSolution}
+    Phân tích tử thức: $\frac{(x-2)(x+2)}{x-2} = x + 2$ với $x \neq 2$, suy ra $I = 4$.
+  \end{BookSolution}
+\end{BookExample}
+
+\begin{BookExercise}[lead={Tính các giới hạn sau đây.}]
+  \BookQuestion{Tính $\lim_{x \to 3} (2x^2 - 5)$.}
+  \BookQuestion{Tính $\lim_{x \to -2} \frac{x^2 + 5x + 6}{x + 2}$.}
+\end{BookExercise}
+
+\begin{BookSummary}[title={Tổng kết Chương 1}]
+  Giới hạn là nền tảng trực tiếp để định nghĩa đạo hàm và khảo sát tính liên tục.
+\end{BookSummary}
+
+\BookChapter[number=2, short={Tích phân và Ứng dụng},
+  intro={Định lý cơ bản của Giải tích nối bài toán tiếp tuyến với diện tích.},
+  summary={Vận dụng nguyên hàm và công thức Newton--Leibniz.}]{Tích phân và Ứng dụng}
+
+\BookSection[intro={Tính tích phân xác định trên đoạn $[a,b]$.}]{Nguyên hàm và Tích phân}
+
+\begin{BookConcept}[title={Định lý cơ bản của Giải tích}, kind=theorem]
+  Nếu $f$ liên tục trên $[a, b]$ và $F' = f$ thì $\int_a^b f(x)\,dx = F(b) - F(a)$.
+\end{BookConcept}
+
+\begin{BookExample}[title={Tính tích phân đa thức}]
+  Tính $J = \int_0^1 (3x^2 + 2x)\,dx$.
+  \begin{BookSolution}
+    Ta có $J = \bigl[x^3 + x^2\bigr]_0^1 = 2$.
+  \end{BookSolution}
+\end{BookExample}
+
+\begin{BookExercise}[lead={Tính các tích phân xác định sau.}]
+  \BookQuestion{Tính $\int_0^2 (x^2 + 1)\,dx$.}
+  \BookQuestion{Tính $\int_0^{\pi/2} \cos x\,dx$.}
+\end{BookExercise}
+
+\BookPrintSolutions
+\end{document}

@@ -1,0 +1,18 @@
+%% batch 2 guard: continuation text of one exercise keeps the text indent
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\begin{exerciseset}
+\exercise Compute the value.
+\[ x=1 \]
+AFTERDISPLAY text of the same exercise.
+\exercise Two parts.
+\begin{exparts}\expart{(a)}{one}\expart{(b)}{two}\end{exparts}
+
+AFTERPARTS text of the same exercise.
+\exercise Items.
+\exroman{i}{first}
+
+AFTERROMAN text of the same exercise.
+\end{exerciseset}
+\end{document}

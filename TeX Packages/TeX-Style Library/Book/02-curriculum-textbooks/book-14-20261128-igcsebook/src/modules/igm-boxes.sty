@@ -1,0 +1,331 @@
+%% igm-boxes.sty -- "Worked example(s)" and "Student assessment" (CMP-23, CMP-24, RHY-07,
+%% RHY-08, STR-08..11, SHP-03, SHP-04, SHD-04, HR-15, GR-16, ADR-16, ADR-20, ADR-21).
+%% No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-boxes}{2026-11-28}{0.5-m4b}{Boxes}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-fonts}
+\RequirePackage{igm-draw}
+\RequirePackage{igm-coverage}
+\RequirePackage{igm-exercise}
+\RequirePackage{igm-tables}
+\RequirePackage{igm-icons}
+\RequirePackage{graphicx}
+
+\msg_new:nnn { igm-boxes } { nested }
+  { 'assessment'~cannot~be~put~inside~another~'assessment'~or~a~'workedexample'. }
+
+\bool_new:N \l__igm_in_box_bool
+\bool_new:N \l__igm_in_we_bool
+\bool_new:N \l__igm_below_opener_bool
+
+%% ================================================================ CMP-23 worked examples
+%% Two bars and ordinary text between them: the text breaks across pages by itself, the top
+%% bar and its title appear once, the end bar once. A break falls only before an \example.
+\keys_define:nn { igm / worked }
+  { plural .bool_set:N = \l__igm_plural_bool , plural .default:n = true }
+\bool_new:N \l__igm_we_pending_bool    %% nothing set under the top bar yet
+\bool_new:N \g__igm_we_example_bool    %% inside a sub-example: keep it on one page
+\newcounter { igmwexample }
+\renewcommand \theigmwexample { \alph { igmwexample } }
+\box_new:N \l__igm_bar_box
+\box_new:N \l__igm_barword_box
+
+%% a bar box: top edge on top, nothing below; #1 height, #2 picture content (y downwards,
+%% measured from the top edge)
+\cs_new_protected:Npn \__igm_bar_box:nn #1#2
+  {
+    \hbox_set:Nn \l__igm_bar_box
+      { \begin { tikzpicture } [ overlay ] \pgftransformyshift { \dim_eval:n {#1} } #2 \end { tikzpicture } }
+    \box_set_ht:Nn \l__igm_bar_box {#1}
+    \box_set_dp:Nn \l__igm_bar_box { \c_zero_dim }
+    \box_set_wd:Nn \l__igm_bar_box { \c_zero_dim }
+  }
+%% a box as the first thing below a chapter opener: its top edge is where the margin rule of
+%% an opener starts, less the rule's inset (ES: no such page was measured)
+\cs_new_protected:Npn \__igm_box_below_opener:
+  {
+    \bool_gset_false:N \g__igm_after_opener_bool
+    \nointerlineskip
+    \skip_vertical:n { \IgmDim { rule/opener-top } - \IgmDim { rule/ink-inset } - \IgmDim { base/first-10 } }
+  }
+%% put it in the vertical list as one block for the margin rule
+\cs_new_protected:Npn \__igm_bar_place:
+  {
+    \nointerlineskip
+    \hbox { \__igm_blockbox:nn { 3 } { \box_use_drop:N \l__igm_bar_box } }
+    \dim_zero:N \prevdepth
+  }
+\cs_new_protected:Npn \__igm_we_head:
+  {
+    \hbox_set:Nn \l__igm_barword_box
+      { \IgmStyle { we-title }
+        \bool_if:NTF \l__igm_plural_bool { \c_igm_string_we_many_tl } { \c_igm_string_we_one_tl } }
+    \__igm_bar_box:nn { \IgmDim { str/webar-w } }
+      {
+        \pgfsetfillcolor { igmWeBlue }
+        \IgmShapePath { x0 = { \IgmDim { str/webar-x0 } } , y0 = { \c_zero_dim } ,
+                        x1 = { \IgmDim { str/webar-x1 } } , y1 = { \IgmDim { str/webar-w } } }
+        \pgfusepath { fill }
+        \__igm_disc_shadow:nnn { \IgmDim { we/icon-x } }
+          { \IgmDim { str/webar-w } / 2 + \IgmDim { we/icon-drop } } { arrow }
+        \__igm_disc:nnnn { \IgmDim { we/icon-x } }
+          { \IgmDim { str/webar-w } / 2 + \IgmDim { we/icon-drop } } { \IgmDim { shp/icon-arrow } } { igmWeIcon }
+        \__igm_arrow:nn { \IgmDim { we/icon-x } } { \IgmDim { str/webar-w } / 2 + \IgmDim { we/icon-drop } }
+        \pgftext [ at = { \pgfpoint { \IgmDim { we/title-x } }
+                      { \dim_eval:n { \c_zero_dim - \IgmDim { str/webar-w } / 2 - \IgmDim { we/title-drop } } } } ,
+                  base , left ] { \box_use:N \l__igm_barword_box }
+      }
+  }
+
+\NewDocumentEnvironment { workedexample } { O{} }
+  {
+    \par
+    \bool_set_false:N \l__igm_plural_bool
+    \keys_set:nn { igm / worked } {#1}
+    \setcounter { igmwexample } { 0 }
+    \__igm_we_head:
+    \use:c { addpenalty } { - \use:c { @medpenalty } }
+    %% 18 from the baseline above to the top edge of the bar
+    \bool_if:NTF \g__igm_after_opener_bool { \__igm_box_below_opener: }
+      {
+        \dim_compare:nNnT { \prevdepth } > { - \c_max_dim / 32 }
+          { \skip_vertical:n { \IgmDim { we/before } - \prevdepth - \lastskip } }
+      }
+    \__igm_bar_place:
+    \nobreak
+    \bool_set_true:N \l__igm_in_box_bool
+    \bool_set_true:N \l__igm_in_we_bool
+    \bool_set_false:N \l__igm_in_questions_bool
+    \bool_gset_false:N \g__igm_we_example_bool
+    \bool_set_true:N \l__igm_we_pending_bool
+    \IgmFont { we-body }
+    \dim_set:Nn \baselineskip { \IgmDim { we/lead } }
+    \skip_zero:N \parskip
+    \dim_zero:N \parindent
+    \skip_set:Nn \leftskip { \IgmDim { we/letter-x } }
+    \int_set:Nn \interlinepenalty { 10000 }
+    \AddToHookNext { para/before } { \__igm_we_first:n { \IgmDim { we/first-text } } }
+    %% a table inside a sub-example stays with the text around it
+    \AddToHook { env/dottedtable/before } { \par \nobreak }
+    \AddToHook { env/dottedtable/after } { \nobreak }
+  }
+  {
+    \par
+    %% the end bar: its centre 8.3 below the last baseline (or below a closing table)
+    \skip_if_eq:nnF { \tex_lastskip:D } { \c_zero_skip } { \skip_vertical:n { - \tex_lastskip:D } }
+    \__igm_bar_box:nn { \IgmDim { str/weend-w } }
+      {
+        \pgfsetfillcolor { igmWeBlue }
+        \IgmShapePath { x0 = { \IgmDim { str/weend-x0 } } , y0 = { \c_zero_dim } ,
+                        x1 = { \IgmDim { str/weend-x1 } } , y1 = { \IgmDim { str/weend-w } } }
+        \pgfusepath { fill }
+      }
+    \nobreak
+    \skip_vertical:n { \IgmDim { we/last-to-bar } - \IgmDim { str/weend-w } / 2 - \prevdepth }
+    \__igm_bar_place:
+  }
+\AddToHook { env/workedexample/after }
+  { \par \skip_vertical:n { \IgmDim { we/after } - \IgmDim { str/weend-w } / 2
+                            - \IgmDim { body/lead } - \IgmDim { body/parskip } } }
+%% distance from the bar centre to the first baseline depends on what opens the box (CF-22)
+\cs_new_protected:Npn \__igm_we_first:n #1
+  {
+    \bool_if:NT \l__igm_we_pending_bool
+      {
+        \bool_set_false:N \l__igm_we_pending_bool
+        \nobreak
+        \skip_vertical:n { #1 - \IgmDim { str/webar-w } / 2 - \IgmDim { we/lead } }
+      }
+  }
+%% \example: a lettered sub-example; its question hangs 12 after the letter
+\NewDocumentCommand \example { }
+  {
+    \par
+    \bool_if:NTF \l__igm_we_pending_bool
+      { \__igm_we_first:n { \IgmDim { we/first-sub } } }
+      {
+        \use:c { addpenalty } { - \use:c { @highpenalty } }
+        \skip_vertical:n { \IgmDim { we/between } - \IgmDim { we/lead } }
+      }
+    \stepcounter { igmwexample }
+    \skip_set:Nn \leftskip { \IgmDim { we/text-x } }
+    \noindent
+    \hbox_overlap_left:n
+      { \hbox_to_wd:nn { \IgmDim { we/text-x } - \IgmDim { we/letter-x } }
+          { \group_begin: \IgmStyle { we-letter } \theigmwexample \group_end: \tex_hss:D } }
+    \ignorespaces
+  }
+%% inside a worked example nothing may be split from the paragraph before it. The penalty
+%% has to FOLLOW each paragraph: placed before the next one it would come after \parskip,
+%% which is already a place to break. \example offers its own break point.
+\AddToHook { para/after }
+  { \bool_if:NT \l__igm_in_we_bool { \tex_par:D \nobreak } }
+
+%% ================================================================ CMP-24 student assessment
+\newcounter { igmassessment } [ chapter ]
+\tl_new:N \l__igm_sa_number_tl
+\keys_define:nn { igm / assessment } { number .tl_set:N = \l__igm_sa_number_tl }
+\dim_new:N \l__igm_sa_w_dim
+\dim_new:N \l__igm_sa_h_dim
+\box_new:N \l__igm_sa_title_box
+\box_new:N \l__igm_sa_quest_box
+
+%% #1 x0, #2 y0, #3 x1, #4 y1, #5 chamfer (0 = square corner)
+\cs_new_protected:Npn \__igm_sa_outline:nnnnn #1#2#3#4#5
+  { \IgmShapePath { x0 = {#1} , y0 = {#2} , x1 = {#3} , y1 = {#4} , corner = br , cx = {#5} , cy = {#5} } }
+%% the frame of one piece as a ring (even-odd): #1 top edge closed?  #2 bottom edge closed?
+%% The chamfer is 12 on the centre line of the 3 bp stroke.
+\cs_new_protected:Npn \__igm_sa_ring:nn #1#2
+  {
+    \__igm_sa_outline:nnnnn { \c_zero_dim } { \c_zero_dim } { \l__igm_sa_w_dim } { \l__igm_sa_h_dim }
+      { \bool_if:nTF {#2}
+          { \IgmDim { shp/chamfer-box } + \IgmDim { str/saframe-w } * 29 / 100 } { \c_zero_dim } }
+    \__igm_sa_outline:nnnnn
+      { \IgmDim { str/saframe-w } }
+      { \bool_if:nTF {#1} { \IgmDim { str/saframe-w } } { \c_zero_dim } }
+      { \l__igm_sa_w_dim - \IgmDim { str/saframe-w } }
+      { \l__igm_sa_h_dim - \bool_if:nTF {#2} { \IgmDim { str/saframe-w } } { \c_zero_dim } }
+      { \bool_if:nTF {#2}
+          { \IgmDim { shp/chamfer-box } - \IgmDim { str/saframe-w } * 29 / 100 } { \c_zero_dim } }
+  }
+\cs_new_protected:Npn \__igm_sa_frame:nn #1#2
+  {
+    \IgmGradientFill { \c_zero_dim } { \l__igm_sa_w_dim } { \c_zero_dim } { \l__igm_sa_h_dim }
+      { \__igm_sa_ring:nn {#1} {#2} }
+  }
+%% title bar, icon and title: on the first piece only
+\cs_new_protected:Npn \__igm_sa_title:
+  {
+    \IgmGradientFill { \c_zero_dim } { \l__igm_sa_w_dim } { \c_zero_dim } { \IgmDim { str/sabar-y1 } }
+      {
+        \IgmShapePath
+          { x0 = { \IgmDim { str/saframe-w } } , y0 = { \IgmDim { str/sabar-y0 } - \IgmDim { sa/top } } ,
+            x1 = { \IgmDim { sa/bar-x1 } - \IgmDim { sa/x0 } } ,
+            y1 = { \IgmDim { str/sabar-y1 } - \IgmDim { sa/top } } }
+      }
+    \__igm_disc_shadow:nnn { \IgmDim { sa/icon-x } - \IgmDim { sa/x0 } } { \IgmDim { sa/icon-y } - \IgmDim { sa/top } }
+      { quest }
+    \__igm_disc:nnnn { \IgmDim { sa/icon-x } - \IgmDim { sa/x0 } } { \IgmDim { sa/icon-y } - \IgmDim { sa/top } }
+      { \IgmDim { shp/icon-quest } } { igmExPurple }
+    \pgftext [ at = { \pgfpoint { \dim_eval:n { \IgmDim { sa/icon-x } - \IgmDim { sa/x0 } } }
+                                { \dim_eval:n { \IgmDim { sa/top } - \IgmDim { sa/icon-y } } } } ]
+      { \box_use:N \l__igm_sa_quest_box }
+    \pgftext [ at = { \pgfpoint { \dim_eval:n { \IgmDim { sa/title-x } - \IgmDim { sa/x0 } } }
+                                { \dim_eval:n { \IgmDim { sa/top } - \IgmDim { sa/title-base } } } } ,
+              base , left ] { \box_use:N \l__igm_sa_title_box }
+  }
+%% called inside the underlay of each piece, with the frame corners known to pgf
+\cs_new_protected:Npn \IgmAssessmentPiece #1#2#3   %% top closed, bottom closed, has title
+  {
+    \pgfpointdiff { \pgfpointanchor { frame } { south~west } } { \pgfpointanchor { frame } { north~east } }
+    \dim_set:Nn \l__igm_sa_w_dim { \use:c { pgf@x } }
+    \dim_set:Nn \l__igm_sa_h_dim { \use:c { pgf@y } }
+    \pgfscope
+      \pgftransformshift { \pgfpointanchor { frame } { north~west } }
+      \__igm_sa_frame:nn { \int_compare_p:n { #1 = 1 } } { \int_compare_p:n { #2 = 1 } }
+      \int_compare:nNnT {#3} = { 1 } { \__igm_sa_title: }
+    \endpgfscope
+  }
+\cs_new_protected:Npn \__igm_sa_boxes:
+  {
+    %% the title takes the coverage of the first question below it (M2-B)
+    \hbox_set:Nn \l__igm_sa_title_box
+      { \setattribute \igmcoverageattr { 3 } \IgmStyle { sa-title }
+        \c_igm_string_sa_tl \c_space_tl \theigmassessment }
+    \hbox_set:Nn \l__igm_sa_quest_box
+      { \unsetattribute \igmcoverageattr \IgmStyle { sa-title } \c_igm_string_quest_tl }
+    %% fit the question mark to its measured box
+    \hbox_set:Nn \l__igm_sa_quest_box
+      { \resizebox { \IgmDim { sa/quest-w } } { \IgmDim { sa/quest-h } } { \box_use:N \l__igm_sa_quest_box } }
+  }
+%% the space inside the box above the first line: 22 below the title baseline (RHY-08)
+\cs_new_protected:Npn \__igm_sa_open:
+  {
+    \IgmFont { ex-body }
+    \dim_set:Nn \baselineskip { \IgmDim { sa/lead } }
+    \skip_zero:N \parskip
+    \dim_zero:N \parindent
+    \skip_vertical:n { \IgmDim { sa/title-base } - \IgmDim { sa/top } + \IgmDim { sa/title-to-first }
+                       - \IgmDim { sa/lead } }
+    \dim_zero:N \prevdepth
+    \IgmQuestionContext { \IgmDim { sa/num-x } - \IgmDim { sa/content-x0 } } { \c_zero_dim }
+      { \c_zero_dim } { \IgmDim { parts/sa-width } } { igmSaRed }
+    \skip_set:Nn \leftskip { \IgmDim { sa/num-x } - \IgmDim { sa/content-x0 } }
+    \skip_set:Nn \rightskip { \c_zero_dim plus 1fil }
+    \setcounter { igmquestion } { 0 }
+  }
+%% the bottom edge of a whole box lies 8.74 below its last baseline
+\cs_new_protected:Npn \__igm_sa_close:
+  { \par \tex_kern:D \dim_eval:n { \IgmDim { sa/last-to-bottom } - \prevdepth } \scan_stop: }
+%% space around the box, measured from the baseline above
+\cs_new_protected:Npn \__igm_sa_before:
+  {
+    \par
+    \bool_if:NTF \l__igm_below_opener_bool { \__igm_box_below_opener: }
+      {
+        \dim_compare:nNnT { \prevdepth } > { - \c_max_dim / 32 }
+          { \skip_vertical:n { \IgmDim { sa/before } - \prevdepth - \lastskip } }
+      }
+    %% the box's own line must follow what is above without any line spacing of TeX's
+    \skip_zero:N \parskip \skip_zero:N \lineskip \nointerlineskip \noindent
+  }
+\cs_new_protected:Npn \__igm_sa_after:
+  { \par \skip_vertical:n { \IgmDim { sa/after } - \IgmDim { body/lead } - \IgmDim { body/parskip } }
+    \dim_zero:N \prevdepth }
+
+%% tcolorbox takes 'left skip' out of 'width', so 'width' runs from the column origin to L+420
+\tl_const:Nx \c__igm_sa_width_tl  { \dim_eval:n { \IgmDim { sa/x1 } } }
+\tl_const:Nx \c__igm_sa_left_tl   { \dim_eval:n { \IgmDim { sa/content-x0 } - \IgmDim { sa/x0 } } }
+\tl_const:Nx \c__igm_sa_right_tl  { \dim_eval:n { \IgmDim { sa/x1 } - \IgmDim { sa/content-x1 } } }
+\tl_const:Nx \c__igm_sa_indent_tl { \dim_eval:n { \IgmDim { sa/x0 } } }
+\tl_const:Nx \c__igm_sa_cont_tl   { \dim_eval:n { \IgmDim { sa/cont-top } } }
+\tl_const:Nx \c__igm_sa_zero_tl   { \dim_use:N \c_zero_dim }
+
+%% tcolorbox keys are read with ordinary spaces and @ names
+\ExplSyntaxOff
+\def\igm@satcb#1#2#3#4#5#6{%
+  \tcbset{igm assessment/.style={igm block, enhanced, breakable,
+    frame code={}, interior style={fill=none, draw=none},
+    opacityframe=0, opacityback=0, opacityfill=0,
+    boxrule=#6, boxsep=#6, arc=#6, outer arc=#6,
+    toptitle=#6, bottomtitle=#6,
+    top=#6, bottom=#6, left=#2, right=#3, width=#1, left skip=#4, right skip=#6,
+    pad at break*=#6, toprule at break=#6, bottomrule at break=#6,
+    overlay={},
+    underlay unbroken={\IgmAssessmentPiece{1}{1}{1}},
+    underlay first={\IgmAssessmentPiece{1}{0}{1}},
+    underlay middle={\IgmAssessmentPiece{0}{0}{0}},
+    underlay last={\IgmAssessmentPiece{0}{1}{0}},
+    extras middle={top=#5}, extras last={top=#5},
+    before={\csname igm@sabefore\endcsname}, after={\csname igm@saafter\endcsname}}}}
+\ExplSyntaxOn
+\cs_new_eq:cN { igm@sabefore } \__igm_sa_before:
+\cs_new_eq:cN { igm@saafter } \__igm_sa_after:
+\cs_new_protected:Npn \__igm_sa_style:nnnnnn #1#2#3#4#5#6
+  { \use:c { igm@satcb } {#1} {#2} {#3} {#4} {#5} {#6} }
+\cs_generate_variant:Nn \__igm_sa_style:nnnnnn { VVVVVV }
+\__igm_sa_style:VVVVVV \c__igm_sa_width_tl \c__igm_sa_left_tl \c__igm_sa_right_tl \c__igm_sa_indent_tl
+  \c__igm_sa_cont_tl \c__igm_sa_zero_tl
+
+%% \begin{assessment}[number=3] \question ... \end{assessment}
+\NewDocumentEnvironment { assessment } { O{} }
+  {
+    \bool_if:NT \l__igm_in_box_bool { \msg_error:nn { igm-boxes } { nested } }
+    \tl_clear:N \l__igm_sa_number_tl
+    \keys_set:nn { igm / assessment } {#1}
+    \tl_if_empty:NTF \l__igm_sa_number_tl
+      { \refstepcounter { igmassessment } }
+      { \setcounter { igmassessment } { \l__igm_sa_number_tl - 1 } \refstepcounter { igmassessment } }
+    \__igm_sa_boxes:
+    \par
+    \bool_set_eq:NN \l__igm_below_opener_bool \g__igm_after_opener_bool
+    \bool_gset_false:N \g__igm_after_opener_bool
+    \skip_zero:N \leftskip
+    \begin { tcolorbox } [ igm~assessment ]
+    \bool_set_true:N \l__igm_in_box_bool
+    \__igm_sa_open:
+  }
+  {
+    \__igm_sa_close:
+    \end { tcolorbox }
+  }

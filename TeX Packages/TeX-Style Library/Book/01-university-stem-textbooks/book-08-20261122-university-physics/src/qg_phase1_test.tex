@@ -1,0 +1,32 @@
+% QG-1.1 / QG-1.2 verification document for Phase 1.
+% Build: pdflatex -interaction=nonstopmode qg_phase1_test.tex  (run twice)
+\documentclass[10pt]{book}
+\usepackage[allowpdftex]{pearson_physics_tokens}
+
+\begin{document}
+\PTSetSize{\PTBase}{13.5pt}
+
+% Test-only: a visible block that marks the exact column extent.
+\newcommand{\Probe}[1]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0pt}\fcolorbox{PTVermilion}{white}{\parbox[c][2.2cm][c]{\linewidth}{\centering\PTFontSans\bfseries #1}}}}
+
+\typeout{== QG-1.2 numeric check ==}
+\typeout{textwidth = \the\textwidth}
+\typeout{main = \the\PGMainW, gutter = \the\PGGutterW, margin = \the\PGMarginW}
+\typeout{sum main+gutter+margin = \the\dimexpr\PGMainW+\PGGutterW+\PGMarginW\relax}
+
+\pagestyle{fancy}
+\chapter{Grid Probe}
+
+% Page 1 (odd/recto) — expect MAIN left, MARGIN right, folio top-right
+\PGRow{\Probe{MAINCOL}}{\Probe{MARGCOL}}
+\newpage
+% Page 2 (even/verso) — expect MARGIN left, MAIN right, folio top-left
+\PGRow{\Probe{MAINCOL}}{\Probe{MARGCOL}}
+\newpage
+% Page 3 (odd) — full-width span
+\begin{PGFullWidth}\Probe{FULLWIDTH}\end{PGFullWidth}
+\newpage
+% Page 4 (even) — 3-column grid
+\PGThreeCol{\Probe{C1}}{\Probe{C2}}{\Probe{C3}}
+
+\end{document}

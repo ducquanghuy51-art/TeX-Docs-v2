@@ -1,0 +1,51 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo]{vnolympiad}
+\input{assert.tex}
+\makeatletter
+\newcommand{\assertpt}[4]{%
+  \pgfpointanchor{#1}{center}\pgfgetlastxy{\ol@ax}{\ol@ay}%
+  \pgfmathparse{abs(\ol@ax/1cm-(#2))<#4 && abs(\ol@ay/1cm-(#3))<#4 ? 1 : 0}%
+  \ifnum\pgfmathresult=1\else
+    \pgfmathparse{\ol@ax/1cm}\edef\ol@vx{\pgfmathresult}\pgfmathparse{\ol@ay/1cm}\edef\ol@vy{\pgfmathresult}%
+    \errmessage{ASSERT-FAIL: #1 = (\ol@vx,\ol@vy), mong doi (#2,#3)}%
+  \fi}
+\newcommand{\assertgv}[4]{%
+  \pgfmathparse{abs(\GeoVal{#1.x}-(#2))<#4 && abs(\GeoVal{#1.y}-(#3))<#4 ? 1 : 0}%
+  \ifnum\pgfmathresult=1\else
+    \errmessage{ASSERT-FAIL: #1 = (\GeoVal{#1.x},\GeoVal{#1.y}), mong doi (#2,#3)}%
+  \fi}
+\makeatother
+\begin{document}
+\olympsection{Lệnh mới của backend fastgeo}
+\begin{tikzpicture}[olympscale=1cm]
+  \coordinate (A) at (1.5,4.6);\coordinate (B) at (0,0);\coordinate (C) at (6,0);
+  \coordinate (P) at (2,1);\coordinate (Q) at (2,3);
+  \olympmidpoint{M}{B}{C}\assertpt{M}{3}{0}{0.002}
+  \olympcentroid{G}{A}{B}{C}\assertpt{G}{2.5}{1.53333}{0.002}
+  \olympincenter{I}{A}{B}{C}\assertpt{I}{2.2017}{1.5978}{0.002}
+  \olympexcenter{JA}{A}{B}{C}\assertpt{JA}{3.7983}{-5.2338}{0.002}
+  \olympreflect{Pr}{P}{B}{C}\assertpt{Pr}{2}{-1}{0.002}
+  \olymppointreflect{Pc}{P}{M}\assertpt{Pc}{4}{-1}{0.002}
+  \olympinvert{Pi}{P}{B}{C}\assertpt{Pi}{14.4}{7.2}{0.002}
+  \olympintersect{X1}{A}{B}{P}{Q}\assertpt{X1}{2}{6.13333}{0.002}
+  \olympintersectlc[1]{X2}{B}{C}{M}{A}
+  \olympintersectlc[2]{X3}{B}{C}{M}{A}
+  \olympintersectcc[1]{X4}{M}{A}{A}{B}
+  \olympbisector[Db]{Lb}{A}{B}{C}
+  \olympperp{Lp}{P}{B}{C}
+  \olympparallel{Lq}{P}{B}{C}
+  \olympradicalaxis{Ra}{M}{A}{A}{B}
+  \coordinate (S) at (4.5,2.5);\olympsimson{Sm}{S}{A}{B}{C}
+  \draw[olympline] (A)--(B)--(C)--cycle;
+  \olympstraight{Lp}\olympsegment[0.5]{A}{B}\olympextline{B}{C}
+  \olympequal{A}{B}{A}{C}
+  \olymplabelauto{A,B,C,M,G,I}
+\end{tikzpicture}
+% giao điểm / phân giác: kiểm tra theo toạ độ fastgeo
+\GeoLine{id=tLBC,through={B,C}}
+\GeoLine{id=tLAB,through={A,B}}
+\GeoPoint{id=tXp,type=intersection,of={Lp,tLBC}}\assertgv{tXp}{2}{0}{0.002}
+\GeoPoint{id=tXq,type=intersection,of={Lq,tLAB}}\assertgv{tXq}{0.32609}{1}{0.002}
+\GeoPoint{id=tXr,type=intersection,of={Ra,tLBC}}\assertgv{tXr}{-4.8033}{0}{0.002}
+\assertgv{Db}{2.5751}{0}{0.002}
+\end{document}

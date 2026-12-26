@@ -1,0 +1,10 @@
+% test-m7-links.tex -- option `links': hyperref nap cuoi, khong bookmark.
+\documentclass[links]{igcsemath}
+\begin{document}
+\igcSetPageContext[chapter=1]{body}\setcounter{chapter}{1}\setcounter{page}{2}
+\igcRunningHead[1]{Test}\igcFooterLabel{Unit 1: Number}
+\setcounter{section}{0}
+\section{Linked section}\label{sec:a}
+See section \ref{sec:a} on page \pageref{sec:a}.
+\begin{exercise}\item A question.\end{exercise}
+\end{document}

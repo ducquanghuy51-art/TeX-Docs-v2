@@ -1,0 +1,26 @@
+% BUG-25: every numbered block must be referable; manual numbers keep working, empty ones count per chapter.
+\documentclass{article}
+\usepackage{pearson_physics_pages}
+\usepackage{hyperref}\usepackage{cleveref}
+\begin{document}
+\ChapterOpenerKit{1}{none}{Intro.}{Q}{\item goal}\clearpage
+\WorkedExample{1.1}{Manual}{p}{a}{b}{c}\label{ex:man}
+\WorkedExample{}{Automatic}{p}{a}{b}{c}\label{ex:auto}
+\StrategyBox{}{Auto topic}{a}{b}{c}{d}\label{st:auto}
+\begin{AcademicZebraTable}[Using Figures]{A}{B}\ZebraRow{a}{b}\end{AcademicZebraTable}\label{tab:one}
+\FigNumber{}\label{fig:auto}
+\TestYourUnderstanding{1.5}{Question?}\label{tyu:man}
+\begin{ProblemsGrid}\ProblemItem{1.31}{x}\label{pr:man}\ProblemItem{}{y}\label{pr:auto}\end{ProblemsGrid}
+\clearpage\ChapterOpenerKit{2}{none}{Intro.}{Q}{\item goal}\clearpage
+\WorkedExample{}{Chapter two}{p}{a}{b}{c}\label{ex:two}
+R[exman=\ref{ex:man}]
+R[exauto=\ref{ex:auto}]
+R[st=\ref{st:auto}]
+R[tab=\ref{tab:one}]
+R[fig=\ref{fig:auto}]
+R[tyu=\ref{tyu:man}]
+R[prman=\ref{pr:man}]
+R[prauto=\ref{pr:auto}]
+R[extwo=\ref{ex:two}]
+R[cref=\cref{ex:auto}]
+\end{document}

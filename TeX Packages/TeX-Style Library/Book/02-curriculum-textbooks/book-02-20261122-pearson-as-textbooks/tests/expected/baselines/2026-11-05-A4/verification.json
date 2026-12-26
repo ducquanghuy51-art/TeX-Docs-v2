@@ -1,0 +1,28 @@
+{
+  "original_capture_verified": true,
+  "project_inputs_match_A1": {
+    "pearson-cp1.sty": true,
+    "pearson-cp1.cls": true,
+    "sample.tex": true,
+    "sample.pdf": true,
+    "modules/cp-badges.sty": true,
+    "modules/cp-boxes.sty": true,
+    "modules/cp-chapter.sty": true,
+    "modules/cp-core.sty": true,
+    "modules/cp-example.sty": true,
+    "modules/cp-exercise.sty": true,
+    "modules/cp-pagestyle.sty": true,
+    "modules/cp-review.sty": true
+  },
+  "copied_pdfs_match_A3": {
+    "components": true,
+    "pagination": true
+  },
+  "counts": {
+    "color_page_images": 29,
+    "gray_page_images": 29,
+    "contact_sheets": 8,
+    "spread_images": 16
+  },
+  "package_design_modified": false
+}

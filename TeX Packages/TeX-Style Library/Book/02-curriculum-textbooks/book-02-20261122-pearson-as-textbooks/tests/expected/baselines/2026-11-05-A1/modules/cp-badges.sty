@@ -1,0 +1,90 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modules/cp-badges}[2026/11/05 Pearson CP1 Badges]
+
+\RequirePackage{modules/cp-core}
+
+% ---------------------------------------------------------------------------
+% Badge primitives (section 3.0). Each command returns one inline box whose
+% baseline matches the surrounding text.
+% ---------------------------------------------------------------------------
+
+% Rounded pill with white bold sans text (callouts, objectives, challenge).
+\NewDocumentCommand{\cpPill}{O{cpOrange} m}{%
+  \tikz[baseline=(pill.base)]
+    \node[
+      fill=#1,
+      text=white,
+      rounded corners=\cpPillRad,
+      minimum height=\cpPillH,
+      inner xsep=3.5mm,
+      inner ysep=0pt,
+      font=\bfseries\sffamily\small
+    ] (pill) {#2};%
+}
+
+% Square-corner badge (Example, Exercise, Review exercise).
+% A TikZ rectangle node is square-cornered by default.
+\NewDocumentCommand{\cpRectBadge}{O{cpBlue} m}{%
+  \tikz[baseline=(rect.base)]
+    \node[
+      fill=#1,
+      text=white,
+      minimum height=\cpRectBadgeH,
+      inner xsep=3.5mm,
+      inner ysep=0pt,
+      font=\bfseries\sffamily
+    ] (rect) {#2};%
+}
+
+% Blue page-number tab.
+\NewDocumentCommand{\cpTab}{m}{%
+  \tikz[baseline=(tab.base)]
+    \node[
+      fill=cpBlue,
+      text=white,
+      minimum width=\cpTabW,
+      minimum height=\cpTabH,
+      inner sep=0pt,
+      font=\bfseries\sffamily\small
+    ] (tab) {#1};%
+}
+
+% Solid connector dot.
+\NewDocumentCommand{\cpDot}{}{%
+  \tikz[baseline=-0.5ex]\fill[cpOrange] (0,0) circle[radius=\cpDotR];%
+}
+
+% Outlined left-margin badge for P, E and E/P questions.
+\NewDocumentCommand{\cpMarginBadge}{O{cpReviewOrange} m}{%
+  \tikz[baseline=(mb.base)]
+    \node[
+      draw=#1,
+      line width=0.8pt,
+      fill=cpCream,
+      text=#1,
+      rounded corners=2mm,
+      minimum height=4.8mm,
+      minimum width=6.5mm,
+      inner xsep=1.5pt,
+      inner ysep=0pt,
+      font=\bfseries\sffamily\footnotesize
+    ] (mb) {#2};%
+}
+
+% ---------------------------------------------------------------------------
+% Pill overlapping the top edge of a tcolorbox (sections 3.0 and 4.5).
+% #1 = pill colour, #2 = pill text. The pill is centred on the top edge, so
+% half of it protrudes; before skip reserves that half above the box.
+% Drawn only on the first fragment of a broken box.
+% ---------------------------------------------------------------------------
+\tcbset{
+  cp/pill-overlay/.style n args={2}{%
+    before skip=\dimexpr\cpBoxSep+0.5\cpPillH\relax,
+    overlay unbroken and first={%
+      \node[anchor=west, xshift=3.5mm, yshift=0pt, inner sep=0pt]
+        at (frame.north west) {\cpPill[#1]{#2}};%
+    }%
+  }%
+}
+
+\endinput

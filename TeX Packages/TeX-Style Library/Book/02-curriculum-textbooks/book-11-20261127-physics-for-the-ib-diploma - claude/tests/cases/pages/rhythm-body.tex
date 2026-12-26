@@ -1,0 +1,14 @@
+% \ibAtBaseline{y}{truoc}{noi dung}: baseline DONG DAU cua noi dung tai y px.
+% Hop mo dau bang mot hbox rong lam moc, nen dong dau cach moc dung
+% \ibLead + {truoc}, voi {truoc} la khoang class tu cong truoc loai dong do.
+% Chi dung cho kiem thu; ngat trang KHONG duoc kiem o day.
+\newsavebox\ibTestBox
+\long\def\ibAtBaseline#1#2#3{%
+  \par
+  \setbox\ibTestBox=\vtop{\hsize=\textwidth \linewidth=\textwidth
+    \hbox{}\ibType{BODY}\ibRagged #3}%
+  \ht\ibTestBox=0pt \dp\ibTestBox=0pt
+  \nointerlineskip
+  \vbox to0pt{%
+    \kern\dimexpr\ibpx{#1}-\ibTopMargin-\topskip-\ibLead-#2\relax
+    \box\ibTestBox \vss}}

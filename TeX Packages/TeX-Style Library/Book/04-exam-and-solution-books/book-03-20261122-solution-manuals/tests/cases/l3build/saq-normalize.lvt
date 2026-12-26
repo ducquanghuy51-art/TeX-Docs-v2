@@ -1,0 +1,12 @@
+% Chuan hoa dap so tra loi ngan: bo khoang trang, toi da 4 ky tu
+\documentclass{article}
+\input{regression-test}
+\usepackage{vnsolmanual}
+\makeatletter
+\begin{document}
+\START
+\TEST{Tra loi ngan: chuan hoa}{%
+  \def\check#1{\sm@saqmk#1\relax\relax\relax\relax\@nil\TYPE{[#1] -> \sm@vnorm}}%
+  \check{1,33}\check{-2}\check{0,9}\check{3}\check{74,1}\check{1 , 5}\check{-0,25}%
+}
+\END

@@ -1,0 +1,122 @@
+% ibp-geometry.sty -- PAGE-01..07, doi luoi, draftgrid (Blueprint 1)
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-geometry}[2026-11-28 v0.1 IB Physics: page grids]
+\RequirePackage{ibp-core}
+\RequirePackage{ibp-colors}
+\RequirePackage{geometry}
+\RequirePackage{changepage}
+\RequirePackage{multicol}
+
+% ---- PAGE-01 / PAGE-02 ----
+\newlength\ibPaperW   \setlength\ibPaperW  {\ibbp{612}}     % CAL-A
+\newlength\ibPaperH   \setlength\ibPaperH  {\ibbp{792.56}}
+\newlength\ibInner    \setlength\ibInner   {\ibbp{51.5}}
+\newlength\ibOuter    \setlength\ibOuter   {\ibbp{64.4}}
+\newlength\ibBlockW   \setlength\ibBlockW  {\ibbp{495.8}}   % 100.6 + 395.2
+\newlength\ibTabW     \setlength\ibTabW    {\ibbp{90.1}}
+\newlength\ibTabGap   \setlength\ibTabGap  {\ibbp{11.3}}
+\newlength\ibTextOff  \setlength\ibTextOff {\ibbp{100.6}}  % hieu chuan GD1 (dac ta cu 101.4)
+\newlength\ibTextW    \setlength\ibTextW   {\ibbp{395.2}}  % hieu chuan GD1 (dac ta cu 394.5)
+\newlength\ibPageAxis \setlength\ibPageAxis{\ibbp{459.5}}   % ToC
+\newlength\ibTopMargin\setlength\ibTopMargin{\ibbp{67.3}}
+\newlength\ibTopSkip  \setlength\ibTopSkip {\ibbp{10.7}}
+\newlength\ibBodyH
+\ExplSyntaxOn
+\setlength \ibBodyH { \ibbp { \tl_use:N \g_ibp_bodyheight_tl } }  % R-04
+\ExplSyntaxOff
+
+\geometry{
+  paperwidth=\ibPaperW, paperheight=\ibPaperH,
+  textwidth=\ibTextW, textheight=\ibBodyH,
+  left=\dimexpr\ibInner+\ibTextOff\relax,
+  top=\ibTopMargin, twoside,
+  headheight=\ibbp{12}, headsep=\dimexpr\ibTopMargin-\ibpx{130}\relax, footskip=0pt,  % baseline header o y=130 px
+  marginparwidth=0pt, marginparsep=0pt}
+% CF-03: cot le KHONG lat guong, nen gan truc tiep hai le chan/le.
+\setlength\oddsidemargin {\dimexpr\ibInner+\ibTextOff-1in\relax}
+\setlength\evensidemargin{\dimexpr\ibOuter+\ibTextOff-1in\relax}
+\setlength\topskip{\ibTopSkip}
+
+\raggedbottom                    % PAGE-04
+\setlength\parskip{0pt}
+\newlength\ibParIndent \setlength\ibParIndent{\ibbp{14.2}}
+\setlength\parindent{\ibParIndent}
+% \raggedright dat \parindent=0, nen luon dung \ibRagged
+\newcommand\ibRagged{\raggedright\setlength\parindent{\ibParIndent}}
+
+% Khoang tu mep trai vung chu den L0; ibp-pagestyle dung de dat header.
+\newcommand\ibHeadShift{-\ibTextOff}
+
+% ---- PAGE-05: toan khoi 495.8bp ----
+% Do lech trai giong nhau o hai mat. KHONG dung adjustwidth: danh sach cua no
+% tu chen 2bp tren va 2bp duoi (phat hien o GD4). Danh sach nay moi khoang doc = 0.
+\newenvironment{ibFullBlock}
+  {\par
+   \list{}{\leftmargin=-\ibTextOff \rightmargin=0pt
+     \topsep=0pt \partopsep=0pt \parsep=\parskip \itemsep=0pt
+     \labelwidth=0pt \labelsep=0pt \itemindent=0pt
+     \listparindent=\ibParIndent}%
+   \item\relax\ignorespaces}
+  {\par\endlist}
+
+% ---- PAGE-06 / PAGE-07: nhieu cot toan khoi, do tuan tu (GR-24) ----
+% multicol khong an toan ben trong list, nen doi be rong tai ranh gioi trang.
+\newlength\ib@savedtextwidth
+\newlength\ib@savedodd \newlength\ib@savedeven
+\newcommand\ib@fullgrid{%
+  \clearpage
+  \setlength\ib@savedtextwidth{\textwidth}%
+  \setlength\ib@savedodd{\oddsidemargin}\setlength\ib@savedeven{\evensidemargin}%
+  \addtolength\oddsidemargin{-\ibTextOff}\addtolength\evensidemargin{-\ibTextOff}%
+  \global\textwidth\ibBlockW
+  \gdef\ibHeadShift{0pt}%
+  \global\oddsidemargin\oddsidemargin \global\evensidemargin\evensidemargin
+  \columnwidth\textwidth \hsize\textwidth \linewidth\textwidth}
+\newcommand\ib@restoregrid{%
+  \clearpage
+  \global\textwidth\ib@savedtextwidth
+  \gdef\ibHeadShift{-\ibTextOff}%
+  \global\oddsidemargin\ib@savedodd \global\evensidemargin\ib@savedeven
+  \columnwidth\textwidth \hsize\textwidth \linewidth\textwidth}
+
+% \begin{ibColumns}{3|2}
+\newcount\ib@cols
+\newenvironment{ibColumns}[1]
+  {\ib@cols=#1\relax
+   \ifnum\ib@cols=3 \columnsep=\ibbp{14.05}\else
+   \ifnum\ib@cols=2 \columnsep=\ibbp{13.7}\else
+     \PackageError{ibp-geometry}{ibColumns chi nhan 2 hoac 3}{}\fi\fi
+   \ib@fullgrid
+   \parindent=0pt
+   \begin{multicols*}{\ib@cols}\raggedcolumns\raggedright}
+  {\end{multicols*}\ib@restoregrid}
+
+% ---- draftgrid: ve PAGE-* tren moi trang de doi chieu ----
+% Toa do theo px anh goc, goc tren trai trang.
+% \unitlength = 1 px nen toa do la so pixel; canh tren cua net dat tai y.
+\newcommand*\ib@gline[5]{% #1 x px, #2 y px, #3 rong px, #4 cao px, #5 mau
+  \put(#1,-#2){\raisebox{-\height}{\color{#5}\rule{\ibpx{#3}}{\ibpx{#4}}}}}
+\newcommand*\ib@vline[2]{\ib@gline{#1}{0}{1}{2032}{#2}}
+\newcommand*\ib@hline[2]{\ib@gline{0}{#1}{1569}{1}{#2}}
+\newcommand\ib@drawgrid{%
+  \setlength\unitlength{\ibpx{1}}%
+  \begin{picture}(0,0)
+    \ifodd\value{page}%                 recto: L0=132
+      \ib@vline{132}{magenta}\ib@vline{363}{magenta!50}%
+      \ib@vline{389.9}{cyan}\ib@vline{1403}{cyan}%
+    \else%                              verso: L0=165.5
+      \ib@vline{165.5}{magenta}\ib@vline{396.5}{magenta!50}%
+      \ib@vline{423}{cyan}\ib@vline{1436}{cyan}%
+    \fi
+    \ib@hline{130}{orange}%             baseline header
+    \ib@hline{137.3}{orange!60}\ib@hline{142.5}{orange!60}%
+    \ib@hline{200}{green!70!black}%     baseline dau
+    \ib@gline{0}{\ib@bottompx}{1569}{1}{red}% day vung chu
+  \end{picture}}
+\ExplSyntaxOn
+\edef \ib@bottompx
+  { \fp_eval:n { round ( ( 67.3 + \tl_use:N \g_ibp_bodyheight_tl ) * 1569 / 612 , 1 ) } }
+\bool_if:NT \g_ibp_draftgrid_bool
+  { \AddToHook { shipout/background } { \ib@drawgrid } }
+\ExplSyntaxOff
+\endinput

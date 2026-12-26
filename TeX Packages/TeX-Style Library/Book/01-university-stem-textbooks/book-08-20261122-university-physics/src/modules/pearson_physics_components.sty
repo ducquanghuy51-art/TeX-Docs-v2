@@ -1,0 +1,772 @@
+% =============================================================================
+%  pearson_physics_components.sty
+%  Phase 2 — Atomic UI & pedagogical components (Steps 2.1 – 2.7)
+%  Requires pearson_physics_tokens.sty (Phase 1). Sizes, colours and column
+%  widths come from the tokens; nothing is hard-coded except the spec values
+%  listed in the plan.
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pearson_physics_components}[2026/11/27 v1.1 pedagogical components]
+
+% package options are handled by pearson_physics_tokens (see the list there)
+\DeclareOption*{%
+  \@ifpackageloaded{pearson_physics_tokens}%
+    {\PackageWarning{pearson_physics_components}{Option `\CurrentOption' ignored: pearson_physics_tokens is already loaded}}%
+    {\expandafter\PassOptionsToPackage\expandafter{\CurrentOption}{pearson_physics_tokens}}%
+}
+\ProcessOptions\relax
+
+\RequirePackage{pearson_physics_tokens}
+\RequirePackage[most]{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+\RequirePackage{lettrine}
+\RequirePackage{graphicx}
+\RequirePackage{array}
+\RequirePackage{colortbl}
+\RequirePackage{xparse}
+\RequirePackage{multicol}
+\RequirePackage{needspace}
+\RequirePackage{eso-pic}
+\RequirePackage{longtable}
+
+% Uppercase sans-serif label. Usage: \PCLabel[colour]{size}{text}
+\NewDocumentCommand{\PCLabel}{O{PTVermilionText} m m}{%
+  {\PTSetSize{#2}{\PTLeadBox}\PTFontSans\bfseries\color{#1}\PTTrack{\MakeUppercase{#3}}}%
+}
+
+% Vertical gap around inline callouts (QG-2.1: 11pt–13pt; set to 12pt)
+\newlength{\PCCalloutGap}
+\setlength{\PCCalloutGap}{13.5pt}
+
+% =============================================================================
+% 2.0  NUMBERING (plan-004 task 5.2)
+%      One counter per block type, restarted in every chapter. Printed as
+%      <chapter>.<n>; plain <n> when there is no chapter number.
+%      The chapter number comes from \PTSetChapter (\ChapterOpenerKit calls it
+%      for you); without it, from \thechapter in classes with chapters.
+%      A number argument left EMPTY is automatic. A number typed by hand is
+%      printed as typed, and if it ends in digits the counter continues from it.
+% =============================================================================
+\gdef\PT@chapter{}
+\newcounter{PTBlockEpoch}% keeps hyperref anchor names unique across restarts
+\newcounter{PTExampleNum}
+\newcounter{PTStrategyNum}
+\newcounter{PTTableNum}
+\newcounter{PTFigureNum}
+\newcounter{PTTestNum}
+\newcounter{PTProblemNum}
+\def\PT@numprefix{%
+  \ifx\PT@chapter\@empty
+    \ifcsname c@chapter\endcsname
+      \ifnum\value{chapter}>0 \thechapter.\fi
+    \fi
+  \else
+    \PT@chapter.%
+  \fi}
+\newcommand{\PT@resetblocks}{%
+  \stepcounter{PTBlockEpoch}%
+  \@for\PT@tmp:=PTExampleNum,PTStrategyNum,PTTableNum,PTFigureNum,PTTestNum,PTProblemNum\do{\setcounter{\PT@tmp}{0}}%
+}
+\newcommand{\PTSetChapter}[1]{%
+  \protected@xdef\PT@chapter{#1}%
+  \PT@resetblocks
+}
+\@for\PT@tmp:=PTExampleNum,PTStrategyNum,PTTableNum,PTFigureNum,PTTestNum,PTProblemNum\do{%
+  \expandafter\edef\csname the\PT@tmp\endcsname{\noexpand\PT@numprefix\noexpand\arabic{\PT@tmp}}%
+  \expandafter\edef\csname theH\PT@tmp\endcsname{\noexpand\arabic{PTBlockEpoch}.\noexpand\arabic{\PT@tmp}}%
+}
+\AtBeginDocument{%
+  \ifcsname c@chapter\endcsname
+    \@addtoreset{PTExampleNum}{chapter}\@addtoreset{PTStrategyNum}{chapter}%
+    \@addtoreset{PTTableNum}{chapter}\@addtoreset{PTFigureNum}{chapter}%
+    \@addtoreset{PTTestNum}{chapter}\@addtoreset{PTProblemNum}{chapter}%
+    \@for\PT@tmp:=PTExampleNum,PTStrategyNum,PTTableNum,PTFigureNum,PTTestNum,PTProblemNum\do{%
+      \expandafter\edef\csname theH\PT@tmp\endcsname{\noexpand\arabic{chapter}.\noexpand\arabic{PTBlockEpoch}.\noexpand\arabic{\PT@tmp}}}%
+  \fi
+  \ifcsname crefname\endcsname
+    \crefname{PTExampleNum}{example}{examples}\Crefname{PTExampleNum}{Example}{Examples}%
+    \crefname{PTStrategyNum}{strategy}{strategies}\Crefname{PTStrategyNum}{Strategy}{Strategies}%
+    \crefname{PTTableNum}{table}{tables}\Crefname{PTTableNum}{Table}{Tables}%
+    \crefname{PTFigureNum}{figure}{figures}\Crefname{PTFigureNum}{Figure}{Figures}%
+    \crefname{PTTestNum}{test}{tests}\Crefname{PTTestNum}{Test}{Tests}%
+    \crefname{PTProblemNum}{problem}{problems}\Crefname{PTProblemNum}{Problem}{Problems}%
+  \fi
+}
+% \PT@number{counter}{manual number or empty}: advance, make \label work and
+% leave the printed number in \PT@num. Call it OUTSIDE any group.
+\def\PT@stop{\PT@stop}
+\def\PT@trail#1{\def\PT@digits{}\PT@trailscan#1\PT@stop}% digits ending #1
+\def\PT@trailscan#1{%
+  \ifx#1\PT@stop\else
+    \@tempswafalse
+    \ifnum`#1>47 \ifnum`#1<58 \@tempswatrue\fi\fi
+    \if@tempswa \edef\PT@digits{\PT@digits#1}\else \def\PT@digits{}\fi
+    \expandafter\PT@trailscan
+  \fi}
+\newcommand{\PT@number}[2]{%
+  \def\PT@manual{#2}%
+  \ifx\PT@manual\@empty
+    \refstepcounter{#1}%
+    \protected@edef\PT@num{\csname the#1\endcsname}%
+  \else
+    \protected@edef\PT@manual{#2}%
+    \edef\PT@tmp{\detokenize\expandafter{\PT@manual}}%
+    \expandafter\PT@trail\expandafter{\PT@tmp}%
+    \ifx\PT@digits\@empty
+      \addtocounter{#1}{-1}% a number without digits does not use up a value
+    \else
+      \setcounter{#1}{\numexpr\PT@digits-1\relax}%
+    \fi
+    \stepcounter{PTBlockEpoch}%
+    \expandafter\let\expandafter\PT@savedthe\csname the#1\endcsname
+    \expandafter\let\csname the#1\endcsname\PT@manual
+    \refstepcounter{#1}%
+    \expandafter\let\csname the#1\endcsname\PT@savedthe
+    \let\PT@num\PT@manual
+  \fi
+}
+
+
+% =============================================================================
+% 2.1  CautionBox — main-column width, no side borders, two horizontal rules
+%      1.5pt #E03C1F, background #FDF2F0, padding 8pt 10pt.
+%      Usage: \CautionBox{Heading}{Body}
+% =============================================================================
+\newtcolorbox{PCCautionFrame}{
+  enhanced, breakable, frame hidden, arc=0pt,
+  colback=PTCautionBg,
+  borderline north={\PTStrokeCaution}{0pt}{PTVermilion},
+  borderline south={\PTStrokeCaution}{0pt}{PTVermilion},
+  left=\PTPadX, right=\PTPadX, top=\PTPadY, bottom=\PTPadY,
+  boxsep=0pt, width=\PGMainW,
+  before upper={\setlength{\parindent}{0pt}}
+}
+\newcommand{\CautionBox}[2]{%
+  \par\vspace{\PCCalloutGap}\noindent
+  \begin{PCCautionFrame}
+    \PCLabel[PTVermilionText]{\PTSizeBoxTitle}{CAUTION}\quad
+    {\PTSetSize{\PTSizeBoxTitle}{\PTLeadBox}\PTFontSans\bfseries\color{PTInk}#1}\par\vspace{4.5pt}
+    
+\PTSetSize{\PTSizeBoxBody}{\PTLeadBox}\PTFontSerif\color{PTInk} #2
+  \end{PCCautionFrame}%
+  \par\vspace{\PCCalloutGap}%
+}
+
+% =============================================================================
+% 2.2  StrategyBox — 1 column (main width) or 2 columns (full width,
+%      48.5% | 3% | 48.5%). Header bar #1B5E80, frame 0.75pt #8FBED1,
+%      background #EBF5F8, padding 10pt, four steps with 6pt spacing.
+%      Usage: \StrategyBox[columns]{number}{topic}{IDENTIFY}{SET UP}{EXECUTE}{EVALUATE}
+% =============================================================================
+\newtcolorbox{PCStrategyFrame}[1]{
+  enhanced, breakable, arc=0pt, boxrule=\PTStrokeBox,
+  colframe=PTBoxBorder, colback=PTIceCyan,
+  coltitle=white, colbacktitle=PTSlateBlue,
+  title={\PTSetSize{\PTSizeBoxTitle}{\PTLeadBox}\PTFontSans\color{white}\strut#1\strut},
+  toptitle=\PTPadBarY, bottomtitle=\PTPadBarY,
+  left=\PTPadX, right=\PTPadX, top=\PTPadY, bottom=\PTPadY,
+  width=\PCStrategyW,
+  before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}}
+}
+\newlength{\PCStrategyW}
+\newdimen\PC@inner
+\newcommand{\PT@strategytitle}[2]{{\bfseries Problem-Solving Strategy #1}\hspace{6pt}{\mdseries #2}}
+\newif\ifPT@twocol
+\newcommand{\PCStep}[2]{{\PCLabel{\PTSizeBoxBody}{#1}}\ #2\par}
+\NewDocumentCommand{\StrategyBox}{O{1} m m +m +m +m +m}{%
+  \par\vspace{\PCCalloutGap}%
+  \PT@number{PTStrategyNum}{#2}\let\PT@stnum\PT@num
+  % the column argument is 1 or 2; two columns need the full text width
+  \PT@twocolfalse
+  \ifnum#1=2
+    \PT@twocoltrue
+    \ifdim\linewidth<0.95\PGFullW
+      \PT@twocolfalse
+      \PackageWarning{pearson_physics_components}{\string\StrategyBox[2] needs the full text width;
+        \MessageBreak set in one column of width \the\linewidth}%
+    \fi
+  \else
+    \ifnum#1=1\else
+      \PackageError{pearson_physics_components}{\string\StrategyBox: the number of columns must be 1 or 2, not #1}%
+        {Use \string\StrategyBox[1] or \string\StrategyBox[2]. One column is used now.}%
+    \fi
+  \fi
+  \noindent
+  \ifPT@twocol
+    \setlength{\PCStrategyW}{\PGFullW}%
+    % inner width of the frame: width minus rules, boxsep and the 10pt side padding
+    \PC@inner=\dimexpr\PGFullW-\PTPadX-\PTPadX-\PTStrokeBox-\PTStrokeBox-2mm\relax
+    \PT@galley\PT@colA{0.485\PC@inner}{\PTSetSize{\PTSizeBoxBody}{\PTLeadBox}\PTFontSerif\PCStep{IDENTIFY}{#4}\PCStep{SET UP}{#5}}%
+    \PT@galley\PT@colB{0.485\PC@inner}{\PTSetSize{\PTSizeBoxBody}{\PTLeadBox}\PTFontSerif\PCStep{EXECUTE}{#6}\PCStep{EVALUATE}{#7}}%
+    \setbox\PT@colC=\box\voidb@x
+    \PT@overhead=68pt % title bar (20pt) + frame padding + callout gap
+    \def\PC@emitstrategy{%
+      \begin{PCStrategyFrame}{\PT@strategytitle{\PT@stnum}{#3}}
+        \noindent\PT@column\PT@sliceA{0.485\PC@inner}\hspace*{0.03\PC@inner}\PT@column\PT@sliceB{0.485\PC@inner}%
+      \end{PCStrategyFrame}%
+    }%
+    \PT@flowcolumns\PC@emitstrategy
+  \else
+    \setlength{\PCStrategyW}{\PGMainW}%
+    \ifdim\linewidth<\PGMainW \setlength{\PCStrategyW}{\linewidth}\fi
+    \begin{PCStrategyFrame}{\PT@strategytitle{\PT@stnum}{#3}}
+      \PTSetSize{\PTSizeBoxBody}{\PTLeadBox}\PTFontSerif
+      \PCStep{IDENTIFY}{#4}\PCStep{SET UP}{#5}\PCStep{EXECUTE}{#6}\PCStep{EVALUATE}{#7}
+    \end{PCStrategyFrame}
+  \fi
+  \par\vspace{\PCCalloutGap}%
+}
+
+% =============================================================================
+% 2.3  WorkedExampleBox — full width, navy rule 1.2pt on top, title row with
+%      (MP) flush right, 2-column body 48.5% | 3% | 48.5% (problem | solution),
+%      SOLUTION in navy, step labels in vermilion, unit-cancel macro 0.6pt 50°.
+%      Usage: \WorkedExample{number}{name}{problem}{IDENTIFY AND SET UP}{EXECUTE}{EVALUATE}[continued]
+% =============================================================================
+\newcommand{\cancelunit}[1]{%
+  \tikz[baseline=(t.base)]{%
+    \node[inner sep=0.5pt] (t) {#1};
+    \draw[PTVermilion, line width=\PTStrokeFine]
+      ($(t.center)+(230:0.55em)$) -- ($(t.center)+(50:0.55em)$);
+  }%
+}
+% --- Automatic "Continued" label (plan-004 task 3.5) --------------------------
+% Each example writes its first and last page to the .aux file. On the next run
+% every page from the first to the one before the last gets the label, placed
+% between the text block and the folio line. Needs two runs.
+\newcounter{PTExample}
+\def\PTexmark#1#2#3{%
+  \expandafter\gdef\csname PT@ex@#1@#2\endcsname{#3}%
+  \def\PT@kind{#2}\def\PT@endkind{e}%
+  \ifx\PT@kind\PT@endkind
+    \ifcsname PT@ex@#1@s\endcsname
+      \count@=\csname PT@ex@#1@s\endcsname\relax
+      \loop\ifnum\count@<#3\relax
+        \expandafter\gdef\csname PT@cont@\the\count@\endcsname{}%
+        \advance\count@\@ne
+      \repeat
+    \fi
+  \fi
+}
+\newcommand{\PT@exwrite}[1]{%
+  \if@filesw
+    \edef\PT@tmp{\write\@auxout{\string\PTexmark{\the\value{PTExample}}{#1}{\noexpand\the\numexpr\noexpand\ReadonlyShipoutCounter\noexpand\relax}}}%
+    \PT@tmp
+  \fi
+}
+\newcommand{\PTContinuedLabel}{\PTSetSize{\PTSizeCaption}{\PTLeadTight}\PTFontSans\bfseries\itshape\color{PTVermilionText}Continued}
+\AddToShipoutPictureFG{%
+  \ifcsname PT@cont@\the\numexpr\ReadonlyShipoutCounter+0\relax\endcsname
+    \setlength{\unitlength}{1pt}%
+    \@tempdima=\paperwidth
+    \ifPTOneSide \advance\@tempdima-\PTMarginOuter\relax
+    \else\ifodd\c@page \advance\@tempdima-\PTMarginOuter\relax
+    \else \advance\@tempdima-\PTMarginInner\relax\fi\fi
+    \@tempdimb=\PTMarginBottom \advance\@tempdimb 9.5pt\relax
+    \put(\strip@pt\@tempdima,\strip@pt\@tempdimb){\makebox[0pt][r]{\PTContinuedLabel}}%
+  \fi
+}
+
+% The two columns flow: prompt -> SOLUTION -> steps, left to right (D07:112-114),
+% balanced on the last page and breakable across pages.
+\newcommand{\PT@exbody}[4]{%
+  \setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}%
+  \PTSetSize{\PTSizeBoxBody}{\PTLeadBox}\PTFontSerif\color{PTInk}%
+  #1\par
+  % nhãn SOLUTION nằm cùng đoạn với bước đầu: \\* và \clubpenalty cấm tách cột ngay sau nhãn
+  \clubpenalty=10000\relax
+  {\PCLabel[PTNavy]{\PTSizeBoxBody}{Solution}}\\*[4.5pt]%
+  \PCStep{IDENTIFY AND SET UP:}{#2}%
+  \PCStep{EXECUTE:}{#3}%
+  \PCStep{EVALUATE:}{#4}%
+}
+% Two flowing columns for the example (ADR-020). multicols could fill a page so
+% exactly that nothing was left for the next one: the closing rule then stood
+% alone, and full columns could run past the page foot. Here the whole body is
+% one long galley, so we always know whether text is left before breaking.
+%   * the rest fits on this page  -> balance it in two columns, then close;
+%   * otherwise                   -> two full columns, and text must remain.
+% \PT@exreserve stays free under the columns for the rule or the Continued label.
+\newbox\PT@exgalley \newbox\PT@extry \newbox\PT@extop
+\newdimen\PT@exW \newdimen\PT@exh \newdimen\PT@exroom
+\newcommand{\PT@exreserve}{2\baselineskip}
+\newif\ifPT@exdone
+\newcommand{\PT@exsplitsetup}{\vbadness=\@M \vfuzz=\maxdimen \splittopskip=\PT@exstrut \splitmaxdepth=\maxdepth}
+% can the whole galley stand in two columns of height \PT@exh?
+\newcommand{\PT@extrybalance}{%
+  \begingroup
+    \PT@exsplitsetup
+    \setbox\PT@extry=\copy\PT@exgalley
+    \setbox\PT@extop=\vsplit\PT@extry to\PT@exh
+    \setbox\PT@extop=\vbox{\unvbox\PT@extop}%
+    \global\PT@exdonefalse
+    \ifdim\ht\PT@extop>\dimexpr\PT@exh+0.5pt\relax\else
+      \ifvoid\PT@extry \global\PT@exdonetrue
+      \else\ifdim\ht\PT@extry>\dimexpr\PT@exh+2.5pt\relax\else \global\PT@exdonetrue \fi\fi
+    \fi
+  \endgroup
+}
+\def\PT@exbalanceloop{%
+  \PT@extrybalance
+  \ifPT@exdone \let\PT@exnext\relax
+  \else
+    \advance\PT@exh 1pt
+    \ifdim\PT@exh>\PT@exroom \let\PT@exnext\relax \else \let\PT@exnext\PT@exbalanceloop \fi
+  \fi
+  \PT@exnext
+}
+% would two columns of height \PT@exh swallow everything that is left?
+\def\PT@exkeeploop{%
+  \begingroup
+    \PT@exsplitsetup
+    \setbox\PT@extry=\copy\PT@exgalley
+    \setbox\PT@extop=\vsplit\PT@extry to\PT@exh
+    \setbox\PT@extop=\vsplit\PT@extry to\PT@exh
+    \ifvoid\PT@extry \global\PT@exdonefalse \else \global\PT@exdonetrue \fi
+  \endgroup
+  \ifPT@exdone \let\PT@exnext\relax
+  \else
+    \advance\PT@exh-\baselineskip
+    \ifdim\PT@exh<3\baselineskip \let\PT@exnext\relax \else \let\PT@exnext\PT@exkeeploop \fi
+  \fi
+  \PT@exnext
+}
+% Both columns hang from the same top line, and the first baseline of the row is
+% \PT@exstrut below it: the same for a first slice (made to have that height by a
+% strut) and for a following one (which gets it from \splittopskip).
+\newdimen\PT@exstrut
+\newcommand{\PT@exemit}{%
+  \nointerlineskip
+  \noindent\raise\PT@exstrut\hbox to\linewidth{%
+    \PT@column\PT@sliceA\PT@exW\hskip0.03\linewidth\PT@column\PT@sliceB\PT@exW\hss}\par
+}
+\def\PT@exloop{%
+  \par
+  \ifdim\pagegoal=\maxdimen \PT@exroom=\textheight
+  \else \PT@exroom=\dimexpr\pagegoal-\pagetotal\relax \fi
+  \advance\PT@exroom-\dimexpr\PT@exreserve\relax
+  \PT@exdonefalse
+  \@tempdima=\dimexpr\ht\PT@exgalley+\dp\PT@exgalley\relax
+  \ifdim\@tempdima<\dimexpr\PT@exroom+\PT@exroom\relax
+    \PT@exh=0.5\@tempdima
+    \ifdim\PT@exh<\baselineskip \PT@exh=\baselineskip \fi
+    \ifdim\PT@exh>\PT@exroom \else \PT@exbalanceloop \fi
+  \fi
+  \ifPT@exdone
+    % last part: balanced columns
+    \begingroup
+      \PT@exsplitsetup
+      \global\setbox\PT@sliceA=\vsplit\PT@exgalley to\PT@exh
+    \endgroup
+    \global\setbox\PT@sliceB=\box\PT@exgalley
+    \PT@exemit
+    \let\PT@exagain\relax
+  \else
+    \ifdim\PT@exroom<4\baselineskip
+      \newpage
+    \else
+      \PT@exh=\PT@exroom
+      \PT@exkeeploop
+      \begingroup
+        \PT@exsplitsetup
+        \global\setbox\PT@sliceA=\vsplit\PT@exgalley to\PT@exh
+        \ifvoid\PT@exgalley \global\setbox\PT@sliceB=\box\voidb@x
+        \else \global\setbox\PT@sliceB=\vsplit\PT@exgalley to\PT@exh \fi
+      \endgroup
+      \setbox\PT@extop=\vbox{\unvcopy\PT@sliceA}%
+      \ifdim\ht\PT@extop>\dimexpr\PT@exroom+\PT@exreserve\relax
+        \PackageError{pearson_physics_components}{A worked example holds unbreakable material taller than the page}%
+          {Split the large item (figure, table or box) into smaller parts.}%
+      \fi
+      \PT@exemit
+      \ifvoid\PT@exgalley\else\newpage\fi
+    \fi
+    \ifvoid\PT@exgalley \let\PT@exagain\relax \else \let\PT@exagain\PT@exloop \fi
+  \fi
+  \PT@exagain
+}
+% open the first paragraph on the still empty list: no \parskip above it
+\newcommand{\PT@exfirststrut}{\kern0pt \parskip=0pt \leavevmode\vrule width0pt height\PT@exstrut\relax}
+\newcommand{\PT@exflow}[1]{%
+  \par\nobreak\vskip4.5pt
+  \PT@exW=0.485\linewidth
+  {\PTSetSize{\PTSizeBoxBody}{\PTLeadBox}\PTFontSerif\global\PT@exstrut=\ht\strutbox}%
+  \PT@galley\PT@exgalley\PT@exW{\tolerance=9999 \emergencystretch=1em \widowpenalty=10000 \PT@exfirststrut #1}%
+  \PT@exloop
+  \par\nobreak\vskip4.5pt\nobreak
+}
+
+\NewDocumentCommand{\WorkedExample}{m m +m +m +m +m O{}}{%
+  \par\addvspace{\PCCalloutGap}%
+  \ifinner\else\needspace{11\baselineskip}\fi % rule + title never stay alone at a page foot
+  \stepcounter{PTExample}%
+  \PT@number{PTExampleNum}{#1}%
+  \noindent{\color{PTNavy}\rule{\linewidth}{\PTStrokeHeading}}\par\nobreak\vspace{4.5pt}\nobreak
+  \noindent
+  \begin{minipage}{\linewidth}
+    {\PTSetSize{\PTBase}{\PTLeadBody}\PTFontSans\bfseries\color{PTNavy}Example \PT@num}\quad
+    {\PTSetSize{\PTBase}{\PTLeadBody}\PTFontSans\bfseries\color{PTInk}#2}\hfill
+    {\PTSetSize{\PTSizeBoxBody}{\PTLeadBox}\PTFontSans\bfseries\color{PTNavy}(MP)}
+  \end{minipage}\par\nobreak
+  \PT@exwrite{s}%
+  \begingroup
+    \ifnum0\ifinner1\fi\ifPTinColumns1\fi\ifnum\col@number>\@ne 1\fi>0
+      % inside a box, a margin row or other columns: one column
+      \par\nobreak\vspace{4.5pt}%
+      \PT@exbody{#3}{#4}{#5}{#6}\par
+    \else
+      \PT@exflow{\PT@exbody{#3}{#4}{#5}{#6}}%
+    \fi
+  \endgroup
+  \nobreak\PT@exwrite{e}\nobreak % the write is a node: without this the rule can break away
+  \noindent
+  \IfBlankTF{#7}{{\color{PTNavy}\rule{\linewidth}{\PTStrokeBox}}}{%
+    \hfill{\PTContinuedLabel}}%
+  \par\vspace{\PCCalloutGap}%
+}
+
+% =============================================================================
+% 2.4  TestYourUnderstandingBand — full text width, background #EBF5F8,
+%      0.75pt #8FBED1 rules top & bottom, padding 8pt 10pt.
+%      Usage: \TestYourUnderstanding{X.Y}{questions and options (i)–(v)}
+% =============================================================================
+\newtcolorbox{PCTYUFrame}{
+  enhanced, breakable, frame hidden, arc=0pt,
+  colback=PTIceCyan,
+  borderline north={\PTStrokeBox}{0pt}{PTBoxBorder},
+  borderline south={\PTStrokeBox}{0pt}{PTBoxBorder},
+  left=\PTPadX, right=\PTPadX, top=\PTPadY, bottom=\PTPadY,
+  boxsep=0pt, width=\PGFullW,
+  before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}}
+}
+\newcommand{\TestYourUnderstanding}[2]{%
+  \par\vspace{\PCCalloutGap}%
+  \PT@number{PTTestNum}{#1}\let\PT@tyunum\PT@num
+  \noindent
+  \begin{PCTYUFrame}
+    {\PTSetSize{\PTSizeBoxTitle}{\PTLeadBox}\PTFontSans\bfseries\color{PTNavy}Test Your Understanding of Section \PT@tyunum}\hspace{1em}%
+    \PTSetSize{\PTSizeBoxBody}{\PTLeadBox}\PTFontSerif\ignorespaces
+    #2
+  \end{PCTYUFrame}%
+  \par\vspace{\PCCalloutGap}%
+}
+
+% =============================================================================
+% 2.5  AcademicZebraTable (design_08) — optional "Table X.Y  Name" title; no
+%      vertical rules; header row #1B5E80, white sans bold 8.8pt, 20pt high;
+%      data in sans 8.5pt, cell padding 7pt x 8pt; rows alternate #EBF5F8 (odd)
+%      / #F5FAFC (even) with 0.6pt #8FBED1 separators; closing 1.0pt #1B5E80
+%      rule; columns 32% | 68%; optional note 8.2pt with a bold "Note:".
+%      Usage:
+%        \begin{AcademicZebraTable}[Table name][number]{Header A}{Header B}
+%          \ZebraRow{a}{b} \ZebraRow{c}{d}
+%          \ZebraTableNote{text of the note}
+%        \end{AcademicZebraTable}
+%      Both optional arguments may be left out. A name without a number gets an
+%      automatic number; \label works inside or right after the table.
+% =============================================================================
+\newcounter{PCZebra}
+\newif\ifPTZebraRows
+\newif\ifPT@tabtitled
+\newcommand{\PTZebraNoteLabel}{Note:}% redefine for another language
+\newcommand{\PT@tabtitle}[1]{%
+  {\PTSetSize{\PTSizeBoxTitle}{\PTLeadBox}\PTFontSans\bfseries
+   \color{PTNavy}Table \PT@tabnum\hspace{6pt}\color{PTInk}#1}%
+}
+% column type Z is defined inside the table environment, so the one-letter name never leaks
+\newcommand{\PT@headcell}[1]{%
+  \rule[-\PTHeadStrutD]{0pt}{\dimexpr\PTHeadStrutH+\PTHeadStrutD\relax}%
+  \PTSetSize{\PTSizeTableHead}{\PTLeadNote}\PTFontSans\bfseries\color{white}#1%
+}
+\newcommand{\PT@zebrahead}[2]{%
+  \rowcolor{PTSlateBlue}\PT@headcell{#1} & \PT@headcell{#2} \tabularnewline
+}
+\newcommand{\PT@datacell}[1]{%
+  \rule{0pt}{\PTCellStrutH}%
+  \PTSetSize{\PTSizeCaption}{\PTLeadCaption}\PTFontSans\color{PTInk}#1%
+  % bottom padding goes on the LAST line of the cell
+  \ifhmode\unskip\fi\rule[-\PTCellStrutD]{0pt}{\PTCellStrutD}%
+}
+\newcommand{\PT@zebracells}[2]{%
+  \ifodd\value{PCZebra}\rowcolor{PTIceCyan}\else\rowcolor{PTZebraEven}\fi
+  \PT@datacell{#1} & \PT@datacell{#2} \tabularnewline
+}
+% Mode 1 (normal one-column flow): longtable, breakable, header row repeated.
+\newcommand{\PT@zebrarowLT}[2]{%
+  \noalign{\penalty0 \stepcounter{PCZebra}{\color{PTBoxBorder}\hrule height \PTStrokeFine width \PGMainW}}%
+  \PT@zebracells{#1}{#2}%
+}
+% Mode 2 (inside a paracol column, a box or multicols, where longtable cannot run):
+% every row is its own one-row table, so the page may break between rows.
+% The header row is NOT repeated in this mode.
+\newcommand{\PT@zebrarowBox}[2]{%
+  \stepcounter{PCZebra}%
+  \noindent{\color{PTBoxBorder}\rule{\PGMainW}{\PTStrokeFine}}\par
+  \noindent\begin{tabular}{Z{0.32}Z{0.68}}\PT@zebracells{#1}{#2}\end{tabular}\par
+}
+\newcommand{\ZebraRow}[2]{\PT@zebrarowLT{#1}{#2}}
+\newcommand{\ZebraTableNote}[1]{\noalign{\gdef\PCZebraNote{#1}}}
+% print the note with one bold label, also when the caller typed "Note:" already
+\ExplSyntaxOn
+\tl_new:N \l__ptphys_note_tl
+\cs_new_protected:Npn \PT@printnote #1
+  {
+    \tl_set:NV \l__ptphys_note_tl #1
+    \regex_replace_once:nnN { \A \s* N o t e \: \s* } { } \l__ptphys_note_tl
+    { \bfseries \PTZebraNoteLabel } \c_space_tl \tl_use:N \l__ptphys_note_tl
+  }
+\cs_generate_variant:Nn \tl_set:Nn { NV }
+\ExplSyntaxOff
+% \label right after \end{AcademicZebraTable}: carry the label data out of the group
+\newcommand{\PT@keeplabel}{%
+  \global\let\PT@savedlabel\@currentlabel
+  \ifdefined\cref@currentlabel \global\let\PT@savedcref\cref@currentlabel \fi
+  \ifdefined\@currentcounter \global\let\PT@savedcounter\@currentcounter \fi
+}
+\newcommand{\PT@restorelabel}{%
+  \let\@currentlabel\PT@savedlabel
+  \ifdefined\cref@currentlabel \let\cref@currentlabel\PT@savedcref \fi
+  \ifdefined\@currentcounter \let\@currentcounter\PT@savedcounter \fi
+}
+\NewDocumentEnvironment{AcademicZebraTable}{o o m m}{%
+  \par\vspace{\PCCalloutGap}\setcounter{PCZebra}{0}\gdef\PCZebraNote{}%
+  \PT@tabtitledfalse
+  \IfValueT{#1}{\PT@tabtitledtrue}%
+  \ifPT@tabtitled
+    \IfValueTF{#2}{\PT@number{PTTableNum}{#2}}{\PT@number{PTTableNum}{}}\let\PT@tabnum\PT@num
+  \fi
+  \newcolumntype{Z}[1]{>{\raggedright\arraybackslash}p{\dimexpr##1\PGMainW-2\tabcolsep\relax}}%
+  \setlength{\tabcolsep}{\PTPadCellX}\renewcommand{\arraystretch}{1}%
+  \PTZebraRowsfalse
+  \ifinner\PTZebraRowstrue\fi
+  \ifPTinColumns\PTZebraRowstrue\fi
+  \ifnum\col@number>\@ne\PTZebraRowstrue\fi
+  \ifPTZebraRows
+    \renewcommand{\ZebraRow}[2]{\PT@zebrarowBox{##1}{##2}}%
+    \renewcommand{\ZebraTableNote}[1]{\gdef\PCZebraNote{##1}}%
+    \ifPT@tabtitled
+      \noindent\PT@tabtitle{#1}\par\nobreak\vspace{4.5pt}\nobreak
+    \fi
+    \offinterlineskip
+    \noindent\begin{tabular}{Z{0.32}Z{0.68}}\PT@zebrahead{#3}{#4}\end{tabular}\par\nobreak
+  \else
+    \setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}%
+    \begin{longtable}{Z{0.32}Z{0.68}}%
+    \ifPT@tabtitled
+      % first page: title + header row, so the title never stays alone at a page foot
+      \multicolumn{2}{@{}p{\PGMainW}@{}}{\PT@tabtitle{#1}\rule[-6pt]{0pt}{0pt}}\tabularnewline*
+      \PT@zebrahead{#3}{#4}%
+      \endfirsthead
+    \fi
+      \PT@zebrahead{#3}{#4}%
+    \endhead
+  \fi
+}{%
+  \ifPTZebraRows
+    \noindent{\color{PTSlateBlue}\rule{\PGMainW}{\PTStrokeClose}}\par
+  \else
+      \noalign{{\color{PTSlateBlue}\hrule height \PTStrokeClose width \PGMainW}}%
+    \end{longtable}%
+  \fi
+  \par
+  \ifx\PCZebraNote\empty\else\nobreak\vskip4.5pt\noindent\begin{minipage}{\PGMainW}\PTSetSize{\PTSizeNote}{\PTLeadNote}\PTFontSans\color{PTInk}\PT@printnote\PCZebraNote\end{minipage}\par\fi
+  \vspace{\PCCalloutGap}%
+  \ifPT@tabtitled
+    \PT@keeplabel
+    \aftergroup\PT@restorelabel
+  \fi
+}
+
+% =============================================================================
+% 2.6  FrontiersOfResearchSidebar — margin-column width (PGMarginW), background
+%      #EEF3F6, frame 0.75pt #0F3D5E, navy title bar (uppercase 9.5pt bold),
+%      portrait 42% of width at 3:4, name (10.5pt bold) + affiliation (8.5pt
+%      italic), 0.5pt divider, body in 8.6pt sans below, padding 10pt.
+%      Usage: \FrontiersSidebar{Title}{NAME}{Affiliation}{portrait file or none}{body}
+% =============================================================================
+\newtcolorbox{PCFrontierFrame}[1]{
+  enhanced, breakable, arc=0pt, boxrule=\PTStrokeBox,
+  colframe=PTNavy, colback=PTFrontierBg,
+  coltitle=white, colbacktitle=PTNavy,
+  title={\PTSetSize{\PTSizeBoxTitle}{\PTLeadBox}\PTFontSans\bfseries\strut\PTTrack{\MakeUppercase{#1}}\strut},
+  toptitle=\PTPadBarY, bottomtitle=\PTPadBarY,
+  left=\PTPadX, right=\PTPadX, top=\PTPadY, bottom=\PTPadY,
+  width=\PGMarginW,
+  before upper={\setlength{\parindent}{0pt}}
+}
+% The researcher name stays at 10.5pt unless one word is wider than its column;
+% then the size shrinks just enough for the longest word.
+\newdimen\PT@namewidest
+\newsavebox{\PT@namebox}
+\ExplSyntaxOn
+\seq_new:N \l__ptphys_words_seq
+\tl_new:N \l__ptphys_name_tl
+\cs_new_protected:Npn \PT@measurename #1
+  {
+    \tl_set:Nx \l__ptphys_name_tl { \text_uppercase:n {#1} }
+    \regex_replace_all:nnN { \- } { \- \  } \l__ptphys_name_tl
+    \regex_split:nVN { \s+ } \l__ptphys_name_tl \l__ptphys_words_seq
+    \dim_gzero:N \PT@namewidest
+    \seq_map_inline:Nn \l__ptphys_words_seq
+      {
+        \hbox_set:Nn \PT@namebox { \PTSetSize{\PTSizeSidebarName}{\PTLeadBox}\PTFontSans\bfseries ##1 }
+        \dim_compare:nNnT { \box_wd:N \PT@namebox } > { \PT@namewidest }
+          { \dim_gset:Nn \PT@namewidest { \box_wd:N \PT@namebox } }
+      }
+  }
+\cs_generate_variant:Nn \regex_split:nnN { nVN }
+\ExplSyntaxOff
+\newcommand{\PT@sidebarname}[1]{%
+  \PT@measurename{#1}%
+  \PTSetSize{\PTSizeSidebarName}{\PTLeadBox}\PTFontSans\bfseries\color{PTNavy}%
+  \ifdim\PT@namewidest>\linewidth
+    \dimen@=\PTSizeSidebarName\relax
+    \dimen@=\dimexpr\dimen@*\number\linewidth/\number\PT@namewidest\relax
+    \dimen@=0.98\dimen@
+    \PTSetSize{\the\dimen@}{\PTLeadBox}%
+  \fi
+  \hyphenpenalty=10000\relax
+  \MakeUppercase{#1}%
+}
+\newcommand{\FrontiersSidebar}[5]{%
+  \par\noindent
+  \begin{PCFrontierFrame}{#1}
+    \noindent
+    \begin{minipage}[t]{0.42\linewidth}%
+      \IfFileExists{#4}{%
+        \includegraphics[width=\linewidth,height=\dimexpr\linewidth*4/3\relax]{#4}%
+      }{%
+        {\color{PTRuleLight}\rule{\linewidth}{\dimexpr\linewidth*4/3\relax}}% % khối xám placeholder (không dùng \rule mặc định đen)
+      }%
+    \end{minipage}\hspace*{0.03\linewidth}%
+    \begin{minipage}[t]{0.55\linewidth}\raggedright
+      {\PT@sidebarname{#2}\par}\vspace{4.5pt}
+      {\PTSetSize{\PTSizeCaption}{\PTLeadCaption}\PTFontSans\itshape\color{PTInkMuted}#3\par}
+    \end{minipage}\par\vspace{4.5pt}
+    {\color{PTNavy}\rule{\linewidth}{\PTStrokeHair}}\par\vspace{4.5pt}
+    \PTSetSize{\PTSizeSidebarBody}{\PTLeadSidebarBody}\PTFontSans\raggedright #5
+  \end{PCFrontierFrame}%
+}
+
+% =============================================================================
+% 2.7  ChapterOpenerKit — hero block 42% of page height, number tab 115pt x
+%      130pt on the outer top corner (right on odd, left on even pages) with
+%      its inner corner rounded; numeral 70pt vermilion serif; intro text (68%)
+%      and LEARNING GOALS column (28%) swap sides by page parity; drop cap via
+%      \lettrine (3 lines, vermilion).
+%      Usage: \ChapterOpenerKit{number}{hero file or none}{intro with \lettrine}{question caption}{\item ...}
+% =============================================================================
+\newlength{\PCHeroH}
+\setlength{\PCHeroH}{0.42\paperheight}
+\newlength{\PCTabW}
+\newlength{\PCTabH}
+\newlength{\PCTabR}
+\newlength{\PCTabX}         % tab left edge (x, odd page: W-TabW)
+\newlength{\PCTabY}         % tab bottom edge (y)
+\newlength{\PCHeroW}
+\newlength{\PCArcY}
+\newlength{\PCCenY}
+\newlength{\PCCenXOdd}
+\newlength{\PCCenXEven}
+
+\renewcommand{\LettrineFontHook}{\color{PTVermilion}\PTFontSerif\fontseries{m}\selectfont}
+\renewcommand{\LettrineTextFont}{\relax}      % phần còn lại của dòng đầu: chữ thường, không small caps
+\setcounter{DefaultLines}{3}                  % cao đúng 3 dòng
+\setlength{\DefaultFindent}{3pt}              % khe giữa chữ cái lớn và thân đoạn
+\setlength{\DefaultNindent}{0pt}
+\ifPDFTeX
+  \renewcommand{\DefaultLoversize}{0}
+\else
+  \renewcommand{\DefaultLoversize}{0.0547}   % bù hệ số Scale=1.1 của EB Garamond: cao đúng 3 dòng (lettrine báo 29.82pt thay vì 31.46pt)
+\fi
+
+\newcommand{\PTGoalsLead}{By studying this chapter, you will be able to explain:}
+\newcommand{\PT@goaldot}{\tikz[baseline=-0.6ex]\fill[PTVermilion] (0,0) circle[radius=\PTDotRadius];}
+% left column of the opener: photo question, then the goals block between two rules
+\newcommand{\ChapterOpenerSidebar}[2]{%
+  \raggedright
+  {\PTSetSize{\PTSizeSection}{\PTLeadSection}\PTFontSans\bfseries\color{PTVermilionText}?}\ {\PTSetSize{\PTSizeCaption}{\PTLeadCaption}\PTFontSans\color{PTInk}#1\par}%
+  \vspace{13.5pt}{\color{PTRule}\hrule height \PTStrokeFine}\vspace{9pt}%
+  {\PTSetSize{\PTSizeGroup}{\PTLeadGroup}\PTFontSans\bfseries\color{PTNavy}\PTTrack{LEARNING GOALS}\par}\vspace{4.5pt}%
+  {\PTSetSize{\PTSizeBoxBody}{\PTLeadBox}\PTFontSans\itshape\color{PTInk}\PTGoalsLead\par}\vspace{4.5pt}%
+  {\PTSetSize{\PTSizeBoxBody}{\PTLeadBox}\PTFontSans\color{PTInk}% D03 level 7: sans, left aligned
+   \begin{list}{\PT@goaldot}{\setlength{\leftmargin}{10pt}\setlength{\labelwidth}{4pt}\setlength{\labelsep}{5pt}%
+       \setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\rightmargin}{0pt}\raggedright}%
+     #2
+   \end{list}}%
+  \vspace{9pt}{\color{PTRule}\hrule height \PTStrokeFine}%
+}
+
+% title zone at the top of the text column; the number is repeated on even pages
+\newcommand{\PT@openertitle}[2]{% #1 number, #2 title
+  \PTCheckOddPage
+  {\PTSetSize{\PTSizeChapterTitle}{\PTLeadOpenerTitle}\PTFontSans\bfseries\color{PTInk}%
+   \raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\noindent
+   \ifoddpage\else{\color{PTVermilion}#1}\hspace{12pt}\fi
+   \MakeUppercase{#2}\par}%
+}
+
+% hero picture with the number tab, drawn on the page background so that it can
+% bleed off the top and both sides; parity is read at shipout time
+\newcommand{\PT@heropage}[2]{% #1 number, #2 image file
+  \begin{tikzpicture}[x=1pt,y=1pt]%
+    \useasboundingbox (0,0) rectangle (\paperwidth,\PCHeroH);%
+    \IfFileExists{#2}{%
+      \node[anchor=south west,inner sep=0pt] at (0,0) {\includegraphics[width=\paperwidth,height=\PCHeroH]{#2}};%
+    }{%
+      \fill[PTRuleLight] (0,0) rectangle (\paperwidth,\PCHeroH);%
+    }%
+    \PT@recto
+    \ifPT@rectopage
+      % odd page: tab at the outer (right) top corner; inner corner = bottom left
+      \filldraw[fill=PTHeroGrey, draw=PTBoxBorder, line width=\PTStrokeHair]
+        (\paperwidth,\PCHeroH) -- (\dimexpr\paperwidth-\PTTabWidth\relax,\PCHeroH)
+        -- (\dimexpr\paperwidth-\PTTabWidth\relax,\dimexpr\PCHeroH-\PTTabHeight+\PTTabRadius\relax)
+        arc[start angle=180,end angle=270,radius=\PTTabRadius]
+        -- (\paperwidth,\dimexpr\PCHeroH-\PTTabHeight\relax) -- cycle;
+      \node[PTVermilion] at (\dimexpr\paperwidth-\PTTabWidth*46/100\relax,\dimexpr\PCHeroH-\PTTabHeight/2-7pt\relax)
+        {\PTSetSize{\PTSizeChapterNum}{\PTSizeChapterNum}\PTFontSerif\mdseries #1};
+    \else
+      \filldraw[fill=PTHeroGrey, draw=PTBoxBorder, line width=\PTStrokeHair]
+        (0,\PCHeroH) -- (\PTTabWidth,\PCHeroH)
+        -- (\PTTabWidth,\dimexpr\PCHeroH-\PTTabHeight+\PTTabRadius\relax)
+        arc[start angle=0,end angle=-90,radius=\PTTabRadius]
+        -- (0,\dimexpr\PCHeroH-\PTTabHeight\relax) -- cycle;
+      \node[PTVermilion] at (\dimexpr\PTTabWidth*46/100\relax,\dimexpr\PCHeroH-\PTTabHeight/2-7pt\relax)
+        {\PTSetSize{\PTSizeChapterNum}{\PTSizeChapterNum}\PTFontSerif\mdseries #1};
+    \fi
+  \end{tikzpicture}%
+}
+\newif\ifPT@rectopage
+\newcommand{\PT@recto}{% for use while the page is being shipped out
+  \ifodd\c@page\PT@rectopagetrue\else\PT@rectopagefalse\fi
+  \ifPTOneSide\PT@rectopagetrue\fi}
+
+% \ChapterOpenerKit[title]{number}{hero file or none}{intro}{photo question}{\item ...}
+\NewDocumentCommand{\ChapterOpenerKit}{o m m +m +m +m}{%
+  \clearpage
+  \PTSetChapter{#2}%
+  \IfValueTF{#1}{%
+    \markboth{{\bfseries\PTChapterLabel\ #2}\hspace{6pt}#1}{#1}%
+  }{%
+    \PackageWarning{pearson_physics_components}{\string\ChapterOpenerKit\space has no chapter title; use\MessageBreak
+      \string\ChapterOpenerKit[Title]{#2}...}%
+    \markboth{{\bfseries\PTChapterLabel\ #2}}{\PTChapterLabel\ #2}%
+  }%
+  \ifPTPageStyle\thispagestyle{PTspecial}\fi
+  \AddToShipoutPictureBG*{%
+    \put(0,\strip@pt\dimexpr\paperheight-\PCHeroH\relax){\PT@heropage{#2}{#3}}}%
+  % the text starts 18pt under the hero
+  \vspace*{\dimexpr\PCHeroH-\PTMarginTop-\headheight-\headsep\relax}%
+  % goals (28%) and title + introduction (68%); paracol swaps them on even pages
+  \PT@gutterrule=\PTStrokeHair
+  \PTTwoColumnFlow{0.28\PGFullW}{0.68\PGFullW}{0.04\PGFullW}%
+    {\ChapterOpenerSidebar{#5}{#6}}%
+    {\IfValueT{#1}{\PT@openertitle{#2}{#1}\vspace{18pt}}%
+     \PTSetSize{\PTBase}{\PTLeadBody}\PTFontSerif #4}%
+  \PT@gutterrule=0pt
+}
+
+\endinput

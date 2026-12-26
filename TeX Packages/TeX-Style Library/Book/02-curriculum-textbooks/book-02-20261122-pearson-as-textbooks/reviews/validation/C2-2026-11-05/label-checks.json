@@ -1,0 +1,21 @@
+{
+  "pages": {
+    "components": 11,
+    "pagination": 20,
+    "typography": 1,
+    "section-headings": 6,
+    "labels": 1
+  },
+  "sample_pages": 11,
+  "actual_PDF_font_size": {
+    "structure": 10.958900451660156,
+    "secondary": 8.767129898071289,
+    "question": 8.767129898071289
+  },
+  "secondary_text_contrast_sRGB": {
+    "cpStructure": 5.634110107186517,
+    "cpExplanationText": 8.269452301067902,
+    "cpPurple": 7.282531641442824
+  },
+  "labels_and_legacy_commands_present": true
+}

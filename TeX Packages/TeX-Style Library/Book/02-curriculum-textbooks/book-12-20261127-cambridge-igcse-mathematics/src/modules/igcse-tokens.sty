@@ -1,0 +1,310 @@
+%% igcse-tokens.sty -- SSOT cho GEO / RUL / TYP (co, leading) / nhip / ban kinh.
+%% Don vi: `bp' (= "pt" cua ho so dac ta, don vi PDF). Toa do y do tu MEP TREN trang.
+%% Hau to .verso/.recto khi hai mat khac nhau. (Es) = [ESTIMATED].
+%% Gia dinh: TYP khong co leading trong ho so ("n/a") dung leading = 1.2 x co.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesExplPackage{igcse-tokens}{2026-11-27}{0.1}{IGCSE design tokens}
+
+\msg_new:nnn { igcse } { unknown-token } { Unknown~design~token~`#1'. }
+\msg_new:nnn { igcse } { duplicate-token } { Design~token~`#1'~defined~twice. }
+
+\seq_new:N \g__igc_dim_names_seq
+
+\cs_new_protected:Npn \__igc_dim_set:nn #1#2
+  {
+    \tl_if_exist:cTF { c__igc_dim_#1_tl }
+      { \msg_error:nnn { igcse } { duplicate-token } {#1} }
+      {
+        \tl_const:cn { c__igc_dim_#1_tl } {#2}
+        \seq_gput_right:Nn \g__igc_dim_names_seq {#1}
+      }
+  }
+\cs_new_protected:Npn \__igc_dim_set_pair:w #1=#2\q_stop { \__igc_dim_set:nn {#1} {#2} }
+% \igcSetDim{ten}{gia tri} ; \igcSetDims{ten=gt, ...}. Chi goi trong file nay.
+\NewDocumentCommand \igcSetDim { m m } { \__igc_dim_set:nn {#1} {#2} }
+\NewDocumentCommand \igcSetDims { m }
+  { \clist_map_inline:nn {#1} { \__igc_dim_set_pair:w ##1 \q_stop } }
+% \igcDim{ten} : expandable
+\NewExpandableDocumentCommand \igcDim { m }
+  {
+    \tl_if_exist:cTF { c__igc_dim_#1_tl }
+      { \tl_use:c { c__igc_dim_#1_tl } }
+      { \msg_expandable_error:nnn { igcse } { unknown-token } {#1} 0bp }
+  }
+\NewDocumentCommand \igcDumpTokens { }
+  {
+    \seq_map_inline:Nn \g__igc_dim_names_seq
+      { \iow_term:e { IGC-TOKEN|##1|\tl_use:c { c__igc_dim_##1_tl } } }
+  }
+% \__igc_typ:nnn {ID} {co} {leading}
+\cs_new_protected:Npn \__igc_typ:nnn #1#2#3
+  {
+    \__igc_dim_set:nn { typ.#1.size } {#2}
+    \__igc_dim_set:nn { typ.#1.lead } {#3}
+  }
+
+% ---------------- GEO-01, GEO-02, GEO-07 ----------------
+\igcSetDims{ page.w=637.795bp, page.h=799.37bp, bleed=1.1bp, bleed.max=2.13bp,
+  margin.in=53.86bp, margin.out=48.19bp, frame.w=535.74bp, frame.bottom=731.34bp,
+  frame.x1.recto=589.60bp, frame.x1.verso=583.94bp,
+  sidebar.w=136.06bp, sidebar.w.chapter=136.23bp, gap.sb=14.17bp, main.w=385.52bp,
+  main.x.verso=198.42bp, main.x.recto=204.10bp,
+  sidebar.x.verso=48.19bp, sidebar.x.recto=53.86bp }
+
+% ---------------- GEO-03..05 : TOC (y/x p.iii..v) ----------------
+\igcSetDims{ toc.left.off=75bp, toc.col.pitch=237.64bp, toc.col.w=205bp,
+  toc.x.recto=128.98bp, toc.x.verso=122.83bp,
+  toc.x1.recto=589.60bp, toc.x1.verso=583.90bp,
+  toc.col2.x.recto=366.61bp, toc.col2.x.verso=360.47bp,
+  toc.hang.1=21.0bp, toc.hang.10=26.0bp, toc.hang.sub=22.0bp,
+  toc.lead.iii=11bp, toc.lead.iv=12bp, toc.title.base=120.49bp, toc.cap.top=71.5bp,
+  toc.gap.chapter=16.67bp, toc.gap.unit.chapter=17.3bp, toc.gap.unit=20.2bp,
+  toc.gap.contents.intro=16.67bp, toc.gap.intro.ack=13.83bp,
+  toc.gap.ack.unit=18.61bp, toc.gap.exam=24.09bp,
+  toc.gap.bm=16.67bp, toc.gap.bm.sub=12bp,
+  rul.unit.x.gap=5.08bp, rul.unit.drop=1.0bp }
+
+% M4: baseline phan tu dau trang iv (verso) va v (recto); dung sai canh bao dong
+\igcSetDims{ toc.top.verso=79.17bp, toc.top.recto=77.93bp, toc.line.slop=1bp }
+
+% M5: do them tren mau (bo goc ngang, khe 2 hop, bullet hop, Extended, tieu de)
+\igcSetDims{ tab.radius.x=9.17bp, learn.gap=12.72bp, typ.KWI.bullet=18bp,
+  box.bullet.drop=2.0bp, ext.band.above=10.28bp, ext.band.below=5.22bp,
+  ext.band.in.l=6.21bp, ext.band.in.r=6.09bp, ext.arm.gap=0.25bp,
+  ext.leg=8.5bp, ext.label.dy=26.19bp, ext.label.size.w=31.53bp,
+  sec.after.l2=14.83bp, sec.after.l3=17.67bp, sec.top.sub=79.35bp,
+  chfig.shadow.blur=6bp, ext.label.off=0bp }
+
+% M6: cau hoi (khoang = baseline toi baseline), do tren p.2, p.4, p.5
+\igcSetDims{ q.indent=14.17bp, q.part.gap=17.6bp, ex.q.after.sub=17.67bp,
+  ex.q.after.stem=20.5bp, ex.before=23.66bp, ex.after.we=34.32bp,
+  ex.after.table=28.42bp, side.ex.rise=10bp, side.ex.clear=5.34bp,
+  side.sec.rise=14bp, side.sec.clear=5bp }
+% M6: worked example (x tinh tu mep trai hop)
+\igcSetDims{ we.inset=0.25bp, we.top=70.64bp, we.before=15.44bp,
+  we.label.w=19bp, we.cell.x.lab=30.99bp, we.split.lab=189.73bp,
+  we.right.lab=13.71bp, we.cell.x=11.59bp, we.split=197.0bp, we.right=12.09bp,
+  we.cell.gap.stem=11bp, we.cell.base=11.14bp, we.cell.pad=3.97bp,
+  we.shadow.spread=10bp }
+% M6: bang dinh nghia, hop so, phim may tinh, chi so
+\igcSetDims{ tbl.inset=0.25bp, tbl.before=15.92bp, tbl.row.extra=6.27bp,
+  tbl.text.base=12.77bp, tbl.pad=5.38bp, tbl.pad.right=2bp,
+  numbox.dx=0.3bp, numbox.base=13.52bp, numbox.pitch=30bp, numbox.pad=6.2bp,
+  key.w=21.46bp, key.h=12.0bp, key.sep=2.44bp, key.rise=10bp,
+  key.label.raise=1.4bp, key.label.size=8bp, key.radius=1.2bp,
+  key.face.l=0.9bp, key.face.t=0.5bp, key.face.r=1.2bp, key.face.b=1.1bp }
+
+% ---------------- GEO-06 : chan trang, running header ----------------
+\igcSetDims{ footer.rule.y=758.26bp, footer.rule.w=0.5bp, footer.rule.to.bottom=41.07bp,
+  footer.rule.x0.recto=53.86bp, footer.rule.x1.recto=637.8bp,
+  footer.rule.x0.verso=0bp, footer.rule.x1.verso=583.94bp,
+  footer.label.x.verso=79.94bp, footer.label.x1.recto=556.23bp,
+  footer.label.base.recto=777.13bp, footer.label.base.verso=777.22bp,
+  folio.x.verso=48.19bp, folio.x1.recto=589.61bp,
+  folio.base.recto=778.72bp, folio.base.verso=778.11bp,
+  runhead.base=45.91bp, runhead.x.verso=48.19bp, runhead.title.x.verso=57.8bp,
+  runhead.x1.recto=589.6bp }
+
+% ---------------- GEO-10 / ART : kich thuoc asset (M2) ----------------
+\igcSetDims{ art.header.w=639.2bp, art.h1.h=137.1bp, art.h2.h=70.0bp, art.header.y=-1.1bp,
+  art.h2.body.y=-2.13bp, art.h2.body.h=71bp,
+  art.hl.x=-0.27bp, art.hl.y=-0.25bp, art.hl.w=17.5bp, art.hl.h=69.1bp,
+  art.c.w=82.0bp, art.c.h=43.0bp, art.c.y=757.38bp,
+  art.c.x.verso=-0.12bp, art.c.x.recto=555.93bp,
+  art.strip.a.x0=620.33bp, art.strip.a.x1=629.75bp,
+  art.strip.b.x0=628.94bp, art.strip.b.x1=638.09bp,
+  art.sh.spread=12bp, art.sh.off=0.90bp,
+  art.sh2.left=7.65bp, art.sh2.right=11.8bp, art.sh2.bottom=11.7bp,
+  art.shw.spread=4bp }
+% M2: vi tri x cua header theo mat; header thap trang than rong theo mau
+\igcSetDims{ art.header.x.recto=-1.35bp, art.header.x.verso=0.18bp,
+  art.h2.body.x.recto=-1.26bp, art.h2.body.x.verso=0.09bp }
+% M2: khung chu doc (text.top + text.topskip = baseline dong dau trang vii),
+% so chuong running header (Formata 12), net luoi debuggrid
+\igcSetDims{ text.top=68.14bp, text.topskip=10bp, runhead.num.size=12bp,
+  debug.rule=0.25bp }
+
+% ---------------- GEO-08 : nhip doc ----------------
+\igcSetDims{ base=12bp, parskip.front=6bp, parskip.body=5.67bp, par.pad=24bp,
+  add.mm=2.83bp, list.pitch=14.83bp, list.itemsep=2.83bp,
+  list.before=20.83bp, list.after=17.95bp, hints.after.lead=14.83bp,
+  kw.pitch=13.83bp, kw.lead=11bp, hint.pitch=10bp, note.pitch=12bp,
+  ex.stem=18bp, ex.row=12bp, ex.q=23.66bp, ex.q.exam=19bp,
+  title.to.text=17.71bp, fm.title.to.text=26.5bp, sub.to.text=17.0bp,
+  fm.title.base=120.89bp, fm.text.base=147.39bp, fm.vii.base=78.14bp,
+  sec.before.l1=36.4bp, sec.before.sub=28bp, sec.before.sub.max=33bp,
+  sec.top.base=85.19bp, body.top.base=102.9bp, secn.base.drop=1.0bp }
+
+% ---------------- CMP-17 : danh sach ----------------
+\igcSetDims{ list.bullet.x=5.66bp, list.text.x=19.84bp, list.bullet.drop=2.0bp,
+  list.l2.dash.x=19.84bp, list.l2.text.x=34.0bp, list.sum.text.x=14.21bp }
+
+% ---------------- CMP-12..16 : hop le (3B 6.C) ----------------
+\igcSetDims{ side.anchor=6.6bp, side.anchor.rewind=6.70bp, side.anchor.ff=6.58bp,
+  side.anchor.hint=6.55bp, side.anchor.tip=7.27bp,
+  side.gap=12.7bp, side.gap.front=20.13bp,
+  rw.tri.x=48.52bp, rw.tri.w=9.43bp, rw.tri.h=11.41bp, rw.tri.sep=1.2bp,
+  rw.bar.x0=59.1bp, rw.bar.x1=184.25bp, rw.bar.h=11.41bp,
+  rw.label.x=63.35bp, rw.text.x=48.52bp, rw.text.gap=10.66bp,
+  note.rule.gap=5.92bp, arw.size=9bp,
+  ff.tri.x0=174.90bp, ff.tri.x1=184.32bp, ff.tri.w=9.42bp,
+  ff.label.x1=169.36bp, ff.label.base=8.57bp, ff.text.gap=10.92bp,
+  hint.pad.top=14.85bp, hint.pad.bottom=8.49bp, hint.pad.left=5.0bp,
+  hint.pad.right=4.4bp }
+% Tip: x do tren trang recto vii; *.dy / *.base = khoang cach tu dinh hop
+\igcSetDims{ tip.x0.recto=53.81bp, tip.x1.recto=189.90bp, tip.w=136.09bp, tip.h=97.3bp,
+  tip.right.dy=76.37bp, tip.right.gap=19.9bp,
+  tip.left.x0=57.95bp, tip.left.x1=59.7bp, tip.left.dy=44.43bp,
+  tip.bottom.dy=95.46bp, tip.bottom.x1=189.85bp,
+  tip.bang.cx=58.9bp, tip.bang.w=10bp, tip.bang.h=24.78bp,
+  tip.dot.d=10.0bp, tip.dot.x0=54.04bp, tip.dot.dy=29.16bp,
+  tip.title.x=71.25bp, tip.title.base=18.35bp,
+  tip.text.x=72.07bp, tip.text.gap=12.0bp, tip.text.bottom=5.11bp }
+% M3: toa do nem "!" va khung "[" do tu duong ve cua mau (cac so la do dai
+% tinh tu dinh-trai hop Tip); tip.text.w chon de ngat dong nhu mau (Es)
+\igcSetDims{ tip.bang.top.w=10.33bp, tip.bang.low.x0=1.92bp,
+  tip.bang.low.x1=8.60bp, tip.dot.cy=34.11bp, tip.right.up=20.93bp,
+  tip.left.min=8bp, tip.text.w=110bp }
+% M3: mui ten cuoi ghi chu (ADR-17, Es); nhip than
+\igcSetDims{ arw.adv=7.91bp, arw.w=6.6bp, arw.half=3.4bp, arw.mid=3.0bp,
+  body.rag=36bp, note.rag=14bp, ack.credits.gap=24bp,
+  note.fit=0.2bp, ack.fit=0.6bp }
+
+% ---------------- GEO-09 : trang mo dau chuong, CMP-22..26 ----------------
+\igcSetDims{ num.base=173.50bp, num.x.off=35.09bp, num.x.recto=88.95bp,
+  num.x.verso=83.28bp, num.stroke=2.0bp,
+  title.base1=175.58bp, title.base2=222.58bp, title.lead=47bp,
+  fig.top=251.85bp, fig.top.gap=29.27bp,
+  kwbar.y=199.28bp, kwbar.y1=219.16bp, tab.h=19.88bp, tab.radius=8.5bp,
+  kw.w=136.23bp, kw.title.base=13.55bp, kw.title.shift=-3.3bp,
+  kw.bullet.x=8.50bp, kw.text.x=19.84bp, kw.first.base=12.63bp, kw.bottom=13.5bp,
+  box.item.right=3bp,
+  learn.w=132.39bp, learn.shadow=3.68bp, learn.top.ch1=410.23bp,
+  learn.top.ch2=429.57bp, learn.pad.left=8.50bp, learn.title.base=17.36bp,
+  learn.title.gap=16.67bp, learn.bottom=8.45bp,
+  intro.base.ch1=668.77bp, intro.base.ch2=619.75bp, body.last.base=716.77bp,
+  chfig.cap.photo=21.70bp, chfig.cap.vector=19.58bp,
+  chfig.cap.to.text.3=35.26bp, chfig.cap.to.text.1=32.27bp }
+
+% ---------------- CMP-27 : Extended ----------------
+\igcSetDims{ ext.label.x=38.02bp, ext.bracket.x=39.88bp, ext.arm=20.08bp,
+  ext.foot.in=5.53bp, ext.foot.out=5.10bp, ext.foot.x0=34.78bp, ext.foot.x1=45.41bp,
+  ext.band.x0=54.40bp, ext.band.x1=174.49bp, ext.band.pad=6.15bp }
+
+% ---------------- CMP-28..31 : tieu de muc, cau hoi ----------------
+\igcSetDims{ secn.x1.verso=184.2bp, secn.x1.recto=189.9bp,
+  exhead.x1.verso=184.3bp, exhead.x1.recto=189.9bp,
+  q.num.x.verso=198.4bp, q.num.x.recto=204.1bp,
+  q.text.x.verso=212.55bp, q.text.x.recto=218.2bp,
+  q.sub.text.x.verso=229.5bp, q.tab2.x.verso=305bp, q.tab3.x.verso=396bp }
+
+% ---------------- CMP-32 : worked example ----------------
+\igcSetDims{ we.x0.verso=48.44bp, we.x1.verso=583.69bp, we.w=535.25bp,
+  we.x0.recto=204.1bp, we.x1.recto=583.7bp,
+  wet.tab.w=142.58bp, wet.title.x=9.25bp, wet.title.base=5.45bp,
+  we.stem.base=15.9bp, we.pad.left=11.59bp, we.cell.top=38.9bp,
+  we.cell.bottom=12.25bp, we.cell.gap=3bp, we.cell.row.gap=7.13bp,
+  we.cell.lead=12.0bp, we.cell.extra=3.1bp,
+  we.cell.l.w=158.75bp, we.cell.r.w=331.80bp,
+  we.cell.x0=79.43bp, we.cell.x1=238.17bp, we.cell.x2=569.98bp,
+  we.between=36.0bp, we.to.exercise=34.3bp }
+
+% ---------------- CMP-33, 37..43 ----------------
+\igcSetDims{ tbl.col.1=95.40bp, tbl.col.2=192.95bp, tbl.col.3=96.64bp,
+  tbl.head.h=18.27bp, tbl.row.h.a=41.77bp, tbl.row.h.b=29.77bp,
+  tbl.row.h.c=30.0bp, tbl.row.h.d=30.27bp,
+  numbox.x0=198.7bp, numbox.w=332.6bp, numbox.h=20.5bp,
+  caption.gap=13bp, bodmas.pitch=36bp }
+
+% ---------------- GEO-11 : Summary ----------------
+\igcSetDims{ sum.col1.x=48.19bp, sum.col2.x=343.19bp, sum.col.pitch=295.0bp,
+  sum.col1.w=240bp, sum.col2.w=237bp, sum.text.x=14.2bp,
+  sum.title.base=89.71bp, sum.head1.base=112.21bp,
+  sum.col2.shift=6.4bp, sum.bullet.gap=14.83bp, sum.item.pitch=14.84bp }
+
+% ---------------- GEO-12 : Examination practice ----------------
+\igcSetDims{ exam.panel.x=53.86bp, exam.panel.y=78.88bp,
+  exam.panel.w=535.75bp, exam.panel.h=652.46bp,
+  exam.title.x=85.0bp, exam.qnum.x=87.9bp, exam.qtext.x=104.9bp,
+  exam.sub.x=121.9bp, exam.right.x=575.4bp, exam.src.x1=575.5bp,
+  exam.title.base=106.30bp, exam.sec.base=131.80bp, exam.title.to.sec=25.5bp,
+  exam.sec.to.q=14.84bp, exam.stem=18bp, exam.row=12bp, exam.q=19bp,
+  exam.q.tall=20.5bp, exam.past.gap=27.0bp, exam.src.gap=20.5bp,
+  exam.tab2.x=193.9bp, exam.tab3.x=313.9bp, exam.subtab2.x=205.9bp }
+\igcSetDims{ sum.bullet.drop=2.0bp, sum.rag=0bp,
+  exam.pad.right=14.2bp, exam.pad.bottom=12bp,
+  exam.sh.off=2.4bp, exam.sh.spread=11bp }
+
+% ---------------- CMP-41, 48, 37, 39, 42 : toan va hinh (M7) ----------------
+\igcSetDims{ frac.up=3.5bp, frac.down=2.2bp, frac.axis=2.5bp, frac.pad=0.52bp,
+  dfrac.size=8bp, dfrac.up=5.2bp, dfrac.down=5.4bp, dfrac.axis=2.6bp,
+  efrac.up=6.39bp, efrac.down=7.67bp, efrac.axis=2.6bp,
+  sqrt.sign.w=6.7bp, sqrt.rise=8.4bp, sqrt.depth=0.9bp, sqrt.pad=0.7bp,
+  sqrt.index.size=5.78bp, sqrt.index.raise=4.2bp,
+  bodmas.gap=6bp, graph.rul=0.5bp, graph.rul.fine=0.25bp,
+  graph.label.size=8bp, graph.label.sep=2bp, graph.dot=1.3bp,
+  sieve.cell=17.5bp, sieve.size=8bp, uline.drop=0.9bp, sqrt.gap=1.2bp, graph.line=1bp, vector.unit=1bp, ubrace.h=3bp, list.note.text.x=9.58bp, list.note.drop=3.0bp, nline.tick.top=3bp, nline.axis=11.4bp,
+  nline.pad=6.8bp, graph.before=10bp }
+
+% ---------------- RUL ----------------
+\igcSetDims{ rul.unit=2.0bp, rul.note=0.5bp, rul.tip=1.74bp, rul.tbl=0.5bp,
+  rul.we=0.5bp, rul.we.sep=3.0bp, rul.ext=0.5bp, rul.numbox=0.5bp,
+  rul.frac=0.5bp, rul.frac.max=1.1bp, rul.key=0.5bp }
+\NewExpandableDocumentCommand \igcRulUNIT  { } { \igcDim{rul.unit} }
+\NewExpandableDocumentCommand \igcRulFOOT  { } { \igcDim{footer.rule.w} }
+\NewExpandableDocumentCommand \igcRulNOTE  { } { \igcDim{rul.note} }
+\NewExpandableDocumentCommand \igcRulTIP   { } { \igcDim{rul.tip} }
+\NewExpandableDocumentCommand \igcRulTBL   { } { \igcDim{rul.tbl} }
+\NewExpandableDocumentCommand \igcRulWE    { } { \igcDim{rul.we} }
+\NewExpandableDocumentCommand \igcRulWESEP { } { \igcDim{rul.we.sep} }
+\NewExpandableDocumentCommand \igcRulEXT   { } { \igcDim{rul.ext} }
+
+% ---------------- TYP : {ID}{co}{leading} (3A 2.2) ----------------
+\__igc_typ:nnn {TTL}   {24bp}    {28.8bp}
+\__igc_typ:nnn {FRONT} {9bp}     {13.83bp}
+\__igc_typ:nnn {UNIT}  {11bp}    {13.2bp}
+\__igc_typ:nnn {CHAP}  {9bp}     {11bp}
+\__igc_typ:nnn {SEC}   {9bp}     {11bp}
+\__igc_typ:nnn {BM}    {9bp}     {16.67bp}
+\__igc_typ:nnn {BMSUB} {9bp}     {12bp}
+\__igc_typ:nnn {SUP}   {5.25bp}  {6.3bp}
+\__igc_typ:nnn {FOOT}  {9bp}     {10.8bp}
+\__igc_typ:nnn {FOLIO} {11bp}    {13.2bp}
+\__igc_typ:nnn {BODY}  {10bp}    {12bp}
+\__igc_typ:nnn {NOTE}  {9bp}     {12bp}
+\__igc_typ:nnn {NOTEL} {8bp}     {9.6bp}
+\__igc_typ:nnn {HINT}  {8.5bp}   {10bp}
+\__igc_typ:nnn {TIPT}  {16bp}    {19.2bp}
+\__igc_typ:nnn {BUL}   {18bp}    {12bp}
+\__igc_typ:nnn {RUNIN} {10bp}    {12bp}
+\__igc_typ:nnn {ARW}   {9bp}     {10.8bp}
+\__igc_typ:nnn {NUM}   {113bp}   {135.6bp}
+\__igc_typ:nnn {CHT}   {45.36bp} {47.0bp}
+\__igc_typ:nnn {KWH}   {11bp}    {13.2bp}
+\__igc_typ:nnn {LRH}   {11bp}    {13.2bp}
+\__igc_typ:nnn {KWI}   {9bp}     {11bp}
+\__igc_typ:nnn {CAP}   {8.5bp}   {11.0bp}
+\__igc_typ:nnn {KEY}   {10bp}    {12bp}
+\__igc_typ:nnn {EXT}   {9bp}     {10.8bp}
+\__igc_typ:nnn {SEC1}  {14.5bp}  {17.4bp}
+\__igc_typ:nnn {SECN}  {18bp}    {21.6bp}
+\__igc_typ:nnn {SEC2}  {12.5bp}  {15bp}
+\__igc_typ:nnn {SEC3}  {11bp}    {13.2bp}
+\__igc_typ:nnn {EXH}   {13bp}    {15.6bp}
+\__igc_typ:nnn {QN}    {10bp}    {12bp}
+\__igc_typ:nnn {SUB}   {10bp}    {12bp}
+\__igc_typ:nnn {WET}   {12.5bp}  {15bp}
+\__igc_typ:nnn {WEQ}   {9bp}     {12bp}
+\__igc_typ:nnn {WEA}   {9bp}     {12bp}
+\__igc_typ:nnn {MATH}  {10bp}    {12bp}
+\__igc_typ:nnn {FIG}   {9bp}     {12bp}
+\__igc_typ:nnn {SUMH}  {11bp}    {13.2bp}
+\__igc_typ:nnn {SUMB}  {10bp}    {12bp}
+\__igc_typ:nnn {QN2}   {10bp}    {12bp}
+\__igc_typ:nnn {MARK}  {10bp}    {12bp}
+\__igc_typ:nnn {SRC}   {8bp}     {9.6bp}
+% tham so phu cua TYP
+\igcSetDims{ typ.SUP.raise=2.99bp, typ.MATH.script=5.78bp, typ.MATH.script.wea=5.22bp,
+  typ.BODMAS.cap=24bp, typ.BODMAS.rest=18bp, typ.HINTBUL.size=16bp }
+
+\endinput

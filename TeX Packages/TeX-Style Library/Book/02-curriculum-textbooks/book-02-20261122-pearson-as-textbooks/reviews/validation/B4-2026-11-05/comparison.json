@@ -1,0 +1,527 @@
+{
+  "method": "Exact TeX points; 10pt book ladder scaled uniformly; fixed fontsize calls and geometry unchanged.",
+  "profiles": {
+    "10p5": {
+      "body_tex_pt": 10.5,
+      "documents": {
+        "components": {
+          "pages": 10,
+          "overfull": 0,
+          "underfull": 0,
+          "missing_characters": 0,
+          "font_warnings": 0,
+          "stable": true,
+          "geometry_tex_pt": {
+            "paperwidth": "554.82874",
+            "paperheight": "753.99802",
+            "textwidth": "460.93466",
+            "textheight": "623.11536",
+            "oddsidemargin": "-21.05504",
+            "evensidemargin": "-29.59087",
+            "topmargin": "-41.74557",
+            "headheight": "15.0",
+            "headsep": "17.07164",
+            "footskip": "28.45274"
+          },
+          "size_log": "body=10.5pt; leading=12.6pt",
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands"
+          ],
+          "continuation_pages": [],
+          "common_paragraph": {
+            "page": 2,
+            "line_count": 4,
+            "lines": [
+              "You can find solutions to the equation in all cases by extending the number system to include √−1.",
+              "Since there is no real number that squares to produce −1, the number √−1 is called an imaginary",
+              "number, and is represented using the letter i. Sums of real and imaginary numbers, for example",
+              "3 + 2i, are known as complex numbers."
+            ]
+          },
+          "content_markers": {
+            "Example 1": [
+              2
+            ],
+            "Example 2": [
+              3
+            ],
+            "Exercise 1A": [
+              3
+            ],
+            "Example 3": [
+              4
+            ],
+            "Example 4": [
+              5
+            ],
+            "Exercise 1B": [
+              5
+            ],
+            "Example 5": [
+              6
+            ],
+            "Example 6": [
+              7
+            ],
+            "Exercise 1C": [
+              7
+            ],
+            "Mixed exercise 1": [
+              8
+            ],
+            "Summary of key points": [
+              9
+            ]
+          }
+        },
+        "pagination": {
+          "pages": 20,
+          "overfull": 0,
+          "underfull": 0,
+          "missing_characters": 0,
+          "font_warnings": 0,
+          "stable": true,
+          "geometry_tex_pt": {
+            "paperwidth": "554.82874",
+            "paperheight": "753.99802",
+            "textwidth": "460.93466",
+            "textheight": "623.11536",
+            "oddsidemargin": "-21.05504",
+            "evensidemargin": "-29.59087",
+            "topmargin": "-41.74557",
+            "headheight": "15.0",
+            "headsep": "17.07164",
+            "footskip": "28.45274"
+          },
+          "size_log": "body=10.5pt; leading=12.6pt",
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands"
+          ],
+          "continuation_pages": [
+            4,
+            9,
+            15
+          ],
+          "long_summary_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        },
+        "typography": {
+          "pages": 1,
+          "overfull": 0,
+          "underfull": 0,
+          "missing_characters": 0,
+          "font_warnings": 0,
+          "stable": true,
+          "geometry_tex_pt": {
+            "paperwidth": "554.82874",
+            "paperheight": "753.99802",
+            "textwidth": "460.93466",
+            "textheight": "623.11536",
+            "oddsidemargin": "-21.05504",
+            "evensidemargin": "-29.59087",
+            "topmargin": "-41.74557",
+            "headheight": "15.0",
+            "headsep": "17.07164",
+            "footskip": "28.45274"
+          },
+          "size_log": "body=10.5pt; leading=12.6pt",
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands"
+          ],
+          "continuation_pages": [],
+          "measured_body_pdf_pt": 10.460769653320312,
+          "body_font": "TeXGyreHeros-Regular"
+        }
+      }
+    },
+    "11": {
+      "body_tex_pt": 11.0,
+      "documents": {
+        "components": {
+          "pages": 11,
+          "overfull": 0,
+          "underfull": 1,
+          "missing_characters": 0,
+          "font_warnings": 0,
+          "stable": true,
+          "geometry_tex_pt": {
+            "paperwidth": "554.82874",
+            "paperheight": "753.99802",
+            "textwidth": "460.93466",
+            "textheight": "623.11536",
+            "oddsidemargin": "-21.05504",
+            "evensidemargin": "-29.59087",
+            "topmargin": "-41.74557",
+            "headheight": "15.0",
+            "headsep": "17.07164",
+            "footskip": "28.45274"
+          },
+          "size_log": "body=11pt; leading=13.2pt",
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands",
+            "Underfull \\hbox (badness 1024) in paragraph at lines 45--45"
+          ],
+          "continuation_pages": [
+            5
+          ],
+          "common_paragraph": {
+            "page": 2,
+            "line_count": 4,
+            "lines": [
+              "You can find solutions to the equation in all cases by extending the number system to include",
+              "√−1. Since there is no real number that squares to produce −1, the number √−1 is called an",
+              "imaginary number, and is represented using the letter i. Sums of real and imaginary numbers,",
+              "for example 3 + 2i, are known as complex numbers."
+            ]
+          },
+          "content_markers": {
+            "Example 1": [
+              2
+            ],
+            "Example 2": [
+              3
+            ],
+            "Exercise 1A": [
+              3
+            ],
+            "Example 3": [
+              4
+            ],
+            "Example 3 – continued": [
+              5
+            ],
+            "Example 4": [
+              5
+            ],
+            "Exercise 1B": [
+              6
+            ],
+            "Example 5": [
+              7
+            ],
+            "Example 6": [
+              7
+            ],
+            "Exercise 1C": [
+              8
+            ],
+            "Mixed exercise 1": [
+              9
+            ],
+            "Summary of key points": [
+              10
+            ]
+          }
+        },
+        "pagination": {
+          "pages": 20,
+          "overfull": 0,
+          "underfull": 1,
+          "missing_characters": 0,
+          "font_warnings": 0,
+          "stable": true,
+          "geometry_tex_pt": {
+            "paperwidth": "554.82874",
+            "paperheight": "753.99802",
+            "textwidth": "460.93466",
+            "textheight": "623.11536",
+            "oddsidemargin": "-21.05504",
+            "evensidemargin": "-29.59087",
+            "topmargin": "-41.74557",
+            "headheight": "15.0",
+            "headsep": "17.07164",
+            "footskip": "28.45274"
+          },
+          "size_log": "body=11pt; leading=13.2pt",
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands",
+            "Underfull \\hbox (badness 1024) in paragraph at lines 134--134"
+          ],
+          "continuation_pages": [
+            4,
+            9,
+            15
+          ],
+          "long_summary_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        },
+        "typography": {
+          "pages": 1,
+          "overfull": 0,
+          "underfull": 0,
+          "missing_characters": 0,
+          "font_warnings": 0,
+          "stable": true,
+          "geometry_tex_pt": {
+            "paperwidth": "554.82874",
+            "paperheight": "753.99802",
+            "textwidth": "460.93466",
+            "textheight": "623.11536",
+            "oddsidemargin": "-21.05504",
+            "evensidemargin": "-29.59087",
+            "topmargin": "-41.74557",
+            "headheight": "15.0",
+            "headsep": "17.07164",
+            "footskip": "28.45274"
+          },
+          "size_log": "body=11pt; leading=13.2pt",
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands"
+          ],
+          "continuation_pages": [],
+          "measured_body_pdf_pt": 10.958900451660156,
+          "body_font": "TeXGyreHeros-Regular"
+        }
+      }
+    },
+    "12": {
+      "body_tex_pt": 12.0,
+      "documents": {
+        "components": {
+          "pages": 11,
+          "overfull": 0,
+          "underfull": 0,
+          "missing_characters": 0,
+          "font_warnings": 0,
+          "stable": true,
+          "geometry_tex_pt": {
+            "paperwidth": "554.82874",
+            "paperheight": "753.99802",
+            "textwidth": "460.93466",
+            "textheight": "623.11536",
+            "oddsidemargin": "-21.05504",
+            "evensidemargin": "-29.59087",
+            "topmargin": "-41.74557",
+            "headheight": "15.0",
+            "headsep": "17.07164",
+            "footskip": "28.45274"
+          },
+          "size_log": "body=12pt; leading=14.4pt",
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands"
+          ],
+          "continuation_pages": [],
+          "common_paragraph": {
+            "page": 2,
+            "line_count": 4,
+            "lines": [
+              "You can find solutions to the equation in all cases by extending the number system to",
+              "include √−1. Since there is no real number that squares to produce −1, the number √−1",
+              "is called an imaginary number, and is represented using the letter i. Sums of real and",
+              "imaginary numbers, for example 3 + 2i, are known as complex numbers."
+            ]
+          },
+          "content_markers": {
+            "Example 1": [
+              2
+            ],
+            "Example 2": [
+              3
+            ],
+            "Exercise 1A": [
+              3
+            ],
+            "Example 3": [
+              5
+            ],
+            "Example 4": [
+              5
+            ],
+            "Exercise 1B": [
+              6
+            ],
+            "Example 5": [
+              7
+            ],
+            "Example 6": [
+              7
+            ],
+            "Exercise 1C": [
+              7
+            ],
+            "Mixed exercise 1": [
+              9
+            ],
+            "Summary of key points": [
+              10
+            ]
+          }
+        },
+        "pagination": {
+          "pages": 20,
+          "overfull": 0,
+          "underfull": 0,
+          "missing_characters": 0,
+          "font_warnings": 0,
+          "stable": true,
+          "geometry_tex_pt": {
+            "paperwidth": "554.82874",
+            "paperheight": "753.99802",
+            "textwidth": "460.93466",
+            "textheight": "623.11536",
+            "oddsidemargin": "-21.05504",
+            "evensidemargin": "-29.59087",
+            "topmargin": "-41.74557",
+            "headheight": "15.0",
+            "headsep": "17.07164",
+            "footskip": "28.45274"
+          },
+          "size_log": "body=12pt; leading=14.4pt",
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands"
+          ],
+          "continuation_pages": [
+            4,
+            9,
+            15
+          ],
+          "long_summary_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        },
+        "typography": {
+          "pages": 1,
+          "overfull": 0,
+          "underfull": 0,
+          "missing_characters": 0,
+          "font_warnings": 0,
+          "stable": true,
+          "geometry_tex_pt": {
+            "paperwidth": "554.82874",
+            "paperheight": "753.99802",
+            "textwidth": "460.93466",
+            "textheight": "623.11536",
+            "oddsidemargin": "-21.05504",
+            "evensidemargin": "-29.59087",
+            "topmargin": "-41.74557",
+            "headheight": "15.0",
+            "headsep": "17.07164",
+            "footskip": "28.45274"
+          },
+          "size_log": "body=12pt; leading=14.4pt",
+          "diagnostics": [
+            "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+            "Package unicode-math Warning: I'm going to overwrite the following commands"
+          ],
+          "continuation_pages": [],
+          "measured_body_pdf_pt": 11.955169677734375,
+          "body_font": "TeXGyreHeros-Regular"
+        }
+      }
+    }
+  },
+  "all_geometries_identical": true,
+  "all_inputs_unchanged": true
+}

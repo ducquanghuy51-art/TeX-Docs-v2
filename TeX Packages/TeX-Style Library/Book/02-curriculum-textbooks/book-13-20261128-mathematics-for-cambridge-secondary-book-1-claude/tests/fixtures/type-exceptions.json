@@ -1,0 +1,25 @@
+{
+ "exceptions": [
+  {
+   "type": "h-sans",
+   "page": 13,
+   "sample": 3,
+   "max_abs_error": 0.034,
+   "reason": "Mẫu đơn lẻ vượt ngưỡng trong khi các mẫu khác cùng kiểu đạt: tỉ lệ chữ cái của font thế khác font gốc. Ghi nhận ở M3; người dùng đã được báo, chưa bác."
+  },
+  {
+   "type": "minor",
+   "page": 24,
+   "sample": 2,
+   "max_abs_error": 0.038,
+   "reason": "Mẫu đơn lẻ vượt ngưỡng trong khi các mẫu khác cùng kiểu đạt: tỉ lệ chữ cái của font thế khác font gốc. Ghi nhận ở M3; người dùng đã được báo, chưa bác."
+  },
+  {
+   "type": "call",
+   "page": 20,
+   "sample": 1,
+   "max_abs_error": 0.032,
+   "reason": "Mẫu đơn lẻ vượt ngưỡng trong khi các mẫu khác cùng kiểu đạt: tỉ lệ chữ cái của font thế khác font gốc. Ghi nhận ở M3; người dùng đã được báo, chưa bác."
+  }
+ ]
+}

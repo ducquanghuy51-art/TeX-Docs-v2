@@ -1,0 +1,225 @@
+% showcase.tex — trình diễn mọi thành phần công khai của class mcs. Nội dung tự soạn.
+% Biên dịch từ gốc dự án:  latexmk examples/showcase.tex
+% tests/scripts/verify_showcase.py kiểm rằng mọi lệnh và môi trường công khai đều có mặt ở đây.
+\documentclass{mcs}
+
+% ---- khai thêm mặt chữ, kiểu chữ và số đo (mức thấp)
+\mcsDeclareFace{demo-face}{texgyretermes-italic.otf}{}
+\mcsDeclareType{demo-note}{demo-face}{19}{24}{1}
+\mcsSetMetric{demo/inset}{24}
+
+\begin{document}
+
+% ======================================================== mục lục
+\mcsTheme{front}
+\mcsRunningTitle{Mục lục}
+\setcounter{page}{3}\pagestyle{mcs-toc-first}
+\mcsHero{Mục lục}
+\mcsTocPage[205]{%
+  \mcsTocUnit{Khởi động}{5}
+  \mcsTocGap
+  \mcsTocChapter{1}{Đếm theo quy luật}{7}
+  \mcsTocSection{1.1}{Mảng và các hàng}{8}
+  \mcsTocSection{1.2}{Tiêu đề mục đủ dài để xuống dòng thứ hai trong trang mục lục}{9}
+  \mcsTocClosing{Ôn tập}{14}
+}{%
+  \mcsTocChapter{2}{Hình học trên lưới tọa độ}{15}
+  \mcsTocSection{2.1}{Điểm và đường đi trên lưới}{16}
+  \mcsTocGap
+  \mcsTocBack{Chỉ mục}{24}
+}
+
+% ======================================================== trang giới thiệu
+\clearpage
+\mcsRunningTitle{Lời mở đầu}
+\setcounter{page}{5}\pagestyle{mcs-front}
+\begingroup
+\mcsIntroRhythm
+\mcsColumns{%
+  \mcsUnitHeading{Giới thiệu tài liệu mẫu}
+  Tài liệu này minh họa các thành phần của lớp \texttt{mcs}\mcsTextSup{1}. Mọi câu chữ đều được biên soạn
+  bằng tiếng Việt để kiểm chứng dàn trang.\par
+  \begin{mcsbullets}
+    \mcsFeature{Hộp} nhiều loại hộp sư phạm khác nhau.
+    \item Số thứ tự câu hỏi đóng khung, như \mcsQBox{4} và \mcsQBox*{5}, nằm ngay trong dòng văn bản.
+    \begin{mcsbullets}
+      \item Cấp danh sách thứ hai dùng dấu chấm đen.
+    \end{mcsbullets}
+  \end{mcsbullets}
+  \mcsRunIn{Nhãn đầu đoạn.} Nhãn này được xếp bằng kiểu chữ đậm hơi hẹp.\par
+}{%
+  \mcsNoteLabel{Ghi chú cho bạn đọc:}
+  Ngắt trang được chọn thủ công để mỗi trang được bố cục chính xác.\par
+  \mcsSignature{Nhóm biên soạn mẫu}
+}
+\clearpage
+\endgroup
+
+% ======================================================== mở chương
+\mcsTheme{ch1}
+\setcounter{page}{7}
+\mcsChapterOpener{1}{Đếm theo quy luật}
+\mcsOpenBoxTwo[bottom=620]{296}{Mục tiêu}
+  {\begin{mcsbullets}\item Đếm các đối tượng được xếp thành hàng.\item Mô tả quy luật bằng lời.\end{mcsbullets}}
+  {\begin{mcsbullets}\item Kiểm tra kết quả theo hai cách:
+     \begin{mcsdashes}\item đếm lại\item vẽ hình minh họa.\end{mcsdashes}
+   \end{mcsbullets}}
+\mcsOpenBox[bottom=880]{660}{Ý nghĩa thực tiễn}{Sơ đồ chỗ ngồi, gạch lát sàn\\và khay trứng đều dùng hàng\\và cột.}
+\mcsPinnedPhoto{735}{765}{380}{230}{7}
+\begin{mcsdual}[part=first,tab=Khởi động,tabwidth=326,tabshift=-9,tabup=5,head=74,left=130,top=940,width=845,
+                split=420,bottom=1300,lefthead=Ghi nhớ,righthead=Thử sức]
+  \mcsPair[0][105]{Một hàng gồm năm và một hàng năm nữa tạo thành mười.}{Ba hàng gồm năm phần tử có tất cả bao nhiêu?}
+\end{mcsdual}
+
+% phần tiếp của hộp ở trang sau
+\clearpage\pagestyle{mcs-chapter}
+\begin{mcsdual}[part=last,top=101,width=845,split=420]
+  \mcsPair{Hai hàng sáu phần tử và sáu hàng hai phần tử có cùng tổng số.}{Hãy vẽ cả hai cách sắp xếp đó.}
+\end{mcsdual}
+
+% ======================================================== nội dung chương
+\clearpage
+\setcounter{page}{9}
+\mcsRunningChapter{1}{Đếm theo quy luật}
+\mcsColumns{%
+  \mcsSection{Mảng và các hàng}
+  Một \textbf{mảng} là tập hợp các đối tượng được xếp thành các hàng bằng nhau.\par
+  \mcsAdjust{8}
+  \mcsSubsection{Đọc một mảng}
+  Đếm số phần tử trong một hàng, rồi đếm số hàng.\par
+  \mcsMinor{Mẹo tính nhanh}
+  \begin{mcsdots}
+    \item Xoay mảng thì tổng số phần tử không đổi.
+    \item Số âm được viết với dấu trừ nâng cao: \ng 3.
+  \end{mcsdots}
+  \mcsAdjust{12}
+  \begin{mcsexample}
+    Tính $4 \times 6$.\par
+    \mcsSolution
+    Có 4 hàng, mỗi hàng 6 phần tử, nên $4 \times 6 = 24$.\par
+  \end{mcsexample}
+  \mcsAdjust{12}
+  Điền số vào ô trống: $7 + \mcsBlank = 12$\par
+  \mcsAdjust{12}
+  \hbox to \hsize{\mcsDotLeader}
+  \mcsAdjust{4}
+  {\mcsType{demo-note}\leftskip=\mcsD{demo/inset}Dòng này dùng kiểu chữ khai báo ở phần mở đầu,
+   thụt lề \mcsM{demo/inset} đơn vị.\par}
+}{%
+  \begin{mcsexercise}
+    \mcsLead{Tính nhẩm không dùng máy tính.}
+    \mcsq{Tính giá trị:}
+    \begin{mcsparts}{51/85,232/266}
+      \mcsp{$3 \times 8$}\mcsp{$42 \div 7$}\mcsp{$\ng 2 + 9$}
+      \mcsnewrow
+      \mcsp{Một ý dài hơn tiếp tục}
+      \mcsmore{xuống dòng thứ hai.}
+    \end{mcsparts}
+    \mcsq[extend]{Tìm hai mảng có 18 đối tượng.}
+    \mcsq[challenge]{Có bao nhiêu mảng gồm 36 đối tượng?}
+  \end{mcsexercise}
+  \mcsAdjust{20}
+  Bảng dữ liệu tô màu xen kẽ các cột:\par
+  \begin{mcsdatatable}{Q[c,wd=150\mcsU]Q[c,wd=150\mcsU]}{29}
+    Số hàng & Tổng \\ 2 & 14 \\ 3 & 21
+  \end{mcsdatatable}
+  \mcsAdjust{12}
+  Bảng lưới có tiêu đề in đậm:\par
+  \begin{mcsgridtable}{Q[c,wd=70\mcsU]Q[c,wd=70\mcsU]Q[c,wd=70\mcsU]}{26}
+    $\times$ & 2 & 3 \\ 2 & 4 & 6 \\ 3 & 6 & 9
+  \end{mcsgridtable}
+}
+
+% ======================================================== hộp chức năng
+\clearpage
+\mcsColumns{%
+  \begin{mcscallout}{tech}
+    Thử trình tạo mảng trên màn hình.\par
+    \mcsurl{www.example.org/arrays}\par
+  \end{mcscallout}
+  \mcsAdjust{20}
+  \begin{mcscallout}{invest}
+    \mcsboxhead{Dùng quân đếm}
+    \mcsboxpart{a}{Tạo mọi mảng có thể\\với mười hai quân đếm.}
+    \mcsboxpart{b}{Những số nào chỉ cho đúng hai mảng?}
+  \end{mcscallout}
+  \mcsAdjust{20}
+  \begin{mcsclipping}
+    Cả lớp đếm được 360 viên gạch trên sàn hội trường
+  \end{mcsclipping}
+  \mcsAdjust{20}
+  Trên máy tính, bấm \mcskey{6} \mcskey{$\times$} \mcskey{7} \mcskey{$=$} để kiểm tra.\par
+}{%
+  % lưới ô vẽ từ baseline lên: chừa chỗ khi nó mở đầu cột
+  \mcsAdjust{90}
+  \mcscellgrid{4}{3}{34}{mcs-col-13}\par
+  \mcsAdjust{90}
+  \hbox{\kern70\mcsU\mcsaxistable{Số\\thứ hai}{Số\\thứ nhất}{0/0/1,1/0/4,0/1/2,1/1/5}}
+  \mcsAdjust{200}
+  \hbox{\kern20\mcsU\mcsnumberline{38}{0,1,2,3,4,5,6,7,8,9,10}%
+    {\mcsjump{2}{7}{34}{$+5$}\mcsjump{7}{4}{-52}{$-3$}}}
+  \mcsAdjust{130}
+  \hbox{\kern30\mcsU\mcsnote{Mỗi bước nhảy dịch chuyển\\dọc theo trục số}}
+}
+\mcsbubble{600}{900}{810}{952}{660}{985}{Hãy đếm số bước nhảy,\\đừng đếm số vạch!}
+
+% các thang đo
+\clearpage
+\mcsColumns{%
+  \mcsSubsection{Đọc các thang đo}
+  \mcsAdjust{110}
+  \hbox{\kern210\mcsU\mcsdial{96}{92}{5}{50}{10}{0,10,20,30}{80}{74}}
+  \mcsAdjust{90}
+  \hbox{\kern110\mcsU\mcsruler{96}{10}{5.0,5.1,5.2}{1.3}{96}{-80}}
+}{%
+  \mcsAdjust{80}
+  \hbox{\kern180\mcsU\mcsthermometer{72}{74}{10}{23,22,21,20}{1.6}}
+}
+
+% ======================================================== ôn tập và tóm tắt
+\clearpage
+\mcsHero{Ôn tập}
+% khối rộng cả khối chữ đặt thẳng vào dòng chảy, dưới tiêu đề lớn. TeX bỏ khoảng đứng ở đầu
+% trang, nên cần một hộp rỗng đứng trước.
+\null\mcsAdjust{80}
+\begin{mcsexercise}[title=Bài tập 1,full,height=130]
+  \mcsq{Hãy đặt ba câu hỏi về mảng và trao đổi với bạn cùng bàn.}
+\end{mcsexercise}
+
+\clearpage
+\begin{mcsdual}[tab=Tóm tắt,lefthead=Kiến thức cần nhớ,righthead=Kiểm tra nhanh]
+  \mcsPair{Mỗi hàng trong mảng có số phần tử bằng nhau.}{Hãy vẽ một mảng gồm $15$ dấu chấm.}
+  \mcsPair{Xoay mảng không làm thay đổi tổng số phần tử.}{Viết hai phép nhân tương ứng cho mảng đó.}
+\end{mcsdual}
+
+% ======================================================== Chương 2
+\mcsTheme{ch2}
+\mcsChapterOpener{2}{Hình học trên lưới tọa độ}
+\clearpage\pagestyle{mcs-chapter}
+\mcsRunningChapter{2}{Hình học trên lưới tọa độ}
+\mcsOpenBox{2}{Mục tiêu Chương 2}{%
+  \begin{mcsbullets}
+    \item Xác định tọa độ điểm trên mặt phẳng lưới ô vuông.
+    \item Vẽ đường đi và thực hiện phép tịnh tiến hình học cơ bản.
+  \end{mcsbullets}
+}
+
+\mcsSection{2.1}{Điểm và đường đi trên lưới}
+Mỗi điểm trên lưới tọa độ được xác định duy nhất bởi cặp số $(x, y)$.
+
+\begin{mcsexercise}[title=Bài tập 2.1]
+  \mcsq{Đọc tọa độ các đỉnh của tam giác $ABC$ trên lưới ô vuông và tính diện tích của tam giác đó.}
+\end{mcsexercise}
+
+% ======================================================== chỉ mục
+\mcsTheme{back}
+\setcounter{page}{23}\pagestyle{mcs-index}
+\mcsHero[filled]{Chỉ mục}
+\mcsIndexPage[top=207,bottom=407]
+  {\mcsentry{biểu thức, 8}\mcsentry[1]{rút gọn, 9}\mcsentry[2]{theo nhóm, 9}
+   \mcsindexgap\mcsentry{máy tính, 10}}
+  {\mcsentry{mặt đồng hồ, 12}\mcsindexgap\mcsentry{lưới tọa độ, 16}\mcsseealso{điểm}}
+  {\mcsentry{bước nhảy, 11}\mcsindexgap\mcsentry{trục số, 11}}
+  {\mcsindexragged\mcsentry{thước đo, 12}\mcsentry{bảng số liệu, 9}}
+
+\end{document}

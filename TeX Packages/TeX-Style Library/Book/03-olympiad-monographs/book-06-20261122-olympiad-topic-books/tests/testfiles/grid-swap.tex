@@ -1,0 +1,13 @@
+\ifdefined\olopts\else\def\olopts{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[\olopts]{vnolympiad}
+\begin{document}
+\olympsection{Lưới đổi màu}
+\begin{tikzpicture}
+\olympgrid[chess,swap,cell=6mm,dark=olTeal!25,light=olCrimson!8]{5}{7}{}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\olympgrid[cell=5mm]{3}{3}{2/2/olNavy!30/x}
+\olympbrick[fill=olTeal!30]{1}{1}{2}{1}
+\end{tikzpicture}
+\end{document}

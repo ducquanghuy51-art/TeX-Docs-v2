@@ -1,0 +1,220 @@
+% trial-chapter.tex -- chuong MOI, noi dung tu viet, chi dung lenh danh cho tac
+% gia (README). Vong 1: KHONG chinh tay vi tri, khoang cach hay ngat trang
+% (khong \igcSkipBefore, \igcRowGap, \igcbr, \igcSideAt, \clearpage, \vskip).
+% Muc dich: xem lop tu dan trang moi ra sao.
+\documentclass{igcsemath}
+\begin{document}
+\setcounter{chapter}{2}\setcounter{page}{41}
+\igcUnit{1}{Number}
+\chapter{Ratio, rate and proportion}
+
+\begin{chapteropener}
+\keywords{\item ratio\item equivalent\item simplest form\item rate
+  \item unit price\item direct proportion\item inverse proportion\item scale}
+\learnbox{\item write and simplify ratios
+  \item share a quantity in a given ratio
+  \item work with rates such as speed and unit price
+  \item solve problems using direct and inverse proportion
+  \item read and use the scale of a map or plan.}
+\chapterfigure[w=300bp,h=190bp]{}{A recipe keeps its taste only when the
+  ingredients stay in the same ratio.}
+Cooks, builders and map makers all compare one quantity with another. When a
+recipe for four people has to feed ten, every ingredient must grow by the same
+factor. In this chapter you will learn how to describe these comparisons and
+how to use them to find unknown amounts.
+\end{chapteropener}
+
+\section{Ratio}
+A \keyword{ratio} compares two or more quantities of the same kind. If a jar
+holds 3 red beads for every 5 blue beads, the ratio of red to blue is
+3\,:\,5. The order matters: the ratio of blue to red is 5\,:\,3.
+
+\rewind{You learned to find the highest common factor in an earlier chapter.
+You need it to simplify a ratio.}
+Two ratios are \keyword{equivalent} when one can be made from the other by
+multiplying or dividing every part by the same number. A ratio is in
+\keyword{simplest form} when its parts are whole numbers with no common factor
+other than 1.
+
+\hint{Change all quantities to the same unit before you simplify.}
+To simplify 40\igcthinsp cm : 2\igcthinsp m, first write both lengths in
+centimetres. This gives 40\,:\,200, which simplifies to 1\,:\,5.
+
+\begin{workedexample}
+\westem{Write each ratio in its simplest form.}
+\wecell{\weitem{(a)}{18\,:\,24}\par
+  Divide both parts by 6.}{18\,:\,24 = 3\,:\,4}
+\wecell{\weitem{(b)}{750\igcthinsp g : 3\igcthinsp kg}\par
+  Use grams for both masses.}{750\,:\,3000 = 1\,:\,4}
+\wecell{\weitem{(c)}{\igcfrac{1}{2} : \igcfrac{3}{4}}\par
+  Multiply both parts by 4.}{2\,:\,3}
+\end{workedexample}
+
+\begin{exercise}
+\item Write each ratio in its simplest form.
+\begin{subparts}[cols=4]
+\item 6\,:\,8 \item 15\,:\,35 \item 24\,:\,16 \item 100\,:\,45
+\item 9\,:\,12\,:\,21 \item 0.5\,:\,2 \item 1.2\,:\,3.6
+\item \igcfrac{2}{3} : \igcfrac{1}{6}
+\end{subparts}
+\item Find the missing number in each pair of equivalent ratios.
+\begin{subparts}[cols=3]
+\item 2\,:\,7 = 8\,:\,\igcblank
+\item 5\,:\,3 = \igcblank\,:\,21
+\item 4\,:\,9 = 28\,:\,\igcblank
+\end{subparts}
+\item A school has 420 students and 28 teachers. Write the ratio of students to
+teachers in its simplest form.
+\item A path is 1.5\igcthinsp m wide and 24\igcthinsp m long. Express the width
+to the length as a ratio in simplest form.
+\end{exercise}
+
+\section{Sharing in a given ratio}
+To share an amount in a ratio, first find the total number of equal parts. Then
+find the size of one part and multiply.
+
+\tip{Check your answer by adding the shares. They must give the amount you
+started with.}
+\begin{igcnumlist}
+\item Add the numbers in the ratio to get the total number of parts.
+\item Divide the amount by the total to find one part.
+\item Multiply one part by each number in the ratio.
+\end{igcnumlist}
+
+\begin{workedexample}
+\westem{Share \$360 between Amara and Ben in the ratio 4\,:\,5.}
+\wecell{Total number of parts}{4 + 5 = 9}
+\wecell{Value of one part}{360 \igcop{÷} 9 = 40}
+\wecell{Amara's share and Ben's share}{4 \igcop{×} 40 = \$160 and
+  5 \igcop{×} 40 = \$200}
+\end{workedexample}
+
+\fastforward{You will use the same idea of equal parts when you study
+probability later in the course.}
+\begin{exercise}
+\item Share each amount in the ratio given.
+\begin{subparts}[cols=2]
+\item \$80 in the ratio 3\,:\,5
+\item 96\igcthinsp kg in the ratio 5\,:\,7
+\item 450\igcthinsp ml in the ratio 2\,:\,3\,:\,4
+\item 3 hours in the ratio 1\,:\,2
+\end{subparts}
+\item The angles of a triangle are in the ratio 2\,:\,3\,:\,4. Calculate the
+size of each angle.
+\item Concrete is made from cement, sand and gravel in the ratio 1\,:\,2\,:\,4.
+How much sand is needed to make 3.5 tonnes of concrete?
+\item Two friends buy a game together. They pay in the ratio 7\,:\,3. One of
+them pays \$18 more than the other. Find the price of the game.
+\end{exercise}
+
+\section{Rates}
+A \keyword{rate} compares two quantities of different kinds. Speed compares
+distance with time, and a \keyword{unit price} compares cost with quantity.
+
+\definitiontable{Rate}{What it compares}{Common unit}{%
+  \defrow{\keyword{Speed}}{Distance travelled with time taken.}{km/h, m/s}
+  \defrow{\keyword{Unit price}}{Cost with the amount bought.}{\$/kg}
+  \defrow{\keyword{Density}}{Mass of an object with its volume.}{g/cm\igcsup{3}}
+  \defrow{\keyword{Flow rate}}{Volume of liquid with time.}{litres per minute}}
+
+\subsection{Average speed}
+Average speed is the total distance divided by the total time:
+average speed = \igcdfrac{total distance}{total time}.
+
+\subsubsection{Changing units}
+To change a speed from kilometres per hour to metres per second, multiply by
+1000 and then divide by 3600.
+
+\begin{igcbullet}
+\item 1 kilometre is 1000 metres.
+\item 1 hour is 3600 seconds.
+\item So 72\igcthinsp km/h is the same as 20\igcthinsp m/s.
+\end{igcbullet}
+
+\begin{exercise}
+\item A cyclist rides 45\igcthinsp km in 2 hours 30 minutes. Find the average
+speed in km/h.
+\item Rice costs \$7.20 for 4\igcthinsp kg. Another shop sells
+2.5\igcthinsp kg for \$4.75. Which shop has the lower unit price? Show how you
+decide.
+\item A tap fills a 90 litre tank in 7.5 minutes. Calculate the flow rate in
+litres per minute.
+\end{exercise}
+
+\section{Direct proportion}
+Two quantities are in \keyword{direct proportion} when their ratio stays the
+same. If one doubles, the other doubles too. The graph of one against the other
+is a straight line through the origin.
+
+\hint{In direct proportion, zero of one quantity means zero of the other.}
+The graph shows the cost of ribbon at a market stall.
+
+\begin{igcgraph}[w=250bp,h=150bp,xmax=10,ymin=0,ymax=20,xfine=1,yfine=2]
+\igcgridlines
+\igcxtick{0}{0}\igcxtick{2}{2}\igcxtick{4}{4}\igcxtick{6}{6}\igcxtick{8}{8}
+\igcxtick{10}{10}
+\igcytick{5}{5}\igcytick{10}{10}\igcytick{15}{15}\igcytick{20}{20}
+\igcpolyline{0/0,10/20}
+\igcdots{2/4,5/10,8/16}
+\end{igcgraph}
+\igcfigcaption{The cost of ribbon is directly proportional to its length.}
+
+\begin{workedexample}
+\westem{Five identical notebooks cost \$8.50. Find the cost of 12 notebooks.}
+\wecell{Cost of one notebook}{8.50 \igcop{÷} 5 = \$1.70}
+\wecell{Cost of 12 notebooks}{12 \igcop{×} 1.70 = \$20.40}
+\end{workedexample}
+
+\section{Inverse proportion}
+In \keyword{inverse proportion}, one quantity falls as the other rises so that
+their product stays the same. Six workers who need 10 days for a job would
+need 5 days if there were twelve of them, working at the same rate.
+
+\livingmaths
+\begin{exercise}
+\item Eight pumps empty a pool in 9 hours. How long would 6 pumps take?
+\item A box of food feeds 15 hikers for 8 days. For how many days would it
+feed 20 hikers?
+\item On a map with a \keyword{scale} of 1\,:\,50\igcthinsp000, two villages
+are 7.4\igcthinsp cm apart. Find the real distance in kilometres.
+\item State whether each pair is in direct proportion, inverse proportion or
+neither. Give a reason each time.
+\begin{subparts}
+\item The number of tickets bought and the total cost, when every ticket has
+the same price.
+\item The speed of a train and the time it takes to cover a fixed distance.
+\item The age of a child and the height of the child.
+\end{subparts}
+\end{exercise}
+
+\begin{chaptersummary}
+\summarycolumn{You should know:}{%
+\item a ratio compares quantities of the same kind
+\item a rate compares quantities of different kinds
+\item in direct proportion the ratio stays the same
+\item in inverse proportion the product stays the same}
+\summarycolumn{You should be able to:}{%
+\item simplify a ratio
+\item share an amount in a given ratio
+\item calculate and compare rates
+\item solve problems about proportion
+\item use a map scale}
+\end{chaptersummary}
+
+\begin{exampractice}
+\examsection{Exam-style questions}
+\item Write 36\,:\,84 in its simplest form.
+\exammarks{1}
+\item Share \$630 in the ratio 2\,:\,3\,:\,4.
+\exammarks{3}
+\item A car travels 195\igcthinsp km at an average speed of 78\igcthinsp km/h.
+Work out the time taken. Give your answer in hours and minutes.
+\exammarks{3}
+\item \textit{y} is directly proportional to \textit{x}. When \textit{x} = 6,
+\textit{y} = 15. Find \textit{y} when \textit{x} = 14.
+\exammarks{2}
+\item Twelve painters can paint a block of flats in 15 days.
+How many painters are needed to finish the work in 9 days?
+\exammarks{2}
+\end{exampractice}
+\end{document}

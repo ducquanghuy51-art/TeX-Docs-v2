@@ -1,0 +1,112 @@
+% mcs-index.sty — CMP-37: chỉ mục bốn cột (lưới GEO-IDX).
+% Trang chỉ mục là trang tĩnh: tác giả tự chia mục vào cột; dải trang nhập nguyên văn.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mcs-index}[2026/11/29 v0.1 mcs index]
+
+\RequirePackage{mcs-core}
+\RequirePackage{tikz}
+
+% \mcsentry[<cấp 0|1|2>]{chữ}: một mục. Dòng nối (tự xuống dòng hoặc \\) treo tại idx/runover,
+% tính từ đầu cột, chung cho mọi cấp.
+\newcommand\mcsentry[2][0]{%
+  \par
+  \ifcsname mcs@idxindent@#1\endcsname\else
+    \PackageError{mcs-index}{Cấp mục '#1' không có}{Chỉ có cấp 0, 1, 2.}%
+  \fi
+  {\leftskip=\mcsD{idx/runover}\relax
+   \parindent=\dimexpr\csname mcs@idxindent@#1\endcsname\mcsU-\mcsD{idx/runover}\relax
+   \def\\{\unskip\nobreak\hfil\break}%
+   \indent #2\par}}
+\expandafter\def\csname mcs@idxindent@0\endcsname{0}
+\expandafter\def\csname mcs@idxindent@1\endcsname{\mcsM{idx/sub}}
+\expandafter\def\csname mcs@idxindent@2\endcsname{\mcsM{idx/subsub}}
+
+% \mcsseealso[<cấp>]{đích; đích}
+\newcommand\mcsseealso[2][1]{\mcsentry[#1]{\textit{see also} #2}}
+
+% Ngăn giữa hai nhóm chữ cái: không có chữ tiêu đề, chỉ thêm nửa dòng. Khi cột phải bằng đáy,
+% đây là chỗ co giãn.
+\newcommand\mcsindexgap{\par\vskip\mcsD{idx/group} plus 1fil\relax}
+% Cột này không cần bằng đáy.
+\newcommand\mcsindexragged{\gdef\mcs@idxragged{1}}
+
+% ---------------------------------------------------------------- một trang bốn cột
+% \mcsIndexPage[top=<baseline đầu>,bottom=<baseline cuối>]{cột 1}{cột 2}{cột 3}{cột 4}
+% Bỏ bottom: mỗi cột cao tự nhiên. Có bottom: các cột kết thúc cùng baseline đó (trừ cột gọi
+% \mcsindexragged). Cột cao quá đáy, hoặc quá vùng thân, là LỖI.
+\ExplSyntaxOn
+\keys_define:nn { mcs / index }
+  {
+    top    .tl_set:N = \l_mcs_itop_tl,
+    bottom .tl_set:N = \l_mcs_ibottom_tl,
+  }
+\NewDocumentCommand \mcs@indexkeys { m }
+  {
+    \tl_set:Nx \l_mcs_itop_tl { \mcsM { idx/top } }
+    \tl_set:Nn \l_mcs_ibottom_tl { 0 }
+    \keys_set:nn { mcs / index } { #1 }
+  }
+\cs_new:Npn \mcs@itop { \l_mcs_itop_tl }
+\cs_new:Npn \mcs@ibottom { \l_mcs_ibottom_tl }
+\ExplSyntaxOff
+
+\newbox\mcs@idxbox
+\newcount\mcs@idxcol
+\NewDocumentCommand\mcsIndexPage{O{}+m+m+m+m}{%
+  \par
+  \mcs@indexkeys{#1}%
+  \mcs@idxcol=0
+  \edef\mcs@idxleft{\mcsM{\ifodd\value{page}geo/inner\else geo/outer\fi}}%
+  \mcs@idxcolumn{#2}\mcs@idxcolumn{#3}\mcs@idxcolumn{#4}\mcs@idxcolumn{#5}%
+  \nointerlineskip\hbox{}\nointerlineskip}
+
+\newcommand\mcs@idxlist[1]{%
+  \hsize=\mcsD{idx/colwidth}\relax \linewidth=\hsize
+  \normalfont\mcsType{index}\color{black}\parskip=0pt \lineskiplimit=-\maxdimen
+  \rightskip=0pt plus 1fil \parfillskip=0pt plus 1fil
+  \hyphenpenalty=10000 \exhyphenpenalty=10000
+  % hộp rỗng định mốc: dòng đầu thấp hơn nó đúng một nhịp dòng
+  \hbox{}#1\par
+  \dimen0=\prevdepth \kern-\dimen0 }
+
+\newcommand\mcs@idxcolumn[1]{%
+  \advance\mcs@idxcol1
+  \gdef\mcs@idxragged{0}%
+  % lượt 1: chiều cao tự nhiên
+  \setbox\mcs@idxbox=\vbox{\mcs@idxlist{#1}}%
+  \dimen2=\dimexpr\mcs@itop\mcsU-\mcsD{idx/pitch}+\ht\mcs@idxbox\relax    % baseline cuối tự nhiên
+  \ifdim\dimen2>\mcsD{geo/body-bottom}%
+    \PackageError{mcs-index}{Cột chỉ mục \the\mcs@idxcol\space tràn vùng thân (trang \thepage)}%
+      {Chuyển mục sang cột hoặc trang sau.}%
+  \fi
+  \ifdim\mcs@ibottom pt>0pt
+    \ifdim\dimen2>\dimexpr\mcs@ibottom\mcsU+0.6pt\relax
+      \PackageError{mcs-index}{Cột chỉ mục \the\mcs@idxcol\space thấp hơn đáy đã khai (trang \thepage)}%
+        {Chuyển mục sang cột sau.}%
+    \fi
+    % cột đã sát đáy (chênh do làm tròn nhịp dòng) thì giữ chiều cao tự nhiên
+    \ifdim\dimen2<\dimexpr\mcs@ibottom\mcsU\relax
+    \if0\mcs@idxragged
+      % lượt 2: giãn các khoảng ngăn nhóm cho bằng đáy
+      \setbox\mcs@idxbox=\vbox to\dimexpr\mcs@ibottom\mcsU-\mcs@itop\mcsU+\mcsD{idx/pitch}\relax
+        {\mcs@idxlist{#1}\vskip0pt plus 0.0001fil}%
+      \dimen2=\dimexpr\mcs@ibottom\mcsU\relax
+    \fi\fi
+  \fi
+  \mcs@idxplace}
+
+\newcommand\mcs@idxplace{%
+  \newbox\mcs@idxstore
+  \global\setbox\mcs@idxstore=\box\mcs@idxbox
+  \edef\mcs@idxcall{\noexpand\mcs@idxdraw
+    {\the\numexpr\mcs@idxleft\relax}{\mcsM{idx/col\the\mcs@idxcol}}{\the\dimen2}{\the\mcs@idxstore}}%
+  \expandafter\mcs@idxqueue\expandafter{\mcs@idxcall}}
+\newcommand\mcs@idxqueue[1]{\AddToHookNext{shipout/foreground}{\put(0,0){#1}}}
+% #1 mép khối chữ, #2 vị trí cột, #3 baseline cuối (độ dài), #4 hộp
+\newcommand\mcs@idxdraw[4]{%
+  \begin{tikzpicture}[x=\mcsU,y=-\mcsU]
+    \useasboundingbox (0,0) rectangle (0,0);
+    \node[anchor=base west,inner sep=0pt,outer sep=0pt] at ([yshift=-#3]#1+#2,0) {\box#4};
+  \end{tikzpicture}}
+
+\endinput

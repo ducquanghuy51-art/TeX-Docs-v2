@@ -1,0 +1,54 @@
+{
+  "pdf_ua_claimed": false,
+  "full_structure_tree": false,
+  "tested_text_extractor": "Poppler pdftotext, default and raw",
+  "screen_reader_certification": false,
+  "reading_order_tests": [
+    {
+      "mode": "default",
+      "markers_in_order": true,
+      "unicode_actualtext_once": true
+    },
+    {
+      "mode": "raw",
+      "markers_in_order": true,
+      "unicode_actualtext_once": true
+    }
+  ],
+  "pdf_content": {
+    "main": {
+      "figure_descriptions": 1,
+      "actualtext_spans": 3440,
+      "artifacts": 2,
+      "lang": "vi-VN",
+      "structure_tree": false
+    },
+    "print": {
+      "figure_descriptions": 1,
+      "actualtext_spans": 3293,
+      "artifacts": 2,
+      "lang": "vi-VN",
+      "structure_tree": false
+    },
+    "reading": {
+      "figure_descriptions": 1,
+      "actualtext_spans": 3089,
+      "artifacts": 2,
+      "lang": "vi-VN",
+      "structure_tree": false
+    },
+    "accessibility-test": {
+      "figure_descriptions": 1,
+      "actualtext_spans": 484,
+      "artifacts": 0,
+      "lang": "vi-VN",
+      "structure_tree": false
+    }
+  },
+  "known_limits": [
+    "No complete document structure tree",
+    "No automatic MathML",
+    "ActualText extraction varies by viewer; observed MuPDF/PyMuPDF splitting or repetition in some spans",
+    "Handwriting worksheets are not interactive PDF forms"
+  ]
+}

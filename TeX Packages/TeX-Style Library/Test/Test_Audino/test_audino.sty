@@ -1,0 +1,566 @@
+%%==========================================================================
+%%  test_audino.sty — Exam and Solution Formatting Package (Audino Style)
+%%  Engine   : XeLaTeX or LuaLaTeX (requires fontspec)
+%%  Fonts    : TeX Gyre Pagella (serif) + TeX Gyre Heros (sans-serif)
+%%  Options  :
+%%    - Palette  : navy (default) | forest | burgundy | mono
+%%    - Solution : solution (default) | nosolution
+%%  Commands :
+%%    - \setaudino{...} / \audinosetup{...}
+%%    - \audinoExamHeader / \audinoHeader
+%%    - \audinoExamEnd / \audinoEnd
+%%    - \audinoSolutionHeader
+%%    - \audinoSolutionEnd
+%%    - \pts{<points>}                      (inline question points badge)
+%%    - \rubric{<points>} / \score{...}     (step marking rubric badge)
+%%    - \answer{<result>}                   (final answer badge)
+%%  Environments:
+%%    - \begin{problem}[<points>]{<title>} ... \end{problem}
+%%    - \begin{solution}[<title>]          ... \end{solution}
+%%==========================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{test_audino}[2026/10/30 v2.0 Audino Exam & Solution Package]
+
+\RequirePackage{iftex}
+\ifXeTeX\else\ifLuaTeX\else
+  \PackageError{test_audino}{XeLaTeX or LuaLaTeX required}
+  {Package test_audino requires fontspec and OpenType fonts. Please compile using XeLaTeX or LuaLaTeX.}
+\fi\fi
+
+%--------------------------------------------------------------------------
+%  Color Palettes & Package Options
+%--------------------------------------------------------------------------
+\def\audino@cMain{1F3A5F}\def\audino@cDeep{0F2240}
+\def\audino@cSoft{EAF0F8}\def\audino@cGold{C8963E}\def\audino@cRed{9B2335}
+
+% Solution visibility flag (default: true)
+\newif\ifaudino@solution
+\audino@solutiontrue
+
+% Font management flag (default: true)
+\newif\ifaudino@loadfont
+\audino@loadfonttrue
+
+% Theme options
+\DeclareOption{navy}{}
+\DeclareOption{forest}{%
+  \def\audino@cMain{1E4D3B}\def\audino@cDeep{0E2B20}\def\audino@cSoft{E8F2EC}%
+}
+\DeclareOption{burgundy}{%
+  \def\audino@cMain{7A1F2B}\def\audino@cDeep{4A0F18}\def\audino@cSoft{F6ECEE}%
+}
+\DeclareOption{mono}{%
+  \def\audino@cMain{222222}\def\audino@cDeep{111111}\def\audino@cSoft{EFEFEF}%
+  \def\audino@cGold{7A7A7A}\def\audino@cRed{222222}%
+}
+
+% Solution mode options
+\DeclareOption{solution}{\audino@solutiontrue}
+\DeclareOption{solutions}{\audino@solutiontrue}
+\DeclareOption{nosolution}{\audino@solutionfalse}
+\DeclareOption{nosolutions}{\audino@solutionfalse}
+
+% Font system options
+\DeclareOption{font}{\audino@loadfonttrue}
+\DeclareOption{nofont}{\audino@loadfontfalse}
+
+\ProcessOptions\relax
+
+%--------------------------------------------------------------------------
+%  Required Packages & Unified Typography Engine
+%--------------------------------------------------------------------------
+\RequirePackage{amsmath}
+\ifaudino@loadfont
+  \RequirePackage{unicode-math}
+  \setmainfont{TeX Gyre Pagella}[Ligatures=TeX]
+  \setsansfont{TeX Gyre Heros}[Scale=MatchLowercase,Ligatures=TeX]
+  \setmathfont{TeX Gyre Pagella Math}
+  \newfontfamily\audinoDisp{TeX Gyre Pagella}[Ligatures=TeX]
+  \newfontfamily\audinoSans{TeX Gyre Heros}[Scale=MatchLowercase,Ligatures=TeX]
+\else
+  \RequirePackage{fontspec}
+  \newfontfamily\audinoDisp{TeX Gyre Pagella}[Ligatures=TeX]
+  \newfontfamily\audinoSans{TeX Gyre Heros}[Scale=MatchLowercase,Ligatures=TeX]
+\fi
+
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,shapes.geometric,shadows.blur}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage{needspace}
+
+% Define color palette
+\definecolor{audinoMain}{HTML}{\audino@cMain}
+\definecolor{audinoDeep}{HTML}{\audino@cDeep}
+\definecolor{audinoSoft}{HTML}{\audino@cSoft}
+\definecolor{audinoGold}{HTML}{\audino@cGold}
+\definecolor{audinoRed}{HTML}{\audino@cRed}
+
+% Diamond ornament symbol
+\newcommand{\audinoDiamond}{\raisebox{.12ex}{\tikz\fill[audinoGold](0,0)--(.075,.11)--(0,.22)--(-.075,.11)--cycle;}}
+
+% Standard Candidate Digit Boxes (e.g. for Candidate ID / SBD)
+\newcommand{\audinoDigitBoxes}[1][6]{%
+  \tikz[baseline=-.6ex,line width=.45pt,draw=audinoMain!40]{
+    \foreach \i in {1,...,#1}{
+      \node[draw,minimum width=4.5mm,minimum height=5.5mm,rounded corners=1.2pt,inner sep=0pt,fill=white] at (\i*0.5-0.5,0){};
+    }
+  }%
+}
+
+% Standard Candidate Form Field (Hairline Baseline Guide)
+\newcommand{\audinoField}[2]{\leavevmode\hbox to #2{\textbf{\audinoSans\small #1:}\kern.4em%
+  {\color{audinoMain!30}\leaders\vrule height -1.5pt depth 1.95pt\hfil}}}
+
+%--------------------------------------------------------------------------
+%  Default Display Labels (Configurable via \setaudino)
+%--------------------------------------------------------------------------
+\def\audino@lblProblem{BÀI}
+\def\audino@lblProblemCont{(tiếp)}
+\def\audino@lblPoints{ĐIỂM}
+\def\audino@lblPtsUnit{\,đ}
+\def\audino@lblOfficial{ĐỀ CHÍNH THỨC}
+\def\audino@lblCode{MÃ ĐỀ}
+\def\audino@lblTime{THỜI GIAN LÀM BÀI}
+\def\audino@lblProblems{SỐ BÀI}
+\def\audino@lblTotalPoints{TỔNG ĐIỂM}
+\def\audino@lblPages{SỐ TRANG}
+\def\audino@lblCandidate{THÍ SINH}
+\def\audino@lblName{Họ và tên}
+\def\audino@lblCandidateId{Số báo danh}
+\def\audino@lblClass{Lớp}
+\def\audino@lblRoom{Phòng thi}
+\def\audino@lblInvigilator{Chữ ký giám thị}
+\def\audino@lblInstruction{Thí sinh không được sử dụng tài liệu. Giám thị coi thi không giải thích gì thêm.}
+\def\audino@lblExamEnd{HẾT}
+\def\audino@lblSolutionBadge{HƯỚNG DẪN CHẤM \& ĐÁP ÁN}
+\def\audino@lblSolutionEyebrow{BẢN HƯỚNG DẪN CHẤM CHI TIẾT}
+\def\audino@lblScale{Thang điểm}
+\def\audino@lblSolutionDefaultTitle{HƯỚNG DẪN GIẢI \& BIỂU ĐIỂM}
+\def\audino@lblAnswer{Đáp số:}
+\def\audino@lblSolutionEnd{HẾT HƯỚNG DẪN CHẤM}
+\def\audino@lblPagePrefix{Trang}
+\def\audino@lblSolutionFooter{Hướng dẫn giải \& Biểu điểm}
+
+%--------------------------------------------------------------------------
+%  Problem Environment & Item Badges
+%--------------------------------------------------------------------------
+% Sub-question item badge (a, b, c...)
+\DeclareRobustCommand{\audinoItemLabel}[1]{%
+  \tikz[baseline=(c.base)]\node[circle,draw=audinoMain,fill=audinoSoft,text=audinoMain,
+    inner sep=0pt,minimum size=4.6mm,line width=.5pt,font=\audinoSans\bfseries\footnotesize](c){#1};}
+
+% Sub-question points badge at end of line (Soft-Pill Design)
+\DeclareRobustCommand{\pts}[1]{\unskip\nobreak\hfill\nobreak\hspace{.6em}%
+  \tikz[baseline=(n.base)]\node[fill=audinoGold!14,draw=audinoGold!70,rounded corners=2.5pt,
+    inner xsep=4.2pt,inner ysep=1.5pt,text=audinoGold!50!black,
+    font=\audinoSans\bfseries\fontsize{7.5}{8}\selectfont,line width=.45pt](n){#1\audino@lblPtsUnit};}
+\let\point\pts
+
+% Problem Counter
+\newcounter{audinoProblem}
+\newsavebox{\audino@titlebox}
+
+\newtcolorbox[use counter=audinoProblem,number format=\arabic]{problem}[2][]{%
+  enhanced, breakable,
+  colback=white, colframe=audinoMain!25, boxrule=.5pt,
+  arc=4pt, sharp corners=west,
+  borderline west={1.55cm}{0pt}{audinoMain},
+  left=2.1cm, right=12pt, top=11pt, bottom=11pt,
+  before skip=18pt, after skip=14pt, before app={\Needspace{3.5cm}},
+  drop fuzzy shadow=audinoMain!35,
+  coltitle=audinoMain, fonttitle=\audinoDisp\bfseries\fontsize{14}{17}\selectfont,
+  attach title to upper={\par\nobreak},
+  after title={\ifx\relax#2\relax\else\par\nobreak\vspace{6.5pt}\nobreak\fi},
+  title={%
+    \ifx\relax#2\relax\mbox{}\else
+      \sbox\audino@titlebox{\audinoDisp\bfseries\fontsize{14}{17}\selectfont #2}%
+      \begin{minipage}[t]{\dimexpr\linewidth-\ifx\relax#1\relax 0pt\else 2.5cm\fi\relax}\raggedright
+        #2\par\nointerlineskip\vspace{3.5pt}%
+        \ifdim\wd\audino@titlebox>\linewidth
+          {\color{audinoGold}\rule{\linewidth}{1.2pt}}%
+        \else
+          {\color{audinoGold}\rule{\wd\audino@titlebox}{1.2pt}}%
+        \fi
+      \end{minipage}%
+    \fi
+  },
+  overlay unbroken and first={%
+    \node[anchor=north,text=white,font=\audinoSans\bfseries\fontsize{6.6}{7}\selectfont,inner sep=0pt]
+      at ([xshift=.775cm,yshift=-.8cm]frame.north west){\addfontfeature{LetterSpace=18}\audino@lblProblem};
+    \node[anchor=north,text=white,inner sep=0pt]
+      at ([xshift=.775cm,yshift=-1.12cm]frame.north west){\audinoDisp\bfseries\fontsize{30}{30}\selectfont\thetcbcounter};
+    \draw[audinoGold,line width=1.3pt,line cap=round]
+      ([xshift=.455cm,yshift=-2.25cm]frame.north west)--++(.64cm,0);
+    \ifx\relax#1\relax\else
+      % 3D Ribbon Fold & Notch (Golden Ratio Proportions & Photocopy-Safe Edge)
+      \fill[audinoGold!70!black] ([xshift=-2.35cm]frame.north east) -- ++(0,2pt) -- ++(1.55cm,0) -- ++(0,-2pt) -- cycle;
+      \fill[audinoGold!40!black] ([xshift=-2.35cm]frame.north east) -- ++(0,2pt) -- ++(-2pt,0) -- cycle;
+      \fill[audinoGold!40!black] ([xshift=-0.80cm]frame.north east) -- ++(0,2pt) -- ++(2pt,0) -- cycle;
+      \fill[audinoGold] ([xshift=-2.35cm]frame.north east) -- ++(1.55cm,0)
+                       -- ++(0,-1.62cm) -- ++(-.775cm,.32cm) -- ++(-.775cm,-.32cm) -- cycle;
+      \draw[audinoGold!80!black,line width=.45pt,line join=round]
+        ([xshift=-2.35cm]frame.north east) -- ++(0,-1.62cm) -- ++(.775cm,.32cm) -- ++(.775cm,-.32cm) -- ++(0,1.62cm);
+      \node[text=white,inner sep=0pt] at ([xshift=-1.575cm,yshift=-.52cm]frame.north east)
+        {\audinoDisp\bfseries\fontsize{15}{15}\selectfont #1};
+      \node[text=white,inner sep=0pt] at ([xshift=-1.575cm,yshift=-.92cm]frame.north east)
+        {\audinoSans\bfseries\fontsize{5.8}{6}\selectfont\addfontfeature{LetterSpace=18}\audino@lblPoints};
+    \fi},
+  overlay middle and last={%
+    \node[anchor=north,text=white,font=\audinoSans\bfseries\fontsize{6.6}{7}\selectfont,inner sep=0pt,align=center]
+      at ([xshift=.775cm,yshift=-.55cm]frame.north west){\addfontfeature{LetterSpace=10}\audino@lblProblem~\thetcbcounter\\[-1pt]\audino@lblProblemCont};},
+}
+
+% Standard sub-question enumerate list styling
+\setlist[enumerate,1]{label=\audinoItemLabel{\alph*},leftmargin=1.05cm,itemsep=5pt,topsep=3pt,labelsep=7pt}
+
+%--------------------------------------------------------------------------
+%  Solution Environment & Badges
+%--------------------------------------------------------------------------
+% Marking rubric badge aligned to the right (Soft-Pill Design)
+\DeclareRobustCommand{\rubric}[1]{\unskip\nobreak\hfill\penalty50\hskip.8em\hbox{}\nobreak\hfill%
+  \tikz[baseline=(b.base)]\node[fill=audinoGold!10,draw=audinoGold!65,rounded corners=2.5pt,
+    inner xsep=4.2pt,inner ysep=1.5pt,text=audinoGold!55!black,
+    font=\audinoSans\bfseries\fontsize{7.2}{8}\selectfont,line width=.45pt](b){[#1\audino@lblPtsUnit]};}
+\let\score\rubric
+
+% Final Answer Badge
+\DeclareRobustCommand{\answer}[1]{%
+  \par\vspace{5pt}\noindent
+  \tikz[baseline=(d.base)]\node[fill=audinoMain!8,draw=audinoMain!35,rounded corners=3pt,
+    inner xsep=7pt,inner ysep=3.5pt,text=audinoMain,font=\audinoSans\bfseries\footnotesize,line width=.5pt](d){\textbf{\audino@lblAnswer}\ #1};\par}
+
+% Solution container box
+\newtcolorbox{audino@solutionbox}[1][]{%
+  enhanced, breakable,
+  colback=audinoSoft!20, colframe=audinoGold!75!black, boxrule=.55pt,
+  arc=3pt,
+  left=10pt, right=10pt, top=9pt, bottom=9pt,
+  before skip=9pt, after skip=6pt,
+  coltitle=audinoGold!65!black,
+  fonttitle=\audinoSans\bfseries\footnotesize,
+  attach boxed title to top left={xshift=10pt, yshift=-4pt},
+  boxed title style={%
+    colback=white, colframe=audinoGold, boxrule=.65pt, arc=2pt,
+    left=5pt, right=5pt, top=1.5pt, bottom=1.5pt
+  },
+  title={%
+    \tikz[baseline=-.6ex,line width=.7pt,audinoGold!70!black]{
+      \draw(0,0)circle(.11);
+      \draw(.11,0)--++(.15,0)--++(0,-.06);
+      \draw(.20,0)--++(0,-.04);
+    }\;\;%
+    \if\relax\detokenize{#1}\relax \audino@lblSolutionDefaultTitle\else #1\fi
+  }
+}
+
+% Solution Environment (rendered only if \ifaudino@solution is true)
+\NewDocumentEnvironment{solution}{ O{} +b }{%
+  \ifaudino@solution
+    \begin{audino@solutionbox}[#1]
+      #2
+    \end{audino@solutionbox}
+  \fi
+}{}
+
+\newcommand{\audinoSolutiontrue}{\audino@solutiontrue}
+\newcommand{\audinoSolutionfalse}{\audino@solutionfalse}
+
+%--------------------------------------------------------------------------
+%  Metadata Configuration Keys (\setaudino / \audinosetup)
+%--------------------------------------------------------------------------
+\def\audino@dept{SỞ GIÁO DỤC VÀ ĐÀO TẠO}\def\audino@school{TÊN TRƯỜNG}
+\def\audino@exam{KỲ KIỂM TRA}\def\audino@year{NĂM HỌC 2026 – 2027}
+\def\audino@eyebrow{ĐỀ KIỂM TRA CHẤT LƯỢNG}\def\audino@subject{MÔN HỌC}
+\def\audino@sub{Lớp 12}\def\audino@code{101}\def\audino@time{90 phút}
+\def\audino@problems{04}\def\audino@points{10,0}
+
+\pgfkeys{/audino/.is family, /audino,
+  dept/.store in=\audino@dept,
+  school/.store in=\audino@school,
+  exam/.store in=\audino@exam,
+  year/.store in=\audino@year,
+  eyebrow/.store in=\audino@eyebrow,
+  subject/.store in=\audino@subject,
+  sub/.store in=\audino@sub,
+  code/.store in=\audino@code,
+  time/.store in=\audino@time,
+  problems/.store in=\audino@problems,
+  points/.store in=\audino@points,
+  solution/.is if=audino@solution,
+  % Optional label overrides
+  label/problem/.store in=\audino@lblProblem,
+  label/points/.store in=\audino@lblPoints,
+  label/ptsUnit/.store in=\audino@lblPtsUnit,
+  label/time/.store in=\audino@lblTime,
+  label/problems/.store in=\audino@lblProblems,
+  label/totalPoints/.store in=\audino@lblTotalPoints,
+  label/pages/.store in=\audino@lblPages,
+  label/code/.store in=\audino@lblCode,
+  label/official/.store in=\audino@lblOfficial,
+  label/candidate/.store in=\audino@lblCandidate,
+  label/name/.store in=\audino@lblName,
+  label/candidateId/.store in=\audino@lblCandidateId,
+  label/class/.store in=\audino@lblClass,
+  label/room/.store in=\audino@lblRoom,
+  label/invigilator/.store in=\audino@lblInvigilator,
+  label/instruction/.store in=\audino@lblInstruction,
+  label/examEnd/.store in=\audino@lblExamEnd,
+  label/solutionBadge/.store in=\audino@lblSolutionBadge,
+  label/solutionEyebrow/.store in=\audino@lblSolutionEyebrow,
+  label/scale/.store in=\audino@lblScale,
+  label/solutionDefaultTitle/.store in=\audino@lblSolutionDefaultTitle,
+  label/answer/.store in=\audino@lblAnswer,
+  label/solutionEnd/.store in=\audino@lblSolutionEnd,
+  label/pagePrefix/.store in=\audino@lblPagePrefix,
+  label/solutionFooter/.store in=\audino@lblSolutionFooter
+}
+
+\newcommand{\setaudino}[1]{\pgfkeys{/audino,#1}}
+\let\audinosetup\setaudino
+
+%--------------------------------------------------------------------------
+%  Exam Header & End
+%--------------------------------------------------------------------------
+\newcommand{\audinoExamHeader}{%
+\pgfmathsetmacro{\audinoW}{\textwidth/28.45274}%
+\noindent\begin{minipage}[c]{.5\textwidth}\centering
+  {\audinoSans\small\audino@dept\par}\vspace{1pt}
+  {\audinoDisp\bfseries\normalsize\audino@school\par}\vspace{3pt}
+  {\color{audinoGold}\rule{2.4cm}{1pt}}
+\end{minipage}%
+\begin{minipage}[c]{.5\textwidth}\centering
+  {\audinoSans\small\audino@exam\par}\vspace{1pt}
+  {\audinoDisp\bfseries\normalsize\audino@year\par}\vspace{4pt}
+  \tcbox[colback=white,colframe=audinoRed,coltext=audinoRed,boxrule=.9pt,arc=2pt,boxsep=0pt,
+         left=7pt,right=7pt,top=2pt,bottom=2pt,fontupper=\audinoSans\bfseries\footnotesize]
+         {\addfontfeature{LetterSpace=10}\audino@lblOfficial}
+\end{minipage}%\par
+\vspace{10pt}
+
+\sbox\audino@titlebox{\audinoDisp\bfseries\fontsize{32}{32}\selectfont\addfontfeature{LetterSpace=6}\audino@subject}%
+\noindent\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[use as bounding box] (0,0) rectangle (\audinoW,-4.3);
+  \shade[left color=audinoDeep,right color=audinoMain,shading angle=0] [rounded corners=6pt]
+        (0,0) rectangle (\audinoW,-3.5);
+  \begin{scope}
+    \clip[rounded corners=6pt] (0,0) rectangle (\audinoW,-3.5);
+    \foreach \r in {0.9,1.6,2.3,3.0,3.7}{\draw[white,opacity=.07,line width=.8pt](\audinoW-2.6,-1.5) circle (\r);}
+    \foreach \i in {0,1,...,40}{\draw[white,opacity=.035,line width=.3pt](\i*.7,0)--(\i*.7,-3.5);}
+    \foreach \j in {0,1,...,6}{\draw[white,opacity=.035,line width=.3pt](0,-\j*.7)--(\audinoW,-\j*.7);}
+    \node[text=white,opacity=.07,rotate=-8] at (\audinoW*.52,-1.6){\scalebox{2.8}{$\displaystyle\int_{0}^{\pi}$}};
+    \node[text=white,opacity=.07,rotate=10] at (\audinoW*.74,-0.85){\scalebox{1.8}{$\sqrt{x^{2}}$}};
+    \node[text=white,opacity=.06] at (\audinoW*.62,-2.7){\scalebox{1.6}{$\sum\limits_{k}$}};
+  \end{scope}
+  \draw[audinoGold!85,line width=.45pt,rounded corners=3pt](.16,-.16)rectangle(\audinoW-.16,-3.34);
+  \node[anchor=west,text=audinoGold!90!white,inner sep=0pt]
+     at (.75,-.55){\audinoSans\bfseries\footnotesize\addfontfeature{LetterSpace=22}\audino@eyebrow};
+  \node[anchor=west,text=white,inner sep=0pt]
+     at (.72,-1.5){\audinoDisp\bfseries\fontsize{32}{32}\selectfont\addfontfeature{LetterSpace=6}\audino@subject};
+  \draw[audinoGold,line width=1.4pt,line cap=round](.75,-2.14)--++(\wd\audino@titlebox,0);
+  \node[anchor=west,text=white!85!audinoMain,inner sep=0pt]
+     at (.75,-2.52){\audinoSans\small\audino@sub};
+  \begin{scope}[shift={(\audinoW-3.55,-.55)}]
+    \filldraw[fill=white,draw=audinoGold,line width=1.1pt,rounded corners=5pt](0,0)rectangle(2.65,-2.4);
+    \draw[audinoMain!25,line width=.4pt,rounded corners=3pt](.1,-.1)rectangle(2.55,-2.3);
+    \node[text=audinoMain!80,inner sep=0pt]at(1.325,-.58){\audinoSans\bfseries\scriptsize\addfontfeature{LetterSpace=25}\audino@lblCode};
+    \draw[audinoGold,line width=1pt](.95,-.95)--(1.7,-.95);
+    \node[text=audinoMain,inner sep=0pt]at(1.325,-1.62){\audinoDisp\bfseries\fontsize{38}{38}\selectfont\audino@code};
+  \end{scope}
+  \path[blur shadow={shadow blur steps=14,shadow xshift=0,shadow yshift=-2pt,shadow opacity=28,shadow blur radius=5pt}]
+        [fill=white,draw=audinoMain!15,line width=.5pt,rounded corners=5pt](.7,-2.95)rectangle(\audinoW-.7,-4.25);
+  
+  \pgfmathsetmacro{\pillW}{\audinoW - 1.4}%
+  \pgfmathsetmacro{\colWZero}{0.38 * \pillW}%
+  \pgfmathsetmacro{\colWRest}{0.62 * \pillW / 3}%
+  \pgfmathsetmacro{\xZero}{0.7}%
+  \pgfmathsetmacro{\xOne}{\xZero + \colWZero}%
+  \pgfmathsetmacro{\xTwo}{\xOne + \colWRest}%
+  \pgfmathsetmacro{\xThree}{\xTwo + \colWRest}%
+  
+  % Divider lines
+  \draw[audinoMain!18,line width=.5pt](\xOne,-3.15)--(\xOne,-4.05);
+  \draw[audinoMain!18,line width=.5pt](\xTwo,-3.15)--(\xTwo,-4.05);
+  \draw[audinoMain!18,line width=.5pt](\xThree,-3.15)--(\xThree,-4.05);
+
+  % Col 0: Time (Wide column to comfortably fit Vietnamese exam time descriptions)
+  \node[anchor=west,text=audinoMain!65,inner sep=0pt]at(\xZero+0.95,-3.43){\audinoSans\bfseries\fontsize{6.2}{7}\selectfont\addfontfeature{LetterSpace=10}\audino@lblTime};
+  \node[anchor=west,text=audinoMain,inner sep=0pt]at(\xZero+0.95,-3.9){\audinoDisp\bfseries\fontsize{12}{13}\selectfont\audino@time};
+
+  % Col 1: Problems
+  \node[anchor=west,text=audinoMain!65,inner sep=0pt]at(\xOne+0.85,-3.43){\audinoSans\bfseries\fontsize{6.2}{7}\selectfont\addfontfeature{LetterSpace=10}\audino@lblProblems};
+  \node[anchor=west,text=audinoMain,inner sep=0pt]at(\xOne+0.85,-3.9){\audinoDisp\bfseries\fontsize{13.5}{14}\selectfont\audino@problems};
+
+  % Col 2: Total Points
+  \node[anchor=west,text=audinoMain!65,inner sep=0pt]at(\xTwo+0.85,-3.43){\audinoSans\bfseries\fontsize{6.2}{7}\selectfont\addfontfeature{LetterSpace=10}\audino@lblTotalPoints};
+  \node[anchor=west,text=audinoMain,inner sep=0pt]at(\xTwo+0.85,-3.9){\audinoDisp\bfseries\fontsize{13.5}{14}\selectfont\audino@points};
+
+  % Col 3: Pages
+  \node[anchor=west,text=audinoMain!65,inner sep=0pt]at(\xThree+0.85,-3.43){\audinoSans\bfseries\fontsize{6.2}{7}\selectfont\addfontfeature{LetterSpace=10}\audino@lblPages};
+  \node[anchor=west,text=audinoMain,inner sep=0pt]at(\xThree+0.85,-3.9){\audinoDisp\bfseries\fontsize{13.5}{14}\selectfont\pageref{LastPage}};
+
+  % Centered Icons for each column
+  \pgfmathsetmacro{\xa}{\xZero+0.48}
+  \pgfmathsetmacro{\xb}{\xOne+0.42}
+  \pgfmathsetmacro{\xc}{\xTwo+0.42}
+  \pgfmathsetmacro{\xd}{\xThree+0.42}
+  \begin{scope}[audinoGold,line width=.9pt,line cap=round,line join=round]
+    \draw(\xa,-3.63)circle(.24);\draw(\xa,-3.63)--++(0,.15)(\xa,-3.63)--++(.11,-.07);
+    \foreach \k in {-.12,0,.12}{\draw(\xb-.05,-3.63+\k*1.3)--++(.22,0);\fill(\xb-.2,-3.63+\k*1.3)circle(.02);}
+    \node[star,star points=5,star point ratio=2.3,fill=audinoGold,draw=none,inner sep=2.1pt]at(\xc,-3.63){};
+    \draw(\xd-.17,-3.85)--(\xd+.17,-3.85)--(\xd+.17,-3.52)--(\xd+.05,-3.4)--(\xd-.17,-3.4)--cycle;
+    \draw(\xd+.05,-3.4)--(\xd+.05,-3.52)--(\xd+.17,-3.52);
+  \end{scope}
+\end{tikzpicture}%\par
+\vspace{4pt}
+
+\begin{tcolorbox}[enhanced,colback=audinoSoft!35,colframe=audinoMain!22,boxrule=.5pt,arc=4pt,
+   left=12pt,right=12pt,top=14pt,bottom=8pt,
+   attach boxed title to top left={xshift=12pt,yshift=-6.5pt},
+   colbacktitle=audinoMain,coltitle=white,boxed title style={arc=2.5pt,boxrule=0pt,left=8pt,right=8pt,top=2pt,bottom=2pt},
+   fonttitle=\audinoSans\bfseries\fontsize{6.8}{7}\selectfont\addfontfeature{LetterSpace=20},title={\audino@lblCandidate}]
+  \audinoField{\audino@lblName}{.56\linewidth}\hfill
+  \hbox to .39\linewidth{\textbf{\audinoSans\small \audino@lblCandidateId:}\hfill\audinoDigitBoxes[6]}\par\vspace{8pt}
+  \audinoField{\audino@lblClass}{.23\linewidth}\hfill
+  \audinoField{\audino@lblRoom}{.23\linewidth}\hfill
+  \audinoField{\audino@lblInvigilator}{.44\linewidth}
+\end{tcolorbox}
+\vspace{3pt}
+\begin{center}
+  \tikz\node[fill=audinoGold!9,draw=audinoGold!45,line width=.45pt,rounded corners=3.5pt,
+    inner xsep=14pt,inner ysep=4pt]{%
+    \audinoDiamond\hspace{.7em}%
+    {\audinoSans\fontsize{8.2}{10}\selectfont\color{audinoMain!85!black}\itshape \audino@lblInstruction}%
+    \hspace{.7em}\audinoDiamond
+  };
+\end{center}
+\vspace{-3pt}
+}
+\let\audinoHeader\audinoExamHeader
+
+\newcommand{\audinoExamEnd}{%
+  \vspace{18pt}\begin{center}
+  \begin{tikzpicture}[baseline=0]
+    \node[anchor=base,inner sep=0pt,font=\audinoDisp\bfseries\fontsize{13}{13}\selectfont\color{audinoMain}\addfontfeature{LetterSpace=14}](t) at (0,0){\audino@lblExamEnd};
+    \path (t.base) ++(0,3.8pt) coordinate (vc);
+    % Center double diamonds & rule (Left)
+    \coordinate (ld) at ([xshift=-14pt]t.west |- vc);
+    \fill[audinoGold] (ld) ++(0,.12) -- ++(.08,-.12) -- ++(-.08,-.12) -- ++(-.08,.12) -- cycle;
+    \fill[audinoGold!70] (ld) ++(-6pt,0) ++(0,.07) -- ++(.05,-.07) -- ++(-.05,-.07) -- ++(-.05,.07) -- cycle;
+    \draw[audinoGold,line width=.65pt] (ld) ++(-11pt,0) -- ++(-2.8cm,0) coordinate (lend);
+    \fill[audinoGold] (lend) circle (.9pt);
+    % Center double diamonds & rule (Right)
+    \coordinate (rd) at ([xshift=14pt]t.east |- vc);
+    \fill[audinoGold] (rd) ++(0,.12) -- ++(.08,-.12) -- ++(-.08,-.12) -- ++(-.08,.12) -- cycle;
+    \fill[audinoGold!70] (rd) ++(6pt,0) ++(0,.07) -- ++(.05,-.07) -- ++(-.05,-.07) -- ++(-.05,.07) -- cycle;
+    \draw[audinoGold,line width=.65pt] (rd) ++(11pt,0) -- ++(2.8cm,0) coordinate (rend);
+    \fill[audinoGold] (rend) circle (.9pt);
+  \end{tikzpicture}
+  \end{center}\vspace{6pt}%
+}
+\let\audinoEnd\audinoExamEnd
+
+%--------------------------------------------------------------------------
+%  Solution Header & End
+%--------------------------------------------------------------------------
+\newcommand{\audinoSolutionHeader}{%
+\pagestyle{audinosolution}%
+\setcounter{audinoProblem}{0}%
+\pgfmathsetmacro{\audinoW}{\textwidth/28.45274}%
+\noindent\begin{minipage}[t]{.5\textwidth}\centering
+  {\audinoSans\small\audino@dept\par}\vspace{1pt}
+  {\audinoDisp\bfseries\normalsize\audino@school\par}\vspace{3pt}
+  {\color{audinoGold}\rule{2.4cm}{1pt}}
+\end{minipage}%
+\begin{minipage}[t]{.5\textwidth}\centering
+  {\audinoSans\small\audino@exam\par}\vspace{1pt}
+  {\audinoDisp\bfseries\normalsize\audino@year\par}\vspace{4pt}
+  \tcbox[colback=white,colframe=audinoGold,coltext=audinoGold!50!black,boxrule=1pt,arc=2.5pt,boxsep=0pt,
+         left=8pt,right=8pt,top=2.5pt,bottom=2.5pt,fontupper=\audinoSans\bfseries\footnotesize]
+         {\addfontfeature{LetterSpace=10}\audino@lblSolutionBadge}
+\end{minipage}%\par
+\vspace{10pt}
+
+\sbox\audino@titlebox{\audinoDisp\bfseries\fontsize{24}{24}\selectfont\addfontfeature{LetterSpace=4}\audino@subject}%
+\noindent\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[use as bounding box] (0,0) rectangle (\audinoW,-2.8);
+  \shade[left color=audinoDeep,right color=audinoMain,shading angle=0] [rounded corners=6pt]
+        (0,0) rectangle (\audinoW,-2.6);
+  \begin{scope}
+    \clip[rounded corners=6pt] (0,0) rectangle (\audinoW,-2.6);
+    \foreach \r in {0.8,1.5,2.2,2.9}{\draw[white,opacity=.06,line width=.8pt](\audinoW-2.2,-1.3) circle (\r);}
+    \node[text=white,opacity=.07,rotate=-10] at (\audinoW*.55,-1.2){\scalebox{2.4}{$\displaystyle\int_{0}^{1}f(x)\mathrm{d}x$}};
+    \node[text=white,opacity=.06] at (\audinoW*.8,-1.8){\scalebox{1.8}{$\sqrt{\Delta}$}};
+  \end{scope}
+  \draw[audinoGold!85,line width=.45pt,rounded corners=3pt](.14,-.14)rectangle(\audinoW-.14,-2.46);
+  \node[anchor=west,text=audinoGold!90!white,inner sep=0pt]
+     at (.75,-.52){\audinoSans\bfseries\footnotesize\addfontfeature{LetterSpace=20}\audino@lblSolutionEyebrow};
+  \node[anchor=west,text=white,inner sep=0pt]
+     at (.72,-1.25){\audinoDisp\bfseries\fontsize{24}{24}\selectfont\addfontfeature{LetterSpace=4}\audino@subject};
+  \draw[audinoGold,line width=1.3pt,line cap=round](.75,-1.68)--++(\wd\audino@titlebox,0);
+  \node[anchor=west,text=white!85!audinoMain,inner sep=0pt]
+     at (.75,-2.08){\audinoSans\small\audino@sub\ \ $\cdot$\ \ \audino@lblScale\ \textbf{\audino@points}};
+  \begin{scope}[shift={(\audinoW-3.3,-.38)}]
+    \filldraw[fill=white,draw=audinoGold,line width=1.1pt,rounded corners=5pt](0,0)rectangle(2.55,-1.84);
+    \draw[audinoMain!22,line width=.4pt,rounded corners=3pt](.09,-.09)rectangle(2.46,-1.75);
+    \node[text=audinoMain!80,inner sep=0pt]at(1.275,-.45){\audinoSans\bfseries\scriptsize\addfontfeature{LetterSpace=20}\audino@lblCode};
+    \draw[audinoGold,line width=.9pt](.88,-.75)--(1.67,-.75);
+    \node[text=audinoMain,inner sep=0pt]at(1.275,-1.27){\audinoDisp\bfseries\fontsize{29}{29}\selectfont\audino@code};
+  \end{scope}
+\end{tikzpicture}%\par
+\vspace{8pt}
+}
+
+\newcommand{\audinoSolutionEnd}{%
+  \vspace{18pt}\begin{center}
+  \begin{tikzpicture}[baseline=0]
+    \node[anchor=base,inner sep=0pt,font=\audinoDisp\bfseries\fontsize{11}{11}\selectfont\color{audinoMain}\addfontfeature{LetterSpace=10}](t) at (0,0){\audino@lblSolutionEnd};
+    \path (t.base) ++(0,3.6pt) coordinate (vc);
+    % Center double diamonds & rule (Left)
+    \coordinate (ld) at ([xshift=-13pt]t.west |- vc);
+    \fill[audinoGold] (ld) ++(0,.11) -- ++(.075,-.11) -- ++(-.075,-.11) -- ++(-.075,.11) -- cycle;
+    \fill[audinoGold!70] (ld) ++(-5.5pt,0) ++(0,.065) -- ++(.045,-.065) -- ++(-.045,-.065) -- ++(-.045,.065) -- cycle;
+    \draw[audinoGold,line width=.6pt] (ld) ++(-10pt,0) -- ++(-2.4cm,0) coordinate (lend);
+    \fill[audinoGold] (lend) circle (.85pt);
+    % Center double diamonds & rule (Right)
+    \coordinate (rd) at ([xshift=13pt]t.east |- vc);
+    \fill[audinoGold] (rd) ++(0,.11) -- ++(.075,-.11) -- ++(-.075,-.11) -- ++(-.075,.11) -- cycle;
+    \fill[audinoGold!70] (rd) ++(5.5pt,0) ++(0,.065) -- ++(.045,-.065) -- ++(-.045,-.065) -- ++(-.045,.065) -- cycle;
+    \draw[audinoGold,line width=.6pt] (rd) ++(10pt,0) -- ++(2.4cm,0) coordinate (rend);
+    \fill[audinoGold] (rend) circle (.85pt);
+  \end{tikzpicture}
+  \end{center}\vspace{6pt}%
+}
+
+%--------------------------------------------------------------------------
+%  Page Header & Footer Styles
+%--------------------------------------------------------------------------
+\fancypagestyle{audinoexam}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{.5pt}%
+  \renewcommand{\footrule}{{\color{audinoGold}\vskip-\footruleskip\vskip-\footrulewidth
+     \hrule width\headwidth height\footrulewidth\vskip\footruleskip}}%
+  \fancyfoot[L]{\audinoSans\scriptsize\color{audinoMain!70}\parbox[b]{0.78\headwidth}{\raggedright\audino@exam\ $\cdot$\ \audino@subject\ $\cdot$\ \audino@lblCode\ \audino@code}}%
+  \fancyfoot[R]{\audinoSans\scriptsize\color{audinoMain!70}\audino@lblPagePrefix\ \thepage/\pageref{LastPage}}}
+
+\fancypagestyle{audinosolution}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{.5pt}%
+  \renewcommand{\footrule}{{\color{audinoGold}\vskip-\footruleskip\vskip-\footrulewidth
+     \hrule width\headwidth height\footrulewidth\vskip\footruleskip}}%
+  \fancyfoot[L]{\audinoSans\scriptsize\color{audinoMain!70}\parbox[b]{0.78\headwidth}{\raggedright\audino@exam\ $\cdot$\ \audino@subject\ $\cdot$\ \audino@lblSolutionFooter}}%
+  \fancyfoot[R]{\audinoSans\scriptsize\color{audinoMain!70}\audino@lblPagePrefix\ \thepage/\pageref{LastPage}}}
+
+\AtBeginDocument{%
+  \pagestyle{audinoexam}%
+  \setlength{\parindent}{0pt}%
+  \@ifpackageloaded{geometry}{}{%
+    \RequirePackage[top=1.7cm,bottom=2.1cm,left=1.9cm,right=1.9cm]{geometry}%
+  }%
+}
+\endinput

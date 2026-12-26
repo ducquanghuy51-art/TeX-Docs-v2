@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[fontsetup=none]{cornellnote}
+\else
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Pagella}
+  \setsansfont{TeX Gyre Heros}
+  \setmonofont{TeX Gyre Cursor}
+  \edef\MainBefore{\rmdefault}
+  \edef\SansBefore{\sfdefault}
+  \edef\MonoBefore{\ttdefault}
+  \usepackage[fontsetup=none]{cornellnote}
+\fi
+\begin{document}
+\ifPDFTeX\else
+  \edef\MainAfter{\rmdefault}\edef\SansAfter{\sfdefault}\edef\MonoAfter{\ttdefault}
+  \ifx\MainAfter\MainBefore\else\PackageError{cornellnote-test}{Main font overridden}{}\fi
+  \ifx\SansAfter\SansBefore\else\PackageError{cornellnote-test}{Sans font overridden}{}\fi
+  \ifx\MonoAfter\MonoBefore\else\PackageError{cornellnote-test}{Mono font overridden}{}\fi
+\fi
+Tiếng Việt. \textsf{Tiếng Việt.} \texttt{Tiếng Việt.}
+\end{document}

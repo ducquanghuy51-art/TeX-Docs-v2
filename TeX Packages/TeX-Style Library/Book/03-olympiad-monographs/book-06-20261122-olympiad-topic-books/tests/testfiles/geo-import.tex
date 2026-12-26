@@ -1,0 +1,38 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[geo=fastgeo]{vnolympiad}
+\input{assert.tex}
+\makeatletter
+\newcommand{\assertpt}[4]{%
+  \pgfpointanchor{#1}{center}\pgfgetlastxy{\ol@ax}{\ol@ay}%
+  \pgfmathparse{abs(\ol@ax/1cm-(#2))<#4 && abs(\ol@ay/1cm-(#3))<#4 ? 1 : 0}%
+  \ifnum\pgfmathresult=1\else
+    \pgfmathparse{\ol@ax/1cm}\edef\ol@vx{\pgfmathresult}\pgfmathparse{\ol@ay/1cm}\edef\ol@vy{\pgfmathresult}%
+    \errmessage{ASSERT-FAIL: #1 = (\ol@vx,\ol@vy), mong doi (#2,#3)}%
+  \fi}
+\makeatother
+\begin{document}
+\olympsection{Nhập toạ độ TikZ (cầu TikZ sang fastgeo)}
+% toạ độ là biểu thức calc; tam giác đặt trong picture có scale, xoay, dịch
+\begin{tikzpicture}[olympscale=1cm]
+  \coordinate (A) at (0,0);\coordinate (B) at (6,0);\coordinate (C0) at (0,4);
+  \coordinate (C) at ($(A)!0.5!(C0)+(3,0)$);          % C = (3,2)
+  \olympcircumcenter{O}{A}{B}{C}                       % tâm của (0,0),(6,0),(3,2) là (3,-5/4)
+  \assertpt{O}{3}{-1.25}{0.0001}
+\end{tikzpicture}
+% đơn vị khác 1cm: người dùng vẫn nhận toạ độ đúng trong HỆ TOẠ ĐỘ của picture (đọc lại bằng cm vật lý)
+\begin{tikzpicture}[olympscale=0.5cm]
+  \coordinate (A) at (0,0);\coordinate (B) at (6,0);\coordinate (C) at (3,2);
+  \olympcircumcenter{O}{A}{B}{C}\assertpt{O}{1.5}{-0.625}{0.0001}  % 0,5cm/đơn vị: (3,-1.25)*0.5
+\end{tikzpicture}
+\begin{tikzpicture}[olympscale=1cm,scale=0.5]
+  \coordinate (A) at (0,0);\coordinate (B) at (6,0);\coordinate (C) at (3,2);
+  \olympcircumcenter{O}{A}{B}{C}
+  \draw[olympline] (A)--(B)--(C)--cycle;\olymppoint{O}{O}{above}
+\end{tikzpicture}
+% một id vừa là \coordinate vừa từng là đối tượng fastgeo cũ: nhập lại, không dùng số cũ
+\GeoPoint{id=A,pos={100,100}}
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);\coordinate (B) at (4,0);\coordinate (C) at (0,4);
+  \olympcircumcenter{O}{A}{B}{C}\assertpt{O}{2}{2}{0.0001}
+\end{tikzpicture}
+\end{document}

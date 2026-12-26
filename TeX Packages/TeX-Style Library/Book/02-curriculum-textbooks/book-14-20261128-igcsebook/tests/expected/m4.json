@@ -1,0 +1,54 @@
+{
+  "source": "design/design_14 (CHECKPOINT v8): CMP-21..25, RHY-07, RHY-08, STR-08..11, SHP-03, SHP-04, SHD-04, ADR-16, ADR-20; blueprint III-M4 stress tests 1-5",
+  "tolerance_bp": 0.25,
+  "draw_tolerance_bp": 0.3,
+  "colour_tolerance": 0.003,
+  "shadow_tolerance": 0.025,
+  "pages": 15,
+  "L": { "recto": 56.0, "verso": 59.75 },
+  "colours": { "we": [0.424, 0.601, 0.807], "weicon": [0.704, 0.0, 0.496], "purple": [0.31, 0.254, 0.576],
+               "tbldot": [0.0, 0.63, 0.897] },
+  "shadow_sample": { "arrow": [0.164, 0.114, 0.032], "quest": [0.173, 0.13, 0.059] },
+  "deltas": [
+    ["plural box: 18 to the bar, bar centre to the first line 26.5", 1, "bo-1", "wa-1", 54.5],
+    ["two lines of 11 inside the box", 1, "wa-1", "wa-2", 22],
+    ["16.5 from the result to the next sub-example", 1, "wa-3", "wa-4", 16.5],
+    ["11 between paragraphs of a sub-example", 1, "wa-4", "wa-5", 11],
+    ["8.3 to the end bar and 25.3 to body text", 1, "wa-5", "bo-2", 33.6],
+    ["single box opening with text: bar centre to first line 21", 1, "bo-3", "wb-1", 49],
+    ["11 between lines", 1, "wb-1", "wb-2", 11],
+    ["after the second box", 1, "wb-2", "bo-4", 33.6],
+    ["assessment: 17 between questions", 5, "qa-1", "qa-2", 17],
+    ["assessment: 11 to the first row of parts", 5, "qa-2", "pa-1", 11],
+    ["assessment: 11 between rows", 5, "pa-1", "pa-4", 11],
+    ["assessment: 17 after the grid", 5, "pa-4", "qa-3", 17]
+  ],
+  "left_from_L": [
+    ["wa-1", 1, 120], ["wa-3", 1, 120], ["wa-5", 1, 120], ["wb-1", 1, 108], ["qa-1", 5, 127], ["pa-1", 5, 139],
+    ["pa-2", 5, 240.33], ["pa-3", 5, 341.67], ["pb-1", 5, 139], ["pb-2", 5, 291]
+  ],
+  "we_boxes": [
+    { "page": 1, "title": "Worked examples", "above": "bo-1", "last": "wa-5" },
+    { "page": 1, "title": "Worked example", "above": "bo-3", "last": "wb-2" }
+  ],
+  "long_box": {
+    "first_page": 2, "last_page": 3, "together_first": ["wc-1", "wd-1", "wd-14"],
+    "together_last": ["wc-2", "we-1", "we-14", "wc-3", "wf-14"]
+  },
+  "assessments": [
+    [5, "1"], [5, "2"], [6, "3"], [8, "4"], [9, "1"], [9, "7"]
+  ],
+  "whole_box": { "page": 5, "top": 74.0, "title_base": 92.64, "first": "qa-1", "first_base": 114.64, "last": "qa-4",
+                 "second_title": "Student assessment 2" },
+  "mid_page": { "page": 6, "above": "fb-15" },
+  "broken_box": { "first_page": 6, "last_page": 7 },
+  "below_opener": { "page": 9, "top": 127.91 },
+  "grids": { "page": 10, "origin_from_L": 120, "width": 300, "gutter": 18,
+             "sets": [["ga", 1, "ab"], ["gb", 2, "abc"], ["gc", 3, "abcd"], ["gd", 4, "abcde"], ["ge", 5, "abcdefghijkl"]] },
+  "wide_table": { "page": 10, "columns": 11, "rows": 2, "x": 120.5, "right": 359.75 },
+  "continuation": { "label_page": 12, "label_key": "ra-5", "silent_page": 15 },
+  "log_allow": [
+    "unicode-math Warning: I'm going to overwrite the following commands",
+    "unicode-math Warning: Using \\\\overbracket and \\\\underbracket from"
+  ]
+}

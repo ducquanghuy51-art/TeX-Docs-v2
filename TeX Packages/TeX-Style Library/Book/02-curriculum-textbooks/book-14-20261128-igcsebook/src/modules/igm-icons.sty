@@ -1,0 +1,72 @@
+%% igm-icons.sty -- the two round icons of the boxes: disc, soft shadow and arrow
+%% (SHP-04, SHD-04). Used inside a pgfpicture, y downwards. No measurements here.
+\ProvidesExplPackage{igm-icons}{2026-11-28}{0.5-m4b}{Box icons}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-draw}
+
+%% ================================================================ icons (SHP-04, SHD-04)
+%% a blurred black disc: stacked layers with a Gaussian profile, as for the other shadows
+\cs_new_protected:Npn \__igm_disc_shadow:nnn #1#2#3   %% centre x, centre y, preset
+  {
+    \bool_if:nF { \str_if_eq_p:ee { \IgmOption { draft } } { true } }
+      {
+        \fp_set:Nn \l__igm_sigma_fp { \__igm_bp:n { \IgmDim { shd/ #3 -blur } } / \c__igm_width_per_sigma_fp }
+        \fp_set:Nn \l__igm_alpha_fp { \IgmNum { shd/ #3 -alpha } }
+        \fp_set_eq:NN \l__igm_prev_fp \c_one_fp
+        \int_step_inline:nn { \IgmNum { shd/layers } }
+          { \__igm_disc_layer:nnnn {##1} {#1} {#2} {#3} }
+      }
+  }
+\cs_new_protected:Npn \__igm_disc_layer:nnnn #1#2#3#4
+  {
+    \fp_set:Nn \l__igm_off_fp { \l__igm_sigma_fp * ( 3 - 6 * (#1 - 0.5) / \IgmNum { shd/layers } ) }
+    \int_compare:nNnTF {#1} = { \IgmNum { shd/layers } }
+      { \fp_set:Nn \l__igm_trans_fp { 1 - \l__igm_alpha_fp } }
+      { \fp_set:Nn \l__igm_trans_fp
+          { 1 - \l__igm_alpha_fp *
+              \__igm_phi:n { - ( \l__igm_off_fp / \l__igm_sigma_fp - 3 / \IgmNum { shd/layers } ) } } }
+    \fp_compare:nNnT { \__igm_bp:n { \IgmDim { shd/ #4 -r } } + \l__igm_off_fp } > { 0 }
+      {
+        \pgfscope
+          \pgfsetfillcolor { igmInk }
+          \pgfsetfillopacity { \fp_eval:n { round( max( 0 , 1 - \l__igm_trans_fp / \l__igm_prev_fp ) , 5 ) } }
+          \pgfpathcircle
+            { \pgfpoint { \dim_eval:n { #2 + \IgmDim { shd/ #4 -dx } } }
+                        { \dim_eval:n { \c_zero_dim - ( #3 + \IgmDim { shd/ #4 -dy } ) } } }
+            { \fp_eval:n { \__igm_bp:n { \IgmDim { shd/ #4 -r } } + \l__igm_off_fp } bp }
+          \pgfusepath { fill }
+        \endpgfscope
+        \fp_set_eq:NN \l__igm_prev_fp \l__igm_trans_fp
+      }
+  }
+\cs_new_protected:Npn \__igm_disc:nnnn #1#2#3#4   %% centre x, centre y (downwards), diameter, colour
+  {
+    \pgfsetfillcolor {#4}
+    \pgfpathcircle { \pgfpoint {#1} { \dim_eval:n { \c_zero_dim - ( #2 ) } } } { \dim_eval:n { (#3) / 2 } }
+    \pgfusepath { fill }
+  }
+%% our own drawing of the arrow: a round-ended shaft and head filling the measured box
+\cs_new_protected:Npn \__igm_arrow:nn #1#2   %% centre x, centre y
+  {
+    \__igm_arrow_aux:eeeee
+      { \dim_eval:n { #1 - ( \IgmDim { we/arrow-w } - \IgmDim { we/arrow-stroke } ) / 2 } }
+      { \dim_eval:n { #1 + ( \IgmDim { we/arrow-w } - \IgmDim { we/arrow-stroke } ) / 2 } }
+      { \dim_eval:n { #1 + ( \IgmDim { we/arrow-w } - \IgmDim { we/arrow-stroke } ) / 2 - \IgmDim { we/arrow-head } } }
+      { \dim_eval:n { \c_zero_dim - ( #2 ) } }
+      { \dim_eval:n { ( \IgmDim { we/arrow-h } - \IgmDim { we/arrow-stroke } ) / 2 } }
+  }
+\cs_new_protected:Npn \__igm_arrow_aux:nnnnn #1#2#3#4#5   %% tail, tip, back of the head, y, half height
+  {
+    \pgfscope
+      \pgfsetstrokecolor { igmPaper }
+      \pgfsetlinewidth { \IgmDim { we/arrow-stroke } }
+      \pgfsetroundcap \pgfsetroundjoin
+      \pgfpathmoveto { \pgfpoint {#1} {#4} }
+      \pgfpathlineto { \pgfpoint {#2} {#4} }
+      \pgfpathmoveto { \pgfpoint {#3} { #4 + #5 } }
+      \pgfpathlineto { \pgfpoint {#2} {#4} }
+      \pgfpathlineto { \pgfpoint {#3} { #4 - #5 } }
+      \pgfusepath { stroke }
+    \endpgfscope
+  }
+\cs_generate_variant:Nn \__igm_arrow_aux:nnnnn { eeeee }

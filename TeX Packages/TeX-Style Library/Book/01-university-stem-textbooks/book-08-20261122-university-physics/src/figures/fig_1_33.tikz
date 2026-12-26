@@ -1,0 +1,29 @@
+% Figure 1.33 — route map (Exercises 1.31 and 1.38). Column width 54 mm (100% of exercise column).
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \useasboundingbox (0,0) rectangle (54,40);
+  \fill[PTMapGreen] (0,0) rectangle (54,40);
+  % roads: grey edge then white centre line
+  \draw[line width=3.4pt, draw=PTRule, line cap=round] (4,8) -- (30,8) -- (30,30) -- (50,30);
+  \draw[line width=2.6pt, draw=white, line cap=round] (4,8) -- (30,8) -- (30,30) -- (50,30);
+  \draw[line width=3.4pt, draw=PTRule, line cap=round] (30,8) -- (44,4);
+  \draw[line width=2.6pt, draw=white, line cap=round] (30,8) -- (44,4);
+  % buildings and tree canopies
+  \fill[PTBuilding] (17,23) rectangle (25,29);   % clear of the route
+  \fill[PTBuilding] (36,14) rectangle (44,20);
+  \fill[PTTree] (10,32) circle (2.6);
+  \fill[PTTree] (22,36) circle (2.2);
+  % route vector (blue, 1.8pt, filled stealth head): one path, one arrow head at the end
+  \draw[vaux] (6,11) .. controls (16,20) and (24,12) .. (34,20) -- (44.4,25.8);
+  % START / STOP markers (8-point star, magenta)
+  \node[star, star points=8, star point ratio=0.5, fill=PTMagenta, minimum size=6pt, inner sep=0pt] at (6,11) {};
+  \node[star, star points=8, star point ratio=0.5, fill=PTMagenta, minimum size=6pt, inner sep=0pt] at (46,27) {};
+  \node[labelsans, anchor=north west] at (1,6.4) {\PTSetSizeTikz START};
+  \node[labelsans, anchor=south east] at (50,32.2) {\PTSetSizeTikz STOP};
+  % compass N-S-E-W (circle about 8pt, 0.6pt cross lines, 7pt letters) in free ground
+  \draw[line width=0.6pt, draw=PTInk] (49,12) circle (1.5);
+  \draw[line width=0.6pt, draw=PTInk] (49,10.5) -- (49,13.5) (47.5,12) -- (50.5,12);
+  \node[font=\fontsize{7}{8}\selectfont\PTFontSans, text=PTInk, inner sep=0pt] at (49,15.4) {N};
+  \node[font=\fontsize{7}{8}\selectfont\PTFontSans, text=PTInk, inner sep=0pt] at (49,8.6) {S};
+  \node[font=\fontsize{7}{8}\selectfont\PTFontSans, text=PTInk, inner sep=0pt] at (52.4,12) {E};
+  \node[font=\fontsize{7}{8}\selectfont\PTFontSans, text=PTInk, inner sep=0pt] at (45.8,12) {W};
+\end{tikzpicture}%

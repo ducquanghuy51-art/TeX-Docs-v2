@@ -1,0 +1,306 @@
+%% igm-tokens.sty -- Single Source of Truth: every measurement and colour.
+%% Values: design/design_09 (CHECKPOINT v6). Status tag after each ID:
+%%   E exact | ES estimated | H hypothesis | QD approved build value | ADR blueprint decision
+%% Units: bp and mm only. Coordinates are from the trim top-left; "L+" means from the text frame.
+\ProvidesExplPackage{igm-tokens}{2026-11-28}{0.1-m1a}{Design tokens}
+\RequirePackage{xcolor}
+
+%% ================================================================ API
+\msg_new:nnn { igm } { unknown-dim } { Unknown~dimension~token~'#1'. }
+\msg_new:nnn { igm } { unknown-num } { Unknown~number~token~'#1'. }
+\cs_new_protected:Npn \__igm_dim_const:nn #1#2 { \dim_const:cn { c__igm_dim_ #1 _dim } {#2} }
+\cs_new_protected:Npn \__igm_num_const:nn #1#2 { \tl_const:cn { c__igm_num_ #1 _tl } {#2} }
+\cs_new_protected:Npn \__igm_bad:n #1 { \msg_error:nnn { igm } { unknown-dim } {#1~(no~value)} }
+\cs_new_protected:Npn \__igm_dims:n #1 { \keyval_parse:NNn \__igm_bad:n \__igm_dim_const:nn {#1} }
+\cs_new_protected:Npn \__igm_nums:n #1 { \keyval_parse:NNn \__igm_bad:n \__igm_num_const:nn {#1} }
+
+%% \IgmDim{group/name}: expandable, usable wherever TeX reads a dimension.
+\cs_new:Npn \IgmDim #1
+  { \dim_if_exist:cTF { c__igm_dim_ #1 _dim }
+      { \dim_use:c { c__igm_dim_ #1 _dim } }
+      { \msg_expandable_error:nnn { igm } { unknown-dim } {#1} 0 \c_zero_dim } }
+%% \IgmNum{group/name}: expandable unit-less value.
+\cs_new:Npn \IgmNum #1
+  { \tl_if_exist:cTF { c__igm_num_ #1 _tl }
+      { \tl_use:c { c__igm_num_ #1 _tl } }
+      { \msg_expandable_error:nnn { igm } { unknown-num } {#1} 0 } }
+
+%% Public state read by furniture and written by structure modules (blueprint II.2).
+\tl_new:N \g_igm_chapter_number_tl
+\tl_new:N \g_igm_chapter_title_tl
+\cs_new_protected:Npn \IgmSetTopicColour #1 { \colorlet { igmTopic } { igmTopic #1 } }
+
+%% ================================================================ colours (vector rgb; CF-01)
+\cs_new_protected:Npn \__igm_rgb:nn #1#2 { \definecolor {#1} { rgb } {#2} }
+\cs_new_protected:Npn \__igm_hex:nn #1#2 { \definecolor {#1} { HTML } {#2} }
+\__igm_rgb:nn { igmInk }          { 0 , 0 , 0 }                %% COL-01 E
+\__igm_rgb:nn { igmPaper }        { 1 , 1 , 1 }                %% COL-02 E
+\__igm_rgb:nn { igmNeutral }      { 0.434 , 0.441 , 0.438 }    %% COL-03 E
+\__igm_rgb:nn { igmSylAccent }    { 0.933 , 0.387 , 0 }        %% COL-04 E
+\__igm_rgb:nn { igmSylPaper }     { 1 , 0.991 , 0.882 }        %% COL-05 E
+\__igm_rgb:nn { igmHistInk }      { 0 , 0.305 , 0.618 }        %% COL-06 E
+\__igm_rgb:nn { igmMarginCore }   { 0 , 0.544 , 0.820 }        %% COL-07 E
+\__igm_rgb:nn { igmMathObjInk }   { 0.071 , 0.072 , 0.050 }    %% COL-08 E (CF-12: builds use igmInk)
+\__igm_rgb:nn { igmExPurple }     { 0.310 , 0.254 , 0.576 }    %% COL-09 E
+\__igm_rgb:nn { igmWeBlue }       { 0.424 , 0.601 , 0.807 }    %% COL-10 E
+\__igm_rgb:nn { igmWeIcon }       { 0.704 , 0 , 0.496 }        %% COL-11 E
+\__igm_rgb:nn { igmSaRed }        { 0.905 , 0 , 0.054 }        %% COL-12 E
+\__igm_hex:nn { igmSaGold }       { FCC45A }                   %% COL-13 E
+\__igm_rgb:nn { igmTblDot }       { 0 , 0.630 , 0.897 }        %% COL-14 E
+\__igm_rgb:nn { igmTblCream }     { 1 , 0.995 , 0.921 }        %% COL-15 E
+\__igm_rgb:nn { igmTblHead }      { 0.861 , 0.945 , 0.988 }    %% COL-16 E
+%% COL-17 E: eight figure pairs (a..h), stroke + tint
+\clist_map_inline:nn
+  { {a}{E6007C}{F8C4DB} , {b}{00A1E5}{B7E2F8} , {c}{004E9E}{CFD3EB} , {d}{D7DB00}{F3F4C2} ,
+    {e}{008BD1}{B7D8F1} , {f}{F7A200}{FEE3B8} , {g}{00A231}{C9E3BF} , {h}{D50059}{F2C1C6} }
+  { \cs_set_protected:Npn \__igm_pair:nnn ##1##2##3
+      { \__igm_hex:nn { igmFig ##1 Line } {##2} \__igm_hex:nn { igmFig ##1 Fill } {##3} }
+    \__igm_pair:nnn #1 }
+\__igm_rgb:nn { igmMarginExt }    { 0.639 , 0.281 , 0.580 }    %% COL-18 E
+\__igm_rgb:nn { igmTopicT1 }      { 0.652 , 0.782 , 0 }        %% COL-T1 E
+\__igm_rgb:nn { igmTopicT2 }      { 0.269 , 0.668 , 0.160 }    %% COL-T2 E
+\__igm_rgb:nn { igmTopicT3 }      { 0 , 0.663 , 0.576 }        %% COL-T3 E
+\__igm_rgb:nn { igmTopicT4 }      { 0 , 0.454 , 0.740 }        %% COL-T4 E
+\__igm_rgb:nn { igmTopicT5 }      { 0 , 0.305 , 0.618 }        %% COL-T5 E
+\__igm_rgb:nn { igmTopicT6 }      { 0.469 , 0.415 , 0.673 }    %% COL-T6 E
+\__igm_rgb:nn { igmTopicT7 }      { 0.704 , 0 , 0.496 }        %% COL-T7 E
+\__igm_rgb:nn { igmTopicT8 }      { 0.767 , 0.088 , 0.098 }    %% COL-T8 E
+\__igm_rgb:nn { igmTopicT9 }      { 0.933 , 0.387 , 0 }        %% COL-T9 E
+\colorlet { igmTopic } { igmTopicT1 }                          %% dynamic alias
+%% GRD-01 E: 11 stops, t = 0, .1 ... 1 -> igmGrad0 ... igmGrad10 (shading declared by igm-draw)
+\int_new:N \l__igm_grad_int
+\clist_map_inline:nn { E7000E , E82511 , EA3E15 , EC511A , EE6320 , F07729 , F28731 , F5963A , F7A544 , F9B550 , FCC45A }
+  { \__igm_hex:nn { igmGrad \int_use:N \l__igm_grad_int } {#1} \int_incr:N \l__igm_grad_int }
+
+%% ================================================================ page and grid
+\__igm_dims:n { page/trim-w=189mm , page/trim-h=246mm , page/bleed=3mm }                            %% GEO-01 E
+\__igm_dims:n { mark/length=15bp , mark/gap=8.5bp , mark/line=0.25bp , mark/halo=1.25bp }           %% GEO-01 E
+\__igm_dims:n { print/offset=23.5bp , print/sheet-w=582.756bp , print/sheet-h=744.331bp }           %% ADR-08
+\__igm_dims:n { margin/inner=56bp , margin/outer=59.75bp , text/width=420bp , margin/L-verso=59.75bp , margin/L-recto=56bp } %% GEO-02 E
+\__igm_dims:n { text/top=74bp , text/topskip=7.15bp , text/height=571.15bp , text/bottom=645bp }    %% ADR-07
+\__igm_dims:n { toc/x0=0bp , toc/tlabel-right=90bp , toc/ttitle-x=102bp , toc/c-x=108bp , toc/ctitle-x=168bp , toc/page-right=420bp } %% GEO-03 E (tlabel ES)
+\__igm_dims:n { toc/title-base=57.73bp , toc/first-open=100.73bp , toc/first-cont=85.63bp , toc/max-base=649.74bp } %% GEO-04 E
+\__igm_dims:n { opener/top=76.5bp }                                                                 %% GEO-05 E
+\__igm_dims:n { col/margin-w=96bp , col/gap=12bp , col/body-x=108bp , col/body-w=312bp }            %% GEO-06 E
+\__igm_dims:n { chap/title-base=85.88bp , chap/first-sec-base=140.93bp }                            %% GEO-07 E
+\__igm_dims:n { chap/first-text-base=135.06bp }                                                     %% CF-36 ES: first line when no heading follows the opener
+\__igm_dims:n { base/first-10=81.15bp , base/first-9=81.48bp , base/first-95=81.9bp , base/first-sec=87.01bp , base/first-ex=112.19bp } %% GEO-08 E
+\__igm_dims:n { idx/col-pitch=144bp , idx/col-w=132bp , idx/gutter=12bp }                           %% GEO-09 E (w, gutter ES)
+\__igm_dims:n { idx/cont-base-9=43.3bp , idx/cont-base-13=46.25bp , idx/open-col1=98.15bp , idx/open-col23=95.2bp , idx/cont-bottom=641.32bp , idx/open-bottom=647.22bp } %% GEO-10 E; open: QD
+\__igm_dims:n { toc/num-gap=12bp }                                                                  %% H: room kept before the page number of a long title
+\__igm_dims:n { toc/limit-slack=0.1bp }                                                             %% rounding slack at toc/max-base
+\__igm_dims:n { idx/limit-slack=0.1bp }                                                             %% rounding slack at the column bottom
+\__igm_nums:n { idx/balance-steps=16 }                                                              %% HR-20: halvings used to balance the last page
+\tl_const:Nn \c_igm_string_idx_numbers_tl { Numbers }                                               %% CMP-34
+\tl_const:Nn \c_igm_string_idx_see_tl     { see~also }                                              %% CMP-35
+%% MIC-19: words passed over at the start of a sub-entry. The articles are MIC-19; each
+%% preposition is needed by at least one pair of the sample index ('on', 'to', 'for' are not).
+\tl_const:Nn \c_igm_string_idx_stopwords_tl { of~in~a~an~the~between~at~by~with~from~within }
+\__igm_nums:n { idx/max-lines=55 }                                                                  %% GEO-10 E
+
+%% Added by M2-A. height-slack absorbs the sp rounding of 47 baselines of 12bp (ADR-07).
+\__igm_dims:n { text/height-slack=0.02bp }                                                          %% ADR-07
+\__igm_rgb:nn { igmDebug } { 0.85 , 0.1 , 0.85 }                               %% showframe only, not a design colour
+%% Fixed strings printed by the page furniture
+\tl_const:Nn \c_igm_string_contents_tl { Contents }                            %% CMP-07 (igmtoc)
+\tl_const:Nn \c_igm_string_index_tl    { Index }                               %% CMP-31
+
+%% ================================================================ vertical rhythm (baseline to baseline)
+\__igm_dims:n { toc/lead=13bp , toc/front-topic=21bp , toc/topic-child=16bp , toc/child=13bp , toc/topic-topic=21bp , toc/to-index=19bp } %% RHY-01 E
+\__igm_dims:n { panel/base-label=132.35bp , panel/rule1=145.35bp , panel/base-title=196.35bp , panel/rule2=223.35bp , panel/base-head=262.35bp , panel/base-list=278.35bp , panel/list-lead=16bp } %% RHY-02 E
+\__igm_dims:n { syl/head=11bp , syl/rule=14.49bp , syl/first-code=11.5bp , syl/lead=10bp , syl/para=12bp , syl/entry=14bp , syl/cont-first=10.5bp , syl/pad-min=3.92bp , syl/pad-max=5.78bp } %% RHY-03 E
+\__igm_dims:n { card/head=12.87bp , card/body=13bp , card/lead=10bp , card/para=16bp , card/pad-min=6.77bp , card/pad-max=8.98bp , card/caption=13.4bp , card/caption-lead=11bp } %% RHY-04 E
+\__igm_dims:n { body/lead=12bp , body/para=18bp , body/parskip=6bp , body/pre-sec=26bp , body/post-sec=16bp , body/list-space=18bp , body/math-extra-max=3bp , body/display-above=24bp , body/display-below=18bp , chap/title-to-sec=55.05bp } %% RHY-05 E
+\__igm_dims:n { ex/before=23bp , ex/lead=11bp , ex/question=17bp , ex/parts-lead=11bp , ex/after-body=20.5bp , ex/after-sec=28.5bp , ex/after-sec-min=23bp } %% RHY-06 E
+\__igm_dims:n { we/before=18bp , we/first-sub=26.5bp , we/first-text=21bp , we/lead=11bp , we/to-table=10bp , we/result-min=15.5bp , we/result-max=17.6bp , we/between=16.5bp , we/last-to-bar=8.3bp , we/after-min=25.3bp , we/after-max=28.55bp } %% RHY-07 E
+\__igm_dims:n { sa/title-to-first=22bp , sa/lead=11bp , sa/question=17bp }                          %% RHY-08 E
+\__igm_dims:n { idx/lead=11bp , idx/before-letter=21bp , idx/after-letter=14bp }                    %% RHY-09 E
+
+%% ================================================================ strokes (dots: N=round(S/2w), p=S/N; GR-10)
+\__igm_dims:n { str/head-w=2bp , str/head-x0=1bp , str/head-x1=419bp }                              %% STR-01 E
+\__igm_dims:n { str/panel-w=4bp }                                                                   %% STR-02 E
+\__igm_dims:n { str/sylrule-w=1bp , str/sylrule-inset=4bp }                                         %% STR-03 E
+\__igm_dims:n { str/sylframe-w=1bp , str/sylframe-inset=0.5bp }                                     %% STR-04 E
+\__igm_dims:n { str/margin-w=4bp }                                                                  %% STR-05 QD
+\__igm_dims:n { str/ex-w=2bp , str/ex-x0=1bp , str/ex-x1=95bp , str/ex-drop=4bp }                   %% STR-06 E
+\__igm_dims:n { str/table-w=1bp }                                                                   %% STR-07 E
+\__igm_dims:n { str/webar-w=20bp , str/webar-x0=108bp , str/webar-x1=423bp }                        %% STR-08 E
+\__igm_dims:n { str/weend-w=4bp , str/weend-x0=108bp , str/weend-x1=420bp }                         %% STR-09 E
+\__igm_dims:n { str/saframe-w=3bp }                                                                 %% STR-10 E
+\__igm_dims:n { str/sabar-w=21bp , str/sabar-y0=76.64bp , str/sabar-y1=97.64bp }                    %% STR-11 E
+\__igm_dims:n { str/idx-w=2bp }                                                                     %% STR-12 QD
+
+%% ================================================================ shapes and shadows (Multiply, black)
+\__igm_dims:n { shp/tab-w=7mm , shp/tab-visible=14mm }                                              %% SHP-01 E
+\__igm_dims:n { shp/chamfer-large=8mm }                                                             %% SHP-02 E
+\__igm_dims:n { shp/chamfer-box=12bp }                                                              %% SHP-03 E (CF-02: 12 x 12)
+\__igm_dims:n { shp/icon-arrow=18.6bp , shp/icon-quest=18.84bp }                                    %% SHP-04 E
+\__igm_dims:n { shp/chamfer-small=7.94bp }                                                          %% SHP-05 E
+\__igm_dims:n { shd/panel-dx=5.7bp , shd/panel-dy=5.65bp , shd/blur-soft=6.72bp }                   %% SHD-01 ES
+\__igm_nums:n { shd/panel-opacity=0.40 }                                                            %% SHD-01 E
+\__igm_dims:n { shd/card-dx=1.9bp , shd/card-dy=2.2bp }                                             %% SHD-02 ES
+\__igm_nums:n { shd/card-opacity=0.46 }                                                             %% SHD-02 E
+\__igm_dims:n { shd/chap-dx=4bp , shd/chap-dy=4bp }                                                 %% SHD-03 ES
+\__igm_nums:n { shd/chap-opacity=0.40 }                                                             %% SHD-03 E
+\__igm_nums:n { shd/icon-opacity=0.30 , shd/icon-opacity2=0.75 }                                    %% SHD-04 E; offsets unmeasured (WL-31)
+\__igm_dims:n { shd/idx-verso-dx=1.4bp , shd/idx-verso-dy=1.4bp , shd/blur-tight=2.16bp }           %% SHD-05 QD
+\__igm_dims:n { shd/idx-recto-dx=-1.4bp , shd/idx-recto-dy=1.4bp }                                  %% SHD-06 QD
+\__igm_nums:n { shd/idx-opacity=0.40 }                                                              %% SHD-05, SHD-06 E
+\__igm_nums:n { shd/layers=24 }                                                                     %% ADR-11: rendering quality, not a measurement
+
+%% ================================================================ component geometry
+\__igm_dims:n { title/front-x=108bp , title/matter-base=57.7bp }                                    %% CMP-01 E
+\__igm_dims:n { head/base=44.3bp , head/rule-y=52.3bp , head/num-x=1bp , head/title-x=21bp }        %% CMP-07, 07R QD
+\__igm_dims:n { tab/verso-x0=59.75bp , tab/verso-x1=79.59bp , tab/top=657.62bp , tab/folio-base=667.22bp , tab/verso-centre=69.67bp } %% CMP-08 E
+\__igm_dims:n { tab/recto-x0=456.16bp , tab/recto-x1=476bp , tab/recto-centre=466.08bp }            %% CMP-08R E
+\__igm_dims:n { panel/text-x=11.76bp , panel/hang=54bp , panel/title-lead=38.02bp , panel/rule-after-title=27bp , panel/auto-pad=35bp , panel/auto-bottom=18.6bp , panel/rule-right=10bp , panel/min-w=294bp , panel/max-w=391bp } %% CMP-10 E; auto: ADR-14
+\__igm_dims:n { panel/w-1=342.19bp , panel/w-2=342.19bp , panel/w-3=390.96bp , panel/w-4=367.7bp , panel/w-5=329bp , panel/w-6=294bp , panel/w-7=390.96bp , panel/w-8=342.19bp , panel/w-9=294bp } %% CMP-10 E
+\__igm_dims:n { panel/h-1=372.36bp , panel/h-2=372.36bp , panel/h-3=220.43bp , panel/h-4=265.07bp , panel/h-5=246.65bp , panel/h-6=259.56bp , panel/h-7=266.49bp , panel/h-8=231.96bp , panel/h-9=294.28bp } %% CMP-10 E
+\__igm_dims:n { photo/half-w=545.28bp , photo/verso-x=-8.5bp , photo/recto-x=-1.13bp , photo/y=-8.5bp , photo/h=715.44bp , photo/overlap=2.16bp } %% CMP-11 E
+\__igm_nums:n { photo/opacity=0.50 }                                                                %% CMP-11 E
+\__igm_dims:n { syl/col1-x=4bp , syl/col2-x=216bp , syl/col-w=200bp , syl/col-gap=12bp }            %% CMP-12 E (w, gap ES)
+\__igm_dims:n { card/text-x=2.83bp , card/default-bottom=645bp }                                    %% CMP-13 E; bottom ES
+\__igm_dims:n { chapblock/right=78.3bp , chapblock/bottom=118.11bp , chapblock/verso-right=138bp , chapblock/recto-right=134.4bp , chapblock/num-centre=34bp , chapblock/num-base=85.88bp } %% CMP-16 E
+\__igm_dims:n { chap/title-x=102bp , chap/title-lead=29bp , chap/title-first-of-two=56.88bp }       %% CMP-17 E
+\__igm_dims:n { rule/verso-x=53.75bp , rule/recto-x=482bp , rule/top=76bp , rule/bottom=643bp , rule/opener-top=129.91bp , rule/ink-inset=2bp } %% CMP-19 QD; inset E (S1: no fixed colour gap)
+\__igm_dims:n { ex/label-right=96bp , q/num-x=108bp , q/text-x=120bp , q/label-gap=12bp }           %% CMP-21, CMP-22 E
+\__igm_dims:n { parts/gutter=18bp , parts/ex-origin=120bp , parts/ex-width=300bp , parts/sa-origin=127bp , parts/sa-width=286bp } %% CMP-22 E
+\__igm_dims:n { we/icon-x=108.55bp , we/icon-drop=0.32bp , we/arrow-w=15.16bp , we/arrow-h=11.18bp , we/title-x=122bp , we/title-drop=5bp , we/letter-x=108bp , we/text-x=120bp } %% CMP-23 E
+\__igm_dims:n { sa/x0=108bp , sa/x1=420bp , sa/top=74bp , sa/stroke-inset=1.5bp , sa/title-x=125bp , sa/title-base=92.64bp , sa/num-x=115bp , sa/content-x0=127bp , sa/content-x1=413bp , sa/icon-x=113.73bp , sa/icon-y=85.72bp , sa/quest-stroke=0.8bp , sa/sample-bottom=561.5bp } %% CMP-24 E
+\__igm_dims:n { tbl/ladder-x=120.5bp , tbl/ladder-col=27bp , tbl/row=14.44bp , tbl/xy-x0=120.5bp , tbl/xy-x1=359.75bp , tbl/xy-row=15.15bp , tbl/bank-x0=127.5bp , tbl/bank-x1=389.1bp , tbl/bank-col1=42bp , tbl/bank-col=73.2bp , tbl/bank-head=15.48bp , tbl/text-inset=4bp } %% CMP-25 E
+\__igm_dims:n { list/bullet-x=108bp , list/indent=12bp , list/lead=12bp , list/space=18bp , summary/space=18bp } %% CMP-26, CMP-29 E
+\__igm_dims:n { side/y0=36.52bp , side/y1=87.8bp , side/visible-w=44.32bp , side/verso-x0=-8.5bp , side/recto-x0=491.43bp , side/recto-x1=544.25bp } %% CMP-30 QD
+\__igm_dims:n { sidelabel/verso-x=27.22bp , sidelabel/verso-y=122.74bp , sidelabel/recto-x=508.53bp , sidelabel/recto-y=100.05bp } %% CMP-31 QD / E
+\__igm_dims:n { siderule/verso-x=35.22bp , siderule/recto-x=500.53bp , siderule/top=101.05bp , siderule/bottom=644bp } %% CMP-32 QD
+\__igm_dims:n { idx/indent-main=0bp , idx/indent-sub=9bp , idx/indent-turn=18bp , idx/term-sep=6.72bp } %% CMP-33 E
+\__igm_dims:n { callout/leader-w=1bp }                                                              %% CMP-36 E (1 sample)
+\__igm_dims:n { inv/label-x0=52.86bp , inv/label-x1=65.17bp , inv/label-y0=42.94bp , inv/label-y1=86.47bp } %% CMP-37 E
+\__igm_dims:n { math/sup-size=5.7bp , math/frac-size=8bp , math/frac-rule=0.375bp , math/frac-rule-thin=0.22bp , math/frac-overhang=0.2bp , math/frac-num=1.81bp , math/frac-den=6.53bp , math/frac-axis=2.5bp , math/eqrow-indent=18bp , math/recur-raise=8.66bp } %% MATH-04,06,07,09 E
+
+%% Added by M3-A: body text and elementary math.
+\__igm_dims:n { text/overlap-max=4bp , text/tall-gap=3bp }                                          %% H: beyond this overlap TeX opens the lines up
+\__igm_nums:n { text/hyphen-penalty=10000 }                                                         %% GR-13 ES
+\__igm_dims:n { text/thin-space=1.2bp }                                                             %% MIC-11, MIC-14 ES
+\__igm_dims:n { math/lead-from=6.6bp }                                                              %% ADR-17 ES: maths taller than the body capitals gets extra lead
+\__igm_dims:n { math/frac-min-gap=0.8bp }                                                           %% H: keeps nested parts off the bar; digits stay at MATH-06
+\__igm_dims:n { math/radical-rule=0.4bp }                                                           %% ADR-17 ES
+\__igm_dims:n { math/recur-size=10bp }                                                              %% MATH-09 E
+\__igm_nums:n { math/eqrow-sep=1.1 }                                                                %% MATH-07 ES, in em
+
+%% Added by M3-C: investigations (CMP-37, RHY-10; design_13).
+\__igm_dims:n { inv/label-dx0=-6.89bp , inv/label-dx1=5.42bp }                                      %% CMP-37 E: the word beside the number, from L, both parities
+\__igm_dims:n { inv/step-before=26bp , inv/step-after=14bp , inv/step-lead=18bp }                   %% RHY-10: before ES, after and lead E
+\__igm_dims:n { inv/question-spaced=18bp , inv/part-w=13bp }                                        %% RHY-10 E; part text ES
+\__igm_dims:n { inv/num-gap=1.5bp }                                                                 %% H: a wide number never closes up on its text
+\tl_const:Nn \c_igm_string_inv_title_tl { Mathematical \\ investigations~and~ICT }                  %% CMP-37 E (break after the first word)
+\tl_const:Nn \c_igm_string_inv_name_tl  { Mathematical~investigations~and~ICT }                     %% heads and contents
+\tl_const:Nn \c_igm_string_topic_tl     { TOPIC }                                                   %% CMP-37
+\tl_const:Nn \c_igm_string_toc_topic_tl { Topic }                                                   %% CMP-05 contents label
+
+%% Added by M4-A: exercises and dotted tables (design_04; CMP-21, 22, 25; RHY-06).
+\__igm_dims:n { tbl/base=10.43bp , tbl/xy-first=16.1bp , tbl/edge=1bp }                             %% CMP-25, STR-07 E
+\__igm_dims:n { tbl/before=10bp , tbl/after=16bp }                                                  %% RHY-07 E before; after ES (15.5..17.6)
+\__igm_dims:n { parts/tall-height=8bp , parts/tall-depth=3bp , parts/tall-gap=3bp }                 %% H: rows with fractions or roots (RHY-06 shows 14..25)
+\__igm_dims:n { tbl/pad=2bp }                                                                       %% H: clearance when tall cell material grows a row
+\tl_const:Nn \c_igm_string_exercise_tl { Exercise }                                                 %% CMP-21
+\tl_const:Nn \c_igm_string_cont_tl     { (cont) }                                                   %% CMP-21
+
+%% Added by M4-B. SHD-04 measured from a rendering of the sample (fit of an offset blurred disc).
+\__igm_dims:n { shd/arrow-dx=-2bp , shd/arrow-dy=-2bp , shd/arrow-blur=4.1bp , shd/arrow-r=9.4bp }  %% SHD-04 ES (folios 6, 11)
+\__igm_nums:n { shd/arrow-alpha=0.30 }                                                              %% SHD-04 E
+\__igm_dims:n { shd/quest-dx=-2.85bp , shd/quest-dy=3bp , shd/quest-blur=6.8bp , shd/quest-r=9bp }  %% SHD-04 ES (folio 12)
+\__igm_nums:n { shd/quest-alpha=0.30 }                                                              %% SHD-04 E
+\__igm_dims:n { sa/bar-x1=418bp }                                                                  %% STR-11 E: right end of the title bar, from L
+\__igm_dims:n { sa/quest-w=9.62bp , sa/quest-h=16.96bp }                                            %% CMP-24 E: the question mark
+\__igm_dims:n { sa/last-to-bottom=8.74bp , sa/before=18bp , sa/after=18bp , sa/cont-top=8bp }       %% E (1 sample) , ES , H , H
+\__igm_dims:n { we/after=25.3bp , we/arrow-stroke=3.4bp , we/arrow-head=4.4bp }                    %% RHY-07 E; arrow outline H
+\tl_const:Nn \c_igm_string_we_one_tl   { Worked~example }                                           %% CMP-23
+\tl_const:Nn \c_igm_string_we_many_tl  { Worked~examples }
+\tl_const:Nn \c_igm_string_sa_tl       { Student~assessment }                                       %% CMP-24
+\tl_const:Nn \c_igm_string_quest_tl    { ? }
+
+%% Added by M4-C: callouts (CMP-36; design_15).
+\__igm_dims:n { callout/head=7.92bp , callout/width=96bp }                                         %% CMP-36 E
+\__igm_nums:n { callout/head-half-angle=20 }                                                       %% CMP-36 E: 40 degrees between the arms
+\__igm_nums:n { callout/handle=0.38 }                                                              %% CMP-36 ES: free handle along the chord
+\__igm_dims:n { callout/tail-gap=2bp , callout/tip-gap=6bp }                                       %% T4: our defaults (tip gap = sample median)
+\__igm_dims:n { callout/aim-height=3bp }                                                           %% H: aim and tail height above the baseline
+
+%% Added by M5: topic spread and figures (CMP-09..14, 27, 28; design_02, design_04).
+\__igm_dims:n { syl/verso-bottom=637.16bp , syl/pad-broken=4.35bp }                                 %% GEO-05, RHY-03 E (T1)
+\__igm_dims:n { opener/limit=645.32bp }                                                             %% CMP-13 E: the deepest measured bottom
+\__igm_dims:n { opener/check-slack=0.1bp }                                                          %% rounding slack of the overflow checks
+\__igm_dims:n { opener/sup-raise=2.75bp }                                                           %% MATH-04 E (2.7..2.8)
+\__igm_dims:n { card/wrap-gap=7.2bp }                                                               %% ES: smallest gap text to portrait (T1)
+\__igm_dims:n { card/ragged-stretch=54bp }                                                          %% H (FIX-01): ten cells of the card face
+\__igm_nums:n { card/tolerance=9999 }                                                               %% FIX-01: any short line is allowed
+\__igm_dims:n { portrait/w=90.14bp , portrait/h=135.7bp , portrait/right=13.86bp , portrait/top=8.29bp } %% CMP-14 E (T1) as defaults
+\__igm_dims:n { fig/marg-rise=6.62bp }                                                              %% CMP-27 ES: top level with the capitals of the line
+\__igm_dims:n { fig/caption-gap=12bp , fig/row-gap=12bp , fig/before=6bp }                          %% CMP-28 H: not measured
+\__igm_dims:n { fig/stroke-a=1bp , fig/stroke-b=0.5bp , fig/stroke=0.57bp }                         %% COL-17 E
+\__igm_dims:n { fig/stub-line=0.5bp }                                                               %% H: placeholder frame
+\__igm_nums:n { fig/stub-ratio=0.75 }                                                               %% H: placeholder height / width
+\tl_const:Nn \c_igm_string_chapter_tl  { Chapter }                                                  %% CMP-10
+\tl_const:Nn \c_igm_string_panel_head_tl { Contents }                                               %% CMP-10
+\tl_const:Nn \c_igm_string_syllabus_tl { Syllabus }                                                 %% CMP-12
+
+%% ================================================================ type roles
+%% {role}{face}{size}{leading}{colour}{tracking per 1000 em}
+%% Leading equal to size marks a positioned role: no leading was measured for it.
+\clist_new:N \g_igm_roles_clist
+\cs_new_protected:Npn \__igm_role:nnnnnn #1#2#3#4#5#6
+  { \clist_gput_right:Nn \g_igm_roles_clist {#1}
+    \tl_const:cn { c__igm_role_ #1 _face_tl }   {#2}
+    \dim_const:cn { c__igm_role_ #1 _size_dim } {#3}
+    \dim_const:cn { c__igm_role_ #1 _lead_dim } {#4}
+    \tl_const:cn { c__igm_role_ #1 _colour_tl } {#5}
+    \tl_const:cn { c__igm_role_ #1 _track_tl }  {#6} }
+\__igm_role:nnnnnn {ch}{din-light}{27bp}{29bp}{igmInk}{0}              %% TYP-CH (alias TYP-TOC-TITLE) E
+\__igm_role:nnnnnn {toc-tlabel}{din-bold}{14bp}{13bp}{igmTopic}{0}      %% TYP-TOC-TLABEL E
+\__igm_role:nnnnnn {toc-ttitle}{din-regular}{14bp}{13bp}{igmInk}{0}     %% TYP-TOC-TTITLE E
+\__igm_role:nnnnnn {toc-clabel}{din-bold}{11bp}{13bp}{igmTopic}{0}      %% TYP-TOC-CLABEL E
+\__igm_role:nnnnnn {toc-ctitle}{officina-book}{11bp}{13bp}{igmInk}{0}   %% TYP-TOC-CTITLE E
+\__igm_role:nnnnnn {toc-front}{officina-bold}{11bp}{13bp}{igmNeutral}{0} %% TYP-TOC-FRONT E
+\__igm_role:nnnnnn {runhead}{din-black}{10bp}{10bp}{igmNeutral}{0}      %% TYP-RUNHEAD E (caller sets caps)
+\__igm_role:nnnnnn {rh-v}{din-black}{10bp}{10bp}{igmTopic}{0}           %% TYP-RH-V E (caller sets caps)
+\__igm_role:nnnnnn {rh-r}{din-italic}{10bp}{10bp}{igmTopic}{0}          %% TYP-RH-R E
+\__igm_role:nnnnnn {folio}{din-medium}{8bp}{8bp}{igmPaper}{0}           %% TYP-FOLIO E
+\__igm_role:nnnnnn {op-title}{din-bold}{36bp}{38.02bp}{igmPaper}{0}     %% TYP-OP-TITLE E
+\__igm_role:nnnnnn {op-head}{din-bold}{18bp}{18bp}{igmPaper}{0}         %% TYP-OP-HEAD E
+\__igm_role:nnnnnn {op-chlabel}{din-bold}{11bp}{16bp}{igmPaper}{0}      %% TYP-OP-CHLABEL E
+\__igm_role:nnnnnn {op-chtitle}{din-medium}{11bp}{16bp}{igmPaper}{0}    %% TYP-OP-CHTITLE E
+\__igm_role:nnnnnn {ch-num}{din-bold}{60bp}{60bp}{igmPaper}{0}          %% TYP-CH-NUM E
+\__igm_role:nnnnnn {sec}{din-regular}{16bp}{16bp}{igmInk}{0}            %% TYP-SEC E
+\__igm_role:nnnnnn {body}{serif}{10bp}{12bp}{igmInk}{0}                 %% TYP-BODY E
+\__igm_role:nnnnnn {callout}{callout}{12bp}{13bp}{igmSaRed}{0}          %% TYP-CALLOUT E (leading 13: S3); face ADR-28
+\__igm_role:nnnnnn {key}{serif-bold}{10bp}{12bp}{igmInk}{0}             %% TYP-KEY E
+\__igm_role:nnnnnn {summary}{serif-italic}{10bp}{12bp}{igmInk}{0}       %% TYP-SUMMARY E
+\__igm_role:nnnnnn {bullet}{din-black}{11bp}{12bp}{igmTopic}{0}         %% TYP-BULLET E
+\__igm_role:nnnnnn {math-frac}{serif}{8bp}{8bp}{igmInk}{0}              %% TYP-MATH E (colour per CF-12)
+\__igm_role:nnnnnn {syl-head}{din-bold}{9bp}{10bp}{igmSylAccent}{0}     %% TYP-SYL-HEAD E (tracking ES)
+\__igm_role:nnnnnn {syl-code}{din-bold}{8.5bp}{10bp}{igmSylAccent}{-20} %% TYP-SYL-CODE E
+\__igm_role:nnnnnn {syl-body}{serif}{8.5bp}{10bp}{igmInk}{-20}          %% TYP-SYL-BODY E
+\__igm_role:nnnnnn {his-head}{mono-bold}{16bp}{16bp}{igmHistInk}{0}     %% TYP-HIS-HEAD E
+\__igm_role:nnnnnn {his-body}{mono}{8.5bp}{10bp}{igmInk}{-20}           %% TYP-HIS-BODY E
+\__igm_role:nnnnnn {his-sc}{mono}{5.95bp}{10bp}{igmInk}{0}              %% TYP-HIS-SC E (caller sets caps)
+\__igm_role:nnnnnn {cap}{din-italic}{9bp}{11bp}{igmInk}{0}              %% TYP-CAP E
+\__igm_role:nnnnnn {fig}{din-regular}{9bp}{11bp}{igmInk}{0}             %% TYP-FIG E (Frutiger art labels stay in art files)
+\__igm_role:nnnnnn {ex-label}{din-italic}{12bp}{12bp}{igmExPurple}{0}   %% TYP-EX-LABEL E
+\__igm_role:nnnnnn {ex-num}{din-bold}{9.5bp}{11bp}{igmExPurple}{0}      %% TYP-EX-NUM E (assessment: igmSaRed)
+\__igm_role:nnnnnn {inv-num}{din-bold}{11bp}{12bp}{igmTopic}{0}          %% TYP-INV-NUM E
+\__igm_role:nnnnnn {inv-label}{din-bold}{17bp}{17bp}{igmPaper}{0}        %% CMP-37 H: nominal size; the word is fitted to the measured box
+\__igm_role:nnnnnn {ex-body}{serif}{9.5bp}{11bp}{igmInk}{0}             %% TYP-EX-BODY E
+\__igm_role:nnnnnn {we-title}{din-medium}{14bp}{14bp}{igmPaper}{0}      %% TYP-WE-TITLE E
+\__igm_role:nnnnnn {we-letter}{din-bold}{9bp}{11bp}{igmWeBlue}{0}       %% TYP-WE-LETTER E
+\__igm_role:nnnnnn {we-body}{serif}{9bp}{11bp}{igmInk}{0}               %% TYP-WE-BODY E
+\__igm_role:nnnnnn {sa-title}{din-bold}{14bp}{14bp}{igmPaper}{0}        %% TYP-SA-TITLE E
+\__igm_role:nnnnnn {tbl}{serif}{9bp}{9bp}{igmInk}{0}                    %% TYP-TBL E: data
+\__igm_role:nnnnnn {tbl-head}{din-bold}{9bp}{9bp}{igmInk}{0}            %% TYP-TBL E: heads
+\__igm_role:nnnnnn {tbl-var}{serif-bolditalic}{10bp}{10bp}{igmInk}{0}   %% TYP-TBL E: variables
+\__igm_role:nnnnnn {idx-entry}{din-regular}{9bp}{11bp}{igmInk}{0}       %% TYP-IDX-ENTRY E
+\__igm_role:nnnnnn {idx-xref}{din-italic}{9bp}{11bp}{igmInk}{0}         %% TYP-IDX-XREF E
+\__igm_role:nnnnnn {idx-letter}{din-regular}{13bp}{13bp}{igmInk}{0}     %% TYP-IDX-LETTER E
+\__igm_role:nnnnnn {idx-side}{din-italic}{10bp}{10bp}{igmNeutral}{0}    %% TYP-IDX-SIDE E
+
+%% Word space as a fraction of the em, where the sample was measured (MIC-07 and TYP-BODY).
+\__igm_nums:n { space/serif=0.25 , space/officina-book=0.296 , space/idx-entry=0.249 }

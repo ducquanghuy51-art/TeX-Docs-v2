@@ -1,0 +1,564 @@
+{
+  "main": {
+    "pages": 26,
+    "toc_rows": [
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 7,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 15,
+          "y": 700.16
+        },
+        "detail": {
+          "name": "section*.5",
+          "page": 16,
+          "y": 579.55
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 12,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.6",
+          "page": 19,
+          "y": 700.16
+        },
+        "detail": {
+          "name": "section*.7",
+          "page": 19,
+          "y": 305.98
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 7,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 15,
+          "y": 700.16
+        },
+        "detail": {
+          "name": "section*.5",
+          "page": 16,
+          "y": 579.55
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 12,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.6",
+          "page": 19,
+          "y": 700.16
+        },
+        "detail": {
+          "name": "section*.7",
+          "page": 19,
+          "y": 305.98
+        }
+      }
+    ],
+    "footer_links": 53
+  },
+  "print": {
+    "pages": 34,
+    "toc_rows": [
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 9,
+          "y": 694.49
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 19,
+          "y": 694.49
+        },
+        "detail": {
+          "name": "section*.5",
+          "page": 20,
+          "y": 573.88
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 15,
+          "y": 694.49
+        },
+        "key": {
+          "name": "section*.6",
+          "page": 25,
+          "y": 694.49
+        },
+        "detail": {
+          "name": "section*.7",
+          "page": 25,
+          "y": 299.86
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 9,
+          "y": 694.49
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 19,
+          "y": 694.49
+        },
+        "detail": {
+          "name": "section*.5",
+          "page": 20,
+          "y": 573.88
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 15,
+          "y": 694.49
+        },
+        "key": {
+          "name": "section*.6",
+          "page": 25,
+          "y": 694.49
+        },
+        "detail": {
+          "name": "section*.7",
+          "page": 25,
+          "y": 299.86
+        }
+      }
+    ],
+    "footer_links": 0
+  },
+  "reading": {
+    "pages": 25,
+    "toc_rows": [
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 7,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 14,
+          "y": 700.16
+        },
+        "detail": {
+          "name": "section*.5",
+          "page": 15,
+          "y": 608.91
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 11,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.6",
+          "page": 18,
+          "y": 700.16
+        },
+        "detail": {
+          "name": "section*.7",
+          "page": 18,
+          "y": 297.32
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 7,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 14,
+          "y": 700.16
+        },
+        "detail": {
+          "name": "section*.5",
+          "page": 15,
+          "y": 608.91
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 11,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.6",
+          "page": 18,
+          "y": 700.16
+        },
+        "detail": {
+          "name": "section*.7",
+          "page": 18,
+          "y": 297.32
+        }
+      }
+    ],
+    "footer_links": 53
+  },
+  "a4": {
+    "pages": 26,
+    "toc_rows": [
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 7,
+          "y": 771.02
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 15,
+          "y": 771.02
+        },
+        "detail": {
+          "name": "section*.5",
+          "page": 16,
+          "y": 771.02
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 12,
+          "y": 771.02
+        },
+        "key": {
+          "name": "section*.6",
+          "page": 19,
+          "y": 771.02
+        },
+        "detail": {
+          "name": "section*.7",
+          "page": 19,
+          "y": 376.84
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 7,
+          "y": 771.02
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 15,
+          "y": 771.02
+        },
+        "detail": {
+          "name": "section*.5",
+          "page": 16,
+          "y": 771.02
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 12,
+          "y": 771.02
+        },
+        "key": {
+          "name": "section*.6",
+          "page": 19,
+          "y": 771.02
+        },
+        "detail": {
+          "name": "section*.7",
+          "page": 19,
+          "y": 376.84
+        }
+      }
+    ],
+    "footer_links": 53
+  },
+  "keyonly": {
+    "pages": 21,
+    "toc_rows": [
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 7,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 13,
+          "y": 700.16
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 10,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.5",
+          "page": 15,
+          "y": 700.16
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 7,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 13,
+          "y": 700.16
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 10,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.5",
+          "page": 15,
+          "y": 700.16
+        }
+      }
+    ],
+    "footer_links": 29
+  },
+  "reading-keyonly": {
+    "pages": 22,
+    "toc_rows": [
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 7,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 14,
+          "y": 700.16
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 11,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.5",
+          "page": 16,
+          "y": 700.16
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 7,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 14,
+          "y": 700.16
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 11,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.5",
+          "page": 16,
+          "y": 700.16
+        }
+      }
+    ],
+    "footer_links": 32
+  },
+  "navigation-minimal": {
+    "pages": 1,
+    "toc_rows": [],
+    "footer_links": 1
+  },
+  "navigation-proof": {
+    "pages": 6,
+    "toc_rows": [
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 2,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 4,
+          "y": 700.16
+        },
+        "detail": {
+          "name": "section*.5",
+          "page": 4,
+          "y": 307.8
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 3,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.6",
+          "page": 5,
+          "y": 677.12
+        },
+        "detail": {
+          "name": "section*.7",
+          "page": 5,
+          "y": 281.0
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 2,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 4,
+          "y": 700.16
+        },
+        "detail": {
+          "name": "section*.5",
+          "page": 4,
+          "y": 307.8
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 3,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.6",
+          "page": 5,
+          "y": 677.12
+        },
+        "detail": {
+          "name": "section*.7",
+          "page": 5,
+          "y": 281.0
+        }
+      }
+    ],
+    "footer_links": 18
+  },
+  "navigation-proof-no-toc": {
+    "pages": 5,
+    "toc_rows": [],
+    "footer_links": 13
+  },
+  "navigation-proof-large": {
+    "pages": 6,
+    "toc_rows": [
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 2,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 4,
+          "y": 700.16
+        },
+        "detail": {
+          "name": "section*.5",
+          "page": 4,
+          "y": 307.8
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 3,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.6",
+          "page": 5,
+          "y": 677.12
+        },
+        "detail": {
+          "name": "section*.7",
+          "page": 5,
+          "y": 281.0
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.2",
+          "page": 2,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.4",
+          "page": 4,
+          "y": 700.16
+        },
+        "detail": {
+          "name": "section*.5",
+          "page": 4,
+          "y": 307.8
+        }
+      },
+      {
+        "prob": {
+          "name": "section*.3",
+          "page": 3,
+          "y": 700.16
+        },
+        "key": {
+          "name": "section*.6",
+          "page": 5,
+          "y": 677.12
+        },
+        "detail": {
+          "name": "section*.7",
+          "page": 5,
+          "y": 281.0
+        }
+      }
+    ],
+    "footer_links": 18
+  }
+}

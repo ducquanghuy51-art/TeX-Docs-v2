@@ -1,0 +1,160 @@
+% ibp-exam.sty -- CMP-38 (tieu de phan thi), CMP-39 (cau trac nghiem), CMP-41
+% (dong ghi nguon). Bang phuong an: ibtable[dense=exam] (CMP-27); do thi: style
+% "ibplot exam" (CMP-40). Luoi toan khoi PAGE-05. "px" do tren trang 19, 20.
+%
+%   \begin{ibExamSection}[tieu de]
+%     \ibexampaper{Paper 1 ...}
+%     \begin{ibexam}
+%       \item de bai  \begin{ibopts} \item ... \end{ibopts}
+%       \item de bai  \ibexamfigure{do thi}  doan de tiep  \begin{ibopts}...
+%       \item de bai  \ibexamtable{\begin{ibtable}[dense=exam,...]...}
+%             \ibcredit{IB Organization}
+%     \end{ibexam}
+%   \end{ibExamSection}
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ibp-exam}[2026-11-29 v0.1 IB Physics: examination questions]
+\RequirePackage{ibp-core}
+\RequirePackage{ibp-colors}
+\RequirePackage{ibp-fonts}
+\RequirePackage{ibp-geometry}
+\RequirePackage{ibp-spacing}
+\RequirePackage{ibp-pagestyle}
+\RequirePackage{ibp-tables}
+\RequirePackage{ibp-figures}
+\RequirePackage{enumitem}
+
+% ---- nhip (px, baseline -> baseline) ----
+\newcommand*\ib@exlead{31.1}       % VR-40d
+\newcommand*\ib@extitlebase{215}   % VR-40a (y tren trang)
+\newcommand*\ib@expaper{67}        % VR-40b
+\newcommand*\ib@exfirstq{46}       % VR-40c
+\newcommand*\ib@exqgap{15.7}       % VR-40e: cau -> cau = 46.8
+\newcommand*\ib@excredit{33}       % VR-42d: phuong an cuoi -> dong ghi nguon
+\newcommand*\ib@exaftercredit{4.2} % VR-42c: ghi nguon -> cau ke = 51
+\newcommand*\ib@extabtop{22}       % VR-42a: baseline de -> MEP TREN rule dau
+\newcommand*\ib@extabafter{30}     % VR-42b: tam rule cuoi -> baseline ghi nguon
+\newcommand*\ib@extabin{2}         % bang phuong an: mep trai = truc chu de + 2
+
+% ---- hinh hoc ngang ----
+\newcommand*\ib@exsq{32}           % GEO-13
+\newcommand*\ib@exsqx{3}
+\newcommand*\ib@extitlex{59}       % goc chu tieu de (muc o 61)
+\newlength\ibExamHang  \setlength\ibExamHang{\ibbp{22.6}}   % Qn -> de
+\newlength\ibOptHang   \setlength\ibOptHang {\ibbp{14.4}}   % chu cai -> chu
+
+\newcounter{ibexq}
+\@addtoreset{ibexq}{chapter}
+\newif\ifib@exaftertable
+% trong MOT cau khong ngat trang o bat ky dau: \interlinepenalty lo giua cac
+% dong, con ranh gioi DOAN can \nobreak truoc moi doan (khong anh huong diem
+% ngat giua hai cau, nam o penalty cua \item)
+\newif\ifib@inexam
+% phai dat SAU moi doan (para/after): \nobreak o para/before den qua muon, khoang
+% \parskip da vao truoc no. Penalty -100 cua \item dung sau van ngat duoc.
+\AddToHook{para/after}[ibp/exam]{\ifib@inexam\nobreak\fi}
+% cho phep ngat TAI DAY, cho cau dai hon mot trang
+\newcommand\ibexambreak{\par\penalty-200 }
+
+% ---- CMP-38 ----
+\newcommand\ib@examtitle[1]{%
+  \hbox{}\nointerlineskip
+  \kern\dimexpr\ibpx{\ib@extitlebase}-\ibTopMargin-\topskip\relax
+  \nointerlineskip
+  % hop dat theo chieu doc KHONG theo le cua danh sach: dich bang tay
+  \moveright\@totalleftmargin\hbox{\smash{%
+    \rlap{\kern\ibpx{\ib@exsqx}\textcolor{ibChapter}{%
+      \rule{\ibpx{\ib@exsq}}{\ibpx{\ib@exsq}}}}%
+    \kern\ibpx{\ib@extitlex}{\ibType{EXAM-TITLE}#1}}}%
+  \prevdepth=\z@}
+
+% mot doan ma dong DAU cach baseline truoc dung #1 px
+\newcommand\ib@exskip[1]{%
+  \par\nobreak\vskip\dimexpr\ibpx{#1}-\ibpx{\ib@exlead}\relax}
+
+\NewDocumentCommand\ibexampaper{m}{%
+  \par
+  \ib@exskip{\ib@expaper}%
+  {\noindent\ibType{EXAM-SUB}\baselineskip=\ibpx{\ib@exlead}#1\par}%
+  \nobreak\vskip\dimexpr\ibpx{\ib@exfirstq}-\ibpx{\ib@exlead}\relax
+  \global\let\ib@exfirst\@ne}
+
+\NewDocumentEnvironment{ibExamSection}{O{Examination questions -- a selection}}
+  {\clearpage
+   \ibExamHead
+   \begin{ibFullBlock}%
+   \ibType{EXAM-BODY}\raggedright
+   \baselineskip=\ibpx{\ib@exlead}%
+   % so mu, chi so khong duoc day dong ra (nguon giu pitch deu)
+   \lineskiplimit=-\maxdimen
+   \parindent\z@ \parskip\z@
+   \hyphenpenalty\@M \exhyphenpenalty\@M
+   \ib@examtitle{#1}%
+   \ignorespaces}
+  {\end{ibFullBlock}\par}
+
+% ---- CMP-39 ----
+\newlist{ibexam}{enumerate}{1}
+\setlist[ibexam]{label=\textbf{Q\arabic*}, ref=\arabic*, align=left,
+  leftmargin=\ibExamHang, labelwidth=\ibExamHang, labelsep=\z@,
+  itemindent=\z@, topsep=\z@, partopsep=\z@, parsep=\z@,
+  itemsep=\ibpx{15.7}, midpenalty=-100, beginpenalty=10000,
+  listparindent=\z@,
+  % so cau noi tiep qua nhieu danh sach, dat lai theo chuong [ESTIMATED]
+  first={\setcounter{ibexami}{\value{ibexq}}%
+         \baselineskip=\ibpx{\ib@exlead}\lineskiplimit=-\maxdimen
+         % trong MOT cau khong ngat trang (chua co mau)
+         \interlinepenalty\@M\ib@inexamtrue},
+  after={\setcounter{ibexq}{\value{ibexami}}}}
+
+\newlist{ibopts}{enumerate}{1}
+\setlist[ibopts]{label=\textbf{\Alph*}, ref=\Alph*, align=left,
+  leftmargin=\ibOptHang, labelwidth=\ibOptHang, labelsep=\z@,
+  itemindent=\z@, topsep=\z@, partopsep=\z@, parsep=\z@, itemsep=\z@,
+  beginpenalty=10000, midpenalty=10000, endpenalty=-100,
+  before={\nobreak}}
+
+% chinh tay khoang truoc cau ke (px, am = rut lai). Phai dung \kern: \vskip
+% truoc \item bi \addvspace nuot mat
+\newcommand\ibexamadjust[1]{\par\kern\ibpx{#1}}
+
+% ---- do thi, hinh trong cau (CMP-40, VR-41): canh giua KHOI, khong canh giua cau
+% [before] baseline truoc -> mep tren hop (px); [after] day hop -> baseline sau
+% (1 mau, trang 19)
+\NewDocumentCommand\ibexamfigure{O{41} O{66} +m}{%
+  \par\nobreak
+  \setbox\ib@flt=\hbox{#3}%
+  \ifdim\prevdepth>-1000pt \vskip\dimexpr\ibpx{#1}-\prevdepth\relax \fi
+  \nointerlineskip
+  % hop dat theo chieu doc tinh tu mep COT CHU, mep khoi o ben trai no 1 \ibTextOff
+  \moveright\dimexpr-\ibTextOff+(\ibBlockW-\wd\ib@flt)/2\relax\box\ib@flt
+  \nobreak\vskip\dimexpr\ibpx{#2}-\ibpx{\ib@exlead}\relax
+  \prevdepth=\z@}
+
+% ---- bang phuong an ----
+\NewDocumentCommand\ibexamtable{+m}{%
+  \par\nobreak
+  \setbox\ib@flt=\vbox{\hsize=\linewidth \@totalleftmargin\z@ \parskip\z@
+    \lineskiplimit=\z@ \hbox{#1}}%
+  \ifdim\prevdepth>-1000pt \vskip\dimexpr\ibpx{\ib@extabtop}-\prevdepth\relax \fi
+  \nointerlineskip
+  \moveright\dimexpr\@totalleftmargin+\ibpx{\ib@extabin}\relax\box\ib@flt
+  \nobreak\vskip\dimexpr\ibpx{\ib@extabafter}-\ibpx{0.55}-\ibpx{\ib@exlead}\relax
+  \prevdepth=\z@
+  \global\ib@exaftertabletrue
+  \AddToHookNext{para/after}{\global\ib@exaftertablefalse}}
+
+% ---- CMP-41 ----
+\NewDocumentCommand\ibcredit{m}{%
+  \par\nobreak
+  \ifib@exaftertable
+    \global\ib@exaftertablefalse     % khoang VR-42b da nam trong bang
+  \else
+    \vskip\dimexpr\ibpx{\ib@excredit}-\ibpx{\ib@exlead}\relax
+  \fi
+  {\leftskip=0pt plus 1fil \rightskip=\z@ \parfillskip=\z@
+   % \noindent TRUOC mau: whatsit mau giua \nobreak va doan se tao diem ngat
+   \noindent\ibType{CREDIT}\baselineskip=\ibpx{\ib@exlead}%
+   \textup{\textcopyright}~#1\par}%
+  % \kern chu khong \vskip: \item dung \addvspace, se NUOT mat khoang nay
+  \nobreak\kern\ibpx{\ib@exaftercredit}}
+\endinput

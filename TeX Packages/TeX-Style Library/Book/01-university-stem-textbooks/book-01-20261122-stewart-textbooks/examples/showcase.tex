@@ -1,0 +1,1247 @@
+\documentclass[11pt,a4paper]{article}
+% Tuỳ chọn: mode=student (mặc định) | teacher | keyonly ;  theme=stewart (mặc định) | cambridge | oxford | monochrome
+% Ví dụ:  \usepackage[marginfix,mode=teacher,theme=oxford]{stewartvn}
+% In hai mat: ghi chu o le ngoai, chuong bat dau o trang phai.
+% inner: le gay co ban; bindingoffset: phan cong them de dong gay.
+% Doi thanh [marginfix,oneside,openany] neu can ban doc mot mat.
+\usepackage[marginfix,twoside,openright,inner=2cm,outer=5.2cm,bindingoffset=4mm]{stewartvn}
+
+% ---------- Bảng biến thiên hàm bậc ba (a>0): + 0 - 0 + ---------------------
+% #1,#2: hai điểm tới hạn; #3: giá trị cực đại; #4: giá trị cực tiểu
+\newcommand{\bbtcubic}[4]{%
+  \par\smallskip\noindent\makebox[\linewidth][c]{%
+  \begin{tikzpicture}[font=\small,line width=0.4pt,baseline=0pt]
+    \draw[stSlate] (0,0) rectangle (8.4,-3.8);
+    \draw[stSlate] (0,-0.8) -- (8.4,-0.8);
+    \draw[stSlate] (0,-1.6) -- (8.4,-1.6);
+    \draw[stSlate] (1.2,0) -- (1.2,-3.8);
+    \draw[stSlate] (3.85,-0.8) -- (3.85,-3.8);
+    \draw[stSlate] (6.1,-0.8) -- (6.1,-3.8);
+    \node at (0.6,-0.4) {$x$};
+    \node at (0.6,-1.2) {$y'$};
+    \node at (0.6,-2.7) {$y$};
+    \node[anchor=west] at (1.35,-0.4) {$-\infty$};
+    \node at (3.85,-0.4) {#1};
+    \node at (6.1,-0.4) {#2};
+    \node[anchor=east] at (8.25,-0.4) {$+\infty$};
+    \node at (2.5,-1.2) {$+$};
+    \node[fill=white,inner sep=1.5pt] at (3.85,-1.2) {$0$};
+    \node at (4.97,-1.2) {$-$};
+    \node[fill=white,inner sep=1.5pt] at (6.1,-1.2) {$0$};
+    \node at (7.2,-1.2) {$+$};
+    \node (ya) at (1.95,-3.4) {$-\infty$};
+    \node[fill=white,inner sep=1.5pt] (yb) at (3.85,-2.0) {#3};
+    \node[fill=white,inner sep=1.5pt] (yc) at (6.1,-3.4) {#4};
+    \node (yd) at (7.95,-2.0) {$+\infty$};
+    \foreach \a/\b in {ya/yb,yb/yc,yc/yd}
+      \draw[-{Stealth[length=5pt]},stBlue,line width=0.9pt,
+            shorten <=3pt,shorten >=3pt] (\a) -- (\b);
+  \end{tikzpicture}}\par\smallskip}
+
+\begin{document}
+
+\sttitlepage{Giải tích 12\\ Hàm số và đồ thị}%
+  {Hệ thống Ví dụ mẫu theo phong cách Stewart Calculus}%
+  {Nhóm biên soạn Toán THPT}{2026}
+
+\tableofcontents
+\stmainmatter
+
+\stchapter[Khảo sát hàm số]{1}{Khảo sát hàm số}%
+  {Quỹ đạo của quả bóng, chi phí tối thiểu, doanh thu cực đại\ldots{} đều quy về việc tìm điểm cực trị của một hàm số.}%
+  {%
+    \draw[step=1,stSlate!12,line width=0.3pt] (-4.4,-4.6) grid (4.4,4.6);
+    \draw[-{Stealth},stSlate,thick] (-4.3,0) -- (4.3,0);
+    \draw[-{Stealth},stSlate,thick] (0,-4.5) -- (0,4.5);
+    \draw[stCrimson,very thick,domain=-3.3:3.3,samples=80,smooth,variable=\x]
+      plot ({\x},{0.6*\x*\x-3});
+    \fill[stGold] (0,-3) circle (0.12);
+  }
+
+\stsection[Cực trị hàm bậc hai và bậc ba]{1.1}{Cực trị của hàm số bậc hai và bậc ba}
+
+\begin{stobjectives}
+  \item Đưa tam thức bậc hai về dạng chính tắc và đọc được đỉnh, trục đối xứng.
+  \item Lập bảng biến thiên và tìm cực trị của hàm số bậc ba.
+  \item Xử lý bài toán cực trị chứa tham số bằng công thức tọa độ.
+\end{stobjectives}
+
+\stsubsection{Ba mức độ của Ví dụ mẫu}
+
+Mỗi Ví dụ có thang sao tự động đổi theo mức độ: Nhận biết, Thông hiểu, Vận dụng
+và Vận dụng cao.\stmarginnote{Cách đọc}{Phần chữ xanh bên phải mỗi dòng giải thích \emph{vì sao} ta biến đổi như vậy.}
+Hãy đọc kỹ lời giải, sau đó tự làm bài luyện tập ở chân mỗi Ví dụ.
+Ví dụ~\ref{EX1} là bài khởi động, Ví dụ~\ref{EX2} đòi hỏi lập bảng biến thiên
+và Ví dụ~\ref{EX3} là bài toán tham số ở mức vận dụng cao.
+
+% =============================================================================
+\begin{stexample}[mucdo=NB, id=EX1]{Đỉnh và giao điểm của parabol}
+Cho hàm số $f(x)=x^2-4x+3$.
+(a)~Đưa $f(x)$ về dạng $a(x-h)^2+k$ và tìm tọa độ đỉnh;
+(b)~tìm giao điểm của đồ thị với hai trục tọa độ;
+(c)~vẽ đồ thị hàm số.
+\begin{stsolution}
+\textbf{a)} Biến đổi:
+\stexplain{f(x)=x^2-4x+3}%
+  {Đề cho dạng khai triển; muốn thấy đỉnh phải đưa về dạng chính tắc.}
+\stexplain{\phantom{f(x)}=(x^2-4x+4)-4+3}%
+  {Tách $4x=2\cdot x\cdot 2$ nên cộng và trừ $2^2=4$ để lập bình phương.}
+\stexplain{\phantom{f(x)}=(x-2)^2-1}%
+  {Đã về dạng $a(x-h)^2+k$ với $a=1$, $h=2$, $k=-1$.}
+Vậy đỉnh là $I(2;-1)$, trục đối xứng $x=2$; vì $a=1>0$ nên parabol quay bề lõm lên trên.
+
+\textbf{b)} Giao điểm với các trục:
+\stexplain{f(x)=0\iff (x-2)^2=1\iff x\in\{1;3\}}%
+  {Giao với $Ox$: đặt $y=0$, rồi lấy căn bậc hai hai vế (nhớ hai dấu $\pm$).}
+\stexplain{f(0)=3}{Giao với $Oy$: đặt $x=0$.}
+Đồ thị cắt $Ox$ tại $(1;0)$, $(3;0)$ và cắt $Oy$ tại $(0;3)$.
+
+\textbf{c)} Đồ thị đi qua ba điểm trên và nhận $I(2;-1)$ làm đỉnh:
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.62cm,font=\scriptsize]
+  \draw[step=1,stSlate!12,line width=0.3pt] (-0.6,-1.6) grid (4.6,3.8);
+  \draw[-{Stealth},stSlate] (-0.7,0) -- (4.8,0) node[below left] {$x$};
+  \draw[-{Stealth},stSlate] (0,-1.7) -- (0,4.0) node[below right] {$y$};
+  \draw[stBlue,very thick,domain=-0.15:4.15,samples=60,smooth,variable=\x]
+    plot ({\x},{\x*\x-4*\x+3});
+  \draw[dashed,stSlate!70] (2,-1) -- (2,3.8);
+  \fill[stCrimson] (2,-1) circle (2pt) node[below right,text=stCrimson] {$I(2;-1)$};
+  \fill[stCrimson] (1,0) circle (2pt) (3,0) circle (2pt) (0,3) circle (2pt);
+  \node[above left] at (1,0) {$1$};
+  \node[above right] at (3,0) {$3$};
+  \node[left] at (0,3) {$3$};
+  \node[stBlue] at (3.6,2.6) {$y=f(x)$};
+\end{tikzpicture}
+\end{center}
+\end{stsolution}
+\stpractice{Cho $g(x)=x^2+2x-3$. Tìm tọa độ đỉnh và các giao điểm của đồ thị với trục hoành.}%
+  {$I(-1;-4)$; $(-3;0)$, $(1;0)$}
+\end{stexample}
+
+% =============================================================================
+\begin{stexample}[mucdo=VD, id=EX2]{Khảo sát hàm bậc ba $y=x^3-3x^2+1$}
+Cho hàm số $y=x^3-3x^2+1$. Lập bảng biến thiên, tìm cực trị, vẽ phác đồ thị
+và tìm $m$ để phương trình $x^3-3x^2+1=m$ có ba nghiệm phân biệt.
+\begin{stsolution}
+\sttwocolsol[Tư duy]{%
+  \textbf{Bước 1. Đạo hàm.} Tập xác định $\mathbb R$.
+  \[y'=3x^2-6x=3x(x-2).\]
+  Do đó $y'=0\iff x=0$ hoặc $x=2$.}%
+  {Cực trị chỉ có thể xảy ra tại nghiệm của $y'=0$, nên phân tích $y'$ thành nhân tử để tìm điểm tới hạn.}
+
+\sttwocolsol[Định lý áp dụng]{%
+  \textbf{Bước 2. Bảng biến thiên.} $y(0)=1$, $y(2)=-3$; vì hệ số cao nhất $a=1>0$ nên
+  $\lim_{x\to-\infty}y=-\infty$, $\lim_{x\to+\infty}y=+\infty$.
+  \bbtcubic{$0$}{$2$}{$1$}{$-3$}}%
+  {$y'$ đổi dấu từ $+$ sang $-$ tại $x_0$ thì $x_0$ là điểm \emph{cực đại}; từ $-$ sang $+$ thì là điểm \emph{cực tiểu}.}
+
+\sttwocolsol[Đồ thị minh họa]{%
+  \textbf{Bước 3. Kết luận.} Hàm số đạt cực đại tại $x=0$, $y_{\text{CĐ}}=1$ và đạt cực tiểu tại $x=2$, $y_{\text{CT}}=-3$.
+
+  Số nghiệm của $x^3-3x^2+1=m$ bằng số giao điểm của đồ thị với đường thẳng $y=m$.
+  Từ bảng biến thiên, có ba giao điểm khi và chỉ khi
+  \[-3<m<1.\]}%
+  {%
+  \centering
+  \begin{tikzpicture}[x=0.7cm,y=0.5cm,font=\tiny]
+    \draw[-{Stealth},stSlate] (-1,0) -- (3.3,0);
+    \draw[-{Stealth},stSlate] (0,-3.4) -- (0,2.4);
+    \draw[stBlue,thick,domain=-0.85:3.1,samples=60,smooth,variable=\x]
+      plot ({\x},{\x*\x*\x-3*\x*\x+1});
+    \draw[stCrimson,dashed] (-1,-1) -- (3.3,-1) node[right] {$y=m$};
+    \fill[stBlue] (0,1) circle (1.5pt) (2,-3) circle (1.5pt);
+    \node[right] at (0.05,1.35) {$1$};
+    \node[right] at (2.05,-3) {$-3$};
+  \end{tikzpicture}\par\smallskip
+  Đường $y=m$ (nét đứt) cắt đồ thị tại 3 điểm.}
+\end{stsolution}
+\stpractice{Tìm các điểm cực trị của hàm số $y=x^3-3x$.}%
+  {Cực đại $(-1;2)$, cực tiểu $(1;-2)$}
+\end{stexample}
+
+% =============================================================================
+\begin{stexample}[mucdo=VDC, id=EX3]{Đề thi thử THPT --- Cực trị chứa tham số}
+Cho hàm số $y=x^3-3mx+1$ với $m$ là tham số. Tìm tất cả các giá trị của $m$ để
+đồ thị hàm số có hai điểm cực trị $A$, $B$ sao cho tam giác $OAB$ có diện tích
+bằng $2$ ($O$ là gốc tọa độ).
+\begin{stsolution}
+\stsolstep{Bước 1. Điều kiện có hai cực trị.}
+\stexplain{y'=3x^2-3m=3(x^2-m)}%
+  {Cực trị là nghiệm của $y'=0$; đây là phương trình bậc hai khuyết nên giải rất gọn.}
+\stexplain{y'=0\ \text{có hai nghiệm phân biệt}\iff m>0}%
+  {Hàm bậc ba có hai cực trị khi và chỉ khi $y'$ có hai nghiệm phân biệt.}
+
+\stsolstep{Bước 2. Tìm tọa độ $A$, $B$.} Với $m>0$ ta có $y'=0\iff x=\pm\sqrt m$.
+\sttwocolsol[Đồ thị với $m=1$]{%
+  \bbtcubic{$-\sqrt m$}{$\sqrt m$}{$1+2m\sqrt m$}{$1-2m\sqrt m$}
+  Thay vào hàm số: $y(\sqrt m)=m\sqrt m-3m\sqrt m+1=1-2m\sqrt m$ và
+  $y(-\sqrt m)=1+2m\sqrt m$. Vậy
+  \[A\bigl(\sqrt m;\,1-2m\sqrt m\bigr),\qquad B\bigl(-\sqrt m;\,1+2m\sqrt m\bigr).\]}%
+  {%
+  \centering
+  \begin{tikzpicture}[x=0.85cm,y=0.45cm,font=\tiny]
+    \draw[-{Stealth},stSlate] (-2.1,0) -- (2.2,0);
+    \draw[-{Stealth},stSlate] (0,-1.6) -- (0,3.6);
+    \draw[stBlue,thick,domain=-2:2,samples=60,smooth,variable=\x]
+      plot ({\x},{\x*\x*\x-3*\x+1});
+    \draw[stCrimson,dashed] (0,0) -- (1,-1) -- (-1,3) -- cycle;
+    \fill[stCrimson] (1,-1) circle (1.5pt) node[below right] {$A$};
+    \fill[stCrimson] (-1,3) circle (1.5pt) node[above left] {$B$};
+    \node[below left] at (0,0) {$O$};
+  \end{tikzpicture}\par\smallskip
+  Minh họa với $m=1$: tam giác $OAB$ (nét đứt).}
+
+\stsolstep{Bước 3. Diện tích tam giác $OAB$.}
+\stexplain{S_{OAB}=\tfrac12\bigl|x_Ay_B-x_By_A\bigr|}%
+  {Công thức dành cho tam giác có một đỉnh là gốc $O$; tránh phải tính đáy và đường cao.}
+\stexplain{\phantom{S_{OAB}}=\tfrac12\bigl|\sqrt m(1+2m\sqrt m)+\sqrt m(1-2m\sqrt m)\bigr|}%
+  {Thế tọa độ $A$, $B$; chú ý $-x_By_A=+\sqrt m\,y_A$.}
+\stexplain{\phantom{S_{OAB}}=\sqrt m}%
+  {Hai số hạng $\pm 2m^2$ triệt tiêu, còn $\tfrac12\cdot 2\sqrt m$.}
+\stexplain{S_{OAB}=2\iff\sqrt m=2\iff m=4}%
+  {Giá trị này thỏa điều kiện $m>0$ ở Bước 1.}
+Vậy $m=4$.
+\end{stsolution}
+\stpractice{Tìm $m$ để đồ thị hàm số $y=x^3-3mx+2$ có hai điểm cực trị $A$, $B$ sao cho tam giác $OAB$ có diện tích bằng $6$.}%
+  {$m=9$}
+\end{stexample}
+
+% =============================================================================
+\stsubsection{Bài toán mô hình hóa thực tế}
+
+Các bài toán thực tế trong đề thi THPT thường được giải theo ba giai đoạn:
+\emph{thiết lập mô hình}, \emph{giải bài toán giải tích} và \emph{kết luận thực tiễn}.
+
+\begin{stmodeling}[linhvuc=Kỹ thuật]{Làm hộp không nắp từ tấm tôn hình vuông}
+Một xưởng cơ khí có tấm tôn hình vuông cạnh $12$ dm. Người ta cắt bỏ bốn hình
+vuông bằng nhau, mỗi hình có cạnh $x$ dm, ở bốn góc của tấm tôn rồi gập các
+cạnh lên để được một chiếc hộp không nắp (hình bên dưới). Tìm $x$ để thể tích
+hộp lớn nhất.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,line width=0.5pt]
+  % tấm tôn
+  \foreach \a in {0,3}{\foreach \b in {0,3}{%
+    \fill[stCrimson!15] (\a,\b) rectangle +(0.6,0.6);
+    \draw[stCrimson] (\a,\b) rectangle +(0.6,0.6);}}
+  \draw[stBlue,thick] (0.6,0) -- (3,0) (0.6,3.6) -- (3,3.6)
+                      (0,0.6) -- (0,3) (3.6,0.6) -- (3.6,3);
+  \draw[stBlue,dashed] (0.6,0.6) rectangle (3,3);
+  \node[below] at (0.3,0) {$x$};
+  \node[below] at (3.3,0) {$x$};
+  \draw[<->] (0,3.95) -- (3.6,3.95) node[midway,above] {$12$ dm};
+  % mũi tên gấp
+  \draw[-{Stealth},thick,stSlate] (4.1,1.8) -- (5.0,1.8) node[midway,above] {gấp};
+  % chiếc hộp
+  \begin{scope}[shift={(5.5,0.7)}]
+    \draw[stBlue,thick,fill=stBlue!8] (0,0) rectangle (2.4,0.6);
+    \draw[stBlue,thick,fill=stBlue!18] (2.4,0) -- (3.1,0.45) -- (3.1,1.05) -- (2.4,0.6) -- cycle;
+    \draw[stBlue,thick] (0,0.6) -- (0.7,1.05) -- (3.1,1.05);
+    \draw[stBlue,dashed] (0.7,1.05) -- (0.7,0.45) -- (0,0) (0.7,0.45) -- (3.1,0.45);
+    \node[left] at (0,0.3) {$x$};
+    \draw[<->] (0,-0.2) -- (2.4,-0.2) node[midway,below] {$12-2x$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\modelphase{1}{Thiết lập mô hình toán học}
+Gọi $x$ (dm) là cạnh hình vuông bị cắt. Khi gập lên, đáy hộp là hình vuông cạnh
+$12-2x$ và chiều cao hộp bằng $x$. Điều kiện của biến: $x>0$ và $12-2x>0$, tức
+là $0<x<6$. Thể tích hộp là hàm số
+\[V(x)=x(12-2x)^2,\qquad x\in(0;6).\]
+Bài toán trở thành: tìm giá trị lớn nhất của $V(x)$ trên khoảng $(0;6)$.
+
+\modelphase{2}{Giải bài toán giải tích}
+\stexplain{V'(x)=(12-2x)^2-4x(12-2x)}%
+  {Đạo hàm của tích; đạo hàm của $(12-2x)^2$ là $2(12-2x)\cdot(-2)$.}
+\stexplain{\phantom{V'(x)}=(12-2x)(12-6x)}%
+  {Đặt nhân tử chung $(12-2x)$ để đưa $V'$ về dạng tích, dễ xét dấu.}
+\stexplain{\phantom{V'(x)}=12(6-x)(2-x)}%
+  {Vì $12-2x=2(6-x)$ và $12-6x=6(2-x)$.}
+\stexplain{V'(x)=0,\ x\in(0;6)\iff x=2}%
+  {Nghiệm $x=6$ bị loại vì nằm ngoài điều kiện của biến.}
+Trên $(0;2)$ có $V'(x)>0$ và trên $(2;6)$ có $V'(x)<0$, nên $V$ đạt cực đại
+(đồng thời là giá trị lớn nhất) tại $x=2$:
+\[V(2)=2\cdot(12-4)^2=128.\]
+
+\modelphase{3}{Kết luận thực tiễn}
+Giá trị $x=2$ dm thỏa điều kiện $0<x<6$. Vậy phải cắt bốn hình vuông cạnh
+$2$ dm; khi đó hộp có đáy $8\times 8$ dm, cao $2$ dm và thể tích lớn nhất là
+$128$ dm$^3$ (tức $128$ lít). Kết quả hợp lý vì khi $x\to0$ hoặc $x\to6$ thì hộp
+bị ``dẹt'' và thể tích tiến về $0$.
+\end{stmodeling}
+\stpractice{Một tấm tôn hình vuông cạnh $18$ dm được cắt bốn góc và gập thành hộp không nắp như trên. Tìm cạnh hình vuông cần cắt để thể tích hộp lớn nhất và tính thể tích đó.}%
+  {$x=3$ dm; $V_{\max}=432$ dm$^3$}
+
+% =============================================================================
+\begin{stproject}[Dự án ứng dụng]{Tối ưu hóa vỏ lon hình trụ}
+Mỗi năm các nhà máy sản xuất hàng tỷ vỏ lon nước giải khát. Chỉ cần tiết kiệm
+một phần trăm vật liệu trên mỗi vỏ lon, lợi ích kinh tế đã rất lớn. Trong dự án
+này, em sẽ dùng đạo hàm để tìm hình dạng lon hình trụ có thể tích $330\ \text{cm}^3$
+nhưng tốn ít vật liệu nhất.
+
+\stprojfig{%
+  % hình trụ (bên trái)
+  \begin{scope}[shift={(-3.7,-0.2)}]
+    \fill[stBlue!10] (-1,-1.4) -- (-1,1.4) arc (180:0:1 and 0.35) -- (1,-1.4)
+                     arc (0:-180:1 and 0.35) -- cycle;
+    \draw[stBlue,thick] (-1,-1.4) -- (-1,1.4) (1,-1.4) -- (1,1.4);
+    \draw[stBlue,thick] (0,1.4) ellipse (1 and 0.35);
+    \draw[stBlue,thick] (-1,-1.4) arc (180:360:1 and 0.35);
+    \draw[stBlue,dashed] (-1,-1.4) arc (180:0:1 and 0.35);
+    \draw[stCrimson,thick] (0,1.4) -- (1,1.4) node[midway,below] {$r$};
+    \draw[stCrimson,<->] (1.35,-1.4) -- (1.35,1.4) node[midway,right] {$h$};
+  \end{scope}
+  % đồ thị S(r) (bên phải)
+  \begin{scope}[shift={(0.3,-1.9)}]
+    \draw[-{Stealth},stSlate] (0,0) -- (5.4,0) node[below] {$r$ (cm)};
+    \draw[-{Stealth},stSlate] (0,0) -- (0,3.9) node[left] {$S$};
+    \draw[stBlue,thick,domain=2:6,samples=60,smooth,variable=\x]
+      plot ({\x-1.6},{(2*pi*\x*\x+660/\x-240)/36});
+    \draw[stCrimson,dashed] (2.145,0) -- (2.145,0.68) -- (0,0.68);
+    \fill[stCrimson] (2.145,0.68) circle (2pt);
+    \node[below,text=stCrimson] at (2.145,0) {$3{,}74$};
+    \node[left,text=stCrimson] at (0,0.68) {$264$};
+    \node[stBlue] at (4.6,2.5) {$S(r)$};
+  \end{scope}%
+}{Lon hình trụ bán kính $r$, chiều cao $h$ (trái) và đồ thị diện tích toàn phần $S(r)$ khi $V=330\ \text{cm}^3$ (phải).}
+
+\textbf{Các câu hỏi dẫn dắt}
+\begin{stprojq}
+  \item Gọi $r$, $h$ (cm) là bán kính đáy và chiều cao. Từ $V=\pi r^2h=330$, hãy
+    biểu diễn $h$ theo $r$ và chứng minh diện tích toàn phần là
+    $S(r)=2\pi r^2+\dfrac{660}{r}$ với $r>0$.
+  \item Tính $S'(r)$, tìm $r$ để $S(r)$ nhỏ nhất. Chứng minh rằng khi đó $h=2r$,
+    rồi tính $r$, $h$, $S$ (làm tròn đến hàng phần trăm).
+  \item Một vỏ lon thực tế có $r=3{,}3$ cm và cùng thể tích. Tính $h$ và $S$;
+    diện tích vật liệu nhiều hơn phương án tối ưu bao nhiêu phần trăm?
+  \item \emph{Thảo luận.} Vì sao nhà sản xuất vẫn chọn lon cao và hẹp hơn mức tối
+    ưu? Hãy nêu ít nhất hai yếu tố ngoài chi phí vật liệu (cầm nắm, xếp thùng, mối
+    hàn, thẩm mỹ\ldots).
+  \item \emph{Mở rộng.} Giả sử hai nắp lon dày gấp đôi thân lon. Chứng minh rằng tỉ
+    số $h/r$ tối ưu khi đó bằng $4$.
+\end{stprojq}
+{\sffamily\footnotesize\color{stSlate}\textbf{Đáp số gợi ý:} (2) $r\approx3{,}74$ cm, $h\approx7{,}49$ cm,
+$S\approx264{,}36\ \text{cm}^2$; \ (3) $h\approx9{,}65$ cm, $S\approx268{,}42\ \text{cm}^2$, nhiều hơn khoảng $1{,}5\%$.\par}
+\end{stproject}
+
+% =============================================================================
+%  BÀI 1.2 -- TÍNH ĐƠN ĐIỆU VÀ CỰC TRỊ CỦA HÀM SỐ   (MODULE 2: HỆ THỐNG LÝ THUYẾT)
+% =============================================================================
+\stsection[Tính đơn điệu và cực trị]{1.2}{Tính đơn điệu và cực trị của hàm số}
+
+\begin{stobjectives}
+  \item Phát biểu được định nghĩa hàm số đồng biến, nghịch biến và mối liên hệ với dấu của đạo hàm.
+  \item Hiểu Định lý Lagrange và dùng nó để chứng minh điều kiện đủ của tính đơn điệu.
+  \item Phát biểu định nghĩa điểm cực trị và Định lý Fermat; phân biệt điều kiện cần với điều kiện đủ.
+  \item Dùng dấu hiệu I, dấu hiệu II để tìm cực trị; viết phương trình đường thẳng đi qua hai điểm cực trị của hàm bậc ba.
+\end{stobjectives}
+
+\stsubsection{Đặt vấn đề: dấu của đạo hàm cho ta biết điều gì?}
+
+Ở Ví dụ~\ref{EX1} ta đã vẽ parabol $f(x)=x^2-4x+3$ bằng cách tìm đỉnh. Bây giờ
+ta nhìn lại cũng đồ thị ấy bằng ``con mắt của đạo hàm''.
+
+\begin{stdiscovery}{Dốc lên hay dốc xuống?}
+Cho $f(x)=x^2-4x+3$ với đỉnh $I(2;-1)$.
+\begin{stprojq}
+  \item Tính $f'(x)$ và lập bảng giá trị $f'(x)$ tại $x=0;\,1;\,2;\,3;\,4$.
+  \item Khi $x$ tăng từ $0$ đến $2$, đồ thị đi lên hay đi xuống? Dấu của $f'(x)$
+    trên khoảng $(0;2)$ ra sao? Trả lời tương tự cho khoảng $(2;4)$.
+  \item Tại $x=2$, tiếp tuyến của đồ thị có phương như thế nào? Điểm $I$ có vai
+    trò gì đối với đồ thị?
+\end{stprojq}
+Hãy ghi lại dự đoán của em về mối liên hệ giữa \emph{dấu của $f'$} và
+\emph{chiều biến thiên của $f$}; các định lý dưới đây sẽ kiểm chứng dự đoán ấy.
+\end{stdiscovery}
+
+\stsubsection{Hàm số đồng biến, nghịch biến}
+
+Trước hết cần một cách phát biểu chính xác cho ý niệm ``đồ thị đi lên'' và
+``đồ thị đi xuống''.
+
+\stmarginfig{%
+  \begin{scope}[shift={(-0.95,0.15)}]
+    \draw[-{Stealth},stSlate!70] (-0.8,0) -- (0.85,0);
+    \draw[-{Stealth},stSlate!70] (0,-0.85) -- (0,1.0);
+    \draw[stBlue,thick,domain=-0.7:0.7,samples=30,smooth,variable=\x]
+      plot ({\x},{0.9*\x+0.5*\x*\x*\x});
+    \draw[stCrimson,dashed] (-0.4,0) -- (-0.4,-0.39) (0.4,0) -- (0.4,0.39);
+    \fill[stCrimson] (-0.4,-0.39) circle (1.2pt) (0.4,0.39) circle (1.2pt);
+    \node[below,font=\tiny] at (-0.4,0) {$x_1$};
+    \node[above,font=\tiny] at (0.4,0) {$x_2$};
+  \end{scope}
+  \begin{scope}[shift={(0.95,0.15)}]
+    \draw[-{Stealth},stSlate!70] (-0.8,0) -- (0.85,0);
+    \draw[-{Stealth},stSlate!70] (0,-0.85) -- (0,1.0);
+    \draw[stBlue,thick,domain=-0.7:0.7,samples=30,smooth,variable=\x]
+      plot ({\x},{-0.9*\x-0.5*\x*\x*\x});
+    \draw[stCrimson,dashed] (-0.4,0) -- (-0.4,0.39) (0.4,0) -- (0.4,-0.39);
+    \fill[stCrimson] (-0.4,0.39) circle (1.2pt) (0.4,-0.39) circle (1.2pt);
+  \end{scope}
+  \node[font=\tiny\bfseries,text=stSlate] at (-0.95,-1.2) {đồng biến};
+  \node[font=\tiny\bfseries,text=stSlate] at (0.95,-1.2) {nghịch biến};
+}{Đồ thị đi lên (trái) ứng với hàm đồng biến; đi xuống (phải) ứng với hàm nghịch biến.}
+
+\begin{stdefinition}[Hàm số đồng biến, nghịch biến]
+Cho hàm số $y=f(x)$ xác định trên $K$, trong đó $K$ là một khoảng, một đoạn
+hoặc một nửa khoảng.
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt,topsep=3pt]
+  \item $f$ \emph{đồng biến} trên $K$ nếu với mọi $x_1,x_2\in K$ mà $x_1<x_2$ thì
+    $f(x_1)<f(x_2)$;
+  \item $f$ \emph{nghịch biến} trên $K$ nếu với mọi $x_1,x_2\in K$ mà $x_1<x_2$ thì
+    $f(x_1)>f(x_2)$.
+\end{itemize}
+Hàm số đồng biến hoặc nghịch biến trên $K$ được gọi chung là hàm số \emph{đơn điệu}
+trên $K$.
+\end{stdefinition}
+
+Định nghĩa dùng hai điểm bất kỳ nên rất khó kiểm tra trực tiếp. May thay, đạo hàm
+cho ta một công cụ gọn hơn nhiều, và công cụ ấy dựa trên định lý sau.
+
+\stmarginnote{Ý nghĩa hình học}{Dây cung $AB$ có hệ số góc $\dfrac{f(b)-f(a)}{b-a}$. Định lý nói có một tiếp tuyến \emph{song song} với dây cung đó.}
+
+\stmarginfig{%
+  \draw[-{Stealth},stSlate!70] (-1.7,-1.0) -- (1.8,-1.0);
+  \draw[stBlue,thick,domain=-1.4:1.4,samples=60,smooth,variable=\x]
+    plot ({\x},{0.5*\x+0.35*sin(180*\x/1.4)});
+  \draw[stSlate,dashed] (-1.4,-0.7) -- (1.4,0.7);
+  \draw[stCrimson,thick] (0.0,0.35) -- (1.4,1.05);
+  \draw[stCrimson,dashed] (0.7,0.7) -- (0.7,-1.0);
+  \draw[stSlate!60,dashed] (-1.4,-0.7) -- (-1.4,-1.0) (1.4,0.7) -- (1.4,-1.0);
+  \fill[stSlate] (-1.4,-0.7) circle (1.4pt) (1.4,0.7) circle (1.4pt);
+  \fill[stCrimson] (0.7,0.7) circle (1.6pt);
+  \node[below,font=\tiny] at (-1.4,-1.0) {$a$};
+  \node[below,font=\tiny,text=stCrimson] at (0.7,-1.0) {$c$};
+  \node[below,font=\tiny] at (1.4,-1.0) {$b$};
+  \node[above left,font=\tiny] at (-1.4,-0.7) {$A$};
+  \node[below right,font=\tiny] at (1.4,0.7) {$B$};
+}{Tiếp tuyến tại $c$ (đỏ) song song với dây cung $AB$ (nét đứt).}
+
+\begin{sttheorem}[Định lý Lagrange]\label{thm:lagrange}%
+Nếu hàm số $f$ liên tục trên đoạn $[a;b]$ và có đạo hàm trên khoảng $(a;b)$ thì tồn tại
+ít nhất một điểm $c\in(a;b)$ sao cho
+\[
+  f(b)-f(a)=f'(c)\,(b-a).
+\]
+\end{sttheorem}
+
+Dưới dạng phân số, đẳng thức này là công thức ``giá trị trung bình'' mà ta sẽ
+dùng rất nhiều lần:
+
+\stformula[eq:lagrange]{auto}{\dfrac{f(b)-f(a)}{b-a}=f'(c),\qquad c\in(a;b).}
+
+\stwarningmargin{Điều ngược lại của Định lý~\ref{thm:mono} \emph{không đúng}: hàm $y=x^3$ đồng biến trên $\mathbb R$ nhưng $y'(0)=0$.}
+
+\begin{sttheorem}[Điều kiện đủ của tính đơn điệu]\label{thm:mono}%
+Cho hàm số $f$ có đạo hàm trên khoảng $K$.
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt,topsep=3pt]
+  \item Nếu $f'(x)>0$ với mọi $x\in K$ thì $f$ đồng biến trên $K$;
+  \item nếu $f'(x)<0$ với mọi $x\in K$ thì $f$ nghịch biến trên $K$;
+  \item nếu $f'(x)=0$ với mọi $x\in K$ thì $f$ không đổi trên $K$.
+\end{itemize}
+\end{sttheorem}
+
+\begin{stproof}[Cho trường hợp $f'(x)>0$]
+Lấy hai số bất kỳ $x_1<x_2$ thuộc $K$. Hàm $f$ liên tục trên $[x_1;x_2]$ và có
+đạo hàm trên $(x_1;x_2)$, nên theo Định lý Lagrange tồn tại $c\in(x_1;x_2)\subset K$ sao cho
+\[
+  f(x_2)-f(x_1)=f'(c)\,(x_2-x_1).
+\]
+Vì $f'(c)>0$ và $x_2-x_1>0$ nên $f(x_2)-f(x_1)>0$, tức là $f(x_1)<f(x_2)$. Theo
+định nghĩa, $f$ đồng biến trên $K$. Hai trường hợp còn lại chứng minh tương tự.
+\end{stproof}
+
+\begin{stcorollary}[Hàm có đạo hàm bằng nhau]
+Nếu $f'(x)=g'(x)$ với mọi $x$ thuộc khoảng $K$ thì $f(x)-g(x)$ là một hằng số trên $K$.
+\end{stcorollary}
+
+\stsubsection{Cực đại, cực tiểu và Định lý Fermat}
+
+Nhìn vào parabol ở phần khám phá, đỉnh $I$ là điểm mà tại đó hàm số ngừng giảm
+và bắt đầu tăng. Ta mô tả hiện tượng ấy bằng khái niệm sau.
+
+\stbiobox{Pierre de Fermat}{1601 -- 1665}{Luật sư và nhà toán học người Pháp. Khoảng năm 1636, ông nêu quy tắc tìm giá trị lớn nhất, nhỏ nhất bằng tiếp tuyến nằm ngang, đi trước giải tích hơn nửa thế kỷ.}
+
+\begin{stdefinition}[Điểm cực đại, điểm cực tiểu]
+Cho hàm số $y=f(x)$ xác định và liên tục trên khoảng $(a;b)$ và điểm $x_0\in(a;b)$.
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt,topsep=3pt]
+  \item Nếu tồn tại $h>0$ sao cho $f(x)<f(x_0)$ với mọi $x\in(x_0-h;x_0+h)\subset(a;b)$,
+    $x\ne x_0$ thì $x_0$ là \emph{điểm cực đại} và $f(x_0)$ là \emph{giá trị cực đại}
+    ($y_{\text{CĐ}}$) của $f$.
+  \item Nếu $f(x)>f(x_0)$ với mọi $x$ như trên thì $x_0$ là \emph{điểm cực tiểu} và
+    $f(x_0)$ là \emph{giá trị cực tiểu} ($y_{\text{CT}}$) của $f$.
+\end{itemize}
+\end{stdefinition}
+
+\begin{stproperty}[Thuật ngữ về cực trị]
+Điểm cực đại và điểm cực tiểu gọi chung là \emph{điểm cực trị}; giá trị tương ứng
+gọi là \emph{giá trị cực trị} (hay \emph{cực trị}). Điểm $\bigl(x_0;f(x_0)\bigr)$ là
+\emph{điểm cực trị của đồ thị} hàm số.
+\end{stproperty}
+
+\stmarginfig{%
+  \draw[-{Stealth},stSlate!70] (-1.7,0) -- (1.8,0);
+  \draw[stBlue,thick,domain=-1.5:1.5,samples=60,smooth,variable=\x]
+    plot ({\x},{0.78*(\x*\x*\x-1.92*\x)});
+  \draw[stCrimson,dashed,thick] (-1.3,0.8) -- (-0.3,0.8);
+  \draw[stCrimson,dashed,thick] (0.3,-0.8) -- (1.3,-0.8);
+  \fill[stCrimson] (-0.8,0.8) circle (1.6pt) (0.8,-0.8) circle (1.6pt);
+  \node[above,font=\tiny,text=stCrimson] at (-0.8,0.8) {$f'(x_1)=0$};
+  \node[below,font=\tiny,text=stCrimson] at (0.8,-0.8) {$f'(x_2)=0$};
+}{Tại điểm cực trị mà đồ thị ``trơn'', tiếp tuyến nằm ngang.}
+
+\begin{sttheorem}[Định lý Fermat]\label{thm:fermat}%
+Nếu hàm số $f$ có đạo hàm tại $x_0$ và đạt cực trị tại điểm đó thì $f'(x_0)=0$.
+\end{sttheorem}
+
+\begin{stproof}
+Giả sử $f$ đạt cực đại tại $x_0$ (trường hợp cực tiểu làm tương tự). Khi đó với
+$|h|$ đủ nhỏ ta có $f(x_0+h)-f(x_0)\le 0$. Do đó
+\[
+  h>0\ \Rightarrow\ \frac{f(x_0+h)-f(x_0)}{h}\le 0,\qquad
+  h<0\ \Rightarrow\ \frac{f(x_0+h)-f(x_0)}{h}\ge 0.
+\]
+Cho $h\to0^{+}$ ta được $f'(x_0)\le0$; cho $h\to0^{-}$ ta được $f'(x_0)\ge0$. Vậy
+\[
+  f'(x_0)=0.\stqedhere
+\]
+\end{stproof}
+
+\begin{stcorollary}[Điểm tới hạn]\label{cor:crit}%
+Nếu $f$ đạt cực trị tại $x_0$ thì hoặc $f'(x_0)=0$, hoặc $f$ không có đạo hàm tại
+$x_0$ (chẳng hạn $y=|x|$ tại $x=0$). Những điểm như vậy là nơi \emph{duy nhất} có thể
+xảy ra cực trị.
+\end{stcorollary}
+
+\stmarginfig{%
+  \draw[-{Stealth},stSlate!70] (-1.7,-1.0) -- (1.8,-1.0);
+  \draw[stBlue,thick,domain=-1.1:1.1,samples=40,smooth,variable=\x]
+    plot ({1.4*\x},{0.9*\x*\x*\x});
+  \draw[stCrimson,dashed,thick] (-0.7,0) -- (0.7,0);
+  \fill[stCrimson] (0,0) circle (1.6pt);
+  \node[above,font=\tiny,text=stCrimson] at (0,0.1) {$y'(0)=0$};
+}{Điều kiện cần chưa đủ: $y=x^3$ có $y'(0)=0$ nhưng không có cực trị.}
+
+Định lý Fermat chỉ là \emph{điều kiện cần}: $f'(x_0)=0$ chưa chắc kéo theo $x_0$ là
+điểm cực trị. Để kết luận, ta cần thêm một trong hai dấu hiệu sau.
+
+\stmarginfig{%
+  \draw[-{Stealth},stSlate!70] (-1.7,-1.1) -- (1.8,-1.1);
+  \draw[stBlue,thick,domain=-1.15:1.15,samples=40,smooth,variable=\x]
+    plot ({1.4*\x},{0.95-1.1*\x*\x});
+  \draw[stCrimson,thick] (-1.35,-0.45) -- (-0.6,0.18);
+  \draw[stCrimson,thick] (1.35,-0.45) -- (0.6,0.18);
+  \fill[stCrimson] (0,0.95) circle (1.6pt);
+  \node[above,font=\tiny,text=stCrimson] at (0,1.0) {$x_0$};
+  \node[font=\tiny,text=stCrimson] at (-1.3,0.68) {$f'>0$};
+  \node[font=\tiny,text=stCrimson] at (1.3,0.68) {$f'<0$};
+}{Dấu của $f'$ đổi từ $+$ sang $-$ khi qua $x_0$: đó là điểm cực đại.}
+
+\begin{sttheorem}[Dấu hiệu I]\label{thm:sign}%
+Cho $f$ liên tục trên khoảng $(a;b)$ chứa $x_0$ và có đạo hàm trên $(a;x_0)$ và $(x_0;b)$.
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt,topsep=3pt]
+  \item Nếu $f'(x)$ đổi dấu từ \emph{dương sang âm} khi $x$ đi qua $x_0$ thì $x_0$
+    là điểm \emph{cực đại}.
+  \item Nếu $f'(x)$ đổi dấu từ \emph{âm sang dương} khi $x$ đi qua $x_0$ thì $x_0$
+    là điểm \emph{cực tiểu}.
+\end{itemize}
+\end{sttheorem}
+
+\begin{stproof}[Trường hợp cực đại]
+Tồn tại $h>0$ sao cho $f'>0$ trên $(x_0-h;x_0)$ và $f'<0$ trên $(x_0;x_0+h)$. Theo
+Định lý~\ref{thm:mono} và do $f$ liên tục tại $x_0$, hàm $f$ đồng biến trên
+$(x_0-h;x_0]$ và nghịch biến trên $[x_0;x_0+h)$. Do đó $f(x)<f(x_0)$ với mọi
+$x\ne x_0$ trong $(x_0-h;x_0+h)$, tức $x_0$ là điểm cực đại.
+\end{stproof}
+
+\begin{sttheorem}[Dấu hiệu II]\label{thm:second}%
+Cho $f$ có đạo hàm cấp hai trên khoảng $(a;b)\ni x_0$, với $f'(x_0)=0$ và $f''(x_0)\ne0$.
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt,topsep=3pt]
+  \item Nếu $f''(x_0)<0$ thì $x_0$ là điểm cực đại;
+  \item nếu $f''(x_0)>0$ thì $x_0$ là điểm cực tiểu.
+\end{itemize}
+\end{sttheorem}
+
+\begin{stproof}[Trường hợp $f''(x_0)<0$]
+Vì $f'(x_0)=0$ nên
+\[
+  f''(x_0)=\lim_{x\to x_0}\frac{f'(x)-f'(x_0)}{x-x_0}=\lim_{x\to x_0}\frac{f'(x)}{x-x_0}<0.
+\]
+Do đó gần $x_0$ thì $\dfrac{f'(x)}{x-x_0}<0$: $f'(x)>0$ khi $x<x_0$ và $f'(x)<0$ khi
+$x>x_0$. Theo Dấu hiệu~I, $x_0$ là điểm cực đại.
+\end{stproof}
+
+\stsubsection{Cực trị của hàm bậc hai và bậc ba}
+
+\begin{stproperty}[Số cực trị của hàm đa thức bậc thấp]\label{prop:poly}%
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt,topsep=3pt]
+  \item Hàm bậc hai $y=ax^2+bx+c$ ($a\ne0$) có đúng một cực trị, đạt tại
+    $x=-\dfrac{b}{2a}$: cực tiểu nếu $a>0$, cực đại nếu $a<0$.
+  \item Hàm bậc ba $y=ax^3+bx^2+cx+d$ ($a\ne0$) có hai điểm cực trị khi và chỉ khi
+    $y'=0$ có hai nghiệm phân biệt, tức là $b^2-3ac>0$; nếu $b^2-3ac\le0$ thì hàm
+    số không có cực trị.
+\end{itemize}
+\end{stproperty}
+
+Khi hàm bậc ba có hai cực trị, việc tìm tọa độ cả hai điểm cực trị đòi hỏi giải
+phương trình $y'=0$. Công thức sau giúp ta viết ngay đường thẳng đi qua chúng mà
+\emph{không cần} tính nghiệm.
+
+\stformula[eq:extrema-line]{auto}{y=\Bigl(\dfrac{2c}{3}-\dfrac{2b^2}{9a}\Bigr)x+d-\dfrac{bc}{9a}}
+
+\begin{stproof}[Đường thẳng đi qua hai điểm cực trị của hàm bậc ba]
+Thực hiện phép chia $y=ax^3+bx^2+cx+d$ cho $y'=3ax^2+2bx+c$, ta được
+\[
+  y=y'\Bigl(\frac{x}{3}+\frac{b}{9a}\Bigr)+\Bigl(\frac{2c}{3}-\frac{2b^2}{9a}\Bigr)x+d-\frac{bc}{9a}.
+\]
+Tại mỗi điểm cực trị $x_i$ ta có $y'(x_i)=0$, nên số hạng đầu triệt tiêu và
+$(x_i;y_i)$ nằm trên đường thẳng ở công thức (1.2). Hai điểm cực trị phân biệt xác
+định duy nhất một đường thẳng, nên đó chính là đường thẳng cần tìm.
+\end{stproof}
+
+\stmarginfig{%
+  \draw[-{Stealth},stSlate!70] (-1.8,0) -- (1.8,0);
+  \draw[-{Stealth},stSlate!70] (0,-1.4) -- (0,1.4);
+  \draw[stBlue,thick,domain=-3:2.3,samples=60,smooth,variable=\x]
+    plot ({0.55*\x},{0.05*(2*\x*\x*\x+3*\x*\x-12*\x+1)});
+  \draw[stCrimson,dashed,thick] (-1.5,1.38) -- (1.0,-0.67);
+  \fill[stCrimson] (-1.1,1.05) circle (1.6pt) (0.55,-0.3) circle (1.6pt);
+  \node[above right,font=\tiny,text=stCrimson] at (-1.1,1.05) {$(-2;21)$};
+  \node[below left,font=\tiny,text=stCrimson] at (0.55,-0.3) {$(1;-6)$};
+  \node[right,font=\tiny,text=stCrimson] at (0.9,-0.45) {$d$};
+}{Ví dụ~\ref{EX4}: đường thẳng $d$ (nét đứt) đi qua hai điểm cực trị.}
+
+\begin{stexample}[mucdo=TH, id=EX4]{Áp dụng dấu hiệu và công thức đường thẳng cực trị}
+Cho hàm số $y=2x^3+3x^2-12x+1$. Tìm các khoảng đơn điệu, các điểm cực trị và viết
+phương trình đường thẳng đi qua hai điểm cực trị.
+\begin{stsolution}
+\stexplain{y'=6x^2+6x-12=6(x+2)(x-1)}%
+  {Cực trị chỉ có thể xảy ra tại nghiệm của $y'=0$ (Định lý Fermat, Hệ quả~\ref{cor:crit}).}
+\stexplain{b^2-3ac=9+72=81>0}%
+  {Theo Tính chất~\ref{prop:poly}: $y'=0$ có hai nghiệm phân biệt nên có hai cực trị.}
+Xét dấu $y'$ ta được bảng biến thiên (Dấu hiệu~I):
+\bbtcubic{$-2$}{$1$}{$21$}{$-6$}
+Hàm số đồng biến trên $(-\infty;-2)$ và $(1;+\infty)$, nghịch biến trên $(-2;1)$;
+đạt cực đại tại $x=-2$ với $y_{\text{CĐ}}=21$ và cực tiểu tại $x=1$ với $y_{\text{CT}}=-6$.
+
+Áp dụng công thức (1.2) với $a=2$, $b=3$, $c=-12$, $d=1$:
+\stexplain{y=\Bigl(-8-\tfrac{2\cdot9}{18}\Bigr)x+1+\tfrac{3\cdot12}{18}}%
+  {Thay hệ số vào $\frac{2c}{3}-\frac{2b^2}{9a}$ và $d-\frac{bc}{9a}$.}
+\stexplain{y=-9x+3}%
+  {Kiểm tra: $(-2;21)$ và $(1;-6)$ đều thỏa mãn phương trình này.}
+\end{stsolution}
+\stpractice{Tìm cực trị của hàm số $y=x^3-6x^2+9x-2$ và viết phương trình đường thẳng đi qua hai điểm cực trị.}%
+  {$y_{\text{CĐ}}=2$ tại $x=1$; $y_{\text{CT}}=-2$ tại $x=3$; đường thẳng $y=-2x+4$}
+\end{stexample}
+
+% =============================================================================
+%  MODULE 3 -- CÔNG CỤ TRỰC QUAN HÓA
+% =============================================================================
+\stsection[Công cụ và phương pháp]{1.3}{Công cụ trực quan: Bảng biến thiên, Phương pháp và Mẹo}
+
+\begin{stobjectives}
+  \item Dựng Bảng biến thiên chuẩn sách giáo khoa chỉ bằng một dòng lệnh.
+  \item Đặt hình vẽ ngay cạnh đoạn văn bằng lệnh \texttt{\textbackslash immini}.
+  \item Làm theo quy trình bốn bước để tìm cực trị, tránh các sai lầm thường gặp.
+  \item Dùng công thức giải nhanh cho bài trắc nghiệm hàm bậc ba và bậc bốn trùng phương.
+\end{stobjectives}
+
+\stsubsection{Bảng biến thiên chuẩn sách giáo khoa}
+
+Mũi tên đồng biến và nghịch biến luôn màu đỏ thẫm, còn điểm cực trị (hoành độ, số
+$0$ của $y'$ và giá trị cực trị) được tô xanh và khoanh khung nhỏ. Chiều cao của từng
+giá trị $y$ được tính tự động từ dấu của $y'$, người dùng chỉ cần liệt kê số liệu.
+
+\textbf{Hàm bậc ba} $y=2x^3+3x^2-12x+1$ ($a>0$): hai cực trị tại $x=-2$ và $x=1$.
+\stbbtcubic*{$-2$}{$1$}{$21$}{$-6$}
+
+\textbf{Hàm bậc ba} $y=-x^3+3x^2-4$ ($a<0$): thêm khóa \texttt{a=-}.
+\stbbtcubic*[a=-]{$0$}{$2$}{$-4$}{$0$}
+
+\textbf{Hàm bậc bốn trùng phương} $y=x^4-2x^2-3$ ($a>0$, $ab<0$): ba cực trị.
+\stbbtquartic*{$-1$}{$0$}{$1$}{$-4$}{$-3$}{$-4$}
+
+\textbf{Hàm bậc hai} $y=x^2-4x+3$ và \textbf{lệnh tổng quát} \texttt{\textbackslash stbbt}
+cho hàm số $y=x^3$ (không có cực trị, $y'\ge 0$ nhưng chỉ bằng $0$ tại $x=0$):
+\begin{center}
+\stbbtquad[colw=2.2]{$2$}{$-1$}\qquad
+\stbbt[colw=1.9,dlabel={$y'$}]{$-\infty$,$0$,$+\infty$}{+,+}{$-\infty$,$0$,$+\infty$}
+\end{center}
+
+\stsubsection{Hình vẽ ngay cạnh đoạn văn: lệnh \texttt{\textbackslash immini}}
+
+Lệnh \texttt{\textbackslash immini} đặt văn bản bên trái và hình (hoặc bảng) bên phải
+trong vùng chính, không dùng cột lề. Khi hình cao hơn đoạn văn, đoạn văn được căn giữa
+theo chiều cao của hình; khi đoạn văn dài hơn, hình được căn theo mép trên.
+
+\immini{%
+  Xét hàm số $y=x^3-3x$. Ta có $y'=3x^2-3=3(x-1)(x+1)$, nên $y'=0$ khi $x=\pm1$.
+  Dấu của $y'$ là $+,-,+$ trên ba khoảng $(-\infty;-1)$, $(-1;1)$, $(1;+\infty)$.
+
+  Hàm số đồng biến trên $(-\infty;-1)$ và $(1;+\infty)$, nghịch biến trên $(-1;1)$.
+  Điểm cực đại là $(-1;2)$ và điểm cực tiểu là $(1;-2)$.
+}{%
+  \stbbtcubic{$-1$}{$1$}{$2$}{$-2$}%
+}
+
+Cùng hàm số trên, đồ thị được vẽ trong hệ trục chuẩn \texttt{stgraph}; các điểm cực trị
+tô xanh (màu của điểm cực trị), đường cong tô đỏ thẫm.
+
+\immini[align=auto]{%
+  Đồ thị của $y=x^3-3x$ cắt trục hoành tại $x=0$ và $x=\pm\sqrt3$. Đồ thị nhận gốc
+  tọa độ $O$ làm tâm đối xứng vì $y$ là hàm số lẻ.
+
+  Tiếp tuyến tại hai điểm cực trị song song với trục hoành (đường nét đứt), đúng với
+  điều kiện $y'(\pm1)=0$.
+
+  Nhận xét: đường thẳng nối hai điểm cực trị là $y=-2x$ (đi qua gốc $O$).
+}{%
+  \begin{stgraph}[xmin=-3,xmax=3,ymin=-3,ymax=3,unit=0.62]
+    \draw[stBlue,dashed] (-3,2) -- (3,2) (-3,-2) -- (3,-2);
+    \draw[stGold!85!black,dotted,line width=0.8pt] (-1.5,3) -- (1.5,-3);
+    \draw[stCrimson,very thick,domain=-2.1:2.1,samples=70,smooth,variable=\x]
+      plot ({\x},{\x*\x*\x-3*\x});
+    \fill[stBlue] (-1,2) circle (2.4pt) (1,-2) circle (2.4pt);
+    \node[above left,text=stBlue,inner sep=1.5pt] at (-1,2) {$(-1;2)$};
+    \node[below right,text=stBlue,inner sep=1.5pt] at (1,-2) {$(1;-2)$};
+  \end{stgraph}%
+}
+
+\stsubsection{Khung phương pháp giải từng bước}
+
+\begin{ststrategy}{Tìm cực trị của hàm số $y=f(x)$}
+Áp dụng cho mọi hàm số liên tục trên tập xác định; quy trình này tương ứng
+với Dấu hiệu~I ở Mục~1.2.
+\ststep{1}{Tìm tập xác định và tính đạo hàm}{%
+  Tìm tập xác định $\mathcal{D}$ của hàm số, rồi tính $f'(x)$. Rút gọn $f'(x)$ về
+  dạng tích để dễ xét dấu.}
+\ststep{2}{Tìm các điểm tới hạn}{%
+  Giải phương trình $f'(x)=0$ và tìm những điểm thuộc $\mathcal{D}$ mà $f'(x)$ không
+  xác định. Sắp xếp các điểm này theo thứ tự tăng dần: $x_1<x_2<\dots<x_n$.}
+\ststep{3}{Lập bảng biến thiên}{%
+  Xét dấu $f'(x)$ trên từng khoảng $(x_i;x_{i+1})$ bằng cách thay một giá trị thử.
+  Ghi dấu vào dòng $y'$, tính $f(x_i)$ rồi vẽ mũi tên theo chiều biến thiên.}
+\ststep{4}{Kết luận}{%
+  Nếu $f'$ đổi dấu từ $+$ sang $-$ qua $x_i$ thì $x_i$ là điểm cực đại; từ $-$ sang $+$
+  thì $x_i$ là điểm cực tiểu. Nếu $f'$ không đổi dấu thì $x_i$ \emph{không} là điểm cực trị.
+  Nêu rõ giá trị cực trị $y_{\text{CĐ}}$, $y_{\text{CT}}$.}
+\end{ststrategy}
+
+\stsubsection{Sai lầm thường gặp và mẹo giải nhanh}
+
+\begin{stpitfall}{Nhầm điều kiện cần với điều kiện đủ của cực trị}
+\stcompare
+  {Nếu $f'(x_0)=0$ thì $x_0$ là điểm cực trị của hàm số.}
+  {$f'(x_0)=0$ chỉ là điều kiện \emph{cần}. Điểm $x_0$ là cực trị khi và chỉ khi
+   $f'$ \emph{đổi dấu} khi qua $x_0$.}
+\stcompare
+  {Hàm số bậc ba $y=ax^3+bx^2+cx+d$ luôn có hai điểm cực trị.}
+  {Hàm số bậc ba có hai cực trị khi và chỉ khi $b^2-3ac>0$. Nếu $b^2-3ac\le0$
+   thì hàm số đơn điệu trên $\mathbb{R}$.}
+\stcompare
+  {Giá trị cực đại của hàm số chính là giá trị lớn nhất của hàm số.}
+  {Cực đại chỉ là giá trị lớn nhất \emph{trong một lân cận} của $x_0$. Hàm bậc ba
+   có $y_{\text{CĐ}}$ nhưng không có giá trị lớn nhất trên $\mathbb{R}$.}
+\stwhy{Với $y=x^3$ ta có $y'(0)=0$ nhưng $y'=3x^2\ge0$ không đổi dấu, nên $x=0$ không
+  là cực trị.}
+\end{stpitfall}
+
+\begin{sttip}{Hàm số bậc ba $y=ax^3+bx^2+cx+d$ ($a\ne0$)}
+\sttipitem{Có hai điểm cực trị}{b^2-3ac>0}
+\sttipitem{Hoành độ hai điểm cực trị}{x_{1,2}=\dfrac{-b\pm\sqrt{b^2-3ac}}{3a}}
+\sttipitem{Đường thẳng đi qua hai điểm cực trị}{y_{\text{dt}}=y-\dfrac{y'\cdot y''}{18a}}
+\sttipitem{Khoảng cách giữa hai điểm cực trị}{%
+  AB=\dfrac{2\sqrt{k}\,\sqrt{4k^2+81a^2}}{27a^2},\quad k=b^2-3ac}
+\sttipcasio{%
+  \stkey{MODE}\,\stkey{2}\quad nhập $y-\dfrac{y'\,y''}{18a}$ (thay $y$, $y'$, $y''$ bằng biểu thức theo $x$)
+  \quad\stkey{CALC}\quad $x=\mathrm{i}$\ (phím \stkey{ENG})}%
+  {Kết quả có dạng $n+m\mathrm{i}$ thì đường thẳng đi qua hai điểm cực trị là $y=mx+n$.
+   Với $y=2x^3+3x^2-12x+1$ máy cho $3-9\mathrm{i}$ nên $y=-9x+3$, khớp với Ví dụ~\ref{EX4}.}
+\end{sttip}
+
+\begin{sttip}{Hàm số bậc bốn trùng phương $y=ax^4+bx^2+c$ ($a\ne0$)}
+\sttipitem{Có ba điểm cực trị}{ab<0}
+\sttipitem{Có đúng một điểm cực trị}{ab\ge0}
+\sttipitem{Góc ở đỉnh $\widehat{BAC}=\alpha$ (với $A(0;c)$)}{\cos\alpha=\dfrac{b^3+8a}{b^3-8a}}
+\sttipitem{Tam giác cực trị vuông cân tại $A$}{b^3=-8a}
+\sttipitem{Tam giác cực trị đều}{b^3=-24a}
+\sttipitem{Diện tích tam giác cực trị}{S_{ABC}=\dfrac{b^2}{4|a|}\sqrt{-\dfrac{b}{2a}}}
+\sttipitem{Bán kính đường tròn ngoại tiếp}{R=\dfrac{b^3-8a}{8|a|\,b}}
+\end{sttip}
+
+%% ============================================================================
+%%  MODULE 4 -- BÀI TẬP RÈN LUYỆN (cấu trúc đề thi 2025+)
+%% ============================================================================
+\stexercises{1.3}
+
+\stexpart{PHẦN I}{Câu trắc nghiệm nhiều phương án lựa chọn}%
+  {Thí sinh trả lời từ câu 1 đến câu 4. Mỗi câu hỏi thí sinh chỉ chọn một phương án.}
+
+\begin{stmcq}[mucdo=NB]
+Điểm cực đại của hàm số $y=x^3-3x$ là
+\choices
+  {\True $x=-1$}{$x=1$}{$x=0$}{$x=3$}
+\loigiai{%
+Ta có $y'=3x^2-3$ và $y'=0\iff x=\pm1$. Lập bảng biến thiên:
+\stbbtcubic*{$-1$}{$1$}{$2$}{$-2$}
+Từ bảng biến thiên, $y'$ đổi dấu từ $+$ sang $-$ khi qua $x=-1$ nên hàm số đạt cực đại tại $x=-1$
+(với $y_{\text{CĐ}}=2$).\par
+Kiểm tra bằng đạo hàm cấp hai:
+\begin{align*}
+y''=6x\ \Rightarrow\ y''(-1)=-6<0.
+\end{align*}
+Vậy điểm cực đại là $x=-1$. Chọn \textbf{A}.}
+\end{stmcq}
+
+\begin{stmcq}[mucdo=TH]
+Hàm số $y=x^3-3x^2+2$ đạt cực tiểu tại điểm nào sau đây?
+\choices
+  {Tại $x=0$, $y_{\text{CT}}=2$}
+  {Tại $x=0$, $y_{\text{CT}}=-2$}
+  {Tại $x=2$, $y_{\text{CT}}=2$}
+  {\True Tại $x=2$, $y_{\text{CT}}=-2$}
+\loigiai{%
+Ta có $y'=3x^2-6x=3x(x-2)$ nên $y'=0\iff x=0$ hoặc $x=2$.
+\begin{align*}
+y(0)&=2, & y(2)&=2^3-3\cdot2^2+2=-2.
+\end{align*}
+Bảng biến thiên:
+\stbbtcubic*{$0$}{$2$}{$2$}{$-2$}
+Hàm số đạt cực đại tại $x=0$ ($y_{\text{CĐ}}=2$) và đạt cực tiểu tại $x=2$ ($y_{\text{CT}}=-2$).
+Các phương án A, B sai vì $x=0$ là điểm cực đại; phương án C sai vì $y(2)=-2$ chứ không phải $2$.
+Chọn \textbf{D}.}
+\end{stmcq}
+
+\begin{stmcq}[mucdo=VD]
+Tìm tất cả các giá trị của tham số $m$ để hàm số $y=x^3-3x^2+mx+1$ có hai điểm cực trị.
+\choices
+  {\True Với mọi $m<3$, vì khi đó phương trình $y'=0$ có hai nghiệm phân biệt}
+  {Với mọi $m\le 3$, vì khi đó phương trình $y'=0$ có nghiệm}
+  {Với mọi $m>3$, vì khi đó biệt thức $\Delta'=9-3m$ của $y'$ dương}
+  {Với mọi $m\in\mathbb{R}$, vì $y'$ luôn là một tam thức bậc hai}
+\loigiai{%
+Tập xác định $\mathbb{R}$ và $y'=3x^2-6x+m$ là tam thức bậc hai.
+Hàm số có hai điểm cực trị khi và chỉ khi $y'=0$ có hai nghiệm phân biệt:
+\begin{align*}
+\Delta'=(-3)^2-3m=9-3m>0\iff m<3.
+\end{align*}
+Phương án B sai vì với $m=3$ thì $\Delta'=0$, $y'$ không đổi dấu nên hàm số không có cực trị;
+phương án C sai chiều bất đẳng thức; phương án D sai vì chưa xét dấu của $\Delta'$.
+Chọn \textbf{A}.}
+\end{stmcq}
+
+\begin{stmcq}[mucdo=VDC]
+Cho hàm số $y=f(x)$ có đạo hàm $f'(x)=x(x-1)^2(x+2)$ với mọi $x\in\mathbb{R}$.
+Mệnh đề nào sau đây đúng?
+\choices
+  {Hàm số có ba điểm cực trị}
+  {\True Hàm số có đúng hai điểm cực trị}
+  {Hàm số đạt cực đại tại $x=1$}
+  {Hàm số không có cực trị}
+\loigiai{%
+Ta có $f'(x)=x(x-1)^2(x+2)=0\iff x\in\{-2;\,0;\,1\}$.
+Vì $(x-1)^2\ge0$ nên dấu của $f'(x)$ chính là dấu của $x(x+2)$ (với $x\ne1$):
+\begin{align*}
+x<-2&:\ f'(x)>0,\\
+-2<x<0&:\ f'(x)<0,\\
+x>0\ (x\ne1)&:\ f'(x)>0.
+\end{align*}
+Do đó $f'$ đổi dấu qua $x=-2$ (từ $+$ sang $-$) và qua $x=0$ (từ $-$ sang $+$),
+còn qua $x=1$ (nghiệm kép) thì $f'$ \emph{không} đổi dấu.
+Vậy hàm số có đúng hai điểm cực trị. Chọn \textbf{B}.}
+\end{stmcq}
+
+\stexfullon   % Phần II: vùng bài tập tràn toàn trang (cả cột lề)
+\stexpart{PHẦN II}{Câu trắc nghiệm đúng sai}%
+  {Thí sinh trả lời từ câu 1 đến câu 3. Trong mỗi ý a), b), c), d) ở mỗi câu,
+   thí sinh chọn đúng hoặc sai.}
+
+\begin{sttfq}[mucdo=TH]
+Cho hàm số $y=f(x)=x^3-3x$ có bảng biến thiên như sau:
+\stbbtcubic*{$-1$}{$1$}{$2$}{$-2$}
+\tfchoices
+  {\True Hàm số đồng biến trên khoảng $(-\infty;-1)$.}
+  {Hàm số nghịch biến trên khoảng $(-1;+\infty)$.}
+  {\True Hàm số đạt cực tiểu tại $x=1$ và $y_{\text{CT}}=-2$.}
+  {Phương trình $f(x)=3$ có ba nghiệm thực phân biệt.}
+\loigiai{%
+Ta có $f'(x)=3x^2-3$, $f'(x)=0\iff x=\pm1$; bảng biến thiên đã cho ở đề bài.
+\begin{enumerate}[label=\alph*),leftmargin=1.8em,labelsep=0.5em,itemsep=2pt,topsep=3pt,parsep=0pt]
+\item \stdung\ Trên $(-\infty;-1)$ có $f'(x)>0$ nên hàm số đồng biến.
+\item \stsai\ Hàm số chỉ nghịch biến trên $(-1;1)$ và đồng biến trên $(1;+\infty)$,
+  nên không nghịch biến trên $(-1;+\infty)$.
+\item \stdung\ $f'$ đổi dấu từ $-$ sang $+$ khi qua $x=1$ và $f(1)=1-3=-2$.
+\item \stsai\ Giá trị cực đại của hàm số là $2<3$ nên đường thẳng $y=3$ chỉ cắt đồ thị tại một điểm;
+  phương trình $f(x)=3$ có đúng một nghiệm.
+\end{enumerate}}
+\end{sttfq}
+
+\begin{sttfq}[mucdo=VD]
+Cho hàm số $y=f(x)=x^4-2x^2$ có đồ thị như hình bên.
+\immini[ratio=0.36]{%
+  Quan sát đồ thị và xét tính đúng sai của các phát biểu sau.}%
+  {\begin{stgraph}[xmin=-2,xmax=2,ymin=-2,ymax=2,unit=0.6]
+     \draw[stCrimson,very thick,domain=-1.62:1.62,samples=80,smooth,variable=\x]
+       plot ({\x},{\x*\x*\x*\x-2*\x*\x});
+     \fill[stGold] (0,0) circle (0.1) (-1,-1) circle (0.1) (1,-1) circle (0.1);
+   \end{stgraph}}
+\tfchoices
+  {\True Hàm số có ba điểm cực trị.}
+  {\True Hàm số nghịch biến trên mỗi khoảng $(-\infty;-1)$ và $(0;1)$.}
+  {Giá trị cực đại của hàm số bằng $1$.}
+  {\True Phương trình $f(x)=m$ có bốn nghiệm phân biệt khi và chỉ khi $-1<m<0$.}
+\loigiai{%
+Ta có $f'(x)=4x^3-4x=4x(x-1)(x+1)$ nên $f'(x)=0\iff x\in\{-1;0;1\}$.
+\begin{align*}
+f(-1)=f(1)=-1,\qquad f(0)=0.
+\end{align*}
+Bảng biến thiên (hệ số $a=1>0$):
+\stbbtquartic*{$-1$}{$0$}{$1$}{$-1$}{$0$}{$-1$}
+\begin{enumerate}[label=\alph*),leftmargin=1.8em,labelsep=0.5em,itemsep=2pt,topsep=3pt,parsep=0pt]
+\item \stdung\ $f'$ đổi dấu ba lần nên hàm số có ba điểm cực trị.
+\item \stdung\ $f'(x)<0$ trên $(-\infty;-1)$ và trên $(0;1)$.
+\item \stsai\ Giá trị cực đại là $f(0)=0$, không phải $1$.
+\item \stdung\ Đường thẳng $y=m$ cắt đồ thị tại bốn điểm phân biệt khi và chỉ khi
+  $y_{\text{CT}}<m<y_{\text{CĐ}}$, tức là $-1<m<0$.
+\end{enumerate}}
+\end{sttfq}
+
+\begin{sttfq}[mucdo=VDC]
+Cho hàm số $y=f(x)=-x^3+3x^2-1$ có bảng biến thiên như sau:
+\stbbtcubic*[a=-]{$0$}{$2$}{$-1$}{$3$}
+\tfchoices
+  {\True Hàm số đồng biến trên khoảng $(0;2)$.}
+  {Hàm số đạt cực đại tại $x=0$.}
+  {\True Giá trị lớn nhất của $f(x)$ trên đoạn $[0;3]$ bằng $3$.}
+  {\True Phương trình $f(x)=0$ có ba nghiệm thực phân biệt.}
+\loigiai{%
+Ta có $f'(x)=-3x^2+6x=-3x(x-2)$, $f(0)=-1$, $f(2)=-8+12-1=3$. Bảng biến thiên đã cho ở đề bài.
+\begin{enumerate}[label=\alph*),leftmargin=1.8em,labelsep=0.5em,itemsep=2pt,topsep=3pt,parsep=0pt]
+\item \stdung\ $f'(x)>0$ với mọi $x\in(0;2)$ nên hàm số đồng biến trên khoảng này.
+\item \stsai\ Tại $x=0$, $f'$ đổi dấu từ $-$ sang $+$ nên hàm số đạt \emph{cực tiểu}
+  ($f(0)=-1$), không phải cực đại.
+\item \stdung\ Trên $[0;3]$ ta có
+  \begin{align*}
+  f(0)=-1,\quad f(2)=3,\quad f(3)=-27+27-1=-1,
+  \end{align*}
+  nên $\max_{[0;3]}f(x)=3$.
+\item \stdung\ Vì $y_{\text{CT}}=-1<0<3=y_{\text{CĐ}}$ nên đường thẳng $y=0$ cắt đồ thị tại ba điểm
+  phân biệt, tức phương trình $f(x)=0$ có ba nghiệm thực phân biệt.
+\end{enumerate}}
+\end{sttfq}
+\stexfulloff
+
+%% ----------------------------------------------------------------------------
+%%  PHẦN III -- TRẢ LỜI NGẮN (4 ký tự, phiếu OMR)
+%% ----------------------------------------------------------------------------
+\stexpart{PHẦN III}{Câu trắc nghiệm trả lời ngắn}%
+  {Thí sinh trả lời từ câu 1 đến câu 3. Kết quả mỗi câu gồm tối đa 4 ký tự (kể cả dấu âm
+   và dấu phẩy), ghi vào các ô của phiếu điền đáp số.}
+
+\begin{stsaq}[mucdo=TH]{-1,5}
+Giá trị cực tiểu của hàm số $y=2x^2-6x+3$ bằng bao nhiêu? (Viết dấu phẩy thập phân nếu cần.)
+\loigiai{%
+Hệ số $a=2>0$ nên hàm số có giá trị cực tiểu (cũng là giá trị nhỏ nhất) tại đỉnh parabol.
+\begin{align*}
+x_0&=-\dfrac{b}{2a}=\dfrac{6}{4}=\dfrac32,\\
+y_{\text{CT}}&=2\cdot\dfrac94-6\cdot\dfrac32+3=-\dfrac32=-1{,}5.
+\end{align*}}
+\end{stsaq}
+
+\begin{stsaq}[mucdo=VD]{2026}
+Cho hàm số $y=-x^3+3x^2+2022$. Tính giá trị cực đại $y_{\text{CĐ}}$ của hàm số đã cho.
+\loigiai{%
+Ta có $y'=-3x^2+6x=-3x(x-2)$, $y'=0\iff x=0$ hoặc $x=2$.
+\begin{align*}
+y(0)=2022,\qquad y(2)=-8+12+2022=2026.
+\end{align*}
+Bảng biến thiên (hệ số $a=-1<0$):
+\stbbtcubic*[a=-]{$0$}{$2$}{$2022$}{$2026$}
+Hàm số đạt cực đại tại $x=2$ nên $y_{\text{CĐ}}=2026$.}
+\end{stsaq}
+
+\begin{stsaq}[mucdo=VDC]{2029}
+Có bao nhiêu giá trị nguyên của tham số $m\in[-2026;\,2026]$ để hàm số
+$y=x^3-3x^2+mx+1$ có hai điểm cực trị?
+\loigiai{%
+Ta có $y'=3x^2-6x+m$. Hàm số có hai điểm cực trị khi và chỉ khi $y'=0$ có hai nghiệm phân biệt:
+\begin{align*}
+\Delta'=9-3m>0\iff m<3.
+\end{align*}
+Vì $m\in\mathbb{Z}$ và $m\in[-2026;\,2026]$ nên $m\in\{-2026;-2025;\ldots;2\}$.
+Số giá trị của $m$ là
+\begin{align*}
+2-(-2026)+1=2029.
+\end{align*}}
+\end{stsaq}
+
+%% ----------------------------------------------------------------------------
+%%  PHẦN IV -- TỰ LUẬN CÓ ICON ĐẶC TRƯNG CỦA STEWART
+%% ----------------------------------------------------------------------------
+\stexpart{PHẦN IV}{Câu tự luận}%
+  {Trình bày lời giải đầy đủ. Biểu tượng ở lề trái cho biết loại bài tập đặc biệt.}
+\sticonlegend
+
+\begin{stessay}[mucdo=VD, diem=1.5, icon=graph]
+Khảo sát sự biến thiên và vẽ đồ thị $(C)$ của hàm số $y=x^3-3x^2+2$.
+Từ đồ thị, biện luận theo $m$ số nghiệm của phương trình $x^3-3x^2+2=m$.
+\loigiai{%
+\textbf{Khảo sát hàm số $y=x^3-3x^2+2$.}
+\begin{itemize}[leftmargin=1.4em,labelsep=0.45em,itemsep=2pt,topsep=3pt,parsep=0pt]
+\item Tập xác định: $\mathbb{R}$. Giới hạn: $\lim_{x\to-\infty}y=-\infty$, $\lim_{x\to+\infty}y=+\infty$.
+\item Đạo hàm: $y'=3x^2-6x=3x(x-2)$; $y'=0\iff x=0$ hoặc $x=2$.
+\end{itemize}
+Bảng biến thiên:
+\stbbtcubic*{$0$}{$2$}{$2$}{$-2$}
+Hàm số đồng biến trên $(-\infty;0)$ và $(2;+\infty)$, nghịch biến trên $(0;2)$;
+đạt cực đại tại $x=0$ ($y_{\text{CĐ}}=2$), đạt cực tiểu tại $x=2$ ($y_{\text{CT}}=-2$).\par
+\textbf{Điểm đặc biệt.} $y''=6x-6=0\iff x=1$ nên điểm uốn là $I(1;0)$.
+Đồ thị cắt $Oy$ tại $(0;2)$ và cắt $Ox$ tại $x=1$, $x=1\pm\sqrt3$ vì
+$x^3-3x^2+2=(x-1)(x^2-2x-2)$.
+\begin{center}
+\begin{stgraph}[xmin=-2,xmax=4,ymin=-3,ymax=3,unit=0.75]
+  \draw[stCrimson,very thick,domain=-1.1:3.1,samples=80,smooth,variable=\x]
+    plot ({\x},{\x*\x*\x-3*\x*\x+2});
+  \fill[stGold] (0,2) circle (0.09) (2,-2) circle (0.09) (1,0) circle (0.09);
+\end{stgraph}
+\end{center}
+\textbf{Biện luận.} Số nghiệm của $x^3-3x^2+2=m$ bằng số giao điểm của $(C)$ với đường thẳng $y=m$:
+\begin{itemize}[leftmargin=1.4em,labelsep=0.45em,itemsep=2pt,topsep=3pt,parsep=0pt]
+\item $m<-2$ hoặc $m>2$: phương trình có $1$ nghiệm;
+\item $m=-2$ hoặc $m=2$: phương trình có $2$ nghiệm;
+\item $-2<m<2$: phương trình có $3$ nghiệm.
+\end{itemize}}
+\end{stessay}
+
+\begin{stessay}[mucdo=VD, diem=1.0, icon=cas]
+Cho hàm số $f(x)=x^3-3x+1$.
+\begin{enumerate}[label=\alph*),leftmargin=1.8em,labelsep=0.5em,itemsep=2pt,topsep=3pt,parsep=0pt]
+\item Tìm các điểm cực trị của hàm số $f$.
+\item Dùng máy tính cầm tay (chức năng \stkey{SHIFT}\,\stkey{SOLVE}), tìm nghiệm gần đúng
+  của phương trình $f(x)=0$ trên khoảng $(0;1)$, làm tròn đến hàng phần nghìn.
+\end{enumerate}
+\loigiai{%
+\begin{enumerate}[label=\alph*),leftmargin=1.8em,labelsep=0.5em,itemsep=2pt,topsep=3pt,parsep=0pt]
+\item Ta có $f'(x)=3x^2-3=0\iff x=\pm1$. Vì $f'$ đổi dấu từ $+$ sang $-$ qua $x=-1$ và từ $-$ sang $+$
+  qua $x=1$ nên
+  \begin{align*}
+  \text{cực đại tại } x&=-1,\ f(-1)=-1+3+1=3,\\
+  \text{cực tiểu tại } x&=1,\ f(1)=1-3+1=-1.
+  \end{align*}
+  Các điểm cực trị: $A(-1;3)$ và $B(1;-1)$.
+\item Vì $f(0)=1>0$, $f(1)=-1<0$ và $f$ liên tục nên phương trình có nghiệm trong $(0;1)$;
+  hàm số nghịch biến trên $(-1;1)$ nên nghiệm đó duy nhất.\par
+  Bấm máy: nhập $\mathtt{X^3-3X+1=0}$, rồi nhấn \stkey{SHIFT}\,\stkey{SOLVE} với giá trị đầu
+  $X=0{,}5$, máy cho $X\approx0{,}3473$. Vậy nghiệm gần đúng là $x\approx0{,}347$.
+\end{enumerate}}
+\end{stessay}
+
+\begin{stessay}[mucdo=VDC, diem=1.0, icon=real]
+Từ một tấm tôn hình vuông cạnh $12\ \text{dm}$, người ta cắt bốn hình vuông nhỏ cạnh $x\ \text{dm}$
+ở bốn góc rồi gấp lên để được một chiếc thùng không nắp dạng hình hộp chữ nhật.
+\immini[ratio=0.26]{%
+  Tìm $x$ để thể tích thùng lớn nhất và tính thể tích lớn nhất đó.}%
+  {\begin{tikzpicture}[scale=0.24,line cap=round,font=\scriptsize\sffamily]
+     \fill[stBlue!12] (0,0) rectangle (12,12);
+     \foreach \a/\b in {0/0,10/0,0/10,10/10}{\fill[white] (\a,\b) rectangle ++(2,2);
+       \draw[stCrimson,dashed] (\a,\b) rectangle ++(2,2);}
+     \draw[stSlate,line width=0.7pt] (0,0) rectangle (12,12);
+     \node[text=stCrimson] at (1,-1.1) {$x$};
+     \node[text=stSlate] at (6,-1.1) {$12$};
+   \end{tikzpicture}}
+\loigiai{%
+Đáy là hình vuông cạnh $12-2x$, chiều cao $x$, điều kiện $0<x<6$. Thể tích thùng:
+\begin{align*}
+V(x)&=x(12-2x)^2=4x^3-48x^2+144x,\\
+V'(x)&=12x^2-96x+144=12(x-2)(x-6).
+\end{align*}
+Trên khoảng $(0;6)$, $V'(x)=0\iff x=2$ (loại $x=6$). Bảng biến thiên:
+\stbbt*[dlabel={$V'$},flabel={$V$}]{$0$,$2$,$6$}{+,-}{$0$,$128$,$0$}
+$V$ đạt giá trị lớn nhất tại $x=2$ và
+\stresult{%
+\begin{align*}
+V_{\max}=V(2)=2\cdot(12-4)^2=128\ \text{dm}^3.
+\end{align*}}%
+{Cắt các hình vuông cạnh $x=2\ \text{dm}$ thì thể tích thùng lớn nhất, bằng $128\ \text{dm}^3$.}}
+\end{stessay}
+
+%% ----------------------------------------------------------------------------
+%%  TỔNG KẾT CHƯƠNG 1
+%% ----------------------------------------------------------------------------
+\begin{stchapterreview}
+\stconcept{Điểm cực trị là gì?}{%
+  $x_0$ là điểm cực đại (cực tiểu) nếu tồn tại khoảng $(a;b)\ni x_0$ sao cho
+  $f(x)<f(x_0)$ ($f(x)>f(x_0)$) với mọi $x\ne x_0$ thuộc khoảng đó.}
+\stconcept{Điều kiện cần và đủ?}{%
+  Cần: $f'(x_0)=0$ (nếu $f$ khả vi tại $x_0$). Đủ: $f'$ \emph{đổi dấu} khi qua $x_0$.}
+\stconcept{Cực đại có phải là GTLN?}{%
+  Không. Cực trị chỉ là giá trị lớn nhất/nhỏ nhất \emph{trong một lân cận} của $x_0$.}
+\stcformula{Tam thức bậc hai}{y=ax^2+bx+c:\ x_0=-\dfrac{b}{2a},\ \ y_0=-\dfrac{\Delta}{4a}}
+\stcformula{Bậc ba có hai cực trị}{y=ax^3+bx^2+cx+d:\ \ b^2-3ac>0}
+\stcformula{Trùng phương có ba cực trị}{y=ax^4+bx^2+c:\ \ ab<0}
+\stcformula{Đường thẳng qua hai cực trị}{y_{\text{dt}}=y-\dfrac{y'\,y''}{18a}}
+
+\stmindmap{Cực trị\\ của hàm số}%
+  {Dấu hiệu nhận biết}{%
+    \stmmitem{Dấu hiệu I: $f'$ đổi dấu qua $x_0$.}
+    \stmmitem{Dấu hiệu II: $f'(x_0)=0$, $f''(x_0)\ne0$.}}%
+  {Các dạng hàm số}{%
+    \stmmitem{Bậc hai: một cực trị tại đỉnh parabol.}
+    \stmmitem{Bậc ba: hai hoặc không có cực trị.}
+    \stmmitem{Trùng phương: một hoặc ba cực trị.}}%
+  {Phương pháp giải}{%
+    \stmmitem{Tìm TXĐ, tính $f'(x)$.}
+    \stmmitem{Giải $f'(x)=0$, lập bảng biến thiên.}
+    \stmmitem{Kết luận $y_{\text{CĐ}}$, $y_{\text{CT}}$.}}%
+  {Ứng dụng}{%
+    \stmmitem{Bài toán tối ưu: chi phí, thể tích, doanh thu.}
+    \stmmitem{Biện luận số nghiệm $f(x)=m$.}
+    \stmmitem{Tìm tham số $m$ cho cực trị thỏa điều kiện.}}
+\end{stchapterreview}
+
+
+
+%% ----------------------------------------------------------------------------
+%%  ĐÁP ÁN & LỜI GIẢI TỰ ĐỘNG (thu thập từ \True, đáp số stsaq và \loigiai)
+%% ----------------------------------------------------------------------------
+\stprintsolutions
+
+
+%% ============================================================================
+%%  PHỤ LỤC — TRANG CHEAT SHEET: HƯỚNG DẪN SỬ DỤNG NHANH stewartvn.sty
+%% ============================================================================
+\clearpage
+\stsection[Hướng dẫn sử dụng nhanh]{PL}{Cheat Sheet · Hướng dẫn sử dụng nhanh}
+
+\begin{stcsbox}{QUY TRÌNH 3 BƯỚC}\small\sffamily
+\textbf{1.} Soạn đề và lời giải \emph{trong cùng một môi trường}:
+\stcmd{begin}\starg{stmcq} \ldots\ \stcmd{loigiai}\starg{Lời giải} \ldots\ \stcmd{end}\starg{stmcq}.\\
+\textbf{2.} Gọi \stcmd{stprintsolutions} ở cuối chương (hoặc cuối sách): bảng đáp án và lời giải tự dựng.\\
+\textbf{3.} Biên dịch \texttt{pdflatex} \textbf{hai lần} để cập nhật liên kết, số trang tham chiếu và mục lục.
+\end{stcsbox}
+
+\stcsgroup{A}{Tùy chọn gói · chế độ · chủ đề}
+\stcsrow{\stcmd{usepackage}\stopt{marginfix, mode=\ldots, theme=\ldots}\starg{stewartvn}}
+  {Tải gói. Các khóa kết hợp tự do, ví dụ \texttt{[marginfix,\allowbreak mode=teacher,\allowbreak theme=oxford]}.}
+\stcsrow{mode=student {\mdseries\color{stSlate}(mặc định)}}
+  {Ẩn mọi dấu hiệu đáp án ở phần Bài tập; bảng đáp án và lời giải chỉ hiện nơi gọi \stcmd{stprintsolutions}.}
+\stcsrow{mode=teacher}
+  {Khoanh tròn đỏ đáp án A/B/C/D, tô nút Đ/S đúng, điền sẵn ô OMR và hiện hộp lời giải ngay dưới mỗi câu.}
+\stcsrow{mode=keyonly}
+  {\stcmd{stprintsolutions} chỉ in Bảng đáp án tra cứu nhanh, bỏ lời giải chi tiết để tiết kiệm trang.}
+\stcsrow{marginfix}{Đẩy ghi chú lề lên trên khi gần cuối trang (tránh đè chân trang).}
+\stcstheme{theme=stewart {\mdseries\color{stSlate}(mặc định)}}
+  {\stswatch{RGB}{165,28,48}\stswatch{RGB}{0,114,178}\stswatch{RGB}{218,155,40}\stswatch{RGB}{45,55,72}\stswatch{RGB}{252,249,242}}
+\stcstheme{theme=cambridge}
+  {\stswatch{RGB}{0,112,82}\stswatch{RGB}{0,120,138}\stswatch{RGB}{201,153,17}\stswatch{RGB}{28,58,52}\stswatch{RGB}{250,249,238}}
+\stcstheme{theme=oxford}
+  {\stswatch{RGB}{14,40,100}\stswatch{RGB}{125,22,48}\stswatch{RGB}{190,150,60}\stswatch{RGB}{28,36,58}\stswatch{RGB}{249,248,244}}
+\stcstheme{theme=monochrome}
+  {\stswatch{gray}{0.12}\stswatch{gray}{0.30}\stswatch{gray}{0.55}\stswatch{gray}{0.18}\stswatch{gray}{0.96}}
+\stcsrow{Cấu hình đang dùng}{mode=\texttt{\stcurmode}, \ theme=\texttt{\stcurtheme}.}
+
+\stcsgroup{B}{Khung sách · chương · bài}
+\stcsrow{\stcmd{sttitlepage}\starg{Tên sách}\starg{Phụ đề}\starg{Tác giả}\starg{Năm}}{Trang bìa.}
+\stcsrow{\stcmd{stsetbook}\starg{Tên sách}\quad \stcmd{tableofcontents}\quad \stcmd{stmainmatter}}
+  {Tên sách ở chân trang; mục lục; bắt đầu đánh số trang Ả Rập.}
+\stcsrow{\stcmd{stchapter}\stopt{Tên ngắn}\starg{Số}\starg{Tên chương}\starg{Ứng dụng}\starg{Mã TikZ}}
+  {Trang mở đầu chương (khung hình 8,9\,cm $\times$ 9,4\,cm, gốc ở tâm).}
+\stcsrow{\stcmd{stsection}\stopt{Tên ngắn}\starg{1.1}\starg{Tên bài}}{Tiêu đề bài học (vào mục lục, giữ chỗ không bị lẻ cuối trang).}
+\stcsrow{\stcmd{stsubsection}\starg{Tên mục}}{Tiêu đề mục con.}
+\stcsrow{\stcmd{begin}\starg{stobjectives} \stcmd{item} \ldots}{Khung Mục tiêu bài học.}
+
+\stcsgroup{C}{Ghi chú lề}
+\stcsrow{\stcmd{stmargin}\stopt{Tiêu đề}\starg{Nội dung}}{Ghi chú lề tổng quát.}
+\stcsrow{\stcmd{stmarginnote}\starg{Tiêu đề nhỏ}\starg{Nội dung}}{Ghi chú lề ngắn.}
+\stcsrow{\stcmd{stmarginfig}\starg{Mã TikZ}\starg{Chú thích}}{Hình nhỏ ở lề.}
+\stcsrow{\stcmd{stbiobox}\starg{Tên}\starg{Năm sinh -- mất}\starg{Đóng góp}}{Khung tiểu sử nhà toán học.}
+\stcsrow{\stcmd{stwarningmargin}\starg{Cảnh báo}}{Cảnh báo ở lề.}
+
+\stcsgroup{D}{Hộp lý thuyết}
+\stcsrow{\stcmd{begin}\starg{stdefinition}\stopt{Tên}}{Định nghĩa (nền kem, viền vàng). Tương tự: \texttt{sttheorem}, \texttt{stcorollary}, \texttt{stproperty}.}
+\stcsrow{\stcmd{stformula}\starg{số}\starg{công thức}}{Công thức trong khung; dùng \texttt{auto} để đánh số tự động, nhãn ở ngoặc vuông.}
+\stcsrow{\stcmd{begin}\starg{stproof}\stopt{Tiêu đề} \ldots\ \stcmd{stqedhere}}{Chứng minh; \stcmd{stqedhere} đặt trong công thức cuối để thêm ký hiệu kết thúc.}
+\stcsrow{\stcmd{begin}\starg{stdiscovery}\starg{Tiêu đề}}{Khung Khám phá.}
+\stcsrow{\stcmd{stthmsectionnumbers} / \stcmd{stthmplainnumbers} / \stcmd{stresethm}}{Đánh số định lý theo bài / liên tục / đặt lại bộ đếm.}
+
+\stcsgroup{E}{Ví dụ · lời giải}
+\stcsrow{\stcmd{begin}\starg{stexample}\stopt{mucdo=NB|TH|VD|VDC, id=nhãn}\starg{Tiêu đề}}
+  {Ví dụ có mức độ và nhãn tham chiếu \stcmd{ref}\starg{nhãn}. \stcmd{stresetex} đặt lại bộ đếm.}
+\stcsrow{\stcmd{begin}\starg{stsolution} \ldots\ \stcmd{end}\starg{stsolution}}{Khối lời giải của ví dụ.}
+\stcsrow{\stcmd{stexplain}\starg{Bước biến đổi}\starg{Bình luận tư duy}}{Bước giải kèm bình luận; tự chuyển dọc khi công thức hoặc phân tích dài.}
+\stcsrow{\stcmd{sttwocolsol}\stopt{Tiêu đề cột}\starg{Lời giải}\starg{Phân tích}}{Tự chọn hai cột hoặc dọc; ngoặc vuông thứ hai nhận \texttt{layout=stacked|columns|auto}.}
+\stcsrow{\stcmd{stpractice}\starg{Bài tương tự}\starg{Đáp số}}{Luyện tập ngay sau ví dụ.}
+
+\stcsgroup{F}{Mô hình hóa · dự án}
+\stcsrow{\stcmd{begin}\starg{stmodeling}\stopt{linhvuc=Kinh tế|Vật lý|Sinh học|Kỹ thuật}\starg{Tên bài toán}}
+  {Bài toán mô hình hóa; dùng \stcmd{modelphase}\starg{1}\starg{Tên pha} cho ba pha.}
+\stcsrow{\stcmd{begin}\starg{stproject}\stopt{Nhãn}\starg{Tên dự án}}
+  {Dự án khám phá; \stcmd{stprojfig}\stopt{cao}\starg{TikZ}\starg{Chú thích}; câu hỏi trong \texttt{stprojq}.}
+
+\stcsgroup{G}{Công cụ trực quan}
+\stcsrow{\stcmd{stbbt}\stopt{khóa}\starg{x1,x2,\ldots}\starg{dấu}\starg{y1,y2,\ldots}}
+  {Bảng biến thiên tổng quát (thêm \texttt{*} để căn giữa).}
+\stcsrow{\stcmd{stbbtquad} / \stcmd{stbbtcubic} / \stcmd{stbbtquartic}}
+  {Bảng mẫu bậc 2, 3, 4; khóa \texttt{a=-} cho hệ số $a<0$.}
+\stcsrow{\stcmd{immini}\stopt{khóa}\starg{Văn bản}\starg{Hình}}{Hình vẽ cạnh đoạn văn.}
+\stcsrow{\stcmd{begin}\starg{stgraph}\stopt{xmin,xmax,ymin,ymax,unit}}{Hệ trục tọa độ chuẩn.}
+\stcsrow{\stcmd{begin}\starg{ststrategy}\starg{Tên} \stcmd{ststep}\starg{n}\starg{Tên}\starg{ND}}{Chiến lược giải toán theo bước.}
+\stcsrow{\stcmd{begin}\starg{stpitfall}\starg{Tên} \stcmd{stcompare}\starg{sai}\starg{đúng}}{Lỗi thường gặp (đối chiếu Sai/Đúng); \stcmd{stwhy}\starg{lý do} tùy chọn.}
+\stcsrow{\stcmd{begin}\starg{sttip}\starg{Tiêu đề} \stcmd{sttipitem}\starg{\ldots}\starg{\ldots}}{Mẹo giải nhanh.}
+\stcsrow{\stcmd{sttipcasio}\starg{\stcmd{stkey}\starg{MODE}\ldots}\starg{Ghi chú}}{Hướng dẫn bấm máy Casio; \stcmd{stkey}\starg{SHIFT} vẽ phím.}
+\stcsrow{\stcmd{sticon}\stopt{tỉ lệ}\starg{cas|graph|real} / \stcmd{sticonlegend}}{Icon Stewart và chú giải.}
+
+\stcsgroup{H}{Bài tập}
+\stcsrow{\stcmd{stexercises}\stopt{full}\starg{1.3}}{Banner Bài tập; \texttt{full} = vùng bài tập tràn trang.}
+\stcsrow{\stcmd{stexpart}\starg{PHẦN I}\starg{Tên}\starg{Hướng dẫn}}{Mở một phần, đặt lại số câu.}
+\stcsrow{\stcmd{begin}\starg{stmcq}\stopt{mucdo=\ldots} \stcmd{choices}\starg{\stcmd{True} A}\starg{B}\starg{C}\starg{D}}
+  {Trắc nghiệm 4 lựa chọn; \stcmd{True} đánh dấu đáp án đúng.}
+\stcsrow{\stcmd{begin}\starg{sttfq} \stcmd{tfchoices}\starg{\stcmd{True} ý a}\starg{ý b}\starg{ý c}\starg{ý d}}
+  {Đúng/Sai 4 ý.}
+\stcsrow{\stcmd{begin}\starg{stsaq}\starg{-1,5} \ldots}{Trả lời ngắn; đáp số tối đa 4 ký tự điền vào phiếu OMR.}
+\stcsrow{\stcmd{begin}\starg{stessay}\stopt{mucdo=\ldots, diem=1.0, icon=cas|graph|real}}{Tự luận có điểm và icon.}
+\stcsrow{\stcmd{stexfullon} / \stcmd{stexfulloff}}{Bật / tắt chế độ tràn toàn trang.}
+\stcsrow{\stcmd{stshowanswers} / \stcmd{sthideanswers}}{Hiện / ẩn đáp án ngay tại câu hỏi (\texttt{mode=teacher} tự bật).}
+
+\stcsgroup{I}{Đáp án · lời giải tự động}
+\stcsrow{\stcmd{loigiai}\starg{Lời giải chi tiết}}
+  {Đặt \emph{trong} câu hỏi. Lưu nguyên dạng token nên dùng được \texttt{align}, TikZ, bảng biến thiên.}
+\stcsrow{\stcmd{stprintsolutions}\stopt{Tiêu đề}}
+  {Khối 1: bảng đáp án nhanh (Phần I thẻ chia đôi, Phần II nút Đ/S, Phần III ô OMR). Khối 2: lời giải theo Phần I--IV.}
+\stcsrow{\stcmd{stdung} / \stcmd{stsai}}{Nhãn \textcolor{stOK}{\textbf{Đúng.}} / \textcolor{stNO}{\textbf{Sai.}} cho từng ý trong lời giải.}
+\stcsrow{Liên kết hai chiều}{Bấm \emph{Câu n} ở Bài tập $\to$ nhảy tới lời giải; bấm \emph{Câu n} ở lời giải $\to$ về câu hỏi.}
+
+\stcsgroup{J}{Tổng kết chương}
+\stcsrow{\stcmd{begin}\starg{stchapterreview}\stopt{lời dẫn}}{Trang Tổng kết chương.}
+\stcsrow{\stcmd{stconcept}\starg{Câu hỏi}\starg{Trả lời} \quad \stcmd{stcformula}\starg{Tên}\starg{công thức}}{Khối 1: kiểm tra khái niệm, công thức.}
+\stcsrow{\stcmd{stmindmap}\starg{Trung tâm}\starg{T1}\starg{N1}\ldots\starg{T4}\starg{N4}}{Khối 2: sơ đồ tư duy; \stcmd{stmmitem}\starg{ý} tạo dòng gạch đầu dòng.}
+
+\stchapter[Tích phân và Ứng dụng]{2}{Tích phân và Ứng dụng}%
+  {Diện tích hình phẳng, thể tích vật thể tròn xoay và quãng đường chuyển động đều được tính chính xác nhờ tích phân xác định.}%
+  {%
+    \draw[step=1,stSlate!12,line width=0.3pt] (-4.4,-4.6) grid (4.4,4.6);
+    \draw[-{Stealth},stSlate,thick] (-4.3,0) -- (4.3,0);
+    \draw[-{Stealth},stSlate,thick] (0,-4.5) -- (0,4.5);
+    \fill[stBlue!22] (0.5,0) -- plot[domain=0.5:3.2,samples=40] (\x,{0.35*\x*\x}) -- (3.2,0) -- cycle;
+    \draw[stBlue,line width=1.6pt,domain=0:3.5,samples=50] plot (\x,{0.35*\x*\x});
+  }
+
+\section{Nguyên hàm và Tích phân xác định}
+Cho hàm số $f(x)$ liên tục trên đoạn $[a,b]$. Nếu $F(x)$ là một nguyên hàm của $f(x)$ trên $[a,b]$ thì:
+\[
+  \int_a^b f(x)\,dx = F(b) - F(a).
+\]
+
+\begin{stexample}{Tính tích phân xác định cơ bản}
+  Tính $I = \int_0^2 (3x^2 - 2x + 1)\,dx$.
+  \loigiai{Ta có $I = \bigl[x^3 - x^2 + x\bigr]_0^2 = (8 - 4 + 2) - 0 = 6$.}
+\end{stexample}
+
+\begin{stchapterreview}[Tổng kết trọng tâm Chương 2.]
+  \stconcept{Định lý cơ bản của Giải tích nói gì?}{Liên hệ trực tiếp tích phân xác định với hiệu giá trị nguyên hàm tại hai cận.}
+  \stcformula{Công thức Newton--Leibniz}{\int_a^b f(x)\,dx = F(b) - F(a)}
+\end{stchapterreview}
+
+\end{document}

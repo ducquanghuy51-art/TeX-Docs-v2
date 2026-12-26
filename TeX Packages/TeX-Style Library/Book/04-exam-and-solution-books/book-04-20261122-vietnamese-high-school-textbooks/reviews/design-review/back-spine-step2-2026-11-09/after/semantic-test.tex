@@ -1,0 +1,28 @@
+% !TeX program = xelatex
+\documentclass[11pt,oneside]{book}
+\usepackage{vnthptbook}
+\SetBookTitle{Semantic boundary checks}
+\vnthptomrfalse\vnthptscorecardfalse
+\begin{document}
+\begin{examtest}[format=old,maso=301]{Boundary fixture}
+\exampart[type=mcq]{I}{Questions}{}
+\vspace*{.76\textheight}
+\begin{mcq}
+OPENING-A. The first two lines of this question must stay with the question number even when the page is nearly full. OPENING-B.
+\choices{\True $1$}{$2$}{$3$}{$4$}
+\begin{solution}FIRST-STEP. This paragraph is the opening step of the solution. Its first two lines must stay with the solution heading.\end{solution}
+\end{mcq}
+\end{examtest}
+\clearpage
+Boundary fixture for the final argument.\par
+\vspace*{.90\textheight}\penalty0
+\begin{argumentblock}
+LAST-STEP. For $x>0$, the final calculation is
+\[\int_1^x\frac1t\vndiff t=\ln x.\]
+\conclusion{CONCLUSION. Therefore the primitive is $\ln x+C$.}
+\end{argumentblock}
+\makeatletter
+\pretocmd\vnthpt@solhead{\par\vspace*{.70\textheight}}{}{}
+\makeatother
+\printallsolutions
+\end{document}

@@ -1,0 +1,8 @@
+\vnthptsolexambegin{1}
+\vnthptsolpart{1}{1}
+\vnthptsolentry{1}{1}{1}{\vnthptsolutiontext {auto}{\begin {tfsol} \tfitem {TF-LONG-BEGIN. \foreach \n in {1,...,38}{TF-PAR-\n . This explanation deliberately continues over several pages. Each paragraph must remain readable and every continued fragment must retain its question context.\par } TF-LONG-END.} \tfitem {b}{D}{TF-B. Two is positive.\par TF-B-END. The second paragraph belongs to the same explanation.} \tfitem {c}{S}{TF-C. Three is positive.} \tfitem {d}{S}{TF-D. Four is positive.} \end {tfsol}}}
+\vnthptsolexamend{1}
+\vnthptsolexambegin{2}
+\vnthptsolpart{2}{1}
+\vnthptsolentry{2}{1}{1}{\vnthptsolutiontext {short}{\raggedright SHORT-LONG-BEGIN.\stepcounter {renderonce} \foreach \n in {1,...,44}{SHORT-PAR-\n . This answer has deliberately been marked short despite exceeding a column. It must flow rather than overflow, and its content must execute once.\par } SHORT-LONG-END.}}
+\vnthptsolexamend{2}

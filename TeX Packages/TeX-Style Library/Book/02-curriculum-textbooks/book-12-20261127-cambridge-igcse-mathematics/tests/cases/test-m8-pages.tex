@@ -1,0 +1,11 @@
+% test-m8-pages.tex -- cac trang mau dung them sau M7 (dot 1: p.3, p.6, p.9).
+% Truoc do (tu igcse/tests): python gen_m8_fixture.py ; gen_header.py ; gen_corner.py
+\documentclass{igcsemath}
+\begin{document}
+\newcommand\samplepage[1]{%
+  \IfFileExists{out/m8-p#1.tex}{\input{out/m8-p#1.tex}}
+    {\typeout{IGC-NOTE|thieu fixture m8-p#1}}}
+\samplepage{3}
+\samplepage{6}
+\samplepage{9}
+\end{document}

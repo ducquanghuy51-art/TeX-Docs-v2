@@ -1,0 +1,415 @@
+% vnthptbook 3.1 — support
+\RequirePackage{zref-abspage}
+\newcount\vnthpt@tfrowserial
+\newcommand\vnthpt@tfpreviouslabel{}
+% Absolute shipped pages, rather than the page counter, also work in multicols
+% and across front/main matter. Labels are written once, with the actual row.
+\newcommand\vnthpt@tfcontinuation{%
+ \ifdefempty{\vnthpt@tfpreviouslabel}{}{%
+  \@tempcnta=\zref@extractdefault{\vnthpt@tfrowlabel}{abspage}{0}\relax
+  \@tempcntb=\zref@extractdefault{\vnthpt@tfpreviouslabel}{abspage}{0}\relax
+  \ifnum\@tempcnta>\@tempcntb\relax
+   \ifnum\@tempcntb>0\relax
+    {\vnthpt@fontmeta\color{maincolor!75!black}Câu~\thequestion\space (tiếp)\par}\nobreak
+   \fi
+  \fi}}
+\newcommand\vnthpt@supportpalette{%
+ \ifvnthpt@print
+  \colorlet{vnthptprotrue}{black!80}\colorlet{vnthptprofalse}{black!65}\colorlet{vnthptprowarn}{black!70}%
+ \else\ifdefstring{\vnthpt@theme}{monochrome}{%
+  \colorlet{vnthptprotrue}{black!80}\colorlet{vnthptprofalse}{black!65}\colorlet{vnthptprowarn}{black!70}%
+ }{\colorlet{vnthptprotrue}{green!25!black}\colorlet{vnthptprofalse}{red!40!black}\colorlet{vnthptprowarn}{orange!55!black}}\fi}
+\vnthpt@supportpalette
+\newcommand\vnthpt@tflabelstyle{plain}
+% One family: common text inset, vertical padding, spacing and title rhythm.
+% Open feedback stays white; warning and calculator roles retain their cues.
+\tcbset{vnthpt support/.style={enhanced,breakable,frame hidden,boxrule=0pt,
+ boxsep=0pt,arc=0pt,left=2\vnthpt@unit,right=2\vnthpt@unit,
+ top=1.5\vnthpt@unit,bottom=1.5\vnthpt@unit,
+ before skip=\vnthpt@spaceblockbefore,after skip=\vnthpt@spaceblockafter},
+ vnthpt support open/.style={colback=white},
+ vnthpt support warning/.style={colback=vnthptprowarn!3!white,
+ borderline west={2\vnthpt@rule}{0pt}{vnthptprowarn}},
+ vnthpt support calculator/.style={colback=bglight!60!white,
+ borderline west={\vnthpt@rule}{0pt}{maincolor!65!black}},
+ vnthpt support truth/.style={colback=vnthpt@pro@edge!2!white,
+ top=\vnthpt@unit,bottom=\vnthpt@unit,
+ before skip=\vnthpt@spacerelated,after skip=\vnthpt@spacerelated,
+ borderline west={\vnthpt@rule}{0pt}{vnthpt@pro@edge}}}
+\newcommand\vnthpt@tflabel[1]{%
+ \ifdefstring{\vnthpt@tflabelstyle}{softbadge}{%
+  \tcbox[on line,boxsep=0pt,colback=vnthpt@pro@edge!7!white,colframe=white,
+   colupper=vnthpt@pro@edge,boxrule=0pt,arc=1pt,left=\vnthpt@unit,right=\vnthpt@unit,
+   top=.25\vnthpt@unit,bottom=.25\vnthpt@unit]{\vnthpt@fontmeta\bfseries #1)~\vnthpt@pro@word}%
+ }{{\vnthpt@fontmeta\bfseries\color{vnthpt@pro@edge}#1)~\vnthpt@pro@word}}}
+\newcounter{vnthpttfsolitem}
+\newcommand\vnthpt@pro@tfkey{}
+\newcommand\vnthpt@pro@tfchar{}
+\newif\ifvnthpt@pro@truth
+\newcommand\vnthpt@pro@checktruth[1]{\vnthpt@pro@truthfalse\IfEqCase{#1}{{D}{\vnthpt@pro@truthtrue}{d}{\vnthpt@pro@truthtrue}{T}{\vnthpt@pro@truthtrue}{t}{\vnthpt@pro@truthtrue}{1}{\vnthpt@pro@truthtrue}}[]}
+\newcommand\vnthpt@pro@tfrow[3]{\par
+ \global\advance\vnthpt@tfrowserial by1\relax
+ \edef\vnthpt@tfrowlabel{vnthpt.tfrow.\the\vnthpt@tfrowserial}%
+ \Needspace{4\baselineskip}%
+ \vnthpt@tfcontinuation
+ \begingroup\vnthpt@pro@checktruth{#2}%
+ \ifvnthpt@pro@truth\colorlet{vnthpt@pro@edge}{vnthptprotrue}\def\vnthpt@pro@word{ĐÚNG}\else\colorlet{vnthpt@pro@edge}{vnthptprofalse}\def\vnthpt@pro@word{SAI}\fi
+ \begin{tcolorbox}[vnthpt support,vnthpt support truth,
+ title after break={Câu~\thequestion\space (tiếp) · ý #1},fonttitle=\vnthpt@fontmeta,coltitle=maincolor!75!black,colbacktitle=white]
+ \zref@labelbyprops{\vnthpt@tfrowlabel}{abspage}%
+ \vnthpt@tflabel{#1}\par\nobreak\vspace{\vnthpt@spacelabel}#3\par\nobreak
+ \zref@labelbyprops{\vnthpt@tfrowlabel.end}{abspage}%
+ \end{tcolorbox}\endgroup
+ \edef\vnthpt@tfpreviouslabel{\vnthpt@tfrowlabel.end}}
+\newenvironment{tfsol}{\par\begingroup\setcounter{vnthpttfsolitem}{0}%
+ \let\vnthpt@tfpreviouslabel\@empty
+ \edef\vnthpt@pro@tfkey{\vnthptgetkey{\arabic{examcount}}{\arabic{partinexam}}{\arabic{question}}}%
+ }{\par\endgroup}
+\NewDocumentCommand\tfitem{+m +g +g}{\IfNoValueTF{#2}{%
+ \stepcounter{vnthpttfsolitem}\StrChar{\vnthpt@pro@tfkey}{\arabic{vnthpttfsolitem}}[\vnthpt@pro@tfchar]%
+ \vnthpt@pro@tfrow{\alph{vnthpttfsolitem}}{\vnthpt@pro@tfchar}{#1}%
+ }{\IfNoValueTF{#3}{\PackageError{vnthptbook}{tfitem needs explanation}{Use \string\tfitem{a}{D}{explanation}}}{\stepcounter{vnthpttfsolitem}\vnthpt@pro@tfrow{#1}{#2}{#3}}}}
+\newcommand\vnthpt@pro@calcicon{\tikz[baseline=-.5ex,x=1pt,y=1pt]{\draw[rounded corners=1pt,line width=.8pt](0,0)rectangle(11,15);\draw(2,10)rectangle(9,13);\foreach \x in {3,5.5,8}{\foreach \y in {2,4.5,7}{\fill(\x,\y)circle[radius=.7pt];}}}}
+% Capture the caller's paragraph spacing before tcolorbox restores its parbox.
+\newcommand\vnthpt@pro@support[4]{\par\begingroup
+ \edef\vnthpt@supportparskip{\the\parskip}%
+ \begin{tcolorbox}[vnthpt support,#1]
+ \setlength\parskip{\vnthpt@supportparskip}%
+ \vnthpt@supportparagraph{\vnthpt@fontmeta\bfseries\color{#2}#3\par}\nobreak
+ \vspace{\vnthpt@spacelabel}\vnthpt@supportparagraph #4\par
+ \end{tcolorbox}\endgroup\par}
+\newcommand\vnthpt@pro@callout[4]{%
+ \vnthpt@pro@support{colback=#2,borderline west={\vnthpt@rule}{0pt}{#1}}{#1}{#3}{#4}}
+
+% Teacher feedback uses the same base, with a flush inset at its parent level.
+\newtcolorbox{vnthptfeedback}[2]{%
+ vnthpt support,vnthpt support open,lines before break=4,
+ left=0pt,right=0pt,top=\vnthpt@unit,bottom=0pt,
+ before upper={{\vnthpt@fontlabel\color{#1}#2\par}%
+  \nobreak\vspace{\vnthpt@spacelabel}\nobreak\noindent}}
+\newcommand\vnthptsolhintbox[1]{%
+ \vnthpt@pro@support{vnthpt support open}{maincolor!75!black}
+  {\ensuremath{\rightarrow}\enspace HƯỚNG DẪN}{\itshape #1}}
+\NewDocumentCommand\guidance{+m}{\vnthptsolhintbox{#1}}
+\newcommand\remarkbox[1]{%
+ \vnthpt@pro@support{vnthpt support open}{maincolor!75!black}{NHẬN XÉT}{#1}}
+\newcommand\pitfall[1]{%
+ \vnthpt@pro@support{vnthpt support warning}{vnthptprowarn}
+  {\ensuremath{\triangle}\enspace LƯU Ý}{#1}}
+\newcommand\casio[1]{%
+ \vnthpt@pro@support{vnthpt support calculator}{maincolor}
+  {\vnthpt@pro@calcicon\enspace MẸO MÁY TÍNH}{#1}}
+
+% =============================================================
+
+\colorlet{vnthptmxNB}{green!52!black}\colorlet{vnthptmxTH}{blue!65!black}\colorlet{vnthptmxVD}{orange!88!black}\colorlet{vnthptmxVDC}{red!73!black}
+\newcount\vnthpt@mx@tagged
+% 2.7: largest-remainder percentages in tenths; denominator includes NONE.
+
+\newcommand\vnthptmatrixpercent[2]{\begingroup\vnthptMatrixPrepare{#1}\vnthptMatrixNumber{#2}\endgroup}
+\newcommand\vnthpt@matrixrow[3]{%
+ \textbf{#2}& #3&\textbf{\vnthpt@mx@get{\vnthpt@matrixexam}{#1}}&\vnthptMatrixNumber{#1}\%\\}
+\newcommand\vnthptprintmatrix[1]{\begingroup
+ \def\vnthpt@matrixexam{#1}\vnthptMatrixPrepare{#1}%
+ \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=maincolor!25,
+  boxrule=\vnthpt@hairline,arc=2pt,boxsep=0pt,left=2\vnthpt@unit,right=2\vnthpt@unit,
+  top=2\vnthpt@unit,bottom=2\vnthpt@unit,before skip=\vnthpt@unit,after skip=2\vnthpt@unit]
+  {\vnthpt@fontlabel\color{maincolor}Ma trận mức độ\par}\nobreak\vspace{\vnthpt@unit}%
+  {\vnthpt@fontmeta\color{\vnthpt@secondaryink}\raggedright Mẫu số: toàn bộ \vnthptmatrixtotal{#1} câu, kể cả câu chưa phân loại.\par}%
+  \vspace{\vnthpt@unit}%
+  {\vnthpt@fontmeta\renewcommand\arraystretch{1.25}%
+   \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrr@{}}
+   \toprule
+   \textbf{Mã}&\textbf{Mức độ}&\textbf{Số câu}&\textbf{Tỷ lệ}\\\midrule
+   \vnthpt@matrixrow{NB}{NB}{Nhận biết}
+   \vnthpt@matrixrow{TH}{TH}{Thông hiểu}
+   \vnthpt@matrixrow{VD}{VD}{Vận dụng}
+   \vnthpt@matrixrow{VDC}{VDC}{Vận dụng cao}
+   \vnthpt@matrixrow{NONE}{CPL}{Chưa phân loại}
+   \midrule
+   \textbf{Tổng}&&\textbf{\vnthptmatrixtotal{#1}}&\ifnum\vnthptmatrixtotal{#1}>0 \textbf{100,0\%}\else\textbf{0,0\%}\fi\\
+   \bottomrule
+   \end{tabularx}\par}%
+  \vspace{\vnthpt@unit}%
+  {\vnthpt@fontmeta\color{\vnthpt@secondaryink}\raggedright\ifnum\vnthptmatrixtotal{#1}>0
+   Tỷ lệ làm tròn đến 0,1\%; phân bổ phần dư để tổng bằng 100,0\%.
+   \else Chưa có câu hỏi để tính tỷ lệ.\fi\par}%
+ \end{tcolorbox}\endgroup}
+
+% =============================================================
+\newif\ifvnthptscorecard\vnthptscorecardfalse
+\newcommand\vnthpt@sc@blank[1][1.12cm]{\fcolorbox{maincolor!40}{white}{\rule[-2pt]{0pt}{12pt}\makebox[#1]{}}}
+\newcommand\vnthpt@reflection[3]{%
+ \par\vspace{3\vnthpt@unit}%
+ {\vnthpt@fontlabel\color{maincolor}#1\quad #2}\par
+ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}#3}\par
+ \foreach \i in {1,2}{\vspace{4\vnthpt@unit}\noindent{\color{maincolor!20}\rule{\linewidth}{\vnthpt@hairline}}\par}}
+\newcommand\vnthpt@compactscorecard{\par\ifvnthpt@scnotes\clearpage\else\Needspace{16\baselineskip}\fi\begin{tcolorbox}[enhanced,breakable,colback=white,colframe=maincolor!35,boxrule=\vnthpt@rule,arc=3pt,left=3\vnthpt@unit,right=3\vnthpt@unit,top=2\vnthpt@unit,bottom=2\vnthpt@unit,borderline north={\vnthpt@emphasis}{0pt}{accentcolor},before skip=9pt,after skip=9pt]
+ {\vnthpt@fontsection\color{maincolor}Kết quả và tự đánh giá}\par{\sffamily\scriptsize\color{black!60}Tự đối chiếu đáp án, tính điểm và ghi kết quả.}\smallskip\hrule\smallskip
+ {\sffamily\bfseries\footnotesize\color{maincolor}QUY TẮC TÍNH ĐIỂM}\par\smallskip
+ {\sffamily\footnotesize\textbf{Phần I:} 0,25 điểm mỗi câu đúng.\par\textbf{Phần II:} Mỗi câu gồm 4 ý Đúng/Sai; 0 ý = 0 điểm, 1 ý = 0,1 điểm, 2 ý = 0,25 điểm, 3 ý = 0,5 điểm, 4 ý = 1,0 điểm.\par\textbf{Phần III:} 0,5 điểm mỗi câu đúng.}\par\smallskip\hrule\smallskip
+ {\sffamily\bfseries\footnotesize\color{maincolor}TỰ CHẤM ĐIỂM}\par\smallskip
+ {\sffamily\footnotesize Điểm Phần I:\ \vnthpt@sc@blank\hfill +\hfill Điểm Phần II:\ \vnthpt@sc@blank}\par\smallskip
+ {\sffamily\footnotesize + Điểm Phần III:\ \vnthpt@sc@blank\hfill =\hfill\textbf{TỔNG ĐIỂM:}\ \vnthpt@sc@blank[1.5cm]\,/\,10}\par\smallskip
+ {\sffamily\footnotesize\textbf{Thời gian hoàn thành:}\ \vnthpt@sc@blank[1.5cm]\ phút}%
+ \ifvnthpt@scnotes
+  \par\vspace{3\vnthpt@unit}
+  {\vnthpt@fontsection\color{maincolor}Đọc lại cách mình làm}\par\vspace{\vnthpt@unit}
+  {\vnthpt@fontmeta\color{\vnthpt@secondaryink}Ghi ngắn gọn để chọn đúng nội dung cần ôn.}\par
+  \vnthpt@reflection{01}{Những câu cần làm lại}{Ghi số câu và lỗi sai quan trọng nhất.}
+  \vnthpt@reflection{02}{Điều cần nhớ}{Viết lại công thức, điều kiện hoặc một bước lập luận.}
+  \vnthpt@reflection{03}{Lần luyện tập tiếp theo}{Chọn một việc cụ thể và thời điểm thực hiện.}
+ \fi
+ \end{tcolorbox}\par}
+% 2.8: a complete learning page; the compact scorecard remains available.
+
+\newcommand\vnthpt@studystep[2]{%
+ \par\addvspace{2\vnthpt@unit}\noindent
+ {\vnthpt@fontsection\color{maincolor}\ifblank{#1}{}{#1\quad}#2\par}%
+ \nobreak\vspace{\vnthpt@unit}}
+\newcommand\vnthpt@studyrow{\rule{0pt}{.05\textheight}&&\\\hline}
+\newcommand\vnthpt@studyline[1]{%
+ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}#1\par}\vspace{15pt}%
+ {\color{maincolor!30}\hrule height\vnthpt@hairline}\par}
+
+\newcommand\vnthpt@learningpage{%
+ \clearpage\begingroup\setlength\parskip{2pt}\thispagestyle{vnthptstudy}%
+ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}PHIẾU TỰ ĐÁNH GIÁ\hfill Mã đề \vnthptexammeta{\arabic{examcount}}{code}\par}%
+ \vspace{2\vnthpt@unit}%
+ {\vnthpt@fonttitle\color{maincolor}Nhật ký sau bài làm\par}%
+ \vspace{\vnthpt@unit}%
+ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}\vnthptexammeta{\arabic{examcount}}{name}\par}%
+ \vspace{2\vnthpt@unit}%
+ {\vnthpt@fontmeta Họ và tên:\ \rule{.40\linewidth}{\vnthpt@hairline}\hfill Ngày:\ \rule{.18\linewidth}{\vnthpt@hairline}\par}%
+ \vnthpt@studystep{}{Kết quả của lần làm này}%
+ {\vnthpt@fontmeta Điểm I:\ \vnthpt@sc@blank[.8cm]\hfill
+ Điểm II:\ \vnthpt@sc@blank[.8cm]\hfill Điểm III:\ \vnthpt@sc@blank[.8cm]\hfill
+ \textbf{Tổng:}\ \vnthpt@sc@blank[1cm]\,/\,10\par}%
+ \vspace{\vnthpt@unit}%
+ {\vnthpt@fontmeta Thời gian hoàn thành:\ \rule{1.4cm}{\vnthpt@hairline}\ phút\par}%
+ \vspace{\vnthpt@unit}%
+ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}\raggedright
+ Thang điểm mẫu: I — 0,25 điểm/câu; III — 0,5 điểm/câu.
+ Phần II đúng 1/2/3/4 ý: 0,1/0,25/0,5/1 điểm.\par}%
+ \vnthpt@studystep{01}{Phân tích lỗi sai}%
+ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}\raggedright
+ Ghi phần và số câu, ví dụ II.1b. Chọn lỗi cần sửa nhất và ghi nguyên nhân cụ thể.\par}%
+ \vspace{\vnthpt@unit}%
+ {\vnthpt@fontmeta\renewcommand\arraystretch{1.1}%
+  \setlength\arrayrulewidth{\vnthpt@hairline}%
+  \begin{tabularx}{\linewidth}{@{}p{1.55cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+  \toprule\textbf{Phần/câu}&\textbf{Mình đã sai ở đâu?}&\textbf{Vì sao mắc lỗi?}\\\midrule
+  \vnthpt@studyrow\vnthpt@studyrow\vnthpt@studyrow
+  \end{tabularx}\par}%
+ \vnthpt@studystep{02}{Nội dung cần ôn}%
+ {\vnthpt@fontmeta\renewcommand\arraystretch{1.1}%
+  \setlength\arrayrulewidth{\vnthpt@hairline}%
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.21\linewidth}@{}}
+  \toprule\textbf{Chủ đề}&\textbf{Công thức / bước cần nhớ}&\textbf{Bài cần làm lại}\\\midrule
+  \vnthpt@studyrow\vnthpt@studyrow
+  \end{tabularx}\par}%
+ \vnthpt@studystep{03}{Kế hoạch cho lần luyện tập tới}%
+ \vnthpt@studyline{Một việc cụ thể mình sẽ làm:}%
+ \vspace{2\vnthpt@unit}%
+ {\vnthpt@fontmeta Ngày làm lại:\ \rule{2.4cm}{\vnthpt@hairline}\hfill
+ Dấu hiệu đã tiến bộ:\ \rule{.35\linewidth}{\vnthpt@hairline}\par}%
+ \vfill
+ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}Làm lại câu sai trước khi xem lời giải; chỉ chọn ít nội dung để ôn thật kỹ.\par}\clearpage\endgroup}
+\newcommand\vnthptprintscorecard{\ifvnthpt@scnotes\vnthpt@learningpage\else\vnthpt@compactscorecard\fi}
+
+\newcommand\vnthpt@sc@maybeprint{\ifvnthptscorecard\ifvnthpt@keyonly\else
+ \edef\vnthpt@sc@fmt{\vnthptexammeta{\arabic{examcount}}{format}}%
+ \ifdefstring{\vnthpt@sc@fmt}{new}{\vnthptprintscorecard}{}\fi\fi}
+
+% =============================================================
+\newif\ifvnthptomr\vnthptomrfalse
+\newif\ifvnthpt@omr@active\vnthpt@omr@activefalse
+\newcommand\vnthpt@omr@position{end}
+\newcommand\vnthptomrposition[1]{\IfEqCase{#1}{{start}{\gdef\vnthpt@omr@position{start}}{end}{\gdef\vnthpt@omr@position{end}}}[\PackageWarning{vnthptbook}{Invalid OMR position #1}]}
+\newcommand\vnthptomrmcqcols{3}\newcommand\vnthptomrtfcols{1}\newcommand\vnthptomrsaqcols{3}
+
+\newcommand\vnthptomrcount[2]{\ifcsdef{vnthpt@omr@live@#1@#2@n}{\csuse{vnthpt@omr@live@#1@#2@n}}{0}}
+
+\newlength\vnthpt@omr@cell
+\setlength\vnthpt@omr@cell{6mm}
+\newlength\vnthpt@omr@marksize
+\setlength\vnthpt@omr@marksize{11pt}
+
+% Editorial answer sheet: fixed physical mark size and a responsive column grid.
+\newif\ifvnthpt@omr@marked
+\newcommand\vnthpt@omr@checkmcq[2]{%
+ \vnthpt@omr@markedfalse
+ \ifvnthpt@teacher
+  \edef\vnthpt@omr@aa{#1}\edef\vnthpt@omr@bb{#2}%
+  \ifdefequal{\vnthpt@omr@aa}{\vnthpt@omr@bb}{\vnthpt@omr@markedtrue}{}%
+ \fi}
+\newcommand\vnthpt@omr@checktf[2]{%
+ \vnthpt@omr@markedfalse
+ \ifvnthpt@teacher
+  \edef\vnthpt@omr@aa{#1}%
+  \IfEqCase{\vnthpt@omr@aa}{{T}{\def\vnthpt@omr@aa{D}}{1}{\def\vnthpt@omr@aa{D}}{F}{\def\vnthpt@omr@aa{S}}{0}{\def\vnthpt@omr@aa{S}}}[]%
+  \ifdefstring{\vnthpt@omr@aa}{#2}{\vnthpt@omr@markedtrue}{}%
+ \fi}
+\newcommand\vnthpt@omr@mark[2]{%
+ \ifvnthpt@omr@marked
+  \node[circle,minimum size=\vnthpt@omr@marksize,inner sep=0pt,fill=maincolor,draw=maincolor,
+    text=white,line width=\vnthpt@rule,font=\sffamily\bfseries\fontsize{7}{8}\selectfont] at (#1,0) {#2};%
+ \else
+  \node[circle,minimum size=\vnthpt@omr@marksize,inner sep=0pt,fill=white,draw=\vnthpt@omroutline,
+    text=maincolor!85,line width=\vnthpt@rule,font=\sffamily\fontsize{7}{8}\selectfont] at (#1,0) {#2};%
+ \fi}
+\newcommand\vnthpt@omr@mcqrow[2]{%
+ \begin{tikzpicture}[x=\linewidth,y=1cm,baseline=0pt]
+  \path[use as bounding box] (0,-.28) rectangle (1,.28);
+  \node[anchor=west,inner sep=0pt,font=\vnthpt@fontlabel,text=maincolor] at (0,0) {\two@digits{#1}};
+  \foreach \letter [count=\i from 0] in {A,B,C,D}{%
+   \pgfmathsetmacro\vnthpt@omr@x{.30+.19*\i}%
+   \vnthpt@omr@checkmcq{#2}{\letter}\vnthpt@omr@mark{\vnthpt@omr@x}{\letter}}%
+  \draw[maincolor!12,line width=\vnthpt@hairline] (0,-.28)--(1,-.28);
+ \end{tikzpicture}}
+\newcommand\vnthpt@omr@tfrow[2]{%
+ \begin{tikzpicture}[x=\linewidth,y=1cm,baseline=0pt]
+  \path[use as bounding box] (0,-.28) rectangle (1,.28);
+  \node[anchor=west,inner sep=0pt,font=\vnthpt@fontlabel,text=maincolor] at (0,0) {\two@digits{#1}};
+  \foreach \letter [count=\i from 1] in {a,b,c,d}{%
+   \StrChar{#2}{\i}[\vnthpt@omr@ch]%
+   \pgfmathsetmacro\vnthpt@omr@x{.14+.225*(\i-1)}%
+   \node[inner sep=0pt,font=\sffamily\scriptsize,text=subcolor] at (\vnthpt@omr@x,0) {\letter};
+   \pgfmathsetmacro\vnthpt@omr@xD{\vnthpt@omr@x+.055}%
+   \pgfmathsetmacro\vnthpt@omr@xS{\vnthpt@omr@x+.125}%
+   \vnthpt@omr@checktf{\vnthpt@omr@ch}{D}\vnthpt@omr@mark{\vnthpt@omr@xD}{Đ}%
+   \vnthpt@omr@checktf{\vnthpt@omr@ch}{S}\vnthpt@omr@mark{\vnthpt@omr@xS}{S}}%
+  \draw[maincolor!12,line width=\vnthpt@hairline] (0,-.28)--(1,-.28);
+ \end{tikzpicture}}
+\newcommand\vnthpt@omr@saqrow[2]{%
+ \pgfmathsetmacro\vnthpt@omr@c{\vnthpt@omr@cell/1mm}%
+ \begin{tikzpicture}[x=1mm,y=1mm,baseline=0pt]
+  \path[use as bounding box] (0,{-.5*\vnthpt@omr@c-.5}) rectangle ({9+4*\vnthpt@omr@c},{.5*\vnthpt@omr@c+.5});
+  \node[anchor=west,inner sep=0pt,font=\vnthpt@fontlabel,text=maincolor] at (0,0) {\two@digits{#1}};
+  \draw[\vnthpt@omroutline,line width=\vnthpt@rule,rounded corners=1pt]
+   (8,{-.5*\vnthpt@omr@c}) rectangle ({8+4*\vnthpt@omr@c},{.5*\vnthpt@omr@c});
+  \foreach \i in {1,2,3}{\draw[\vnthpt@writingdivider,line width=\vnthpt@hairline]
+   ({8+\vnthpt@omr@c*\i},{-.5*\vnthpt@omr@c})--({8+\vnthpt@omr@c*\i},{.5*\vnthpt@omr@c});}%
+  \ifvnthpt@teacher
+   \foreach \i in {1,2,3,4}{\StrChar{#2}{\i}[\vnthpt@omr@digit]%
+    \node[inner sep=0pt,font=\sffamily\bfseries\normalsize,text=maincolor]
+     at ({8+\vnthpt@omr@c*(\i-.5)},0) {\vnthpt@fmtch{\vnthpt@omr@digit}};}%
+  \fi
+ \end{tikzpicture}}
+\newcount\vnthpt@omr@index
+\newcount\vnthpt@omr@count
+\newcount\vnthpt@omr@cols
+\newcount\vnthpt@omr@rowcell
+\newlength\vnthpt@omr@slot
+\newlength\vnthpt@omr@minslot
+\newcommand\vnthpt@omr@grid[2]{\begingroup
+ \vnthpt@omr@count=\vnthpt@omr@getcount{#1}{#2}\relax
+ \IfStrEq{#2}{mcq}{\vnthpt@omr@cols=\vnthptomrmcqcols\relax\vnthpt@omr@minslot=3.6cm}%
+  {\IfStrEq{#2}{tfq}{\vnthpt@omr@cols=\vnthptomrtfcols\relax\vnthpt@omr@minslot=10cm}%
+    {\vnthpt@omr@cols=\vnthptomrsaqcols\relax\vnthpt@omr@minslot=\dimexpr4\vnthpt@omr@cell+10mm\relax}}%
+ \ifnum\vnthpt@omr@count=4\ifnum\vnthpt@omr@cols=3\vnthpt@omr@cols=2\fi\fi
+ \ifnum\vnthpt@omr@cols<1\vnthpt@omr@cols=1\fi
+ \ifnum\vnthpt@omr@cols>3\vnthpt@omr@cols=3\fi
+ \setlength\vnthpt@omr@slot{\dimexpr(\linewidth-\vnthpt@omr@cols\dimexpr.45cm\relax+.45cm)/\vnthpt@omr@cols-2sp\relax}%
+ \@whiledim\vnthpt@omr@slot<\vnthpt@omr@minslot\do{%
+  \ifnum\vnthpt@omr@cols>1
+   \advance\vnthpt@omr@cols by -1
+   \setlength\vnthpt@omr@slot{\dimexpr(\linewidth-\vnthpt@omr@cols\dimexpr.45cm\relax+.45cm)/\vnthpt@omr@cols-2sp\relax}%
+  \else\vnthpt@omr@minslot=0pt\relax\fi}%
+ \vnthpt@omr@index=1\vnthpt@omr@rowcell=0\relax
+ \par\noindent
+ \@whilenum\vnthpt@omr@index<\numexpr\vnthpt@omr@count+1\relax\do{%
+  \edef\vnthpt@omr@p{\vnthpt@omr@itempart{#1}{#2}{\the\vnthpt@omr@index}}%
+  \edef\vnthpt@omr@q{\vnthpt@omr@itemquestion{#1}{#2}{\the\vnthpt@omr@index}}%
+  \edef\vnthpt@omr@ans{\vnthptgetkey{#1}{\vnthpt@omr@p}{\vnthpt@omr@q}}%
+  \ifdefstring{\vnthpt@omr@source}{cache}{%
+   \ifcsdef{vnthpt@cachekey@#1@\vnthpt@omr@p @\vnthpt@omr@q}%
+    {\edef\vnthpt@omr@ans{\csuse{vnthpt@cachekey@#1@\vnthpt@omr@p @\vnthpt@omr@q}}}{}% 
+  }{}%
+  \begin{minipage}[t]{\vnthpt@omr@slot}\raggedright\setlength\parskip{0pt}\noindent
+   \IfStrEq{#2}{mcq}{\vnthpt@omr@mcqrow{\vnthpt@omr@q}{\vnthpt@omr@ans}}%
+    {\IfStrEq{#2}{tfq}{\vnthpt@omr@tfrow{\vnthpt@omr@q}{\vnthpt@omr@ans}}%
+      {\vnthpt@omr@saqrow{\vnthpt@omr@q}{\vnthpt@omr@ans}}}%
+  \end{minipage}%
+  \advance\vnthpt@omr@rowcell by 1
+  \ifnum\vnthpt@omr@rowcell=\vnthpt@omr@cols
+   \vnthpt@omr@rowcell=0\par\vspace{4pt}\noindent
+  \else\hspace{.45cm}\fi
+  \advance\vnthpt@omr@index by 1
+ }\par\endgroup}
+\newcommand\vnthpt@omr@heading[4]{%
+ \par\addvspace{3\vnthpt@unit}\noindent
+ {\sffamily\bfseries\small\color{\vnthpt@secondaryink}#1}\hspace{.7em}%
+ {\vnthpt@fontsection\color{maincolor}#2}\hfill
+ {\vnthpt@fontmeta\color{\vnthpt@secondaryink}#3 câu}\par
+ \nobreak\vspace{\vnthpt@unit}{\color{maincolor!25}\hrule height \vnthpt@rule}%
+ \nobreak\vspace{\vnthpt@unit}%
+ \ifblank{#4}{}{%
+  \noindent{\vnthpt@fontmeta\color{\vnthpt@secondaryink}#4\par}\nobreak}%
+ \vspace{\vnthpt@unit}}
+\newcommand\vnthptomrstart{\clearpage}
+\NewDocumentCommand\printanswersheet{o}{\begingroup
+ \IfNoValueTF{#1}{\edef\vnthpt@omr@exam{\arabic{examcount}}}{\edef\vnthpt@omr@exam{#1}}%
+ \def\vnthpt@omr@source{live}%
+ \ifdefstring{\vnthpt@omr@position}{start}{\ifvnthpt@omr@active\def\vnthpt@omr@source{cache}\fi}{}%
+ \edef\vnthpt@omr@nmcq{\vnthpt@omr@getcount{\vnthpt@omr@exam}{mcq}}%
+ \edef\vnthpt@omr@ntfq{\vnthpt@omr@getcount{\vnthpt@omr@exam}{tfq}}%
+ \edef\vnthpt@omr@nsaq{\vnthpt@omr@getcount{\vnthpt@omr@exam}{saq}}%
+ \ifnum\numexpr\vnthpt@omr@nmcq+\vnthpt@omr@ntfq+\vnthpt@omr@nsaq\relax>0\relax
+  \vnthptomrstart\thispagestyle{empty}%
+  \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=maincolor!28,
+   boxrule=\vnthpt@rule,arc=2pt,boxsep=0pt,left=3\vnthpt@unit,right=3\vnthpt@unit,top=4\vnthpt@unit,bottom=6mm,
+   before skip=0pt,after skip=0pt,lines before break=5,
+   title after break={Phiếu trả lời · Mã đề \vnthptexammeta{\vnthpt@omr@exam}{code} · tiếp theo\par
+    {\vnthpt@fontmeta\vnthptexammeta{\vnthpt@omr@exam}{name}}},
+   fonttitle=\vnthpt@fontlabel,coltitle=maincolor,colbacktitle=white,
+   toprule at break=\vnthpt@rule,bottomrule at break=\vnthpt@rule,
+   pad before break=3mm,pad after break=3mm,
+   overlay first and middle={\node[anchor=south east,inner sep=0pt,
+    font=\vnthpt@fontmeta,text=subcolor] at ([xshift=-3mm,yshift=2mm]frame.south east) {Còn tiếp ở trang sau};}]
+   \noindent\begin{minipage}[t]{.73\linewidth}\vspace{0pt}%
+    {\sffamily\bfseries\scriptsize\color{\vnthpt@secondaryink}\MakeUppercase{\vnthptexammeta{\vnthpt@omr@exam}{subject}}\quad/\quad LUYỆN TẬP\par}%
+    \vspace{5pt}{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{maincolor}Phiếu trả lời\par}%
+    \vspace{4pt}{\raggedright\sffamily\footnotesize\color{\vnthpt@secondaryink}\vnthptexammeta{\vnthpt@omr@exam}{name}\par}%
+   \end{minipage}\hfill
+   \begin{minipage}[t]{.23\linewidth}\vspace{0pt}\raggedleft
+    {\sffamily\scriptsize\color{\vnthpt@secondaryink}MÃ ĐỀ\par}%
+    \vspace{5pt}{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{maincolor}\vnthptexammeta{\vnthpt@omr@exam}{code}\par}%
+    \vspace{4pt}{\sffamily\scriptsize\color{\vnthpt@secondaryink}\ifvnthpt@teacher Bản đối chiếu\else Bài làm cá nhân\fi\par}%
+   \end{minipage}\par
+   \vspace{15pt}\noindent
+   {\sffamily\scriptsize\color{\vnthpt@secondaryink}\noindent
+    \makebox[.65\linewidth][l]{\strut HỌ VÀ TÊN}\hfill
+    \makebox[.29\linewidth][l]{\strut LỚP / SỐ BÁO DANH}\par}%
+   \vspace{14pt}\noindent
+   {\color{maincolor!40}\rule{.65\linewidth}{.4pt}\hfill\rule{.29\linewidth}{.4pt}}\par\vspace{2pt}%
+   \ifnum\vnthpt@omr@nmcq>0
+    \vnthpt@omr@heading{I}{Nhiều lựa chọn}{\vnthpt@omr@nmcq}%
+     {\ifvnthpt@teacher Ô tô đậm là phương án đúng.\else Tô kín một ô A, B, C hoặc D cho mỗi câu.\fi}%
+    \vnthpt@omr@grid{\vnthpt@omr@exam}{mcq}%
+   \fi
+   \ifnum\vnthpt@omr@ntfq>0
+    \vnthpt@omr@heading{II}{Đúng / Sai}{\vnthpt@omr@ntfq}%
+     {\ifvnthpt@teacher Ô tô đậm là đáp án của từng ý.\else Chọn Đ hoặc S cho từng ý a, b, c, d.\fi}%
+    \vnthpt@omr@grid{\vnthpt@omr@exam}{tfq}%
+   \fi
+   \ifnum\vnthpt@omr@nsaq>0
+    \vnthpt@omr@heading{III}{Trả lời ngắn}{\vnthpt@omr@nsaq}%
+     {\ifvnthpt@teacher Đáp số được ghi sẵn theo từng ký tự.\else Mỗi ô ghi một ký tự, kể cả dấu âm và dấu phẩy.\fi}%
+    \vnthpt@omr@grid{\vnthpt@omr@exam}{saq}%
+   \fi
+   \par\vspace{13pt}{\color{maincolor!20}\hrule height \vnthpt@rule}\vspace{7pt}%
+   {\raggedright\sffamily\fontsize{8}{11}\selectfont\color{\vnthpt@secondaryink}%
+    Phiếu luyện tập · Không dùng cho chấm máy chính thức.\par}%
+  \end{tcolorbox}%
+ \else
+  \PackageWarning{vnthptbook}{OMR exam \vnthpt@omr@exam: no items (compile twice for start position)}%
+ \fi\endgroup}
+\newcommand\vnthpt@omr@atstart{\global\vnthpt@omr@activetrue\vnthpt@omr@init{\arabic{examcount}}\ifvnthptomr\ifvnthpt@keyonly\else\ifdefstring{\vnthpt@omr@position}{start}{\printanswersheet}{}\fi\fi}
+\newcommand\vnthpt@omr@atend{\ifvnthptomr\ifvnthpt@keyonly\else\ifdefstring{\vnthpt@omr@position}{end}{\printanswersheet}{}\fi\fi\global\vnthpt@omr@activefalse}
+
+% =============================================================
+
+
+% =============================================================
+% Safe links only when the corresponding destination was shipped in a run.

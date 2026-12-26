@@ -1,0 +1,36 @@
+%% BUG-20: tables and figures of exercises
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\begin{exerciseset}
+\exercise short 1.
+\exercise short 2.
+\exercise short 3.
+\exercise short 4.
+\exercise short 5.
+\exercise short 6.
+\exercise short 7.
+\exercise short 8.
+\exercise short 9.
+\exercise short 10.
+\exercise ELEVEN complete the table.
+\begin{calcettable}{|c|c|c|c|}\hline \cellcolor{calcet-tablehead}TABA&1&2&3\\\hline \cellcolor{calcet-tablehead}$f(x)$&4&5&6\\\hline\end{calcettable}
+AFTERTABLE the text of exercise eleven goes on.\label{in:eleven}
+\exercise TWELVE complete the table.
+\begin{calcettable}{|c|c|c|c|}\hline \cellcolor{calcet-tablehead}TABB&1&2&3\\\hline \cellcolor{calcet-tablehead}$f(x)$&4&5&6\\\hline\end{calcettable}
+\exercise PANEL the figure of this exercise.
+\exfigure{\rule{110bp}{50bp}}{PANELCAP}
+\exercise WIDE a figure too wide for a caption beside it.
+\exfigure{\rule{190bp}{30bp}}{WIDECAP}
+\exercise SHIFT another offset.
+\exfigure[dx=25.7bp]{\rule{100bp}{30bp}}{SHIFTCAP}
+\end{exerciseset}
+BODYMARK body text.
+\begin{calcettable}{|c|c|}\hline BODYT&b\\\hline\end{calcettable}
+\newpage
+\begin{chapterreview}
+\exercise one.
+\exercise TWO use the table.
+\begin{calcettable}{|c|c|c|c|}\hline \cellcolor{calcet-tablehead}TABR&1&2&3\\\hline \cellcolor{calcet-tablehead}$f(x)$&4&5&6\\\hline\end{calcettable}
+\end{chapterreview}
+\end{document}

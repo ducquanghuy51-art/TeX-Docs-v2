@@ -1,0 +1,110 @@
+%% test-m3a-text-math.tex -- temporary M3-A test (M3-B brings test-m3-hierarchy.tex).
+%% All text is made up. Lines that are measured start with a unique key (letters-digits).
+\documentclass{igcsebook}
+\newcommand\rep[2]{\typeout{REPORT|#1|\the\dimexpr#2\relax}}
+\begin{document}
+\rep{parskip}{\parskip}\rep{parindent}{\parindent}\rep{baselineskip}{\baselineskip}
+\rep{leftskip}{\leftskip}\rep{abovedisplay}{\abovedisplayskip}\rep{belowdisplay}{\belowdisplayskip}
+\mainmatter
+% ================ page 1 (recto): rhythm in the body column
+\IgmBodyColumn
+pa-1 first paragraph of made-up words that is long enough to run on to a second line so that the
+leading inside one paragraph can be measured from the page itself.\\pa-2 forced second line.
+
+pb-1 the next paragraph.
+\begin{itemize}
+\item bi-1 first bullet.
+\item bi-2 second bullet.
+\end{itemize}
+pc-1 text after the list.
+
+\IgmLeadIn{pd-1 In summary:}
+
+pe-1 text after the lead-in with a \keyterm{keyword} inside.
+
+pf-1 text before a display
+\[ q + 1 = 2 \]
+pg-1 text that continues after the display.
+
+ph-1 another paragraph before a display
+\[ r + 1 = 3 \]
+
+pi-1 a new paragraph after the display.
+
+pj-1 last paragraph of the rhythm.
+
+\begin{fullwidth}
+fw-1 full width paragraph.
+\end{fullwidth}
+
+\noindent\begin{minipage}{200bp}mp-1 minipage inside the column.\end{minipage}
+
+\begin{tcolorbox}[colback=white,boxrule=1bp,arc=0mm,left=4bp,width=250bp]tb-1 box in the column.\end{tcolorbox}
+
+pk-1 a footnote follows\footnote{fn-1 the footnote starts at the left edge.} here.
+\clearpage
+% ================ page 2 (verso): same columns
+\IgmBodyColumn
+va-1 verso body column.
+\begin{itemize}
+\item vb-1 verso bullet.
+\end{itemize}
+\IgmFullWidth
+vc-1 verso full width.
+\clearpage
+% ================ page 3: fractions
+la-1 plain line\\
+lb-1 plain line\\
+lc-1 one fraction \bookfrac{3}{4} here\\
+ld-1 plain line\\
+le-1 two fractions \bookfrac{1}{2} and \bookfrac{5}{8} here\\
+lf-1 thin bar \bookfrac[thin]{7}{9} here\\
+lg-1 no extra lead \bookfrac[nolead]{2}{3} here\\
+lh-1 plain line\\
+li-1 forced lead \bookfrac{1}{4}\IgmLineLead{5bp} here\\
+lj-1 plain line
+
+ma-1 mixed number 3\bookfrac{1}{2} and in maths $x + \bookfrac{a}{b} = 1$.
+
+mb-1 wide \bookfrac{123}{456} fraction.
+
+mc-1 plain line before nesting.
+
+md-1 nested \bookfrac{1}{1 + \bookfrac{1}{1 + \bookfrac{1}{2}}} here.
+
+me-1 plain line after nesting.
+
+mf-1 recurring 0.\recur{3} and 0.\recur{1}2\recur{3} done.
+
+mg-1 sets \Nset\ \Zset\ \Qset\ \Rset\ and $\emptyset$.
+
+mh-1 a root $\sqrt{2}$ and $\sqrt[3]{\bookfrac{1}{8}}$ here.
+
+mi-1 20\degreesC\ and \IgmMinus\$200 and `quoted'\ldots
+
+\markright{Half is \bookfrac{1}{2}}
+mj-1 a fraction in a running head mark.
+\clearpage
+% ================ page 4: equations and tall objects
+\IgmBodyColumn
+ea-1 text before rows
+\begin{eqrow}
+er-1 $a = 2$ \eqsep $b = 3$
+\end{eqrow}
+eb-1 text before aligned rows
+\begin{eqrow}
+$\begin{aligned} 2x + 3 &= 11 \\ 2x &= 8 \\ x &= 4 \end{aligned}$
+\end{eqrow}
+
+ec-1 text before a tall object.
+
+\noindent ed-1 \vrule width 40bp height 40bp depth 0bp\ tall object
+
+ee-1 text after the tall object.
+
+ef-1 text before a deep object.
+
+\noindent eg-1 \vrule width 40bp height 0bp depth 30bp\ deep object
+
+eh-1 text after the deep object.
+\end{document}

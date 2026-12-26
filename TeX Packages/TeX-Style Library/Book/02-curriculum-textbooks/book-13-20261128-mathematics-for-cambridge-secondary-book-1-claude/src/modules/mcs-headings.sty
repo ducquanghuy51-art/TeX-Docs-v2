@@ -1,0 +1,96 @@
+% mcs-headings.sty — tiêu đề. Hiện có: CMP-02A (tiêu đề lớn dạng viền).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mcs-headings}[2026/11/29 v0.1 mcs headings]
+
+\RequirePackage{mcs-core}
+\RequirePackage{tikz}
+
+% CMP-11A: tiêu đề phần trong trang, nằm trong một cột. Dòng thân tiếp theo cách vr/head.
+% Giả định khối kế tiếp là một đoạn văn thường (cộng khoảng cách đoạn).
+\newcommand\mcsUnitHeading[1]{%
+  \par{\mcsType{h-sans}\color{mcsAccent}\baselineskip=\mcs@leading\relax #1\par}%
+  \vskip\dimexpr\mcsD{vr/head}-\mcs@leading-\parskip\relax}
+
+% CMP-32: "C.S" tại mép cột, tên tại +sec/label; dòng nối treo thẳng tên.
+\newcounter{mcssection}
+% \mcsSection[<vị trí tên, U>]{tên}: mặc định sec/label; số mục hai chữ số có thể cần xa hơn.
+\NewDocumentCommand\mcsSection{O{\mcsM{sec/label}}m}{%
+  \par\mcs@colcomp
+  \stepcounter{mcssection}%
+  \begingroup
+    \mcsType{sec}\color{mcsAccent}%
+    \parskip=0pt
+    \mcs@firstline
+    % \\ chỉ ngắt dòng, giữ độ treo của dòng nối.
+    \def\\{\unskip\nobreak\hfil\break}%
+    \leftskip=\dimexpr#1\mcsU\relax \parindent=-\leftskip
+    \indent\hbox to \dimexpr#1\mcsU\relax{\mcs@tabnumber.\themcssection\hss}#2\par
+  \endgroup
+  \mcs@headingafter}
+
+% CMP-11C (tiểu mục) và CMP-11D (cấp nhỏ): không đánh số, không vào mục lục.
+\newcommand\mcsSubsection[1]{%
+  \par\mcs@colcomp{\mcsType{h-sans}\color{mcsAccent}\parskip=0pt \mcs@firstline #1\par}\mcs@headingafter}
+\newcommand\mcsMinor[1]{%
+  \par\mcs@colcomp{\mcsType{minor}\color{mcsAccent}\parskip=0pt\baselineskip=\mcsD{vr/body}\relax #1\par}%
+  \mcs@headingafter}
+
+% Dòng đầu của tiêu đề giữ nhịp thân (cách baseline trước đúng vr/body) dù cỡ chữ tiêu đề
+% có nhịp riêng; nhịp riêng chỉ dùng giữa các dòng của chính tiêu đề.
+\newcommand\mcs@firstline{\vskip\dimexpr\mcsD{vr/body}-\baselineskip\relax}
+
+% Đoạn văn ngay sau tiêu đề có baseline cách baseline tiêu đề đúng vr/sec-after.
+\newcommand\mcs@headingafter{%
+  \vskip\dimexpr\mcsD{vr/sec-after}-\mcsD{vr/body}-\parskip\relax}
+
+\newsavebox\mcs@herobox
+
+% \mcsHero[outline|filled]{chữ}: mở trang mới và vẽ tiêu đề lớn ở đầu trang đó.
+% outline (02A): hộp trắng viền accent. filled (02B, Index): hộp nền accent, quầng base, chữ trắng,
+% thanh nối màu base.
+% Không chiếm chỗ trong dòng chảy: nội dung bên dưới tự đặt vị trí.
+% Hộp rộng đúng một cột nội dung; thanh kéo đến mép phải khối chữ.
+\NewDocumentCommand\mcsHero{O{outline}m}{%
+  \clearpage
+  \ifcsname mcs@herostyle@#1\endcsname\else
+    \PackageError{mcs-headings}{Kiểu tiêu đề '#1' không có}{Chọn outline hoặc filled.}%
+  \fi
+  \AddToHookNext{shipout/foreground}{\put(0,0){\csname mcs@herostyle@#1\endcsname\mcs@drawhero{#2}}}}
+% chữ, nền hộp, nét viền, màu thanh, có quầng
+\def\mcs@heroset#1#2#3#4#5{\def\mcs@herotext{#1}\def\mcs@herofill{#2}\def\mcs@heroline{#3}%
+  \def\mcs@herobar{#4}\def\mcs@herohalo{#5}}
+\def\mcs@herostyle@outline{\mcs@heroset{mcsAccent}{white}{mcsAccent}{mcsAccent}{0}}
+\def\mcs@herostyle@filled{\mcs@heroset{white}{mcsAccent}{mcsAccent}{mcsBase}{1}}
+
+\newcommand\mcs@drawhero[1]{%
+  % Hộp chữ dựng ngoài tikzpicture: trong đó TikZ vô hiệu việc chọn font.
+  \sbox\mcs@herobox{\normalfont\mcsType{hero}\color{\mcs@herotext}#1}%
+  \ifdim\wd\mcs@herobox>\dimexpr\mcsD{geo/column}-2\dimexpr\mcsD{hero/pad}\relax\relax
+    \ClassWarning{mcs}{Tiêu đề lớn dài hơn hộp (trang \thepage)}%
+  \fi
+  \edef\mcs@heroleft{\mcsM{\ifodd\value{page}geo/inner\else geo/outer\fi}}%
+  \begin{tikzpicture}[x=\mcsU,y=-\mcsU]
+    \useasboundingbox (0,0) rectangle (0,0);
+    \begin{scope}[shift={(\mcs@heroleft,0)}]
+      % Thanh vẽ trước, hộp đè lên. Đầu trái của thanh nằm khuất trong hộp.
+      \fill[\mcs@herobar,rounded corners=\mcsD{rad/herobar}]
+        (\mcsM{geo/column}-30,\mcsM{hero/bar-top})
+        rectangle (\mcsM{geo/textwidth},\mcsM{hero/bar-bottom});
+      \def\mcs@heroinset{0}%
+      \ifnum\mcs@herohalo=1
+        \fill[mcsBase,rounded corners=\mcsD{rad/hero}]
+          (0,\mcsM{hero/top}) rectangle (\mcsM{geo/column},\mcsM{hero/bottom});
+        \edef\mcs@heroinset{\mcsM{str/halo}}%
+      \fi
+      % Nét vẽ nằm trọn bên trong hộp: lùi đường tâm nửa bề dày.
+      \draw[\mcs@heroline,fill=\mcs@herofill,line width=\mcsD{str/hero},
+            rounded corners=\dimexpr\mcsD{rad/hero}-0.5\dimexpr\mcsD{str/hero}\relax\relax]
+        (\mcs@heroinset+\mcsM{str/hero}/2,\mcsM{hero/top}+\mcs@heroinset+\mcsM{str/hero}/2)
+        rectangle (\mcsM{geo/column}-\mcs@heroinset-\mcsM{str/hero}/2,
+                   \mcsM{hero/bottom}-\mcs@heroinset-\mcsM{str/hero}/2);
+      \node[anchor=base west,inner sep=0pt,outer sep=0pt]
+        at (\mcsM{hero/pad},\mcsM{hero/baseline}) {\usebox\mcs@herobox};
+    \end{scope}
+  \end{tikzpicture}}
+
+\endinput

@@ -1,0 +1,124 @@
+% test-m1-tokens.tex -- M1 acceptance suite (blueprint III-M1, stress tests 1 to 3).
+% Driven and judged by run_m1.py with the expected values in expected/m1.json.
+% The literal sizes below are TEST INPUTS taken from the specification.
+\documentclass{igcsebook}
+\newbox\probebox
+\ExplSyntaxOn
+% \fitprobe{id}{role}{string}: report the set width in bp
+\NewDocumentCommand \fitprobe { m m +m }
+  { \hbox_set:Nn \probebox { \IgmFont {#2} #3 }
+    \iow_term:e { FIT|#1|#2| \dim_to_decimal_in_bp:n { \box_wd:N \probebox } } }
+% \dotprobe{id}: report the last dotted line
+\NewDocumentCommand \dotprobe { m }
+  { \iow_term:e { DOT|#1| \IgmDotCount | \IgmDotPitch } }
+% Vietnamese sample in every role that has a face
+\NewDocumentCommand \allroles { m }
+  { \clist_map_inline:Nn \g_igm_roles_clist
+      { \str_case:nnF {##1} { {callout} { } }
+          { \iow_term:n { ROLE|##1 } \group_begin: \IgmFont {##1} \raggedright \leavevmode #1 \par \group_end: } } }
+\ExplSyntaxOff
+% a hairline marker at the picture origin lets the runner read absolute positions
+\newcommand\originmark{\pgfsetstrokecolor{magenta}\pgfsetlinewidth{0.01bp}%
+  \pgfpathmoveto{\pgfpointorigin}\pgfpathlineto{\pgfpoint{1bp}{0bp}}\pgfusepath{stroke}}
+% drawing sheets take no room in the galley: page geometry arrives only with M2
+\newsavebox\sheetbox
+\newenvironment{sheet}
+  {\begin{lrbox}{\sheetbox}\begin{tikzpicture}}
+  {\end{tikzpicture}\end{lrbox}%
+   \noindent\smash{\raisebox{-\height}{\makebox[0pt][l]{\usebox{\sheetbox}}}}\null}
+\pagestyle{empty}
+
+\begin{document}
+% ------------------------------------------------ page 1: font calibration
+\fitprobe{ch-contents}{ch}{Contents}
+\fitprobe{ch-index}{ch}{Index}
+\fitprobe{ch-number}{ch}{Number and language}
+\fitprobe{ttitle}{toc-ttitle}{Algebra and graphs}
+\fitprobe{sec}{sec}{Vocabulary for sets of numbers}
+\fitprobe{idxletter}{idx-letter}{Numbers}
+\fitprobe{idxentry}{idx-entry}{acceleration\ \ \ 178, 185--6}
+\fitprobe{tlabel}{toc-tlabel}{TOPIC 1}
+\fitprobe{clabel}{toc-clabel}{Chapter 10}
+\fitprobe{op-topic}{op-title}{TOPIC 1}
+\fitprobe{op-coord}{op-title}{Coordinate geometry}
+\fitprobe{op-contents}{op-head}{Contents}
+\fitprobe{satitle}{sa-title}{Student assessment 1}
+\fitprobe{runhead}{runhead}{CONTENTS}
+\fitprobe{rhv}{rh-v}{NUMBER AND LANGUAGE}
+\fitprobe{wetitle}{we-title}{Worked examples}
+\fitprobe{exlabel}{ex-label}{Exercise 1.1}
+\fitprobe{ctitle-a}{toc-ctitle}{Integers, fractions, decimals and percentages}
+\fitprobe{ctitle-b}{toc-ctitle}{Mathematical investigations and ICT}
+\fitprobe{body-a}{body}{some of the more common types of numbers.}
+\fitprobe{body-b}{body}{called the counting numbers or whole numbers.}
+\fitprobe{sylbody}{syl-body}{Calculate a given percentage of a quantity.}
+\fitprobe{hisbody}{his-body}{simultaneous equations.}
+% tabular figures (MIC-05) and measured word spaces (MIC-07)
+\fitprobe{dig-din-0}{toc-ttitle}{0000000000}
+\fitprobe{dig-din-1}{toc-ttitle}{1111111111}
+\fitprobe{dig-off-0}{toc-ctitle}{0000000000}
+\fitprobe{dig-off-1}{toc-ctitle}{1111111111}
+\fitprobe{space-off-with}{toc-ctitle}{n n}
+\fitprobe{space-off-without}{toc-ctitle}{nn}
+\fitprobe{space-body-with}{body}{n n}
+\fitprobe{space-body-without}{body}{nn}
+Calibration page.
+\newpage
+% ------------------------------------------------ page 2: dotted lines (STR-*)
+\begin{sheet}
+  \originmark
+  \IgmDotLine{\IgmDim{str/head-x0}}{10bp}{\IgmDim{str/head-x1}}{10bp}{\IgmDim{str/head-w}}{igmNeutral}\dotprobe{str01}
+  \IgmDotLine{0bp}{30bp}{316.43bp}{30bp}{\IgmDim{str/panel-w}}{igmInk}\dotprobe{str02}
+  \IgmDotLine{0bp}{50bp}{411bp}{50bp}{\IgmDim{str/sylrule-w}}{igmSylAccent}\dotprobe{str03}
+  \IgmDotLine{20bp}{70bp}{20bp}{637bp}{\IgmDim{str/margin-w}}{igmMarginCore}\dotprobe{str05}
+  \IgmDotLine{40bp}{\IgmDim{siderule/top}}{40bp}{\IgmDim{siderule/bottom}}{\IgmDim{str/idx-w}}{igmNeutral}\dotprobe{str12}
+  \IgmDotLine{60bp}{100bp}{60bp}{114.44bp}{\IgmDim{str/table-w}}{igmTblDot}\dotprobe{cell}
+\end{sheet}
+\newpage
+% ------------------------------------------------ page 3: chamfered shapes
+\begin{sheet}
+  \originmark
+  % Topic 1 panel: 342.19 x 372.36 with the 8 mm cut
+  \IgmShape{x0=0bp, y0=10bp, x1=342.19bp, y1=382.36bp,
+    cx=\IgmDim{shp/chamfer-large}, cy=\IgmDim{shp/chamfer-large}, fill=igmTopic}
+  % box fragments: bottom open (no cut), then top open (cut kept)
+  \IgmShape{x0=0bp, y0=400bp, x1=200bp, y1=450bp, open=bottom, fill=igmSylPaper,
+    draw=igmSylAccent, line=\IgmDim{str/sylframe-w}}
+  \IgmShape{x0=0bp, y0=470bp, x1=200bp, y1=520bp, open=top, fill=igmSylPaper,
+    cx=\IgmDim{shp/chamfer-box}, cy=\IgmDim{shp/chamfer-box}, draw=igmSylAccent, line=\IgmDim{str/sylframe-w}}
+\end{sheet}
+\newpage
+% ------------------------------------------------ page 4: shadows alone on white
+\begin{sheet}
+  \originmark
+  \IgmShadow{panel}{x0=40bp, y0=40bp, x1=240bp, y1=140bp,
+    cx=\IgmDim{shp/chamfer-large}, cy=\IgmDim{shp/chamfer-large}}
+  \IgmShadow{card}{x0=40bp, y0=200bp, x1=240bp, y1=300bp}
+  \IgmShadow{chap}{x0=40bp, y0=360bp, x1=240bp, y1=460bp}
+  \IgmShadow{idx-verso}{x0=40bp, y0=520bp, x1=140bp, y1=570bp}
+  \IgmShadow{idx-recto}{x0=200bp, y0=520bp, x1=300bp, y1=570bp}
+  \pgfpathmoveto{\pgfpoint{320bp}{-580bp}}\pgfusepath{discard}
+\end{sheet}
+\newpage
+% ------------------------------------------------ page 5: gradient GRD-01
+\begin{sheet}
+  \originmark
+  \IgmGradientFill{20bp}{327bp}{10bp}{31bp}{\IgmShapePath{x0=20bp, y0=10bp, x1=327bp, y1=31bp}}
+  % frame ring wider than the colour range: flat ends must continue the end colours
+  \IgmGradientFill{20bp}{327bp}{50bp}{150bp}{%
+    \IgmShapePath{x0=10bp, y0=50bp, x1=337bp, y1=150bp, cx=12bp, cy=12bp}%
+    \IgmShapePath{x0=25bp, y0=65bp, x1=322bp, y1=135bp, cx=6bp, cy=6bp}}
+\end{sheet}
+\newpage
+% ------------------------------------------------ page 6: Vietnamese, maths, ligatures
+\allroles{Phương trình bậc hai: ỗ ẵ ự Ở}
+\par\medskip
+{\IgmFont{body}\raggedright Nghiệm kép: $x^2 - 4x + 4 = 0$, $\sqrt{2} + \frac{1}{2} \neq \pi$;
+  $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$.\par}
+{\IgmFont{toc-ctitle}finance\par}
+{\IgmFont{his-body}finance\par}
+{\IgmFont{his-body}\textbf{finance}\par}
+{\IgmFont{his-body}\textit{finance}\par}
+{\IgmFont{his-head}finance\par}
+{\IgmFont{syl-body}finance\par}
+\end{document}

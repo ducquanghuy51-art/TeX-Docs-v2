@@ -1,0 +1,26 @@
+\ifdefined\olopts\else\def\olopts{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[\olopts]{vnolympiad}
+\input{assert.tex}
+\begin{document}
+\olympfrontmatter
+\olymptableofcontents
+\listoftheorems
+\begin{olympnotation}
+\notationgroup{Số học}
+\notation{\gcd(a,b)}{ước chung lớn nhất}
+\notation{v_p(n)}{số mũ của $p$ trong $n$}
+\notationgroup{Hình học}
+\notation{(ABC)}{đường tròn ngoại tiếp tam giác $ABC$}
+\end{olympnotation}
+\olympmainmatter
+\olympsection{Nội dung}
+\begin{dinhly}[Euclid] Có vô hạn số nguyên tố~\cite{ha}. \end{dinhly}
+\begin{bode} Một bổ đề~\cite{ha,nt}. \end{bode}
+\olympexercises
+\begin{olympex}[level=1] Bài tập đơn giản. \end{olympex}
+\begin{olympbib}
+\olympbibitem{ha}{G. H. Hardy}{An Introduction to the Theory of Numbers}{Oxford University Press, 1938}
+\olympbibitem{nt}{Nguyễn Văn Thành}{Chuyên đề số học}{NXB Giáo dục, 2020}
+\end{olympbib}
+\end{document}

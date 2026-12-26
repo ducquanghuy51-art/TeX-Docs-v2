@@ -1,0 +1,77 @@
+[
+  {
+    "case": "book-section",
+    "pages": 8,
+    "identical": true
+  },
+  {
+    "case": "book-chapter",
+    "pages": 8,
+    "identical": true
+  },
+  {
+    "case": "book-keyonly",
+    "pages": 8,
+    "identical": true
+  },
+  {
+    "case": "book-continuous",
+    "pages": 8,
+    "identical": true
+  },
+  {
+    "case": "adaptive-solutions",
+    "pages": 3,
+    "identical": true
+  },
+  {
+    "case": "book-teacher",
+    "pages": 8,
+    "identical": true
+  },
+  {
+    "case": "alignment-duplex",
+    "pages": 6,
+    "identical": true
+  },
+  {
+    "case": "alignment-simplex",
+    "pages": 6,
+    "identical": true
+  },
+  {
+    "case": "harden-long",
+    "pages": 7,
+    "identical": true
+  },
+  {
+    "case": "harden-even-start",
+    "pages": 8,
+    "identical": true
+  },
+  {
+    "case": "harden-teacher",
+    "pages": 12,
+    "identical": true
+  },
+  {
+    "case": "harden-trial",
+    "pages": 3,
+    "identical": true
+  },
+  {
+    "case": "harden-trial-off",
+    "pages": 3,
+    "identical": true
+  },
+  {
+    "case": "font-calibration-test",
+    "pages": 1,
+    "identical": true
+  },
+  {
+    "case": "demo_stewartvn",
+    "pages": 34,
+    "identical": true
+  }
+]

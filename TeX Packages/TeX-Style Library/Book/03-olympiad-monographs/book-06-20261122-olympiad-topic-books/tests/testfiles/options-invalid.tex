@@ -1,0 +1,8 @@
+%! expect-warning: Unknown (theme|mode)
+\def\olopts{theme=foo,mode=bar,zzz}
+\documentclass[11pt,a4paper]{article}
+\usepackage[\olopts]{vnolympiad}
+\begin{document}
+\olympsection{Giá trị sai}
+\begin{dinhly} Giá trị sai phải rơi về mặc định egmo/full. \end{dinhly}
+\end{document}

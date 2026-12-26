@@ -1,0 +1,17 @@
+ Lần lượt thay $x=1,\,0,\,-2$ ta được các giá trị đặc biệt:
+\[
+\begin{cases}
+x=1: & -3P(1)=0,\\
+x=0: & -P(1)-2P(0)=0,\\
+x=-2: & -3P(-1)=0.
+\end{cases}
+\]
+Suy ra $P(1)=P(0)=P(-1)=0$, tức là $P(x)=x(x-1)(x+1)Q(x)$ với $Q$ là một đa thức.\score{3.0}
+Thay vào phương trình và rút gọn:
+\begin{align*}
+(x-1)(x+1)x(x+2)\,Q(x+1)-(x+2)x(x-1)(x+1)\,Q(x)&=0\\
+x(x-1)(x+1)(x+2)\bigl[Q(x+1)-Q(x)\bigr]&=0 .\score{2.0}
+\end{align*}
+Vì đa thức khác $0$ chỉ có hữu hạn nghiệm nên $Q(x+1)=Q(x)$ với mọi $x$; do đó $Q(x)-Q(0)$ có vô số
+nghiệm $0,1,2,\dots$, nên $Q$ là hằng số. Vậy $P(x)=c\,(x^{3}-x)$ với $c\in\R$, và dễ kiểm tra
+lại thoả mãn.\score{2.0}

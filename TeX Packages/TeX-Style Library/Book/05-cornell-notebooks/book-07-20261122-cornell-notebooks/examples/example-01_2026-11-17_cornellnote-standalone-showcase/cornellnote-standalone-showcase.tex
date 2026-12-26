@@ -1,0 +1,196 @@
+\documentclass{article}
+\usepackage[
+  paper=a4,
+  mode=student,
+  grid=dot,
+  total-chapters=4,
+  active-chapter=1,
+  index-formulas=true
+]{cornellnote}
+
+% Khối hiển thị mã nguồn LaTeX nguyên văn hỗ trợ UTF-8 tiếng Việt
+\newtcolorbox{CodeBox}[1][Mã nguồn LaTeX]{
+  enhanced, breakable, sharp corners,
+  colback=cnFaint, colframe=cnGrid, boxrule=0.5pt,
+  borderline west={2pt}{0pt}{cnMuted},
+  left=6pt, right=6pt, top=3pt, bottom=3pt,
+  before skip=4pt, after skip=4pt,
+  title={\sffamily\bfseries\scriptsize\color{cnPrimary}#1},
+  colbacktitle=cnGrid!35, titlerule=0pt
+}
+
+\begin{document}
+
+%% ======================================================================
+%% TRANG 1: BÌA TRƯỚC (SWISS STYLE)
+%% ======================================================================
+\CornellCover{
+  style=swiss,
+  subject={TOÁN GIẢI TÍCH 12},
+  title={Sổ tay Ghi chép Cornell},
+  subtitle={Đạo hàm, Cực trị \& Khảo sát Hàm số (Standalone)},
+  author={Hệ thống CornellNote v3.0},
+  edition={Ấn bản 2026},
+  badge={STANDALONE}
+}
+
+%% ======================================================================
+%% TRANG 2: MỤC LỤC TỰ ĐỘNG 2 LƯỢT
+%% ======================================================================
+\CornellIndexPage[auto=true]{Mục lục Tự động}{Tổng hợp bài học \& thẻ công thức qua 2 lượt biên dịch}
+
+%% ======================================================================
+%% TRANG 3: PHÂN CHƯƠNG & TAB LỀ PHẢI
+%% ======================================================================
+\CornellChapterDivider{
+  number=1,
+  short-title={Hàm số},
+  title={Ứng dụng Đạo hàm},
+  subtitle={Tính đơn điệu, cực trị và đồ thị hàm số},
+  watermark-math={f'(x) = 0},
+  topics={Tính đơn điệu, Cực trị hàm số, Tiệm cận đồ thị},
+  goals={Lập bảng biến thiên chuẩn xác, Tránh bẫy dấu đạo hàm}
+}
+
+%% ======================================================================
+%% TRANG 4: BÀI HỌC 1 — CỘT CUE CHỐNG CHỒNG LẤN & HỘP CÔNG THỨC
+%% ======================================================================
+\CornellHeader[code=C01.B01]{Chương 1: Hàm số}{Tính đơn điệu \& Cực trị}
+
+\begin{CodeBox}[Mã nguồn: Cột Cue 2 lượt \& Thẻ công thức]
+\begin{Verbatim}[fontsize=\scriptsize]
+\CornellCueTag{Đơn điệu}
+\CornellCueQuestion{Điều kiện đủ để $f$ đồng biến trên $K$?}
+\CornellCueFlashcard[tag=cuctri]{ĐK cần cực trị tại $x_0$?}{$f'(x_0) = 0$}
+\begin{CornellFormulaCard}[CT-01]{Quy tắc xét tính đơn điệu}
+  \CornellFormulaSplit{$f'(x) > 0\;\forall x\in K$}{$f$ đồng biến trên $K$.}
+\end{CornellFormulaCard}
+\end{Verbatim}
+\end{CodeBox}
+
+\CornellCueTag{Đơn điệu}
+\CornellCueQuestion{Điều kiện đủ để $f$ đồng biến trên $K$?}
+\CornellCueFlashcard[tag=cuctri]{ĐK cần cực trị tại $x_0$?}{$f'(x_0) = 0$}
+
+\begin{CornellFormulaCard}[CT-01]{Quy tắc xét tính đơn điệu}
+  \CornellFormulaSplit
+    {$f'(x) > 0\quad \forall x \in K$}
+    {Hàm số $f$ đồng biến trên khoảng $K$ (với $f'(x)=0$ tại hữu hạn điểm).}
+\end{CornellFormulaCard}
+
+\begin{CodeBox}[Mã nguồn: Hộp Cảnh báo, Mẹo nhanh, So sánh \& Điền khuyết]
+\begin{Verbatim}[fontsize=\scriptsize]
+\begin{CornellWatchOutBox}[Bẫy cực trị]
+  Điểm $x_0$ mà $f'(x_0)=0$ nhưng $f'$ không đổi dấu thì \textbf{không} là cực trị.
+\end{CornellWatchOutBox}
+\begin{CornellQuickTipBox}[Mẹo nhẩm nhanh]
+  Hàm bậc 3 có 2 cực trị khi $b^2 - 3ac > 0$.
+\end{CornellQuickTipBox}
+\begin{CornellFormulaCompare}[stack-on-narrow]{Cực trị}{Cực đại}{Cực tiểu}
+  $f'$ đổi dấu $+ \to -$
+\tcblower
+  $f'$ đổi dấu $- \to +$
+\end{CornellFormulaCompare}
+\CornellFillBlank[3.5cm]{$f'(x_0) = 0$}
+\end{Verbatim}
+\end{CodeBox}
+
+\begin{CornellWatchOutBox}[Bẫy cực trị]
+  Điểm $x_0$ thỏa $f'(x_0)=0$ nhưng $f'(x)$ không đổi dấu qua $x_0$ thì \textbf{không} phải điểm cực trị.
+\end{CornellWatchOutBox}
+
+\begin{CornellQuickTipBox}[Mẹo nhẩm nhanh]
+  Hàm $y = ax^3 + bx^2 + cx + d$ có 2 điểm cực trị khi và chỉ khi $b^2 - 3ac > 0$.
+\end{CornellQuickTipBox}
+
+\begin{CornellFormulaCompare}[stack-on-narrow]{So sánh điểm cực trị}{Cực đại}{Cực tiểu}
+  $f'(x)$ đổi dấu từ $+$ sang $-$ qua $x_0$.
+\tcblower
+  $f'(x)$ đổi dấu từ $-$ sang $+$ qua $x_0$.
+\end{CornellFormulaCompare}
+
+\noindent Điểm dừng khả vi thỏa mãn: \CornellFillBlank[3.5cm]{$f'(x_0) = 0$}.
+
+%% ======================================================================
+%% TRANG 5: BÀI HỌC 2 — KHUNG ĐỒ THỊ ĐỘC LẬP & VIẾT TAY
+%% ======================================================================
+\CornellHeader[code=C01.B02]{Chương 1: Hàm số}{Phác thảo Đồ thị \& Ghi chép}
+
+\CornellCueTag{Đồ thị}
+\CornellCueQuestion{Tọa độ các điểm uốn và cực trị?}
+
+\begin{CodeBox}[Mã nguồn: GraphSketchPad độc lập \& HandwritingSpace]
+\begin{Verbatim}[fontsize=\scriptsize]
+\CornellGraphSketchPad[width=6.5cm, height=4.2cm, axis=true, label={Lưới Oxy}]
+\CornellHandwritingSpace[3.0cm][squared]
+\end{Verbatim}
+\end{CodeBox}
+
+\begin{center}
+  \CornellGraphSketchPad[width=6.5cm, height=4.2cm, axis=true, label={Lưới $Oxy$ độc lập}]
+\end{center}
+
+\CornellHandwritingSpace[3.0cm][squared]
+
+%% ======================================================================
+%% TRANG 6: CHEAT-SHEET 2 CỘT
+%% ======================================================================
+\begin{CornellCheatSheet}[cols=2, title={Tổng ôn Đạo hàm \& Đồ thị}, card=01, scan={3 phút}]
+  \begin{CornellCSBlock}{01}{Công thức Đạo hàm \CornellCSPriority{3}}
+    \CornellCSBadge{core}\enspace\CornellCSBadge{fast}\par\vspace{2pt}
+    \CornellCSItem{Hàm lũy thừa}{(x^\alpha)' = \alpha x^{\alpha-1}}
+    \CornellCSItem{Hàm phân thức}{\left(\dfrac{ax+b}{cx+d}\right)' = \dfrac{ad-bc}{(cx+d)^2}}
+    \CornellCSTable{l c c}{
+      Hàm số & $y=e^x$ & $y=\ln x$ \\
+      Đạo hàm & $e^x$ & $1/x$
+    }
+    \CornellCSAlert{Kiểm tra điều kiện $x > 0$ trước khi lấy đạo hàm $\ln x$.}
+  \end{CornellCSBlock}
+
+  \begin{CornellCSBlock}[cnPrimary]{02}{Nhận diện Đồ thị \& CASIO}
+    \CornellCSKeySeq{MENU, 9, 2, 3}\par\vspace{3pt}
+    \CornellCSDecisionTree{Xét $y' = 0$}{$\Delta > 0$}{Có 2 cực trị}{$\Delta \le 0$}{Đơn điệu}
+    \noindent\CornellCSCubicCurve{+}{+}\enspace\CornellCSRationalCurve{+}
+  \end{CornellCSBlock}
+\end{CornellCheatSheet}
+
+%% ======================================================================
+%% TRANG 7: KIỂM TRA NHANH 10 PHÚT & LỜI GIẢI VERBATIM
+%% ======================================================================
+\begin{CornellQuickCheck}[title={Kiểm tra nhanh 10 phút}, time={10 PHÚT}, target-score={9.0}]
+  \CornellQCChoice{Hàm $y = x^3 - 3x$ đạt cực đại tại:}{$x=-1$}{$x=1$}{$x=0$}{$x=2$}[A]
+  \begin{CornellQCExplanation*}
+    Ta có $y' = 3x^2 - 3 = 0 \Leftrightarrow x = \pm 1$.
+    Kiểm tra dấu: \verb|y' > 0| trên $(-\infty; -1)$ nên $x=-1$ là cực đại.
+  \end{CornellQCExplanation*}
+
+  \CornellQCTrueFalse{Xét $f(x) = \dfrac{x+1}{x-1}$:}{Đồng biến trên $\mathbb{R}$}{Tiệm cận đứng $x=1$}{Tiệm cận ngang $y=1$}{Có 1 cực trị}[S-Đ-Đ-S]
+  \begin{CornellQCExplanation}
+    $f'(x) = \dfrac{-2}{(x-1)^2} < 0$ với mọi $x \neq 1$.
+  \end{CornellQCExplanation}
+
+  \CornellQCShortAnswer{Giá trị cực đại của $y = x^3 - 3x + 1$ là bao nhiêu?}[3][1.2cm]
+  \begin{CornellQCExplanation}
+    Tại $x = -1$, $y(-1) = -1 + 3 + 1 = 3$.
+  \end{CornellQCExplanation}
+\end{CornellQuickCheck}
+
+%% ======================================================================
+%% PHỤ LỤC ĐÁP ÁN, CHỈ MỤC TỪ KHÓA, THẺ NHỚ & BÌA SAU
+%% ======================================================================
+\CornellPrintAnswerKey[cols=2]
+
+\CornellHeader[index=false]{Chỉ mục Từ khóa}{Tra cứu thuật ngữ phản xạ}
+\CornellPrintTagIndex
+
+\CornellPrintFlashcards[layout=foldable]
+
+\CornellBackCover{
+  brand={CORNELLNOTE v3.0},
+  tagline={Sổ tay Ghi chép Khoa học Chuẩn Cornell (Standalone Showcase)},
+  price={129.000đ},
+  isbn={978-604-00-0001-X},
+  website={https://olympiad.vn/cornellnote}
+}
+
+\end{document}

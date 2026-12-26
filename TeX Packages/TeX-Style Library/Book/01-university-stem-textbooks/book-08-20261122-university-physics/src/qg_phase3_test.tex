@@ -1,0 +1,28 @@
+% QG-3.x verification: every Phase 3 figure framed by \fbox so its exact width can be measured.
+% Build twice: pdflatex -interaction=nonstopmode qg_phase3_test.tex
+\documentclass[10pt]{article}
+\usepackage[allowpdftex]{pearson_physics_vectors}
+\pagestyle{empty}
+\setlength{\fboxsep}{0pt}
+\setlength{\fboxrule}{0pt}
+\begin{document}
+\noindent Step 3.1 — theory figures\par
+\noindent\fbox{\input{figures/fig_1_2.tikz}}\par\medskip
+\noindent\fbox{\input{figures/fig_1_8.tikz}}\par\medskip
+\noindent\fbox{\input{figures/fig_1_12.tikz}}\par\medskip
+\noindent\fbox{\input{figures/fig_1_13.tikz}}\par\medskip
+\noindent\fbox{\input{figures/fig_1_14.tikz}}\par\medskip
+\noindent Step 3.2 — summary diagrams\par
+\noindent\fbox{\input{figures/fig_sum_1_parallelogram.tikz}}\par\medskip
+\noindent\fbox{\input{figures/fig_sum_2_components.tikz}}\par\medskip
+\noindent\fbox{\input{figures/fig_sum_3_unit_vectors.tikz}}\par\medskip
+\noindent\fbox{\input{figures/fig_sum_4_dot_product.tikz}}\par\medskip
+\noindent\fbox{\input{figures/fig_sum_5_cross_product.tikz}}\par\medskip
+\noindent Exercise figures (54 mm column)\par
+\noindent\fbox{\input{figures/fig_1_33.tikz}}\par\medskip
+\noindent\fbox{\input{figures/fig_1_34.tikz}}\par\medskip
+\noindent\fbox{\input{figures/fig_1_35.tikz}}\par\medskip
+\noindent\fbox{\input{figures/fig_1_36.tikz}}\par\medskip
+\noindent\fbox{\input{figures/fig_1_37.tikz}}\par\medskip
+\noindent\fbox{\input{figures/fig_1_38.tikz}}\par
+\end{document}

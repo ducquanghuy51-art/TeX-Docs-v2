@@ -1,0 +1,141 @@
+%% igm-text.sty -- body paragraphs, the two columns, bullets, lead-in lines, key terms and
+%% the typographic details of the sample (RHY-05, GEO-06, CMP-20/26/29, MIC, GR-13).
+%% No measurements here: see igm-tokens.sty.
+\ProvidesExplPackage{igm-text}{2026-11-28}{0.4-m3a}{Body text}
+\RequirePackage{igm-tokens}
+\RequirePackage{igm-fonts}
+\RequirePackage{enumitem}
+
+%% ================================================================ the baseline grid
+%% Lines keep the 12 bp grid even when mathematics makes them overlap a little (up to
+%% text/overlap-max). A bigger object (picture, nested fraction, box) is opened up by TeX
+%% itself with \lineskip, so that nothing is overprinted and page breaking stays correct.
+\newattribute \igmleadattr        %% extra space a line asks for above itself, in sp
+\newattribute \igmleadforceattr   %% manual value for the line, in sp
+\lua_now:n { dofile ( assert ( kpse.find_file ( 'igm-lines.lua' , 'tex' ) , 'igm-lines.lua~not~found' ) ) }
+\tl_const:Nx \c__igm_leadattr_tl { \lua_now:e { tex.sprint ( luatexbase.attributes.igmleadattr ) } }
+\tl_const:Nx \c__igm_forceattr_tl { \lua_now:e { tex.sprint ( luatexbase.attributes.igmleadforceattr ) } }
+
+%% a box that asks for #2 (a dimension) of extra space above the line it ends up in
+\cs_new_protected:Npn \__igm_lead_box:nn #1#2
+  { \tex_hbox:D attr ~ \c__igm_leadattr_tl \c_space_tl = \int_eval:n { \dim_to_decimal_in_sp:n {#1} }
+      \c_space_tl {#2} }
+%% \IgmLineLead{length}: give THIS line exactly that much extra space above (0 allowed).
+\NewDocumentCommand \IgmLineLead { m }
+  { \mode_leave_vertical:
+    \tex_hbox:D attr ~ \c__igm_forceattr_tl \c_space_tl = \int_eval:n { \dim_to_decimal_in_sp:n {#1} }
+      \c_space_tl { } }
+
+\lua_now:n { igm_lines.setup ( ) }
+
+%% ================================================================ paragraph settings
+%% Display skips: the tokens are baseline distances; TeX wants the space on top of one line.
+\skip_new:N \c__igm_display_above_skip
+\skip_new:N \c__igm_display_below_skip
+\skip_gset:Nn \c__igm_display_above_skip { \IgmDim { body/display-above } - \IgmDim { body/lead } }
+\skip_gset:Nn \c__igm_display_below_skip { \IgmDim { body/display-below } - \IgmDim { body/lead } }
+\tl_const:Nx \c__igm_body_size_tl { \dim_use:c { c__igm_role_body_size_dim } }
+\tl_const:Nx \c__igm_body_lead_tl { \dim_use:c { c__igm_role_body_lead_dim } }
+
+\cs_new_protected:Npn \__igm_display_skips:
+  {
+    \skip_set_eq:NN \abovedisplayskip \c__igm_display_above_skip
+    \skip_set_eq:NN \abovedisplayshortskip \c__igm_display_above_skip
+    \skip_set_eq:NN \belowdisplayskip \c__igm_display_below_skip
+    \skip_set_eq:NN \belowdisplayshortskip \c__igm_display_below_skip
+  }
+
+\ExplSyntaxOff
+\renewcommand\normalsize{%
+  \csname igm@setnormalsize\endcsname}
+\ExplSyntaxOn
+\cs_new_protected:cpn { igm@setnormalsize }
+  { \use:c { @setfontsize } \normalsize { \c__igm_body_size_tl } { \c__igm_body_lead_tl }
+    \__igm_display_skips: }
+
+%% A new paragraph straight after a display keeps the display's own spacing (18, not 24).
+\bool_new:N \g__igm_after_display_bool
+%% A display is also moved into the current column, so that it centres there.
+\cs_new_protected:Npn \__igm_display_start:
+  {
+    \bool_gset_true:N \g__igm_after_display_bool
+    \dim_add:Nn \displayindent { \leftskip }
+    \dim_sub:Nn \displaywidth { \leftskip }
+  }
+\tex_everydisplay:D \exp_after:wN
+  { \tex_the:D \tex_everydisplay:D \__igm_display_start: }
+\AddToHook { para/before }
+  {
+    \bool_if:NT \g__igm_after_display_bool
+      {
+        \bool_gset_false:N \g__igm_after_display_bool
+        \skip_if_eq:nnT { \tex_lastskip:D } { \c__igm_display_below_skip }
+          { \skip_vertical:n { - \parskip } }
+      }
+  }
+
+%% GR-13: ragged right with a rigid word space (set by \IgmFont) and no hyphenation.
+%% \raggedright itself would also reset \leftskip, which holds the body column.
+\cs_new_protected:Npn \__igm_body_settings:
+  {
+    \normalsize
+    \IgmFont { body }
+    \dim_set_eq:NN \parindent \c_zero_dim
+    \skip_set:Nn \parskip { \IgmDim { body/parskip } }
+    \skip_set:Nn \rightskip { \c_zero_dim plus 1fil }
+    \int_set:Nn \hyphenpenalty { \IgmNum { text/hyphen-penalty } }
+    \int_set:Nn \exhyphenpenalty { \IgmNum { text/hyphen-penalty } }
+    \dim_set:Nn \lineskiplimit { \c_zero_dim - \IgmDim { text/overlap-max } }
+    \skip_set:Nn \lineskip { \IgmDim { text/tall-gap } }
+  }
+\AtBeginDocument { \__igm_body_settings: }
+
+%% ================================================================ columns (GEO-06)
+%% Body column: L+108 to L+420 on both page parities; the margin column L to L+96 stays free.
+%% It is a \leftskip, so lists indent further inside it, while boxes, minipages, footnotes
+%% and floats start again from their own left edge. \linewidth is NOT narrowed.
+\NewDocumentCommand \IgmBodyColumn { }
+  { \par \skip_set:Nn \leftskip { \IgmDim { col/body-x } } }
+\NewDocumentCommand \IgmFullWidth { } { \par \skip_zero:N \leftskip }
+\NewDocumentEnvironment { fullwidth } { } { \par \skip_zero:N \leftskip } { \par }
+
+%% LaTeX's \@trivlist (lists, center, quote, verbatim ...) resets \leftskip, which would
+%% throw every list out of the body column, and resets the right edge to justified text.
+%% Keep the column, and keep the text ragged right.
+\ExplSyntaxOff
+\let\igm@trivlist\@trivlist
+\def\@trivlist{%
+  \edef\igm@keepcolumn{\leftskip\the\leftskip\relax\rightskip\the\rightskip\relax}%
+  \igm@trivlist
+  \igm@keepcolumn}
+\ExplSyntaxOn
+
+%% ================================================================ CMP-26 bullets
+%% 12 + parskip = 18 before the first item and after the last one; 12 between items.
+\NewDocumentCommand \IgmBulletMark { }
+  { \group_begin: \IgmFont { bullet } \color { \IgmRoleColour { bullet } } \textbullet \group_end: }
+\tl_const:Nx \c__igm_list_indent_tl { \dim_use:c { c__igm_dim_list/indent _dim } }
+\tl_const:Nx \c__igm_zero_tl { \dim_use:N \c_zero_dim }
+\cs_new_protected:Npn \__igm_bullet_setup:nn #1#2
+  { \setlist [ itemize , 1 ]
+      { label = \IgmBulletMark , align = left , labelindent = #2 , labelsep = #2 ,
+        labelwidth = #1 , leftmargin = #1 , topsep = #2 , partopsep = #2 , parsep = #2 , itemsep = #2 } }
+\cs_generate_variant:Nn \__igm_bullet_setup:nn { VV }
+\__igm_bullet_setup:VV \c__igm_list_indent_tl \c__igm_zero_tl
+
+%% ================================================================ CMP-29, CMP-20
+%% \IgmLeadIn{In summary:} -- a paragraph of its own: 18 above and 18 below.
+\NewDocumentCommand \IgmLeadIn { m }
+  { \par \group_begin: \IgmFont { summary } #1 \par \group_end: }
+%% \keyterm{...}: bold only. Index entries are made separately with \index (CF-31).
+\NewDocumentCommand \keyterm { m } { \textbf {#1} }
+
+%% ================================================================ MIC details
+%% MIC-11, MIC-14: the thin space of numbers with units, times and digit groups.
+\NewDocumentCommand \IgmThinSpace { }
+  { \mode_if_math:TF { \text { \nobreak \skip_horizontal:n { \IgmDim { text/thin-space } } } }
+                     { \nobreak \skip_horizontal:n { \IgmDim { text/thin-space } } } }
+%% \degreesC after a number: 20\degreesC
+\NewDocumentCommand \degreesC { } { \IgmThinSpace \textdegree C }
+%% MIC-12: a true minus sign, also in running text (-$200 style amounts).
+\NewDocumentCommand \IgmMinus { } { \ensuremath { - } }

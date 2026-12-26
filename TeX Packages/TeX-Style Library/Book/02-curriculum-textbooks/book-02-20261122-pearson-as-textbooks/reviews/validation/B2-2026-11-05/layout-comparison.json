@@ -1,0 +1,10 @@
+{
+  "components": {
+    "pages": 9,
+    "same_text_and_word_positions_as_A4": true
+  },
+  "pagination": {
+    "pages": 20,
+    "same_text_and_word_positions_as_A4": true
+  }
+}

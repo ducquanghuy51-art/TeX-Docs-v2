@@ -1,0 +1,104 @@
+{
+  "components": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "components.aux": "f2be9ef77f2b9ec3badba536598d6dfcaf5fd68d2a02e48f1047428062d49900"
+        },
+        "rerun_requested": false,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "components.aux": "f2be9ef77f2b9ec3badba536598d6dfcaf5fd68d2a02e48f1047428062d49900"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands",
+      "Underfull \\hbox (badness 1024) in paragraph at lines 45--45"
+    ]
+  },
+  "pagination": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "pagination.aux": "d899d8cf27899049d2c5d5c8c70719c30afd53083fc0498efb117a870c839854"
+        },
+        "rerun_requested": false,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "pagination.aux": "d899d8cf27899049d2c5d5c8c70719c30afd53083fc0498efb117a870c839854"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands",
+      "Underfull \\hbox (badness 1024) in paragraph at lines 134--134"
+    ]
+  },
+  "typography": {
+    "stable": true,
+    "passes": [
+      {
+        "pass": 1,
+        "exit_code": 0,
+        "reference_hashes": {
+          "typography.aux": "e64df665388991bf2adc90e23108430debbdeb2ead5a0b7cf10836c5eb9c066e"
+        },
+        "rerun_requested": false,
+        "stable": false
+      },
+      {
+        "pass": 2,
+        "exit_code": 0,
+        "reference_hashes": {
+          "typography.aux": "e64df665388991bf2adc90e23108430debbdeb2ead5a0b7cf10836c5eb9c066e"
+        },
+        "rerun_requested": false,
+        "stable": true
+      }
+    ],
+    "diagnostics": [
+      "Package unicode-math Warning: Using \\overbracket and \\underbracket from",
+      "Package unicode-math Warning: I'm going to overwrite the following commands"
+    ]
+  },
+  "input_sha256": {
+    "pearson-cp1.sty": "c0239be8cc7046941bbc679a314a046ebbabfa38e8d580d9fc9812c106169b6f",
+    "pearson-cp1.cls": "595522644515030cdcdb82cded0c346e310a7780281072bfdfea9457f9781bea",
+    "sample.tex": "32b7eef5e0bae80870d62804a6b073707537e7212f2e1f818a227ab94f5c3cdb",
+    "sample.pdf": "d7addd5e19658e552441007055aa1b4b30c614c074e34b9202b89ead17ed28c9",
+    "modules/cp-badges.sty": "ea78b07f85e6d9be1a5bc5bc42102453b58e381573eae58a842a3c8f1e94e343",
+    "modules/cp-boxes.sty": "ec95efd7e9136b59d1cfd321c7e054501a97e177c3d5292b49ae782d3a91213c",
+    "modules/cp-chapter.sty": "ea1e837680ad0dd1c0fcfa3107e301e65e7f574367537aa38926147ae0fb9ff8",
+    "modules/cp-core.sty": "2663b4c41e32ca67193bffeaa6d0b217300c5c1a62b363f6a17a1db9761c50dd",
+    "modules/cp-example.sty": "a48816e8edb558a80e113929d398ead6cddce8d99c42738f91f415133b37235b",
+    "modules/cp-exercise.sty": "c1b0b00e4df2910c2fe4d2ee7a4d86896f8a83d7e3896dbe6bb9f016640edcd9",
+    "modules/cp-pagestyle.sty": "bbf59da9f170f47a60ec7d0ff3b3407b7288a2b6609a76749496f27281ae51c5",
+    "modules/cp-review.sty": "3950e71454f7ff740cda490a55f84f3474982624f24c4952badc86833cb0e878",
+    "tests/visual/components.tex": "d83f540e38b8bf03571ed1a24ab48a7df9a25e0896f40d2493be17170d355bc0",
+    "tests/visual/fixtures/sample-body.tex": "450747b37a61f0a96cd7cfe6d541e3cb04ce1adf39b2fa10903118c7444aaa99",
+    "tests/visual/fixtures/shared-content.tex": "e502844005fb3ad73e70bde9615dd629270d86453b4f6645f3c0c88f84d24a92",
+    "tests/visual/pagination.tex": "726f4f6a679f4189ff506646b91c814facb27a0168f74c21add5e4623f248130",
+    "tests/visual/typography.tex": "a485bdbf90ea9480f4eb032e508f5ce4a49056da771681754684458722aca390"
+  }
+}

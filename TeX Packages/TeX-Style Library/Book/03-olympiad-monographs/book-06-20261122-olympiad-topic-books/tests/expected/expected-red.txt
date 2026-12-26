@@ -1,0 +1,3 @@
+# Test PHẢI thất bại (mỗi dòng: id hoặc id:engine  # lý do). Xoá dòng khi lỗi đã được vá.
+title-math:xelatex     # Tiêu đề có toán trong xelatex/lualatex vẫn lỗi: dùng tham số tuỳ chọn pdftitle (xem title-math-pdftitle)
+title-math:lualatex    # như trên

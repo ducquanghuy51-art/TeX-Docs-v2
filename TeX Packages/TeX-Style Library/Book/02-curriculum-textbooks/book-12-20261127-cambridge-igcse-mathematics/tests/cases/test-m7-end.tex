@@ -1,0 +1,42 @@
+% test-m7-end.tex -- Milestone 7: Summary va Examination practice.
+% Truoc do (tu igcse/tests): python gen_m7_fixture.py ; gen_header.py ; gen_corner.py
+% Dat $env:TEXINPUTS="..;" roi:
+%   lualatex "\def\igcFontPath{D:/duong/dan/font/}\input{test-m7-end.tex}"
+\documentclass{igcsemath}
+\begin{document}
+% ---- Ca 1: dung lai p.20, p.21 (trang PDF 1, 2) ----
+\IfFileExists{out/m7-summary.tex}
+  {\input{out/m7-summary.tex}\input{out/m7-exam.tex}}
+  {\typeout{IGC-NOTE|khong co fixture, bo qua ca 1}}
+
+% ---- Ca 2a (trang 3): Summary 25 muc, hai cot lech nhau ----
+\setcounter{page}{24}
+\newcommand\sumitems[1]{\count@=#1\relax
+  \loop\ifnum\count@>\z@ \expandafter\igc@oneitem
+  \advance\count@\m@ne\repeat}
+\begin{chaptersummary}
+\summarycolumn{Do you know the following?}{%
+  \item point one \item point two \item point three \item point four
+  \item point five \item point six \item point seven \item point eight
+  \item point nine \item point ten \item point eleven \item point twelve
+  \item point thirteen \item point fourteen \item point fifteen
+  \item point sixteen \item point seventeen \item point eighteen}
+\summarycolumn[6.4bp]{Are you able to . . . ?}{%
+  \item one \item two \item three \item four \item five \item six
+  \item a long seventh point that has to wrap onto a second line because it
+    is much wider than the column}
+\end{chaptersummary}
+
+% ---- Ca 2b (tu trang 4): Exam 45 cau -> tran, canh bao ADR-16 ----
+\setcounter{page}{25}
+\begin{exampractice}[split]
+\examsection{Exam-style questions}
+\newcount\qn
+\loop\ifnum\qn<45 \advance\qn1
+  \item Placeholder question number \the\qn.
+\repeat
+\examsection{Past paper questions}
+\pastpaper{A placeholder past paper question.}{Placeholder source, 2000}{3}
+\end{exampractice}
+\typeout{IGC-CASE|exam-done}
+\end{document}

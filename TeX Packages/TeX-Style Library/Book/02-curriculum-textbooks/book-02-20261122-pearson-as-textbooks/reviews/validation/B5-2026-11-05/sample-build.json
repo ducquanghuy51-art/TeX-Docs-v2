@@ -1,0 +1,23 @@
+{
+  "stable": true,
+  "passes": [
+    {
+      "pass": 1,
+      "exit_code": 0,
+      "aux_sha256": "d8921e28233746a8d954ac9fd34752d0a71d86c39288cf6ea6cc3e601eb82ef6",
+      "stable": false
+    },
+    {
+      "pass": 2,
+      "exit_code": 0,
+      "aux_sha256": "f2be9ef77f2b9ec3badba536598d6dfcaf5fd68d2a02e48f1047428062d49900",
+      "stable": false
+    },
+    {
+      "pass": 3,
+      "exit_code": 0,
+      "aux_sha256": "f2be9ef77f2b9ec3badba536598d6dfcaf5fd68d2a02e48f1047428062d49900",
+      "stable": true
+    }
+  ]
+}

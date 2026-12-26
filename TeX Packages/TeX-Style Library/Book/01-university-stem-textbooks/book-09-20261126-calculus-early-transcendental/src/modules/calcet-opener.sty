@@ -1,0 +1,124 @@
+%% calcet-opener.sty -- L2 chapter opener (CMP-17/18/19), front-matter opener (CMP-04). z-order per GR-16.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-opener}[2026/11/26 v0.1.0 calcet opener (M3)]
+\RequirePackage{graphicx}
+\makeatletter
+%% author-facing content (cleared after each chapter)
+\def\calcet@image{}\def\calcet@credit{}\def\calcet@note{}\def\calcet@summary{}
+\newcommand\chapterimage[2][]{\gdef\calcet@image{#2}\gdef\calcet@credit{#1}}
+\newcommand\chapternote[1]{\gdef\calcet@note{#1}}
+\newcommand\chaptersummary[1]{\gdef\calcet@summary{#1}}
+\newcommand\calcet@clearopener{\gdef\calcet@image{}\gdef\calcet@credit{}\gdef\calcet@note{}\gdef\calcet@summary{}}
+\newcount\calcet@sumlines
+
+%% queue a text node with its content expanded NOW (author macros are cleared before shipout)
+%% args: layer, x, y, width(bp number), typ, content, wrapper
+\newcommand\calcet@textlayer[7]{%
+  \edef\calcet@tmp{\noexpand\node[anchor=base west,inner sep=0,text width=#4bp]at(#2,#3){\noexpand\raggedright
+    \noexpand\calcettyp{#5}\noexpand#7{\unexpanded\expandafter{#6}}\noexpand\par};}%   % \par: line pitch = TYP lead (M5 defect fix)
+  \expandafter\calcetlayer\expandafter#1\expandafter{\calcet@tmp}}
+\newcommand\calcet@measurelines[3]{\setbox\z@\vbox{\hsize=#1bp\color@setgroup\raggedright\calcettyp{#2}#3\par\global\calcet@sumlines=\prevgraf\color@endgroup}}
+
+%% a number in a red block or square: shrunk only if it is wider than the box less HEAD/num-pad on each side
+\newcommand\calcet@fitnum[2]{% #1 width of the box (bp number), #2 the number
+  \setbox\z@\hbox{\color@setgroup#2\color@endgroup}%
+  \dimen@=\fpeval{#1} bp \advance\dimen@-\calcettok{HEAD/num-pad}\relax\advance\dimen@-\calcettok{HEAD/num-pad}\relax
+  \ifdim\wd\z@>\dimen@\resizebox{\dimen@}{!}{\box\z@}\else\box\z@\fi}
+%% BUG-51: baseline of the first section = the spec value, or lower if the square above it (SEC/square-top) would
+%% come closer than CH/summ-clear to what the opener has used.  If no room is left on the page for the heading and
+%% some text, the first section starts the next page.
+\newif\ifcalcet@secnewpage
+\gdef\calcet@firstsec{0}
+\newcommand\calcet@firstsection{%
+  \xdef\calcet@firstsec{\fpeval{max(\calcetnum{CH/first-section-baseline},
+    \calcet@lowest+\calcetnum{SEC/square-top}+\calcetnum{CH/summ-clear})}}%
+  \global\calcet@secnewpagefalse
+  \ifdim\calcet@firstsec bp>\calcettok{CH/first-section-max}\relax
+    \PackageWarning{calcet-opener}{The opener of chapter \thechapter\space leaves no room for the first section:
+      the text starts on the next page}%
+    \global\calcet@secnewpagetrue\fi}
+%% ---- CMP-17 chapter opener, called by \@makechapterhead (numbered, main matter) ----
+\newcommand\calcet@chapteropener[2]{\gdef\calcet@nm{#2}%
+  \xdef\calcet@c0{\calcetcolzero}\xdef\calcet@bl{\calcetblockleft}%
+  \xdef\calcet@bx{\fpeval{\calcet@c0+\calcetnum{STR-02/chapter-dx}}}%
+  \xdef\calcet@by{\fpeval{\calcet@bx+\calcetnum{STR-02/w}}}%
+  \calcetlayer{1}{\fill[calcet-red](\calcetnum{STR-10/x0},\calcetnum{STR-10/y0})rectangle(\calcetnum{STR-10/x1},\calcetnum{STR-10/y1});}%
+  \calcetrulepage[2]{full}{\calcetnum{CH/rule-y}}%
+  \calcetlayer{3}{\fill[calcet-red](\calcet@bx,\calcetnum{STR-02/chapter-y0})
+      rectangle(\calcet@by,\fpeval{\calcetnum{STR-02/chapter-y0}+\calcetnum{STR-02/h}});}%
+  \edef\calcet@tmp{\noexpand\node[anchor=base,inner sep=0]at(\fpeval{\calcet@bx+\calcetnum{STR-02/w}/2},\calcetnum{CH/num-baseline}){\noexpand\calcettyp{CHNUM}\noexpand\calcet@fitnum{\calcetnum{STR-02/w}}{#1}};}%
+  \expandafter\calcetlayer\expandafter3\expandafter{\calcet@tmp}%
+  \xdef\calcet@lowest{0}%   lowest point (bp from the top) used by the summary box and the chapter name
+  \ifx\calcet@summary\@empty\else
+    \xdef\calcet@sw{\fpeval{\calcetnum{GEO-03/col-width}-\calcetnum{CH/summ-pad-left}-\calcetnum{CH/summ-pad-right}}}%
+    \calcet@measurelines{\calcet@sw}{SUMM}{\calcet@summary}%
+    \xdef\calcet@yh{\fpeval{\calcetnum{STR-11/y0}+\calcetnum{CH/summ-first}+(\the\calcet@sumlines-1)*\calcettok{TYP-SUMM/lead}/\calcettok{GR-02/pt-per-bp}+\calcetnum{CH/summ-last}}}%
+    \xdef\calcet@lowest{\calcet@yh}%
+    \calcetlayer{4}{\fill[calcet-paleyellow](\calcet@c0,\calcetnum{STR-11/y0})rectangle(\calcetnum{STR-11/x1},\calcet@yh);}%
+    \calcet@textlayer{4}{\fpeval{\calcet@c0+\calcetnum{CH/summ-pad-left}}}{\fpeval{\calcetnum{STR-11/y0}+\calcetnum{CH/summ-first}}}{\calcet@sw}{SUMM}{\calcet@summary}{\@firstofone}%
+  \fi
+  \xdef\calcet@namew{\fpeval{\calcetnum{GEO-03/col-width}-\calcetnum{STR-02/chapter-dx}-\calcetnum{CH/name-dx}}}%
+  \calcet@textlayer{5}{\fpeval{\calcet@bx+\calcetnum{CH/name-dx}}}{\calcetnum{CH/name-baseline}}%
+    {\calcet@namew}{OPEN}{\calcet@nm}{\MakeUppercase}%
+  \calcet@measurelines{\calcet@namew}{OPEN}{\MakeUppercase{\calcet@nm}}%
+  \xdef\calcet@lowest{\fpeval{max(\calcet@lowest,\calcetnum{CH/name-baseline}
+    +(\the\calcet@sumlines-1)*\calcet@bpnum{\calcettok{OPEN/pitch}})}}%
+  \calcet@firstsection
+  \ifx\calcet@image\@empty\else\calcet@imagelayer\fi
+  \ifx\calcet@note\@empty\else
+    \calcet@textlayer{6}{\calcet@bl}{\calcetnum{CH/note-baseline}}{\calcetnum{GEO-03/margin-width}}{MNOTE}{\calcet@note}{\@firstofone}\fi
+  \nointerlineskip\hbox to\hsize{\ifdefined\hyper@anchorstart\hyper@anchorstart{calcet.chapter.\thechapter}\hyper@anchorend\fi\hfil}%
+  \calcet@reserveopener\calcet@clearopener}
+%% The opener is drawn at page coordinates and takes no room in the text.  It therefore reserves its own: an empty
+%% box whose baseline is the baseline of the first heading.  Whatever follows -- text, a block, a figure, a heading --
+%% starts from there.  A heading that comes first sits exactly on it (calcet-hierarchy.sty).  The reserve leaves
+%% \prevdepth at 1sp: only a box or a rule changes it, so a \label or a \vspace before the first heading does not
+%% count as content.  No room left on the page: everything starts on the next one.
+\newcommand\calcet@reserveopener{%
+  \ifcalcet@secnewpage \newpage \global\calcet@chapfirstfalse
+  \else
+    \calcet@vskipto{\dimexpr\calcet@firstsec bp-\calcettok{GEO-04/first-baseline}\relax}\calcet@zbox{}\par
+    \prevdepth=1sp \global\calcet@chapfirsttrue
+  \fi}
+\newcommand\calcet@imagelayer{%
+  \edef\calcet@imgx{\calcet@bl}%
+  \IfFileExists{\calcet@image}{%
+    \edef\calcet@tmp{\noexpand\node[anchor=north west,inner sep=0]at(\calcet@bl,\calcetnum{CH/image-y0})
+      {\noexpand\includegraphics[width=\calcettok{CH/image-w},height=\calcettok{CH/image-h}]{\calcet@image}};}}{%
+    \edef\calcet@tmp{\noexpand\fill[calcet-tablehead](\calcet@bl,\calcetnum{CH/image-y0})rectangle++(\calcetnum{CH/image-w},\calcetnum{CH/image-h});
+      \noexpand\draw[calcet-gray30,line width=\calcettok{CH/placeholder-line}](\calcet@bl,\calcetnum{CH/image-y0})rectangle++(\calcetnum{CH/image-w},\calcetnum{CH/image-h});
+      \noexpand\node[inner sep=0]at(\fpeval{\calcet@bl+\calcetnum{CH/image-w}/2},\fpeval{\calcetnum{CH/image-y0}+\calcetnum{CH/image-h}/2})
+        {\noexpand\calcettyp{CAPT}\noexpand\calcetlabel{placeholder} \calcetnum{CH/image-w}$\noexpand\times$\calcetnum{CH/image-h} bp};}}%
+  \expandafter\calcetlayer\expandafter6\expandafter{\calcet@tmp}%
+  \ifx\calcet@credit\@empty\else
+    \calcet@textlayer{6}{\fpeval{\calcet@bl+\calcetnum{CH/credit-dx}}}{\calcetnum{CH/credit-baseline}}{\calcetnum{CH/image-w}}{CAPT}{\calcet@credit}{\@firstofone}\fi}
+
+%% ---- CMP-04 front-matter opener (unnumbered): empty red block + 27 pt title; body starts at 179.0 ----
+%% ADR-13: a longer title wraps inside the main column (pitch = TYP-OPEN lead, no hyphenation) and the body moves
+%% down by one pitch per extra line.  The title is set ONCE, as a TeX box: the box that is measured is the box that is
+%% printed (a TikZ node of fixed width spaced the words differently).  The colour group lives inside the box.
+\newbox\calcet@frontbox
+\newcommand\calcet@settitle[1]{\global\setbox\calcet@frontbox\vtop{\hsize=\dimexpr\calcettok{GEO-03/col-width}\relax
+    \parindent\z@\raggedright\hyphenpenalty\@M\exhyphenpenalty\@M\leavevmode\color@setgroup\calcettyp{OPEN}\MakeUppercase{#1}\par
+    \global\calcet@sumlines=\prevgraf\color@endgroup}}
+\newcommand\calcet@frontopener[1]{%
+  \global\calcet@chapfirstfalse
+  \xdef\calcet@c0{\calcetcolzero}%
+  \calcetlayer{3}{\fill[calcet-red](\calcet@c0,\calcetnum{STR-02/front-y0})
+      rectangle++(\calcetnum{STR-02/w},\calcetnum{STR-02/h});}%
+  \calcet@settitle{#1}\xdef\calcet@frontlines{\the\calcet@sumlines}%
+  \edef\calcet@tmp{\noexpand\node[anchor=base west,inner sep=0]at(\calcet@c0,\calcetnum{CH/front-name-baseline})
+    {\noexpand\copy\noexpand\calcet@frontbox};}\expandafter\calcetlayer\expandafter3\expandafter{\calcet@tmp}%
+  \calcetfronttitle{#1}%
+  \nointerlineskip\hbox to\hsize{}%
+  \vskip\dimexpr\calcettok{CH/front-first-baseline}-\calcettok{GEO-04/first-baseline}-\baselineskip\relax
+  \ifnum\calcet@frontlines>\@ne\vskip\dimexpr\numexpr\calcet@frontlines-1\relax\dimexpr\calcettok{OPEN/pitch}\relax\relax\fi}
+
+%% Blueprint name for the front-matter opener (CMP-04): the same as \chapter*
+\newcommand\frontmattertitle[1]{\chapter*{#1}}
+
+%% ---- hook into the book class ----
+\def\@makechapterhead#1{\if@mainmatter\calcet@chapteropener{\thechapter}{#1}\else\calcet@frontopener{#1}\fi}
+\def\@makeschapterhead#1{\calcet@frontopener{#1}}
+\makeatother
+\endinput

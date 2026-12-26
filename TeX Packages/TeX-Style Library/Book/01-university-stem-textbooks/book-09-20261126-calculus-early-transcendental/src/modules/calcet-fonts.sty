@@ -1,0 +1,103 @@
+%% calcet-fonts.sty -- L0 font families, TYP-* switches, math font. No numbers here: all from tokens.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-fonts}[2026/11/26 v0.1.0 calcet fonts (M1)]
+\RequirePackage{etoolbox}
+\RequirePackage{amsmath}      % must precede unicode-math (II.2 row 5)
+\RequirePackage{mathtools}
+\RequirePackage[\calcet@opt@lang]{babel}   % before fontspec (babel docs); amends II.2 row 9
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+
+%% ---- serif: Times -> TeX Gyre Termes (GR-10, GR-08) ----
+\setmainfont{\calcettok{FONT/serif-name}}[Ligatures=TeX]
+\nonfrenchspacing                                  % GR-08
+
+%% ---- sans: Formata -> libre substitute, or licensed Formata (ADR-03) ----
+\newcommand\calcet@sansreg{\calcettok{FONT/sans-libre-reg}}
+\newcommand\calcet@sanslight{\calcettok{FONT/sans-libre-light}}
+\newcommand\calcet@sansmed{\calcettok{FONT/sans-libre-med}}
+\newcommand\calcet@sansboldname{\calcettok{FONT/sans-libre-bold}}
+\ifdefstring\calcet@opt@fonts{licensed}{%
+  \IfFontExistsTF{\calcettok{FONT/sans-licensed}}{%
+    \renewcommand\calcet@sansreg{\calcettok{FONT/sans-licensed}}%
+    \renewcommand\calcet@sanslight{\calcettok{FONT/sans-licensed} Light}%
+    \renewcommand\calcet@sansmed{\calcettok{FONT/sans-licensed} Medium}%
+    \renewcommand\calcet@sansboldname{\calcettok{FONT/sans-licensed} Bold}%
+  }{\PackageWarning{calcet-fonts}{fonts=licensed but Formata not found; falling back to libre set}}%
+}{}
+\edef\calcet@sansscale{\calcettok{FONT/sans-scale}}
+\newfontfamily\calcet@fam@sansreg{\calcet@sansreg}[Scale=\calcet@sansscale,Ligatures=TeX,BoldFont=\calcet@sansboldname]
+\newfontfamily\calcet@fam@sanslight{\calcet@sanslight}[Scale=\calcet@sansscale,Ligatures=TeX]
+\newfontfamily\calcet@fam@sansmed{\calcet@sansmed}[Scale=\calcet@sansscale,Ligatures=TeX]
+\newfontfamily\calcet@fam@icon{\calcettok{FONT/icon-name}}
+
+%% ---- face switches (the only place faces are bound) ----
+\def\calcet@face@serif{\rmfamily\upshape\mdseries}
+\def\calcet@face@serifit{\rmfamily\itshape\mdseries}
+\def\calcet@face@serifbf{\rmfamily\upshape\bfseries}
+\def\calcet@face@serifbi{\rmfamily\itshape\bfseries}
+\def\calcet@face@sansreg{\calcet@fam@sansreg\upshape\mdseries}
+\def\calcet@face@sansit{\calcet@fam@sansreg\itshape\mdseries}
+\def\calcet@face@sansbold{\calcet@fam@sansreg\upshape\bfseries}
+\def\calcet@face@sanslight{\calcet@fam@sanslight\upshape\mdseries}
+\def\calcet@face@sansmed{\calcet@fam@sansmed\upshape\mdseries}
+
+%% \calcettyp{ID}  : switch to a TYP-* spec (face, size/lead, colour)
+\NewDocumentCommand\calcettyp{m}{%
+  \csname calcet@face@\calcettok{TYP-#1/face}\endcsname
+  \fontsize{\calcettok{TYP-#1/size}pt}{\calcettok{TYP-#1/lead}pt}\selectfont
+  \color{\calcettok{TYP-#1/color}}}
+\NewDocumentCommand\calcettext{m m}{{\calcettyp{#1}#2}}
+
+%% ---- small caps (ADR-02, ADR-02a): the real OpenType smcp feature of the serif (TeX Gyre Termes has it in
+%% every weight).  No character is inspected, so a title may hold maths and commands.
+\newcommand\calcetsc[1]{\textsc{#1}}
+\newcommand\calcetscbf[1]{{\bfseries\scshape #1}}
+\ExplSyntaxOn
+\AtBeginDocument
+  {
+    \group_begin:
+    \rmfamily \bfseries
+    \fontspec_if_small_caps:TF
+      { \group_end: }
+      {
+        \group_end:
+        \PackageWarning { calcet-fonts } { the~serif~has~no~small~capitals~(smcp);~labels~are~set~in~plain~bold }
+        \RenewDocumentCommand \calcetscbf { m } { { \bfseries #1 } }
+        \RenewDocumentCommand \calcetsc { m } { #1 }
+      }
+  }
+\ExplSyntaxOff
+
+%% ---- math font chain (ADR-04): Termes Math / STIX Two Math / Latin Modern Math ----
+\newcommand\calcet@mathok{}
+\newcommand\calcet@trymath[1]{%
+  \ifdefempty\calcet@mathok{\IfFontExistsTF{#1}{\setmathfont{#1}\def\calcet@mathok{#1}}{}}{}}
+\ifdefstring\calcet@opt@math{stix}{%
+  \calcet@trymath{\calcettok{FONT/math-stix}}\calcet@trymath{\calcettok{FONT/math-termes}}%
+}{%
+  \calcet@trymath{\calcettok{FONT/math-termes}}\calcet@trymath{\calcettok{FONT/math-stix}}%
+}
+\ifdefempty\calcet@mathok{%
+  \setmathfont{\calcettok{FONT/math-fallback}}\def\calcet@mathok{\calcettok{FONT/math-fallback}}%
+  \PackageWarning{calcet-fonts}{math font fallback to \calcettok{FONT/math-fallback}; install TeX Gyre Termes Math}}{}
+\newcommand\calcetepsilon{\ensuremath{\varepsilon}}   % U+03B5 (unicode-math: \epsilon is U+03F5)
+
+\RequirePackage[protrusion=false,expansion=false]{microtype}
+
+%% ---- calibration helper: width of text in a TYP spec, in bp, vs expected ----
+\ExplSyntaxOn
+\msg_new:nnn { calcet } { measure } { #1 }
+\NewDocumentCommand\calcetmeasure { m m m }
+  {
+    \group_begin:
+    \hbox_set:Nn \l_tmpa_box { \calcettyp {#1} #2 }
+    \fp_set:Nn \l_tmpa_fp { \dim_to_fp:n { \box_wd:N \l_tmpa_box } / \calcettok{GR-02/pt-per-bp} }
+    \fp_set:Nn \l_tmpb_fp { ( \l_tmpa_fp - #3 ) / #3 * 100 }
+    \msg_term:nnx { calcet } { measure }
+      { measure~TYP-#1~`#2':~measured=\fp_eval:n { round(\l_tmpa_fp,2) }bp~expected=#3bp~diff=\fp_eval:n { round(\l_tmpb_fp,2) }\%~
+        \fp_compare:nNnTF { abs(\l_tmpb_fp) } < { \calcettok{FONT/cal-tol} } { PASS } { FAIL } }
+    \group_end:
+  }
+\ExplSyntaxOff
+\endinput

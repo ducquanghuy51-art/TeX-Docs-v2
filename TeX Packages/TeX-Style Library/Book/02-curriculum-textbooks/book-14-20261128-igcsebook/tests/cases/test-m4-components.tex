@@ -1,0 +1,119 @@
+%% test-m4-components.tex -- M4 stress test (blueprint III-M4, 1 to 5). All text is made up.
+%% Lines that are measured start with a unique key (letters-digits).
+\documentclass{igcsebook}
+\newcount\qcount
+\newcommand\manyquestions[2]{\qcount=1
+  \loop\question #1-\the\qcount\ a short question.\ifnum\qcount<#2\relax\advance\qcount1\repeat}
+\newcommand\fillparas[2]{\qcount=1
+  \loop\par #1-\the\qcount\ filler paragraph.\ifnum\qcount<#2\relax\advance\qcount1\repeat\par}
+\newcommand\welines[2]{\qcount=1
+  \loop\par #1-\the\qcount\ working line.\ifnum\qcount<#2\relax\advance\qcount1\repeat\par}
+\begin{document}
+\mainmatter
+\chapter{Components}
+\section{sa-1 Worked examples}
+% ================ page 1: both kinds of worked example, rhythm
+bo-1 a body line before the box.
+\begin{workedexample}[plural]
+\example wa-1 first sub-example with a question that is long enough to run on to a second line
+of the box.\\wa-2 forced line.
+\begin{factorladder} & 18 \\ 2 & 9 \\ 3 & 3 \end{factorladder}
+wa-3 the result after the table.
+\example wa-4 second sub-example.
+
+wa-5 its answer.
+\end{workedexample}
+bo-2 body text after the box.
+
+bo-3 more body text.
+\begin{workedexample}
+wb-1 a single worked example opens with plain text.
+
+wb-2 its last line.
+\end{workedexample}
+bo-4 text after the second box.
+\clearpage
+% ================ pages 2-3: a worked example two pages long
+\fillparas{fa}{14}
+\begin{workedexample}[plural]
+\example wc-1 sub-example one.\welines{wd}{14}
+\example wc-2 sub-example two.\welines{we}{14}
+\example wc-3 sub-example three.\welines{wf}{14}
+\end{workedexample}
+bo-5 after the long box.
+\clearpage
+% ================ assessments: whole box at the head of a page (even page 4)
+\chapter{Assessments}
+\section{sb-1 Last section}
+bo-6 text.
+\clearpage
+\begin{assessment}
+\question qa-1 first question of the assessment.
+\question qa-2 second question.
+\begin{parts}{3}
+\task pa-1 one
+\task pa-2 two
+\task pa-3 three
+\task pa-4 four
+\end{parts}
+\question qa-3 a fraction question.
+\begin{parts}{2}
+\task pb-1 \bookfrac{1}{3} of 63
+\task pb-2 \bookfrac{3}{8} of 72
+\end{parts}
+\question qa-4 the last question of this box.
+\end{assessment}
+\begin{assessment}
+\question qb-1 second assessment, starting in mid page.
+\begin{extended}
+\question qb-2 an extended question inside the box.
+\end{extended}
+\question qb-3 core again.
+\end{assessment}
+\clearpage
+% ================ the third starts in the middle of a page and runs over it
+\fillparas{fb}{15}
+\begin{assessment}
+\manyquestions{qc}{26}
+\end{assessment}
+\clearpage
+\begin{assessment}
+\question qd-1 the fourth assessment of the chapter.
+\end{assessment}
+\chapter{Next chapter}
+\begin{assessment}
+\question qe-1 numbering starts again in the new chapter.
+\end{assessment}
+\begin{assessment}[number=7]
+\question qf-1 a number given by hand.
+\end{assessment}
+\clearpage
+% ================ grids of 1 to 5 columns and a wide table with fractions
+\begin{exercise}
+\question \begin{parts}{1}\task ga-a\task ga-b\end{parts}
+\question \begin{parts}{2}\task gb-a\task gb-b\task gb-c\end{parts}
+\question \begin{parts}{3}\task gc-a\task gc-b\task gc-c\task gc-d\end{parts}
+\question \begin{parts}{4}\task gd-a\task gd-b\task gd-c\task gd-d\task gd-e\end{parts}
+\question \begin{parts}{5}\task ge-a\task ge-b\task ge-c\task ge-d\task ge-e\task ge-f\task ge-g
+  \task ge-h\task ge-i\task ge-j\task ge-k\task ge-l\end{parts}
+\end{exercise}
+tb-1 a table of eleven columns.
+\begin{dottedtable}[xy]
+\tblvar{x} & -4 & -3 & -2 & -1 & 0 & 1 & 2 & 3 & 4 & 5 \\
+\tblvar{y} & \bookfrac{1}{4} & \bookfrac{1}{3} & \bookfrac{1}{2} & 1 & 2 & \bookfrac{2}{3} & 3 & 4 & 5 & 6
+\end{dottedtable}
+tb-2 text after the table.
+\clearpage
+% ================ a long exercise from a right-hand to a left-hand page: "(cont)"
+\fillparas{fc}{28}
+\begin{exercise}
+\manyquestions{ra}{18}
+\end{exercise}
+\clearpage
+% ================ and from a left-hand to a right-hand page: none
+\null\clearpage
+\fillparas{fd}{28}
+\begin{exercise}
+\manyquestions{rb}{18}
+\end{exercise}
+\end{document}

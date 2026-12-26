@@ -1,0 +1,28 @@
+% Hành vi của mục lục, dùng nội dung tự viết. Kiểm tự động bằng tests/scripts/verify_toc.py.
+% Trang 1 (lẻ): có tiêu đề lớn. Trang 2 (chẵn): trang tiếp.
+\documentclass{mcs}
+\begin{document}
+\mcsTheme{front}
+\mcsRunningTitle{Contents}
+\setcounter{page}{3}\pagestyle{mcs-toc-first}
+\mcsHero{Contents}
+\mcsTocPage[205]{%
+  \mcsTocUnit{HHH}{5}
+  \mcsTocGap
+  \mcsTocChapter{1}{HHH}{7}
+  \mcsTocSection{1.1}{HHH}{8}
+  \mcsTocSection{1.2}{HHH HHH HHH HHH HHH HHH HHH HHH HHH HHH HHH}{9}
+  \mcsTocChapter{2}{HHH HHH HHH HHH HHH HHH HHH HHH HHH HHH}{10}
+  \mcsTocClosing{HHH}{11}
+}{%
+  \mcsTocSection{8.1}{HHH\\ HHH}{888}
+  \mcsTocBack{HHH}{319}
+}
+\clearpage
+\pagestyle{mcs-toc-cont}
+\mcsTocPage{%
+  \mcsTocChapter{3}{HHH}{49}
+}{%
+  \mcsTocSection{3.1}{HHH}{50}
+}
+\end{document}

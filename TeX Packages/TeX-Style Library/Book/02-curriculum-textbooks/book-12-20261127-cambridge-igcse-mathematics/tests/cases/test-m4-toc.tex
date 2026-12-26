@@ -1,0 +1,34 @@
+% test-m4-toc.tex -- Milestone 4: muc luc.
+% Truoc do (tu igcse/tests): python gen_m4_fixture.py ; gen_header.py ; gen_corner.py
+% Dat $env:TEXINPUTS="..;" roi:
+%   lualatex "\def\igcFontPath{D:/duong/dan/font/}\input{test-m4-toc.tex}"
+\documentclass{igcsemath}
+\begin{document}
+% ---- Ca 1: trang iii-v tu du lieu trich PDF mau (trang PDF 1..3) ----
+\IfFileExists{out/toc-fixture.tex}
+  {\renewcommand\igcTOCData{out/toc-fixture.tex}\igcTOC}
+  {\typeout{IGC-NOTE|khong co fixture, bo qua ca 1}}
+
+% ---- du lieu giu cho data/toc-data.tex (trang PDF 4..6) ----
+\renewcommand\igcTOCData{data/toc-data.tex}
+\igcTOC
+
+% ---- Ca 2 (trang 7): chuong >= 10 hang 26.0, chuong < 10 hang 21.0,
+%      tieu de ba dong ----
+\setcounter{page}{4}
+\begin{igctocpage}
+\igcUnitBlock{4}{%
+  \igcChapLine{12}{First line of a title\igcbr second line of it\igcbr third}
+  \igcSecLine{12.1}{Wrapped section one\igcbr continued text}
+  \igcSecLine{12.2}{After}
+  \igcColumnBreak
+  \igcChapLine{9}{Single digit chapter}
+  \igcSecLine{9.1}{Wrapped section two\igcbr continued text}}
+\end{igctocpage}
+\clearpage
+
+% ---- Ca 3 (trang 8): Unit 7 gia -> canh bao BR-03, khong loi ----
+\begin{igctocpage}
+\igcUnitBlock{7}{\igcChapLine{25}{Extra chapter}\igcSecLine{25.1}{Extra}}
+\end{igctocpage}
+\end{document}

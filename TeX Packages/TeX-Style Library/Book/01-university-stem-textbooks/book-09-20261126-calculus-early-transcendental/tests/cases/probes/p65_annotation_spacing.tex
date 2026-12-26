@@ -1,0 +1,12 @@
+%% BUG-32: an annotated formula followed by a line of text, by the next row of an alignment, and a tall label
+\documentclass{calcet}
+\begin{document}
+\mainmatter\chapter{Probe}\section{Alpha}
+\noindent Full line before the display, filled out to the edge of the column \hfill\null
+\[ \calcetann{f(x)}{f(x)} = \calcetann{L}{L} \]
+TEXTAFTER the line of text that follows the display, with ascenders (bdfhkl) in it.\par
+\noindent Full line before the alignment, filled out to the edge of the column \hfill\null
+\begin{align*}\calcetann{a+b}{FIRSTLABEL}&=c\\ d&=NEXTROW\end{align*}
+Text at the end.\par
+\noindent In the line \(x+\calcetann{y}{inline}\) the annotation keeps the size of its context.\par
+\end{document}

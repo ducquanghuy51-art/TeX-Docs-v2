@@ -1,0 +1,8 @@
+\vnthptsolexambegin{1}
+\vnthptsolpart{1}{1}
+\vnthptsolentry{1}{1}{1}{\vnthptsolutiontext {auto}{S1-BEGIN. The short calculation is $1+1=2$.\par A second line explains why.\conclusion {S1-END. The answer is $2$.}\stepcounter {once}\label {once-label}}}
+\vnthptsolentry{1}{1}{2}{\vnthptsolutiontext {short}{S2-BEGIN. One short paragraph and its conclusion must remain in the same column.\conclusion {S2-END. This is the conclusion.}}}
+\vnthptsolentry{1}{1}{3}{\vnthptsolutiontext {flow}{BEFORE-WIDE. The following identity needs the full text width.\label {before-wide} \wideformula {\underbrace {\sum _{k=1}^n k^2=\frac {n(n+1)(2n+1)}6=\frac {2n^3+3n^2+n}{6}}_{\text {WIDE-CHECK}}} \label {after-wide}AFTER-WIDE. Two columns resume here, with the same question identity.}}
+\vnthptsolentry{1}{1}{4}{\vnthptsolutiontext {flow}{LONG-BEGIN. \newcount \flowtest \flowtest =1 \loop This paragraph verifies that an explicitly flowing solution can continue across columns and pages without forcing the whole answer into an unbreakable box.\par \advance \flowtest by1\relax \ifnum \flowtest <18\repeat LONG-END.}}
+\vnthptsolentry{1}{1}{5}{\vnthptsolutiontext {flow}{AUTO-FOOTNOTE. The note must remain visible.\footnote {FOOTNOTE-CHECK. This note is printed once.}}}
+\vnthptsolexamend{1}

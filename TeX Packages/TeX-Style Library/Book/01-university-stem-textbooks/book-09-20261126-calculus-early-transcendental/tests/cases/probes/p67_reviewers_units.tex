@@ -1,0 +1,19 @@
+%% BUG-17: reviewers with and without an affiliation, in three columns; U-09: hard-broken ISBN lines
+\documentclass{calcet}
+\begin{document}
+\frontmatter\chapter*{Preface}
+\noindent Text.\par
+\begin{reviewers}
+\reviewer{NAMEONE Alpha}[UNITONE University of One]
+\reviewer{NAMETWO Beta}[UNITTWO a college with a name long enough to wrap onto a second line]
+\reviewer{NAMETHREE Gamma, Plain Form}
+\reviewer{NAMEFOUR Delta}[Institute of Four]
+\reviewer{NAMEFIVE Epsilon}[School of Five]
+\reviewer{NAMESIX Zeta}[Academy of Six]
+\reviewer{NAMESEVEN Eta}[University of Seven]
+\reviewer{NAMEEIGHT Theta}[University of Eight]
+\reviewer{NAMENINE Iota}[University of Nine]
+\end{reviewers}
+\isbnline{ISBNONE Volume 1 ISBN: 978-0-000-00000-1}
+\isbnline{ISBNTWO Volume 2 ISBN: 978-0-000-00000-2}
+\end{document}

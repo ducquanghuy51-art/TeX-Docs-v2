@@ -1,0 +1,15 @@
+%EXPECT: NONE
+%LOG: LOOK-DONE
+%% look=classic va look=modern (mac dinh) deu bien dich sach, rubric + tong diem khong gay canh bao
+\documentclass{article}
+\usepackage[look=classic]{vnsolmanual}
+\begin{document}
+\smheader{101}{Test}{x}{}
+\begin{smsolution}[mucdo=NB, phan=4]{1}{De bai}
+\begin{smrubric}{1.0}
+  \smrubricitem{1.0}{Dung.}
+\end{smrubric}
+\smtotalscore{1.0}
+\end{smsolution}
+\typeout{LOOK-DONE}
+\end{document}

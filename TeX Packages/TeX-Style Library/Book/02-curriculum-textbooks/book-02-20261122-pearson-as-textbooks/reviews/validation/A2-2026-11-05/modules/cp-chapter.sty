@@ -1,0 +1,231 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modules/cp-chapter}[2026/11/05 Pearson CP1 Chapter & Section]
+
+\RequirePackage{modules/cp-pagestyle}
+
+% ---------------------------------------------------------------------------
+% Navigation links (section 3.2).
+% \cpLink ends the current paragraph with a right-aligned "-> page X". The
+% TeXbook right-flush pattern keeps it at the right margin even when it has to
+% drop to its own line (a plain \hfill would be discarded at the line break).
+% \cpBack puts "<- Pure Year 1, ..." on its own right-aligned line.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\cpLink}{m}{%
+  {\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil
+   \mbox{\sffamily\bfseries\footnotesize\color{cpBlue}$\rightarrow$~#1}%
+   \parfillskip=0pt\finalhyphendemerits=0\par}%
+}
+
+\NewDocumentCommand{\cpBack}{m}{%
+  \par\nopagebreak\hfill\mbox{\sffamily\itshape\footnotesize\color{cpBlue}$\leftarrow$~#1}\par
+}
+
+% ---------------------------------------------------------------------------
+% Chapter opener keys.
+% ---------------------------------------------------------------------------
+\pgfkeys{
+  /cp/opener/.cd,
+  title/.store in=\cp@op@title,
+  image/.store in=\cp@op@image,
+  objectives/.store in=\cp@op@objectives,
+  context/.store in=\cp@op@context,
+  prior/.store in=\cp@op@prior
+}
+
+\newsavebox{\cp@op@objbox}
+\newsavebox{\cp@op@ctxbox}
+\newsavebox{\cp@op@priorbox}
+
+% Card styles. The cards are typeset into save boxes and placed as TikZ nodes,
+% so they must be unbreakable and must not add before/after skips.
+\tcbset{
+  cp/opener-objectives/.style={%
+    enhanced,
+    width=0.78\textwidth,
+    colback=cpLightBlue,
+    colframe=cpLightBlue,
+    boxrule=0pt,
+    arc=2mm,
+    left=4mm,
+    right=4mm,
+    top=5mm,
+    bottom=3mm,
+    fontupper=\sffamily\small,
+    cp/pill-overlay={cpBlue}{Objectives},
+    nobeforeafter%
+  },
+  cp/opener-card/.style={%
+    enhanced,
+    colback=white,
+    colframe=cpBlue,
+    boxrule=0.8pt,
+    arc=1.5mm,
+    left=3mm,
+    right=3mm,
+    top=3mm,
+    bottom=3mm,
+    fontupper=\small\sffamily,
+    nobeforeafter%
+  },
+}
+
+% Fallback bottom-half artwork: dark blue gradient with smooth air-flow
+% streamlines. Coordinates depend only on the loop index, so the picture is
+% identical on every compilation.
+\newcommand{\cp@op@fallbackbg}{%
+  \begin{scope}
+    \clip (current page.south west) rectangle ([yshift=0.50\paperheight]current page.south east);
+    \shade[top color=cpBlue!85!black, bottom color=black!90]
+      (current page.south west) rectangle ([yshift=0.50\paperheight]current page.south east);
+    \begin{scope}[shift={(current page.south west)}]
+      \foreach \i in {0,...,13} {%
+        \pgfmathsetlengthmacro{\cp@op@ya}{(16+\i*8.5)*1mm}%
+        \pgfmathsetlengthmacro{\cp@op@yb}{\cp@op@ya + 16mm*sin(\i*37)}%
+        \pgfmathsetlengthmacro{\cp@op@yc}{\cp@op@ya - 14mm*cos(\i*53)}%
+        \pgfmathsetlengthmacro{\cp@op@yd}{\cp@op@ya + 10mm*sin(\i*71 + 20)}%
+        \pgfmathsetmacro{\cp@op@alpha}{0.28 + 0.14*mod(\i,3)}%
+        \draw[cpLightBlue, line width=7pt, opacity=0.06, line cap=round]
+          (-5mm,\cp@op@ya)
+          .. controls (0.30\paperwidth,\cp@op@yb) and (0.62\paperwidth,\cp@op@yc)
+          .. (\paperwidth+5mm,\cp@op@yd);
+        \draw[white, line width=0.6pt, opacity=\cp@op@alpha, line cap=round]
+          (-5mm,\cp@op@ya)
+          .. controls (0.30\paperwidth,\cp@op@yb) and (0.62\paperwidth,\cp@op@yc)
+          .. (\paperwidth+5mm,\cp@op@yd);
+      }%
+      \foreach \i in {0,...,4} {%
+        \pgfmathsetlengthmacro{\cp@op@ya}{(40+\i*18)*1mm}%
+        \draw[cpLightBlue, line width=14pt, opacity=0.05, line cap=round]
+          (-10mm,\cp@op@ya)
+          .. controls (0.35\paperwidth,\cp@op@ya+22mm) and (0.65\paperwidth,\cp@op@ya-18mm)
+          .. (\paperwidth+10mm,\cp@op@ya+6mm);
+      }%
+    \end{scope}
+  \end{scope}%
+}
+
+% ---------------------------------------------------------------------------
+% \cpChapterOpener{title=..., image=..., objectives=..., context=..., prior=...}
+% objectives: \item list (use \cpLink at the end of each item).
+% context:    paragraph text.
+% prior:      any body, typically an enumerate with \cpBack lines.
+% The whole page is drawn in one remember-picture overlay; compile twice.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\cpChapterOpener}{m}{%
+  \pgfqkeys{/cp/opener}{title={}, image={}, objectives={}, context={}, prior={},#1}%
+  \ifdefempty{\cp@op@image}{\let\cp@op@image\cp@chapterimage}{}%
+  \cleardoublepage
+  \thispagestyle{plain}%
+  \refstepcounter{chapter}%
+  \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}\cp@op@title}%
+  \markboth{Chapter \thechapter}{\cp@op@title}%
+  \setcounter{section}{0}%
+  \setcounter{cpexample}{0}%
+  \setcounter{cpexercise}{0}%
+  \sbox{\cp@op@objbox}{%
+    \begin{tcolorbox}[cp/opener-objectives]
+      {\bfseries After completing this chapter you should be able to:\par}
+      \begin{itemize}[
+        label={\color{cpBlue}\textbullet},
+        leftmargin=5mm,
+        labelsep=2.5mm,
+        itemsep=1pt,
+        parsep=0pt,
+        topsep=2pt
+      ]
+        \cp@op@objectives
+      \end{itemize}
+    \end{tcolorbox}%
+  }%
+  \sbox{\cp@op@ctxbox}{%
+    \begin{tcolorbox}[cp/opener-card, width=0.41\textwidth]
+      \cp@op@context
+    \end{tcolorbox}%
+  }%
+  \sbox{\cp@op@priorbox}{%
+    \begin{tcolorbox}[cp/opener-card, width=0.53\textwidth, top=4.5mm,
+                      cp/pill-overlay={cpBlue}{Prior knowledge check}, nobeforeafter]
+      \cp@op@prior
+    \end{tcolorbox}%
+  }%
+  \noindent
+  \begin{tikzpicture}[remember picture, overlay]
+    % (d) bottom half: image or fallback artwork
+    \cp@op@drawbackground
+    % (e) context card
+    \node[anchor=south west, inner sep=0pt]
+      at ([xshift=\cpMarginIn, yshift=18mm]current page.south west)
+      {\usebox{\cp@op@ctxbox}};
+    % (f) prior knowledge card
+    \node[anchor=south east, inner sep=0pt]
+      at ([xshift=-\cpMarginOut, yshift=18mm]current page.south east)
+      {\usebox{\cp@op@priorbox}};
+    % (a) chapter title
+    \node[
+      anchor=north west,
+      inner sep=0pt,
+      text width=0.65\textwidth,
+      align=left,
+      text=cpBlue,
+      font=\fontsize{26}{30}\selectfont\sffamily
+    ] at ([xshift=\cpMarginIn, yshift=-18mm]current page.north west) {\cp@op@title};
+    % (b) huge chapter number
+    \node[
+      anchor=north east,
+      inner sep=0pt,
+      text=cpBlue,
+      font=\fontsize{95}{95}\selectfont\sffamily\bfseries
+    ] at ([xshift=-\cpMarginOut, yshift=-14mm]current page.north east) {\thechapter};
+    % (c) objectives box
+    \node[anchor=north west, inner sep=0pt]
+      at ([xshift=\cpMarginIn, yshift=-36mm]current page.north west)
+      {\usebox{\cp@op@objbox}};
+  \end{tikzpicture}%
+  \null\clearpage
+}
+
+\newif\ifcp@op@useimage
+\newcommand{\cp@op@drawbackground}{%
+  \cp@op@useimagefalse
+  \ifcp@draft\else
+    \ifdefempty{\cp@op@image}{}{%
+      \IfFileExists{\cp@op@image}{\cp@op@useimagetrue}{}%
+    }%
+  \fi
+  \ifcp@op@useimage
+    \node[anchor=south west, inner sep=0pt] at (current page.south west)
+      {\includegraphics[width=\paperwidth, height=0.50\paperheight]{\cp@op@image}};
+  \else
+    \cp@op@fallbackbg
+  \fi
+}
+
+% ---------------------------------------------------------------------------
+% Sectioning (section 3.2), titlesec with [explicit].
+% \needspace is issued in the format argument, where titlesec is still in
+% vertical mode.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\cpSectionHeader}{m m}{%
+  \cpRectBadge[cpBlue]{#1}\hspace{3mm}{\Large\sffamily\bfseries\color{black}#2}%
+}
+
+\titleformat{\section}[block]
+  {\needspace{5\baselineskip}\normalfont}
+  {}
+  {0pt}
+  {\cpSectionHeader{\thesection}{#1}}
+\titleformat{name=\section, numberless}[block]
+  {\needspace{5\baselineskip}\normalfont}
+  {}
+  {0pt}
+  {{\Large\sffamily\bfseries\color{black}#1}}
+\titlespacing*{\section}{0pt}{6mm}{3mm}
+
+\titleformat{\subsection}[block]
+  {\needspace{3\baselineskip}\sffamily\bfseries\fontsize{11}{13}\selectfont\color{cpBlue}}
+  {}
+  {0pt}
+  {#1}
+\titlespacing*{\subsection}{0pt}{4mm}{2mm}
+
+\endinput

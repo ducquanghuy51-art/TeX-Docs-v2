@@ -1,0 +1,14 @@
+\documentclass[11pt]{book}
+\providecommand\MetricsOutput{screen}
+\providecommand\MetricsPaper{19x27}
+\edef\LoadProfile{\noexpand\usepackage[output=\MetricsOutput,paper=\MetricsPaper]{vnthptbook}}\LoadProfile
+\makeatletter
+\AtBeginDocument{\typeout{PROFILE: output=\vnthpt@output; sides=\vnthpt@sides; openings=\vnthpt@openings; binding=\vnthpt@bindingoffset}
+\typeout{MARGINS: odd=\the\oddsidemargin; even=\the\evensidemargin; text=\the\textwidth; paper=\the\paperwidth}}
+\makeatother
+\begin{document}
+\SetBookNavigation{Kiểm tra lề}
+\noindent PAGE-ONE-LEFT\hfill PAGE-ONE-RIGHT
+\newpage
+\noindent PAGE-TWO-LEFT\hfill PAGE-TWO-RIGHT
+\end{document}

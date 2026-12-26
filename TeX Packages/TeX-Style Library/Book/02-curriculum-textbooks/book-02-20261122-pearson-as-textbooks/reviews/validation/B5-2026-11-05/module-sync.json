@@ -1,0 +1,10 @@
+{
+  "cp-core": true,
+  "cp-badges": true,
+  "cp-pagestyle": true,
+  "cp-chapter": true,
+  "cp-boxes": true,
+  "cp-example": true,
+  "cp-exercise": true,
+  "cp-review": true
+}

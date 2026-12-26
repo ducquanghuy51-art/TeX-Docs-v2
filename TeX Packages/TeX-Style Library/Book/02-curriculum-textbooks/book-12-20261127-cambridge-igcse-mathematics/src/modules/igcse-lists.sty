@@ -1,0 +1,98 @@
+%% igcse-lists.sty -- CMP-17 (+CMP-43): bullet hai cap va danh sach so.
+%% Gia dinh: tu viet bang doan van thuong thay vi enumitem, vi khoang truoc
+%% (parskip + 2.83) va sau (parskip - 0.05) khong doi xung.
+%% CMP-31/46 (cau hoi) thuoc M6/M7.
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{igcse-lists}[2026-11-27 v0.1 IGCSE lists (M3)]
+
+\RequirePackage{igcse-tokens}
+\RequirePackage{igcse-colors}
+\RequirePackage{igcse-fonts}
+\RequirePackage{igcse-body}
+
+\newcount\igc@listdepth
+\newcount\igc@listnum
+\newif\ifigc@listfirst
+\newif\ifigc@innote % trong hop le Hint: bullet Formata-Light 16 mau COL16
+\newif\ifigc@numbered
+\newif\ifigc@flush % igcbullet*: bullet sat mep cot (do tren p.15)
+
+% bullet: cao dong khong doi (smash), ha 2.0
+\newcommand\igc@bulletglyph{%
+  \smash{\lower\dimexpr\ifigc@innote\igcDim{list.note.drop}%
+      \else\igcDim{list.bullet.drop}\fi\relax\hbox{%
+    \ifigc@innote
+      \color{COL16}\igcTypHINT
+      \fontsize{\igcDim{typ.HINTBUL.size}}{\igcDim{hint.pitch}}\selectfont
+    \else
+      \color{igcAccent}\igcTypBUL
+    \fi
+    \textbullet}}}
+
+% nhan cua muc hien tai
+\newcommand\igc@listlabel{%
+  \ifnum\igc@listdepth>1
+    \hb@xt@\dimexpr\igcDim{list.l2.text.x}-\igcDim{list.l2.dash.x}\relax
+      {–\hss}%
+  \else
+    \hb@xt@\igc@labelw{%
+      \ifigc@numbered
+        \kern\igcDim{list.bullet.x}%
+        {\color{COL25}\the\igc@listnum.}\hss
+      \else
+        \ifigc@flush\else\ifigc@innote\else\kern\igcDim{list.bullet.x}\fi\fi
+        \igc@bulletglyph\hss
+      \fi}%
+  \fi}
+
+\newcommand\igc@listitem{%
+  \par
+  \ifigc@listfirst
+    \global\igc@listfirstfalse
+    \ifnum\igc@listdepth>1
+      \vskip\igcDim{list.itemsep}%
+    \else
+      % truoc danh sach: parskip ben ngoai + 2.83 -> 20.83
+      \ifigc@innote \vskip\igcDim{list.itemsep}%
+      \else \vskip\dimexpr\igc@outerskip+\igcDim{list.itemsep}\relax \fi
+    \fi
+  \else
+    \vskip\igcDim{list.itemsep}%
+  \fi
+  \advance\igc@listnum\@ne
+  \noindent\kern-\igc@labelw\igc@listlabel\ignorespaces}
+
+\newcommand\igc@startlist{%
+  \par
+  \ifnum\igc@listdepth=\z@ \edef\igc@outerskip{\the\parskip}\fi
+  \advance\igc@listdepth\@ne
+  \ifnum\igc@listdepth>1
+    \edef\igc@labelw{\the\dimexpr
+      \igcDim{list.l2.text.x}-\igcDim{list.l2.dash.x}\relax}%
+  \else
+    \edef\igc@labelw{\the\dimexpr\igcDim{list.text.x}
+      \ifigc@flush-\igcDim{list.bullet.x}\fi\relax}%
+    \ifigc@innote \edef\igc@labelw{\the\dimexpr\igcDim{list.note.text.x}\relax}\fi
+  \fi
+  \advance\leftskip\igc@labelw\relax
+  \parskip=\z@
+  \igc@listnum=\z@
+  \global\igc@listfirsttrue
+  \let\item\igc@listitem}
+
+% sau danh sach cap 1: 17.95 (list.after) ke ca parskip cua doan ke tiep
+\newcommand\igc@endlist{%
+  \par
+  \ifnum\igc@listdepth=\@ne
+    \vskip\dimexpr\igcDim{list.after}-\igcDim{base}
+      -\igcDim{parskip.front}\relax
+  \fi}
+
+\newenvironment{igcbullet*}
+  {\igc@flushtrue\igc@numberedfalse\igc@startlist}{\igc@endlist}
+\newenvironment{igcbullet}
+  {\igc@numberedfalse\igc@startlist}{\igc@endlist}
+\newenvironment{igcnumlist}
+  {\igc@numberedtrue\igc@startlist}{\igc@endlist}
+
+\endinput

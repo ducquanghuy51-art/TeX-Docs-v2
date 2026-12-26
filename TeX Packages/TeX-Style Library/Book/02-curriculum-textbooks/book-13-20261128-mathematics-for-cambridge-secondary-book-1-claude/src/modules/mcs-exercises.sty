@@ -1,0 +1,194 @@
+% mcs-exercises.sty — bài tập: CMP-27 (khối nền xám), CMP-28 (câu hỏi và ý con), CMP-16.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mcs-exercises}[2026/11/29 v0.1 mcs exercises]
+
+\RequirePackage{mcs-core}
+\RequirePackage{tikz}
+
+% ---------------------------------------------------------------- CMP-27
+\newcounter{mcsexercise}
+\newcounter{mcsq}
+\newbox\mcs@blockbox
+\newif\ifmcs@continued
+\newif\ifmcs@fullblock
+\newif\ifmcs@firstq
+\newif\ifmcs@inblock
+
+\ExplSyntaxOn
+\keys_define:nn { mcs / exercise }
+  {
+    title     .tl_set:N = \l_mcs_title_tl,
+    suffix    .tl_set:N = \l_mcs_suffix_tl,
+    continued .code:n   = { \use:c { mcs@continuedtrue } },
+    full      .code:n   = { \use:c { mcs@fullblocktrue } },
+    height    .tl_set:N = \l_mcs_height_tl,
+    digits    .tl_set:N = \l_mcs_digits_tl,
+  }
+\NewDocumentCommand \mcs@exercisekeys { m }
+  {
+    \tl_clear:N \l_mcs_title_tl
+    \tl_clear:N \l_mcs_suffix_tl
+    \tl_set:Nn \l_mcs_height_tl { 0 }
+    \tl_set:Nn \l_mcs_digits_tl { 1 }
+    \keys_set:nn { mcs / exercise } { #1 }
+  }
+\NewDocumentCommand \mcs@blocktitle { }
+  {
+    \tl_if_empty:NTF \l_mcs_title_tl
+      { Exercise~\use:c { mcs@tabnumber } \Alph { mcsexercise } }
+      { \tl_use:N \l_mcs_title_tl }
+    \tl_if_empty:NF \l_mcs_suffix_tl { \space -- \space \tl_use:N \l_mcs_suffix_tl }
+  }
+% Phải bung được hoàn toàn vì dùng bên trong \ifdim.
+\cs_new:Npn \mcs@blockheight { \tl_use:N \l_mcs_height_tl }
+\cs_new:Npn \mcs@blockdigits { \tl_use:N \l_mcs_digits_tl }
+\ExplSyntaxOff
+
+% \begin{mcsexercise}[title=..., suffix=..., continued, full, height=<U>, digits=1|2]
+% digits=2 cho khối có số câu hai chữ số: các số căn phải ở vị trí xa hơn một bước chữ số.
+% Mảnh "continued" không lặp tiêu đề, không tăng chữ cái và giữ nguyên số câu đang đếm.
+% Chia khối qua cột hoặc trang do tác giả làm bằng cách mở một mảnh continued (GR-12).
+\NewDocumentEnvironment{mcsexercise}{O{}}{%
+  % Bù đầu cột ngay từ đây: các đoạn văn dựng trong hộp bên dưới sẽ xoá cờ đầu cột.
+  \par\mcs@colcomp
+  \mcs@continuedfalse \mcs@fullblockfalse
+  \mcs@exercisekeys{#1}%
+  \ifmcs@continued\else
+    \stepcounter{mcsexercise}\setcounter{mcsq}{0}%
+  \fi
+  \setbox\mcs@blockbox=\vbox\bgroup
+    \ifmcs@fullblock \hsize=\mcsD{geo/textwidth}\else \hsize=\mcsD{geo/column}\fi
+    \linewidth=\hsize
+    \parskip=0pt \lineskiplimit=-\maxdimen \mcsType{body}%
+    \rightskip=0pt plus 1fil
+    \mcs@inblocktrue \mcs@firstqtrue
+    \ifmcs@continued
+      \kern\dimexpr\mcsD{ex-block/continued}-\mcsD{vr/body}\relax\hbox{}%
+    \else
+      \kern\dimexpr\mcsD{ex-block/title}-\mcsD{vr/body}\relax\hbox{}%
+      {\mcsType{h-sans}\color{mcsAccent}\baselineskip=\mcsD{vr/body}\relax
+       \leftskip=\mcsD{ex-block/pad}\relax\noindent\mcs@blocktitle\par}%
+      \kern\dimexpr\mcsD{ex-block/title-after}-\mcsD{vr/body}\relax
+    \fi
+}{%
+    \par
+    \dimen0=\prevdepth
+    \kern\dimexpr\mcsD{ex-block/bottom}-\dimen0\relax
+  \egroup
+  \ifdim\mcs@blockheight pt>0pt
+    \setbox\mcs@blockbox=\vbox to\dimexpr\mcs@blockheight\mcsU\relax{\unvbox\mcs@blockbox\vss}%
+  \fi
+  \mcs@placeblock{\fboxsep=0pt \colorbox{mcs-col-10}{\box\mcs@blockbox}}}
+
+% Lời dẫn của bài, thẳng tiêu đề.
+\newcommand\mcsLead[1]{%
+  \par{\leftskip=\mcsD{ex-block/pad}\relax\noindent #1\par}%
+  \mcs@firstqfalse}
+
+% ---------------------------------------------------------------- CMP-28
+\newcounter{mcspart}
+% \mcsq[extend|challenge]{đề bài}. Câu thường: số accent căn phải; extend: 16A; challenge: 16B.
+\NewDocumentCommand\mcsq{O{}m}{%
+  \par
+  \ifmcs@inblock\else\PackageError{mcs-exercises}{\string\mcsq\space chỉ dùng trong mcsexercise}{}\fi
+  \ifmcs@firstq\else\vskip\mcsD{vr/question}\fi
+  \mcs@firstqfalse
+  \stepcounter{mcsq}\setcounter{mcspart}{0}%
+  % \\ trong đề bài chỉ ngắt dòng, giữ nguyên đoạn (và độ treo).
+  {\def\\{\unskip\nobreak\hfil\break}%
+   \leftskip=\mcsD{q/stem}\relax \parindent=-\leftskip
+   \indent\mcs@qmark{#1}\ignorespaces #2\par}}
+
+% Số câu dùng chữ số đều bề rộng (như trên bản gốc). Libre Franklin không có tính năng tnum nên
+% mỗi chữ số được đặt giữa một hộp rộng bằng chữ số 0.
+\newsavebox\mcs@zero
+\newcommand\mcs@evendigits[1]{%
+  \sbox\mcs@zero{0}%
+  \edef\mcs@digits{#1}%
+  % \@tfor không tự bung đối số: bung \mcs@digits trước.
+  \expandafter\@tfor\expandafter\mcs@digit\expandafter:\expandafter=\mcs@digits\do{\hbox to \wd\mcs@zero{\hss\mcs@digit\hss}}}
+
+\newcommand\mcs@qmark[1]{%
+  \def\mcs@kind{#1}\def\mcs@extend{extend}\def\mcs@challenge{challenge}%
+  \hbox to \mcsD{q/stem}{%
+    \ifx\mcs@kind\mcs@extend
+      \kern\mcsD{q/box-left}\mcsQBox{\themcsq}\hss
+    \else\ifx\mcs@kind\mcs@challenge
+      \kern\mcsD{q/box-left}\mcsQBox*{\themcsq}\hss
+    \else
+      \hbox to \dimexpr\mcsD{q/number-right}-\numexpr 2-\mcs@blockdigits\relax\dimexpr\mcsD{q/digit-step}\relax\relax{\hss\mcsType{q-number}\color{mcsAccent}\mcs@evendigits{\arabic{mcsq}}}\hss
+    \fi\fi}}
+
+% \begin{mcsparts}[inline,roman]{<x nhãn>/<x chữ>, ...}
+% Mỗi cặp là một cột; \mcsp lấp các cột theo hàng. Toạ độ tính từ mép trái khối.
+% inline: hàng đầu nằm cùng dòng với số câu (đề bài rỗng).
+\newcount\mcs@pcol
+\newcount\mcs@pcols
+\newbox\mcs@row
+\newif\ifmcs@roman
+\newif\ifmcs@rowopen
+\NewDocumentEnvironment{mcsparts}{O{}m}{%
+  \par
+  \mcs@romanfalse
+  \def\mcs@popts{#1}%
+  \@for\mcs@opt:=\mcs@popts\do{%
+    \def\mcs@tmp{roman}\ifx\mcs@opt\mcs@tmp\mcs@romantrue\setcounter{mcspart}{0}\fi
+    \def\mcs@tmp{inline}\ifx\mcs@opt\mcs@tmp\kern-\mcsD{vr/body}\fi}%
+  \mcs@pcols=0
+  \@for\mcs@spec:=#2\do{%
+    \advance\mcs@pcols1
+    \expandafter\mcs@storecol\mcs@spec\@nil}%
+  \mcs@pcol=0 \mcs@rowopenfalse
+}{\mcs@flushrow\par}
+\def\mcs@storecol#1/#2\@nil{%
+  \expandafter\edef\csname mcs@plabel@\the\mcs@pcols\endcsname{\zap@space#1 \@empty}%
+  \expandafter\edef\csname mcs@ptext@\the\mcs@pcols\endcsname{\zap@space#2 \@empty}}
+
+\newcommand\mcs@openrow{%
+  \ifmcs@rowopen\else
+    \global\setbox\mcs@row=\hbox{}%
+    \mcs@rowopentrue
+  \fi}
+\newcommand\mcs@flushrow{%
+  \ifmcs@rowopen
+    \noindent\hbox to 0pt{\unhcopy\mcs@row\hss}\par
+    \mcs@rowopenfalse
+  \fi}
+% #1 = cột, #2 = nhãn (có thể rỗng), #3 = chữ
+\newcommand\mcs@cell[3]{%
+  \mcs@openrow
+  \global\setbox\mcs@row=\hbox{\unhbox\mcs@row
+    \rlap{\kern\dimexpr\csname mcs@plabel@#1\endcsname\mcsU\relax\mcsType{q-label}#2}%
+    \rlap{\kern\dimexpr\csname mcs@ptext@#1\endcsname\mcsU\relax\strut@mcs#3}}}
+\def\strut@mcs{\vrule width0pt height0.7\baselineskip depth0.2\baselineskip}
+\newcommand\mcsp[1]{%
+  \advance\mcs@pcol1
+  \stepcounter{mcspart}%
+  \mcs@cell{\the\mcs@pcol}{\ifmcs@roman\roman{mcspart}\else\alph{mcspart}\fi}{#1}%
+  \ifnum\mcs@pcol=\mcs@pcols \mcs@flushrow \mcs@pcol=0 \fi}
+% Dòng nối của ý ở cột 1.
+\newcommand\mcsmore[1]{\mcs@flushrow\mcs@pcol=0 \mcs@cell{1}{}{#1}\mcs@flushrow}
+% Kết thúc hàng sớm.
+\newcommand\mcsnewrow{\mcs@flushrow\mcs@pcol=0 }
+
+% ---------------------------------------------------------------- CMP-16
+\newsavebox\mcs@qdigit
+
+% \mcsQBox{n}: 16A, viền (thử thách). \mcsQBox*{n}: 16B, nền đặc (thử thách thêm).
+% Nằm trong dòng, rộng cố định, chiều cao khai bằng 0 nên không làm giãn dòng.
+\newcommand\mcsQBox{\@ifstar{\mcs@qbox{1}}{\mcs@qbox{0}}}
+\newcommand\mcs@qbox[2]{%
+  \leavevmode
+  \sbox\mcs@qdigit{\normalfont\mcsType{qnum}\color{\ifnum#1=1 white\else mcsAccent\fi}#2}%
+  \tikz[x=\mcsU,y=\mcsU,baseline=0pt]{%
+    \useasboundingbox (0,0) rectangle (\mcsM{qbox/width},0);
+    \ifnum#1=1
+      \fill[mcsAccent] (0,-\mcsM{qbox/depth-filled}) rectangle (\mcsM{qbox/width},\mcsM{qbox/height});
+    \else
+      \draw[mcsAccent,line width=\mcsD{str/qbox}]
+        (\mcsM{str/qbox}/2,-\mcsM{qbox/depth}+\mcsM{str/qbox}/2)
+        rectangle (\mcsM{qbox/width}-\mcsM{str/qbox}/2,\mcsM{qbox/height}-\mcsM{str/qbox}/2);
+    \fi
+    \node[anchor=base,inner sep=0pt,outer sep=0pt] at (\mcsM{qbox/width}/2,0) {\usebox\mcs@qdigit};}}
+
+\endinput

@@ -1,0 +1,169 @@
+%% igcse-math.sty -- toan la chu van ban (ADR-26 A): chi so, toan tu,
+%% CMP-38 phim may tinh (M6), CMP-41 phan so / can, CMP-48 phan so Exam (M7).
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{igcse-math}[2026-11-27 v1.0 IGCSE text maths (M7)]
+
+\RequirePackage{igcse-tokens}
+\RequirePackage{igcse-colors}
+\RequirePackage{igcse-fonts}
+\RequirePackage{tikz}
+
+\providecommand\igc@len[1]{\the\dimexpr#1\relax}
+
+% chi so: co 58% co chu hien hanh; ha / nang 0.332 co chu (TYP-SUP, TYP-MATH)
+\newcommand\igc@script[2]{%
+  \leavevmode\hbox{\dimen@=\f@size pt\relax
+    \raisebox{#1\dimen@}[\z@][\z@]{%
+      \fontsize{0.58\dimen@}{\dimen@}\selectfont#2}}}
+\newcommand\igcsub[1]{\igc@script{-0.332}{#1}}
+\newcommand\igcsup[1]{\igc@script{0.332}{#1}}
+
+% toan tu (ADR-05, duyet 2026-11-28): SymbolStd neu co (trong \igcFontPath
+% hoac cai tren may), nguoc lai glyph Minion Pro cung co. Dau can va o trong
+% ve vector (thay MT-Extra, STIXGeneral).
+\newif\ifigc@symbolfont
+\IfFileExists{\igcFontPath SymbolStd.otf}
+  {\newfontfamily\igc@symbolfamily{SymbolStd.otf}[Path=\igcFontPath]%
+   \igc@symbolfonttrue}
+  {\IfFontExistsTF{SymbolStd}
+     {\newfontfamily\igc@symbolfamily{SymbolStd}\igc@symbolfonttrue}{}}
+\newcommand\igcop[1]{{\ifigc@symbolfont\igc@symbolfamily
+  \else\rmfamily\fi\upshape\mdseries#1}}
+
+% ---------------- CMP-41, 48: phan so xep chong ------------------------------
+% \igc@frac{nang tu}{ha mau}{truc gach}{lenh chu}{tu}{mau}. Khong lam doi nhip
+% dong (lineskiplimit am). Gach 0.5, rong bang phan rong hon + 2 pad.
+\newbox\igc@numerator \newbox\igc@denominator
+\newdimen\igc@fracw
+\newcommand\igc@frac[6]{%
+  \leavevmode\begingroup
+  \setbox\igc@numerator\hbox{#4#5}%
+  \setbox\igc@denominator\hbox{#4#6}%
+  \igc@fracw=\wd\igc@numerator
+  \ifdim\wd\igc@denominator>\igc@fracw \igc@fracw=\wd\igc@denominator \fi
+  \advance\igc@fracw\dimexpr2\dimexpr\igcDim{frac.pad}\relax\relax
+  \hbox{%
+    \vrule\@width\igc@fracw
+      \@height\dimexpr#3+\igcDim{rul.frac}/2\relax
+      \@depth\dimexpr\igcDim{rul.frac}/2-#3\relax
+    \kern-\igc@fracw
+    \raise#1\rlap{\hbox to\igc@fracw{\hss\copy\igc@numerator\hss}}%
+    \lower#2\hbox to\igc@fracw{\hss\copy\igc@denominator\hss}}%
+  \endgroup}
+% phan so trong dong: chu 58% (TYP-MATH, 5.78 tren nen 10)
+\newcommand\igc@fracscript{\fontsize{\igcDim{typ.MATH.script}}
+  {\igcDim{typ.MATH.script}}\selectfont}
+\newcommand\igcfrac[2]{\igc@frac{\igcDim{frac.up}}{\igcDim{frac.down}}
+  {\igcDim{frac.axis}}{\igc@fracscript}{#1}{#2}}
+% phan so lon (o vi du): Formata 8
+\newcommand\igc@dfracfont{\igcTypWEA\fontsize{\igcDim{dfrac.size}}
+  {\igcDim{dfrac.size}}\selectfont}
+\newcommand\igcdfrac[2]{\igc@frac{\igcDim{dfrac.up}}{\igcDim{dfrac.down}}
+  {\igcDim{dfrac.axis}}{\igc@dfracfont}{#1}{#2}}
+% phan so trang Exam (CMP-48): co 10. Loi che chu cua mau KHONG tai tao.
+\newcommand\igcexamfrac[2]{\igc@frac{\igcDim{efrac.up}}{\igcDim{efrac.down}}
+  {\igcDim{efrac.axis}}{}{#1}{#2}}
+
+% ---------------- CMP-41: can thuc (ADR-05 A: dau can ve vector) -----------
+% \igcsqrt[chi so]{bieu thuc}; ti le theo co chu hien hanh (token o co 10)
+\newbox\igc@radbox
+\NewDocumentCommand\igcsqrt{om}{%
+  \leavevmode\begingroup
+  \setbox\igc@radbox\hbox{#2}%
+  \dimen@=\dimexpr\f@size pt\relax
+  \edef\igc@sc{\strip@pt\dimexpr\dimen@/10\relax}%
+  \edef\igc@sw{\the\dimexpr\igc@sc\dimexpr\igcDim{sqrt.sign.w}\relax\relax}%
+  \edef\igc@sr{\the\dimexpr\igc@sc\dimexpr\igcDim{sqrt.rise}\relax\relax}%
+  \edef\igc@sd{\the\dimexpr\igc@sc\dimexpr\igcDim{sqrt.depth}\relax\relax}%
+  \edef\igc@se{\the\dimexpr\igc@sw+\wd\igc@radbox
+    +\igcDim{sqrt.pad}\relax}%
+  % bieu thuc cao (vi du phan so duoi can): dau can cao theo
+  % nguong cao hon thanh chong (strut) de chu thuong khong keo dau can
+  \ifdim\ht\igc@radbox>\dimexpr\igc@sr+\igcDim{sqrt.gap}\relax
+    \edef\igc@sr{\the\dimexpr\ht\igc@radbox+\igcDim{sqrt.gap}\relax}%
+  \fi
+  \ifdim\dp\igc@radbox>\dimexpr\igcDim{sqrt.gap}*2\relax
+    \edef\igc@sd{\the\dp\igc@radbox}%
+  \fi
+  \IfValueT{#1}{\rlap{\raisebox{\igcDim{sqrt.index.raise}}{%
+    \fontsize{\igcDim{sqrt.index.size}}{\igcDim{sqrt.index.size}}%
+    \selectfont#1}}}%
+  \rlap{\tikz[baseline=0bp,line width=\igcDim{rul.frac}]{%
+    \useasboundingbox (0bp,0bp) rectangle (0bp,0bp);
+    \draw[line join=miter]
+      (0.1*\igc@sw,0.36*\igc@sr) -- (0.28*\igc@sw,0.44*\igc@sr)
+      -- (0.55*\igc@sw,-\igc@sd) -- (0.94*\igc@sw,\igc@sr)
+      -- (\igc@se,\igc@sr);}}%
+  \kern\igc@sw\copy\igc@radbox\kern\dimexpr\igcDim{sqrt.pad}\relax
+  \endgroup}
+
+% gach chan thua so trong o vi du: net 0.5, tam duoi baseline 0.9, khong lam
+% doi be rong hay nhip dong
+\newbox\igc@ulbox
+\newcommand\igculine[1]{%
+  \leavevmode\begingroup
+  \setbox\igc@ulbox\hbox{#1}%
+  \rlap{\vrule\@width\wd\igc@ulbox
+    \@height\dimexpr\igcDim{rul.frac}/2-\igcDim{uline.drop}\relax
+    \@depth\dimexpr\igcDim{uline.drop}+\igcDim{rul.frac}/2\relax}%
+  \box\igc@ulbox
+  \endgroup}
+
+% ky hieu "vi vay": Minion Pro khong co glyph, ve ba cham (ADR-05)
+\newcommand\igctherefore{%
+  \leavevmode\begingroup
+  \def\igc@dot{\vrule\@width.18\dimexpr\f@size pt\relax
+    \@height.18\dimexpr\f@size pt\relax \@depth\z@}%
+  \hbox to.86\dimexpr\f@size pt\relax{%
+    \rlap{\igc@dot}%
+    \rlap{\kern.26\dimexpr\f@size pt\relax
+      \raise.4\dimexpr\f@size pt\relax\hbox{\igc@dot}}%
+    \kern.52\dimexpr\f@size pt\relax\igc@dot\hss}%
+  \endgroup}
+
+% o trong de dien so (thay glyph Webdings cua mau): rong .98, cao .8 tren va
+% .16 duoi baseline, tinh theo co chu; net 0.5
+\newcommand\igcblank{%
+  \leavevmode\begingroup
+  \dimen@=\dimexpr\f@size pt\relax
+  \edef\igc@bw{\the\dimexpr.98\dimen@\relax}%
+  \edef\igc@bh{\the\dimexpr.80\dimen@\relax}%
+  \edef\igc@bd{\the\dimexpr.16\dimen@\relax}%
+  \hbox{%
+    \vrule\@width\igcDim{rul.frac}\@height\igc@bh \@depth\igc@bd
+    \rlap{\vrule\@width\igc@bw
+      \@height\igc@bh \@depth\dimexpr\igcDim{rul.frac}-\igc@bh\relax}%
+    \rlap{\vrule\@width\igc@bw
+      \@height\dimexpr\igcDim{rul.frac}-\igc@bd\relax \@depth\igc@bd}%
+    \kern\dimexpr\igc@bw-\igcDim{rul.frac}*2\relax
+    \vrule\@width\igcDim{rul.frac}\@height\igc@bh \@depth\igc@bd}%
+  \endgroup}
+
+% ---------------- ADR-14: khoang hep trong "22 000", "25 m", "4 p.m." -------
+% 0.12 co chu (do tren mau: 1.2 voi chu than co 10; HEP hon 1/6 em ma ADR-14
+% goi y), khong ngat dong. Go \igcthinsp{} hoac thang ky tu U+202F.
+\protected\def\igcthinsp{%
+  \leavevmode\nobreak\kern.12\dimexpr\f@size pt\relax}
+\catcode"202F=\active
+\protected\def^^^^202f{\igcthinsp}
+
+% ---------------- CMP-38: phim may tinh (WL-26: dung lai bang vector) ------
+% cao tren baseline 10, o rong 21.46 x 12.0; vien dam o phai va day
+\newcommand\calckey[1]{%
+  \leavevmode\hbox{%
+    \edef\igc@kW{\igc@len{\igcDim{key.w}}}%
+    \edef\igc@kT{\igc@len{\igcDim{key.rise}}}%
+    \edef\igc@kB{\igc@len{\igcDim{key.rise}-\igcDim{key.h}}}%
+    \rlap{\tikz[baseline=0bp]{%
+      \fill[igcKeyEdge, rounded corners=\igcDim{key.radius}]
+        (0bp,\igc@kB) rectangle (\igc@kW,\igc@kT);
+      \shade[inner color=white, outer color=igcKeyFace]
+        (\igcDim{key.face.l},\igc@kB+\igcDim{key.face.b}) rectangle
+        (\igc@kW-\igcDim{key.face.r},\igc@kT-\igcDim{key.face.t});}}%
+    \hbox to\igcDim{key.w}{\hss
+      \raisebox{\igcDim{key.label.raise}}{\color{COL01}\igcTypWEA
+        \fontsize{\igcDim{key.label.size}}{\igcDim{key.h}}\selectfont#1}%
+      \hss}%
+    \kern\igcDim{key.sep}}}
+
+\endinput

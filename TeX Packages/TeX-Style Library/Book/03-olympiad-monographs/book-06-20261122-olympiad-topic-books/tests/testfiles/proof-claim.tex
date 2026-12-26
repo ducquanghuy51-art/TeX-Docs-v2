@@ -1,0 +1,25 @@
+\ifdefined\olopts\else\def\olopts{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[\olopts]{vnolympiad}
+\input{assert.tex}
+\begin{document}
+\olympsection{Chứng minh lồng nhau}
+\begin{dinhly}[Test] Với mọi $n$ thì $P(n)$. \end{dinhly}
+\begin{chungminh}
+Ta chia làm hai bước.
+\begin{claim} $A(n)$ đúng. \end{claim}
+\begin{subproof} Hiển nhiên theo quy nạp. \end{subproof}
+\begin{claim} $B(n)$ đúng. \end{claim}
+\begin{subproof}[Chứng minh khẳng định thứ hai] Do $A(n)$ nên $B(n)$.\end{subproof}
+Kết thúc, ta có
+\begin{align*}
+x^2 &\ge 0, \\
+y^2 &\ge 0. \qedhere
+\end{align*}
+\end{chungminh}
+\begin{proof}[Chứng minh khác]
+Dùng môi trường \texttt{proof} chuẩn của amsthm. Kết thúc.
+\end{proof}
+\begin{dinhly} Định lý hai: khẳng định số phải đặt lại về 1. \end{dinhly}
+\begin{chungminh}\begin{claim} Một khẳng định mới. \end{claim}\begin{subproof} Đủ. \end{subproof}\end{chungminh}
+\end{document}

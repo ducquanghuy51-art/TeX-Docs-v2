@@ -1,0 +1,47 @@
+\documentclass{ib-physics}
+\begin{document}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\ibtocentry{Dummy introduction}
+\ibfmtitle{Dummy introduction}
+Body.\par
+\clearpage
+\pagenumbering{arabic}
+\ibtocgroup{Core}
+\chapter{Dummy chapter 1}
+\ibsection{Section 1 of chapter 1}{idea}
+Body.\par
+\newpage
+\ibsection{Section 2 of chapter 1}{idea}
+Body.\par
+\newpage
+\ibsection{Section 3 of chapter 1}{idea}
+Body.\par
+\newpage
+\chapter{Dummy chapter 2}
+\ibsection{Section 1 of chapter 2}{idea}
+Body.\par
+\newpage
+\ibsection{Section 2 of chapter 2}{idea}
+Body.\par
+\newpage
+\ibtocbreak
+\ibtocgroup[108]{Options}
+\ibtocnote{Dummy note with \iburl{www.example.org/dummy_x}.}
+\ibtocoption{A}
+\chapter{An option chapter}
+\ibsection{An option section}{idea}
+Body.\par
+\chapter[Short name]{A very long dummy chapter title that keeps going so that the contents line has to wrap onto a second line of its own}
+Body.\par
+\chapter{Another very long dummy chapter title without any short name so that its contents line must wrap onto a second line}
+\ibsection{Its only section}{idea}
+Body.\par
+\ibtocappendix
+\ibtocplain{Appendix entry one}
+\ibtocgroup{Back matter}
+\clearpage
+\ibtocentry{A back matter entry with a title long enough that it certainly needs two lines in the list}
+Last page.\par
+\end{document}

@@ -1,0 +1,41 @@
+%% calcet-graphics.sty -- L2 TikZ style kit + graphpanel (STR-12/13/15/18/23, CMP-41).  ADR-19: no book figures, only styles + frame.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{calcet-graphics}[2026/11/26 v0.1.0 calcet graphics (M6)]
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\makeatletter
+\RequirePackage{fontspec}
+%% ADR-05: the axis name "v" of the book is NewCenturySchlbk Italic -> TeX Gyre Schola Italic
+\newfontfamily\calcet@fam@axis{\calcettok{FONT/axis-name}}
+\tikzset{
+  calcet area/.style={fill=calcet-area,draw=none},
+  calcet arrow/.style={line width=\calcettok{STR-15/thickness},calcet-guide,-{Stealth[length=\calcettok{STR-15/head-l},width=\calcettok{STR-15/head-w}]}},
+  calcet figtext/.style={inner sep=\calcettok{GFX/label-sep},font=\calcettyp{FIGSANS}},
+  calcet figtext rotated/.style={calcet figtext,rotate=90},
+  calcet axisname/.style={inner sep=\calcettok{GFX/label-sep},font=\calcet@fam@axis\itshape\fontsize{8}{8}\selectfont},
+  calcet axis/.style={line width=\calcettok{STR-12/thickness},calcet-black,-{Stealth[length=\calcettok{STR-12/head-l},width=\calcettok{STR-12/head-w}]}},
+  calcet curve/.style={line width=\calcettok{STR-13/thickness},calcet-curve,line cap=round},
+  calcet secant/.style={line width=\calcettok{GFX/secant-w},calcet-secant},
+  calcet guide/.style={line width=\calcettok{STR-15/thickness},calcet-guide,dash pattern=on \calcettok{STR-15/dash-on} off \calcettok{STR-15/dash-off}},
+  calcet grid/.style={line width=\calcettok{STR-23/thickness},calcet-k50},
+  calcet frame/.style={line width=\calcettok{STR-18/thickness},calcet-gray30},
+  calcet dot/.style={circle,fill=calcet-curve,draw=calcet-curve,line width=\calcettok{GFX/dot-line},inner sep=0,minimum size=\calcettok{STR-13/dot}},
+  calcet open dot/.style={circle,fill=white,draw=calcet-curve,line width=\calcettok{GFX/dot-line},inner sep=0,minimum size=\calcettok{STR-13/dot}},
+  calcet label/.style={inner sep=\calcettok{GFX/label-sep},font=\calcettyp{FIGLBL}},
+}
+%% graphpanel: pale green panel with a grid and two axes; ox/oy = origin in bp (default: centre).  Keys: width, height, step, ox, oy, frame
+\pgfkeys{/calcet/gp/.cd,width/.store in=\calcet@gp@w,height/.store in=\calcet@gp@h,step/.store in=\calcet@gp@step,
+  ox/.store in=\calcet@gp@ox,oy/.store in=\calcet@gp@oy,frame/.store in=\calcet@gp@frame,
+  width=120,height=90,step=\calcetnum{STR-23/step-ex},ox=,oy=,frame=}
+\NewDocumentEnvironment{graphpanel}{O{}}{\pgfkeys{/calcet/gp/.cd,#1}%
+  \ifx\calcet@gp@ox\@empty\edef\calcet@gp@ox{\fpeval{\calcet@gp@w/2}}\fi
+  \ifx\calcet@gp@oy\@empty\edef\calcet@gp@oy{\fpeval{\calcet@gp@h/2}}\fi
+  \begin{tikzpicture}[x=\calcettok{GR-02/bp},y=\calcettok{GR-02/bp},baseline=\z@]
+  \fill[calcet-lightgreen](0,0)rectangle(\calcet@gp@w,\calcet@gp@h);
+  \draw[calcet grid,step=\calcet@gp@step bp](0,0)grid(\calcet@gp@w,\calcet@gp@h);
+  \ifx\calcet@gp@frame\@empty\else\draw[line width=\calcettok{STR-23/frame-w},calcet-k40](0,0)rectangle(\calcet@gp@w,\calcet@gp@h);\fi
+  \draw[calcet axis](\fpeval{0.03*\calcet@gp@w},\calcet@gp@oy)--(\fpeval{0.97*\calcet@gp@w},\calcet@gp@oy);
+  \draw[calcet axis](\calcet@gp@ox,\fpeval{0.03*\calcet@gp@h})--(\calcet@gp@ox,\fpeval{0.97*\calcet@gp@h});}
+ {\end{tikzpicture}}
+\makeatother
+\endinput

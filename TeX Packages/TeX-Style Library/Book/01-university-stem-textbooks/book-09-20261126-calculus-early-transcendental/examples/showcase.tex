@@ -1,0 +1,70 @@
+% !TEX program = lualatex
+\documentclass[screen, twoside, solutions=on, lang=vietnamese]{calcet}
+
+\begin{document}
+\frontmatter
+\tableofcontents
+
+\mainmatter
+\chapternote{Giới hạn là nền tảng trực tiếp của phép tính vi phân và tích phân.}
+\chaptersummary{Chương này trình bày khái niệm giới hạn hàm số, tính liên tục và đạo hàm như tốc độ biến thiên tức thời.}
+\chapter{Giới hạn và Đạo hàm}
+
+\section{Giới hạn của hàm số}
+\sectionintro{Ta khảo sát xu hướng giá trị của $f(x)$ khi biến $x$ tiến dần về một điểm $a$.}
+
+\begin{definition}[Giới hạn hàm số]
+  Ta viết $\lim_{x \to a} f(x) = L$ nếu giá trị $f(x)$ tiến gần tùy ý tới $L$ khi $x$ đủ gần $a$ ($x \neq a$).
+\end{definition}
+
+\marginbox{Luôn kiểm tra cả giới hạn trái và giới hạn phải đối với hàm cho bởi nhiều công thức.}
+
+\begin{theorem}[title={Các quy tắc tính giới hạn}, accent=blue]
+  Nếu $\lim_{x \to a} f(x)$ và $\lim_{x \to a} g(x)$ cùng tồn tại thì $\lim_{x \to a}[f(x) + g(x)] = \lim_{x \to a} f(x) + \lim_{x \to a} g(x)$.
+\end{theorem}
+
+\begin{example}
+  Tính $\lim_{x \to 2} \frac{x^2 - 4}{x - 2}$.
+  \solution Phân tích tử thức: $\frac{(x-2)(x+2)}{x-2} = x + 2$ với $x \neq 2$, suy ra giới hạn bằng $2 + 2 = 4$.
+\end{example}
+
+\begin{quickcheck}
+  \exercise Tính $\lim_{x \to 3} (2x^2 - 5)$.
+  \exercise Tính $\lim_{x \to 0} \frac{\sin x}{x}$.
+\end{quickcheck}
+\begin{quickcheckanswers}
+  \qcanswer{1}{$13$}
+  \qcanswer{2}{$1$}
+\end{quickcheckanswers}
+
+\begin{exerciseset}
+  \exgroup{1--2}{Tính các giới hạn sau bằng quy tắc đại số.}
+  \exercise $\lim_{x \to 1} (3x^3 - 2x + 7)$
+  \exercise $\lim_{x \to -2} \frac{x^2 + 5x + 6}{x + 2}$
+\end{exerciseset}
+
+% ===========================================================================
+% CHƯƠNG 2: TÍCH PHÂN
+% ===========================================================================
+\chapternote{Định lý cơ bản của Giải tích nối liền bài toán tiếp tuyến với bài toán diện tích.}
+\chaptersummary{Chương này giới thiệu nguyên hàm, tổng Riemann và tích phân xác định.}
+\chapter{Tích phân và Ứng dụng}
+
+\section{Nguyên hàm và Tích phân xác định}
+\sectionintro{Tích phân xác định biểu diễn tổng tích lũy liên tục trên một đoạn $[a, b]$.}
+
+\begin{theorem}[title={Định lý cơ bản của Giải tích}, accent=teal]
+  Nếu $f$ liên tục trên $[a, b]$ và $F$ là một nguyên hàm của $f$ trên $[a, b]$ thì $\int_a^b f(x)\,dx = F(b) - F(a)$.
+\end{theorem}
+
+\begin{example}
+  Tính tích phân $\int_0^1 (3x^2 + 2x)\,dx$.
+  \solution Ta có $\int_0^1 (3x^2 + 2x)\,dx = \bigl[x^3 + x^2\bigr]_0^1 = 2$.
+\end{example}
+
+\begin{exerciseset}
+  \exgroup{1--2}{Tính các tích phân xác định sau.}
+  \exercise $\int_0^2 (x^2 + 1)\,dx$
+  \exercise $\int_0^{\pi/2} \cos x\,dx$
+\end{exerciseset}
+\end{document}

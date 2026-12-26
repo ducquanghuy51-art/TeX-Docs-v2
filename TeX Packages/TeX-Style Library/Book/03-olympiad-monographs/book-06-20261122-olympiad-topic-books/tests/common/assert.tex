@@ -1,0 +1,10 @@
+% Tiện ích khẳng định cho test. Lỗi khẳng định in "! ASSERT-FAIL ..." vào log.
+\makeatletter
+\newcommand\olassertref[2]{%
+  \expandafter\expandafter\expandafter\ol@fstx\csname r@#1\endcsname\relax
+  \edef\ol@ty{#2}%
+  \ifx\ol@tx\ol@ty\else\errmessage{ASSERT-FAIL: ref #1 = \ol@tx, mong doi #2}\fi}
+\def\ol@fstx#1#2\relax{\def\ol@tx{#1}}
+\newcommand\olassertmacro[2]{%
+  \ifx#1#2\else\errmessage{ASSERT-FAIL: macro \string#1 khac \string#2}\fi}
+\makeatother

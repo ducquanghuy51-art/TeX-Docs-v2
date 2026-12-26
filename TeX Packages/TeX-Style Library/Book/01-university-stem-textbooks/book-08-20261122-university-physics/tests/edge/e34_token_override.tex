@@ -1,0 +1,17 @@
+% BUG-50: every design value has one source, so a preamble override must reach the output.
+\documentclass{article}
+\usepackage{pearson_physics_pages}
+\renewcommand{\PTStrokeCaution}{4.1pt}
+\renewcommand{\PTVecWidth}{5.1pt}
+\renewcommand{\PTTabWidth}{201pt}
+\renewcommand{\PTStrokeHeading}{3.3pt}
+\renewcommand{\PTStrokeBox}{2.7pt}
+\renewcommand{\PTStrokeHair}{1.9pt}
+\begin{document}
+\ChapterOpenerKit{1}{none}{Intro.}{Q}{\item goal}
+\clearpage
+\CautionBox{H}{Body}
+\WorkedExample{1.1}{N}{p}{a}{b}{c}
+\TestYourUnderstanding{1.1}{q}
+\input{figures/fig_1_35.tikz}
+\end{document}
