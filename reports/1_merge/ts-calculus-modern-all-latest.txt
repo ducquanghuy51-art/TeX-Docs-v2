@@ -1,0 +1,5 @@
+status: success
+sha: 610a293c3e7778d02d849582216378c458fc22ee
+job: ts-calculus-modern-all-latest
+
+full (calculus-modern, all): OK
