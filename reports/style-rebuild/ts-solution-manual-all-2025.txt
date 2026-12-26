@@ -1,44 +1,10 @@
 status: failure
-sha: d0f6a1f673db62f01f0058f64c5e15cb547bb0a8
+sha: b17cfd141b512628998cd989b96fadf00426cdeb
 job: ts-solution-manual-all-2025
 
-FAIL: matrix solution-manual screen+color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix solution-manual print+color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix solution-manual screen+gray: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix solution-manual screen+dark: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: ua2 solution-manual: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
- tagpdf driver for luatex
-Lua module: tagpdf 2026-01-29 v0.99y tagpdf lua code
-Inserting `tagpdf.rewrite-softhyphen' in `pre_shaping_filter'.
-Inserting `tagpdf.rewrite-softhyphen' in `post_shaping_filter'.
-Inserting `tagpdf' in `linksplit'.) (/home/runner/work/_temp/setup-texlive-action/2025/texmf-dist/tex/latex/tagpdf/tagpdf-mc-code-lua.sty
-Package: tagpdf-mc-code-lua 2026-01-29 v0.99y tagpdf - mc code only for the luamode 
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-mathml.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-book.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-lab.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
-FAIL: compute solution-manual color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: compute solution-manual gray: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: visual solution-manual: fload).
+FAIL: visual solution-manual: FAIL: [T7] conformance-page-01.png: md5 2e8f8191e24427a72bbaf7414a7aadc7 not in ['679d2fec7041dd1a9faeb9b42e4dcdf6']
+FAIL: [T7] conformance-page-02.png: md5 d38173a9a9e56637a81d562548e4c871 not in ['ce648936b623b5b9a812339f46877e71']
+FAIL: [T7] conformance-page-03.png: md5 2a1e6508c97b164452bb9f52cf61b718 not in ['7a1eb254ff129950ef046aed0622adc9']
+FAIL: [T7] conformance-page-04.png: md5 6f65127a452db63bb692360c7eb7524c not in ['36210cb081c7309d6514e605bd910dc3']
+FAIL: [T7] showcase-page-01.png: md5 030e29d9cd7a3bc91dd14782b009b33a not in ['8511eeb258015328d1ff98c6ce5915c2', 'de8c263b38b2ac0f84dd4d7cce074f65']
 
-For immediate help type H <return>\use_none:n                                                
-                                                                                                                                                                                                                                              
-l.12 \ts_fonts_apply_preset:n { sans-modern }
-                                             
-
-Here is how much of LuaTeX's memory you used:
- 11079 strings out of 476076
- 100000,953878 words of node,token memory allocated
- 420 words of node memory still in use:
-   3 hlist, 1 rule, 1 dir, 3 kern, 1 glyph, 5 attribute, 52 glue_spec, 5 attribute_list, 2 if_stack, 1 write, 1 pdf_colorstack nodes
-   avail lists: 2:13,3:2,5:7,7:2,9:2
- 33407 multiletter control sequences out of 65536+600000
- 20 fonts using 2268271 bytes
- 104i,0n,126p,322b,261s stack positions out of 10000i,1000n,20000p,200000b,200000s
-!  ==> Fatal error occurred, no output PDF file produced!
-
-FAIL: install solution-manual: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
