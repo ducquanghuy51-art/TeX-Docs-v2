@@ -68,7 +68,12 @@
         \RequirePackage[unicode=true, hidelinks, pdfusetitle]{hyperref}
       }
     \IfPackageLoadedF { bookmark }
-      { \RequirePackage{bookmark} }
+      {
+        \tl_set_eq:Nc \l_tmpa_tl { @classoptionslist }
+        \tl_set:cn { @classoptionslist } { }
+        \RequirePackage{bookmark}
+        \tl_set_eq:cN { @classoptionslist } \l_tmpa_tl
+      }
     \bool_if:NT \g_@@_meta_bool
       {
         \IfPackageLoadedT { hyperref }
