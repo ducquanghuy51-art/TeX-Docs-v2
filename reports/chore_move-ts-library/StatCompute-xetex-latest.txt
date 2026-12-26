@@ -1,0 +1,7 @@
+status: success
+sha: 5552896fb26fb73f54ed5a4cca93e465265bc10a
+job: StatCompute-xetex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  StatCompute: l3build check
+ĐẠT
