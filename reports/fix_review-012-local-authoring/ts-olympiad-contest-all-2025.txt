@@ -1,0 +1,5 @@
+status: success
+sha: 7c6e524cfe504b237ad0024e2e20bf3751ae62e5
+job: ts-olympiad-contest-all-2025
+
+full (olympiad-contest, all): OK
