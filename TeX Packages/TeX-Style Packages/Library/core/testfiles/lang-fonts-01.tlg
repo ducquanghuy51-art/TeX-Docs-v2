@@ -14,6 +14,18 @@ vi-custom=Nhan moi
 ============================================================
 TEST 2: fonts-all-presets-load
 ============================================================
+Package microtype Info: Setting up font `TU/texgyretermes-math.otf(0)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `texgyretermes-math.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyretermes-math.otf(1)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/texgyretermes-math.otf(1)/m/n --> TU/texgyretermes-math.otf(1)/m/n on input line ....
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
@@ -26,6 +38,47 @@ LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
 (Font)                  TU/texgyretermes-math.otf(3)/m/n --> TU/texgyretermes-math.otf(3)/m/n on input line ....
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
 (Font)                  TU/texgyretermes-math.otf(3)/b/n --> TU/texgyretermes-math.otf(3)/b/n on input line ....
+Package microtype Info: Setting up font `TU/texgyretermes-math.otf(1)/m/n/8.103' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyretermes-math.otf(1)/m/n/6.0225' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `OML/cmm/m/it/10.95' on input line ....
+Package microtype Info: ... No protrusion.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `OML/cmm/m/it/8.103' on input line ....
+Package microtype Info: ... No protrusion.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `OML/cmm/m/it/6.0225' on input line ....
+Package microtype Info: ... No protrusion.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyretermes-math.otf(2)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyretermes-math.otf(2)/m/n/8.103' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyretermes-math.otf(2)/m/n/6.0225' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyretermes-math.otf(3)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyretermes-math.otf(3)/m/n/8.103' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyretermes-math.otf(3)/m/n/6.0225' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 Package fontspec Info: 
 (fontspec)             Font family 'texgyrepagella-regular.otf(0)' created for font 'texgyrepagella-regular.otf' with options [Ligatures=TeX,Renderer=Node,Ligatures=TeX,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf].
 (fontspec)              
@@ -39,18 +92,38 @@ Package fontspec Info:
 (fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.: <->"[texgyrepagella-italic.otf]:mode=node;script=latn;language=dflt;+tlig;+smcp;"
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"[texgyrepagella-bolditalic.otf]:mode=node;script=latn;language=dflt;+tlig;"
 (fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.: <->"[texgyrepagella-bolditalic.otf]:mode=node;script=latn;language=dflt;+tlig;+smcp;"
+Package microtype Info: Setting up font `TU/texgyrepagella-regular.otf(0)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `texgyrepagella-regular.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 Package fontspec Info: 
 (fontspec)             Font family 'texgyrepagella-math.otf(0)' created for font 'texgyrepagella-math.otf' with options [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,RawFeature={mathfontdimen=xetex}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.: <->"[texgyrepagella-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;"
+Package microtype Info: Setting up font `TU/texgyrepagella-math.otf(0)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `texgyrepagella-math.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 Package fontspec Info: 
 (fontspec)             Font family 'texgyrepagella-math.otf(1)' created for font 'texgyrepagella-math.otf' with options [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=9.5265-},{Size=7.06275-9.5265,Font=texgyrepagella-math.otf,Style=MathScript},{Size=-7.06275,Font=texgyrepagella-math.otf,Style=MathScriptScript}},RawFeature={mathfontdimen=xetex}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.: <9.5265->"[texgyrepagella-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;"<7.06275-9.5265>"[texgyrepagella-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=0;"<-7.06275>"[texgyrepagella-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=1;"
+Package microtype Info: Setting up font `TU/texgyrepagella-math.otf(1)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/texgyretermes-math.otf(1)/m/n --> TU/texgyrepagella-math.otf(1)/m/n on input line ....
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
@@ -75,6 +148,38 @@ LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
 (Font)                  TU/texgyretermes-math.otf(3)/m/n --> TU/texgyrepagella-math.otf(3)/m/n on input line ....
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
 (Font)                  TU/texgyretermes-math.otf(3)/b/n --> TU/texgyrepagella-math.otf(3)/b/n on input line ....
+Package microtype Info: Setting up font `TU/texgyrepagella-math.otf(1)/m/n/8.103' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyrepagella-math.otf(1)/m/n/6.0225' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyrepagella-math.otf(2)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyrepagella-math.otf(2)/m/n/8.103' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyrepagella-math.otf(2)/m/n/6.0225' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyrepagella-math.otf(3)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyrepagella-math.otf(3)/m/n/8.103' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyrepagella-math.otf(3)/m/n/6.0225' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 Package fontspec Info: 
 (fontspec)             Font family 'FiraSans-Regular.otf(0)' created for font 'FiraSans-Regular.otf' with options [Ligatures=TeX,Renderer=Node,Ligatures=TeX,BoldFont=FiraSans-Bold.otf,ItalicFont=FiraSans-Italic.otf,BoldItalicFont=FiraSans-BoldItalic.otf].
 (fontspec)              
@@ -120,6 +225,14 @@ Package fontspec Info:
 (fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.: <->"[LibertinusSerif-Italic.otf]:mode=node;script=latn;language=dflt;+tlig;+smcp;"
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"[LibertinusSerif-BoldItalic.otf]:mode=node;script=latn;language=dflt;+tlig;"
 (fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.: <->"[LibertinusSerif-BoldItalic.otf]:mode=node;script=latn;language=dflt;+tlig;+smcp;"
+Package microtype Info: Setting up font `TU/LibertinusSerif-Regular.otf(0)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `LibertinusSerif-Regular.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 Package fontspec Info: 
 (fontspec)             Font family 'texgyreheroscn-regular.otf(0)' created for font 'texgyreheroscn-regular.otf' with options [Ligatures=TeX,Renderer=Node,Ligatures=TeX,BoldFont=texgyreheroscn-bold.otf,ItalicFont=texgyreheroscn-italic.otf,BoldItalicFont=texgyreheroscn-bolditalic.otf].
 (fontspec)              
@@ -146,12 +259,24 @@ Package fontspec Info:
 (fontspec)              This font family consists of the following NFSS series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.: <->"[LibertinusMath-Regular.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;"
+Package microtype Info: Setting up font `TU/LibertinusMath-Regular.otf(0)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `LibertinusMath-Regular.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 Package fontspec Info: 
 (fontspec)             Font family 'LibertinusMath-Regular.otf(1)' created for font 'LibertinusMath-Regular.otf' with options [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=9.855-},{Size=7.665-9.855,Font=LibertinusMath-Regular.otf,Style=MathScript},{Size=-7.665,Font=LibertinusMath-Regular.otf,Style=MathScriptScript}},RawFeature={mathfontdimen=xetex}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.: <9.855->"[LibertinusMath-Regular.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;"<7.665-9.855>"[LibertinusMath-Regular.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=0;"<-7.665>"[LibertinusMath-Regular.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=1;"
+Package microtype Info: Setting up font `TU/LibertinusMath-Regular.otf(1)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/texgyrepagella-math.otf(1)/m/n --> TU/LibertinusMath-Regular.otf(1)/m/n on input line ....
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
@@ -176,6 +301,44 @@ LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
 (Font)                  TU/texgyrepagella-math.otf(3)/m/n --> TU/LibertinusMath-Regular.otf(3)/m/n on input line ....
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
 (Font)                  TU/texgyrepagella-math.otf(3)/b/n --> TU/LibertinusMath-Regular.otf(3)/b/n on input line ....
+Package microtype Info: Setting up font `TU/LibertinusMath-Regular.otf(1)/m/n/8.76' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/LibertinusMath-Regular.otf(1)/m/n/6.57' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `OML/cmm/m/it/8.76' on input line ....
+Package microtype Info: ... No protrusion.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `OML/cmm/m/it/6.57' on input line ....
+Package microtype Info: ... No protrusion.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/LibertinusMath-Regular.otf(2)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/LibertinusMath-Regular.otf(2)/m/n/8.76' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/LibertinusMath-Regular.otf(2)/m/n/6.57' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/LibertinusMath-Regular.otf(3)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/LibertinusMath-Regular.otf(3)/m/n/8.76' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/LibertinusMath-Regular.otf(3)/m/n/6.57' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/LibertinusMath-Regular.otf(1)/m/n --> TU/LibertinusMath-Regular.otf(1)/m/n on input line ....
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
@@ -199,6 +362,14 @@ Package fontspec Info:
 (fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: <->"[SourceSerif4-Bold.otf]:mode=node;script=latn;language=dflt;+tlig;+smcp;"
 (fontspec)             - 'italic' (m/it) with NFSS spec.: <->"[SourceSerif4-RegularIt.otf]:mode=node;script=latn;language=dflt;+tlig;"
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"[SourceSerif4-BoldIt.otf]:mode=node;script=latn;language=dflt;+tlig;"
+Package microtype Info: Setting up font `TU/SourceSerif4-Regular.otf(0)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `SourceSerif4-Regular.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 Package fontspec Info: 
 (fontspec)             Font family 'SourceSans3-Regular.otf(0)' created for font 'SourceSans3-Regular.otf' with options [Ligatures=TeX,Renderer=Node,Ligatures=TeX,BoldFont=SourceSans3-Bold.otf,ItalicFont=SourceSans3-RegularIt.otf,BoldItalicFont=SourceSans3-BoldIt.otf].
 (fontspec)              
@@ -235,6 +406,14 @@ Package fontspec Info:
 (fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.: <->"[texgyreschola-italic.otf]:mode=node;script=latn;language=dflt;+tlig;+smcp;"
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"[texgyreschola-bolditalic.otf]:mode=node;script=latn;language=dflt;+tlig;"
 (fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.: <->"[texgyreschola-bolditalic.otf]:mode=node;script=latn;language=dflt;+tlig;+smcp;"
+Package microtype Info: Setting up font `TU/texgyreschola-regular.otf(0)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `texgyreschola-regular.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 Package fontspec Info: 
 (fontspec)             Font family 'LibreFranklin-Regular.otf(0)' created for font 'LibreFranklin-Regular.otf' with options [Ligatures=TeX,Renderer=Node,Ligatures=TeX,BoldFont=LibreFranklin-Bold.otf,ItalicFont=LibreFranklin-Italic.otf,BoldItalicFont=LibreFranklin-BoldItalic.otf].
 (fontspec)              
@@ -250,12 +429,24 @@ Package fontspec Info:
 (fontspec)              This font family consists of the following NFSS series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.: <->"[texgyreschola-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;"
+Package microtype Info: Setting up font `TU/texgyreschola-math.otf(0)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `texgyreschola-math.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 Package fontspec Info: 
 (fontspec)             Font family 'texgyreschola-math.otf(1)' created for font 'texgyreschola-math.otf' with options [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=9.69075-},{Size=7.50075-9.69075,Font=texgyreschola-math.otf,Style=MathScript},{Size=-7.50075,Font=texgyreschola-math.otf,Style=MathScriptScript}},RawFeature={mathfontdimen=xetex}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.: <9.69075->"[texgyreschola-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;"<7.50075-9.69075>"[texgyreschola-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=0;"<-7.50075>"[texgyreschola-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=1;"
+Package microtype Info: Setting up font `TU/texgyreschola-math.otf(1)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/LibertinusMath-Regular.otf(1)/m/n --> TU/texgyreschola-math.otf(1)/m/n on input line ....
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
@@ -280,6 +471,41 @@ LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
 (Font)                  TU/LibertinusMath-Regular.otf(3)/m/n --> TU/texgyreschola-math.otf(3)/m/n on input line ....
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
 (Font)                  TU/LibertinusMath-Regular.otf(3)/b/n --> TU/texgyreschola-math.otf(3)/b/n on input line ....
+Package microtype Info: Setting up font `TU/texgyreschola-math.otf(1)/m/n/8.4315' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyreschola-math.otf(1)/m/n/6.57' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `OML/cmm/m/it/8.4315' on input line ....
+Package microtype Info: ... No protrusion.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyreschola-math.otf(2)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyreschola-math.otf(2)/m/n/8.4315' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyreschola-math.otf(2)/m/n/6.57' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyreschola-math.otf(3)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyreschola-math.otf(3)/m/n/8.4315' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/texgyreschola-math.otf(3)/m/n/6.57' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 Package fontspec Info: 
 (fontspec)             Font family 'lmroman10-regular.otf(0)' created for font 'lmroman10-regular.otf' with options [Ligatures=TeX,Renderer=Node,Ligatures=TeX,BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf].
 (fontspec)              
@@ -289,6 +515,14 @@ Package fontspec Info:
 (fontspec)             - 'bold' (b/n) with NFSS spec.: <->"[lmroman10-bold.otf]:mode=node;script=latn;language=dflt;+tlig;"
 (fontspec)             - 'italic' (m/it) with NFSS spec.: <->"[lmroman10-italic.otf]:mode=node;script=latn;language=dflt;+tlig;"
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"[lmroman10-bolditalic.otf]:mode=node;script=latn;language=dflt;+tlig;"
+Package microtype Info: Setting up font `TU/lmroman10-regular.otf(0)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmroman10-regular.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 Package fontspec Info: 
 (fontspec)             Font family 'lmsans10-regular.otf(0)' created for font 'lmsans10-regular.otf' with options [Ligatures=TeX,Renderer=Node,Ligatures=TeX,BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf].
 (fontspec)              
@@ -311,12 +545,24 @@ Package fontspec Info:
 (fontspec)              This font family consists of the following NFSS series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.: <->"[latinmodern-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;"
+Package microtype Info: Setting up font `TU/latinmodern-math.otf(0)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `latinmodern-math.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 Package fontspec Info: 
 (fontspec)             Font family 'latinmodern-math.otf(1)' created for font 'latinmodern-math.otf' with options [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=9.3075-},{Size=6.57-9.3075,Font=latinmodern-math.otf,Style=MathScript},{Size=-6.57,Font=latinmodern-math.otf,Style=MathScriptScript}},RawFeature={mathfontdimen=xetex}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.: <9.3075->"[latinmodern-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;"<6.57-9.3075>"[latinmodern-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=0;"<-6.57>"[latinmodern-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=1;"
+Package microtype Info: Setting up font `TU/latinmodern-math.otf(1)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/texgyreschola-math.otf(1)/m/n --> TU/latinmodern-math.otf(1)/m/n on input line ....
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
@@ -341,6 +587,52 @@ LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
 (Font)                  TU/texgyreschola-math.otf(3)/m/n --> TU/latinmodern-math.otf(3)/m/n on input line ....
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
 (Font)                  TU/texgyreschola-math.otf(3)/b/n --> TU/latinmodern-math.otf(3)/b/n on input line ....
+Package microtype Info: Setting up font `TU/latinmodern-math.otf(1)/m/n/7.665' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/latinmodern-math.otf(1)/m/n/5.475' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `OML/cmm/m/it/7.665' on input line ....
+Package microtype Info: ... No protrusion.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `OML/cmm/m/it/5.475' on input line ....
+Package microtype Info: ... No protrusion.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/latinmodern-math.otf(2)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/latinmodern-math.otf(2)/m/n/7.665' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/latinmodern-math.otf(2)/m/n/5.475' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/latinmodern-math.otf(3)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/latinmodern-math.otf(3)/m/n/7.665' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/latinmodern-math.otf(3)/m/n/5.475' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
+Package microtype Info: Setting up font `TU/SourceSans3-Regular.otf(0)/m/n/10.95' on input line ....
+Package microtype Info: ... Loading protrusion list `T1-default'.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `SourceSans3-Regular.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package microtype Info: ... : First loading protrusion list `default'.
+Package microtype Info: ... No expansion.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/latinmodern-math.otf(1)/m/n --> TU/LibertinusMath-Regular.otf(1)/m/n on input line ....
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
