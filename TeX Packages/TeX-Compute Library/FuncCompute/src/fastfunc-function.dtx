@@ -53,6 +53,103 @@
         \tc_object_put:nV { param } \l_@@_fn_pm_tl
       }
   }
+\fp_new:N \l_@@_fn_xa_fp
+\fp_new:N \l_@@_fn_xb_fp
+\fp_new:N \l_@@_fn_xm_fp
+\fp_new:N \l_@@_fn_fa_fp
+\fp_new:N \l_@@_fn_fb_fp
+\fp_new:N \l_@@_fn_fm_fp
+\fp_new:N \l_@@_fn_fprev_fp
+\fp_new:N \l_@@_fn_fcur_fp
+\fp_new:N \l_@@_fn_fnext_fp
+\fp_new:N \l_@@_fn_lo_fp
+\fp_new:N \l_@@_fn_hi_fp
+\fp_new:N \l_@@_fn_step_fp
+\seq_new:N \l_@@_fn_roots_seq
+\seq_new:N \l_@@_fn_extr_seq
+\cs_new_protected:Npn \@@_fn_eval:Nn #1#2
+  {
+    \tc_expr_fp:VeN \l_@@_fn_expr_tl { x = \fp_eval:n {#2} } \l_@@_fn_val_tl
+    \fp_set:Nn #1 { \l_@@_fn_val_tl }
+  }
+\cs_new_protected:Npn \@@_fn_bisect:
+  {
+    \int_step_inline:nn { 14 }
+      {
+        \fp_set:Nn \l_@@_fn_xm_fp { (\l_@@_fn_xa_fp + \l_@@_fn_xb_fp) / 2 }
+        \@@_fn_eval:Nn \l_@@_fn_fm_fp { \l_@@_fn_xm_fp }
+        \fp_compare:nNnTF { \l_@@_fn_fa_fp * \l_@@_fn_fm_fp } < { 0 }
+          {
+            \fp_set_eq:NN \l_@@_fn_xb_fp \l_@@_fn_xm_fp
+            \fp_set_eq:NN \l_@@_fn_fb_fp \l_@@_fn_fm_fp
+          }
+          {
+            \fp_set_eq:NN \l_@@_fn_xa_fp \l_@@_fn_xm_fp
+            \fp_set_eq:NN \l_@@_fn_fa_fp \l_@@_fn_fm_fp
+          }
+      }
+    \fp_set:Nn \l_@@_fn_xm_fp
+      { round( (\l_@@_fn_xa_fp + \l_@@_fn_xb_fp) / 2 , 4 ) }
+    \seq_put_right:Ne \l_@@_fn_roots_seq { \fp_use:N \l_@@_fn_xm_fp }
+  }
+\cs_new_protected:Npn \@@_fn_scan:
+  {
+    \seq_clear:N \l_@@_fn_roots_seq
+    \seq_clear:N \l_@@_fn_extr_seq
+    \fp_set:Nn \l_@@_fn_lo_fp { -5 }
+    \fp_set:Nn \l_@@_fn_hi_fp { 5 }
+    \fp_set:Nn \l_@@_fn_step_fp { 0.5 }
+    \int_step_inline:nnn { 0 } { 20 }
+      {
+        \fp_set:Nn \l_@@_fn_xm_fp
+          { \l_@@_fn_lo_fp + #1 * \l_@@_fn_step_fp }
+        \@@_fn_eval:Nn \l_@@_fn_fcur_fp { \l_@@_fn_xm_fp }
+        \fp_compare:nNnT { abs(\l_@@_fn_fcur_fp) } < { 1e-6 }
+          {
+            \seq_put_right:Ne \l_@@_fn_roots_seq
+              { \fp_eval:n { round(\l_@@_fn_xm_fp, 4) } }
+          }
+        \int_compare:nNnT { #1 } > { 0 }
+          {
+            \fp_compare:nNnT { \l_@@_fn_fprev_fp * \l_@@_fn_fcur_fp } < { 0 }
+              {
+                \fp_set:Nn \l_@@_fn_xa_fp
+                  { \l_@@_fn_xm_fp - \l_@@_fn_step_fp }
+                \fp_set_eq:NN \l_@@_fn_xb_fp \l_@@_fn_xm_fp
+                \fp_set_eq:NN \l_@@_fn_fa_fp \l_@@_fn_fprev_fp
+                \fp_set_eq:NN \l_@@_fn_fb_fp \l_@@_fn_fcur_fp
+                \@@_fn_bisect:
+              }
+          }
+        \int_compare:nNnT { #1 } > { 0 }
+          {
+            \int_compare:nNnT { #1 } < { 20 }
+              {
+                \@@_fn_eval:Nn \l_@@_fn_fnext_fp
+                  { \l_@@_fn_xm_fp + \l_@@_fn_step_fp }
+                \bool_lazy_or:nnT
+                  {
+                    \bool_lazy_and_p:nn
+                      { \fp_compare_p:nNn { \l_@@_fn_fcur_fp } < { \l_@@_fn_fprev_fp } }
+                      { \fp_compare_p:nNn { \l_@@_fn_fcur_fp } < { \l_@@_fn_fnext_fp } }
+                  }
+                  {
+                    \bool_lazy_and_p:nn
+                      { \fp_compare_p:nNn { \l_@@_fn_fcur_fp } > { \l_@@_fn_fprev_fp } }
+                      { \fp_compare_p:nNn { \l_@@_fn_fcur_fp } > { \l_@@_fn_fnext_fp } }
+                  }
+                  {
+                    \seq_put_right:Ne \l_@@_fn_extr_seq
+                      {
+                        ( \fp_eval:n { round(\l_@@_fn_xm_fp, 4) } ,
+                        ~ \fp_eval:n { round(\l_@@_fn_fcur_fp, 4) } )
+                      }
+                  }
+              }
+          }
+        \fp_set_eq:NN \l_@@_fn_fprev_fp \l_@@_fn_fcur_fp
+      }
+  }
 \cs_new_protected:Npn \fastfunc_function_solve:
   {
     \tl_set:Ne \l_@@_fn_expr_tl { \tc_object_item:n { expr } }
@@ -80,6 +177,7 @@
           { \tl_set:Nn \l_@@_fn_sym_tl { odd } }
           { \tl_set:Nn \l_@@_fn_sym_tl { none } }
       }
+    \@@_fn_scan:
     \tc_object_put:ne { value }
       { \fp_eval:n { round ( \l_@@_fn_val_tl , 6 ) } }
     \tc_object_put:nn { domain } { R }
@@ -87,8 +185,8 @@
     \tc_object_put:nn { inverse } { }
     \tc_object_put:nn { continuity } { continuous }
     \tc_object_put:nn { differentiability } { smooth }
-    \tc_object_put:nn { roots } { }
-    \tc_object_put:nn { extrema } { }
+    \tc_object_put:ne { roots } { \seq_use:Nn \l_@@_fn_roots_seq { ,~ } }
+    \tc_object_put:ne { extrema } { \seq_use:Nn \l_@@_fn_extr_seq { ,~ } }
     \tc_object_put:nn { asymptotes } { }
     \tc_object_put:nn { param-condition } { }
   }

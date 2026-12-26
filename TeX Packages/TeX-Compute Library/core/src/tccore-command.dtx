@@ -444,7 +444,37 @@
         \tl_set:Nn #2 {#1}
         \@@_command_apply_decimals:N #2
       }
-      { \@@_command_format_text:nN {#1} #2 }
+      {
+        \@@_command_format_pair_list:nNTF {#1} #2
+          { }
+          { \@@_command_format_text:nN {#1} #2 }
+      }
+  }
+\prg_new_protected_conditional:Npnn \@@_command_format_pair_list:nN #1#2 { TF }
+  {
+    \bool_set_true:N \l_tmpa_bool
+    \int_zero:N \l_tmpa_int
+    \tl_map_inline:nn {#1}
+      {
+        \int_incr:N \l_tmpa_int
+        \@@_command_if_pair:nF {##1}
+          { \bool_set_false:N \l_tmpa_bool }
+      }
+    \bool_lazy_and:nnTF
+      { \l_tmpa_bool }
+      { \int_compare_p:nNn { \l_tmpa_int } > { 0 } }
+      {
+        \seq_clear:N \l_tmpa_seq
+        \tl_map_inline:nn {#1}
+          {
+            \tl_set:Nn \l_tmpb_tl {##1}
+            \@@_command_apply_decimals:N \l_tmpb_tl
+            \seq_put_right:NV \l_tmpa_seq \l_tmpb_tl
+          }
+        \tl_set:Ne #2 { ( \seq_use:Nn \l_tmpa_seq { ,~ } ) }
+        \prg_return_true:
+      }
+      { \prg_return_false: }
   }
 %    \end{macrocode}
 % A rational that a solver stored as |{p}{q}|: two items, neither a group,

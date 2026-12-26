@@ -28,9 +28,9 @@
 \cs_new_protected:Npn \fastgraph_graph_draw:
   {
     \tc_draw_begin:n { -2 , 2 , -2 , 2 }
-    \tc_draw_node:nnnn { point } { n1 } { (-1,0) } { $A$ }
-    \tc_draw_node:nnnn { point } { n2 } { (0,1) } { $B$ }
-    \tc_draw_node:nnnn { point } { n3 } { (1,0) } { $C$ }
+    \tc_draw_node:nnnn { tree.node } { n1 } { (-1,0) } { $A$ }
+    \tc_draw_node:nnnn { tree.node } { n2 } { (0,1) } { $B$ }
+    \tc_draw_node:nnnn { tree.node } { n3 } { (1,0) } { $C$ }
     \tc_draw_edge:nnnn { edge } { n1 } { n2 } { }
     \tc_draw_edge:nnnn { edge } { n2 } { n3 } { }
     \tc_draw_end:
