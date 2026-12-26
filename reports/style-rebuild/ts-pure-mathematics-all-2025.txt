@@ -1,10 +1,5 @@
-status: failure
-sha: b17cfd141b512628998cd989b96fadf00426cdeb
+status: success
+sha: 57d245dbff68a6ba7b2fba73c56cf0f8d169d9be
 job: ts-pure-mathematics-all-2025
 
-FAIL: visual pure-mathematics: FAIL: [T7] conformance-page-01.png: md5 998e90080e475c3255f83467c4b650bf not in ['9fcbeb0e82e6bd07f2c21cab1ff8ad7a']
-FAIL: [T7] conformance-page-02.png: md5 db9ed46624f6f34bbcd024c4e4b1f69e not in ['3e92d5c833e6099bd5617a6c2e86860a']
-FAIL: [T7] conformance-page-03.png: md5 c51142cc784616be250b51edb0b0dcf4 not in ['ee80ce274ffd675c62ebf6efac5a717b']
-FAIL: [T7] conformance-page-04.png: md5 566585bbb6ee68c023feda21ff465038 not in ['0ba9533884a0d0ec13ac42ba3d7b9b49']
-FAIL: [T7] showcase-page-01.png: md5 4c0735b6ddb26952f66de9c39f400c21 not in ['8f46dda94c2cccd8c5cd20f736b3750a']
-
+full (pure-mathematics, all): OK
