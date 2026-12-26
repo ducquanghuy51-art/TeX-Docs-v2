@@ -1,38 +1,7 @@
 status: success
-sha: bb067d2f96f9ea82218121ec6ea2d1f4b54abd2c
+sha: c4a0b1910b39165d00c7cedf8412b249d7eef289
 job: ts-bless
 
 === IMAGES cornell ===
 TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
-FAIL: [T7] cornell/showcase: default compile failed (rc=1)
-Package hyperref Info: Link coloring OFF on input line 7.
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `LibertinusMath-Regular.otf' (encoding: TU).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
-Lua-only attribute ts_frame_outer = 4
-Lua-only attribute ts_frame_inner = 5
-
-! Package tsbook Error: Unknown key '\l_keys_key_str ' on component
-(tsbook)                'BookWriteSpace'.
-
-Type <return> to continue.
- ->\tex_errmessage:D  Package tsbook Error: Unknown key '\l_keys_key_str ' on component
-(tsbook)                'BookWriteSpace'.
-
-Type <return> to continue\use_none:n                                                
-                                                                                                                                                                                                                       
-l.43 \BookWriteSpace[lines=4, style=dots]
-                                         
-
-Here is how much of LuaTeX's memory you used:
- 19398 strings out of 475423
- 125240,1144653 words of node,token memory allocated
- 9847 words of node memory still in use:
-   95 hlist, 7 vlist, 5 rule, 5 disc, 32 local_par, 1 dir, 20 math, 352 glue, 96 kern, 56 penalty, 9 margin_kern, 577 glyph, 250 attribute, 55 glue_spec, 164 attribute_list, 1 write, 1 pdf_dest, 31 pdf_colorstack nodes
-   avail lists: 1:1,2:3,3:14,4:1,5:4,8:34,10:7,11:2
- 42222 multiletter control sequences out of 65536+600000
- 56 fonts using 19716847 bytes
- 103i,4n,125p,999b,274s stack positions out of 10000i,1000n,20000p,200000b,200000s
-!  ==> Fatal error occurred, no output PDF file produced!
-IMAGES_FAILED=cornell
+tsvisual (cornell): OK
