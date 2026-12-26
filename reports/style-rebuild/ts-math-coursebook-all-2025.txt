@@ -1,11 +1,5 @@
-status: failure
-sha: b17cfd141b512628998cd989b96fadf00426cdeb
+status: success
+sha: 57d245dbff68a6ba7b2fba73c56cf0f8d169d9be
 job: ts-math-coursebook-all-2025
 
-FAIL: visual math-coursebook: FAIL: [T7] conformance-page-01.png: md5 5b51263f880971a453caf8d92ae8faca not in ['0427eab3a77c17dc2dee656d2520ef86']
-FAIL: [T7] conformance-page-02.png: md5 d8bff968af952f1cc8a153c4c840ce5e not in ['5f511482e12d34d745fd9ef6a5e52b28']
-FAIL: [T7] conformance-page-03.png: md5 fc687120ea18afc8caf24caafef19f25 not in ['eb719c119bcc4e7674e53fe6ef1cb631']
-FAIL: [T7] conformance-page-04.png: md5 8992a9a2a5ab8ecdf9d5a8ea8100389a not in ['bb73802a19cd46cf89752e780fc99669']
-FAIL: [T7] showcase-page-01.png: md5 6aa6b0a334b78d52ba8cd479f3f2dc9a not in ['35719eb37d651bfa5e1367e0b3655d69', 'a87031e88f8570b72015644d53be52c2']
-FAIL: [T7] showcase-page-02.png: md5 9dd1a5026acce55e76563f52ed64204c not in ['4dc00244bfbf82ac3f6196af353cce71', '8d77a6f5760a1ce7d87869999cc61858']
-
+full (math-coursebook, all): OK
