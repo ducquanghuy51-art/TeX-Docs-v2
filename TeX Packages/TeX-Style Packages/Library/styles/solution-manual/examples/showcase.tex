@@ -1,0 +1,40 @@
+\documentclass[style=solution-manual, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Cẩm nang Lời giải \& Thang chấm},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
+\begin{document}
+\BookCover[badge={v2.0}, tagline={Phân tích bước giải -- Biểu điểm tự cộng}]
+\BookTitlePage[note={Bản mẫu Phụ lục D9}]
+
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Hệ Phương trình Tuyến tính}
+\BookSection{Giải bằng phép khử Gauss}
+
+\begin{BookExample}[title={Giải hệ hai ẩn}]
+  Giải hệ $x + 2y = 5$ và $3x - y = 1$.
+\end{BookExample}
+
+\begin{BookStrategy}[title={Định hướng tư duy}]
+  Khử ẩn $x$ bằng cách trừ $3$ lần phương trình đầu khỏi phương trình thứ hai.
+\end{BookStrategy}
+
+\begin{BookSolution}
+  \BookStep{Khử ẩn $x$}{Ta được $-7y = -14$, suy ra $y = 2$.}
+  \BookStep{Thế ngược}{Thay $y = 2$ vào phương trình đầu: $x = 5 - 4 = 1$.}
+\end{BookSolution}
+
+\begin{BookMarkScheme}
+  Khử đúng ẩn $x$: \BookScore{1} điểm. Tìm đúng nghiệm $(x, y) = (1, 2)$: \BookScore{1} điểm.
+\end{BookMarkScheme}
+
+\BookNote[kind=warning]{Luôn thử lại nghiệm vào cả hai phương trình ban đầu để tránh sai dấu.}
+
+\BookLink[qr=true]{https://github.com/ducquanghuy51-art/TeX-Docs-v2}
+
+\BookBackCover[summary={Cẩm nang mẫu style solution-manual (tsbook v2).}]
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass[style=math-lower-secondary, lang=vi, paper=b5]{tsbook}
+\BookSetup{
+  title  = {Tập hợp và Đa giác Phẳng},
+  author = {TeX-Style Library v2},
+  year   = {2026}
+}
+\begin{document}
+\BookCover[badge={THCS}, tagline={Tập hợp hữu hạn -- Chu vi \& Diện tích}]
+\BookTitlePage[note={Bản mẫu Phụ lục D6}]
+
+\begin{BookFrontMatter}
+\BookContents[depth=2]
+\end{BookFrontMatter}
+
+\BookChapter{Tập hợp Hữu hạn và Hình học Phẳng}
+\BookSection{Các phép toán trên tập hợp}
+
+\begin{BookConcept}[title={Giao và hợp của hai tập hợp}]
+  Với hai tập hợp hữu hạn $A$ và $B$, ta có:
+  \[
+    |A \cup B| = |A| + |B| - |A \cap B|.
+  \]
+\end{BookConcept}
+
+\begin{BookExample}[title={Đếm học sinh câu lạc bộ}]
+  Lớp có $18$ bạn thích Toán, $14$ bạn thích Nhạc và $6$ bạn thích cả hai. Hỏi có bao nhiêu bạn thích ít nhất một môn?
+\end{BookExample}
+
+\begin{BookSolution}
+  Số bạn thích ít nhất một môn là $18 + 14 - 6 = 26$ (bạn).
+\end{BookSolution}
+
+\BookNote[kind=tip]{Hãy vẽ hai vòng tròn giao nhau để không bao giờ đếm lặp phần chung.}
+
+\BookWriteSpace[lines=3, grid=dots]
+
+\begin{BookSummary}
+  Nhớ trừ đi phần giao $|A \cap B|$ khi tính số phần tử của hợp hai tập hợp.
+\end{BookSummary}
+
+\BookBackCover[summary={Tài liệu mẫu style math-lower-secondary (tsbook v2).}]
+\end{document}

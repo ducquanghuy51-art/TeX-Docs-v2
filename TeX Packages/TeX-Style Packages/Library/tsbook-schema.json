@@ -152,6 +152,20 @@
       }
     },
     {
+      "name": "highschool-vn",
+      "title_vi": "Luyện thi & Đề chuẩn THPT",
+      "title_en": "Vietnamese High School Exam",
+      "category": "highschool",
+      "layout": "classic-wide",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#163040",
+        "secondary": "#144B73",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
       "name": "math-coursebook",
       "title_vi": "Sách Giáo khoa Toán",
       "title_en": "Mathematics Coursebook",
@@ -162,6 +176,34 @@
         "ink": "#111827",
         "primary": "#006661",
         "secondary": "#24529E",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "math-lower-secondary",
+      "title_vi": "Toán Trung học Cơ sở",
+      "title_en": "Lower Secondary Mathematics",
+      "category": "highschool",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#015584",
+        "secondary": "#1F4799",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "math-topics",
+      "title_vi": "Chuyên đề Toán Hệ thống",
+      "title_en": "Mathematics by Topics",
+      "category": "highschool",
+      "layout": "asymmetric-margin",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#475E00",
+        "secondary": "#245A94",
         "highlight": "#FEF6DC"
       }
     },
@@ -190,6 +232,20 @@
         "ink": "#111827",
         "primary": "#0E637C",
         "secondary": "#005F73",
+        "highlight": "#FEF6DC"
+      }
+    },
+    {
+      "name": "solution-manual",
+      "title_vi": "Cẩm nang Lời giải & Thang chấm",
+      "title_en": "Solution Manual & Mark Scheme",
+      "category": "highschool",
+      "layout": "classic-wide",
+      "palette_preview": {
+        "canvas": "#FFFFFF",
+        "ink": "#111827",
+        "primary": "#14325F",
+        "secondary": "#006945",
         "highlight": "#FEF6DC"
       }
     }
