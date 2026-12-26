@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `main` (job `TrigCompute-rest-latest`, sha `1cce622`).
+Cập nhật từ nhánh `main` (job `SeqCompute-rest-latest`, sha `1cce622`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
