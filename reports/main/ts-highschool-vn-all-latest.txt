@@ -1,5 +1,5 @@
 status: success
-sha: 008c862901c206350a09ae53ef34f614d8ad0e6c
+sha: 903d8c74db27556e1b7faff96b3f4452cba0f0b2
 job: ts-highschool-vn-all-latest
 
 full (highschool-vn, all): OK
