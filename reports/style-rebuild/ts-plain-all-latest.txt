@@ -1,25 +1,5 @@
-status: failure
-sha: cc0425de461705ddea83bd59a90e931f2c9a2ff3
+status: success
+sha: 2f852f508f0a721f3753bdc369ef5fcbf95f1a5f
 job: ts-plain-all-latest
 
-FAIL: ua2 plain: rc=0 issues={'errors': [], 'warnings': ['Package pdf Warning: PDF standard validation failure.'], 'overfull': [], 'underfull': []}
-tex-lab.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
-Inserting `tagpdf/space' in `pre_shipout_filter'.
-Inserting `tagpdf/mc' in `pre_shipout_filter'.
-Package tagpdf Info: luamml has been enabled and will create a MathML file.
-Package pdf Warning: PDF standard validation failure.
-(pdf)                The UA-standard requires a title in the XMP-metadata. Use
-(pdf)                \title or \hypersetup {pdftitle=.--}
-Package tagpdf Info: Finalizing the tagging structure:
-(tagpdf)             Writing out ~175 structure objects
-(tagpdf)             with ~93 'MC' leaf nodes.
-(tagpdf)             Be patient if there are lots of objects!
-Package tagpdf Info: writing ParentTree
-Package tagpdf Info: writing IDTree
-Package tagpdf Info: writing RoleMap
-Package tagpdf Info: writing ClassMap
-Package tagpdf Info: writing NameSpaces
-Package tagpdf Info: writing StructElems
-Package tagpdf Info: writing Root
+full (plain, all): OK
