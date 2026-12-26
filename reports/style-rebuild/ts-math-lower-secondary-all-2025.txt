@@ -1,5 +1,5 @@
 status: success
-sha: d0f6a1f673db62f01f0058f64c5e15cb547bb0a8
+sha: 57d245dbff68a6ba7b2fba73c56cf0f8d169d9be
 job: ts-math-lower-secondary-all-2025
 
 full (math-lower-secondary, all): OK
