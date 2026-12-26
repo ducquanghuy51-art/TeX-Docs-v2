@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `1_merge` (job `StatCompute-rest-latest`, sha `610a293`).
+Cập nhật từ nhánh `1_merge` (job `TrigCompute-rest-latest`, sha `610a293`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
@@ -18,6 +18,8 @@ Cập nhật từ nhánh `1_merge` (job `StatCompute-rest-latest`, sha `610a293`
 - [1_merge/SetCompute/fastset.pdf](1_merge/SetCompute/fastset.pdf)
 - [1_merge/StatCompute/faststat-user.pdf](1_merge/StatCompute/faststat-user.pdf)
 - [1_merge/StatCompute/faststat.pdf](1_merge/StatCompute/faststat.pdf)
+- [1_merge/TrigCompute/fasttrig-user.pdf](1_merge/TrigCompute/fasttrig-user.pdf)
+- [1_merge/TrigCompute/fasttrig.pdf](1_merge/TrigCompute/fasttrig.pdf)
 - [1_merge/core/tccore-user.pdf](1_merge/core/tccore-user.pdf)
 - [1_merge/core/tccore.pdf](1_merge/core/tccore.pdf)
 - [style-v1-ref/FuncCompute/fastfunc-user.pdf](style-v1-ref/FuncCompute/fastfunc-user.pdf)
