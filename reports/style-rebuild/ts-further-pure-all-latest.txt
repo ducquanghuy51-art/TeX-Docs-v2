@@ -1,5 +1,5 @@
 status: success
-sha: 4fe055b2320b73d30a8762b5e7a5a8f54112d5bc
+sha: 6f70d148a45faf9925f7d6e0a5157ef6ca9418f1
 job: ts-further-pure-all-latest
 
 full (further-pure, all): OK
