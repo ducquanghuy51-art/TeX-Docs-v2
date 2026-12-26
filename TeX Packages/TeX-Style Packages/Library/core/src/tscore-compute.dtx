@@ -46,6 +46,13 @@
       }
   }
 
+\cs_new:Npn \@@_hex_bare:n #1
+  {
+    \directlua{
+      tex.sprint((string.gsub("#1",~"^#+",~"")))
+    }
+  }
+
 \cs_new_protected:Npn \ts_compute_sync_theme:
   {
     \bool_if:NT \g_@@_loaded_bool
@@ -55,19 +62,30 @@
           { \str_gset:Nn \g_@@_mode_str { color } }
         \cs_if_exist:NT \TCDefineTheme
           {
-            \TCDefineTheme{tsbook-active}{
-              canvas    = { \ts_token_color:n { surface.canvas } },
-              ink       = { \ts_token_color:n { ink.primary } },
-              primary   = { \ts_token_color:n { accent.primary } },
-              secondary = { \ts_token_color:n { accent.secondary } },
-              accent    = { \ts_token_color:n { accent.tertiary } },
-              muted     = { \ts_token_color:n { ink.muted } },
-              axis      = { \ts_token_color:n { stroke.axis } },
-              grid      = { \ts_token_color:n { stroke.grid } },
-              fill      = { \ts_token_color:n { surface.highlight } }
+            \TCDefineTheme{
+              name = tsbook-active,
+              tokens = {
+                color.canvas =
+                  {HTML}{\@@_hex_bare:n { \ts_token_color:n { surface.canvas } }},
+                color.ink =
+                  {HTML}{\@@_hex_bare:n { \ts_token_color:n { ink.primary } }},
+                color.primary =
+                  {HTML}{\@@_hex_bare:n { \ts_token_color:n { accent.primary } }},
+                color.secondary =
+                  {HTML}{\@@_hex_bare:n { \ts_token_color:n { accent.secondary } }},
+                color.accent =
+                  {HTML}{\@@_hex_bare:n { \ts_token_color:n { accent.tertiary } }},
+                color.axis =
+                  {HTML}{\@@_hex_bare:n { \ts_token_color:n { stroke.axis } }},
+                color.grid =
+                  {HTML}{\@@_hex_bare:n { \ts_token_color:n { stroke.grid } }},
+                color.highlight =
+                  {HTML}{\@@_hex_bare:n { \ts_token_color:n { surface.highlight } }}
+              }
             }
           }
-        \cs_if_exist:NT \TCTheme { \TCTheme{tsbook-active} }
+        \cs_if_exist:NT \TCTheme
+          { \TCTheme{ name = tsbook-active, mode = \str_use:N \g_@@_mode_str } }
         \cs_if_exist:NT \TCSetup
           {
             \TCSetup{

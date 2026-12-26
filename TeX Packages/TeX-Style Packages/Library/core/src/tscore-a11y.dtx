@@ -63,15 +63,12 @@
 \cs_new_protected:Npn \ts_access_apply_pdfinfo:
   {
     \ts_access_detect_tagging:
-    \bool_if:NF \g_@@_active_bool
+    \IfPackageLoadedF { hyperref }
       {
-        \IfPackageLoadedF { hyperref }
-          {
-            \RequirePackage[unicode=true, hidelinks, pdfusetitle]{hyperref}
-          }
-        \IfPackageLoadedF { bookmark }
-          { \RequirePackage{bookmark} }
+        \RequirePackage[unicode=true, hidelinks, pdfusetitle]{hyperref}
       }
+    \IfPackageLoadedF { bookmark }
+      { \RequirePackage{bookmark} }
     \bool_if:NT \g_@@_meta_bool
       {
         \IfPackageLoadedT { hyperref }
