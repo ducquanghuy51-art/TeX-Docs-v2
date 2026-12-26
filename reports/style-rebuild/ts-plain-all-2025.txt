@@ -1,4 +1,26 @@
-status: cancelled
-sha: a68440c5c2e67c9533e669ca3ddfb2e132977d68
+status: failure
+sha: 59034736e0c20193e41cb88a757696d8f4d54d7e
 job: ts-plain-all-2025
+
+FAIL: ua2 plain: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `plain' on input line 610."], 'overfull': [], 'underfull': []}
+pdf Info: reading namespace definitions tagpdf-ns-latex-book.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-latex.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-lab.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
+Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
+Inserting `tagpdf' in `pre_shipout_filter'.
+Inserting `tagpdf' in `pre_shipout_filter'.
+Package tagpdf Info: luamml has been enabled and will create an MathML file.
+Package tagpdf Info: Finalizing the tagging structure:
+(tagpdf)             Writing out ~174 structure objects
+(tagpdf)             with ~93 'MC' leaf nodes.
+(tagpdf)             Be patient if there are lots of objects!
+Package tagpdf Info: writing ParentTree
+Package tagpdf Info: writing IDTree
+Package tagpdf Info: writing RoleMap
+Package tagpdf Info: writing ClassMap
+Package tagpdf Info: writing NameSpaces
+Package tagpdf Info: writing StructElems
+Package tagpdf Info: writing Root
+FAIL: visual plain: FAIL: [T7] showcase-page-02.png: md5 7148678594348fdcf6c9609e5ba80fb5 not in ['7d8c990c3da3bf720cd49bb2df88dfa6', 'c59de09a43dc88af03e557b95fbcf41e']
 
