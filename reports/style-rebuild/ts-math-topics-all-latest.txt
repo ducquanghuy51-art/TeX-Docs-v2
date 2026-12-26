@@ -1,5 +1,5 @@
 status: success
-sha: a68440c5c2e67c9533e669ca3ddfb2e132977d68
+sha: 59034736e0c20193e41cb88a757696d8f4d54d7e
 job: ts-math-topics-all-latest
 
 full (math-topics, all): OK
