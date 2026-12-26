@@ -1,5 +1,5 @@
 status: success
-sha: 903d8c74db27556e1b7faff96b3f4452cba0f0b2
+sha: 1cce622b5682afa22e651b7827d4069468d5fbbd
 job: GeoCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
