@@ -1,5 +1,4 @@
-status: success
-sha: c86c3427d4eac5a926530fdc8dd8c4904a694c38
+status: cancelled
+sha: a10a87ae0c8a34e23711f909b027da25f5031c5b
 job: ts-core-all-latest
 
-full (core, all): OK
