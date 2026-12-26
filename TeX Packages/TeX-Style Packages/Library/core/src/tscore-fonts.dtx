@@ -123,7 +123,7 @@
     \@@_set_math:n { LibertinusMath-Regular.otf }
   }
 
-\cs_new_protected:Npn \@@_apply_source_libertinus:
+\cs_new_protected:Npn \@@_try_source_serif:
   {
     \IfFontExistsTF { SourceSerif4-Regular.otf }
       {
@@ -132,21 +132,63 @@
           { SourceSerif4-RegularIt.otf } { SourceSerif4-BoldIt.otf }
       }
       {
-        \@@_set_serif:nnnn
-          { SourceSerifPro-Regular.otf } { SourceSerifPro-Bold.otf }
-          { SourceSerifPro-It.otf } { SourceSerifPro-BoldIt.otf }
+        \IfFontExistsTF { SourceSerifPro-Regular.otf }
+          {
+            \IfFontExistsTF { SourceSerifPro-It.otf }
+              {
+                \@@_set_serif:nnnn
+                  { SourceSerifPro-Regular.otf } { SourceSerifPro-Bold.otf }
+                  { SourceSerifPro-It.otf } { SourceSerifPro-BoldIt.otf }
+              }
+              {
+                \@@_set_serif:nnnn
+                  { SourceSerifPro-Regular.otf } { SourceSerifPro-Bold.otf }
+                  { SourceSerifPro-RegularIt.otf } { SourceSerifPro-BoldIt.otf }
+              }
+          }
+          {
+            \@@_set_serif:nnnn
+              { LibertinusSerif-Regular.otf } { LibertinusSerif-Bold.otf }
+              { LibertinusSerif-Italic.otf } { LibertinusSerif-BoldItalic.otf }
+          }
       }
+  }
+
+\cs_new_protected:Npn \@@_try_source_sans:n #1
+  {
     \IfFontExistsTF { SourceSans3-Regular.otf }
       {
-        \@@_set_sans:nnnn
+        \use:c { @@_set_#1:nnnn }
           { SourceSans3-Regular.otf } { SourceSans3-Bold.otf }
           { SourceSans3-RegularIt.otf } { SourceSans3-BoldIt.otf }
       }
       {
-        \@@_set_sans:nnnn
-          { SourceSansPro-Regular.otf } { SourceSansPro-Bold.otf }
-          { SourceSansPro-It.otf } { SourceSansPro-BoldIt.otf }
+        \IfFontExistsTF { SourceSansPro-Regular.otf }
+          {
+            \IfFontExistsTF { SourceSansPro-It.otf }
+              {
+                \use:c { @@_set_#1:nnnn }
+                  { SourceSansPro-Regular.otf } { SourceSansPro-Bold.otf }
+                  { SourceSansPro-It.otf } { SourceSansPro-BoldIt.otf }
+              }
+              {
+                \use:c { @@_set_#1:nnnn }
+                  { SourceSansPro-Regular.otf } { SourceSansPro-Bold.otf }
+                  { SourceSansPro-RegularIt.otf } { SourceSansPro-BoldIt.otf }
+              }
+          }
+          {
+            \use:c { @@_set_#1:nnnn }
+              { FiraSans-Regular.otf } { FiraSans-Bold.otf }
+              { FiraSans-Italic.otf } { FiraSans-BoldItalic.otf }
+          }
       }
+  }
+
+\cs_new_protected:Npn \@@_apply_source_libertinus:
+  {
+    \@@_try_source_serif:
+    \@@_try_source_sans:n { sans }
     \@@_set_mono:nn
       { FiraMono-Regular.otf } { FiraMono-Bold.otf }
     \@@_set_math:n { LibertinusMath-Regular.otf }
@@ -180,23 +222,8 @@
 
 \cs_new_protected:Npn \@@_apply_sans_modern:
   {
-    \IfFontExistsTF { SourceSans3-Regular.otf }
-      {
-        \@@_set_serif:nnnn
-          { SourceSans3-Regular.otf } { SourceSans3-Bold.otf }
-          { SourceSans3-RegularIt.otf } { SourceSans3-BoldIt.otf }
-        \@@_set_sans:nnnn
-          { SourceSans3-Regular.otf } { SourceSans3-Bold.otf }
-          { SourceSans3-RegularIt.otf } { SourceSans3-BoldIt.otf }
-      }
-      {
-        \@@_set_serif:nnnn
-          { SourceSansPro-Regular.otf } { SourceSansPro-Bold.otf }
-          { SourceSansPro-It.otf } { SourceSansPro-BoldIt.otf }
-        \@@_set_sans:nnnn
-          { SourceSansPro-Regular.otf } { SourceSansPro-Bold.otf }
-          { SourceSansPro-It.otf } { SourceSansPro-BoldIt.otf }
-      }
+    \@@_try_source_sans:n { serif }
+    \@@_try_source_sans:n { sans }
     \@@_set_mono:nn
       { FiraMono-Regular.otf } { FiraMono-Bold.otf }
     \@@_set_math:n { LibertinusMath-Regular.otf }
