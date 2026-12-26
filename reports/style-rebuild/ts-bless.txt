@@ -1,15 +1,13 @@
 status: success
-sha: 648f16a38751e68ca95d8a8418a76c6dd36b2b75
+sha: a025c152340ca86b5cf50bd83c5ec1de190c91f9
 job: ts-bless
 
 === IMAGES plain ===
 TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
 TeX Packages/TeX-Style Packages/Library/build/local/tsstyle-plain.sty
 TeX Packages/TeX-Style Packages/Library/build/unpacked/tsstyle-plain.sty
-FAIL: [T7] conformance-page-01.png: insensitive to probe theme (0.00% changed < 1.00%)
-FAIL: [T7] conformance-page-02.png: insensitive to probe theme (0.00% changed < 1.00%)
+FAIL: [T7] conformance-page-02.png: insensitive to probe theme (0.86% changed < 1.00%)
 FAIL: [T7] conformance-page-03.png: insensitive to probe theme (0.00% changed < 1.00%)
 FAIL: [T7] conformance-page-04.png: insensitive to probe theme (0.00% changed < 1.00%)
-FAIL: [T7] showcase-page-01.png: insensitive to probe theme (0.00% changed < 1.00%)
-FAIL: [T7] showcase-page-02.png: insensitive to probe theme (0.00% changed < 1.00%)
+FAIL: [T7] showcase-page-02.png: insensitive to probe theme (0.76% changed < 1.00%)
 IMAGES_FAILED=plain
