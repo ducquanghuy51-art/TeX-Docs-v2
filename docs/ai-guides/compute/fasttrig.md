@@ -16,8 +16,9 @@ Góc, phương trình, đồng nhất thức, hàm sóng và giải tam giác l�
 
 ## Ví dụ nhanh
 ```latex
-\TrigSolveTriangle{id=tr1, angles={30,60,90}, sides={1}}
-\TrigDrawTriangle{id=tr1}
+\TrigSolveWave{id=tr1, expr={2*sin(x)}}
+Biên độ: $\TrigPrint{from=tr1.amplitude}$, chu kỳ: $\TrigPrint{from=tr1.period}$.
+\TrigDrawWave{id=tr1}
 ```
 
 ## Lưu ý

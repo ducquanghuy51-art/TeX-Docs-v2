@@ -15,7 +15,7 @@ Hàm số, giải tích, đường cong và phương trình vi phân thường. 
 
 ## Ví dụ nhanh
 ```latex
-\CalcSolveFunction{id=f1, expr=x^2 - 2*x, range-spec={[-2,4]}}
+\CalcSolveFunction{id=f1, expr={(x-1)^2-4}, range-spec={[-2,4]}}
 Nghiệm: $\CalcPrint{from=f1.roots}$, cực trị: $\CalcPrint{from=f1.extrema}$.
 \CalcDrawFunction{id=f1}
 ```

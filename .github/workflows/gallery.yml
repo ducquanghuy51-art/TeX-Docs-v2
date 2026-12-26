@@ -1,0 +1,120 @@
+name: Visual Audit Gallery
+
+on:
+  push:
+    paths:
+      - "docs/gallery/**"
+      - ".github/workflows/gallery.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Cài poppler-utils (pdftoppm, pdfinfo)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          version: latest
+          packages: |
+            scheme-basic
+            collection-latexrecommended
+            collection-fontsrecommended
+            collection-luatex
+            collection-mathscience
+            l3build
+            l3kernel
+            l3packages
+            xcolor
+            geometry
+            pgf
+            hyperref
+            bookmark
+            fontspec
+            microtype
+            enumitem
+            etoolbox
+            needspace
+            colortbl
+            booktabs
+            tabularx
+            multirow
+            graphics
+            amsmath
+            mathtools
+            amssymb
+            unicode-math
+            libertinus-fonts
+            libertinus-otf
+            tex-gyre
+            tex-gyre-math
+            fira
+            firamath
+            sourceserif
+            sourcesans
+            librefranklin
+            lm
+            lm-math
+      - name: Build & đồng bộ toàn bộ gói (TeX-Compute + TeX-Style)
+        run: node scripts/sync-packages.mjs --build
+      - name: Biên dịch compute-in-tsbook (3 chế độ màu) và 15 style showcases
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/gallery"
+          mkdir -p "$OUT/compute" "$OUT/styles"
+          SUMMARY="$OUT/SUMMARY.md"
+          {
+            echo "# Visual Audit Gallery"
+            echo ""
+            echo "| Tài liệu | Trạng thái | Số trang |"
+            echo "| :--- | :---: | :---: |"
+          } > "$SUMMARY"
+
+          compile_and_render() {
+            local label="$1"
+            local src="$2"
+            local dstdir="$3"
+            mkdir -p "$dstdir"
+            cp "$src" "$dstdir/doc.tex"
+            if node scripts/ts-compile.mjs "$dstdir/doc.tex"; then
+              local pages
+              pages=$(pdfinfo "$dstdir/doc.pdf" | awk '/^Pages:/ {print $2}')
+              pdftoppm -png -r 120 "$dstdir/doc.pdf" "$dstdir/page"
+              echo "| \`$label\` | PASS | $pages |" >> "$SUMMARY"
+            else
+              echo "| \`$label\` | FAIL | 0 |" >> "$SUMMARY"
+              return 1
+            fi
+          }
+
+          FAIL=0
+          for mode in color gray dark; do
+            TMP_TEX="$RUNNER_TEMP/compute-$mode.tex"
+            sed "s/mode=screen,/mode=screen, color=$mode,/" docs/gallery/compute-in-tsbook.tex > "$TMP_TEX"
+            compile_and_render "compute-in-tsbook ($mode)" "$TMP_TEX" "$OUT/compute/$mode" || FAIL=1
+          done
+
+          for sdir in "TeX Packages/TeX-Style Library/styles"/*; do
+            [ -f "$sdir/examples/showcase.tex" ] || continue
+            sname=$(basename "$sdir")
+            compile_and_render "style/$sname" "$sdir/examples/showcase.tex" "$OUT/styles/$sname" || FAIL=1
+          done
+
+          cat "$SUMMARY" >> "$GITHUB_STEP_SUMMARY"
+          cat "$SUMMARY"
+          exit "$FAIL"
+      - name: Upload Visual Audit Gallery Artifact (PDF + PNG)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tex-docs-visual-gallery
+          path: ${{ runner.temp }}/gallery
+          retention-days: 14

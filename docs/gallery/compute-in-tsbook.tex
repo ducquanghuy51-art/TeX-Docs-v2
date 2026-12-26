@@ -1,0 +1,68 @@
+% Tài liệu kiểm chứng tích hợp toàn diện: tsbook + cả 9 gói TeX-Compute (Solve + Print + Draw)
+% Biên dịch: node scripts/ts-compile.mjs docs/gallery/compute-in-tsbook.tex
+\documentclass[style=calculus-modern, lang=vi, paper=a4, mode=screen, compute={all}]{tsbook}
+\BookSetup{
+  title  = {Kiểm chứng Tích hợp: TeX-Style v2 + 9 Gói TeX-Compute},
+  author = {TeX-Docs Automated Visual Audit},
+  year   = {2026}
+}
+\begin{document}
+\BookChapter{Kiểm chứng 9 gói TeX-Compute trong tsbook}
+
+\BookSection{1. FuncCompute (\texttt{fastfunc})}
+\CalcSolveFunction{id=gf1, expr={(x-1)^2-4}, range-spec={[-2,4]}}
+Hàm $f(x)=(x-1)^2-4$: nghiệm $\CalcPrint{from=gf1.roots}$, cực trị $\CalcPrint{from=gf1.extrema}$.
+\begin{center}\CalcDrawFunction{id=gf1}\end{center}
+
+\clearpage
+\BookSection{2. GeoCompute (\texttt{fastgeo})}
+\GeoSolveTriangle{id=gg1, points={(0,0), (3,0), (0,4)}}
+Tam giác $(0,0),(3,0),(0,4)$: diện tích $\GeoPrint{from=gg1.area}$, chu vi $\GeoPrint{from=gg1.perimeter}$.
+\begin{center}\GeoDrawTriangle{id=gg1}\end{center}
+
+\clearpage
+\BookSection{3. GraphCompute (\texttt{fastgraph})}
+\GraphSolveGraph{id=ggr1, vertices={A, B, C}, edges={A-B:2, B-C:3}}
+Đồ thị $A-B-C$: số đỉnh $\GraphPrint{from=ggr1.num-v}$, số cạnh $\GraphPrint{from=ggr1.num-e}$.
+\begin{center}\GraphDrawGraph{id=ggr1}\end{center}
+
+\clearpage
+\BookSection{4. LinAlgCompute (\texttt{fastlinalg})}
+\LPSolveSystem{id=glp1, eq={2x+y=5, x-y=1}, vars={x, y}}
+Hệ phương trình: nghiệm $\LPPrint{from=glp1.solution}$.
+\begin{center}\LPDrawSystem{id=glp1}\end{center}
+
+\clearpage
+\BookSection{5. ProbCompute (\texttt{fastprob})}
+\ProbSolveUrn{id=gp1, items={red:3, blue:5}, draw=2, event={red=2}}
+Bình bi (3 đỏ, 5 xanh, rút 2): xác suất $\ProbPrint{from=gp1.probability}$.
+\begin{center}\ProbDrawUrn{id=gp1}\end{center}
+
+\clearpage
+\BookSection{6. SeqCompute (\texttt{fastseq})}
+\SeqSolveProgression{id=gq1, kind=ap, first-term=1, diff=2, n=5}
+Cấp số cộng $u_1=1, d=2, n=5$: $u_5=\SeqPrint{from=gq1.term-n}$, $S_5=\SeqPrint{from=gq1.sum-n}$.
+\begin{center}\SeqDrawProgression{id=gq1}\end{center}
+
+\clearpage
+\BookSection{7. SetCompute (\texttt{fastset})}
+\SetSolveVenn{id=gs1, sets={A:10, B:8, A&B:3}, universe=20}
+Biểu đồ Venn ($|U|=20, |A|=10, |B|=8, |A\cap B|=3$).
+\begin{center}\SetDrawVenn{id=gs1}\end{center}
+
+\clearpage
+\BookSection{8. StatCompute (\texttt{faststat})}
+\StatSolveDataset{id=gst1, data={1, 2, 3, 4, 5}}
+Mẫu số liệu $\{1,2,3,4,5\}$: trung bình $\StatPrint{from=gst1.mean}$, phương sai $\StatPrint{from=gst1.variance}$.
+\begin{center}\StatDrawDataset{id=gst1}\end{center}
+
+\clearpage
+\BookSection{9. TrigCompute (\texttt{fasttrig})}
+\TrigSolveWave{id=gt1, expr={2*sin(x)}}
+Sóng lượng giác $y=2\sin x$: biên độ $\TrigPrint{from=gt1.amplitude}$, chu kỳ $\TrigPrint{from=gt1.period}$.
+\begin{center}\TrigDrawWave{id=gt1}\end{center}
+
+\begin{BookSummary}
+  Tất cả 9 gói TeX-Compute đã được nạp chung qua \texttt{compute=\{all\}} và vẽ trực tiếp trong \texttt{tsbook} v2.
+\end{BookSummary}
+\end{document}

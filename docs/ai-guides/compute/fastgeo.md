@@ -19,8 +19,8 @@ Hình học phẳng và không gian (điểm, đường, tròn, tam giác, đa g
 
 ## Ví dụ nhanh
 ```latex
-\GeoSolveTriangle{id=t1, sides={3,4,5}}
-Diện tích: $\GeoPrint{from=t1.area}$.
+\GeoSolveTriangle{id=t1, points={(0,0), (3,0), (0,4)}}
+Diện tích: $\GeoPrint{from=t1.area}$, chu vi: $\GeoPrint{from=t1.perimeter}$.
 \GeoDrawTriangle{id=t1}
 ```
 
