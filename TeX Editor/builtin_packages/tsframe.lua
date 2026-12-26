@@ -241,6 +241,7 @@ function M.on_pre_output(head)
 end
 
 function M.register_callback()
+  ensure_attrs()
   if callback_registered then return end
   if luatexbase and luatexbase.add_to_callback then
     luatexbase.add_to_callback("pre_output_filter", M.on_pre_output, "tsbook.frame")
