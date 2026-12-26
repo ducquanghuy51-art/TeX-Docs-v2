@@ -1,0 +1,15 @@
+% Recipe 5: Sách lời giải có điểm & QR (biên dịch: lualatex)
+\documentclass[style=solution-manual, lang=vi, paper=b5, mode=screen, solutions=teacher]{tsbook}
+\BookSetup{title={Hướng dẫn Giải Bài tập}, author={Tổ Biên soạn}}
+\begin{document}
+\BookChapter{Lời giải chi tiết}
+\begin{BookExercise}[points=2]
+  Giải phương trình $x^2-5x+6=0$.
+  \begin{BookSolution}
+    Phân tích $(x-2)(x-3)=0 \Rightarrow x=2$ hoặc $x=3$.
+    \BookScore{2}
+  \end{BookSolution}
+\end{BookExercise}
+\BookNote[kind=warning]{Học sinh cần kiểm tra lại điều kiện xác định trước khi kết luận.}
+\BookLink{Tai nguyen so}{https://example.com}
+\end{document}

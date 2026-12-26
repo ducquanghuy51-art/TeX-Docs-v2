@@ -5,6 +5,9 @@ Tài liệu này quy định nguyên tắc phối hợp ở cấp workspace gố
 - Thư viện tính toán (đã hoàn thành v2): [`TeX Packages/TeX-Compute Library/AGENTS.md`](TeX%20Packages/TeX-Compute%20Library/AGENTS.md)
 - Thư viện trình bày: [`TeX Packages/TeX-Style Library/AGENTS.md`](TeX%20Packages/TeX-Style%20Library/AGENTS.md)
 
+> **Soạn thảo tài liệu bằng `TeX-Compute` / `TeX-Style` (tiết kiệm token cho mọi AI):**
+> - Chỉ đọc [`docs/ai-guides/INDEX.md`](docs/ai-guides/INDEX.md) trước rồi mở đúng 1–2 thẻ gói cần dùng; **không** đọc mã nguồn `.dtx`/`.toml` hay `testfiles/`.
+>
 > **Đang xây lại `TeX-Style Library` (`tsbook` v2 — mọi agent, mọi công cụ, kể cả model nhỏ).**
 > - Mọi yêu cầu kiểu *"làm tiếp plan-012"*, *"xây lại các gói style"*: đọc mục 0 của [`docs/plans/plan-012_tex-style-rebuild.md`](docs/plans/plan-012_tex-style-rebuild.md), rồi thực hiện đúng mục 0.0.
 > - Đặc tả kiến trúc bất biến: [`docs/design/design-002_tex-style-library.md`](docs/design/design-002_tex-style-library.md).
