@@ -1,26 +1,6 @@
 status: failure
-sha: 59034736e0c20193e41cb88a757696d8f4d54d7e
+sha: 0332ae097c038767e47caabc25da34eaf07ee85a
 job: ts-olympiad-topic-all-2025
 
-FAIL: ua2 olympiad-topic: rc=0 issues={'errors': [], 'warnings': ["Package bookmark Warning: Ignoring unknown style `olympiad-topic' on input line 610."], 'overfull': [], 'underfull': []}
-pdf Info: reading namespace definitions tagpdf-ns-latex-book.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-lab.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
-Inserting `tagpdf' in `pre_shipout_filter'.
-Inserting `tagpdf' in `pre_shipout_filter'.
-Package tagpdf Info: luamml has been enabled and will create an MathML file.
-Package tagpdf Info: Finalizing the tagging structure:
-(tagpdf)             Writing out ~174 structure objects
-(tagpdf)             with ~93 'MC' leaf nodes.
-(tagpdf)             Be patient if there are lots of objects!
-Package tagpdf Info: writing ParentTree
-Package tagpdf Info: writing IDTree
-Package tagpdf Info: writing RoleMap
-Package tagpdf Info: writing ClassMap
-Package tagpdf Info: writing NameSpaces
-Package tagpdf Info: writing StructElems
-Package tagpdf Info: writing Root
 FAIL: visual olympiad-topic: FAIL: [T7] showcase-page-01.png: md5 4bd690e4a613161f8390c876e374ff29 not in ['29882c2d96855f0541b8f7421e6e7c04']
 
