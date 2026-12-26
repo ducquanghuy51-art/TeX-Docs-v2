@@ -121,6 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     if base_path.is_file():
         baseline = json.loads(base_path.read_text(encoding="utf-8"))
     errors = check_thresholds(measured, LIMITS_COLD, baseline or None)
+    print(f"tsbench: measured {json.dumps(measured, sort_keys=True)}")
     for k, v in sorted(measured.items()):
         print(f"  {k}: {v:.4f}s (limit {LIMITS_COLD.get(k, 0):.3f}s)")
     if errors:
