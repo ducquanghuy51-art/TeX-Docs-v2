@@ -33,7 +33,7 @@ Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`
 | R1-16 | R1-15 | H | xong | style-rebuild | 2f852f50 | Chốt `core/` (22/22) & `plain` (`unit`, `matrix` 4 mode, `ua2`, `compute` màu/xám, `visual` `figures.md5`, `install`, `perf` xanh CI run `51871465424`) |
 | R2-01 | R1-16 | H | xong | style-rebuild | c13fe338 | Style thí điểm `calculus-modern` (D2: `asymmetric-margin`, `edge-bar`, `number-tab`/`pill-number`, `custom.strategy-bg`, sửa WCAG dark `custom.*`, CI run `51873041308` xanh) |
 | R2-02 | R1-16 | H | xong | style-rebuild | bb067d2f | Style thí điểm `olympiad-contest` (D10: `classic-wide`, `latin-modern`, tách gợi ý & lời giải, CI run `51875272871` xanh) |
-| R2-03 | R1-16 | H | chưa làm | | | Style thí điểm `S-cornell` (`cornell-split` + lưới chấm XObject + PDF/UA-2) |
+| R2-03 | R1-16 | H | xong | style-rebuild | d680b1e5 | Style thí điểm `cornell` (D14: `cornell-split`, `chapter-tabs`, `dots`, `BookCueLayout`/`Flashcard`/`WriteSpace`, CI run `51875865083` xanh) |
 | R2-04 | R2-01, R2-02, R2-03 | H | chưa làm | | | Đối chiếu 3 cực thí điểm & khóa cứng khuôn `tsgen.py` 2.0 |
 | S-calculus-classic | R2-04 | H | chưa làm | | | Phụ lục D1 (`pagella`, `split-hero`, hình lề `fastfunc`) |
 | S-further-pure | R2-04 | H | chưa làm | | | Phụ lục D3 (`termes`, `chapter-tabs`, `giant-numeral`, `floating-badge`) |
