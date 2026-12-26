@@ -1,42 +1,10 @@
 status: failure
-sha: d0f6a1f673db62f01f0058f64c5e15cb547bb0a8
+sha: b17cfd141b512628998cd989b96fadf00426cdeb
 job: ts-pure-mathematics-all-2025
 
-FAIL: matrix pure-mathematics screen+color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix pure-mathematics print+color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix pure-mathematics screen+gray: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: matrix pure-mathematics screen+dark: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: ua2 pure-mathematics: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
- tagpdf driver for luatex
-Lua module: tagpdf 2026-01-29 v0.99y tagpdf lua code
-Inserting `tagpdf.rewrite-softhyphen' in `pre_shaping_filter'.
-Inserting `tagpdf.rewrite-softhyphen' in `post_shaping_filter'.
-Inserting `tagpdf' in `linksplit'.) (/home/runner/work/_temp/setup-texlive-action/2025/texmf-dist/tex/latex/tagpdf/tagpdf-mc-code-lua.sty
-Package: tagpdf-mc-code-lua 2026-01-29 v0.99y tagpdf - mc code only for the luamode 
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-mathml.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-book.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-latex-lab.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
-Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
-FAIL: compute pure-mathematics color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: compute pure-mathematics gray: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: visual pure-mathematics:  immediate help type H <return>\use_none:n                                                
-                                                                                                                                                                                                                                              
-l.12 \ts_fonts_apply_preset:n { source-libertinus }
-                                                   
+FAIL: visual pure-mathematics: FAIL: [T7] conformance-page-01.png: md5 998e90080e475c3255f83467c4b650bf not in ['9fcbeb0e82e6bd07f2c21cab1ff8ad7a']
+FAIL: [T7] conformance-page-02.png: md5 db9ed46624f6f34bbcd024c4e4b1f69e not in ['3e92d5c833e6099bd5617a6c2e86860a']
+FAIL: [T7] conformance-page-03.png: md5 c51142cc784616be250b51edb0b0dcf4 not in ['ee80ce274ffd675c62ebf6efac5a717b']
+FAIL: [T7] conformance-page-04.png: md5 566585bbb6ee68c023feda21ff465038 not in ['0ba9533884a0d0ec13ac42ba3d7b9b49']
+FAIL: [T7] showcase-page-01.png: md5 4c0735b6ddb26952f66de9c39f400c21 not in ['8f46dda94c2cccd8c5cd20f736b3750a']
 
-Here is how much of LuaTeX's memory you used:
- 11079 strings out of 476076
- 100000,953878 words of node,token memory allocated
- 420 words of node memory still in use:
-   3 hlist, 1 rule, 1 dir, 3 kern, 1 glyph, 5 attribute, 52 glue_spec, 5 attribute_list, 2 if_stack, 1 write, 1 pdf_colorstack nodes
-   avail lists: 2:13,3:2,5:7,7:2,9:2
- 33407 multiletter control sequences out of 65536+600000
- 20 fonts using 1769711 bytes
- 104i,0n,124p,322b,261s stack positions out of 10000i,1000n,20000p,200000b,200000s
-!  ==> Fatal error occurred, no output PDF file produced!
-
-FAIL: install pure-mathematics: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
