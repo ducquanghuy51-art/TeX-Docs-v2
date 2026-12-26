@@ -39,8 +39,8 @@ Nguồn duy nhất theo dõi tiến độ của [`plan-012_tex-style-rebuild.md`
 | S-further-pure | R2-04 | H | xong | style-rebuild | 6e61575d | Phụ lục D3 (`termes`, `chapter-tabs`, `giant-numeral`, `floating-badge`, CI run `51878977230` xanh) |
 | S-pure-mathematics | R2-04 | H | xong | style-rebuild | 6e61575d | Phụ lục D4 (`source-libertinus`, `top-band`, `\BookChecklist`, CI run `51878977230` xanh) |
 | S-math-coursebook | R2-04 | H | xong | style-rebuild | 90cc38c3 | Phụ lục D5 (`chapter_cycle` 3 màu, `pill-frame`, `split-banner`, `numbered-rail`, sửa `PROBE_SETUP`, CI run `51879968690` xanh) |
-| S-math-lower-secondary | R2-04 | H | chưa làm | | | Phụ lục D6 (`schola-franklin` + `handwriting` tiếng Việt + `frame-border`) |
-| S-math-topics | R2-04 | H | chưa làm | | | Phụ lục D7 (`pagella-fira`, `chapter_cycle` 5 màu, lề & chỉ mục mật độ cao) |
+| S-math-lower-secondary | R2-04 | H | xong | style-rebuild | c86c3427 | Phụ lục D6 (`schola-franklin`, `handwriting=true`, `frame-border`, `dots`, CI run `51881302500` xanh) |
+| S-math-topics | R2-04 | H | xong | style-rebuild | c86c3427 | Phụ lục D7 (`pagella-fira`, `chapter_cycle` 5 màu, `left-bar`, CI run `51881302500` xanh) |
 | S-highschool-vn | R2-04 | H | chưa làm | | | Phụ lục D8 (`part=top-banner` PDF/UA-2, đề chuẩn 3 phần, `\BookAnswerSheet`) |
 | S-solution-manual | R2-04 | H | chưa làm | | | Phụ lục D9 (`sans-modern`, `numbered-rail` `\BookStep`, `\BookScore`, QR) |
 | S-olympiad-topic | R2-04 | H | chưa làm | | | Phụ lục D11 (`pagella`, `banner`, chuyên khảo Định lý Pick `fastgraph`) |
