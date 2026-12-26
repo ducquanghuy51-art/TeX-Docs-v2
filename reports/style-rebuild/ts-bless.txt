@@ -1,14 +1,7 @@
 status: success
-sha: 232236d42cbdac2e16f89127cb8037ebbe42135a
+sha: 49f783acd63ee7f72098d61cdddc436eaa47804c
 job: ts-bless
 
 === IMAGES olympiad-topic ===
 TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
-FAIL: [T7] showcase-page-02.png: insensitive to probe theme (0.00% changed < 1.00%)
-IMAGES_FAILED=olympiad-topic
-=== IMAGES physics-university ===
-TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
-tsvisual (physics-university): OK
-=== IMAGES physics-diploma ===
-TeX Packages/TeX-Style Packages/Library/build/local/tsbook.cls
-tsvisual (physics-diploma): OK
+tsvisual (olympiad-topic): OK
