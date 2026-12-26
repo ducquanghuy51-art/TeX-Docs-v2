@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `main` (job `StatCompute-rest-latest`, sha `46d1df9`).
+Cập nhật từ nhánh `main` (job `GeoCompute-rest-latest`, sha `46d1df9`).
 
 - [1_merge/FuncCompute/fastfunc-user.pdf](1_merge/FuncCompute/fastfunc-user.pdf)
 - [1_merge/FuncCompute/fastfunc.pdf](1_merge/FuncCompute/fastfunc.pdf)
@@ -48,6 +48,8 @@ Cập nhật từ nhánh `main` (job `StatCompute-rest-latest`, sha `46d1df9`).
 - [fix_tc-legacy-skip/core/tccore.pdf](fix_tc-legacy-skip/core/tccore.pdf)
 - [main/FuncCompute/fastfunc-user.pdf](main/FuncCompute/fastfunc-user.pdf)
 - [main/FuncCompute/fastfunc.pdf](main/FuncCompute/fastfunc.pdf)
+- [main/GeoCompute/fastgeo-user.pdf](main/GeoCompute/fastgeo-user.pdf)
+- [main/GeoCompute/fastgeo.pdf](main/GeoCompute/fastgeo.pdf)
 - [main/GraphCompute/fastgraph-user.pdf](main/GraphCompute/fastgraph-user.pdf)
 - [main/GraphCompute/fastgraph.pdf](main/GraphCompute/fastgraph.pdf)
 - [main/LinAlgCompute/fastlinalg-user.pdf](main/LinAlgCompute/fastlinalg-user.pdf)
