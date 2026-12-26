@@ -1,6 +1,5 @@
-status: failure
-sha: 0332ae097c038767e47caabc25da34eaf07ee85a
+status: success
+sha: d0f6a1f673db62f01f0058f64c5e15cb547bb0a8
 job: ts-plain-all-2025
 
-FAIL: visual plain: FAIL: [T7] showcase-page-02.png: md5 7148678594348fdcf6c9609e5ba80fb5 not in ['7d8c990c3da3bf720cd49bb2df88dfa6', 'c59de09a43dc88af03e557b95fbcf41e']
-
+full (plain, all): OK
