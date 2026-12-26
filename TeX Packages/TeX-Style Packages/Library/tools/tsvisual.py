@@ -22,6 +22,7 @@ MIN_DIFF_SHARE = 0.01      # 1.0%
 
 PROBE_SETUP = (
     "\\ExplSyntaxOn\n"
+    "\\ts_token_set_cycle:n { }\n"
     "\\ts_token_set_color:nn { accent.primary } { #EA580C }\n"
     "\\ts_token_set_color:nn { accent.secondary } { #2563EB }\n"
     "\\ts_token_set_color:nn { surface.highlight } { #DBEAFE }\n"
