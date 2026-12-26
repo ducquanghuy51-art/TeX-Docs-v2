@@ -1,0 +1,7 @@
+status: success
+sha: 610a293c3e7778d02d849582216378c458fc22ee
+job: SetCompute-pdftex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  SetCompute: l3build check
+ĐẠT
