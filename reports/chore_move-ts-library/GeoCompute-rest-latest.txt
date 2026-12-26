@@ -1,0 +1,19 @@
+status: success
+sha: 5552896fb26fb73f54ed5a4cca93e465265bc10a
+job: GeoCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  GeoCompute: l3build doc
+  GeoCompute: l3build ctan
+  GeoCompute: cài sạch
+  GeoCompute: oracle circle --self-test
+  GeoCompute: oracle conic --self-test
+  GeoCompute: oracle line --self-test
+  GeoCompute: oracle point --self-test
+  GeoCompute: oracle polygon --self-test
+  GeoCompute: oracle solid --self-test
+  GeoCompute: oracle transform --self-test
+  GeoCompute: oracle triangle --self-test
+  GeoCompute: oracle.py
+  GeoCompute: images.py
+ĐẠT
