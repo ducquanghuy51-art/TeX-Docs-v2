@@ -1,22 +1,6 @@
 status: failure
-sha: 0332ae097c038767e47caabc25da34eaf07ee85a
+sha: d0f6a1f673db62f01f0058f64c5e15cb547bb0a8
 job: ts-physics-diploma-all-2025
-
-FAIL: unit physics-diploma (check -e luatex): exit 1
-Installing dependency: ../../core
-Running checks on
-  contract-load-01 (1/2)
-          --> failed
-
-  contract-modes-01 (2/2)
-          --> failed
-
-
-  Check failed with difference files
-  - ../../build/test/contract-load-01.luatex.diff
-  - ../../build/test/contract-modes-01.luatex.diff
-
-
 
 FAIL: matrix physics-diploma screen+color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
 FAIL: matrix physics-diploma print+color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
@@ -39,20 +23,20 @@ Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf.def
 Package tagpdf Info: reading namespace definitions tagpdf-ns-pdf2.def
 FAIL: compute physics-diploma color: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
 FAIL: compute physics-diploma gray: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
-FAIL: visual physics-diploma: r immediate help type H <return>\use_none:n                                                
+FAIL: visual physics-diploma:  immediate help type H <return>\use_none:n                                                
                                                                                                                                                                                                                                               
 l.12 \ts_fonts_apply_preset:n { source-libertinus }
                                                    
 
 Here is how much of LuaTeX's memory you used:
- 11059 strings out of 476076
+ 11079 strings out of 476076
  100000,953878 words of node,token memory allocated
  420 words of node memory still in use:
    3 hlist, 1 rule, 1 dir, 3 kern, 1 glyph, 5 attribute, 52 glue_spec, 5 attribute_list, 2 if_stack, 1 write, 1 pdf_colorstack nodes
-   avail lists: 2:12,3:2,5:1,7:2,9:2
- 33387 multiletter control sequences out of 65536+600000
- 16 fonts using 855439 bytes
- 104i,0n,104p,306b,160s stack positions out of 10000i,1000n,20000p,200000b,200000s
+   avail lists: 2:13,3:2,5:7,7:2,9:2
+ 33407 multiletter control sequences out of 65536+600000
+ 20 fonts using 1769711 bytes
+ 104i,0n,124p,322b,261s stack positions out of 10000i,1000n,20000p,200000b,200000s
 !  ==> Fatal error occurred, no output PDF file produced!
 
 FAIL: install physics-diploma: rc=1 issues={'errors': ['! Package fontspec Error:', '!  ==> Fatal error occurred, no output PDF file produced!'], 'warnings': [], 'overfull': [], 'underfull': []}
