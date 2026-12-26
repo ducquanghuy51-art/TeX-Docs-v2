@@ -1,6 +1,5 @@
-status: failure
-sha: 0332ae097c038767e47caabc25da34eaf07ee85a
+status: success
+sha: d0f6a1f673db62f01f0058f64c5e15cb547bb0a8
 job: ts-math-topics-all-2025
 
-FAIL: visual math-topics: FAIL: [T7] showcase-page-01.png: md5 9fe1dc9c83682d8d2692512f6894cbfa not in ['f521ea4dcca90459981460462e6c5a28']
-
+full (math-topics, all): OK
