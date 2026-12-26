@@ -1,0 +1,5 @@
+status: success
+sha: d680b1e539388704fd57047c2077c2faf6d5123d
+job: ts-cornell-all-latest
+
+full (cornell, all): OK
