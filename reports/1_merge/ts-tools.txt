@@ -1,0 +1,27 @@
+status: success
+sha: 610a293c3e7778d02d849582216378c458fc22ee
+job: ts-tools
+
+test_fast_passes_on_current_library (test_tscheck.TestTscheck.test_fast_passes_on_current_library) ... ok
+test_rule_A3_catches_forbidden_package (test_tscheck.TestTscheck.test_rule_A3_catches_forbidden_package) ... ok
+test_rule_A5_catches_explsyntaxoff_and_def (test_tscheck.TestTscheck.test_rule_A5_catches_explsyntaxoff_and_def) ... ok
+test_rule_T10_catches_bang_and_warning (test_tscheck.TestTscheck.test_rule_T10_catches_bang_and_warning) ... ok
+test_build_outputs_clean_on_repo (test_tsgen.TestTsgen.test_build_outputs_clean_on_repo) ... ok
+test_contrast_ratio_black_white (test_tsgen.TestTsgen.test_contrast_ratio_black_white) ... ok
+test_dark_mode_accent_contrast (test_tsgen.TestTsgen.test_dark_mode_accent_contrast) ... ok
+test_oklab_roundtrip (test_tsgen.TestTsgen.test_oklab_roundtrip) ... ok
+test_print_cmyk_pure_black_for_ink_primary (test_tsgen.TestTsgen.test_print_cmyk_pure_black_for_ink_primary) ... ok
+test_print_cmyk_tac_limit (test_tsgen.TestTsgen.test_print_cmyk_tac_limit) ... ok
+test_discover_styles_plain_first (test_tsrun.TestTsrun.test_discover_styles_plain_first) ... ok
+test_library_paths_exist (test_tsrun.TestTsrun.test_library_paths_exist) ... ok
+test_load_version (test_tsrun.TestTsrun.test_load_version) ... ok
+test_parse_log_issues (test_tsrun.TestTsrun.test_parse_log_issues) ... ok
+test_tex_env_sets_limits_and_paths (test_tsrun.TestTsrun.test_tex_env_sets_limits_and_paths) ... ok
+test_bench_thresholds_and_regression (test_tsvisual_bench.TestTsvisualBench.test_bench_thresholds_and_regression) ... ok
+test_md5_sets_roundtrip_multiple_digests (test_tsvisual_bench.TestTsvisualBench.test_md5_sets_roundtrip_multiple_digests) ... ok
+test_ppm_blank_and_diff (test_tsvisual_bench.TestTsvisualBench.test_ppm_blank_and_diff) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.179s
+
+OK
