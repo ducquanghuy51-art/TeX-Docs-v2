@@ -64,6 +64,17 @@
         \ts_key_get:nN { year } \l_@@_tmp_tl
         \tl_gset_eq:NN \g_@@_year_tl \l_@@_tmp_tl
       }
+    \cs_if_exist:NT \ts_access_set_meta:nnnn
+      {
+        \use:e
+          {
+            \exp_not:N \ts_access_set_meta:nnnn
+              { \exp_not:V \g_@@_title_tl }
+              { \exp_not:V \g_@@_author_tl }
+              { \exp_not:V \g_@@_sub_tl }
+              { }
+          }
+      }
   }
 
 \cs_new_protected:Npn \ts_nav_cover:
