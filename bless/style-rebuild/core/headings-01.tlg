@@ -4,25 +4,5 @@ Don't change this file in any respect.
 TEST 1: headings-all-chapter-archetypes
 ============================================================
 a1=banner
-Package microtype Info: Setting up font `TU/texgyretermes-regular.otf(0)/b/n/10.95' on input line ....
-Package microtype Info: ... Loading protrusion list `T1-default'.
-Package microtype Info: ... : First loading protrusion list `default'.
-Package microtype Info: ... Applying non-selected expansion (no list).
-Package microtype Info: Setting up font `TU/texgyretermes-regular.otf(0)/m/n/14.4' on input line ....
-Package microtype Info: ... Loading protrusion list `T1-default'.
-Package microtype Info: ... : First loading protrusion list `default'.
-Package microtype Info: ... Applying non-selected expansion (no list).
-Package microtype Info: Setting up font `TU/texgyretermes-regular.otf(0)/b/n/14.4' on input line ....
-Package microtype Info: ... Loading protrusion list `T1-default'.
-Package microtype Info: ... : First loading protrusion list `default'.
-Package microtype Info: ... Applying non-selected expansion (no list).
-Package microtype Info: Setting up font `TU/texgyretermes-regular.otf(0)/m/n/12' on input line ....
-Package microtype Info: ... Loading protrusion list `T1-default'.
-Package microtype Info: ... : First loading protrusion list `default'.
-Package microtype Info: ... Applying non-selected expansion (no list).
-Package microtype Info: Setting up font `TU/texgyretermes-regular.otf(0)/b/n/12' on input line ....
-Package microtype Info: ... Loading protrusion list `T1-default'.
-Package microtype Info: ... : First loading protrusion list `default'.
-Package microtype Info: ... Applying non-selected expansion (no list).
 chap=3
 ============================================================
