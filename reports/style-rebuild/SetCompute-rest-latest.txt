@@ -1,0 +1,16 @@
+status: success
+sha: 4d1aaf3929d151910921404b80abdbcb384a780d
+job: SetCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  SetCompute: l3build doc
+  SetCompute: l3build ctan
+  SetCompute: cài sạch
+  SetCompute: oracle finite --self-test
+  SetCompute: oracle karnaugh --self-test
+  SetCompute: oracle logic --self-test
+  SetCompute: oracle realset --self-test
+  SetCompute: oracle venn --self-test
+  SetCompute: oracle.py
+  SetCompute: images.py
+ĐẠT
