@@ -1,0 +1,5 @@
+status: success
+sha: 49f783acd63ee7f72098d61cdddc436eaa47804c
+job: ts-physics-university-all-latest
+
+full (physics-university, all): OK
